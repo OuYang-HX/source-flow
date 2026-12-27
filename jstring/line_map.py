@@ -52,6 +52,16 @@ def _spans(old: bytes, new: bytes) -> list[_Span]:
             if old[gap:start] == new[gap + shift:other]:
                 start = spans.pop().start
         spans.append(_Span(start, end, shift))
+    # Treat the file boundaries as outer anchors only when a verified
+    # unique inner line exists. Repeated trailing braces are common in PRs.
+    if spans:
+        first = spans[0]
+        if not first.shift and old[:first.start] == new[:first.start]:
+            spans[0] = _Span(0, first.end, 0)
+        last = spans[-1]
+        if (len(old) + last.shift == len(new)
+                and old[last.end:] == new[last.end + last.shift:]):
+            spans[-1] = _Span(last.start, len(old), last.shift)
     return spans
 
 

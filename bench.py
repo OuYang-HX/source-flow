@@ -103,6 +103,82 @@ def bench_review(linked):
         print(f"{label}: {1000 * median(times):.1f} ms")
 
 
+def unit_fixture():
+    templates = {
+        "java": """class Panel{id} {{
+    int label{id}(int width) {{ return width; }}
+    int draw{id}(boolean compact) {{
+        int pad = 4;
+        int width = pad * 2;
+        if (compact) {{ return width; }}
+        return label{id}(width);
+    }}
+}}
+""",
+        "js": """function label{id}(width) {{ return width; }}
+function draw{id}(compact) {{
+    const pad = 4;
+    const width = pad * 2;
+    if (compact) {{ return width; }}
+    return label{id}(width);
+}}
+""",
+        "py": """def label{id}(width):
+    return width
+
+def draw{id}(compact):
+    pad = 4
+    width = pad * 2
+    if compact:
+        return width
+    return label{id}(width)
+""",
+    }
+    before = {f"Panel{i}.{ext}": template.format(id=i).encode()
+              for i in range(50) for ext, template in templates.items()}
+    after = {f: data.replace(b"pad = 4", b"pad = 6") if f.startswith("Panel0.") else data
+             for f, data in before.items()}
+    queries = {}
+    for file, data in after.items():
+        start, last = data.index(b"pad * 2"), data.rindex(b"width")
+        queries[file] = [(start, start + 7), (last, last + 5)]
+    return before, after, queries
+
+
+def bench_units():
+    """Time structure review and an independent set of local expression queries."""
+    from jstring import Inspector
+    from jstring.review import review
+
+    before, after, queries = unit_fixture()
+    runs = []
+    for _ in range(8):
+        start = perf_counter()
+        report = review(before, after)
+        compared = perf_counter()
+        inspector = Inspector(after)
+        results = {file: inspector.at_many(file, batch, facts="value")
+                   for file, batch in queries.items()}
+        end = perf_counter()
+        summary = report["summary"]
+        assert not report["sourceErrors"] and len(report["changedFiles"]) == 3
+        assert summary == {"total": 300, "needsReview": 3, "byStatus": {"changed": 3, "unchanged": 297}}
+        assert {item["file"] for item in report["items"] if item["needsReview"]} == set(report["changedFiles"])
+        for file, rows in results.items():
+            expected = 12 if file in report["changedFiles"] else 8
+            assert len(rows) == 2
+            for row in rows:
+                fact = row["facts"]["value"]
+                assert fact["complete"] and fact["kind"] == "integer" and fact["value"] == expected
+        runs.append((compared - start, end - compared))
+        del inspector, results, report
+    print(f"{len(after)} Java, JS and Python files, 3 changed, median of 7 after warmup")
+    print(f"{summary['byStatus']}, {summary['needsReview']} need review")
+    for label, times in zip(("unit review incl. snapshots", "300 local values incl. head snapshot"),
+                            zip(*runs[1:])):
+        print(f"{label}: {1000 * median(times):.1f} ms")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--linked", action="store_true", help="use the linked non-Java examples")
@@ -111,8 +187,14 @@ def main():
                       help="alternate a trailing newline in one file and reuse unchanged trees")
     mode.add_argument("--review", action="store_true",
                       help="compare two snapshots and encode review context, excluding Git")
+    mode.add_argument("--units", action="store_true",
+                      help="compare selected functions and separately time local value queries")
     args = parser.parse_args()
     linked = args.linked
+    if args.units:
+        if linked:
+            parser.error("--units uses its own fixtures and cannot be combined with --linked")
+        return bench_units()
     if args.review:
         return bench_review(linked)
     sources, queries = linked_fixture() if linked else fixture()

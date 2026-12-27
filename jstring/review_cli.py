@@ -11,7 +11,7 @@ from .records import _bindings, _records
 
 def add_review(commands):
     cmd = commands.add_parser(
-        "review", help="compare selected ast-grep records in local Git snapshots",
+        "review", help="compare functions or selected ast-grep records in local Git snapshots",
         description="Check selected facts at exact local commits without checking out either tree.",
     )
     cmd.set_defaults(run=_run)
@@ -19,13 +19,16 @@ def add_review(commands):
     cmd.add_argument("--base", help="exact baseline commit; omit for an empty baseline")
     cmd.add_argument("--head", default="HEAD", help="exact head commit (default HEAD)")
     cmd.add_argument("--before", metavar="FILE", help="baseline JSON/NDJSON for paired comparison")
-    cmd.add_argument("--after", metavar="FILE", default="-", help="head JSON/NDJSON (default stdin)")
+    cmd.add_argument("--after", metavar="FILE", help="head JSON/NDJSON (default stdin)")
     mapping = cmd.add_mutually_exclusive_group(required=True)
+    mapping.add_argument("--units", action="store_true", help="compare functions without ast-grep input")
+    cmd.add_argument("--facts", help="all or comma-separated syntax,symbols,control,flow,calls,value")
     mapping.add_argument("--capture", help="single capture name, e.g. TITLE")
     mapping.add_argument("--bindings", help="JSON mapping each ruleId to a capture name")
     cmd.add_argument("--format", choices=("report", "context", "context-pages"), default="report")
     cmd.add_argument("--include-values", action="store_true", help="show string values in report only")
     cmd.add_argument("--context-bytes", type=int, default=65536, help="context size including LF")
+    cmd.add_argument("--max-report-bytes", type=int, help="report size limit (32 MiB for schema v2)")
     cmd.add_argument("--max-files", type=int, default=256, help="limit on distinct file paths")
     cmd.add_argument("--max-bytes", type=int, default=8 * 1024**2, help="combined source bytes")
     cmd.add_argument("--input-bytes", type=int, default=8 * 1024**2, help="combined JSON input bytes")
@@ -34,11 +37,39 @@ def add_review(commands):
     cmd.add_argument("files", nargs="+", metavar="FILE", help="source paths relative to the Git root")
 
 
+def _encode_report(report: dict, limit: int | None) -> bytes:
+    """Avoid constructing an unbounded JSON string for repeated function graphs."""
+    if limit is None and report["schemaVersion"] == 1:
+        return (json.dumps(report, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+    if limit is None:
+        limit = 32 * 1024**2
+
+    def encode(data):
+        return json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
+
+    data = bytearray(encode({k: v for k, v in report.items() if k != "items"})[:-1])
+    data.extend(b',"items":[')
+    for index, row in enumerate(report["items"]):
+        if index:
+            data.extend(b",")
+        data.extend(encode(row))
+        if len(data) > limit:
+            raise ValueError("report byte limit exceeded")
+    data.extend(b']}\n')
+    if len(data) > limit:
+        raise ValueError("report byte limit exceeded")
+    return bytes(data)
+
+
 def _run(args) -> int:
     from .git_snapshot import read_pair
     from .review import review
     from .review_context import context_json, context_pages
 
+    if args.units and (args.before is not None or args.after is not None):
+        raise ValueError("--units does not use --before or --after")
+    if not args.units and args.after is None:
+        args.after = "-"
     if args.before is not None and args.base is None:
         raise ValueError("--before requires --base")
     if args.format != "report" and args.include_values:
@@ -75,7 +106,8 @@ def _run(args) -> int:
     captures = args.capture
     if args.bindings is not None:
         captures = _bindings(args.bindings, data_bytes=read(args.bindings))
-    report = review(pair.before if args.base is not None else None, pair.after, records(args.after),
+    report = review(pair.before if args.base is not None else None, pair.after,
+                    None if args.units else records(args.after), facts=args.facts,
                     before_records=records(args.before) if args.before is not None else None,
                     captures=captures, include_values=args.include_values, max_records=args.max_records)
     report.update(base=pair.base_id, head=pair.head_id)
@@ -85,7 +117,7 @@ def _run(args) -> int:
         # Validate all pages before emitting the first, avoiding partial output.
         output = b"".join(context_pages(report, max_bytes=args.context_bytes))
     else:
-        output = (json.dumps(report, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+        output = _encode_report(report, args.max_report_bytes)
     # Keep the size contract on Windows too, where text mode may translate LF.
     if hasattr(sys.stdout, "buffer"):
         sys.stdout.buffer.write(output)

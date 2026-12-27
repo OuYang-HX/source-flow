@@ -6,7 +6,11 @@ from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
+from tree_sitter import Node
+
 from .engine import Evaluator
+from .inspection import Inspector, STRUCTURAL, select_facts
+from .structure import FUNCTIONS, units
 from .git_snapshot import validate_path
 from .languages import analysis_group, canonical
 from .line_map import LineMap
@@ -31,6 +35,8 @@ class _Site:
     digest: str | None = None
     language: str | None = None
     value: Value | None = None
+    node: Node | None = None
+    facts: dict | None = None
 
     def key(self):
         return self.file, self.rule, self.label
@@ -40,9 +46,15 @@ class _Site:
 
     def render(self, include_values: bool) -> dict:
         start, end = self.span
-        result = self.value.to_dict()
-        if not include_values:
-            del result["values"]
+        if self.facts is None:
+            result = self.value.to_dict()
+            if not include_values:
+                del result["values"]
+        else:
+            data = dict(self.facts)
+            if not include_values and "value" in data:
+                data["value"] = {k: v for k, v in data["value"].items() if k != "value"}
+            result = {"facts": data}
         return dict(result, language=self.language, line=self.line,
                     byteOffset={"start": start, "end": end}, scope=list(self.names),
                     matchByteOffset={"start": self.match[0], "end": self.match[1]})
@@ -76,16 +88,81 @@ def _read(rows: Iterable[dict], captures: Captures, sources: Sources, ev: Evalua
     return sites
 
 
-def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex):
+def _units(ev: Evaluator, sources: Sources, remaining: int) -> list[_Site]:
+    sites = []
+    for file in sorted(sources):
+        root = ev.root_of(file)
+        if root is None:
+            # Keep an explicit unresolved file item even for an invalid parse.
+            span = (0, len(sources[file]))
+            sites.append(_Site(file, "file", "UNIT", span, span))
+        elif sources[file]:
+            for n in units(root):
+                if len(sites) >= remaining:
+                    raise ValueError("unit record limit exceeded")
+                rule = "function" if n.type in FUNCTIONS else "file"
+                sites.append(_Site(file, rule, "UNIT", n.byte_range, n.byte_range, node=n))
+        if len(sites) > remaining:
+            raise ValueError("unit record limit exceeded")
+    return sites
+
+
+def _outside_units(base, head, before, after, old, new, changed, max_records, maps):
+    """Keep module-level edits even when all individual function bodies match."""
+    def parts(sites):
+        by_file = defaultdict(list)
+        for site in sites:
+            if site.rule == "function":
+                by_file[site.file].append(site.span)
+        return by_file
+
+    def outside(data, ranges):
+        # Ranges arrive in preorder. Only skip outermost functions.
+        result = []
+        pos = 0
+        for start, end in ranges:
+            if start >= pos:
+                result.append(data[pos:start])
+                pos = end
+        result.append(data[pos:])
+        return result
+
+    left, right = parts(old), parts(new)
+    for file in changed:
+        if file not in left and file not in right:
+            continue
+        a, b = outside(before.get(file, b""), left[file]), outside(after.get(file, b""), right[file])
+        # Reordering byte-identical definitions can change shadowing or the
+        # order of default-argument evaluation, even when every gap is identical.
+        origins = [p[0] for span in right[file] if (p := maps.previous(file, span))]
+        reordered = any(x > y for x, y in zip(origins, origins[1:]))
+        if not reordered and (a == b or not any(gap.strip() for gap in a + b)):
+            continue
+        for ev, ranges, sites in ((base, left[file], old), (head, right[file], new)):
+            if ranges:
+                if len(old) + len(new) >= max_records:
+                    raise ValueError("unit record limit exceeded")
+                root = ev.root_of(file)
+                sites.append(_Site(file, "file", "UNIT", root.byte_range, root.byte_range, node=root))
+
+
+def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex, facts: tuple[str, ...]):
+    inspector = Inspector(ev) if facts else None
     groups = defaultdict(list)
     for site in sites:
         groups[site.file].append(site)
     for file, group in groups.items():
-        values = ev.at_many(file, [(*s.span, None) for s in group])
-        for site, value in zip(group, values, strict=True):
-            site.value = value
+        nodes = [s.node or ev.exact_node(file, *s.span) for s in group]
+        if inspector:
+            results = inspector.facts_for(file, nodes, facts)
+        else:
+            results = ev.at_many(file, [(*s.span, None) for s in group])
+        for site, node, result in zip(group, nodes, results, strict=True):
+            if facts:
+                site.facts = result
+            else:
+                site.value = result
             site.language = ev.language_of(file)
-            node = ev.exact_node(file, *site.span)
             if node is not None:
                 site.line = node.start_point.row + 1
                 scope = scopes.describe(node, site.language)
@@ -93,7 +170,7 @@ def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex):
 
 
 def _evaluate_pair(base: Evaluator, head: Evaluator, files: list[str], changed: list[str],
-                   old: list[_Site], new: list[_Site]):
+                   old: list[_Site], new: list[_Site], facts: tuple[str, ...]):
     # The same bytes can switch between C and C++ as includers change.
     # Invalidate both groups whenever file membership or language changes.
     dirty = set()
@@ -110,8 +187,8 @@ def _evaluate_pair(base: Evaluator, head: Evaluator, files: list[str], changed: 
         else:
             refresh.append(site)
     scopes = ScopeIndex()
-    _evaluate(base, old + shared, scopes)
-    _evaluate(head, refresh, scopes)
+    _evaluate(base, old + shared, scopes, facts)
+    _evaluate(head, refresh, scopes, facts)
 
 
 class _Maps:
@@ -134,6 +211,24 @@ class _Maps:
         offset = match[0] - site.match[0]
         start, end = site.span
         return _Site(*site.key(), match, (start + offset, end + offset))
+
+    def equivalent_fact(self, a, b) -> bool:
+        """Local positions may shift with the unit. Verify external evidence separately."""
+        if type(a) is not type(b):
+            return False
+        if isinstance(b, list):
+            return len(a) == len(b) and all(self.equivalent_fact(x, y) for x, y in zip(a, b))
+        if not isinstance(b, dict):
+            return a == b
+        if a.keys() != b.keys():
+            return False
+        if "byteOffset" in b and "file" in b:
+            old, new = a["byteOffset"], b["byteOffset"]
+            if self.previous(b["file"], (new["start"], new["end"])) != (old["start"], old["end"]):
+                return False
+        # A literal dictionary may itself have keys named file or byteOffset.
+        return all((a[k] == v if k == "value" else self.equivalent_fact(a[k], v))
+                   for k, v in b.items() if k not in {"line", "byteOffset"})
 
     def equivalent_steps(self, old: Sequence, new: Sequence) -> bool:
         if len(old) != len(new):
@@ -161,7 +256,7 @@ def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None]):
             pairs[site] = matches[0], "mapped"
             used.add(matches[0])
     for site in new:
-        if site in pairs or not site.names:
+        if site in pairs or (not site.names and not (site.rule == "file" and site.label == "UNIT")):
             continue
         key = site.key(), site.names
         candidates = old_scopes[key]
@@ -183,7 +278,7 @@ def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None]):
 
 
 def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
-          include_values: bool, source_errors: bool) -> dict:
+          include_values: bool, source_errors: set[str], native: bool) -> dict:
     site = b or a
     reasons = []
     sides = {}
@@ -191,10 +286,14 @@ def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
         if current is None:
             continue
         sides[name] = current.render(include_values)
-        if current.value.kind == "unknown":
-            reasons.append(name + "-unknown")
-        if current.value._proof.truncated:
-            reasons.append(name + "-truncated")
+        if current.facts is not None:
+            reasons.extend(name + "-" + key + "-incomplete"
+                           for key, data in current.facts.items() if not data["complete"])
+        else:
+            if current.value.kind == "unknown":
+                reasons.append(name + "-unknown")
+            if current.value._proof.truncated:
+                reasons.append(name + "-truncated")
         if current.digest is None:
             reasons.append(name + "-scope-unavailable")
     status = method
@@ -206,15 +305,20 @@ def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
             reasons.append("position-not-mapped")
         if a.language != b.language or a.names != b.names or a.digest != b.digest:
             reasons.append("scope-changed")
-        if a.value.kind != b.value.kind or set(a.value.values) != set(b.value.values):
-            reasons.append("value-changed")
-        if not incomplete:
-            old, new = a.value._proof.steps, b.value._proof.steps
-            if not old or not new:
-                incomplete = True
-                reasons.append("missing-evidence")
-            elif not maps.equivalent_steps(old, new):
-                reasons.append("evidence-changed")
+        if a.facts is not None:
+            for key, data in a.facts.items():
+                if not maps.equivalent_fact(data, b.facts[key]):
+                    reasons.append(key + "-changed")
+        else:
+            if a.value.kind != b.value.kind or set(a.value.values) != set(b.value.values):
+                reasons.append("value-changed")
+            if not incomplete:
+                old, new = a.value._proof.steps, b.value._proof.steps
+                if not old or not new:
+                    incomplete = True
+                    reasons.append("missing-evidence")
+                elif not maps.equivalent_steps(old, new):
+                    reasons.append("evidence-changed")
         if method == "scope":
             status = "changed"
         elif incomplete:
@@ -222,28 +326,39 @@ def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
         else:
             status = "impacted" if reasons else "unchanged"
     else:
-        reasons.insert(0, method)
+        if native and site.file in source_errors:
+            reasons.append("source-errors")
+            status = "unpaired"
+        reasons.insert(0, status)
     return dict(file=site.file, ruleId=site.rule, capture=site.label, status=status,
                 needsReview=status != "unchanged", reasons=reasons, **sides)
 
 
-def review(before: Sources | None, after: Sources, after_records: Iterable[dict], *,
-           captures: Captures, before_records: Iterable[dict] | None = None,
-           include_values: bool = False, max_records: int = 2048) -> dict:
-    """Compare selected facts. Keys are relative POSIX paths, values are UTF-8 bytes.
+def review(before: Sources | None, after: Sources, after_records: Iterable[dict] | None = None, *,
+           captures: Captures | None = None, before_records: Iterable[dict] | None = None,
+           include_values: bool = False, max_records: int = 2048,
+           facts: str | Iterable[str] | None = None) -> dict:
+    """Compare explicit records or, when omitted, functions from the supplied files.
 
-    None as the base selects a full snapshot. Omitting baseline records projects
-    unchanged head ranges only; it cannot establish which matches disappeared.
+    None as the base selects a full snapshot. With only head records, project
+    unchanged head ranges. Only paired records can establish disappeared matches.
     """
     if before is None and before_records is not None:
         raise ValueError("baseline records require a baseline snapshot")
     if type(max_records) is not int or max_records <= 0:
         raise ValueError("max_records must be a positive integer")
-    if isinstance(captures, dict):
-        _check_bindings(captures)
-    elif not isinstance(captures, str) or not captures.removeprefix("$").strip():
-        raise ValueError("capture must be a nonempty string")
-    mode = "snapshot" if before is None else "mapped" if before_records is None else "paired"
+    if after_records is None:
+        if captures is not None or before_records is not None:
+            raise ValueError("record inputs require after_records")
+        mode = "units"
+        selected = STRUCTURAL if facts is None else select_facts(facts)
+    else:
+        if isinstance(captures, dict):
+            _check_bindings(captures)
+        elif not isinstance(captures, str) or not captures.removeprefix("$").strip():
+            raise ValueError("capture must be a nonempty string")
+        mode = "snapshot" if before is None else "mapped" if before_records is None else "paired"
+        selected = () if facts is None else select_facts(facts)
     before = {} if before is None else before
     files = sorted(validate_path(f) for f in set(before) | set(after))
     if any(not isinstance(data, bytes) for sources in (before, after) for data in sources.values()):
@@ -252,26 +367,33 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     changed = [f for f in files if before.get(f) != after.get(f)]
     base = Evaluator(before, explain=True)
     head = base.updated(after) if changed else base
-    new = _read(after_records, captures, after, head, "after", max_records)
-    projected = [maps.project(s) for s in new]
-    if mode == "paired":
+    new = (_units(head, after, max_records) if mode == "units"
+           else _read(after_records, captures, after, head, "after", max_records))
+    if mode == "units":
+        old = _units(base, before, max_records - len(new))
+        _outside_units(base, head, before, after, old, new, changed, max_records, maps)
+    elif mode == "paired":
         old = _read(before_records, captures, before, base, "before", max_records - len(new))
-    else:
+    projected = [maps.project(s) for s in new]
+    if mode not in {"paired", "units"}:
         counts = Counter(p.location() for p in projected if p)
         projected = [p if p and counts[p.location()] == 1 else None for p in projected]
         old = [s for s in projected if s]
-    _evaluate_pair(base, head, files, changed, old, new)
+    _evaluate_pair(base, head, files, changed, old, new, selected)
     errors = [{"side": side, "file": file, "reason": error}
               for side, ev, sources in (("before", base, before), ("after", head, after))
               for file in sorted(sources) if (error := ev.source_error(file))]
-    if mode == "paired":
+    if mode in {"paired", "units"}:
         pairs = _pair(old, new, projected)
     else:
         pairs = ((p, s, "mapped" if p else "added" if s.file not in before else "unpaired")
                  for p, s in zip(projected, new, strict=True))
-    items = [_item(a, b, method, maps, include_values, bool(errors)) for a, b, method in pairs]
+    bad_files = {error["file"] for error in errors}
+    items = [_item(a, b, method, maps, include_values, bad_files, mode == "units")
+             for a, b, method in pairs]
     return {
-        "schemaVersion": 1, "mode": mode,
+        "schemaVersion": 2 if selected else 1, "mode": mode,
+        **({"analyses": list(selected)} if selected else {}),
         "changedFiles": changed,
         "sourceErrors": errors,
         "mappingLimited": sorted(f for f, index in maps.cache.items() if index.limited),

@@ -55,6 +55,13 @@ class LineMapTests(unittest.TestCase):
         edited = block.replace(row, row + b"extra\n", 1)
         self.assertIsNone(LineMap(block, edited).map_old(7, 7 + len(row)))
 
+    def test_repeated_lines_at_verified_file_boundaries(self):
+        old = b"}\nfirst()\n}\nedit()\n}\nlast()\n}\n"
+        new = old.replace(b"edit()", b"longer()")
+        self.assert_maps(old, new, b"}\nfirst()")
+        self.assert_maps(old, new, b"last()\n}\n")
+        self.assertIsNone(LineMap(old, new + b"}\n").map_old(len(old) - 2, len(old)))
+
     def test_invalid_and_empty_ranges(self):
         for mapping in (LineMap(b"abc", b"abc"), LineMap(b"abc", b"abc\n")):
             for bounds in ((-1, 1), (0, 0), (2, 1), (1, 4), (False, 1), (0, 1.5)):

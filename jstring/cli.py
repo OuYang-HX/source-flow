@@ -25,18 +25,33 @@ def _render(value: Value, names: dict[str, str] | None) -> dict:
     return data
 
 
+def _local_paths(obj, names):
+    """Relocate evidence without rewriting arbitrary keys in literal objects."""
+    if isinstance(obj, list):
+        for item in obj:
+            _local_paths(item, names)
+    elif isinstance(obj, dict):
+        if "file" in obj:
+            obj["file"] = names.get(obj["file"], obj["file"])
+        for key, item in obj.items():
+            if key != "value" or "kind" not in obj:
+                _local_paths(item, names)
+    return obj
+
+
 def _annotate(
     stream: TextIO, captures: str | dict[str, str], sources: dict[str, bytes], evaluator: Evaluator,
-    names: dict[str, str] | None = None,
+    names: dict[str, str] | None = None, *, inspector=None, facts=None,
 ) -> Iterator[dict]:
+    field = "analysis" if inspector else "stringValue"
     records = enumerate(_records(stream), 1)
-    while batch := list(islice(records, 1024)):
+    while batch := list(islice(records, 32 if inspector else 1024)):
         grouped = defaultdict(list)
         for number, row in batch:
             if not isinstance(row, dict):
                 raise ValueError(f"record {number} must be an object")
-            if "stringValue" in row:
-                raise ValueError(f"record {number} already has a stringValue field")
+            if field in row:
+                raise ValueError(f"record {number} already has a {field} field")
             try:
                 file = row.get("file")
                 path = os.path.abspath(file) if isinstance(file, str) else None
@@ -47,15 +62,33 @@ def _annotate(
                     if canonical(row["language"]) != evaluator.language_of(path):
                         raise ValueError("record language differs from source language")
             except ValueError as exc:
-                row["stringValue"] = _render(unknown(str(exc)), names)
+                row[field] = ({"error": str(exc)} if inspector
+                              else _render(unknown(str(exc)), names))
             else:
                 grouped[path].append((row, query))
         for path, items in grouped.items():
-            values = evaluator.at_many(path, [query for _, query in items])
+            if inspector:
+                spans = [q[:2] for _, q in items]
+                values = inspector.at_many(path, spans, facts=facts)
+            else:
+                values = evaluator.at_many(path, [query for _, query in items])
             for (row, _), value in zip(items, values, strict=True):
-                row["stringValue"] = _render(value, names)
+                row[field] = _local_paths(value, names) if inspector else _render(value, names)
         for _, row in batch:
             yield row
+
+
+def _location_args(at):
+    at.add_argument("file", metavar="FILE")
+    position = at.add_mutually_exclusive_group(required=True)
+    position.add_argument("--start", type=int, help="inclusive byte offset, starting at 0")
+    at.add_argument("--end", type=int, help="exclusive byte offset")
+    position.add_argument("--line", type=int, help="line number, starting at 1")
+    at.add_argument("--column", type=int, help="Unicode character column, starting at 1")
+    at.add_argument(
+        "--with-source", metavar="FILE", nargs="+", action="extend", default=[],
+        help="explicit companion source files",
+    )
 
 
 def main(argv=None) -> int:
@@ -66,20 +99,15 @@ def main(argv=None) -> int:
         "at", help="evaluate one expression",
         description="Use --start and --end for a byte range or --line and --column for a position.",
     )
-    at.add_argument("file", metavar="FILE")
-    position = at.add_mutually_exclusive_group(required=True)
-    position.add_argument("--start", type=int, help="inclusive byte offset, starting at 0")
-    at.add_argument("--end", type=int, help="exclusive byte offset")
-    position.add_argument("--line", type=int, help="line number, starting at 1")
-    at.add_argument("--column", type=int, help="Unicode character column, starting at 1")
-    at.add_argument(
-        "--with-source", metavar="FILE", nargs="+", action="extend", default=[],
-        help="explicit companion sources for resolving constants and simple functions",
-    )
+    inspect = commands.add_parser("inspect", help="inspect syntax, symbols, control flow, calls and values")
+    inspect.add_argument("--unit", action="store_true", help="inspect the enclosing function at a position")
+    for item in (at, inspect):
+        _location_args(item)
     annotate = commands.add_parser(
-        "annotate", help="add stringValue to existing ast-grep records",
+        "annotate", help="add stringValue or selected analysis to existing ast-grep records",
         description="Read a JSON array or NDJSON from stdin. Write one annotated JSON object per line.",
     )
+
     annotate.add_argument("files", nargs="+", metavar="FILE")
     capture = annotate.add_mutually_exclusive_group(required=True)
     capture.add_argument("--capture", metavar="LABEL", help="single capture name for all records, e.g. TITLE")
@@ -87,16 +115,21 @@ def main(argv=None) -> int:
         "--bindings", metavar="MAP.json",
         help='UTF-8 JSON mapping each ruleId to a single capture name, e.g. {"ui-caption":"TITLE"}',
     )
+    for command in (inspect, annotate):
+        command.add_argument("--facts", help="all or comma-separated syntax,symbols,control,flow,calls,value")
     for command in (at, annotate):
         command.add_argument("--explain", action="store_true",
                              help="include the operations and source positions used to infer each value")
+    for command in (at, inspect, annotate):
         command.add_argument("--lang", type=canonical, choices=LANGUAGES,
                              help="override extension detection for the input file(s)")
     from .review_cli import add_review
     add_review(commands)
     args = parser.parse_args(argv)
-    if args.command == "at":
+    if args.command in {"at", "inspect"}:
         if args.start is not None:
+            if getattr(args, "unit", False):
+                parser.error("--unit requires --line and --column")
             if args.column is not None or args.end is None or not 0 <= args.start < args.end:
                 parser.error("use --start and --end with 0 <= start < end")
         elif args.end is not None or args.column is None or min(args.line, args.column) < 1:
@@ -106,21 +139,36 @@ def main(argv=None) -> int:
     try:
         if args.command == "review":
             return args.run(args)
+        inspector = None
+        facts = None
+        if args.command == "inspect" or getattr(args, "facts", None) is not None:
+            from .inspection import Inspector, select_facts
+            facts = select_facts(args.facts if args.facts is not None else "all")
         sources = {os.path.abspath(name): Path(name).read_bytes() for name in args.files}
         overrides = {}
         if args.lang:
-            files = [args.file] if args.command == "at" else args.files
+            files = [args.file] if args.command in {"at", "inspect"} else args.files
             overrides = {os.path.abspath(name): args.lang for name in files}
-        evaluator = Evaluator(sources, languages=overrides, explain=args.explain)
+        explain = bool(facts) or getattr(args, "explain", False)
+        evaluator = Evaluator(sources, languages=overrides, explain=explain)
+        if facts:
+            inspector = Inspector(evaluator)
         names = None
-        if args.explain:
+        if explain:
             names = {}
             for index, path in enumerate(sources, 1):
                 # Keep evidence relocatable, without adding absolute host paths.
                 p = Path(path)
                 names[path] = (p.relative_to(Path.cwd()).as_posix() if p.is_relative_to(Path.cwd())
                                else f"@{index}/{p.name}")
-        if args.command == "at":
+        if args.command == "inspect":
+            path = os.path.abspath(args.file)
+            if args.start is not None:
+                result = inspector.at(path, args.start, args.end, facts=facts)
+            else:
+                result = inspector.at_position(path, args.line, args.column, facts=facts, unit=args.unit)
+            print(json.dumps(_local_paths(result, names), ensure_ascii=False, allow_nan=False))
+        elif args.command == "at":
             path = os.path.abspath(args.file)
             if args.start is not None:
                 value = evaluator.at(path, args.start, args.end)
@@ -129,7 +177,8 @@ def main(argv=None) -> int:
             print(json.dumps(_render(value, names), ensure_ascii=False))
         else:
             captures = args.capture if args.bindings is None else _bindings(args.bindings)
-            for row in _annotate(sys.stdin, captures, sources, evaluator, names):
+            for row in _annotate(sys.stdin, captures, sources, evaluator, names,
+                                 inspector=inspector, facts=facts):
                 data = json.dumps(row, ensure_ascii=False, allow_nan=False)
                 # Keep any unpaired surrogates from the input escaped in JSON.
                 print(data.encode("utf-8", "backslashreplace").decode("utf-8"))

@@ -1,50 +1,58 @@
-# source-flow 0.6.0
+# source-flow 0.7.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
 **Source Flow 是一个基于 Tree-sitter 的源码级代码检视与程序分析求解工具。** 项目目标是让检视工具能够围绕一段源码提问，得到有依据的答案，或了解哪些信息仍然缺失。只读取显式提供的 UTF-8 源码，无需构建、导入或运行目标项目，也无需数据库、JDK 或 CodeGraph 服务。
 
-可以从源码位置直接发起查询，也可以用 ast-grep 的匹配记录指定表达式。比如检视一条界面标题时，先定位表达式和变量声明，再检查哪些赋值能到达这里、哪些分支可同时成立、哪些函数参与了计算，最后给出可能的标题和相应的源码位置。
+主要场景是 PR 增量检视。可以直接比较指定文件中的函数，在编辑器里按源码位置查询，或者沿用现有 ast-grep 规则，只求解命中位置关心的事实。输出中同时保留结论、源码位置和无法确认的原因，供人工或模型继续检视。
 
 ## 程序分析能力
 
-下表区分项目希望回答的问题和 0.6.0 已实现的范围。可以用 `source-flow review` 比较 PR 中选定位置的事实，用 `at` 或 `annotate` 做单版本查询。当前接入检视的第一种事实是字符串候选及其求值依据。
+用 `source-flow inspect` 查询一个位置，用 `source-flow review --units` 比较两版函数。用 `--facts` 选择一项或用逗号分隔多项。详见[接口、分析边界和基准](evaluation/analysis.md)。
 
-| 能力 | 检视时关心的问题 | 当前实现与边界 |
+| 事实 | 可以问什么 | 0.7.0 支持范围 |
 |---|---|---|
-| PR 增量检视 | 选定位置与基线有何变化？ | Git 双快照、字节位置映射、作用域和求值依据比较、待复核项分页导出 |
-| 语法与结构 | 该位置对应哪个表达式？ | Tree-sitter 解析、源码区间定位、批量查询、复用未变化文件的语法树 |
-| 符号与作用域 | 这个名称引用哪一处声明？ | 局部绑定、部分跨文件常量和导入解析。未实现完整类型系统 |
-| 控制流 | 哪些分支能到达当前位置？ | 部分条件分支、覆盖赋值和提前返回。复杂循环与异常处理保守求值，未提供通用控制流图 |
-| 数据流 | 哪些值会传到这里？ | 跟踪简单赋值、复制、拼接和同一分支内的候选配对。尚未覆盖任意对象别名 |
-| 调用关系 | 实参与返回结果有什么关系？ | 支持部分可明确解析的简单包装函数。未建立全项目调用图 |
-| 值与条件求解 | 哪些候选能一起出现？ | 支持有限字符串集合、部分常量条件和分支关联。未实现通用约束求解 |
-| 结果解释 | 结论基于哪些源码位置？ | `--explain` 给出参与求值的操作、位置和部分未知原因。未知不会自动当作外部可控 |
+| `syntax` | 这段代码是什么结构？ | 语法节点、父节点和所属函数。SQL 另给出投影、关系、连接、分组、排序与子查询 |
+| `symbols` | 这个局部名称在哪里声明、读取或改写？ | 形参、局部变量、词法范围、遮蔽和部分确定的初值 |
+| `control` | 当前位置属于哪条分支？提前返回后还有哪些路径？ | 函数内控制流图、条件、循环、跳转、结构可达性、分支复杂度 |
+| `flow` | 哪些变量的当前值在后续路径上还可能被读取？ | 按声明区分变量，迭代计算每个块的读取、写入、入口与出口活跃集 |
+| `calls` | 当前函数调用了哪些名字？哪里出现了同名调用？ | 限显式文件，列出调用位置、参数个数、同名候选定义与引用。动态分派仍需复核 |
+| `value` | 表达式或各个返回位置能求出哪些值？ | 布尔、整数、部分精确浮点、空值、数组与对象字面量、局部常量传播、有限字符串集合 |
 
-支持 Java、JavaScript、TypeScript、ArkTS、Python、Go、C、C++、Rust 和 SQLite 风格的 SQL。可以在同一批次中输入多种语言，具体范围见[各语言支持范围](#各语言支持范围)。
+支持 Java、JavaScript、TypeScript、ArkTS、Python、Go、C、C++、Rust 和 SQLite 风格的 SQL。语言特性不同，SQL 主要支持查询结构与表达式。分析不完整时给出 `complete: false` 和原因。工具不判定输入是否外部可控，也不作安全结论。
 
 ## 一分钟试用
 
-安装 Git 和 [uv](https://docs.astral.sh/uv/) 后，在终端执行以下命令。第一个查询会跨两个 Python 文件推断一次函数调用的返回值，无需安装 ast-grep 或 jq。
+安装 Git 和 [uv](https://docs.astral.sh/uv/) 后，在终端执行以下命令。演示只改一个 Java 数值常量，观察三个方法的检视结果。无需安装 JDK、ast-grep 或 jq。
 
 ```sh
 git clone https://github.com/OuYang-HX/source-flow.git
 cd source-flow
 uv sync --locked --python 3.12 --no-build --no-install-project
-uv run --no-sync python -m jstring at examples/linked/py/panel.py --line 5 --column 15 --with-source examples/linked/py/labels.py
+uv run --no-sync python -m examples.program_facts
 ```
 
-预期输出如下。
+[演示](examples/program_facts.py)在内存中把 `base` 从 4 改为 6，推得 `wide` 为 12。报告保留已改的 `Layout.columns` 和引用了同名定义的 `Screen.gridWidth`，过滤未变的 `Screen.showLabel`。
 
-```json
-{"kind": "constant", "values": ["【今日简报】"], "reason": null}
+单独查询[原文件中第 8 行的变量](examples/analysis/Layout.java#L8)，可以看到它的声明、读写位置和原值 8。
+
+```sh
+uv run --no-sync python -m jstring inspect examples/analysis/Layout.java \
+  --line 8 --column 16 --facts symbols,value
 ```
 
 上面的命令只安装锁定的二进制依赖，直接运行本仓库的 Python 源码。没有适配当前平台的依赖包时，`--no-build` 会终止安装。Apple Silicon macOS、Linux x86-64 和 Windows x64 随仓库提供 ArkTS 解析包，其他平台需自行提供兼容的 ArkTS wheel 才能处理 `.ets`。见 [解析器来源](vendor/README.md)。已安装命令行入口的用户也可直接用 `jstring` 代替 `uv run --no-sync python -m jstring`。
 
 ## PR 增量检视
 
-先用已有的 ast-grep 规则选定位置，再比较这些位置在两个版本里的求值结果和依据。只有位置、作用域、已知候选集合及证据都对应得上，记录才会退出待复核清单。未知、证据不完整和无法配对的记录都会保留。可以把清单交给人工或大模型继续检视，工具本身不调用模型。
+直接使用两个本地提交和显式文件清单，默认比较结构、符号、控制流、变量活跃性和调用候选。无需生成任何匹配记录。
+
+```sh
+uv run --no-sync python -m jstring review --units --base HEAD~1 --head HEAD \
+  --format context-pages -- examples/analysis/Layout.java examples/analysis/Screen.java
+```
+
+也可以先用已有的 ast-grep 规则选定位置，再比较这些位置在两个版本里的求值结果和依据。只有位置、作用域、已知候选集合及证据都对应得上，记录才会退出待复核清单。未知、证据不完整和无法配对的记录都会保留。可以把清单交给人工或大模型继续检视，工具本身不调用模型。
 
 从仓库根目录执行[演示](examples/review.py)。它在内存中只改一个定义，调用方一行都不改。
 
@@ -131,6 +139,8 @@ uv run --no-sync python -m jstring at examples/linked/arkts/Panel.ets --line 9 -
 
 ## 各语言支持范围
 
+下表专门介绍字符串查询。通用程序分析见[六类程序事实](evaluation/analysis.md)。
+
 | 语言或语法 | 已覆盖 | 主要边界 |
 |---|---|---|
 | Java | 赋值、分支、拼接、内联 `StringBuilder`、跨文件静态常量与简单静态方法 | 不做完整类型检查及动态派发 |
@@ -145,7 +155,7 @@ uv run --no-sync python -m jstring at examples/linked/arkts/Panel.ets --line 9 -
 
 模块查找只使用提供的文件名和源码。ES 模块只接受相对路径，省略扩展名时要求候选唯一。Python 只在给定文件中按路径查找，不模拟安装顺序。C/C++ 支持相对路径的双引号包含、`#pragma once` 和最简单的整文件头保护，不展开系统头文件。SQL 假设使用 SQLite 内置函数语义，参见 [WITH](https://www.sqlite.org/lang_with.html) 和 [核心函数](https://www.sqlite.org/lang_corefunc.html)。
 
-假设输入是语义有效、编码一致、依赖关系明确的源码。重名、循环、缺文件和不支持的运行时行为可能导致未知。结果仅描述当前模型下的字符串值，不能证明外部可控性，也不能代表调用是否安全。
+假设输入是语义有效、编码一致、依赖关系明确的源码。重名、循环、缺文件和不支持的运行时行为可能导致未知。这里的字符串查询结果只描述当前模型下的字符串值，不能证明外部可控性，也不能代表调用是否安全。
 
 - `at` 和 `annotate` 默认按扩展名分发。`.h` 由本批次中引用它的 C 或 C++ 文件确定语法，支持多层包含。两种语言同时引用或没有引用时保留未知，可通过 `--lang c` 或 `--lang cpp` 明确指定。无后缀的名称沿用 0.1.0 的 Java 默认值。
 - `--lang` 在 `at` 中仅覆盖主文件，在 `annotate` 中覆盖所有显式文件。混合批次通常不需要此参数。命中记录的 `language` 若与选定的解析器不符，结果为 `unknown`。
@@ -298,7 +308,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
+函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
 ```sh
 uv run --no-sync python -B -m unittest discover -s tests -v
@@ -310,6 +320,7 @@ uv run --no-sync python bench.py --updated
 uv run --no-sync python bench.py --linked --updated
 uv run --no-sync python bench.py --review
 uv run --no-sync python bench.py --review --linked
+uv run --no-sync python bench.py --units
 ```
 
 [自动测试](.github/workflows/tests.yml) 在推送到 `main` 或向其提交拉取请求时运行，覆盖 Linux、macOS 和 Windows 上的 Python 3.12。[评测脚本](evaluate.py) 将三组界面文案与 [37 条独立标注](evaluation/manifest.json) 对照，预期为 23 个单一值、5 组有限候选和 9 个未知。报告单独统计错误单一值、遗漏和额外记录。通过这些样例无法推算真实项目的误报率。见 [评测说明及自定义样例](evaluation/README.md)。

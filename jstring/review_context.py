@@ -9,7 +9,29 @@ def _json(data: dict) -> bytes:
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
 
 
+def _fact_summary(side: dict) -> dict:
+    data = {k: side[k] for k in ("language", "scope", "line", "byteOffset")}
+    facts = {}
+    for name, fact in side["facts"].items():
+        info = {k: fact[k] for k in ("complete", "kind", "complexity", "reachable",
+                                      "selectedBlock", "callCount", "referenceCount") if k in fact}
+        if fact["reasons"]:
+            info["reasons"] = fact["reasons"][:4]
+        for key in ("symbols", "blocks", "variables"):
+            if key in fact:
+                info[key] = len(fact[key])
+        if "query" in fact:
+            info["statements"] = len(fact["query"]["statements"])
+        if fact.get("kind") == "return-sites":
+            info["returnSites"] = len(fact.get("sites", []))
+        facts[name] = info
+    data["facts"] = facts
+    return data
+
+
 def _brief(side: dict) -> dict:
+    if "facts" in side:
+        return _fact_summary(side)
     # Whitelist fields even if the caller enabled values on the full report.
     data = {key: side[key] for key in ("language", "scope", "line", "byteOffset", "kind", "reason")}
     proof = side["explanation"]
@@ -33,7 +55,7 @@ def context_json(report: dict, *, max_bytes: int = 65536) -> bytes:
 
 def context_pages(report: dict, *, max_bytes: int = 65536) -> Iterator[bytes]:
     """Emit one JSON document per page. The byte budget includes its final LF."""
-    header = {key: report[key] for key in ("schemaVersion", "mode", "base", "head", "summary")
+    header = {key: report[key] for key in ("schemaVersion", "mode", "base", "head", "summary", "analyses")
               if key in report}
     header.update(sourceErrorCount=len(report["sourceErrors"]),
                   mappingLimitedCount=len(report["mappingLimited"]))

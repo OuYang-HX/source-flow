@@ -124,6 +124,14 @@ class Evaluator:
             return Value(value.values, value.reason, Evidence(), value._paths)
         return value
 
+    def files(self) -> tuple[str, ...]:
+        """Names in this snapshot, including any failures."""
+        return tuple(dict.fromkeys((*self._roots, *self._errors)))
+
+    def root_of(self, file: str) -> Node | None:
+        """Read-only syntax root. See source_error for missing roots."""
+        return self._roots.get(file)
+
     def language_of(self, file: str) -> str | None:
         return self._languages.get(file)
 
@@ -196,23 +204,33 @@ class Evaluator:
         """Select the innermost expression at one-based line and Unicode column."""
         return self._complete(self._at_position(file, line, column))
 
-    def _at_position(self, file: str, line: int, column: int) -> Value:
+    def node_at(self, file: str, line: int, column: int) -> Node:
+        """Select the smallest named node at a one-based character position."""
         if file not in self._roots:
-            return unknown(self._errors.get(file, "source not provided"))
+            raise ValueError(self._errors.get(file, "source not provided"))
         if min(line, column) < 1:
-            return unknown("invalid source position")
+            raise ValueError("invalid source position")
         data = self._data[file]
         start = 0
         for _ in range(line - 1):
             start = data.find(b"\n", start) + 1
             if not start:
-                return unknown("line out of range")
+                raise ValueError("line out of range")
         end = data.find(b"\n", start)
         row = data[start:None if end < 0 else end].decode().rstrip("\r")
         if column > len(row):
-            return unknown("column out of range")
+            raise ValueError("column out of range")
         offset = start + len(row[:column - 1].encode())
         n = self._roots[file].named_descendant_for_byte_range(offset, offset + 1)
+        if n is None:
+            raise ValueError("no syntax node at position")
+        return n
+
+    def _at_position(self, file: str, line: int, column: int) -> Value:
+        try:
+            n = self.node_at(file, line, column)
+        except ValueError as exc:
+            return unknown(str(exc))
         while n is not None:
             if n.type in _EXPRESSION_TYPES or n.type in {"property_identifier", "field_identifier"}:
                 p = n.parent

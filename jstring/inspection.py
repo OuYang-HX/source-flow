@@ -1,0 +1,314 @@
+"""Independent, on-demand analyses of selected Tree-sitter syntax nodes."""
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping
+from copy import deepcopy
+
+from tree_sitter import Node
+
+from .engine import Evaluator
+from .languages import analysis_group
+from .liveness import liveness
+from .review_scope import ScopeIndex
+from .structure import FUNCTIONS, CallIndex, enclosing, position, syntax
+
+STRUCTURAL = ("syntax", "symbols", "control", "flow", "calls")
+FACTS = (*STRUCTURAL, "value")
+
+
+def select_facts(facts: str | Iterable[str]) -> tuple[str, ...]:
+    if facts == "all":
+        return FACTS
+    if isinstance(facts, str):
+        facts = facts.split(",")
+    names = tuple(dict.fromkeys(facts))
+    if not names or any(name not in FACTS for name in names):
+        raise ValueError("choose all or comma-separated facts from " + ", ".join(FACTS))
+    return names
+
+
+def _incomplete(facts, reason):
+    return {key: {"complete": False, "reasons": [reason]} for key in facts}
+
+
+def _compatible(initial: Node, lang: str, result: dict) -> bool:
+    """Do not transfer a value through an unmodeled declaration conversion."""
+    kind = result["kind"]
+    if kind not in {"integer", "boolean", "null", "string"}:
+        return False
+    if lang in {"python", "javascript", "typescript", "tsx", "arkts"}:
+        return True
+    declaration = initial.parent
+    if declaration is None:
+        return False
+    if lang in {"java", "c", "cpp"}:
+        if declaration.type not in {"variable_declarator", "init_declarator"}:
+            return False
+        if lang in {"c", "cpp"}:
+            name = declaration.child_by_field_name("declarator")
+            if not name or name.type != "identifier":
+                return False
+        declaration = declaration.parent
+    if lang == "go" and declaration.type == "expression_list":
+        declaration = declaration.parent
+    if not declaration:
+        return False
+    hint = declaration.child_by_field_name("type")
+    if hint is None:
+        return lang in {"go", "rust"}
+    if hint.end_byte - hint.start_byte > 32:
+        return False
+    token = hint.text.decode()
+    if token in {"var", "auto"}:
+        return lang in {"java", "cpp"}
+    if kind == "integer":
+        return token in {"int", "i32"} and -(2**31) <= result["value"] < 2**31
+    return (kind == "boolean" and token in {"boolean", "bool", "_Bool"}
+            or kind == "string" and token in {"String", "string"})
+
+
+class _Unit:
+    def __init__(self, node: Node, lang: str):
+        self.node, self.lang = node, lang
+        self._bindings = self._cfg = self._flow = self._calls = None
+
+    @property
+    def bindings(self):
+        if self._bindings is None:
+            from .bindings import Bindings
+            self._bindings = Bindings(self.node, self.lang)
+        return self._bindings
+
+    @property
+    def cfg(self):
+        if self._cfg is None:
+            from .control import ControlFlow
+            self._cfg = ControlFlow(self.node, self.lang)
+        return self._cfg
+
+    def flow(self):
+        if self._flow is None:
+            self._flow = liveness(self.bindings.describe(self.node), self.cfg.describe(self.node))
+        return self._flow
+
+    def calls(self, index):
+        if self._calls is None:
+            self._calls = index.describe(self.node, self.lang)
+        return self._calls
+
+    def value(self, node: Node) -> dict:
+        from .scalar import scalar
+        work = 1024
+        computed = {}
+        evidence = []
+
+        def fold(expr, depth):
+            nonlocal work
+            if expr in computed:
+                return computed[expr]
+            if depth > 16 or work <= 0:
+                raise ValueError("local value budget exceeded")
+            result = scalar(expr, self.lang)
+            if not result["complete"]:
+                stack = [expr]
+                values = {}
+                while stack:
+                    name = stack.pop()
+                    work -= 1
+                    if work < len(stack) + name.named_child_count or name.child_count > 2048:
+                        raise ValueError("local value budget exceeded")
+                    if name.type != "identifier":
+                        stack.extend(reversed(name.named_children))
+                        continue
+                    if name.end_byte - name.start_byte > 256:
+                        continue
+                    initial = self.bindings.initializer(name)
+                    if initial is None or initial.end_byte > name.start_byte:
+                        continue
+                    value = fold(initial, depth + 1)
+                    if value["complete"] and _compatible(initial, self.lang, value):
+                        values[name.text.decode()] = value
+                        evidence.append(position(initial))
+                if values:
+                    result = scalar(expr, self.lang, bindings=values)
+            computed[expr] = result
+            return result
+
+        try:
+            value = fold(node, 0)
+            if len(evidence) > 64:
+                raise ValueError("local value evidence limit exceeded")
+            return dict(value, definitions=evidence)
+        except ValueError as exc:
+            return {"complete": False, "kind": "unknown", "reasons": [str(exc)]}
+
+
+class Inspector:
+    """One source snapshot. Reuse syntax, function indexes and CFGs across queries."""
+
+    def __init__(self, sources: Mapping[str, str | bytes] | Evaluator, *,
+                 languages: Mapping[str, str] | None = None):
+        if isinstance(sources, Evaluator):
+            if languages is not None:
+                raise ValueError("languages already set on evaluator")
+            self.evaluator = sources
+        else:
+            self.evaluator = Evaluator(sources, languages=languages, explain=True)
+        self._units = {}
+        self._calls = {}
+        self._scopes = ScopeIndex()
+
+    def updated(self, sources, *, languages=None) -> Inspector:
+        return Inspector(self.evaluator.updated(sources, languages=languages))
+
+    def _returns(self, file: str, node: Node) -> dict:
+        """Summarize written return expressions, not all possible runtime exits."""
+        body = node.child_by_field_name("body")
+        unknown = {"complete": False, "kind": "return-sites"}
+        if body is None:
+            return dict(unknown, reasons=["missing function body"])
+        if body.descendant_count > 8192:
+            return dict(unknown, reasons=["return scan limit exceeded"])
+        expressions = []
+        todo = [body]
+        lang = self.evaluator.language_of(file)
+        if node.type in {"lambda", "lambda_expression", "arrow_function", "closure_expression"} and body.type not in {
+                "statement_block", "block"}:
+            expressions.append(body)
+            todo.clear()
+        while todo:
+            n = todo.pop()
+            if n.type in FUNCTIONS:
+                continue
+            if n.type in {"return_statement", "return_expression"}:
+                parts = [x for x in n.named_children if not x.is_extra]
+                if not parts:
+                    if lang == "go" and node.child_by_field_name("result") is not None:
+                        return dict(unknown, reasons=["bare return of named results"])
+                    continue
+                if len(parts) != 1:
+                    return dict(unknown, reasons=["multiple return values"])
+                expr = parts[0]
+                if expr.type == "expression_list":
+                    if expr.named_child_count != 1:
+                        return dict(unknown, reasons=["multiple return values"])
+                    expr = expr.named_child(0)
+                expressions.append(expr)
+                if len(expressions) > 32:
+                    return dict(unknown, reasons=["return site limit exceeded"])
+            else:
+                todo.extend(reversed(n.named_children))
+        if lang == "rust" and body.type == "block":
+            tail = next((n for n in reversed(body.named_children) if not n.is_extra), None)
+            if tail and tail.type == "expression_statement":
+                tail = (None if tail.children[-1].type == ";" or not tail.named_child_count
+                        else tail.named_child(0))
+            if tail and tail.type not in {"return_expression", "let_declaration", "empty_statement"}:
+                expressions.append(tail)
+                if len(expressions) > 32:
+                    return dict(unknown, reasons=["return site limit exceeded"])
+        if any(expr.type in FUNCTIONS for expr in expressions):
+            return dict(unknown, reasons=["function-valued return"])
+        values = self.facts_for(file, expressions, ("value",))
+        sites, known = [], []
+        for expr, data in zip(expressions, values, strict=True):
+            item = data["value"]
+            sites.append(dict(position(expr), **{k: v for k, v in item.items() if k != "value"}))
+            if item["complete"]:
+                known.append(item["value"])
+        if len(known) != len(sites):
+            return dict(unknown, reasons=["unresolved return expression"], sites=sites)
+        return dict(complete=True, reasons=[], kind="return-sites", value=known, sites=sites)
+
+    def _describe(self, file: str, node: Node, names: tuple[str, ...]) -> dict:
+        lang = self.evaluator.language_of(file)
+        try:
+            anchor = enclosing(node)
+            if anchor not in self._units:
+                if len(self._units) >= 2048:
+                    return _incomplete(names, "analysis unit limit exceeded")
+                self._units[anchor] = _Unit(anchor, lang)
+            unit = self._units[anchor]
+            result = {}
+            for key in names:
+                if key == "syntax":
+                    part = syntax(node, anchor, lang)
+                elif key == "symbols":
+                    part = unit.bindings.describe(node)
+                elif key == "control":
+                    part = unit.cfg.describe(node)
+                elif key == "flow":
+                    part = unit.flow()
+                elif key == "calls":
+                    group = analysis_group(lang)
+                    if group not in self._calls:
+                        self._calls[group] = CallIndex(self.evaluator, group)
+                    part = unit.calls(self._calls[group])
+                else:
+                    part = self._returns(file, node) if node.type in FUNCTIONS else unit.value(node)
+                result[key] = part
+            return result
+        except (ValueError, RecursionError) as exc:
+            return _incomplete(names, str(exc) if isinstance(exc, ValueError) else "nesting limit exceeded")
+
+    def facts_for(self, file: str, nodes: list[Node | None], names: tuple[str, ...]) -> list[dict]:
+        """Internal batch. All nodes must belong to the given source file."""
+        answers = {}
+        for node in nodes:
+            if node not in answers:
+                answers[node] = (self._describe(file, node, names) if node else
+                                 _incomplete(names, self.evaluator.source_error(file) or "no exact node"))
+        if "value" in names:
+            # Only pay for the string adapter on expressions the scalar pass
+            # could not resolve. Retain cross-file and finite string evidence.
+            pending = [node for node, data in answers.items()
+                       if node and node.type not in FUNCTIONS and not data["value"]["complete"]]
+            if pending:
+                strings = self.evaluator.at_many(file, [(*n.byte_range, None) for n in pending])
+                for n, answer in zip(pending, strings, strict=True):
+                    if answer.reason is not None:
+                        continue
+                    proof = answer.to_dict(explain=True)["explanation"]
+                    reasons = ["string evidence truncated"] if proof["truncated"] else []
+                    if not proof["steps"]:
+                        reasons.append("string evidence unavailable")
+                    answers[n]["value"] = dict(complete=not reasons, reasons=reasons,
+                                               kind="string" if len(answer.values) == 1 else "finite",
+                                               value=answer.values[0] if len(answer.values) == 1 else list(answer.values),
+                                               explanation=proof)
+        return [answers[n] for n in nodes]
+
+    def at_many(self, file: str, ranges: Iterable[tuple[int, int]], *,
+                facts: str | Iterable[str] = "all") -> list[dict]:
+        names = select_facts(facts)
+        nodes = []
+        for start, end in ranges:
+            if len(nodes) >= 2048:
+                raise ValueError("inspection query limit exceeded")
+            nodes.append(self.evaluator.exact_node(file, start, end))
+        return self._render(file, nodes, names)
+
+    def _render(self, file, nodes, names):
+        output = []
+        lang = self.evaluator.language_of(file)
+        for n, data in zip(nodes, self.facts_for(file, nodes, names), strict=True):
+            location = position(n) if n else {}
+            scope = list(self._scopes.describe(n, lang).names) if n else []
+            output.append(dict(file=file, language=lang, scope=scope, facts=deepcopy(data), **location))
+        return output
+
+    def at(self, file: str, start: int, end: int, *, facts="all") -> dict:
+        return self.at_many(file, [(start, end)], facts=facts)[0]
+
+    def at_position(self, file: str, line: int, column: int, *, facts="all", unit=False) -> dict:
+        names = select_facts(facts)
+        if self.evaluator.source_error(file):
+            return self._render(file, [None], names)[0]
+        node = self.evaluator.node_at(file, line, column)
+        if unit:
+            node = enclosing(node)
+        elif node.type in {"string_content", "string_fragment", "string_start", "string_end",
+                            "escape_sequence", "interpreted_string_literal_content",
+                            "raw_string_literal_content"} and node.parent:
+            node = node.parent
+        return self._render(file, [node], names)[0]
