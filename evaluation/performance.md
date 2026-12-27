@@ -1,6 +1,6 @@
 # 0.5.0 性能对照
 
-在同一台 Apple Silicon Mac 上用 CPython 3.12 对照 [0.4.0](https://github.com/OuYang-HX/java-string-eval/tree/0d8ca33be43c8fb19e8029ba0ef69613e1f75a19) 与 0.5.0。使用同一份 [bench.py](../bench.py) 合成负载。两版的全量测试每轮均新建快照。更新测试在内存中交替增删一个文件末尾的换行，再查询全部表达式。计时包括快照构建、索引和求值，排除进程启动、文件读取、ast-grep 和 JSON 处理。
+在同一台 Apple Silicon Mac 上用 CPython 3.12 对照 [0.4.0](https://github.com/OuYang-HX/source-string-eval/tree/0d8ca33be43c8fb19e8029ba0ef69613e1f75a19) 与 0.5.0。使用同一份 [bench.py](../bench.py) 合成负载。两版的全量测试每轮均新建快照。更新测试在内存中交替增删一个文件末尾的换行，再查询全部表达式。计时包括快照构建、索引和求值，排除进程启动、文件读取、ast-grep 和 JSON 处理。
 
 | 负载 | 模式 | 构建快照 (ms) | 总耗时 (ms) | 进程峰值 RSS (MiB) |
 |---|---|---:|---:|---:|

@@ -1,6 +1,6 @@
-# java-string-eval 0.5.0
+# source-string-eval 0.5.0
 
-[![Tests](https://github.com/OuYang-HX/java-string-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/java-string-eval/actions/workflows/tests.yml)
+[![Tests](https://github.com/OuYang-HX/source-string-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-string-eval/actions/workflows/tests.yml)
 
 `jstring` 从 UTF-8 源码推断表达式的字符串值，给 ast-grep 的 JSON 记录补充固定值、有限候选或无法求值的原因。支持 Java、JavaScript、TypeScript、ArkTS、Python、Go、C、C++、Rust 和 SQLite 风格的 SQL。可以混合输入多种语言，也可通过 Python 的 `Evaluator` 接口按源码位置查询。
 
@@ -11,8 +11,8 @@
 安装 Git 和 [uv](https://docs.astral.sh/uv/) 后，在终端执行以下命令。第一个查询会跨两个 Python 文件推断一次函数调用的返回值，无需安装 ast-grep 或 jq。
 
 ```sh
-git clone https://github.com/OuYang-HX/java-string-eval.git
-cd java-string-eval
+git clone https://github.com/OuYang-HX/source-string-eval.git
+cd source-string-eval
 uv sync --locked --python 3.12 --no-build --no-install-project
 uv run --no-sync python -m jstring at examples/linked/py/panel.py --line 5 --column 15 --with-source examples/linked/py/labels.py
 ```

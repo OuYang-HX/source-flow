@@ -6,12 +6,12 @@
 
 ## Python 安装
 
-项目的 `uv.lock` 固定了 wheel 和校验值。仓库提供 Apple Silicon macOS、Windows x64 和 Linux x86-64 的 ArkTS 0.3.0 wheel。后两者由[维护工作流](../.github/workflows/parser-wheels.yml)从固定的上游压缩包预先生成，见[对应记录](https://github.com/OuYang-HX/java-string-eval/actions/runs/52134939305)。Linux 包在 Ubuntu 24.04 上生成，未验证其他 libc 环境。维护工作流只手动触发。使用和测试工具时均可通过 `uv sync --locked --no-build --no-install-project` 跳过任何本地构建。词法和语法解析不会编译被分析项目。各平台的安装与回归结果见 [自动测试](https://github.com/OuYang-HX/java-string-eval/actions/workflows/tests.yml)。
+项目的 `uv.lock` 固定了 wheel 和校验值。仓库提供 Apple Silicon macOS、Windows x64 和 Linux x86-64 的 ArkTS 0.3.0 wheel。后两者由[维护工作流](../.github/workflows/parser-wheels.yml)从固定的上游压缩包预先生成，见[对应记录](https://github.com/OuYang-HX/source-string-eval/actions/runs/52134939305)。Linux 包在 Ubuntu 24.04 上生成，未验证其他 libc 环境。维护工作流只手动触发。使用和测试工具时均可通过 `uv sync --locked --no-build --no-install-project` 跳过任何本地构建。词法和语法解析不会编译被分析项目。各平台的安装与回归结果见 [自动测试](https://github.com/OuYang-HX/source-string-eval/actions/workflows/tests.yml)。
 
 在上述平台从分发 wheel 安装时，需要同时提供 ArkTS wheel。可在解压后的源码目录执行下面的命令，把最后一个路径换成主程序 wheel 的实际位置。
 
 ```sh
-uv pip install --only-binary=:all: --find-links vendor dist/java_string_eval-0.5.0-py3-none-any.whl
+uv pip install --only-binary=:all: --find-links vendor dist/source_string_eval-0.5.0-py3-none-any.whl
 ```
 
 ## 额外的原生语法库
