@@ -1,0 +1,78 @@
+id: label-java
+language: Java
+rule:
+  pattern: 'caption($TITLE)'
+message: 查看界面文案
+severity: info
+---
+id: label-javascript
+language: JavaScript
+rule:
+  pattern: 'caption($TITLE)'
+message: 查看界面文案
+severity: info
+---
+id: label-typescript
+language: TypeScript
+rule:
+  pattern: 'caption($TITLE)'
+message: 查看界面文案
+severity: info
+---
+id: label-tsx
+language: Tsx
+rule:
+  pattern: 'caption($TITLE)'
+message: 查看界面文案
+severity: info
+---
+id: label-python
+language: Python
+rule:
+  pattern: 'caption($TITLE)'
+message: 查看界面文案
+severity: info
+---
+id: label-go
+language: Go
+rule:
+  pattern: 'caption($TITLE)'
+message: 查看界面文案
+severity: info
+---
+id: label-c
+language: C
+rule:
+  pattern:
+    context: 'caption($TITLE);'
+    selector: call_expression
+message: 查看界面文案
+severity: info
+---
+id: label-cpp
+language: Cpp
+rule:
+  pattern: 'caption($TITLE)'
+message: 查看界面文案
+severity: info
+---
+id: label-rust
+language: Rust
+rule:
+  pattern: 'caption($TITLE)'
+message: 查看界面文案
+severity: info
+---
+id: label-arkts
+language: arkts
+rule:
+  pattern: 'Text($TITLE)'
+message: 查看界面文案
+severity: info
+---
+id: label-sql
+language: sql
+rule:
+  pattern: 'SELECT $TITLE AS title'
+message: 查看界面文案
+severity: info

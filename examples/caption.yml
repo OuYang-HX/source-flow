@@ -1,0 +1,6 @@
+id: ui-caption
+language: Java
+rule:
+  pattern: caption($TITLE)
+message: 查看标题文本
+severity: info

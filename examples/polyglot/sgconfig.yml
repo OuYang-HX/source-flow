@@ -1,0 +1,11 @@
+ruleDirs: [rules]
+customLanguages:
+  arkts:
+    libraryPath: ../../vendor/ast-grep/arkts.dylib
+    languageSymbol: tree_sitter_arkts
+    extensions: [ets]
+  sql:
+    libraryPath: ../../vendor/ast-grep/sql.dylib
+    languageSymbol: tree_sitter_sql
+    extensions: [sql]
+    expandoChar: _

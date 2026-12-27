@@ -1,0 +1,180 @@
+"""A snapshot of explicitly supplied UTF-8 files and byte-addressed queries."""
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from collections.abc import Iterable, Mapping
+from pathlib import PurePath
+
+from tree_sitter import Node, Parser
+
+from . import languages as registry
+from .java import Java
+from .model import Value, unknown
+
+_UNICODE_ESCAPE = re.compile(rb"\\u+[0-9a-fA-F]{4}")
+_STRINGS = {
+    "string_literal", "string", "template_string", "raw_string_literal",
+    "interpreted_string_literal", "concatenated_string", "literal",
+}
+_EXPRESSION_TYPES = _STRINGS | {
+    "identifier", "field_access", "method_invocation", "binary_expression",
+    "parenthesized_expression", "ternary_expression", "binary_operator",
+    "conditional_expression", "case", "if_expression", "call", "call_expression",
+    "invocation", "field", "member_expression", "attribute", "scoped_identifier",
+}
+
+
+class Evaluator:
+    """Parse each file once per snapshot. Optional overrides are keyed by filename."""
+
+    def __init__(self, sources: Mapping[str, str | bytes], *, languages: Mapping[str, str] | None = None):
+        self._data: dict[str, bytes] = {}
+        self._roots: dict[str, Node] = {}
+        self._languages: dict[str, str] = {}
+        self._errors: dict[str, str] = {}
+        overrides = dict(languages or {})
+        parsers = {}
+
+        def load(file: str, lang: str):
+            src = sources[file]
+            self._languages[file] = lang
+            try:
+                data = src.encode("utf-8") if isinstance(src, str) else src
+                if not isinstance(data, bytes):
+                    raise TypeError("source must be str or bytes")
+                data.decode("utf-8")
+            except UnicodeError:
+                self._errors[file] = "invalid UTF-8"
+                return
+            # Java rewrites Unicode escapes before tokenization, even inside comments.
+            if lang == "java" and _UNICODE_ESCAPE.search(data):
+                self._errors[file] = "unsupported Java Unicode escape"
+                return
+            if lang not in parsers:
+                try:
+                    parsers[lang] = Parser(registry.grammar(lang))
+                except (ImportError, ValueError) as exc:
+                    self._errors[file] = f"{lang} parser unavailable: {exc}"
+                    return
+            root = parsers[lang].parse(data).root_node
+            if root.has_error:
+                self._errors[file] = ("Java" if lang == "java" else lang) + " parse error"
+                return
+            self._roots[file] = root
+            self._data[file] = data
+
+        headers = []
+        for file in sources:
+            if file not in overrides and PurePath(file).suffix.lower() == ".h":
+                headers.append(file)
+                continue
+            try:
+                lang = registry.canonical(overrides[file]) if file in overrides else registry.detect(file)
+            except ValueError as exc:
+                self._errors[file] = str(exc)
+                continue
+            load(file, lang)
+        if headers:
+            ambiguous = registry.header_languages(self._roots, self._languages, headers, load)
+            for file in headers:
+                if file in ambiguous or file not in self._languages:
+                    self._data.pop(file, None)
+                    self._roots.pop(file, None)
+                    self._languages.pop(file, None)
+                    self._errors[file] = "ambiguous .h file: specify c or cpp"
+        # Keep the Java symbol table isolated from all other languages.
+        self._java = Java({f: root for f, root in self._roots.items() if self._languages[f] == "java"})
+        self._project = registry.Project(self._roots, self._languages)
+
+    def language_of(self, file: str) -> str | None:
+        return self._languages.get(file)
+
+    def at(self, file: str, start: int, end: int, *, text: str | None = None) -> Value:
+        """Evaluate an exact UTF-8 byte range [start, end)."""
+        return self.at_many(file, [(start, end, text)])[0]
+
+    def at_many(self, file: str, queries: Iterable[tuple[int, int, str | None]]) -> list[Value]:
+        """Group identical nodes and map the values back to the original record order."""
+        if file not in self._roots:
+            return [unknown(self._errors.get(file, "source not provided")) for _ in queries]
+        data, root, lang = self._data[file], self._roots[file], self._languages[file]
+        results = []
+        targets = defaultdict(list)
+        for i, (start, end, expected) in enumerate(queries):
+            if type(start) is not int or type(end) is not int or not 0 <= start < end <= len(data):
+                results.append(unknown("invalid byte range"))
+                continue
+            if expected is not None and (not isinstance(expected, str)
+                                         or data[start:end] != expected.encode("utf-8", "surrogatepass")):
+                results.append(unknown("expression text mismatch"))
+                continue
+            node = root.named_descendant_for_byte_range(start, end)
+            if node is None or (node.start_byte, node.end_byte) != (start, end):
+                results.append(unknown("not an exact expression range"))
+                continue
+            results.append(unknown("unresolved expression"))
+            targets[node].append(i)
+        if not targets:
+            return results
+
+        try:
+            if lang == "java":
+                answers = self._java.evaluate(file, list(targets))
+            else:
+                answers = self._project.evaluate(file, list(targets))
+        except RecursionError:
+            answers = {n: unknown("structure nesting limit exceeded") for n in targets}
+        for node, indices in targets.items():
+            if node in answers:
+                for i in indices:
+                    results[i] = answers[node]
+        return results
+
+    def at_position(self, file: str, line: int, column: int) -> Value:
+        """Select the innermost expression at one-based line and Unicode column."""
+        if file not in self._roots:
+            return unknown(self._errors.get(file, "source not provided"))
+        if min(line, column) < 1:
+            return unknown("invalid source position")
+        data = self._data[file]
+        start = 0
+        for _ in range(line - 1):
+            start = data.find(b"\n", start) + 1
+            if not start:
+                return unknown("line out of range")
+        end = data.find(b"\n", start)
+        row = data[start:None if end < 0 else end].decode().rstrip("\r")
+        if column > len(row):
+            return unknown("column out of range")
+        offset = start + len(row[:column - 1].encode())
+        n = self._roots[file].named_descendant_for_byte_range(offset, offset + 1)
+        while n is not None:
+            if n.type in _EXPRESSION_TYPES or n.type in {"property_identifier", "field_identifier"}:
+                p = n.parent
+                if self._languages[file] != "java":
+                    # A click on a callee or selected member refers to the full
+                    # call/field. A click on its argument stays on that argument.
+                    while p is not None and p.type in {
+                        "call", "call_expression", "member_expression", "attribute",
+                        "field", "scoped_identifier", "selector_expression", "object_reference",
+                        "invocation", "qualified_identifier",
+                    }:
+                        if (p.type in {"call", "call_expression"} and p.child_by_field_name("function") != n):
+                            break
+                        if p.type == "invocation" and n.type != "object_reference":
+                            break
+                        n, p = p, p.parent
+                    return self.at(file, n.start_byte, n.end_byte)
+                if (n.type == "identifier" and p and
+                        (p.child_by_field_name("field") == n or
+                         (p.type == "method_invocation" and p.child_by_field_name("name") == n))):
+                    n = p
+                return self.at(file, n.start_byte, n.end_byte)
+            if n.type not in {
+                "string_fragment", "escape_sequence", "string_content", "string_start", "string_end",
+                "interpreted_string_literal_content", "raw_string_literal_content", "op_other",
+            }:
+                break
+            n = n.parent
+        return unknown("no expression at position")

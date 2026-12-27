@@ -1,0 +1,208 @@
+# java-string-eval 0.3.0
+
+`jstring` 从 UTF-8 源码推断表达式的字符串值，给 ast-grep 的 JSON 记录补充固定值、有限候选或无法求值的原因。支持 Java、JavaScript、TypeScript、ArkTS、Python、Go、C、C++、Rust 和 SQLite 风格的 SQL。可以混合输入多种语言，也可通过 Python 的 `Evaluator` 接口按源码位置查询。
+
+工具只读取显式指定的文件，无需构建、导入或运行被分析项目，无需数据库、JDK 或 CodeGraph 服务。
+
+## 一分钟试用
+
+安装 Git 和 [uv](https://docs.astral.sh/uv/) 后，在终端执行以下命令。第一个查询会跨两个 Python 文件推断一次函数调用的返回值，无需安装 ast-grep 或 jq。
+
+```sh
+git clone https://github.com/OuYang-HX/java-string-eval.git
+cd java-string-eval
+uv sync --locked --python 3.12
+uv run --locked jstring at examples/linked/py/panel.py --line 5 --column 15 --with-source examples/linked/py/labels.py
+```
+
+预期输出如下。
+
+```json
+{"kind": "constant", "values": ["【今日简报】"], "reason": null}
+```
+
+Apple Silicon Mac 随仓库提供专用 ArkTS 解析包。其他平台首次安装可能需要 C 编译器构建该解析器，详情见 [解析器来源](vendor/README.md)。
+
+## 批量回放 ast-grep 记录
+
+```sh
+.venv/bin/jstring annotate --capture TITLE examples/polyglot/src/* \
+  < examples/polyglot/matches.ndjson | jq -c '[.language,.text,.stringValue]'
+```
+
+样例输入是已保存的 ast-grep 0.51.4 输出。去掉 `| jq ...` 即可得到完整 NDJSON，无需安装 jq 或 ast-grep。14 条界面文案记录包括 10 个固定值、2 组有限候选和 2 个未知。每一条都保留原始信息，追加 `stringValue`，不按求值结果自动丢弃记录。
+
+| 输入示例 | 结果 |
+|---|---|
+| ArkTS 的 `Text(section + "简报")` | `constant`，今日简报 |
+| ArkTS 的 `Text(this.subtitle)` | `unknown`，组件状态可能变化 |
+| Go 的 `title` 经 `if/else` 赋值 | `finite`，今日简报、今日详情 |
+| C 的 `const char *title = "今日" "简报"` | `constant`，今日简报 |
+| SQL 的 `'今日'` \|\| `'简报'` | `constant`，今日简报 |
+| SQL 的 `CASE WHEN compact THEN '小窗' ELSE '全屏' END` | `finite`，小窗、全屏 |
+| SQL 的 `display_name` 列 | `unknown`，未读取数据库中的行 |
+
+只查一个表达式可以直接用行列号。在前两行中，列号位于拼接运算符上。
+
+```sh
+.venv/bin/jstring at examples/polyglot/src/ui.ets --line 10 --column 20
+.venv/bin/jstring at examples/polyglot/src/ui.sql --line 1 --column 13
+.venv/bin/jstring at examples/polyglot/src/ui.go --line 10 --column 13
+.venv/bin/jstring at examples/polyglot/src/ui.c --line 5 --column 13
+```
+
+## 多文件示例
+
+0.3.0 可在一个批次内解析显式提供的常量定义和简单字符串包装函数。SQL 的列名解析限于当前查询。文件清单中需要同时包含调用方和相关声明，工具不会按源码中的路径读取其他文件。
+
+```sh
+.venv/bin/jstring annotate --capture TITLE examples/linked/*/* \
+  < examples/linked/matches.ndjson | jq -c '[.file,.text,.stringValue]'
+```
+
+例如 [Panel.ets](examples/linked/arkts/Panel.ets) 从 [labels.ets](examples/linked/arkts/labels.ets) 导入了常量和包装函数。`badge(prefix + '简报')` 得到 `【今日简报】`，`badge(this.suffix)` 使用可变状态，保留未知。也可单独查这个位置。
+
+```sh
+.venv/bin/jstring at examples/linked/arkts/Panel.ets --line 9 --column 14 \
+  --with-source examples/linked/arkts/labels.ets
+```
+
+同一批 [16 条记录](examples/linked/matches.ndjson) 用不同源码清单回放的结果如下。SQL 文件本身包含临时结果定义，所以两组中均可解析。
+
+| 显式输入 | 单一值 | 有限候选 | 未知 |
+|---|---:|---:|---:|
+| 仅命中所在的文件 | 1 | 1 | 14 |
+| 另提供对应的定义文件 | 9 | 2 | 5 |
+
+样例只验证语言适配能力。未求出的 5 处包括 3 个方法形参、1 个 ArkUI 状态和 1 个数据库列。求值不会把未知实参替换为上次调用的字符串。[测试](tests/test_linked_examples.py) 还验证了倒序输入和更新源码后重建快照。
+
+## 各语言支持范围
+
+| 语言或语法 | 已覆盖 | 主要边界 |
+|---|---|---|
+| Java | 赋值、分支、拼接、跨文件静态常量与简单静态方法 | 不做完整类型检查及动态派发 |
+| JavaScript / JSX、TypeScript / TSX | 局部变量、模板字符串、条件分支、相对路径 ES 模块的具名/默认/命名空间导入、导出常量和简单箭头函数 | 不加载包管理器、路径别名配置或动态模块，不展开复杂函数 |
+| ArkTS `.ets` | 专用语法，`@Component struct`、`build()`、ArkUI 组件内的表达式与相对路径导入 | 不假设 `@State` 运行时值固定 |
+| Go | `const`、`var`、`:=`、原始字符串、条件分支，同目录且同包的字符串常量和单返回函数 | 不加载外部包、构建标签和整个模块图 |
+| C | `const char *`、常量数组、相邻字面量、条件赋值、显式提供的本地头文件和简单字符串返回函数 | 不模拟通用指针别名或宏展开 |
+| C++ | `std::string`、简单 `auto` 与 `constexpr`、拼接、引号包含的本地头文件和简单包装 | 不实例化模板、不选择重载。传给函数后可能按引用变化 |
+| Python | 赋值、简单 f-string、分支、同目录和相对导入、`as`、唯一大写模块常量、简单单返回函数 | 不查询 sys.path，不导入模块。不推断复杂格式、动态模块或闭包 |
+| Rust | `let`、普通和原始字符串、简单 `if`、`mod`、`use` 和别名、公开字符串常量、简单函数 | 不展开宏，不解析 Cargo 依赖或通用引用语义 |
+| SQL | SQLite 风格 SELECT 列表、拼接、CASE、普通 WITH、单一来源的子查询、UNION / UNION ALL 候选、`coalesce`、`ifnull` 和字符串 `concat` | 不读取数据库，不推断真实表的列值、多表连接、递归查询或其他方言 |
+
+模块查找只使用提供的文件名和源码。ES 模块只接受相对路径，省略扩展名时要求候选唯一。Python 只在给定文件中按路径查找，不模拟安装顺序。C/C++ 支持相对路径的双引号包含、`#pragma once` 和最简单的整文件头保护，不展开系统头文件。SQL 假设使用 SQLite 内置函数语义，参见 [WITH](https://www.sqlite.org/lang_with.html) 和 [核心函数](https://www.sqlite.org/lang_corefunc.html)。
+
+假设输入是语义有效、编码一致、依赖关系明确的源码。重名、循环、缺文件和不支持的运行时行为可能导致未知。结果仅描述当前模型下的字符串值，不能证明外部可控性，也不能代表调用是否安全。
+
+- `at` 和 `annotate` 默认按扩展名分发。`.h` 由本批次中引用它的 C 或 C++ 文件确定语法，支持多层包含。两种语言同时引用或没有引用时保留未知，可通过 `--lang c` 或 `--lang cpp` 明确指定。无后缀的名称沿用 0.1.0 的 Java 默认值。
+- `--lang` 在 `at` 中仅覆盖主文件，在 `annotate` 中覆盖所有显式文件。混合批次通常不需要此参数。命中记录的 `language` 若与选定的解析器不符，结果为 `unknown`。
+- Python 中可以用 `Evaluator(sources, languages={"title.h": "cpp"})` 逐文件覆盖。文件和捕获坐标均使用同一版本的 UTF-8 源码。示例见 [test_polyglot.py](tests/test_polyglot.py)。
+
+## 用 ast-grep 重新生成混合样例
+
+这一步可选。下方命令只针对本包内的样例和语法库。示例 [sgconfig.yml](examples/polyglot/sgconfig.yml) 为 ArkTS、SQL 配置了两份额外的本机语法库，其他语言使用 ast-grep 内置语法。附带的原生库适用 Apple Silicon macOS。仅在已核对配置与本机库来源时为本次命令开启 `--custom-languages allow`，不改变任何项目的持久信任配置。
+
+```sh
+ast-grep --custom-languages allow scan --config examples/polyglot/sgconfig.yml \
+  --json=stream examples/polyglot/src |
+  .venv/bin/jstring annotate --capture TITLE examples/polyglot/src/*
+```
+
+[示例规则](examples/polyglot/rules/labels.yml) 的 C 模式提供了完整语句上下文，再用 `call_expression` 选择调用节点。各语言的规则共用捕获名 `TITLE`，也可以通过下文的 `--bindings` 配置分别指定。
+
+多文件样例沿用同一套规则。将上面命令中第一行输入目录改成 `examples/linked`，将求值器文件清单改为 `examples/linked/*/*` 即可重建匹配结果，输出顺序取决于 ast-grep。
+
+## Java 示例与原有规则
+
+```sh
+.venv/bin/jstring annotate examples/src/demo/Panel.java examples/src/text/Titles.java \
+  --bindings examples/bindings.json < examples/matches.ndjson
+```
+
+示例已附带 ast-grep 的输出。命令逐行输出完整 JSON，保留每条原始记录的字段和顺序，追加 `stringValue`。可在命令末尾接 `| jq -c '.stringValue'` 只看结果。
+
+| Panel.java 中的表达式 | kind | 值或原因 |
+|---|---|---|
+| `label` 第一次使用 | constant | 收件箱 |
+| `Titles.brackets(label)` | constant | 【收件箱】 |
+| `Titles.brackets(name)` | unknown | 方法形参 `name` 的值未知 |
+| `headline` | constant | 【今日简报】 |
+| `label` 在条件赋值后 | finite | 小窗、全屏 |
+| `last` | constant | 退出。赋值覆盖了此前的未知值 |
+| `Titles.REGION` | unknown | 字段由运行时调用 `getProperty()` 初始化 |
+
+同一变量在不同位置可有不同结果。同一包装方法的不同实参也分别计算。`finite` 是候选上界，分支条件可能影响选择，组合后的候选未必都可达。`unknown` 表示证据不足。三类结果只描述字符串的值，不判定具体使用场景是否安全，也不判定外部可控性。工具不会删除命中。
+
+## 接入现有规则
+
+例如 [caption.yml](examples/caption.yml) 已捕获 `caption($TITLE)` 中的 `TITLE`，可直接用 `--capture TITLE`。以下命令需要可执行的 `ast-grep`，随包的示例用 0.51.4 生成。
+
+```sh
+ast-grep scan -r examples/caption.yml --json=stream examples/src |
+  .venv/bin/jstring annotate --capture TITLE \
+    examples/src/demo/Panel.java examples/src/text/Titles.java
+```
+
+各条规则使用不同捕获名时，用 `--bindings bindings.json` 代替 `--capture TITLE`。映射的键是 `ruleId`，值是一个 `metaVariables.single` 捕获名。示例配置如下。
+
+```json
+{
+  "ui-caption": "TITLE",
+  "ui-tab": "TEXT"
+}
+```
+
+- stdin 接受 NDJSON 或 JSON 数组。输出统一为 NDJSON。NDJSON 每 1,024 条成批处理，数组会整体载入。每条只求一个捕获表达式。
+- 文件名以运行目录为基准。请在同一目录使用同一版源码。只有参数中列出的文件会被读取，记录里的路径不会触发文件读取。跨文件的定义需要把对应源码列出来。
+- 同时校验命中和捕获的 `range.byteOffset` 及原文。范围错误、缺少定义、规则未映射、缺少单个捕获均保留记录并给出 `unknown` 原因。该校验无法发现命中范围以外的等长改动，改过源码后应重新生成记录。
+- 指定的文件无法读取、JSON 格式错误或已有 `stringValue` 字段会以非零状态退出。较早的批次可能已经输出。不要对输入文件原地重定向。
+
+## Java 单一位置示例
+
+```sh
+.venv/bin/jstring at examples/src/demo/Panel.java --line 17 --column 17 \
+  --with-source examples/src/text/Titles.java
+```
+
+```json
+{"kind": "constant", "values": ["【今日简报】"], "reason": null}
+```
+
+行和列从 1 开始，按 Unicode 码点定位最内层表达式。需要精确指定整个拼接式时，使用 `--start N --end M` 代替行列，区间为从 0 开始的 UTF-8 字节范围 `[N,M)`。前者便于手工验证，后者适合程序调用。
+
+## Python 接口
+
+```python
+from jstring import Evaluator
+
+src = 'class Tab { String title() { String t = "书"; t += "签"; return t; } }'.encode()
+start = src.index(b"return t") + len(b"return ")
+ev = Evaluator({"Tab.java": src})
+value = ev.at("Tab.java", start, start + 1, text="t")
+assert value.values == ("书签",)
+print(value.to_dict())
+```
+
+批量使用 `ev.at_many(file, [(start, end, text), ...])`。预期原文可填 `None`。复用同一个 `Evaluator` 时，每份输入只解析一次。源码变化后新建实例。每个实例仅供串行调用。
+
+非 Java 适配器会在第一次查询对应语言时建立索引。[snapshot.py](jstring/snapshot.py) 按声明和实参组合缓存已知值，每个缓存最多 1,024 项，定义嵌套深度最多 40 层，单次顶层解析最多 4,096 次定义查找。每个快照独立。只想替换依赖文件时也要重建快照。
+
+## 实现与 Java 细节
+
+1. [engine.py](jstring/engine.py) 通过 [languages.py](jstring/languages.py) 加载对应语法和适配器，解析指定文件并定位、去重查询节点。Java 的方法分组由 [java.py](jstring/java.py) 实现。独立命令和 ast-grep 通过 JSON 交换位置，命中文件会在本工具中再解析一次。
+2. [flow.py](jstring/flow.py) 在同一批次内按方法顺序遍历一次，跟踪局部声明、作用域、复制、`=`、字符串 `+=`、`if/else` 和提前返回。未知分支合并时保留未知。循环、`try` 等可能写入的变量会失去原有的确定值。
+3. [symbols.py](jstring/symbols.py) 为顶层类与接口建立轻量索引。支持同包、明确导入、明确静态导入及可唯一定位的全限定名。仅传播简单 `static final String` 常量。字段初始化中的方法调用和条件表达式保守返回未知，避免依赖类初始化顺序。
+4. [expressions.py](jstring/expressions.py) 计算普通字符串字面量、括号、字符串 `+`、`concat`、三元式及可唯一解析的静态包装方法。包装方法要求单条 `return`、参数和返回值均为 String、无重载和泛型。最多缓存 1,024 个已知结果，键包含声明和本次实参。
+5. [model.py](jstring/model.py) 每个结果最多保留 8 个候选，每个值最多 4,096 个码点。表达式递归深度限制为 48，每次顶层求值最多访问 4,096 个表达式节点。超过上限或遇到循环引用时返回未知，不截断后冒充完整结果。
+
+仅适用于语法和类型有效、文件集一致的 Java 源码。没有完整类型检查或类加载模型。未覆盖动态派发、通用调用者追溯、可变对象、StringBuilder、复杂控制流和跨进程缓存。语法错误、非法 UTF-8 或含 Java Unicode 转义序列的文件整体返回未知。解析时不执行 Java。若有 CodeGraph 索引，可以用现有索引选择相关源码，求值器本身不依赖该索引。
+
+## 验证
+
+```sh
+.venv/bin/python -m unittest -q
+.venv/bin/python bench.py
+.venv/bin/python bench.py --linked
+```
+
+测试使用构造的界面文字样例。[bench.py](bench.py) 默认生成 200 个 Java 小类和 1 个公共类，检查 2,000 个表达式。`--linked` 将多文件示例复制到 50 个独立的内存目录，测量 900 份小文件、800 个表达式。预热 1 次后取 7 次的中位数，计时范围覆盖内存中的解析、建索引和求值，不含文件读取、进程启动、ast-grep 或 JSON 处理。实际项目需要用自身的文件大小和命中分布单独测量。

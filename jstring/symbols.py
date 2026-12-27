@@ -1,0 +1,254 @@
+"""Conservative lookup in a supplied set of top-level Java declarations.
+
+The caller resolves locals before bare fields, then evaluates any initializer
+or return expression in the *declaring* owner. No Java code is executed.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+from dataclasses import dataclass, field
+
+from tree_sitter import Node
+
+from .model import children, text
+
+_TYPES = {"class_declaration", "interface_declaration"}
+_DECLARATIONS = _TYPES | {"record_declaration", "enum_declaration", "annotation_type_declaration"}
+
+
+@dataclass(frozen=True, slots=True)
+class Owner:
+    qualified_name: str
+    node: Node
+    # Name resolution depends on the referencing member, even within one type.
+    _member: Node | None = field(default=None, compare=False, repr=False)
+
+    @property
+    def in_field(self) -> bool:
+        return self._member is not None and self._member.type in {"field_declaration", "constant_declaration"}
+
+
+def _name(node: Node) -> str:
+    return text(node.child_by_field_name("name"))
+
+
+def _path(node: Node) -> str:
+    """Read a package or import name, ignoring whitespace and comments."""
+    part = next(c for c in children(node) if c.type in ("identifier", "scoped_identifier"))
+    names = []
+    while part.type == "scoped_identifier":
+        names.append(_name(part))
+        part = part.child_by_field_name("scope")
+    return ".".join([text(part), *reversed(names)])
+
+
+def _modifiers(node: Node) -> set[str]:
+    return {token.type for c in children(node) if c.type == "modifiers" for token in c.children}
+
+
+def _bindings(member: Node) -> tuple[set[str], set[str]]:
+    """Overapproximate bindings within a member to reject object receivers."""
+    names, patterns = set(), set()
+    stack = [member]
+    while stack:
+        node = stack.pop()
+        if node.type in _DECLARATIONS or node.type in {
+            "variable_declarator", "formal_parameter", "catch_formal_parameter",
+            "resource", "enhanced_for_statement",
+        }:
+            if name := node.child_by_field_name("name"):
+                names.add(text(name))
+        elif node.type in {"inferred_parameters", "lambda_expression", "type_parameter"}:
+            names.update(text(c) for c in children(node) if c.type in {"identifier", "type_identifier"})
+        elif node.type == "instanceof_expression":
+            if name := node.child_by_field_name("name"):
+                patterns.add(text(name))
+        elif node.type in {"type_pattern", "record_pattern_component"}:
+            patterns.update(text(c) for c in children(node) if c.type == "identifier")
+        stack.extend(children(node))
+    return names | patterns, patterns
+
+
+class Symbols:
+    def __init__(self, roots: dict[str, Node]):
+        self._roots = roots
+        self._types = defaultdict(list)
+        self._paths = {}
+        self._inherited = set()
+        self._imports = defaultdict(set)
+        self._static = defaultdict(set)
+        self._fields = defaultdict(list)
+        self._methods = defaultdict(list)
+        self._nested = set()
+        self._locals = {}
+        for root in roots.values():
+            if root.has_error:
+                continue
+            package = ""
+            for decl in children(root):
+                if decl.type == "package_declaration":
+                    package = _path(decl) + "."
+                elif decl.type == "import_declaration":
+                    self._index_import(root, decl)
+                elif decl.type in _DECLARATIONS:
+                    path = package + _name(decl)
+                    self._types[path].append(decl)
+                    self._paths[decl] = path
+                    if decl.type in _TYPES:
+                        self._index_members(decl)
+
+    def _index_import(self, root: Node, decl: Node) -> None:
+        path = _path(decl)
+        base, _, name = path.rpartition(".")
+        wildcard = any(c.type == "asterisk" for c in children(decl))
+        if any(c.type == "static" for c in decl.children):
+            self._static[root, "*" if wildcard else name].add(path if wildcard else base)
+        elif not wildcard:
+            self._imports[root, name].add(path)
+        else:
+            self._imports[root, "*"].add(path)
+
+    def _index_members(self, decl: Node) -> None:
+        if any(c.type in {"superclass", "super_interfaces", "extends_interfaces"} for c in children(decl)):
+            self._inherited.add(decl)
+        if params := decl.child_by_field_name("type_parameters"):
+            self._nested.update((decl, name) for name in _bindings(params)[0])
+        for member in children(decl.child_by_field_name("body")):
+            if member.type in {"field_declaration", "constant_declaration"}:
+                for var in member.children_by_field_name("declarator"):
+                    self._fields[decl, _name(var)].append(var)
+            elif member.type == "method_declaration":
+                self._methods[decl, _name(member)].append(member)
+            elif member.type in _DECLARATIONS:
+                self._nested.add((decl, _name(member)))
+
+    def _member_bindings(self, owner: Owner) -> tuple[set[str], set[str]]:
+        member = owner._member
+        if member is None:
+            return set(), set()
+        if member not in self._locals:
+            self._locals[member] = _bindings(member)
+        return self._locals[member]
+
+    def owner(self, file: str, target: Node) -> Owner | str:
+        root = self._roots.get(file)
+        member = None
+        node = target
+        while node is not None:
+            if node.type in _DECLARATIONS:
+                if node.type not in _TYPES or node.parent != root or node not in self._paths:
+                    break
+                path = self._paths[node]
+                if len(self._types[path]) != 1:
+                    return "ambiguous declaring type"
+                return Owner(path, node, member)
+            if node.type in {"class_body", "interface_body"}:
+                if node.parent.type not in _TYPES:
+                    break
+            elif node.parent and node.parent.type in {"class_body", "interface_body"}:
+                member = node
+            node = node.parent
+        return "unsupported enclosing type"
+
+    def _candidates(self, owner: Owner, name: str) -> set[str]:
+        matches = self._imports.get((owner.node.parent, name), set())
+        local = owner.qualified_name.rpartition(".")[0]
+        path = f"{local}.{name}" if local else name
+        return matches | {path} if path in self._types else matches
+
+    def _resolve(self, owner: Owner, qualifier: str | None, name: str) -> Owner | str:
+        node, root = owner.node, owner.node.parent
+        if node in self._inherited:
+            return "unsupported inheritance"
+        if (root, "*") in self._static:
+            return "unsupported static wildcard import"
+        if qualifier is None:
+            imported = self._static.get((root, name))
+            if not imported:
+                return owner
+            if len(imported) != 1 or (node, name) in self._fields or (node, name) in self._methods:
+                return "ambiguous static import"
+            path = next(iter(imported))
+        else:
+            first, dot, _ = qualifier.partition(".")
+            if not all(part.replace("$", "_").isidentifier() for part in qualifier.split(".")):
+                return "unsupported receiver"
+            if (first in self._member_bindings(owner)[0] or (node, first) in self._fields
+                    or (node, first) in self._nested or (root, first) in self._static):
+                return "shadowed or ambiguous receiver"
+            candidates = self._candidates(owner, first)
+            if dot:
+                if candidates or (root, "*") in self._imports:
+                    return "ambiguous package name"
+                path = qualifier
+            elif len(candidates) == 1:
+                path = next(iter(candidates))
+            else:
+                return "unresolved or ambiguous type"
+        prefix = path.rpartition(".")[0]
+        while prefix:
+            if prefix in self._types:
+                return "ambiguous package name"
+            prefix = prefix.rpartition(".")[0]
+        matches = self._types.get(path, ())
+        if len(matches) != 1 or matches[0].type not in _TYPES:
+            return "unresolved or ambiguous type"
+        if matches[0] in self._inherited:
+            return "unsupported inheritance"
+        return Owner(path, matches[0])
+
+    def _string(self, owner: Owner, declaration: Node) -> bool:
+        kind = text(declaration.child_by_field_name("type"))
+        if declaration.child_by_field_name("dimensions"):
+            return False
+        if kind == "java.lang.String":
+            return not self._candidates(owner, "java") and (owner.node, "java") not in self._nested
+        return (kind == "String" and self._candidates(owner, "String") <= {"java.lang.String"}
+                and (owner.node, "String") not in self._nested
+                and (owner.node.parent, "String") not in self._static)
+
+    def field(self, owner: Owner, qualifier: str | None, name: str) -> tuple[Owner, Node] | str:
+        target = self._resolve(owner, qualifier, name)
+        if isinstance(target, str):
+            return target
+        # Pattern bindings can also occur inside a field initializer or a
+        # single return expression, outside the caller's local flow analysis.
+        if qualifier is None and name in self._member_bindings(owner)[1]:
+            return "field shadowed by pattern"
+        fields = self._fields.get((target.node, name), ())
+        if len(fields) != 1:
+            return "unresolved or ambiguous field"
+        var = fields[0]
+        decl = var.parent
+        if decl.type != "constant_declaration" and not {"static", "final"} <= _modifiers(decl):
+            return "field is not static final"
+        value = var.child_by_field_name("value")
+        if not self._string(target, decl) or var.child_by_field_name("dimensions") or value is None:
+            return "expected initialized String field"
+        return Owner(target.qualified_name, target.node, decl), value
+
+    def method(
+        self, owner: Owner, qualifier: str | None, name: str, arity: int
+    ) -> tuple[Owner, tuple[str, ...], Node] | str:
+        target = self._resolve(owner, qualifier, name)
+        if isinstance(target, str):
+            return target
+        methods = self._methods.get((target.node, name), ())
+        if len(methods) != 1:
+            return "unresolved or overloaded method"
+        method = methods[0]
+        if "static" not in _modifiers(method) or method.child_by_field_name("type_parameters"):
+            return "expected non-generic static method"
+        params = children(method.child_by_field_name("parameters"))
+        if len(params) != arity or not self._string(target, method) or any(
+            p.type != "formal_parameter" or not self._string(target, p) for p in params
+        ):
+            return "unsupported String signature"
+        body = method.child_by_field_name("body")
+        statements = children(body) if body else []
+        if len(statements) != 1 or statements[0].type != "return_statement":
+            return "expected a single return statement"
+        values = children(statements[0])
+        if len(values) != 1:
+            return "expected return expression"
+        return Owner(target.qualified_name, target.node, method), tuple(map(_name, params)), values[0]
