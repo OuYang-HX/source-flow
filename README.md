@@ -1,4 +1,6 @@
-# java-string-eval 0.3.0
+# java-string-eval 0.4.0
+
+[![Tests](https://github.com/OuYang-HX/java-string-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/java-string-eval/actions/workflows/tests.yml)
 
 `jstring` 从 UTF-8 源码推断表达式的字符串值，给 ast-grep 的 JSON 记录补充固定值、有限候选或无法求值的原因。支持 Java、JavaScript、TypeScript、ArkTS、Python、Go、C、C++、Rust 和 SQLite 风格的 SQL。可以混合输入多种语言，也可通过 Python 的 `Evaluator` 接口按源码位置查询。
 
@@ -53,7 +55,7 @@ Apple Silicon Mac 随仓库提供专用 ArkTS 解析包。其他平台首次安�
 
 ## 多文件示例
 
-0.3.0 可在一个批次内解析显式提供的常量定义和简单字符串包装函数。SQL 的列名解析限于当前查询。文件清单中需要同时包含调用方和相关声明，工具不会按源码中的路径读取其他文件。
+可在一个批次内解析显式提供的常量定义和简单字符串包装函数。SQL 的列名解析限于当前查询。文件清单中需要同时包含调用方和相关声明，工具不会按源码中的路径读取其他文件。
 
 ```sh
 .venv/bin/jstring annotate --capture TITLE examples/linked/*/* \
@@ -80,7 +82,7 @@ Apple Silicon Mac 随仓库提供专用 ArkTS 解析包。其他平台首次安�
 
 | 语言或语法 | 已覆盖 | 主要边界 |
 |---|---|---|
-| Java | 赋值、分支、拼接、跨文件静态常量与简单静态方法 | 不做完整类型检查及动态派发 |
+| Java | 赋值、分支、拼接、内联 `StringBuilder`、跨文件静态常量与简单静态方法 | 不做完整类型检查及动态派发 |
 | JavaScript / JSX、TypeScript / TSX | 局部变量、模板字符串、条件分支、相对路径 ES 模块的具名/默认/命名空间导入、导出常量和简单箭头函数 | 不加载包管理器、路径别名配置或动态模块，不展开复杂函数 |
 | ArkTS `.ets` | 专用语法，`@Component struct`、`build()`、ArkUI 组件内的表达式与相对路径导入 | 不假设 `@State` 运行时值固定 |
 | Go | `const`、`var`、`:=`、原始字符串、条件分支，同目录且同包的字符串常量和单返回函数 | 不加载外部包、构建标签和整个模块图 |
@@ -170,6 +172,26 @@ ast-grep scan -r examples/caption.yml --json=stream examples/src |
 
 行和列从 1 开始，按 Unicode 码点定位最内层表达式。需要精确指定整个拼接式时，使用 `--start N --end M` 代替行列，区间为从 0 开始的 UTF-8 字节范围 `[N,M)`。前者便于手工验证，后者适合程序调用。
 
+## 查看求值依据
+
+`at` 和 `annotate` 都可加 `--explain`。默认输出保持不变。先从 Java 示例看一条跨文件结果。
+
+```sh
+uv run --locked jstring at examples/src/demo/Panel.java --line 17 --column 17 \
+  --with-source examples/src/text/Titles.java --explain
+```
+
+结果仍是 `【今日简报】`。`explanation.steps` 会指向 [Titles.java](examples/src/text/Titles.java) 第 4、5 行的常量和第 9 行的返回表达式，以及 [Panel.java](examples/src/demo/Panel.java) 第 15 至 17 行的声明、调用和读取。批量模式的步骤位于每条记录的 `stringValue.explanation.steps`。
+
+```sh
+uv run --locked jstring annotate --explain --capture TITLE examples/linked/*/* \
+  < examples/linked/matches.ndjson
+```
+
+- `op` 是操作，`kind` 是该步的求值结果类别。步骤按结果依赖关系组织，不代表运行时执行顺序。对应语法节点的步骤有 `file`、从 1 开始的 `line` 和 UTF-8 字节区间 `byteOffset`。拼接和分支合并等内部操作可没有独立位置。
+- 步骤不附加源码片段或中间字符串。命令行使用相对路径，当前目录外的文件显示为 `@序号/文件名`。原始 ast-grep 记录及最终候选值仍会保留。
+- 最多保留最后 64 步。更长的记录会标记 `truncated: true`。无法定位表达式时步骤可以为空，原因见 `reason`。
+
 ## Python 接口
 
 ```python
@@ -183,6 +205,8 @@ assert value.values == ("书签",)
 print(value.to_dict())
 ```
 
+用 `Evaluator({"Tab.java": src}, explain=True)` 开启解释，调用 `value.to_dict()` 读取。文件名沿用传入的键。
+
 批量使用 `ev.at_many(file, [(start, end, text), ...])`。预期原文可填 `None`。复用同一个 `Evaluator` 时，每份输入只解析一次。源码变化后新建实例。每个实例仅供串行调用。
 
 非 Java 适配器会在第一次查询对应语言时建立索引。[snapshot.py](jstring/snapshot.py) 按声明和实参组合缓存已知值，每个缓存最多 1,024 项，定义嵌套深度最多 40 层，单次顶层解析最多 4,096 次定义查找。每个快照独立。只想替换依赖文件时也要重建快照。
@@ -195,14 +219,19 @@ print(value.to_dict())
 4. [expressions.py](jstring/expressions.py) 计算普通字符串字面量、括号、字符串 `+`、`concat`、三元式及可唯一解析的静态包装方法。包装方法要求单条 `return`、参数和返回值均为 String、无重载和泛型。最多缓存 1,024 个已知结果，键包含声明和本次实参。
 5. [model.py](jstring/model.py) 每个结果最多保留 8 个候选，每个值最多 4,096 个码点。表达式递归深度限制为 48，每次顶层求值最多访问 4,096 个表达式节点。超过上限或遇到循环引用时返回未知，不截断后冒充完整结果。
 
-仅适用于语法和类型有效、文件集一致的 Java 源码。没有完整类型检查或类加载模型。未覆盖动态派发、通用调用者追溯、可变对象、StringBuilder、复杂控制流和跨进程缓存。语法错误、非法 UTF-8 或含 Java Unicode 转义序列的文件整体返回未知。解析时不执行 Java。若有 CodeGraph 索引，可以用现有索引选择相关源码，求值器本身不依赖该索引。
+支持直接写在同一表达式中的 `new StringBuilder("今日").append("简报").toString()`。构造器可为空或传入已知字符串，追加操作只支持单个已知字符串参数。无法确定类型、存在别名或跨语句修改时保留未知。见 [Java 测试](tests/test_java_text.py)。
+
+仅适用于语法和类型有效、文件集一致的 Java 源码。没有完整类型检查或类加载模型。未覆盖动态派发、通用调用者追溯、通用可变对象、复杂控制流和跨进程缓存。语法错误、非法 UTF-8 或含 Java Unicode 转义序列的文件整体返回未知。解析时不执行 Java。若有 CodeGraph 索引，可以用现有索引选择相关源码，求值器本身不依赖该索引。
 
 ## 验证
 
 ```sh
-.venv/bin/python -m unittest -q
+uv run --locked python -B -m unittest discover -s tests -v
+uv run --locked python evaluate.py
 .venv/bin/python bench.py
 .venv/bin/python bench.py --linked
 ```
 
-测试使用构造的界面文字样例。[bench.py](bench.py) 默认生成 200 个 Java 小类和 1 个公共类，检查 2,000 个表达式。`--linked` 将多文件示例复制到 50 个独立的内存目录，测量 900 份小文件、800 个表达式。预热 1 次后取 7 次的中位数，计时范围覆盖内存中的解析、建索引和求值，不含文件读取、进程启动、ast-grep 或 JSON 处理。实际项目需要用自身的文件大小和命中分布单独测量。
+[自动测试](.github/workflows/tests.yml) 在推送到 `main` 或向其提交拉取请求时运行，覆盖 Linux、macOS 和 Windows 上的 Python 3.12。[评测脚本](evaluate.py) 将三组界面文案与 [37 条独立标注](evaluation/manifest.json) 对照，预期为 23 个单一值、5 组有限候选和 9 个未知。报告单独统计错误单一值、遗漏和额外记录。通过这些样例无法推算真实项目的误报率。见 [评测说明及自定义样例](evaluation/README.md)。
+
+[bench.py](bench.py) 默认生成 200 个 Java 小类和 1 个公共类，检查 2,000 个表达式。`--linked` 将多文件示例复制到 50 个独立的内存目录，测量 900 份小文件、800 个表达式。预热 1 次后取 7 次的中位数，计时范围覆盖内存中的解析、建索引和求值，不含文件读取、进程启动、ast-grep 或 JSON 处理。实际项目需要用自身的文件大小和命中分布单独测量。

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from .model import MAX_LENGTH, Value, children, concat, join, literal, text, unknown
+from .model import MAX_LENGTH, Value, cache_arg, children, concat, join, literal, step, text, traced, unknown
 from .symbols import Owner, Symbols
 
 _ESCAPES = {
@@ -74,18 +74,51 @@ class Expressions:
         if expr in self._active:
             return unknown("cyclic definition")
         # Index a call result by the declaration AND the full argument values.
-        key = (expr, tuple(env.items()))
+        key = (expr, tuple((name, cache_arg(value)) for name, value in env.items()))
         if key in self._cache:
             return self._cache[key]
         self._active.add(expr)
         try:
             value = self.calculate(owner, expr, env, depth + 1)
+            value = step("field" if owner.in_field else "return", expr.parent, value)
         finally:
             self._active.remove(expr)
         if len(self._cache) < _MAX_CACHE_SIZE and not value.reason:
             self._cache[key] = value
         return value
 
+    def _builder(self, owner: Owner, node: Node, env: dict[str, Value], depth: int) -> Value:
+        """Interpret an unaliased builder solely as the receiver of toString()."""
+        self._remaining -= 1
+        if self._remaining < 0 or depth >= _MAX_DEPTH:
+            return unknown("builder expression limit exceeded")
+        if node.type == "parenthesized_expression":
+            return self._builder(owner, children(node)[0], env, depth + 1)
+        field = node.child_by_field_name
+        if node.type == "object_creation_expression":
+            typ = field("type")
+            arguments = field("arguments")
+            # Qualified inner-class creation and anonymous classes add children.
+            if (children(node) != [typ, arguments] or not self.symbols.is_jdk_builder(owner, text(typ))):
+                return unknown("unresolved StringBuilder type")
+            args = children(arguments)
+            if len(args) > 1:
+                return unknown("unsupported StringBuilder constructor")
+            seed = self.calculate(owner, args[0], env, depth + 1) if args else literal("")
+            return step("call", node, seed)
+        if (node.type != "method_invocation" or field("type_arguments")
+                or text(field("name")) != "append" or not field("object")):
+            return unknown("expected an inline StringBuilder chain")
+        args = children(field("arguments"))
+        if len(args) != 1:
+            return unknown("unsupported append arguments")
+        prefix = self._builder(owner, field("object"), env, depth + 1)
+        if prefix.reason:
+            return prefix
+        suffix = self.calculate(owner, args[0], env, depth + 1)
+        return step("call", node, concat(prefix, suffix))
+
+    @traced(2)
     def calculate(self, owner: Owner, node: Node, env: dict[str, Value], depth: int = 0) -> Value:
         if depth == 0:
             self._remaining = _MAX_WORK
@@ -138,6 +171,8 @@ class Expressions:
             args = children(field("arguments"))
             if field("type_arguments"):
                 return unknown("explicit type arguments")
+            if receiver and name == "toString" and not args:
+                return self._builder(owner, receiver, env, depth + 1)
             if receiver and name == "concat" and len(args) == 1:
                 # Only apply String.concat to an already proven string value.
                 obj = sub(receiver)

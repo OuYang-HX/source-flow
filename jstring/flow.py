@@ -6,7 +6,7 @@ from collections.abc import Callable, Sequence
 
 from tree_sitter import Node
 
-from .model import Value, children, concat, join, text, unknown
+from .model import Value, children, concat, join, step, text, unknown
 
 Env = dict[str, Value]
 Evaluate = Callable[[Node, Env], Value]
@@ -32,7 +32,7 @@ def _effects(node: Node, env: Env) -> bool:
             left = part.child_by_field_name("left") or children(part)[0]
             left = _unwrap(left)
             if left.type == "identifier" and (name := text(left)) in env:
-                env[name] = unknown("unsupported write: " + name)
+                env[name] = step("assign", part, unknown("unsupported write: " + name))
             unsupported = True
         elif part.type == "switch_expression":
             unsupported = True
@@ -103,6 +103,7 @@ class _Flow:
                     result = self.expression(value, env, bind=supported)
                     if result is not None:
                         env[name] = result
+                env[name] = step("declare", decl, env[name])
 
         for name, (old, writable) in saved.items():
             if old is None:
@@ -139,7 +140,7 @@ class _Flow:
                 if op == "+=" and before is not None and value is not None:
                     value = concat(before, value)
                 if name in env:
-                    env[name] = value or unknown("unsupported assignment: " + name)
+                    env[name] = step("assign", expr, value or unknown("unsupported assignment: " + name))
                 return True
             self.expression(expr, env)
         elif stmt.type == "explicit_constructor_invocation":
@@ -193,7 +194,7 @@ def evaluate_locals(method: Node, targets: Sequence[Node], evaluate: Evaluate) -
         if name_node is None:
             continue
         name = text(name_node)
-        env[name] = unknown("parameter: " + name)
+        env[name] = step("declare", param, unknown("parameter: " + name))
         typ = param.child_by_field_name("type")
         if (typ and text(typ) in ("String", "java.lang.String")
                 and not param.child_by_field_name("dimensions")):

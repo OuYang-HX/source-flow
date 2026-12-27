@@ -197,6 +197,24 @@ class Symbols:
             return "unsupported inheritance"
         return Owner(path, matches[0])
 
+    def is_jdk_builder(self, owner: Owner, spelling: str) -> bool:
+        """Recognize only unambiguous uses of the standard builder type."""
+        node, root = owner.node, owner.node.parent
+        if spelling not in {"StringBuilder", "java.lang.StringBuilder"}:
+            return False
+        first = spelling.partition(".")[0]
+        if (node in self._inherited or (node, first) in self._nested
+                or first in self._member_bindings(owner)[0]
+                or (root, first) in self._static or (root, "*") in self._static
+                or self._imports.get((root, "*"), set()) - {"java.lang"}):
+            return False
+        if "java.lang.StringBuilder" in self._types:
+            return False
+        candidates = self._candidates(owner, first)
+        if first == "java":
+            return not candidates and "java" not in self._types and "java.lang" not in self._types
+        return candidates <= {"java.lang.StringBuilder"}
+
     def _string(self, owner: Owner, declaration: Node) -> bool:
         kind = text(declaration.child_by_field_name("type"))
         if declaration.child_by_field_name("dimensions"):

@@ -48,7 +48,11 @@ class Memo:
         self._active: set[Hashable] = set()
         self._work = 0
 
-    def resolve(self, key: Hashable, compute: Callable[[], Value]) -> Value:
+    def resolve(self, key: Hashable, compute: Callable[[], Value], *,
+                cache_key: Hashable | None = None) -> Value:
+        # Recursion depends on semantic values, but cached explanations must
+        # also distinguish two call sites passing equal values.
+        stored = key if cache_key is None else cache_key
         if not self._active:
             self._work = 0
         self._work += 1
@@ -56,8 +60,8 @@ class Memo:
             return unknown("definition work limit exceeded")
         if key in self._active:
             return unknown("cyclic definition")
-        if key in self._values:
-            return self._values[key]
+        if stored in self._values:
+            return self._values[stored]
         if len(self._active) >= 40:
             return unknown("definition depth limit exceeded")
         self._active.add(key)
@@ -66,5 +70,5 @@ class Memo:
         finally:
             self._active.remove(key)
         if value.reason is None and len(self._values) < 1024:
-            self._values[key] = value
+            self._values[stored] = value
         return value

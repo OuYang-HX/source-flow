@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
-from .model import MAX_LENGTH, Value, children, concat, join, literal, text, unknown
+from .model import MAX_LENGTH, Value, cache_arg, children, concat, join, literal, step, text, traced, unknown
 from .python_links import Links, name as _name
 
 Env = dict[str, Value]
@@ -75,7 +75,8 @@ class _Context:
             return _MISSING
         file, decl = target
         key = (file, decl, args)
-        return self.index.memo.resolve(key, lambda: self.expand(file, decl, args))
+        cached = (file, decl, tuple(map(cache_arg, args))) if args else None
+        return self.index.memo.resolve(key, lambda: self.expand(file, decl, args), cache_key=cached)
 
     def expand(self, file: str, decl: Node, args: tuple[Value, ...] | None) -> Value:
         field = decl.child_by_field_name
@@ -105,9 +106,11 @@ class _Context:
             expr = children(body[0])[0]
         if _has(expr, {"named_expression", "yield", "await"}):
             return unknown("unsupported Python definition effects")
-        return _value(expr, bindings, _Context(self.index, file, scope))
+        value = _value(expr, bindings, _Context(self.index, file, scope))
+        return step("field", decl, value) if args is None else step("return", expr.parent, value)
 
 
+@traced(0)
 def _value(node: Node, env: Env, context: _Context, depth: int = 0) -> Value:
     if depth >= 48:
         return unknown("Python expression depth limit exceeded")
@@ -160,6 +163,8 @@ def _value(node: Node, env: Env, context: _Context, depth: int = 0) -> Value:
         for p in parts:
             if p.type == "string_content":
                 v = _content(p, "r" in prefix)
+                if "f" in prefix:
+                    v = step("literal", p, v)
             elif p.type == "interpolation":
                 # Debug '=', conversions and format specifications are not
                 # ordinary string interpolation, even on an empty format.
@@ -217,6 +222,7 @@ class _Flow:
                 value = _MISSING
             else:
                 value = concat(env.get(names[0], _MISSING), value)
+        value = step("assign", node, value)
         for name in names:
             env[name] = value
 

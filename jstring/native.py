@@ -5,7 +5,7 @@ from bisect import bisect_left
 
 from tree_sitter import Node
 
-from .model import MAX_LENGTH, Value, children, concat, join, literal, text, unknown
+from .model import MAX_LENGTH, Value, cache_arg, children, concat, join, literal, step, text, traced, unknown
 from .native_links import Links, name
 from .snapshot import Memo
 
@@ -95,6 +95,7 @@ class _Flow:
             return env[key] if args is None else unknown("shadowed function: " + key)
         return self.index.resolve(self.file, key, args)
 
+    @traced(1)
     def value(self, n, env, depth=0):
         if depth >= 48:
             return unknown("expression depth limit exceeded")
@@ -192,7 +193,7 @@ class _Flow:
                 if expr:
                     self.invalidate(expr, env, escape=True)
         val = self.expression(expr, env) if expr else unknown("uninitialized local")
-        env[key] = val if supported else unknown("unsupported declaration")
+        env[key] = step("declare", name, val if supported else unknown("unsupported declaration"))
 
     def declaration(self, n, env, shadow, *, top=False):
         field = n.child_by_field_name
@@ -294,11 +295,12 @@ class _Flow:
             op = n.child_by_field_name("operator")
             if key in env:
                 if not op or text(op) == "=":
-                    env[key] = rhs
+                    value = rhs
                 elif text(op) == "+=" and self.lang in {"go", "cpp"}:
-                    env[key] = concat(before, rhs)
+                    value = concat(before, rhs)
                 else:
-                    env[key] = _UNKNOWN
+                    value = _UNKNOWN
+                env[key] = step("assign", n, value)
         elif kind in {"if_statement", "if_expression"}:
             self.branch(n, env)
         elif kind in {"call_expression", "return_statement", "return_expression", "macro_invocation"}:
@@ -359,9 +361,18 @@ class Index:
                    or (args is None and p.type == "call_expression") for p in _walk(item.expr)):
                 return unknown("unsupported definition: " + key)
             flow = _Flow([], self.languages[item.file], self, item.file)
-            return flow.value(item.expr, dict(zip(item.params or (), args or (), strict=True)))
+            value = flow.value(item.expr, dict(zip(item.params or (), args or (), strict=True)))
+            site = item.expr.parent
+            if site.type == "expression_list":  # Go wraps one RHS/return in an expression list.
+                site = site.parent
+            if item.params is None:
+                return step("field", site, value)
+            if site.type not in {"return_statement", "return_expression"}:
+                site = item.expr  # Rust tail expression
+            return step("return", site, value)
 
-        return self.memo.resolve((item, args), compute)
+        cache_key = (item, tuple(map(cache_arg, args))) if args else None
+        return self.memo.resolve((item, args), compute, cache_key=cache_key)
 
     def evaluate(self, file: str, targets: list[Node]) -> dict[Node, Value]:
         language = self.languages[file]

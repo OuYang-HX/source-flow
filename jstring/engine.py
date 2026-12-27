@@ -11,6 +11,7 @@ from tree_sitter import Node, Parser
 from . import languages as registry
 from .java import Java
 from .model import Value, unknown
+from .proof import Evidence, collecting
 
 _UNICODE_ESCAPE = re.compile(rb"\\u+[0-9a-fA-F]{4}")
 _STRINGS = {
@@ -28,7 +29,8 @@ _EXPRESSION_TYPES = _STRINGS | {
 class Evaluator:
     """Parse each file once per snapshot. Optional overrides are keyed by filename."""
 
-    def __init__(self, sources: Mapping[str, str | bytes], *, languages: Mapping[str, str] | None = None):
+    def __init__(self, sources: Mapping[str, str | bytes], *, languages: Mapping[str, str] | None = None,
+                 explain: bool = False):
         self._data: dict[str, bytes] = {}
         self._roots: dict[str, Node] = {}
         self._languages: dict[str, str] = {}
@@ -86,9 +88,31 @@ class Evaluator:
         # Keep the Java symbol table isolated from all other languages.
         self._java = Java({f: root for f, root in self._roots.items() if self._languages[f] == "java"})
         self._project = registry.Project(self._roots, self._languages)
+        self._trace_files = {root: file for file, root in self._roots.items()} if explain else None
+
+    @property
+    def explain(self) -> bool:
+        return self._trace_files is not None
+
+    def _complete(self, value: Value) -> Value:
+        if self.explain and value._proof is None:
+            return Value(value.values, value.reason, Evidence())
+        return value
 
     def language_of(self, file: str) -> str | None:
         return self._languages.get(file)
+
+    def source_error(self, file: str) -> str | None:
+        """Return the source loading error, if any, without evaluating queries."""
+        return None if file in self._roots else self._errors.get(file, "source not provided")
+
+    def has_exact_node(self, file: str, start: int, end: int) -> bool:
+        """Check a named AST node's half-open UTF-8 range in this snapshot."""
+        if (file not in self._roots or type(start) is not int or type(end) is not int
+                or not 0 <= start < end <= len(self._data[file])):
+            return False
+        n = self._roots[file].named_descendant_for_byte_range(start, end)
+        return n is not None and n.byte_range == (start, end)
 
     def at(self, file: str, start: int, end: int, *, text: str | None = None) -> Value:
         """Evaluate an exact UTF-8 byte range [start, end)."""
@@ -96,6 +120,10 @@ class Evaluator:
 
     def at_many(self, file: str, queries: Iterable[tuple[int, int, str | None]]) -> list[Value]:
         """Group identical nodes and map the values back to the original record order."""
+        values = self._batch(file, queries)
+        return [self._complete(v) for v in values] if self.explain else values
+
+    def _batch(self, file: str, queries: Iterable[tuple[int, int, str | None]]) -> list[Value]:
         if file not in self._roots:
             return [unknown(self._errors.get(file, "source not provided")) for _ in queries]
         data, root, lang = self._data[file], self._roots[file], self._languages[file]
@@ -119,10 +147,14 @@ class Evaluator:
             return results
 
         try:
-            if lang == "java":
-                answers = self._java.evaluate(file, list(targets))
+            adapter = self._java if lang == "java" else self._project
+            # Only the adapter belongs to this snapshot. A caller's query
+            # generator can perform its own, unrelated evaluations.
+            if self._trace_files is None:
+                answers = adapter.evaluate(file, list(targets))
             else:
-                answers = self._project.evaluate(file, list(targets))
+                with collecting(self._trace_files):
+                    answers = adapter.evaluate(file, list(targets))
         except RecursionError:
             answers = {n: unknown("structure nesting limit exceeded") for n in targets}
         for node, indices in targets.items():
@@ -133,6 +165,9 @@ class Evaluator:
 
     def at_position(self, file: str, line: int, column: int) -> Value:
         """Select the innermost expression at one-based line and Unicode column."""
+        return self._complete(self._at_position(file, line, column))
+
+    def _at_position(self, file: str, line: int, column: int) -> Value:
         if file not in self._roots:
             return unknown(self._errors.get(file, "source not provided"))
         if min(line, column) < 1:

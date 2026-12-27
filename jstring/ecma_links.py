@@ -7,7 +7,7 @@ from typing import Callable
 
 from tree_sitter import Node
 
-from .model import Value, children, unknown
+from .model import Value, cache_arg, children, step, unknown
 from .snapshot import Memo, Paths
 
 _SUFFIXES = (".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx", ".ets", ".arkts")
@@ -69,7 +69,8 @@ class Reference:
         return None
 
     def read(self, args: tuple[Value, ...] | None = None) -> Value:
-        return self.graph.memo.resolve((self, args), lambda: self.graph.resolve(self, args))
+        key = (self, tuple(map(cache_arg, args))) if args else None
+        return self.graph.memo.resolve((self, args), lambda: self.graph.resolve(self, args), cache_key=key)
 
 
 @dataclass(slots=True)
@@ -212,7 +213,7 @@ class Modules:
         if args is None:
             if ref.node.type in _WRAPPERS:
                 return unknown("function is not a string")
-            return self.evaluate(ref.node, mod.scope)
+            return step("field", ref.node.parent, self.evaluate(ref.node, mod.scope))
         sig = mod.signatures.get(ref.node)
         if sig is None or len(args) != len(sig[0]):
             return unknown("unsupported or ambiguous function call")
@@ -221,4 +222,4 @@ class Modules:
         local = dict(zip(names, args, strict=True))
         if ref.node.type != "arrow_function":
             local.setdefault("arguments", _UNRESOLVED)
-        return self.evaluate(expr, ChainMap(local, mod.scope))
+        return step("return", expr, self.evaluate(expr, ChainMap(local, mod.scope)))

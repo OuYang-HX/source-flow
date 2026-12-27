@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from .model import MAX_LENGTH, Value, children, concat, join, literal, text, unknown
+from .model import MAX_LENGTH, Value, children, concat, join, literal, step, text, traced, unknown
 from .snapshot import Memo
 
 
@@ -121,7 +121,7 @@ class Index:
             terms = _terms(select)
             if len(terms) != len(names):
                 return unknown("unsupported SQL projection width")
-            item = self._value(terms[slot].child_by_field_name("value"))
+            item = step("column", terms[slot], self._value(terms[slot].child_by_field_name("value")))
             if item.reason:
                 return item
             result = item if result is None else join(result, item)
@@ -180,6 +180,7 @@ class Index:
                 return result
         return result if name == "concat" else unknown("SQL result is NULL")
 
+    @traced(1)
     def _value(self, node: Node, depth: int = 0) -> Value:
         if depth >= 48:
             return unknown("SQL expression depth limit exceeded")

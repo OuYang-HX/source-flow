@@ -1,0 +1,97 @@
+{
+  "root": "..",
+  "suites": [
+    {
+      "sources": [
+        "examples/src/demo/Panel.java",
+        "examples/src/text/Titles.java"
+      ],
+      "matches": "examples/matches.ndjson",
+      "capture": "TITLE",
+      "expected": {
+        "examples/src/demo/Panel.java@263:268": ["收件箱"],
+        "examples/src/demo/Panel.java@287:309": ["【收件箱】"],
+        "examples/src/demo/Panel.java@328:349": null,
+        "examples/src/demo/Panel.java@453:461": ["【今日简报】"],
+        "examples/src/demo/Panel.java@551:556": ["小窗", "全屏"],
+        "examples/src/demo/Panel.java@649:653": ["退出"],
+        "examples/src/demo/Panel.java@664:677": null
+      }
+    },
+    {
+      "sources": [
+        "examples/polyglot/src/ui.c",
+        "examples/polyglot/src/ui.cpp",
+        "examples/polyglot/src/ui.ets",
+        "examples/polyglot/src/ui.go",
+        "examples/polyglot/src/ui.java",
+        "examples/polyglot/src/ui.js",
+        "examples/polyglot/src/ui.py",
+        "examples/polyglot/src/ui.rs",
+        "examples/polyglot/src/ui.sql",
+        "examples/polyglot/src/ui.ts",
+        "examples/polyglot/src/ui.tsx"
+      ],
+      "matches": "examples/polyglot/matches.ndjson",
+      "capture": "TITLE",
+      "expected": {
+        "examples/polyglot/src/ui.c@102:107": ["今日简报"],
+        "examples/polyglot/src/ui.cpp@136:141": ["今日简报"],
+        "examples/polyglot/src/ui.ets@145:163": ["今日简报"],
+        "examples/polyglot/src/ui.ets@176:189": null,
+        "examples/polyglot/src/ui.go@162:167": ["今日简报", "今日详情"],
+        "examples/polyglot/src/ui.java@114:131": ["今日简报"],
+        "examples/polyglot/src/ui.js@56:74": ["今日简报"],
+        "examples/polyglot/src/ui.py@47:65": ["今日简报"],
+        "examples/polyglot/src/ui.rs@88:93": ["今日简报"],
+        "examples/polyglot/src/ui.sql@7:27": ["今日简报"],
+        "examples/polyglot/src/ui.sql@45:94": ["小窗", "全屏"],
+        "examples/polyglot/src/ui.sql@126:138": null,
+        "examples/polyglot/src/ui.ts@104:109": ["今日简报"],
+        "examples/polyglot/src/ui.tsx@68:86": ["今日简报"]
+      }
+    },
+    {
+      "sources": [
+        "examples/linked/arkts/Panel.ets",
+        "examples/linked/arkts/labels.ets",
+        "examples/linked/c/panel.c",
+        "examples/linked/c/labels.h",
+        "examples/linked/cpp/panel.cpp",
+        "examples/linked/cpp/labels.hpp",
+        "examples/linked/go/panel.go",
+        "examples/linked/go/labels.go",
+        "examples/linked/js/panel.js",
+        "examples/linked/js/labels.js",
+        "examples/linked/py/panel.py",
+        "examples/linked/py/labels.py",
+        "examples/linked/rust/panel.rs",
+        "examples/linked/rust/labels.rs",
+        "examples/linked/sql/panel.sql",
+        "examples/linked/ts/chip.tsx",
+        "examples/linked/ts/panel.ts",
+        "examples/linked/ts/labels.ts"
+      ],
+      "matches": "examples/linked/matches.ndjson",
+      "capture": "TITLE",
+      "expected": {
+        "examples/linked/arkts/Panel.ets@151:175": ["【今日简报】"],
+        "examples/linked/arkts/Panel.ets@188:206": null,
+        "examples/linked/c/panel.c@79:91": ["今日简报"],
+        "examples/linked/cpp/panel.cpp@83:95": ["【今日简报】"],
+        "examples/linked/go/panel.go@54:77": ["【今日简报】"],
+        "examples/linked/go/panel.go@91:102": null,
+        "examples/linked/js/panel.js@76:99": ["【今日简报】"],
+        "examples/linked/js/panel.js@112:123": null,
+        "examples/linked/py/panel.py@72:96": ["【今日简报】"],
+        "examples/linked/py/panel.py@110:121": null,
+        "examples/linked/rust/panel.rs@83:103": ["今日简报"],
+        "examples/linked/sql/panel.sql@50:68": ["今日简报"],
+        "examples/linked/sql/panel.sql@165:168": ["全屏", "小窗"],
+        "examples/linked/sql/panel.sql@199:211": null,
+        "examples/linked/ts/chip.tsx@82:105": ["【今日简报】"],
+        "examples/linked/ts/panel.ts@148:169": ["【今日简报】", "【今日详情】"]
+      }
+    }
+  ]
+}

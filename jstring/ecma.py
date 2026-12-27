@@ -8,7 +8,7 @@ from bisect import bisect_left
 from tree_sitter import Node
 
 from .ecma_links import Modules, Reference, signature
-from .model import Value, children, concat, join, literal, text, unknown
+from .model import Value, cache_arg, children, concat, join, literal, step, text, traced, unknown
 from .snapshot import Memo
 
 _FUNCTIONS = {
@@ -83,8 +83,13 @@ class _Local:
         if self.sig is None or args is None or len(args) != len(self.sig[0]):
             return unknown("expected a simple local wrapper call")
         params, body = self.sig
-        return self.memo.resolve((self, args), lambda: _value(
-            body, {**self.scope, **dict(zip(params, args, strict=True))}))
+
+        def compute():
+            value = _value(body, {**self.scope, **dict(zip(params, args, strict=True))})
+            return step("return", body, value)
+
+        key = (self, tuple(map(cache_arg, args)))
+        return self.memo.resolve((self, args), compute, cache_key=key)
 
 
 _ENV = dict[str, Value | Reference | _Local]
@@ -103,6 +108,7 @@ def _lookup(n: Node, env: _ENV) -> Reference | Value | _Local:
     return _ABSENT
 
 
+@traced(0)
 def _value(n: Node, env: _ENV, depth: int = 0) -> Value:
     if depth >= 48:
         return unknown("expression depth limit exceeded")
@@ -146,6 +152,8 @@ def _value(n: Node, env: _ENV, depth: int = 0) -> Value:
                 item = sub(children(part)[0])
             else:
                 return unknown("unsupported string component")
+            if kind == "template_string" and part.type != "template_substitution":
+                item = step("literal", part, item)
             result = concat(result, item)
             if result.reason:
                 break
@@ -340,10 +348,12 @@ class _Flow:
                 elif const:
                     if not self.module and initializer.type in {"arrow_function", "function_expression"}:
                         value = _Local(initializer, env, constants, self.memo)
+                    else:
+                        value = step("declare", name.parent, value)
                     env[_name(name)] = self.functions.get(initializer, value)
                     constants.add(_name(name))
                 else:
-                    self.assign(_name(name), value, env, constants)
+                    self.assign(_name(name), step("declare", name.parent, value), env, constants)
         elif kind == "if_statement":
             cond, yes, no = get("condition"), get("consequence"), get("alternative")
             self.expression(cond, env, constants)
@@ -361,8 +371,11 @@ class _Flow:
             if left and right:
                 for name in env:
                     a, b = other.get(name, _ABSENT), env[name]
-                    if a != b:
-                        env[name] = join(a, b) if isinstance(a, Value) and isinstance(b, Value) else _ABSENT
+                    # Equal results can originate from different assignments.
+                    if a is not b and isinstance(a, Value) and isinstance(b, Value):
+                        env[name] = join(a, b)
+                    elif a != b:
+                        env[name] = _ABSENT
             elif left:
                 env.update(other)
             return left or right
@@ -377,7 +390,7 @@ class _Flow:
                 if expr.type == "augmented_assignment_expression":
                     op = expr.child_by_field_name("operator")
                     value = concat(before, value) if op and op.type == "+=" and isinstance(before, Value) else _ABSENT
-                self.assign(name, value, env, constants)
+                self.assign(name, step("assign", expr, value), env, constants)
             else:
                 self.expression(expr, env, constants)
         elif kind in {"return_statement", "throw_statement"}:

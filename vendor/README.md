@@ -6,12 +6,12 @@
 
 ## Python 安装
 
-项目的 `uv.lock` 固定了源包和校验值。Apple Silicon Mac 使用随附的 ArkTS wheel，其他平台由 uv 从固定的上游源码准备 ArkTS 绑定。词法和语法解析不会编译被分析项目。跨平台安装尚未验证。
+项目的 `uv.lock` 固定了源包和校验值。Apple Silicon Mac 使用随附的 ArkTS wheel，其他平台由 uv 从固定的上游源码准备 ArkTS 绑定。词法和语法解析不会编译被分析项目。各平台的安装与回归结果见 [自动测试](https://github.com/OuYang-HX/java-string-eval/actions/workflows/tests.yml)。
 
 在 Apple Silicon Mac 上从分发 wheel 安装时，需要同时提供 ArkTS wheel。可在解压后的源码目录执行下面的命令，把最后一个路径换成主程序 wheel 的实际位置。
 
 ```sh
-uv pip install --only-binary=:all: --find-links vendor dist/java_string_eval-0.3.0-py3-none-any.whl
+uv pip install --only-binary=:all: --find-links vendor dist/java_string_eval-0.4.0-py3-none-any.whl
 ```
 
 ## 额外的原生语法库

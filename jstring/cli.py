@@ -12,7 +12,7 @@ from typing import TextIO
 
 from .engine import Evaluator
 from .languages import LANGUAGES, canonical
-from .model import unknown
+from .model import Value, unknown
 
 
 def _unique_keys(pairs: list) -> dict:
@@ -99,8 +99,18 @@ def _query(
     return path, (*span, capture["text"])
 
 
+def _render(value: Value, names: dict[str, str] | None) -> dict:
+    data = value.to_dict(explain=names is not None)
+    if names is not None:
+        for item in data["explanation"]["steps"]:
+            if "file" in item:
+                item["file"] = names[item["file"]]
+    return data
+
+
 def _annotate(
-    stream: TextIO, captures: str | dict[str, str], sources: dict[str, bytes], evaluator: Evaluator
+    stream: TextIO, captures: str | dict[str, str], sources: dict[str, bytes], evaluator: Evaluator,
+    names: dict[str, str] | None = None,
 ) -> Iterator[dict]:
     records = enumerate(_records(stream), 1)
     while batch := list(islice(records, 1024)):
@@ -116,13 +126,13 @@ def _annotate(
                     if canonical(row["language"]) != evaluator.language_of(path):
                         raise ValueError("record language differs from source language")
             except ValueError as exc:
-                row["stringValue"] = unknown(str(exc)).to_dict()
+                row["stringValue"] = _render(unknown(str(exc)), names)
             else:
                 grouped[path].append((row, query))
         for path, items in grouped.items():
             values = evaluator.at_many(path, [query for _, query in items])
             for (row, _), value in zip(items, values, strict=True):
-                row["stringValue"] = value.to_dict()
+                row["stringValue"] = _render(value, names)
         for _, row in batch:
             yield row
 
@@ -156,6 +166,8 @@ def main(argv=None) -> int:
         help='UTF-8 JSON mapping each ruleId to a single capture name, e.g. {"ui-caption":"TITLE"}',
     )
     for command in (at, annotate):
+        command.add_argument("--explain", action="store_true",
+                             help="include the operations and source positions used to infer each value")
         command.add_argument("--lang", type=canonical, choices=LANGUAGES,
                              help="override extension detection for the input file(s)")
     args = parser.parse_args(argv)
@@ -173,17 +185,25 @@ def main(argv=None) -> int:
         if args.lang:
             files = [args.file] if args.command == "at" else args.files
             overrides = {os.path.abspath(name): args.lang for name in files}
-        evaluator = Evaluator(sources, languages=overrides)
+        evaluator = Evaluator(sources, languages=overrides, explain=args.explain)
+        names = None
+        if args.explain:
+            names = {}
+            for index, path in enumerate(sources, 1):
+                # Keep evidence relocatable, without adding absolute host paths.
+                p = Path(path)
+                names[path] = (p.relative_to(Path.cwd()).as_posix() if p.is_relative_to(Path.cwd())
+                               else f"@{index}/{p.name}")
         if args.command == "at":
             path = os.path.abspath(args.file)
             if args.start is not None:
                 value = evaluator.at(path, args.start, args.end)
             else:
                 value = evaluator.at_position(path, args.line, args.column)
-            print(json.dumps(value.to_dict(), ensure_ascii=False))
+            print(json.dumps(_render(value, names), ensure_ascii=False))
         else:
             captures = args.capture if args.bindings is None else _bindings(args.bindings)
-            for row in _annotate(sys.stdin, captures, sources, evaluator):
+            for row in _annotate(sys.stdin, captures, sources, evaluator, names):
                 data = json.dumps(row, ensure_ascii=False, allow_nan=False)
                 # Keep any unpaired surrogates from the input escaped in JSON.
                 print(data.encode("utf-8", "backslashreplace").decode("utf-8"))

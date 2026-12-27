@@ -22,7 +22,7 @@ class EngineTests(unittest.TestCase):
     def test_ast_grep_example(self):
         sources = {"examples/" + p.relative_to(EXAMPLES).as_posix(): p.read_bytes()
                    for p in (EXAMPLES / "src").glob("*/*.java")}
-        matches = [json.loads(line) for line in (EXAMPLES / "matches.ndjson").read_text().splitlines()]
+        matches = [json.loads(line) for line in (EXAMPLES / "matches.ndjson").read_text(encoding="utf-8").splitlines()]
         queries = []
         for hit in matches:
             expr = hit["metaVariables"]["single"]["TITLE"]
