@@ -1,18 +1,34 @@
-# source-string-eval 0.5.0
+# source-flow 0.5.0
 
-[![Tests](https://github.com/OuYang-HX/source-string-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-string-eval/actions/workflows/tests.yml)
+[![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
-`jstring` 从 UTF-8 源码推断表达式的字符串值，给 ast-grep 的 JSON 记录补充固定值、有限候选或无法求值的原因。支持 Java、JavaScript、TypeScript、ArkTS、Python、Go、C、C++、Rust 和 SQLite 风格的 SQL。可以混合输入多种语言，也可通过 Python 的 `Evaluator` 接口按源码位置查询。
+**Source Flow 是一个基于 Tree-sitter 的源码级代码检视与程序分析求解工具。** 项目目标是让检视工具能够围绕一段源码提问，得到有依据的答案，或了解哪些信息仍然缺失。只读取显式提供的 UTF-8 源码，无需构建、导入或运行目标项目，也无需数据库、JDK 或 CodeGraph 服务。
 
-工具只读取显式指定的文件，无需构建、导入或运行被分析项目，无需数据库、JDK 或 CodeGraph 服务。
+可以从源码位置直接发起查询，也可以用 ast-grep 的匹配记录指定表达式。比如检视一条界面标题时，先定位表达式和变量声明，再检查哪些赋值能到达这里、哪些分支可同时成立、哪些函数参与了计算，最后给出可能的标题和相应的源码位置。
+
+## 程序分析能力
+
+下表区分项目希望回答的问题和 0.5.0 已实现的范围。当前对外提供的第一个求解功能是字符串求值，通过 `jstring` 命令或 Python 的 `Evaluator` 调用。下层能力服务于这些查询，尚未全部提供独立的查询接口。
+
+| 能力 | 检视时关心的问题 | 当前实现与边界 |
+|---|---|---|
+| 语法与结构 | 该位置对应哪个表达式？ | Tree-sitter 解析、源码区间定位、批量查询、复用未变化文件的语法树 |
+| 符号与作用域 | 这个名称引用哪一处声明？ | 局部绑定、部分跨文件常量和导入解析。未实现完整类型系统 |
+| 控制流 | 哪些分支能到达当前位置？ | 部分条件分支、覆盖赋值和提前返回。复杂循环与异常处理保守求值，未提供通用控制流图 |
+| 数据流 | 哪些值会传到这里？ | 跟踪简单赋值、复制、拼接和同一分支内的候选配对。尚未覆盖任意对象别名 |
+| 调用关系 | 实参与返回结果有什么关系？ | 支持部分可明确解析的简单包装函数。未建立全项目调用图 |
+| 值与条件求解 | 哪些候选能一起出现？ | 支持有限字符串集合、部分常量条件和分支关联。未实现通用约束求解 |
+| 结果解释 | 结论基于哪些源码位置？ | `--explain` 给出参与求值的操作、位置和部分未知原因。未知不会自动当作外部可控 |
+
+支持 Java、JavaScript、TypeScript、ArkTS、Python、Go、C、C++、Rust 和 SQLite 风格的 SQL。可以在同一批次中输入多种语言，具体范围见[各语言支持范围](#各语言支持范围)。
 
 ## 一分钟试用
 
 安装 Git 和 [uv](https://docs.astral.sh/uv/) 后，在终端执行以下命令。第一个查询会跨两个 Python 文件推断一次函数调用的返回值，无需安装 ast-grep 或 jq。
 
 ```sh
-git clone https://github.com/OuYang-HX/source-string-eval.git
-cd source-string-eval
+git clone https://github.com/OuYang-HX/source-flow.git
+cd source-flow
 uv sync --locked --python 3.12 --no-build --no-install-project
 uv run --no-sync python -m jstring at examples/linked/py/panel.py --line 5 --column 15 --with-source examples/linked/py/labels.py
 ```

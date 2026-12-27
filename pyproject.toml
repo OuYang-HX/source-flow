@@ -3,9 +3,9 @@ requires = ["setuptools>=70"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "source-string-eval"
+name = "source-flow"
 version = "0.5.0"
-description = "Evaluate selected string expressions directly from multilingual UTF-8 source"
+description = "Tree-sitter-based source inspection and program analysis across languages, without a project build"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
