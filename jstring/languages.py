@@ -99,6 +99,11 @@ def header_languages(roots, languages, headers, load):
     return {f for f, langs in found.items() if len(langs) > 1}
 
 
+def analysis_group(language: str) -> str:
+    """Languages sharing a name-resolution environment must be refreshed together."""
+    return "ecma" if _ADAPTERS.get(language) == "ecma" else language
+
+
 class Project:
     """Cache one lazy index per language family in the current snapshot."""
 
@@ -109,17 +114,11 @@ class Project:
         self._indexes = {}
         for file, lang in languages.items():
             if lang != "java":
-                self._groups.setdefault(self._group(lang), {})[file] = lang
-
-    @staticmethod
-    def _group(language: str) -> str:
-        # TS/JS family modules can reference each other. Other grammars,
-        # including C and C++, keep separate name-resolution environments.
-        return "ecma" if _ADAPTERS[language] == "ecma" else language
+                self._groups.setdefault(analysis_group(lang), {})[file] = lang
 
     def evaluate(self, file: str, targets: list[Node]) -> dict[Node, Value]:
         language = self._languages[file]
-        group = self._group(language)
+        group = analysis_group(language)
         if group not in self._indexes:
             adapter = import_module("." + _ADAPTERS[language], __package__)
             langs = self._groups[group]

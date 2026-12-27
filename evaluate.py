@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from jstring import Evaluator
-from jstring.cli import _records, _span, _unique_keys
+from jstring.records import _records, _span, _unique_keys
 from jstring.languages import canonical
 
 DEFAULT = Path(__file__).resolve().parent / "evaluation" / "manifest.json"

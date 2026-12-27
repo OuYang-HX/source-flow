@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "source-flow"
-version = "0.5.0"
+version = "0.6.0"
 description = "Tree-sitter-based source inspection and program analysis across languages, without a project build"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -23,6 +23,7 @@ dependencies = [
 ]
 
 [project.scripts]
+source-flow = "jstring.cli:main"
 jstring = "jstring.cli:main"
 
 [tool.uv.sources]

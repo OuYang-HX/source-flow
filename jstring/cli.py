@@ -13,90 +13,7 @@ from typing import TextIO
 from .engine import Evaluator
 from .languages import LANGUAGES, canonical
 from .model import Value, unknown
-
-
-def _unique_keys(pairs: list) -> dict:
-    obj = dict(pairs)
-    if len(obj) != len(pairs):
-        raise ValueError("duplicate key in JSON object")
-    return obj
-
-
-def _bindings(file: str) -> dict[str, str]:
-    try:
-        data = json.loads(Path(file).read_bytes().decode("utf-8"), object_pairs_hook=_unique_keys)
-        if not isinstance(data, dict):
-            raise ValueError("expected a JSON object mapping ruleId to capture name")
-        for rule, label in data.items():
-            if not rule.strip():
-                raise ValueError("ruleId must not be empty")
-            if not isinstance(label, str) or not label.removeprefix("$").strip():
-                raise ValueError(f"capture name for {rule!r} must be a nonempty string")
-        return data
-    except ValueError as exc:
-        raise ValueError(f"invalid --bindings {file}: {exc}") from exc
-
-
-def _records(stream: TextIO) -> Iterator[dict]:
-    first = True
-    for number, line in enumerate(stream, 1):
-        if not line.strip():
-            continue
-        if first and line.lstrip().startswith("["):
-            yield from json.loads(line + stream.read(), object_pairs_hook=_unique_keys)
-            return
-        first = False
-        try:
-            yield json.loads(line, object_pairs_hook=_unique_keys)
-        except json.JSONDecodeError as exc:
-            raise ValueError(f"invalid JSON on stdin line {number}: {exc.msg}") from exc
-
-
-def _span(node: dict, source: bytes) -> tuple[int, int] | None:
-    """Require an exact, nonempty UTF-8 byte span in this source version."""
-    try:
-        offsets = node["range"]["byteOffset"]
-        start, end, text = offsets["start"], offsets["end"], node["text"]
-    except (KeyError, TypeError):
-        return None
-    if type(start) is not int or type(end) is not int or not isinstance(text, str):
-        return None
-    if not 0 <= start < end <= len(source) or source[start:end] != text.encode("utf-8"):
-        return None
-    return start, end
-
-
-def _query(
-    row: dict, captures: str | dict[str, str], sources: dict[str, bytes]
-) -> tuple[str, tuple[int, int, str]]:
-    if isinstance(captures, dict):
-        rule = row.get("ruleId")
-        if not isinstance(rule, str) or not rule.strip():
-            raise ValueError("missing or invalid ruleId")
-        if rule not in captures:
-            raise ValueError("no capture binding for ruleId")
-        label = captures[rule]
-    else:
-        label = captures
-    file = row.get("file")
-    path = os.path.abspath(file) if isinstance(file, str) else None
-    if path not in sources:
-        raise ValueError("file not provided")
-    source = sources[path]
-    match = _span(row, source)
-    if match is None:
-        raise ValueError("match range or text does not match source")
-    try:
-        single = row["metaVariables"]["single"]
-        capture = single[label if label in single else label.removeprefix("$")]
-    except (KeyError, TypeError):
-        raise ValueError(f"missing single capture {label}") from None
-    span = _span(capture, source)
-    if span is None:
-        raise ValueError("capture range or text does not match source")
-    if not match[0] <= span[0] < span[1] <= match[1]:
-        raise ValueError("capture outside match")
-    return path, (*span, capture["text"])
+from .records import _bindings, _query, _records
 
 
 def _render(value: Value, names: dict[str, str] | None) -> dict:
@@ -121,7 +38,11 @@ def _annotate(
             if "stringValue" in row:
                 raise ValueError(f"record {number} already has a stringValue field")
             try:
-                path, query = _query(row, captures, sources)
+                file = row.get("file")
+                path = os.path.abspath(file) if isinstance(file, str) else None
+                if path not in sources:
+                    raise ValueError("file not provided")
+                _, _, query = _query(row, captures, sources[path])
                 if "language" in row and evaluator.language_of(path) is not None:
                     if canonical(row["language"]) != evaluator.language_of(path):
                         raise ValueError("record language differs from source language")
@@ -138,7 +59,8 @@ def _annotate(
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(prog="jstring", description="Evaluate strings from UTF-8 source.")
+    prog = "source-flow" if Path(sys.argv[0]).stem == "source-flow" else "jstring"
+    parser = argparse.ArgumentParser(prog=prog, description="Inspect selected facts in UTF-8 source.")
     commands = parser.add_subparsers(dest="command", required=True)
     at = commands.add_parser(
         "at", help="evaluate one expression",
@@ -170,6 +92,8 @@ def main(argv=None) -> int:
                              help="include the operations and source positions used to infer each value")
         command.add_argument("--lang", type=canonical, choices=LANGUAGES,
                              help="override extension detection for the input file(s)")
+    from .review_cli import add_review
+    add_review(commands)
     args = parser.parse_args(argv)
     if args.command == "at":
         if args.start is not None:
@@ -180,6 +104,8 @@ def main(argv=None) -> int:
         args.files = [args.file, *args.with_source]
 
     try:
+        if args.command == "review":
+            return args.run(args)
         sources = {os.path.abspath(name): Path(name).read_bytes() for name in args.files}
         overrides = {}
         if args.lang:

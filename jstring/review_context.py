@@ -1,0 +1,69 @@
+"""Local, bounded handoff for the remaining review work. No model calls."""
+from __future__ import annotations
+
+import json
+from collections.abc import Iterator
+
+
+def _json(data: dict) -> bytes:
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+
+def _brief(side: dict) -> dict:
+    # Whitelist fields even if the caller enabled values on the full report.
+    data = {key: side[key] for key in ("language", "scope", "line", "byteOffset", "kind", "reason")}
+    proof = side["explanation"]
+    seen = set()
+    sites = []
+    for step in reversed(proof["steps"]):
+        if "file" in step:
+            key = step["file"], step["line"]
+            if key not in seen:
+                sites.append([*key, step["op"]])
+                seen.add(key)
+    data["evidence"] = sites[:4]
+    data["moreEvidence"] = proof["truncated"] or len(sites) > 4
+    return data
+
+
+def context_json(report: dict, *, max_bytes: int = 65536) -> bytes:
+    """First page of review items. Check omitted before consuming the result."""
+    return next(context_pages(report, max_bytes=max_bytes))
+
+
+def context_pages(report: dict, *, max_bytes: int = 65536) -> Iterator[bytes]:
+    """Emit one JSON document per page. The byte budget includes its final LF."""
+    header = {key: report[key] for key in ("schemaVersion", "mode", "base", "head", "summary")
+              if key in report}
+    header.update(sourceErrorCount=len(report["sourceErrors"]),
+                  mappingLimitedCount=len(report["mappingLimited"]))
+    total = report["summary"]["needsReview"]
+    # Reserve space for the largest counts so each item is encoded only once.
+    header.update(offset=total, omitted=total)
+    capacity = max_bytes - len(_json(header)) - len(b',"items":[]\n')
+    if capacity < 0:
+        raise ValueError("context byte limit too small for the summary")
+
+    def page() -> bytes:
+        header.update(offset=offset, omitted=total - offset - len(rows))
+        return _json(header)[:-1] + b',"items":[' + b','.join(rows) + b']}\n'
+
+    offset = used = 0
+    rows = []
+    for item in report["items"]:
+        if not item["needsReview"]:
+            continue
+        data = {k: item[k] for k in ("file", "ruleId", "capture", "status", "reasons")}
+        for name in ("before", "after"):
+            if name in item:
+                data[name] = _brief(item[name])
+        row = _json(data)
+        if rows and used + 1 + len(row) > capacity:
+            yield page()
+            offset += len(rows)
+            used, rows = 0, []
+        if len(row) > capacity:
+            raise ValueError("context byte limit too small for a review item")
+        used += len(row) + bool(rows)
+        rows.append(row)
+    yield page()

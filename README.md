@@ -1,4 +1,4 @@
-# source-flow 0.5.0
+# source-flow 0.6.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -8,10 +8,11 @@
 
 ## 程序分析能力
 
-下表区分项目希望回答的问题和 0.5.0 已实现的范围。当前对外提供的第一个求解功能是字符串求值，通过 `jstring` 命令或 Python 的 `Evaluator` 调用。下层能力服务于这些查询，尚未全部提供独立的查询接口。
+下表区分项目希望回答的问题和 0.6.0 已实现的范围。可以用 `source-flow review` 比较 PR 中选定位置的事实，用 `at` 或 `annotate` 做单版本查询。当前接入检视的第一种事实是字符串候选及其求值依据。
 
 | 能力 | 检视时关心的问题 | 当前实现与边界 |
 |---|---|---|
+| PR 增量检视 | 选定位置与基线有何变化？ | Git 双快照、字节位置映射、作用域和求值依据比较、待复核项分页导出 |
 | 语法与结构 | 该位置对应哪个表达式？ | Tree-sitter 解析、源码区间定位、批量查询、复用未变化文件的语法树 |
 | 符号与作用域 | 这个名称引用哪一处声明？ | 局部绑定、部分跨文件常量和导入解析。未实现完整类型系统 |
 | 控制流 | 哪些分支能到达当前位置？ | 部分条件分支、覆盖赋值和提前返回。复杂循环与异常处理保守求值，未提供通用控制流图 |
@@ -40,6 +41,28 @@ uv run --no-sync python -m jstring at examples/linked/py/panel.py --line 5 --col
 ```
 
 上面的命令只安装锁定的二进制依赖，直接运行本仓库的 Python 源码。没有适配当前平台的依赖包时，`--no-build` 会终止安装。Apple Silicon macOS、Linux x86-64 和 Windows x64 随仓库提供 ArkTS 解析包，其他平台需自行提供兼容的 ArkTS wheel 才能处理 `.ets`。见 [解析器来源](vendor/README.md)。已安装命令行入口的用户也可直接用 `jstring` 代替 `uv run --no-sync python -m jstring`。
+
+## PR 增量检视
+
+先用已有的 ast-grep 规则选定位置，再比较这些位置在两个版本里的求值结果和依据。只有位置、作用域、已知候选集合及证据都对应得上，记录才会退出待复核清单。未知、证据不完整和无法配对的记录都会保留。可以把清单交给人工或大模型继续检视，工具本身不调用模型。
+
+从仓库根目录执行[演示](examples/review.py)。它在内存中只改一个定义，调用方一行都不改。
+
+```sh
+uv run --no-sync python -m examples.review
+```
+
+在 16 条已有记录中，10 条事实未变，5 条仍然未知，1 条受影响。报告把变化定位到 [panel.py 第 5 行](examples/linked/py/panel.py#L5)，标题从「【今日简报】」变为「【明日简报】」。
+
+要接入 Git，可以先用同一个提交做对照，确认 11 条稳定记录被排除，5 条未知仍在待复核清单里。
+
+```sh
+uv run --no-sync python -m jstring review --base HEAD --head HEAD \
+  --after examples/linked/matches.ndjson --capture TITLE \
+  --format context-pages examples/linked/*/*
+```
+
+安装命令行入口后可用 `source-flow` 或 `jstring`。详见 [PR 接入、输出格式与性能](evaluation/review.md)。检视范围由命中记录和显式文件清单共同决定。工具不会自动查找所有受影响的调用方。
 
 ## 同一次选择决定多段文字
 
@@ -275,7 +298,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-本轮新旧版本的耗时和峰值内存见[性能对照](evaluation/performance.md)。
+双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
 ```sh
 uv run --no-sync python -B -m unittest discover -s tests -v
@@ -285,6 +308,8 @@ uv run --no-sync python bench.py
 uv run --no-sync python bench.py --linked
 uv run --no-sync python bench.py --updated
 uv run --no-sync python bench.py --linked --updated
+uv run --no-sync python bench.py --review
+uv run --no-sync python bench.py --review --linked
 ```
 
 [自动测试](.github/workflows/tests.yml) 在推送到 `main` 或向其提交拉取请求时运行，覆盖 Linux、macOS 和 Windows 上的 Python 3.12。[评测脚本](evaluate.py) 将三组界面文案与 [37 条独立标注](evaluation/manifest.json) 对照，预期为 23 个单一值、5 组有限候选和 9 个未知。报告单独统计错误单一值、遗漏和额外记录。通过这些样例无法推算真实项目的误报率。见 [评测说明及自定义样例](evaluation/README.md)。

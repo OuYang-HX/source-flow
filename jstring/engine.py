@@ -133,11 +133,15 @@ class Evaluator:
 
     def has_exact_node(self, file: str, start: int, end: int) -> bool:
         """Check a named AST node's half-open UTF-8 range in this snapshot."""
+        return self.exact_node(file, start, end) is not None
+
+    def exact_node(self, file: str, start: int, end: int) -> Node | None:
+        """Locate a named syntax node for a byte-exact, read-only inspection."""
         if (file not in self._roots or type(start) is not int or type(end) is not int
                 or not 0 <= start < end <= len(self._data[file])):
-            return False
+            return None
         n = self._roots[file].named_descendant_for_byte_range(start, end)
-        return n is not None and n.byte_range == (start, end)
+        return n if n is not None and n.byte_range == (start, end) else None
 
     def at(self, file: str, start: int, end: int, *, text: str | None = None) -> Value:
         """Evaluate an exact UTF-8 byte range [start, end)."""

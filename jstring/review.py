@@ -1,0 +1,281 @@
+"""Compare explicitly selected source facts across two local snapshots."""
+from __future__ import annotations
+
+import os
+from collections import Counter, defaultdict
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
+
+from .engine import Evaluator
+from .git_snapshot import validate_path
+from .languages import analysis_group, canonical
+from .line_map import LineMap
+from .model import Value
+from .records import _check_bindings, _query
+from .review_scope import ScopeIndex
+
+Span = tuple[int, int]
+Captures = str | dict[str, str]
+Sources = Mapping[str, bytes]
+
+
+@dataclass(eq=False, slots=True)
+class _Site:
+    file: str
+    rule: str | None
+    label: str
+    match: Span
+    span: Span
+    line: int | None = None
+    names: tuple[str, ...] = ()
+    digest: str | None = None
+    language: str | None = None
+    value: Value | None = None
+
+    def key(self):
+        return self.file, self.rule, self.label
+
+    def location(self):
+        return self.key(), self.match, self.span
+
+    def render(self, include_values: bool) -> dict:
+        start, end = self.span
+        result = self.value.to_dict()
+        if not include_values:
+            del result["values"]
+        return dict(result, language=self.language, line=self.line,
+                    byteOffset={"start": start, "end": end}, scope=list(self.names),
+                    matchByteOffset={"start": self.match[0], "end": self.match[1]})
+
+
+def _read(rows: Iterable[dict], captures: Captures, sources: Sources, ev: Evaluator,
+          side: str, remaining: int) -> list[_Site]:
+    sites = []
+    for number, row in enumerate(rows, 1):
+        try:
+            if number > remaining:
+                raise ValueError("record limit exceeded")
+            if not isinstance(row, dict):
+                raise ValueError("expected a JSON object")
+            rule, path = row.get("ruleId"), row.get("file")
+            if rule is not None and (not isinstance(rule, str) or not rule.strip()):
+                raise ValueError("invalid ruleId")
+            if not isinstance(path, str):
+                raise ValueError("missing file")
+            # ast-grep may include a leading ./ and native Windows separators.
+            path = path.replace(os.sep, "/").removeprefix("./")
+            if validate_path(path) not in sources:
+                raise ValueError("file not provided in this snapshot")
+            lang = ev.language_of(path)
+            if "language" in row and lang and canonical(row["language"]) != lang:
+                raise ValueError("record language differs from source language")
+            label, match, (start, end, _) = _query(row, captures, sources[path])
+            sites.append(_Site(path, rule, label, match, (start, end)))
+        except ValueError as exc:
+            raise ValueError(f"{side} record {number}: {exc}") from exc
+    return sites
+
+
+def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex):
+    groups = defaultdict(list)
+    for site in sites:
+        groups[site.file].append(site)
+    for file, group in groups.items():
+        values = ev.at_many(file, [(*s.span, None) for s in group])
+        for site, value in zip(group, values, strict=True):
+            site.value = value
+            site.language = ev.language_of(file)
+            node = ev.exact_node(file, *site.span)
+            if node is not None:
+                site.line = node.start_point.row + 1
+                scope = scopes.describe(node, site.language)
+                site.names, site.digest = scope.names, scope.digest
+
+
+def _evaluate_pair(base: Evaluator, head: Evaluator, files: list[str], changed: list[str],
+                   old: list[_Site], new: list[_Site]):
+    # The same bytes can switch between C and C++ as includers change.
+    # Invalidate both groups whenever file membership or language changes.
+    dirty = set()
+    edited = set(changed)
+    for file in files:
+        left, right = base.language_of(file), head.language_of(file)
+        if file in edited or left != right or base.source_error(file) != head.source_error(file):
+            dirty.update(analysis_group(lang) for lang in (left, right) if lang)
+    shared, refresh = [], []
+    for site in new:
+        lang = head.language_of(site.file)
+        if lang and analysis_group(lang) not in dirty:
+            shared.append(site)
+        else:
+            refresh.append(site)
+    scopes = ScopeIndex()
+    _evaluate(base, old + shared, scopes)
+    _evaluate(head, refresh, scopes)
+
+
+class _Maps:
+    """Create a line index only for a queried file or a cited piece of evidence."""
+    def __init__(self, before: Sources, after: Sources):
+        self.before, self.after = before, after
+        self.cache: dict[str, LineMap] = {}
+
+    def previous(self, file: str, span: Span) -> Span | None:
+        if file not in self.before or file not in self.after:
+            return None
+        if file not in self.cache:
+            self.cache[file] = LineMap(self.before[file], self.after[file])
+        return self.cache[file].map_new(*span)
+
+    def project(self, site: _Site) -> _Site | None:
+        match = self.previous(site.file, site.match)
+        if match is None:
+            return None
+        offset = match[0] - site.match[0]
+        start, end = site.span
+        return _Site(*site.key(), match, (start + offset, end + offset))
+
+    def equivalent_steps(self, old: Sequence, new: Sequence) -> bool:
+        if len(old) != len(new):
+            return False
+        for a, b in zip(old, new):
+            if (a.op, a.kind, a.file, a.input_kinds) != (b.op, b.kind, b.file, b.input_kinds):
+                return False
+            if b.file and self.previous(b.file, (b.start, b.end)) != (a.start, a.end):
+                return False
+        return True
+
+
+def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None]):
+    """Pair mapped ranges first. Edited code is comparable only in a unique scope."""
+    by_position = defaultdict(list)
+    old_scopes = defaultdict(list)
+    for site in old:
+        by_position[site.location()].append(site)
+        old_scopes[site.key(), site.names].append(site)
+    locations = Counter(p.location() for p in projected if p)
+    scopes = Counter((s.key(), s.names) for s in new)
+    pairs, used = {}, set()
+    for site, p in zip(new, projected, strict=True):
+        if p and locations[p.location()] == 1 and len(matches := by_position[p.location()]) == 1:
+            pairs[site] = matches[0], "mapped"
+            used.add(matches[0])
+    for site in new:
+        if site in pairs or not site.names:
+            continue
+        key = site.key(), site.names
+        candidates = old_scopes[key]
+        if (scopes[key] == 1 and len(candidates) == 1 and candidates[0] not in used
+                and candidates[0].language == site.language):
+            pairs[site] = candidates[0], "scope"
+            used.add(candidates[0])
+    old_keys = {s.key() for s in old if s not in used}
+    new_keys = {s.key() for s in new if s not in pairs}
+    for site in new:
+        if site in pairs:
+            prior, method = pairs[site]
+            yield prior, site, method
+        else:
+            yield None, site, "unpaired" if site.key() in old_keys else "added"
+    for site in old:
+        if site not in used:
+            yield site, None, "unpaired" if site.key() in new_keys else "removed"
+
+
+def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
+          include_values: bool, source_errors: bool) -> dict:
+    site = b or a
+    reasons = []
+    sides = {}
+    for name, current in (("before", a), ("after", b)):
+        if current is None:
+            continue
+        sides[name] = current.render(include_values)
+        if current.value.kind == "unknown":
+            reasons.append(name + "-unknown")
+        if current.value._proof.truncated:
+            reasons.append(name + "-truncated")
+        if current.digest is None:
+            reasons.append(name + "-scope-unavailable")
+    status = method
+    if a and b:
+        if source_errors:
+            reasons.append("source-errors")
+        incomplete = bool(reasons)
+        if method == "scope":
+            reasons.append("position-not-mapped")
+        if a.language != b.language or a.names != b.names or a.digest != b.digest:
+            reasons.append("scope-changed")
+        if a.value.kind != b.value.kind or set(a.value.values) != set(b.value.values):
+            reasons.append("value-changed")
+        if not incomplete:
+            old, new = a.value._proof.steps, b.value._proof.steps
+            if not old or not new:
+                incomplete = True
+                reasons.append("missing-evidence")
+            elif not maps.equivalent_steps(old, new):
+                reasons.append("evidence-changed")
+        if method == "scope":
+            status = "changed"
+        elif incomplete:
+            status = "unresolved"
+        else:
+            status = "impacted" if reasons else "unchanged"
+    else:
+        reasons.insert(0, method)
+    return dict(file=site.file, ruleId=site.rule, capture=site.label, status=status,
+                needsReview=status != "unchanged", reasons=reasons, **sides)
+
+
+def review(before: Sources | None, after: Sources, after_records: Iterable[dict], *,
+           captures: Captures, before_records: Iterable[dict] | None = None,
+           include_values: bool = False, max_records: int = 2048) -> dict:
+    """Compare selected facts. Keys are relative POSIX paths, values are UTF-8 bytes.
+
+    None as the base selects a full snapshot. Omitting baseline records projects
+    unchanged head ranges only; it cannot establish which matches disappeared.
+    """
+    if before is None and before_records is not None:
+        raise ValueError("baseline records require a baseline snapshot")
+    if type(max_records) is not int or max_records <= 0:
+        raise ValueError("max_records must be a positive integer")
+    if isinstance(captures, dict):
+        _check_bindings(captures)
+    elif not isinstance(captures, str) or not captures.removeprefix("$").strip():
+        raise ValueError("capture must be a nonempty string")
+    mode = "snapshot" if before is None else "mapped" if before_records is None else "paired"
+    before = {} if before is None else before
+    files = sorted(validate_path(f) for f in set(before) | set(after))
+    if any(not isinstance(data, bytes) for sources in (before, after) for data in sources.values()):
+        raise ValueError("review sources must be bytes")
+    maps = _Maps(before, after)
+    changed = [f for f in files if before.get(f) != after.get(f)]
+    base = Evaluator(before, explain=True)
+    head = base.updated(after) if changed else base
+    new = _read(after_records, captures, after, head, "after", max_records)
+    projected = [maps.project(s) for s in new]
+    if mode == "paired":
+        old = _read(before_records, captures, before, base, "before", max_records - len(new))
+    else:
+        counts = Counter(p.location() for p in projected if p)
+        projected = [p if p and counts[p.location()] == 1 else None for p in projected]
+        old = [s for s in projected if s]
+    _evaluate_pair(base, head, files, changed, old, new)
+    errors = [{"side": side, "file": file, "reason": error}
+              for side, ev, sources in (("before", base, before), ("after", head, after))
+              for file in sorted(sources) if (error := ev.source_error(file))]
+    if mode == "paired":
+        pairs = _pair(old, new, projected)
+    else:
+        pairs = ((p, s, "mapped" if p else "added" if s.file not in before else "unpaired")
+                 for p, s in zip(projected, new, strict=True))
+    items = [_item(a, b, method, maps, include_values, bool(errors)) for a, b, method in pairs]
+    return {
+        "schemaVersion": 1, "mode": mode,
+        "changedFiles": changed,
+        "sourceErrors": errors,
+        "mappingLimited": sorted(f for f, index in maps.cache.items() if index.limited),
+        "summary": {"total": len(items), "needsReview": sum(i["needsReview"] for i in items),
+                    "byStatus": dict(Counter(i["status"] for i in items))},
+        "items": items,
+    }
