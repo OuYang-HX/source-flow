@@ -3,17 +3,20 @@ revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "platform_machine == 'arm64' and sys_platform == 'darwin'",
-    "platform_machine != 'arm64' or sys_platform != 'darwin'",
+    "platform_machine == 'x86_64' and sys_platform == 'linux'",
+    "platform_machine in 'AMD64,x86_64' and sys_platform == 'win32'",
+    "(platform_machine != 'arm64' and sys_platform == 'darwin') or (platform_machine != 'x86_64' and sys_platform == 'linux') or (platform_machine not in 'AMD64,x86_64' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32')",
 ]
 
 [[package]]
 name = "java-string-eval"
-version = "0.4.0"
+version = "0.5.0"
 source = { editable = "." }
 dependencies = [
     { name = "tree-sitter" },
-    { name = "tree-sitter-arkts", version = "0.3.0", source = { url = "https://github.com/harmony-contrib/tree-sitter-arkts/archive/9a97c1e6ac93bc07732c15050a0e560bc63c8d78.tar.gz" }, marker = "platform_machine != 'arm64' or sys_platform != 'darwin'" },
+    { name = "tree-sitter-arkts", version = "0.3.0", source = { path = "vendor/tree_sitter_arkts-0.3.0-cp39-abi3-linux_x86_64.whl" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
     { name = "tree-sitter-arkts", version = "0.3.0", source = { path = "vendor/tree_sitter_arkts-0.3.0-cp39-abi3-macosx_11_0_arm64.whl" }, marker = "platform_machine == 'arm64' and sys_platform == 'darwin'" },
+    { name = "tree-sitter-arkts", version = "0.3.0", source = { path = "vendor/tree_sitter_arkts-0.3.0-cp39-abi3-win_amd64.whl" }, marker = "platform_machine in 'AMD64,x86_64' and sys_platform == 'win32'" },
     { name = "tree-sitter-c" },
     { name = "tree-sitter-cpp" },
     { name = "tree-sitter-go" },
@@ -28,8 +31,9 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "tree-sitter", specifier = "==0.25.2" },
-    { name = "tree-sitter-arkts", marker = "platform_machine != 'arm64' or sys_platform != 'darwin'", url = "https://github.com/harmony-contrib/tree-sitter-arkts/archive/9a97c1e6ac93bc07732c15050a0e560bc63c8d78.tar.gz" },
     { name = "tree-sitter-arkts", marker = "platform_machine == 'arm64' and sys_platform == 'darwin'", path = "vendor/tree_sitter_arkts-0.3.0-cp39-abi3-macosx_11_0_arm64.whl" },
+    { name = "tree-sitter-arkts", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'", path = "vendor/tree_sitter_arkts-0.3.0-cp39-abi3-linux_x86_64.whl" },
+    { name = "tree-sitter-arkts", marker = "platform_machine in 'AMD64,x86_64' and sys_platform == 'win32'", path = "vendor/tree_sitter_arkts-0.3.0-cp39-abi3-win_amd64.whl" },
     { name = "tree-sitter-c", specifier = "==0.24.2" },
     { name = "tree-sitter-cpp", specifier = "==0.23.4" },
     { name = "tree-sitter-go", specifier = "==0.25.0" },
@@ -80,11 +84,13 @@ wheels = [
 [[package]]
 name = "tree-sitter-arkts"
 version = "0.3.0"
-source = { url = "https://github.com/harmony-contrib/tree-sitter-arkts/archive/9a97c1e6ac93bc07732c15050a0e560bc63c8d78.tar.gz" }
+source = { path = "vendor/tree_sitter_arkts-0.3.0-cp39-abi3-linux_x86_64.whl" }
 resolution-markers = [
-    "platform_machine != 'arm64' or sys_platform != 'darwin'",
+    "platform_machine == 'x86_64' and sys_platform == 'linux'",
 ]
-sdist = { hash = "sha256:29515df6b30b69e842d3766d5c4eacd25d5ea49e2880a75f048772f12d07f7af" }
+wheels = [
+    { filename = "tree_sitter_arkts-0.3.0-cp39-abi3-linux_x86_64.whl", hash = "sha256:6735040292cd2cbe135b56a5392f0dd09d216cd79407e79ae074812ac8f51549" },
+]
 
 [package.metadata]
 requires-dist = [{ name = "tree-sitter", marker = "extra == 'core'", specifier = "~=0.23" }]
@@ -99,6 +105,21 @@ resolution-markers = [
 ]
 wheels = [
     { filename = "tree_sitter_arkts-0.3.0-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:d7343878dfbd75130ffccf7c8c7e48c97146712985e69d0a7984e4279e5d78de" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "tree-sitter", marker = "extra == 'core'", specifier = "~=0.23" }]
+provides-extras = ["core"]
+
+[[package]]
+name = "tree-sitter-arkts"
+version = "0.3.0"
+source = { path = "vendor/tree_sitter_arkts-0.3.0-cp39-abi3-win_amd64.whl" }
+resolution-markers = [
+    "platform_machine in 'AMD64,x86_64' and sys_platform == 'win32'",
+]
+wheels = [
+    { filename = "tree_sitter_arkts-0.3.0-cp39-abi3-win_amd64.whl", hash = "sha256:7c277bfd44971fe3eb2cfa94020a60263e2452039bba2dcc8d0cb37a7fead8b9" },
 ]
 
 [package.metadata]

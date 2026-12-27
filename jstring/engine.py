@@ -14,6 +14,7 @@ from .model import Value, unknown
 from .proof import Evidence, collecting
 
 _UNICODE_ESCAPE = re.compile(rb"\\u+[0-9a-fA-F]{4}")
+_UNRESOLVED = unknown("unresolved expression")
 _STRINGS = {
     "string_literal", "string", "template_string", "raw_string_literal",
     "interpreted_string_literal", "concatenated_string", "literal",
@@ -23,6 +24,7 @@ _EXPRESSION_TYPES = _STRINGS | {
     "parenthesized_expression", "ternary_expression", "binary_operator",
     "conditional_expression", "case", "if_expression", "call", "call_expression",
     "invocation", "field", "member_expression", "attribute", "scoped_identifier",
+    "subscript", "subscript_expression",
 }
 
 
@@ -31,6 +33,22 @@ class Evaluator:
 
     def __init__(self, sources: Mapping[str, str | bytes], *, languages: Mapping[str, str] | None = None,
                  explain: bool = False):
+        self._init_snapshot(sources, languages, explain, None)
+
+    def updated(self, sources: Mapping[str, str | bytes], *,
+                languages: Mapping[str, str] | None = None) -> Evaluator:
+        """Build a new snapshot from a complete source map, retaining explain mode.
+
+        Omitting a file removes it. Supply any language overrides again, just as
+        for a fresh Evaluator. Only unchanged syntax trees can be shared. Header
+        inference, symbol indexes and query caches belong to the new snapshot.
+        """
+        snapshot = object.__new__(Evaluator)
+        snapshot._init_snapshot(sources, languages, self.explain, self)
+        return snapshot
+
+    def _init_snapshot(self, sources: Mapping[str, str | bytes], languages: Mapping[str, str] | None,
+                       explain: bool, previous: Evaluator | None):
         self._data: dict[str, bytes] = {}
         self._roots: dict[str, Node] = {}
         self._languages: dict[str, str] = {}
@@ -45,6 +63,13 @@ class Evaluator:
                 data = src.encode("utf-8") if isinstance(src, str) else src
                 if not isinstance(data, bytes):
                     raise TypeError("source must be str or bytes")
+                # Only successful parses populate _data. Keep the exact bytes
+                # backing the tree, without retaining the previous snapshot.
+                if (previous is not None and previous._languages.get(file) == lang
+                        and previous._data.get(file) == data):
+                    self._data[file] = previous._data[file]
+                    self._roots[file] = previous._roots[file]
+                    return
                 data.decode("utf-8")
             except UnicodeError:
                 self._errors[file] = "invalid UTF-8"
@@ -96,7 +121,7 @@ class Evaluator:
 
     def _complete(self, value: Value) -> Value:
         if self.explain and value._proof is None:
-            return Value(value.values, value.reason, Evidence())
+            return Value(value.values, value.reason, Evidence(), value._paths)
         return value
 
     def language_of(self, file: str) -> str | None:
@@ -141,7 +166,7 @@ class Evaluator:
             if node is None or (node.start_byte, node.end_byte) != (start, end):
                 results.append(unknown("not an exact expression range"))
                 continue
-            results.append(unknown("unresolved expression"))
+            results.append(_UNRESOLVED)
             targets[node].append(i)
         if not targets:
             return results
@@ -193,8 +218,12 @@ class Evaluator:
                     while p is not None and p.type in {
                         "call", "call_expression", "member_expression", "attribute",
                         "field", "scoped_identifier", "selector_expression", "object_reference",
-                        "invocation", "qualified_identifier",
+                        "invocation", "qualified_identifier", "subscript", "subscript_expression",
                     }:
+                        if p.type == "subscript" and p.child_by_field_name("value") != n:
+                            break
+                        if p.type == "subscript_expression" and p.child_by_field_name("object") != n:
+                            break
                         if (p.type in {"call", "call_expression"} and p.child_by_field_name("function") != n):
                             break
                         if p.type == "invocation" and n.type != "object_reference":

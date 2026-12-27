@@ -1,0 +1,12 @@
+function title(k) {
+    let a;
+    let b;
+    if (k == 1) {
+        a = "组1";
+        b = "栏1";
+    } else {
+        a = "组2";
+        b = "栏2";
+    }
+    return a + b;
+}

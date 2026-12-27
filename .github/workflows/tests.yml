@@ -29,9 +29,11 @@ jobs:
         with:
           version: "0.12.17"
           enable-cache: false
-      - name: Install locked dependencies
-        run: uv sync --locked
+      - name: Install only prebuilt dependencies
+        run: uv sync --locked --no-build --no-install-project
       - name: Run unit and integration tests
-        run: uv run --locked python -B -m unittest discover -s tests -v
+        run: uv run --no-sync python -B -m unittest discover -s tests -v
       - name: Check expected values for all labeled examples
-        run: uv run --locked python evaluate.py
+        run: uv run --no-sync python evaluate.py
+      - name: Check paired branches and independent choices
+        run: uv run --no-sync python evaluate.py --manifest evaluation/paired/manifest.json

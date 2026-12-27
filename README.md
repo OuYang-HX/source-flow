@@ -1,4 +1,4 @@
-# java-string-eval 0.4.0
+# java-string-eval 0.5.0
 
 [![Tests](https://github.com/OuYang-HX/java-string-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/java-string-eval/actions/workflows/tests.yml)
 
@@ -13,8 +13,8 @@
 ```sh
 git clone https://github.com/OuYang-HX/java-string-eval.git
 cd java-string-eval
-uv sync --locked --python 3.12
-uv run --locked jstring at examples/linked/py/panel.py --line 5 --column 15 --with-source examples/linked/py/labels.py
+uv sync --locked --python 3.12 --no-build --no-install-project
+uv run --no-sync python -m jstring at examples/linked/py/panel.py --line 5 --column 15 --with-source examples/linked/py/labels.py
 ```
 
 预期输出如下。
@@ -23,12 +23,24 @@ uv run --locked jstring at examples/linked/py/panel.py --line 5 --column 15 --wi
 {"kind": "constant", "values": ["【今日简报】"], "reason": null}
 ```
 
-Apple Silicon Mac 随仓库提供专用 ArkTS 解析包。其他平台首次安装可能需要 C 编译器构建该解析器，详情见 [解析器来源](vendor/README.md)。
+上面的命令只安装锁定的二进制依赖，直接运行本仓库的 Python 源码。没有适配当前平台的依赖包时，`--no-build` 会终止安装。Apple Silicon macOS、Linux x86-64 和 Windows x64 随仓库提供 ArkTS 解析包，其他平台需自行提供兼容的 ArkTS wheel 才能处理 `.ets`。见 [解析器来源](vendor/README.md)。已安装命令行入口的用户也可直接用 `jstring` 代替 `uv run --no-sync python -m jstring`。
+
+## 同一次选择决定多段文字
+
+当一个分支同时决定前缀和后缀时，求值器会保留它们的对应关系。试试 [三个分支的 Java 样例](evaluation/paired/three/Panel.java)。
+
+```sh
+uv run --no-sync python -m jstring at evaluation/paired/three/Panel.java --line 15 --column 18
+```
+
+结果为 `组1栏1`、`组2栏2`、`组3栏3`。若两段文字由独立条件决定，全部组合仍可能出现。SQL 的 `UNION ALL` 也保留同一个投影行内各列的配对。见 [25 条专项样例](evaluation/paired/manifest.json)。
+
+只在同一分支合并或同一组投影中建立关联，不尝试证明不同位置的条件等价。每个值至多跟踪 16 条路径，每条最多 12 个选择。超过预算会放弃部分关联，因此可能包含额外组合。不同字符串超过 8 个时返回 `unknown`。
 
 ## 批量回放 ast-grep 记录
 
 ```sh
-.venv/bin/jstring annotate --capture TITLE examples/polyglot/src/* \
+uv run --no-sync python -m jstring annotate --capture TITLE examples/polyglot/src/* \
   < examples/polyglot/matches.ndjson | jq -c '[.language,.text,.stringValue]'
 ```
 
@@ -47,10 +59,10 @@ Apple Silicon Mac 随仓库提供专用 ArkTS 解析包。其他平台首次安�
 只查一个表达式可以直接用行列号。在前两行中，列号位于拼接运算符上。
 
 ```sh
-.venv/bin/jstring at examples/polyglot/src/ui.ets --line 10 --column 20
-.venv/bin/jstring at examples/polyglot/src/ui.sql --line 1 --column 13
-.venv/bin/jstring at examples/polyglot/src/ui.go --line 10 --column 13
-.venv/bin/jstring at examples/polyglot/src/ui.c --line 5 --column 13
+uv run --no-sync python -m jstring at examples/polyglot/src/ui.ets --line 10 --column 20
+uv run --no-sync python -m jstring at examples/polyglot/src/ui.sql --line 1 --column 13
+uv run --no-sync python -m jstring at examples/polyglot/src/ui.go --line 10 --column 13
+uv run --no-sync python -m jstring at examples/polyglot/src/ui.c --line 5 --column 13
 ```
 
 ## 多文件示例
@@ -58,14 +70,14 @@ Apple Silicon Mac 随仓库提供专用 ArkTS 解析包。其他平台首次安�
 可在一个批次内解析显式提供的常量定义和简单字符串包装函数。SQL 的列名解析限于当前查询。文件清单中需要同时包含调用方和相关声明，工具不会按源码中的路径读取其他文件。
 
 ```sh
-.venv/bin/jstring annotate --capture TITLE examples/linked/*/* \
+uv run --no-sync python -m jstring annotate --capture TITLE examples/linked/*/* \
   < examples/linked/matches.ndjson | jq -c '[.file,.text,.stringValue]'
 ```
 
 例如 [Panel.ets](examples/linked/arkts/Panel.ets) 从 [labels.ets](examples/linked/arkts/labels.ets) 导入了常量和包装函数。`badge(prefix + '简报')` 得到 `【今日简报】`，`badge(this.suffix)` 使用可变状态，保留未知。也可单独查这个位置。
 
 ```sh
-.venv/bin/jstring at examples/linked/arkts/Panel.ets --line 9 --column 14 \
+uv run --no-sync python -m jstring at examples/linked/arkts/Panel.ets --line 9 --column 14 \
   --with-source examples/linked/arkts/labels.ets
 ```
 
@@ -83,12 +95,12 @@ Apple Silicon Mac 随仓库提供专用 ArkTS 解析包。其他平台首次安�
 | 语言或语法 | 已覆盖 | 主要边界 |
 |---|---|---|
 | Java | 赋值、分支、拼接、内联 `StringBuilder`、跨文件静态常量与简单静态方法 | 不做完整类型检查及动态派发 |
-| JavaScript / JSX、TypeScript / TSX | 局部变量、模板字符串、条件分支、相对路径 ES 模块的具名/默认/命名空间导入、导出常量和简单箭头函数 | 不加载包管理器、路径别名配置或动态模块，不展开复杂函数 |
+| JavaScript / JSX、TypeScript / TSX | 局部变量、模板字符串、条件分支、冻结对象的固定键、相对路径 ES 模块的具名/默认/命名空间导入、导出常量和简单箭头函数 | 不加载包管理器、路径别名配置或动态模块，不展开复杂函数 |
 | ArkTS `.ets` | 专用语法，`@Component struct`、`build()`、ArkUI 组件内的表达式与相对路径导入 | 不假设 `@State` 运行时值固定 |
 | Go | `const`、`var`、`:=`、原始字符串、条件分支，同目录且同包的字符串常量和单返回函数 | 不加载外部包、构建标签和整个模块图 |
 | C | `const char *`、常量数组、相邻字面量、条件赋值、显式提供的本地头文件和简单字符串返回函数 | 不模拟通用指针别名或宏展开 |
 | C++ | `std::string`、简单 `auto` 与 `constexpr`、拼接、引号包含的本地头文件和简单包装 | 不实例化模板、不选择重载。传给函数后可能按引用变化 |
-| Python | 赋值、简单 f-string、分支、同目录和相对导入、`as`、唯一大写模块常量、简单单返回函数 | 不查询 sys.path，不导入模块。不推断复杂格式、动态模块或闭包 |
+| Python | 赋值、简单 f-string、单层字符串字典、分支、同目录和相对导入、`as`、唯一大写模块常量、简单单返回函数 | 不查询 sys.path，不导入模块。不推断复杂格式、动态模块或闭包 |
 | Rust | `let`、普通和原始字符串、简单 `if`、`mod`、`use` 和别名、公开字符串常量、简单函数 | 不展开宏，不解析 Cargo 依赖或通用引用语义 |
 | SQL | SQLite 风格 SELECT 列表、拼接、CASE、普通 WITH、单一来源的子查询、UNION / UNION ALL 候选、`coalesce`、`ifnull` 和字符串 `concat` | 不读取数据库，不推断真实表的列值、多表连接、递归查询或其他方言 |
 
@@ -100,6 +112,12 @@ Apple Silicon Mac 随仓库提供专用 ArkTS 解析包。其他平台首次安�
 - `--lang` 在 `at` 中仅覆盖主文件，在 `annotate` 中覆盖所有显式文件。混合批次通常不需要此参数。命中记录的 `language` 若与选定的解析器不符，结果为 `unknown`。
 - Python 中可以用 `Evaluator(sources, languages={"title.h": "cpp"})` 逐文件覆盖。文件和捕获坐标均使用同一版本的 UTF-8 源码。示例见 [test_polyglot.py](tests/test_polyglot.py)。
 
+### 静态文案表
+
+- JavaScript、TypeScript 和 ArkTS 支持 `const labels = Object.freeze({ home: "首页" })` 后读取 `labels.home` 或 `labels[key]`，键需要能确定为一个字符串。假设标准内建函数未被替换，发现 `Object` 遮蔽或其他可疑用法时会保守放弃。普通可变对象、动态字段、展开和 getter 不参与求值。
+- Python 支持 `{"home": "首页"}["home"]`，也支持在函数中给局部变量赋予字面量字典后紧接着用一条简单语句读取它。中间隔有其他操作、存在别名或键值不明确时保留未知。
+- 两种表最多 32 项、128 KiB 源码。重复键和缺失键均返回未知。分析器只看语法树，不调用 JS 或 Python 代码。
+
 ## 用 ast-grep 重新生成混合样例
 
 这一步可选。下方命令只针对本包内的样例和语法库。示例 [sgconfig.yml](examples/polyglot/sgconfig.yml) 为 ArkTS、SQL 配置了两份额外的本机语法库，其他语言使用 ast-grep 内置语法。附带的原生库适用 Apple Silicon macOS。仅在已核对配置与本机库来源时为本次命令开启 `--custom-languages allow`，不改变任何项目的持久信任配置。
@@ -107,7 +125,7 @@ Apple Silicon Mac 随仓库提供专用 ArkTS 解析包。其他平台首次安�
 ```sh
 ast-grep --custom-languages allow scan --config examples/polyglot/sgconfig.yml \
   --json=stream examples/polyglot/src |
-  .venv/bin/jstring annotate --capture TITLE examples/polyglot/src/*
+  uv run --no-sync python -m jstring annotate --capture TITLE examples/polyglot/src/*
 ```
 
 [示例规则](examples/polyglot/rules/labels.yml) 的 C 模式提供了完整语句上下文，再用 `call_expression` 选择调用节点。各语言的规则共用捕获名 `TITLE`，也可以通过下文的 `--bindings` 配置分别指定。
@@ -117,7 +135,7 @@ ast-grep --custom-languages allow scan --config examples/polyglot/sgconfig.yml \
 ## Java 示例与原有规则
 
 ```sh
-.venv/bin/jstring annotate examples/src/demo/Panel.java examples/src/text/Titles.java \
+uv run --no-sync python -m jstring annotate examples/src/demo/Panel.java examples/src/text/Titles.java \
   --bindings examples/bindings.json < examples/matches.ndjson
 ```
 
@@ -141,7 +159,7 @@ ast-grep --custom-languages allow scan --config examples/polyglot/sgconfig.yml \
 
 ```sh
 ast-grep scan -r examples/caption.yml --json=stream examples/src |
-  .venv/bin/jstring annotate --capture TITLE \
+  uv run --no-sync python -m jstring annotate --capture TITLE \
     examples/src/demo/Panel.java examples/src/text/Titles.java
 ```
 
@@ -162,7 +180,7 @@ ast-grep scan -r examples/caption.yml --json=stream examples/src |
 ## Java 单一位置示例
 
 ```sh
-.venv/bin/jstring at examples/src/demo/Panel.java --line 17 --column 17 \
+uv run --no-sync python -m jstring at examples/src/demo/Panel.java --line 17 --column 17 \
   --with-source examples/src/text/Titles.java
 ```
 
@@ -177,19 +195,20 @@ ast-grep scan -r examples/caption.yml --json=stream examples/src |
 `at` 和 `annotate` 都可加 `--explain`。默认输出保持不变。先从 Java 示例看一条跨文件结果。
 
 ```sh
-uv run --locked jstring at examples/src/demo/Panel.java --line 17 --column 17 \
+uv run --no-sync python -m jstring at examples/src/demo/Panel.java --line 17 --column 17 \
   --with-source examples/src/text/Titles.java --explain
 ```
 
 结果仍是 `【今日简报】`。`explanation.steps` 会指向 [Titles.java](examples/src/text/Titles.java) 第 4、5 行的常量和第 9 行的返回表达式，以及 [Panel.java](examples/src/demo/Panel.java) 第 15 至 17 行的声明、调用和读取。批量模式的步骤位于每条记录的 `stringValue.explanation.steps`。
 
 ```sh
-uv run --locked jstring annotate --explain --capture TITLE examples/linked/*/* \
+uv run --no-sync python -m jstring annotate --explain --capture TITLE examples/linked/*/* \
   < examples/linked/matches.ndjson
 ```
 
 - `op` 是操作，`kind` 是该步的求值结果类别。步骤按结果依赖关系组织，不代表运行时执行顺序。对应语法节点的步骤有 `file`、从 1 开始的 `line` 和 UTF-8 字节区间 `byteOffset`。拼接和分支合并等内部操作可没有独立位置。
 - 步骤不附加源码片段或中间字符串。命令行使用相对路径，当前目录外的文件显示为 `@序号/文件名`。原始 ast-grep 记录及最终候选值仍会保留。
+- 已求值的两个分支合并后为未知时，`join` 步骤中的 `inputKinds` 列出两侧的类别。例如 `["constant", "unknown"]` 表示一侧有固定值，另一侧尚未确定。顶层 `values` 仍为空。
 - 最多保留最后 64 步。更长的记录会标记 `truncated: true`。无法定位表达式时步骤可以为空，原因见 `reason`。
 
 ## Python 接口
@@ -207,16 +226,31 @@ print(value.to_dict())
 
 用 `Evaluator({"Tab.java": src}, explain=True)` 开启解释，调用 `value.to_dict()` 读取。文件名沿用传入的键。
 
-批量使用 `ev.at_many(file, [(start, end, text), ...])`。预期原文可填 `None`。复用同一个 `Evaluator` 时，每份输入只解析一次。源码变化后新建实例。每个实例仅供串行调用。
+批量使用 `ev.at_many(file, [(start, end, text), ...])`。预期原文可填 `None`。复用同一个 `Evaluator` 时，每份输入只解析一次。每个实例仅供串行调用。
 
-非 Java 适配器会在第一次查询对应语言时建立索引。[snapshot.py](jstring/snapshot.py) 按声明和实参组合缓存已知值，每个缓存最多 1,024 项，定义嵌套深度最多 40 层，单次顶层解析最多 4,096 次定义查找。每个快照独立。只想替换依赖文件时也要重建快照。
+### 只重新解析有变化的文件
+
+```python
+from jstring import Evaluator
+
+files = {"panel.py": "from labels import TITLE\ncaption(TITLE)",
+         "labels.py": 'TITLE = "首页"'}
+current = Evaluator(files, explain=True)
+new = current.updated({**files, "labels.py": 'TITLE = "目录"'})
+assert new.at_position("panel.py", 2, 10).values == ("目录",)
+assert current.at_position("panel.py", 2, 10).values == ("首页",)
+```
+
+`updated` 接收下一版**完整文件映射**，省略的文件会移除。`explain` 自动继承，如果有语言覆盖需要重新传入 `languages=...`。同名、同语法、字节相同且上次解析成功的文件共享语法树。修改过的文件整份重解析。每次重建头文件归属、声明索引和求值缓存，避免沿用旧结果或旧位置。单独启动的命令行进程之间不共享缓存。
+
+非 Java 适配器会在第一次查询对应语言时建立索引。[snapshot.py](jstring/snapshot.py) 按声明和实参组合缓存已知值，每个缓存最多 1,024 项，定义嵌套深度最多 40 层，单次顶层解析最多 4,096 次定义查找。各快照的语义缓存独立。
 
 ## 实现与 Java 细节
 
 1. [engine.py](jstring/engine.py) 通过 [languages.py](jstring/languages.py) 加载对应语法和适配器，解析指定文件并定位、去重查询节点。Java 的方法分组由 [java.py](jstring/java.py) 实现。独立命令和 ast-grep 通过 JSON 交换位置，命中文件会在本工具中再解析一次。
 2. [flow.py](jstring/flow.py) 在同一批次内按方法顺序遍历一次，跟踪局部声明、作用域、复制、`=`、字符串 `+=`、`if/else` 和提前返回。未知分支合并时保留未知。循环、`try` 等可能写入的变量会失去原有的确定值。
 3. [symbols.py](jstring/symbols.py) 为顶层类与接口建立轻量索引。支持同包、明确导入、明确静态导入及可唯一定位的全限定名。仅传播简单 `static final String` 常量。字段初始化中的方法调用和条件表达式保守返回未知，避免依赖类初始化顺序。
-4. [expressions.py](jstring/expressions.py) 计算普通字符串字面量、括号、字符串 `+`、`concat`、三元式及可唯一解析的静态包装方法。包装方法要求单条 `return`、参数和返回值均为 String、无重载和泛型。最多缓存 1,024 个已知结果，键包含声明和本次实参。
+4. [expressions.py](jstring/expressions.py) 计算普通字符串字面量、括号、字符串 `+`、`concat`、三元式及可唯一解析的静态包装方法。包装方法要求单条 `return`、参数和返回值均为 String、无重载和泛型。每个快照最多缓存 1,024 个已核实的方法签名和 1,024 个已知调用或字段结果。命中签名缓存时仍会检查作用域与实参数量。
 5. [model.py](jstring/model.py) 每个结果最多保留 8 个候选，每个值最多 4,096 个码点。表达式递归深度限制为 48，每次顶层求值最多访问 4,096 个表达式节点。超过上限或遇到循环引用时返回未知，不截断后冒充完整结果。
 
 支持直接写在同一表达式中的 `new StringBuilder("今日").append("简报").toString()`。构造器可为空或传入已知字符串，追加操作只支持单个已知字符串参数。无法确定类型、存在别名或跨语句修改时保留未知。见 [Java 测试](tests/test_java_text.py)。
@@ -225,13 +259,18 @@ print(value.to_dict())
 
 ## 验证
 
+本轮新旧版本的耗时和峰值内存见[性能对照](evaluation/performance.md)。
+
 ```sh
-uv run --locked python -B -m unittest discover -s tests -v
-uv run --locked python evaluate.py
-.venv/bin/python bench.py
-.venv/bin/python bench.py --linked
+uv run --no-sync python -B -m unittest discover -s tests -v
+uv run --no-sync python evaluate.py
+uv run --no-sync python evaluate.py --manifest evaluation/paired/manifest.json
+uv run --no-sync python bench.py
+uv run --no-sync python bench.py --linked
+uv run --no-sync python bench.py --updated
+uv run --no-sync python bench.py --linked --updated
 ```
 
 [自动测试](.github/workflows/tests.yml) 在推送到 `main` 或向其提交拉取请求时运行，覆盖 Linux、macOS 和 Windows 上的 Python 3.12。[评测脚本](evaluate.py) 将三组界面文案与 [37 条独立标注](evaluation/manifest.json) 对照，预期为 23 个单一值、5 组有限候选和 9 个未知。报告单独统计错误单一值、遗漏和额外记录。通过这些样例无法推算真实项目的误报率。见 [评测说明及自定义样例](evaluation/README.md)。
 
-[bench.py](bench.py) 默认生成 200 个 Java 小类和 1 个公共类，检查 2,000 个表达式。`--linked` 将多文件示例复制到 50 个独立的内存目录，测量 900 份小文件、800 个表达式。预热 1 次后取 7 次的中位数，计时范围覆盖内存中的解析、建索引和求值，不含文件读取、进程启动、ast-grep 或 JSON 处理。实际项目需要用自身的文件大小和命中分布单独测量。
+[bench.py](bench.py) 默认生成 200 个 Java 小类和 1 个公共类，检查 2,000 个表达式。`--linked` 将多文件示例复制到 50 个独立的内存目录，测量 900 份小文件、800 个表达式。叠加 `--updated` 时每轮仅更改一个文件末尾的换行，重新计算全部查询。预热 1 次后取 7 次的中位数，计时范围覆盖内存中的解析、建索引和求值，不含文件读取、进程启动、ast-grep 或 JSON 处理。实际项目需要用自身的文件大小和命中分布单独测量。

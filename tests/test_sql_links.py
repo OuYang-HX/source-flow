@@ -36,6 +36,26 @@ class SqlLinksTests(unittest.TestCase):
         self.assertEqual([v.values for v in e.at_many(
             "a.sql", [(second, second + 1, "t"), (first, first + 1, "t")])], [(), ("A",)])
 
+    def test_projection_keeps_union_rows_and_shared_prefixes(self):
+        rows = "SELECT 'a','1' UNION ALL SELECT 'b','2' UNION ALL SELECT 'a','3'"
+        expr = "concat(x, '-', y, x)"
+        stmt = (f"WITH labels(a,b) AS ({rows}), items(x,y) AS (SELECT a,b FROM labels) "
+                f"SELECT {expr} FROM items")
+        for explain in (False, True):
+            ev = Evaluator({"labels.sql": stmt}, explain=explain)
+            # Fill the per-column cache in reverse order before evaluating.
+            for column in ("y", "x"):
+                pos = stmt.rindex(column)
+                self.assertIsNone(ev.at("labels.sql", pos, pos + 1).reason)
+            start = stmt.index(expr)
+            v = ev.at("labels.sql", start, start + len(expr))
+            self.assertEqual(v.values, ("a-1a", "b-2b", "a-3a"))
+
+    def test_two_unrelated_case_expressions_still_combine(self):
+        result = value("SELECT «(CASE WHEN u THEN 'a' ELSE 'b' END) || "
+                       "(CASE WHEN v THEN '1' ELSE '2' END)» FROM flags")
+        self.assertEqual(set(result.values), {"a1", "a2", "b1", "b2"})
+
     def test_ambiguous_or_recursive_relations(self):
         for src in [
             "WITH l AS (SELECT 'A' AS t) SELECT «t» FROM l, other",

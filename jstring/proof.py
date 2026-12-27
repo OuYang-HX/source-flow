@@ -34,11 +34,14 @@ class _Step:
     line: int = 0
     start: int = 0
     end: int = 0
+    input_kinds: tuple[str, str] | None = None
 
     def to_dict(self) -> dict:
         item = {"op": self.op, "kind": self.kind}
         if self.file is not None:
             item.update(file=self.file, line=self.line, byteOffset={"start": self.start, "end": self.end})
+        if self.input_kinds is not None:
+            item["inputKinds"] = list(self.input_kinds)
         return item
 
 
@@ -52,8 +55,10 @@ class Evidence:
 
 
 def cache_arg(value: Value):
-    """The same string from two different source expressions needs distinct evidence."""
-    return value if value._proof is None else (value, value._proof)
+    """Equal strings can carry different evidence or branch constraints."""
+    if value._proof is None and value._paths is None:
+        return value
+    return value, value._proof, value._paths
 
 
 def _record(result: Value, inputs: tuple[Value, ...], event: _Step) -> Value:
@@ -67,17 +72,18 @@ def _record(result: Value, inputs: tuple[Value, ...], event: _Step) -> Value:
     steps.append(event)
     # Keep the last operations (including the query) even for very long chains.
     proof = Evidence(tuple(steps[-MAX_STEPS:]), truncated or len(steps) > MAX_STEPS)
-    return Value(result.values, result.reason, proof)
+    return Value(result.values, result.reason, proof, result._paths)
 
 
 def combine(op: str, a: Value, b: Value, result: Value) -> Value:
     if _sources.get() is None:
         return result
-    if op == "join" and a is b:
-        return a
     if op == "concat" and a._proof is None and a.values == ("",) and b == result:
         return b
-    return _record(result, (a, b), _Step(op, result.kind))
+    # A partial branch is useful evidence, but never a complete list of
+    # candidates. Report only the input categories, not their contents.
+    kinds = (a.kind, b.kind) if op == "join" and result.reason is not None else None
+    return _record(result, (a, b), _Step(op, result.kind, input_kinds=kinds))
 
 
 def step(operation: str, node: Node, result: Value, *inputs: Value) -> Value:
@@ -101,6 +107,7 @@ _OPS = {
     "template_string": "template", "string_fragment": "literal",
     "identifier": "read", "scoped_identifier": "read", "field_access": "read",
     "member_expression": "read", "attribute": "read", "field": "read",
+    "subscript": "lookup", "subscript_expression": "lookup",
     "call": "call", "call_expression": "call", "method_invocation": "call", "invocation": "call",
     "ternary_expression": "conditional", "conditional_expression": "conditional",
     "if_expression": "conditional", "case": "conditional",

@@ -58,6 +58,17 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(sum(s["total"] for s in data["by_language"].values()), 37)
         self.assertEqual(data["by_language"]["java"]["total"], 8)
 
+    def test_paired_and_independent_labels(self):
+        manifest = ROOT / "evaluation" / "paired" / "manifest.json"
+        out = io.StringIO()
+        with redirect_stdout(out):
+            status = main(["--manifest", str(manifest)])
+        self.assertEqual(status, 0, out.getvalue())
+        data = json.loads(out.getvalue())
+        self.assertEqual(data["overall"]["exact"], 25)
+        self.assertEqual(data["overall"]["total"], 25)
+        self.assertEqual(len(data["by_language"]), 8)
+
     def test_custom_manifest_and_reordered_records(self):
         self.assertEqual(self.invoke(0)["overall"]["unknown_rate"], .5)
         self.matches([self.record("name"), self.record('"private-caption"')])

@@ -7,8 +7,8 @@ from __future__ import annotations
 from bisect import bisect_left
 from tree_sitter import Node
 
-from .ecma_links import Modules, Reference, signature
-from .model import Value, cache_arg, children, concat, join, literal, step, text, traced, unknown
+from .ecma_links import WRITES, Modules, Reference, signature
+from .model import MAX_LENGTH, Value, cache_arg, children, concat, join, literal, step, text, traced, unknown
 from .snapshot import Memo
 
 _FUNCTIONS = {
@@ -16,8 +16,6 @@ _FUNCTIONS = {
     "generator_function_declaration", "method_definition", "arrow_function",
 }
 _DECLS = {"lexical_declaration", "variable_declaration"}
-_WRITES = {"assignment_expression", "augmented_assignment_expression",
-           "update_expression", "for_in_statement"}
 _ABSENT = unknown("unresolved or mutable binding")
 _ESCAPES = {
     "\\": "\\", "'": "'", '"': '"', "`": "`", "$": "$", "/": "/",
@@ -45,7 +43,7 @@ def _identifiers(n: Node | None) -> set[str]:
 
 
 def _write_names(n: Node) -> set[str]:
-    if n.type in _WRITES:
+    if n.type in WRITES:
         return _identifiers(n.child_by_field_name("left") or n.child_by_field_name("argument"))
     if n.type == "variable_declarator":
         return _identifiers(n.child_by_field_name("name"))
@@ -92,12 +90,59 @@ class _Local:
         return self.memo.resolve((self, args), compute, cache_key=key)
 
 
-_ENV = dict[str, Value | Reference | _Local]
+class _Table(dict[str, Value]):
+    """Own string fields of a const initialized by Object.freeze({...})."""
+
+    __slots__ = ()
+
+
+_ENV = dict[str, Value | Reference | _Local | _Table]
+
+
+def _freeze_call(n: Node | None) -> bool:
+    if n is None or n.type != "call_expression":
+        return False
+    fn = n.child_by_field_name("function")
+    return bool(fn and fn.type == "member_expression" and fn.end_byte - fn.start_byte == len(b"Object.freeze")
+                and fn.text == b"Object.freeze"
+                and not n.child_by_field_name("optional_chain")
+                and not n.child_by_field_name("type_arguments"))
+
+
+def _frozen_table(call: Node, env: _ENV) -> _Table | None:
+    args = call.child_by_field_name("arguments")
+    if not args or args.type != "arguments" or args.named_child_count != 1:
+        return None
+    obj = args.named_child(0)
+    if obj.type != "object" or obj.named_child_count > 32 or obj.end_byte - obj.start_byte > 32 * MAX_LENGTH:
+        return None
+    fields = _Table()
+    for pair in children(obj):
+        if pair.type != "pair":
+            return None
+        key = pair.child_by_field_name("key")
+        expr = pair.child_by_field_name("value")
+        if key.type == "property_identifier" and b"\\" not in key.text:
+            name = _name(key)
+        elif key.type == "string" and (quoted := _value(key, env)).kind == "constant":
+            name = quoted.values[0]
+        else:
+            return None
+        if name in fields or name in {"__proto__", "constructor", "prototype"}:
+            return None
+        if expr.type != "string" and not (expr.type == "identifier" and isinstance(env.get(_name(expr)), Value)):
+            return None
+        item = _value(expr, env)
+        if item.kind != "constant":
+            return None
+        fields[name] = step("field", pair, item)
+    return fields
 
 
 def _lookup(n: Node, env: _ENV) -> Reference | Value | _Local:
     if n.type == "identifier":
-        return env.get(_name(n), _ABSENT)
+        ref = env.get(_name(n), _ABSENT)
+        return _ABSENT if isinstance(ref, _Table) else ref
     if n.type == "member_expression" and not n.child_by_field_name("optional_chain"):
         receiver = n.child_by_field_name("object")
         key = n.child_by_field_name("property")
@@ -105,6 +150,8 @@ def _lookup(n: Node, env: _ENV) -> Reference | Value | _Local:
             ref = env.get(_name(receiver))
             if isinstance(ref, Reference):
                 return ref.member(_name(key)) or _ABSENT
+            if isinstance(ref, _Table):
+                return ref.get(_name(key), _ABSENT)
     return _ABSENT
 
 
@@ -121,6 +168,13 @@ def _value(n: Node, env: _ENV, depth: int = 0) -> Value:
     if kind in {"identifier", "member_expression"}:
         ref = _lookup(n, env)
         return ref if isinstance(ref, Value) else ref.read()
+    if kind == "subscript_expression" and not get("optional_chain"):
+        receiver = get("object")
+        if receiver.type == "identifier" and isinstance(table := env.get(_name(receiver)), _Table):
+            key = sub(get("index"))
+            if key.kind == "constant":
+                return step("read", n, table.get(key.values[0], _ABSENT), key)
+        return _ABSENT
     if kind == "call_expression":
         ref = _lookup(get("function"), env)
         args = get("arguments")
@@ -170,7 +224,7 @@ def _value(n: Node, env: _ENV, depth: int = 0) -> Value:
         pending = [test]
         while pending:
             part = pending.pop()
-            if part.type in _WRITES or part.type in {"call_expression", "new_expression", "await_expression"}:
+            if part.type in WRITES or part.type in {"call_expression", "new_expression", "await_expression"}:
                 return unknown("unsupported condition effects")
             pending.extend(children(part))
         condition = test.type
@@ -192,7 +246,7 @@ def _declarators(node: Node):
 
 class _Flow:
     def __init__(self, root: Node, targets: list[Node], results: dict[Node, Value],
-                 functions: dict[Node, Reference] | None = None):
+                 functions: dict[Node, Reference] | None = None, *, native_freeze: bool = True):
         self.targets = sorted(targets, key=lambda x: x.start_byte)
         self.starts = [x.start_byte for x in self.targets]
         self.results = results
@@ -204,29 +258,49 @@ class _Flow:
         declared = set()
         self.hoisted = set()
         self.dynamic = False
+        self.native_freeze = native_freeze
         # A local may be changed by a callback, even before its declaration in
         # the source text. Do not propagate those mutable names in this frame.
         stack = [(root, False)]
         while stack:
             n, nested = stack.pop()
-            if n.type in {"identifier", "type_identifier", "shorthand_property_identifier_pattern"} and b"\\" in n.text:
-                self.dynamic = True  # escaped bindings could shadow other names
-            if n.type == "call_expression" and (fn := n.child_by_field_name("function")):
+            kind = n.type
+            if kind in {"identifier", "type_identifier", "shorthand_property_identifier_pattern"}:
+                raw = n.text
+                if b"\\" in raw:
+                    self.dynamic = True  # escaped bindings could shadow other names
+                # Conservatively reject Object declarations, imports, aliases
+                # and any use except as the receiver of Object.freeze(...).
+                if raw == b"Object":
+                    member = n.parent
+                    if member.type != "member_expression" or not _freeze_call(member.parent):
+                        self.native_freeze = False
+                elif raw in {b"globalThis", b"window", b"global", b"self", b"Reflect"}:
+                    self.native_freeze = False
+            elif kind == "shorthand_property_identifier" and n.text == b"Object":
+                self.native_freeze = False
+            elif kind == "this" and (n.parent.type != "member_expression"
+                                       or n.parent.child_by_field_name("property").text == b"Object"):
+                self.native_freeze = False
+            if kind == "call_expression" and (fn := n.child_by_field_name("function")):
                 if fn.type == "identifier" and _name(fn) == "eval":
                     self.dynamic = True
-            if n.type in _WRITES:
+            if kind in WRITES:
                 names = _write_names(n)
                 self.reassigned.update(names)
                 if nested:
                     self.captured_writes.update(names)
-            elif n.type in {"function_declaration", "function_signature"}:
+            elif kind == "unary_expression" and n.child(0).type == "delete":
+                self.reassigned.update(_identifiers(n.child_by_field_name("argument")))
+            elif kind in {"function_declaration", "function_signature"}:
                 names = _identifiers(n.child_by_field_name("name"))
                 self.reassigned.update(declared & names)
                 declared.update(names)
             elif not nested and n.type == "variable_declaration":
                 for name, _ in _declarators(n):
                     self.hoisted.update(_identifiers(name))
-            stack.extend((c, nested or c.type in _FUNCTIONS) for c in children(n))
+            if n.named_child_count:
+                stack.extend((c, nested or c.type in _FUNCTIONS) for c in children(n))
 
     def within(self, n: Node) -> list[Node]:
         first = bisect_left(self.starts, n.start_byte)
@@ -260,7 +334,7 @@ class _Flow:
                 binding = param.child_by_field_name("pattern") or param
                 if binding.type == "identifier":
                     inherited[_name(binding)] = unknown("parameter: " + _name(binding))
-        _Flow(body, targets, self.results).run(body, inherited, fixed)
+        _Flow(body, targets, self.results, native_freeze=self.native_freeze).run(body, inherited, fixed)
 
     def expression(self, n: Node, env: _ENV, constants: set[str], *, bind: bool = False) -> Value | None:
         """Expressions containing writes lose precision, including sibling reads."""
@@ -348,6 +422,9 @@ class _Flow:
                 elif const:
                     if not self.module and initializer.type in {"arrow_function", "function_expression"}:
                         value = _Local(initializer, env, constants, self.memo)
+                    elif (self.native_freeze and _freeze_call(initializer)
+                          and _name(name) not in self.reassigned and "Object" not in env):
+                        value = _frozen_table(initializer, env) or _ABSENT
                     else:
                         value = step("declare", name.parent, value)
                     env[_name(name)] = self.functions.get(initializer, value)
@@ -369,11 +446,14 @@ class _Flow:
             left = self.statement(yes, other, constants)
             right = not no or self.statement(no, env, constants)
             if left and right:
+                choice = object()
                 for name in env:
                     a, b = other.get(name, _ABSENT), env[name]
                     # Equal results can originate from different assignments.
-                    if a is not b and isinstance(a, Value) and isinstance(b, Value):
-                        env[name] = join(a, b)
+                    if a is b:
+                        continue
+                    if isinstance(a, Value) and isinstance(b, Value):
+                        env[name] = join(a, b, choice)
                     elif a != b:
                         env[name] = _ABSENT
             elif left:

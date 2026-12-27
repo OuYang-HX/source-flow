@@ -49,6 +49,20 @@ class TestSymbols(unittest.TestCase):
         _, params, expr = self.symbols.method(owner, "Labels", "label", 2)
         self.assertEqual((params, text(expr)), (("left", "right"), 'left + " " + right'))
 
+    def test_cached_signature_still_checks_arity_and_caller_scope(self):
+        self.load("""package ui;
+            class App {
+                String show() { return Labels.title(); }
+                String hide(Other Labels) { return Labels.title(); }
+            }""")
+        visible = self.owner("show")
+        hidden = self.owner("hide")
+        first = self.symbols.method(visible, "Labels", "title", 0)
+        self.assertIsInstance(first, tuple)
+        self.assertIsInstance(self.symbols.method(visible, "Labels", "title", 1), str)
+        self.assertIn("shadowed", self.symbols.method(hidden, "Labels", "title", 0))
+        self.assertIs(self.symbols.method(visible, "Labels", "title", 0), first)
+
     def test_same_package_and_explicit_static_imports(self):
         self.load("""package ui; import static ui.Labels.OK; import static ui.Labels.label;
             class App { String show() { return label(OK, Labels.CANCEL); } }""")

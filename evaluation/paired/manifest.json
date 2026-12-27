@@ -1,0 +1,304 @@
+{
+  "suites": [
+    {
+      "sources": [
+        "two/Panel.java"
+      ],
+      "expected": {
+        "two/Panel.java@236:241": [
+          "组1栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "two/Panel.js"
+      ],
+      "expected": {
+        "two/Panel.js@170:175": [
+          "组1栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "two/Panel.ts"
+      ],
+      "expected": {
+        "two/Panel.ts@202:207": [
+          "组1栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "two/Panel.ets"
+      ],
+      "expected": {
+        "two/Panel.ets@202:207": [
+          "组1栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "two/Panel.go"
+      ],
+      "expected": {
+        "two/Panel.go@199:204": [
+          "组1栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "two/Panel.cpp"
+      ],
+      "expected": {
+        "two/Panel.cpp@212:217": [
+          "组1栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "two/panel.py"
+      ],
+      "expected": {
+        "two/panel.py@126:131": [
+          "组1栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "two/panel.sql"
+      ],
+      "expected": {
+        "two/panel.sql@112:118": [
+          "组1栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "three/Panel.java"
+      ],
+      "expected": {
+        "three/Panel.java@313:318": [
+          "组1栏1",
+          "组2栏2",
+          "组3栏3"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "three/Panel.js"
+      ],
+      "expected": {
+        "three/Panel.js@235:240": [
+          "组1栏1",
+          "组2栏2",
+          "组3栏3"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "three/Panel.ts"
+      ],
+      "expected": {
+        "three/Panel.ts@267:272": [
+          "组1栏1",
+          "组2栏2",
+          "组3栏3"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "three/Panel.ets"
+      ],
+      "expected": {
+        "three/Panel.ets@267:272": [
+          "组1栏1",
+          "组2栏2",
+          "组3栏3"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "three/Panel.go"
+      ],
+      "expected": {
+        "three/Panel.go@262:267": [
+          "组1栏1",
+          "组2栏2",
+          "组3栏3"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "three/Panel.cpp"
+      ],
+      "expected": {
+        "three/Panel.cpp@277:282": [
+          "组1栏1",
+          "组2栏2",
+          "组3栏3"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "three/panel.py"
+      ],
+      "expected": {
+        "three/panel.py@181:186": [
+          "组1栏1",
+          "组2栏2",
+          "组3栏3"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "three/panel.sql"
+      ],
+      "expected": {
+        "three/panel.sql@162:168": [
+          "组1栏1",
+          "组2栏2",
+          "组3栏3"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "full/Panel.java"
+      ],
+      "expected": {
+        "full/Panel.java@290:295": [
+          "组1栏1",
+          "组1栏2",
+          "组2栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "full/Panel.js"
+      ],
+      "expected": {
+        "full/Panel.js@200:205": [
+          "组1栏1",
+          "组1栏2",
+          "组2栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "full/Panel.ts"
+      ],
+      "expected": {
+        "full/Panel.ts@242:247": [
+          "组1栏1",
+          "组1栏2",
+          "组2栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "full/Panel.ets"
+      ],
+      "expected": {
+        "full/Panel.ets@242:247": [
+          "组1栏1",
+          "组1栏2",
+          "组2栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "full/Panel.go"
+      ],
+      "expected": {
+        "full/Panel.go@235:240": [
+          "组1栏1",
+          "组1栏2",
+          "组2栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "full/Panel.cpp"
+      ],
+      "expected": {
+        "full/Panel.cpp@248:253": [
+          "组1栏1",
+          "组1栏2",
+          "组2栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "full/panel.py"
+      ],
+      "expected": {
+        "full/panel.py@144:149": [
+          "组1栏1",
+          "组1栏2",
+          "组2栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "full/panel.sql"
+      ],
+      "expected": {
+        "full/panel.sql@212:218": [
+          "组1栏1",
+          "组1栏2",
+          "组2栏1",
+          "组2栏2"
+        ]
+      }
+    },
+    {
+      "sources": [
+        "shared/Panel.java"
+      ],
+      "expected": {
+        "shared/Panel.java@313:318": [
+          "组1栏1",
+          "组2栏2",
+          "组1栏2"
+        ]
+      }
+    }
+  ]
+}

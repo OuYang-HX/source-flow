@@ -166,11 +166,14 @@ class _Flow:
         reaches_yes = self.statement(then, yes)
         reaches_no = other is None or self.statement(other, env)
         if reaches_yes and reaches_no:
+            # All assignments at this merge share a choice, even when a
+            # different if statement uses the very same condition text.
+            choice = object()
             for name in yes.keys() | env.keys():
-                if name in yes and name in env:
-                    env[name] = join(yes[name], env[name])
-                else:
+                if name not in yes or name not in env:
                     env[name] = unknown("conditional binding: " + name)
+                elif yes[name] is not env[name]:
+                    env[name] = join(yes[name], env[name], choice)
         elif reaches_yes:
             env.clear()
             env.update(yes)

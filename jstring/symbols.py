@@ -79,6 +79,7 @@ class Symbols:
         self._static = defaultdict(set)
         self._fields = defaultdict(list)
         self._methods = defaultdict(list)
+        self._signatures: dict[Node, tuple[Owner, tuple[str, ...], Node]] = {}
         self._nested = set()
         self._locals = {}
         for root in roots.values():
@@ -255,6 +256,11 @@ class Symbols:
         if len(methods) != 1:
             return "unresolved or overloaded method"
         method = methods[0]
+        # Resolution above is caller-specific. Only the verified declaration
+        # and its return expression are reusable across calls in this snapshot.
+        cached = self._signatures.get(method)
+        if cached is not None:
+            return cached if len(cached[1]) == arity else "unsupported String signature"
         if "static" not in _modifiers(method) or method.child_by_field_name("type_parameters"):
             return "expected non-generic static method"
         params = children(method.child_by_field_name("parameters"))
@@ -269,4 +275,7 @@ class Symbols:
         values = children(statements[0])
         if len(values) != 1:
             return "expected return expression"
-        return Owner(target.qualified_name, target.node, method), tuple(map(_name, params)), values[0]
+        signature = Owner(target.qualified_name, target.node, method), tuple(map(_name, params)), values[0]
+        if len(self._signatures) < 1024:
+            self._signatures[method] = signature
+        return signature

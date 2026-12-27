@@ -10,6 +10,8 @@ from tree_sitter import Node
 from .model import Value, cache_arg, children, step, unknown
 from .snapshot import Memo, Paths
 
+WRITES = {"assignment_expression", "augmented_assignment_expression",
+           "update_expression", "for_in_statement"}
 _SUFFIXES = (".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx", ".ets", ".arkts")
 _WRAPPERS = {"function_declaration", "function_expression", "arrow_function"}
 _UNRESOLVED = unknown("unresolved ES module binding")
@@ -99,12 +101,14 @@ class Modules:
             stack = [root]
             while stack:
                 n = stack.pop()
-                if (n.type in {"identifier", "type_identifier", "shorthand_property_identifier_pattern"}
-                        and (b"\\" in n.text or n.text == b"eval")):
+                kind = n.type
+                if (kind in {"identifier", "type_identifier", "shorthand_property_identifier_pattern"}
+                        and (b"\\" in (raw := n.text) or raw == b"eval")):
                     break
-                if n.type != "variable_declarator":
+                if kind in WRITES:
                     touched.update(writes(n))
-                stack.extend(children(n))
+                if n.named_child_count:
+                    stack.extend(children(n))
             else:
                 for stmt in children(root):
                     self._statement(file, mod, stmt, touched)

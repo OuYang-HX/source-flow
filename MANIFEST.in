@@ -4,3 +4,4 @@ recursive-include vendor *.whl *.dylib *LICENSE *.md SHA256SUMS
 recursive-include tests *.py
 include bench.py evaluate.py
 recursive-include evaluation *.json *.md
+recursive-include evaluation/paired *.java *.js *.ts *.ets *.cpp *.go *.py *.sql

@@ -105,6 +105,21 @@ class ExplainTests(unittest.TestCase):
         self.assertEqual(set(v.values), {"A", "B"})
         self.assertEqual([s["line"] for s in steps if s["op"] == "column"], [1, 2])
 
+    def test_incomplete_join_reports_input_categories_without_publishing_a_value(self):
+        for then, other, kinds in [
+            ('"Home"', 'name', ['constant', 'unknown']),
+            ('name', 'compact ? "Home" : "Calendar"', ['unknown', 'finite']),
+            ('name', 'other', ['unknown', 'unknown']),
+        ]:
+            with self.subTest(kinds=kinds):
+                src = ('class Panel { String title(boolean compact, boolean dark, String name, String other) {'
+                       f'String t; if (dark) t = {then}; else t = {other}; return t;'
+                       '}}')
+                result, steps = lookup(src, "t", "Panel.java")
+                self.assertEqual((result.kind, result.values), ("unknown", ()))
+                self.assertEqual([s["inputKinds"] for s in steps if "inputKinds" in s], [kinds])
+                self.assertNotIn("Home", json.dumps(result.to_dict()))
+
     def test_same_arguments_different_origins_do_not_share_explanations(self):
         for path, source in [
             ("a.java", 'class Page { static String tag(String t){return t;} void go(){\n'
@@ -157,3 +172,17 @@ class ExplainTests(unittest.TestCase):
         row = json.loads(stdout.getvalue())
         self.assertEqual(row.pop("stringValue")["explanation"]["steps"], [])
         self.assertEqual(row, original)
+
+    def test_lookup_positions_keep_the_key_separate(self):
+        for file, src in [
+            ("hello.py", 'def title():\n    key = "home"\n    labels = {"home": "首页"}\n    return labels[key]'),
+            ("hello.js", 'const key = "home";\nconst labels = Object.freeze({home:"首页"});\ncaption(labels[key]);'),
+        ]:
+            with self.subTest(file=file):
+                ev = Evaluator({file: src}, explain=True)
+                lines = src.splitlines()
+                for token in ("labels", "[", "key"):
+                    val = ev.at_position(file, len(lines), lines[-1].index(token) + 1)
+                    self.assertEqual(val.values, ("home",) if token == "key" else ("首页",))
+                    if token != "key":
+                        self.assertIn("lookup", [s["op"] for s in val.to_dict()["explanation"]["steps"]])

@@ -12,6 +12,7 @@ from .python_links import Links, name as _name
 
 Env = dict[str, Value]
 _MISSING = unknown("unknown Python binding")
+_MAX_TABLE_ENTRIES = 32
 _SCOPES = {"lambda", "class_definition", "list_comprehension", "set_comprehension",
            "dictionary_comprehension", "generator_expression"}
 
@@ -110,6 +111,79 @@ class _Context:
         return step("field", decl, value) if args is None else step("return", expr.parent, value)
 
 
+def _adjacent_table(node: Node, name: Node, scope: Node) -> Node | None:
+    """Accept a fresh local dict only when no intervening operation can observe it."""
+    if scope.type != "block":
+        return None
+    stmt = node.parent
+    if stmt.type == "assignment" and stmt.child_by_field_name("right") == node:
+        if stmt.child_by_field_name("left").type != "identifier":
+            return None
+        stmt = stmt.parent
+    elif stmt.type == "argument_list" and stmt.named_child_count == 1:
+        call = stmt.parent
+        if call.type != "call" or call.child_by_field_name("function").type != "identifier":
+            return None
+        stmt = call.parent
+    if (stmt is None or stmt.parent != scope or stmt.named_child_count != 1
+            or stmt.type not in {"expression_statement", "return_statement"}):
+        return None
+    prior = stmt.prev_named_sibling
+    while prior is not None and prior.type == "comment":
+        prior = prior.prev_named_sibling
+    if prior is None or prior.type != "expression_statement" or prior.named_child_count != 1:
+        return None
+    assignment = prior.named_child(0)
+    if assignment.type != "assignment":
+        return None
+    left = assignment.child_by_field_name("left")
+    if left.type != "identifier" or _name(left) != _name(name):
+        return None
+    return assignment.child_by_field_name("right")
+
+
+def _plain_string(node: Node) -> bool:
+    return node.type == "string" and text(node.named_child(0)).lower().rstrip("\"'") in {"", "r", "u"}
+
+
+def _lookup(node: Node, env: Env, context: _Context, depth: int) -> Value:
+    # A trailing comma makes even a single subscript a tuple in Python.
+    if node.child_count != 4:
+        return unknown("expected a single Python string key")
+    table = node.child_by_field_name("value")
+    if table.type == "identifier":
+        table = _adjacent_table(node, table, context.scope)
+    if table is None or table.type != "dictionary":
+        return unknown("expected a fresh Python dictionary")
+    if table.named_child_count > _MAX_TABLE_ENTRIES or table.end_byte - table.start_byte > 32 * MAX_LENGTH:
+        return unknown("Python dictionary limit exceeded")
+    key = node.child_by_field_name("subscript")
+    if not (_plain_string(key) or (key.type == "identifier" and _name(key) in env)):
+        return unknown("unsupported Python dictionary key")
+    index = _value(key, env, context, depth + 1)
+    if index.kind != "constant":
+        return unknown("expected a constant Python dictionary key")
+    seen = set()
+    match = None
+    # Validate every entry, even after a hit. Later duplicates or unpacking
+    # could replace it. Never store a mutable container in the string env.
+    for pair in children(table):
+        if pair.type != "pair":
+            return unknown("unsupported Python dictionary unpacking")
+        item = pair.child_by_field_name("key")
+        value = pair.child_by_field_name("value")
+        if not _plain_string(item) or not _plain_string(value):
+            return unknown("expected literal Python dictionary entries")
+        label = _value(item, env, context, depth + 1)
+        result = _value(value, env, context, depth + 1)
+        if label.reason or result.reason or label.values[0] in seen:
+            return unknown("invalid or repeated Python dictionary entry")
+        seen.add(label.values[0])
+        if label.values == index.values:
+            match = step("field", pair, result, label, index)
+    return match if match is not None else unknown("missing Python dictionary key")
+
+
 @traced(0)
 def _value(node: Node, env: Env, context: _Context, depth: int = 0) -> Value:
     if depth >= 48:
@@ -130,6 +204,8 @@ def _value(node: Node, env: Env, context: _Context, depth: int = 0) -> Value:
         return context.read(node, env)
     if kind == "attribute":
         return context.read(node, env)
+    if kind == "subscript":
+        return _lookup(node, env, context, depth)
     if kind == "call":
         arguments = field("arguments")
         if arguments.type != "argument_list":
@@ -247,11 +323,13 @@ class _Flow:
         env.clear()
         env.update(paths[0])
         for path in paths[1:]:
+            # Each elif adds a new alternative to the accumulated paths.
+            choice = object()
             for name in list(env):
                 if name not in path:
                     del env[name]
-                else:
-                    env[name] = join(env[name], path[name])
+                elif env[name] is not path[name]:
+                    env[name] = join(env[name], path[name], choice)
         return True
 
     def block(self, block: Node, env: Env) -> bool:

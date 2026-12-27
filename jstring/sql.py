@@ -124,7 +124,9 @@ class Index:
             item = step("column", terms[slot], self._value(terms[slot].child_by_field_name("value")))
             if item.reason:
                 return item
-            result = item if result is None else join(result, item)
+            # Each column resolves separately. The same SELECT arm has the
+            # same node id throughout this tree, so keep its columns together.
+            result = item if result is None else join(result, item, select.id)
             if result.reason:
                 return result
         return result

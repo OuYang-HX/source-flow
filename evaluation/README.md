@@ -3,13 +3,21 @@
 从仓库根目录运行以下命令。默认使用 [人工标注清单](manifest.json) 和仓库中保存的 ast-grep 记录，无需安装 ast-grep、构建项目或连接数据库。
 
 ```sh
-.venv/bin/python evaluate.py
-.venv/bin/python -m unittest tests.test_evaluation -q
+uv run --no-sync python evaluate.py
+uv run --no-sync python -m unittest tests.test_evaluation -q
 ```
 
 三组界面文案样例有 7、14、16 处捕获，覆盖 11 种语言或语法模式。预期为 23 个单一值、5 组有限候选和 9 个未知。未知有时是应当保留的答案。例如，传入包装函数的参数只有在运行时才能确定。评测不会根据运行结果重写预期。
 
 此集合是合成回归样例。全部通过只能说明这些样例符合预期，不能据此估算其他项目的准确率或误报率。`bench.py` 单独测量性能。
+
+## 分支及投影配对
+
+```sh
+uv run --no-sync python evaluate.py --manifest evaluation/paired/manifest.json
+```
+
+[独立专项清单](paired/manifest.json) 有 25 例。前 8 例检查两组配对，接下来 8 例检查三组配对，再用 8 例检查完整组合。最后一例检查不同分支共用同一前缀。每组覆盖 Java、JS、TS、ArkTS、C++、Go、Python 和 SQL，最后一例使用 Java。25 例均应为有限候选，且要逐条核对完整集合。专项评测独立于默认 37 例，避免改变旧指标的分母。
 
 ## 结果和退出码
 
@@ -55,7 +63,7 @@ caption(name)
 运行时将示例路径替换为自己的清单位置。建议将自有样例放在仓库之外。
 
 ```sh
-.venv/bin/python evaluate.py --manifest /path/to/labels.json
+uv run --no-sync python evaluate.py --manifest /path/to/labels.json
 ```
 
 - 可选的 `root` 相对于清单文件所在目录，默认是该目录本身。每组独立建立快照。`sources` 明确列出全部样例和依赖文件，使用相对于 `root` 的路径。不遍历目录，不根据捕获记录追加文件。

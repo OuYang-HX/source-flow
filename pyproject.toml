@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "java-string-eval"
-version = "0.4.0"
+version = "0.5.0"
 description = "Evaluate selected string expressions directly from multilingual UTF-8 source"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "tree-sitter==0.25.2",
-    "tree-sitter-arkts==0.3.0",
+    "tree-sitter-arkts==0.3.0; (sys_platform == 'darwin' and platform_machine == 'arm64') or (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine in 'AMD64,x86_64')",
     "tree-sitter-c==0.24.2",
     "tree-sitter-cpp==0.23.4",
     "tree-sitter-go==0.25.0",
@@ -28,7 +28,8 @@ jstring = "jstring.cli:main"
 [tool.uv.sources]
 tree-sitter-arkts = [
     { path = "vendor/tree_sitter_arkts-0.3.0-cp39-abi3-macosx_11_0_arm64.whl", marker = "sys_platform == 'darwin' and platform_machine == 'arm64'" },
-    { url = "https://github.com/harmony-contrib/tree-sitter-arkts/archive/9a97c1e6ac93bc07732c15050a0e560bc63c8d78.tar.gz", marker = "sys_platform != 'darwin' or platform_machine != 'arm64'" },
+    { path = "vendor/tree_sitter_arkts-0.3.0-cp39-abi3-linux_x86_64.whl", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" },
+    { path = "vendor/tree_sitter_arkts-0.3.0-cp39-abi3-win_amd64.whl", marker = "sys_platform == 'win32' and platform_machine in 'AMD64,x86_64'" },
 ]
 
 [[tool.uv.index]]
