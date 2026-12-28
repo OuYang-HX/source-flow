@@ -1,4 +1,4 @@
-# source-flow 0.8.0
+# source-flow 0.12.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -6,11 +6,13 @@
 
 主要场景是 PR 增量检视。可以直接比较指定文件中的函数，在编辑器里按源码位置查询，或者沿用现有 ast-grep 规则，只求解命中位置关心的事实。输出中同时保留结论、源码位置和无法确认的原因，供人工或模型继续检视。
 
+**已有 ast-grep 规则时，建议先用 `--facts state`。** 它沿命中表达式的控制流前驱查找赋值、条件、直接调用和对象写入，输出可核对的证据。需要追问时加 `reaching` 查定义与使用，或加 `constraints` 查区间和空值。见[四条真实匹配的完整示例](evaluation/dataflow.md)和[适用边界](evaluation/dataflow.md#支持范围)。
+
 ## 程序分析能力
 
 用 `source-flow inspect` 查询一个位置，用 `source-flow review --units` 比较两版函数。用 `--facts` 选择一项或用逗号分隔多项。详见[接口、分析边界和基准](evaluation/analysis.md)。
 
-| 事实 | 可以问什么 | 0.8.0 支持范围 |
+| 事实 | 可以问什么 | 0.12.0 支持范围 |
 |---|---|---|
 | `syntax` | 这段代码是什么结构？ | 语法节点、父节点和所属函数。SQL 另给出投影、关系、连接、分组、排序与子查询 |
 | `symbols` | 这个局部名称在哪里声明、读取或改写？ | 形参、局部变量、词法范围、遮蔽和部分确定的初值 |
@@ -21,23 +23,37 @@
 | `interproc` | 已知实参时，多层辅助函数会算出什么？ | 直接调用、简单局部初值、条件选择、数值与布尔结果、调用和定义位置 |
 | `parameters` | 没有具体实参时，哪些形参参与计算、控制分支或未被读取？ | 小型标量函数的形参角色，按调用位置重排实参，跨层保留声明证据 |
 | `aliases` | 哪些名字指向同一对象？调用会修改谁？ | 语句后的对象关系、字段和下标、分支合并、引用参数的读写及返回关系、调用点映射 |
+| `ir` | 一条语句包含哪些读、写、测试和返回操作？ | 复用原语法树与语句图，以声明区分局部槽位，保留操作的文件内坐标 |
+| `reaching` | 一次读取可能来自哪些赋值？一次写入还会影响哪些读取？ | 到达定义、双向的定义使用关系、可能未赋值的路径 |
+| `state` | 在这一行，表达式有哪些可能的值？ | 按需传播标量、字段、固定下标和部分库操作，按实际参数应用直接调用及写回 |
+| `constraints` | 当前路径上整数的范围和空值情况怎样？ | 单侧和双侧整数区间、空值、提前返回后的条件收窄、循环扩大 |
+| `dominance` | 哪些分支控制这一行？清理代码如何影响退出？ | 支配、后支配、控制依赖、多路分支与结构化异常处理 |
+| `types` | 能从源码确认哪些类型？ | 声明和有限表达式类型、Java 精确重载与部分封闭实例调用 |
 
-支持 Java、JavaScript、TypeScript、ArkTS、Python、Go、C、C++、Rust 和 SQLite 风格的 SQL。语言特性不同，SQL 主要支持查询结构与表达式。分析不完整时给出 `complete: false` 和原因。工具不判定输入是否外部可控，也不作安全结论。
+支持 Java、JavaScript、TypeScript、TSX、ArkTS、Python、Go、C、C++、Rust 和 SQLite 风格的 SQL。各语言的支持深度不同，SQL 主要支持查询结构、表达式及闭合单行投影。分析不完整时给出 `complete: false` 和原因。工具不判定输入是否外部可控，也不作安全结论。
 
-新增的三项分析按需启用。`inspect` 默认仍返回前六项，`review --units` 默认仍比较前五项。已有 ast-grep 批次可以按规则加 `--facts aliases` 或 `--facts interproc`。参见[跨过程与对象分析指南](evaluation/interproc.md)中的语言范围、性能对照及输出示例。
+扩展分析均按需启用。`inspect` 默认仍返回前六项，`review --units` 默认仍比较前五项。已有 ast-grep 批次可以按规则加 `--facts aliases` 或 `--facts interproc`。参见[跨过程与对象分析指南](evaluation/interproc.md)中的语言范围、性能对照及输出示例。
 
 ## 一分钟试用
 
-安装 Git 和 [uv](https://docs.astral.sh/uv/) 后，在终端执行以下命令。演示只改一个 Java 数值常量，观察三个方法的检视结果。无需安装 JDK、ast-grep 或 jq。
+安装 Git 和 [uv](https://docs.astral.sh/uv/) 后，在终端执行以下命令。两个演示都只在内存中修改 Java 源码。无需安装 JDK、ast-grep 或 jq。
 
 ```sh
 git clone https://github.com/OuYang-HX/source-flow.git
 cd source-flow
 uv sync --locked --python 3.12 --no-build --no-install-project
+uv run --no-sync python -m examples.dataflow_review
 uv run --no-sync python -m examples.program_facts
 ```
 
-[演示](examples/program_facts.py)在内存中把 `base` 从 4 改为 6，推得 `wide` 为 12。报告保留已改的 `Layout.columns` 和引用了同名定义的 `Screen.gridWidth`，过滤未变的 `Screen.showLabel`。
+[第一个演示](examples/dataflow_review.py)复用仓库内的四条 ast-grep 匹配，修改无关局部量和另一个文件的辅助方法。两条记录保持不变，`mirrored` 受影响，`bounded` 只能得到 3 到 10 的区间。精简检视清单只保留后两条。
+
+```sh
+uv run --no-sync python -m jstring annotate --capture WIDTH --facts state,constraints \
+  examples/dataflow/Panel.java examples/dataflow/Layout.java < examples/dataflow/matches.ndjson
+```
+
+[第二个演示](examples/program_facts.py)在内存中把 `base` 从 4 改为 6，推得 `wide` 为 12。报告保留已改的 `Layout.columns` 和引用了同名定义的 `Screen.gridWidth`，过滤未变的 `Screen.showLabel`。
 
 单独查询[原文件中第 8 行的变量](examples/analysis/Layout.java#L8)，可以看到它的声明、读写位置和原值 8。
 
@@ -61,6 +77,8 @@ uv run --no-sync python -m jstring inspect examples/interproc/Panel.java \
 第一条命令同时展示数值求解、形参角色和两版检视。第二条查看原版本的完整别名证据。检视中能看到 `Panel.preview` 标为 `impacted`，而无关的 `Panel.columns` 仍为 `unchanged`。
 
 ## PR 增量检视
+
+`review --units` 会尝试复用未变函数。`--stats` 将实际求解、复用和缓存命中次数作为一行 JSON 写到标准错误。需要在多次运行之间保留部分无值事实时，可显式指定 `--cache-dir`。见[复用条件与缓存边界](evaluation/dataflow.md#增量复用)。
 
 直接使用两个本地提交和显式文件清单，默认比较结构、符号、控制流、变量活跃性和调用候选。无需生成任何匹配记录。
 
@@ -325,7 +343,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-新增分析与默认路径对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
+最新的函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
 ```sh
 uv run --no-sync python -B -m unittest discover -s tests -v
@@ -338,6 +356,9 @@ uv run --no-sync python bench.py --linked --updated
 uv run --no-sync python bench.py --review
 uv run --no-sync python bench.py --review --linked
 uv run --no-sync python bench.py --units
+uv run --no-sync python bench.py --interproc
+uv run --no-sync python evaluation/bench_dataflow.py
+uv run --no-sync python evaluation/bench_incremental.py
 ```
 
 [自动测试](.github/workflows/tests.yml) 在推送到 `main` 或向其提交拉取请求时运行，覆盖 Linux、macOS 和 Windows 上的 Python 3.12。[评测脚本](evaluate.py) 将三组界面文案与 [37 条独立标注](evaluation/manifest.json) 对照，预期为 23 个单一值、5 组有限候选和 9 个未知。报告单独统计错误单一值、遗漏和额外记录。通过这些样例无法推算真实项目的误报率。见 [评测说明及自定义样例](evaluation/README.md)。

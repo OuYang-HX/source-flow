@@ -38,6 +38,27 @@ def _fact_summary(side: dict) -> dict:
             must = sum(pair["relation"] == "must" for pair in fact["pairs"])
             info.update(point=fact["point"], mustAlias=must, mayAlias=len(fact["pairs"]) - must,
                         mutations=len(fact["mutations"]), effects=fact["effects"])
+        if name in {"state", "constraints", "types"}:
+            for field in ("nullness", "basis", "elementKind"):
+                if field in fact:
+                    info[field] = fact[field]
+        if name in {"state", "constraints", "types", "value"} and fact.get("evidence"):
+            # Deduplicate positions and retain a short, source-free explanation.
+            sites = list(dict.fromkeys((s["file"], s["line"], s["role"])
+                                       for s in fact["evidence"] if s["role"] != "signature"))
+            if sites:
+                info["evidence"] = [list(row) for row in sites[:6]]
+                if len(sites) > 6:
+                    info["moreEvidence"] = True
+        if name == "ir":
+            info["instructions"] = len(fact.get("instructions", ()))
+        if name == "reaching" and fact["complete"]:
+            info["definitions"] = len(fact["definitions"])
+            info["uses"] = len(fact["uses"])
+            info["reachingLines"] = list(dict.fromkeys(
+                fact["definitions"][i]["line"] for i in fact["reachingDefinitions"]))[:6]
+        if name == "dominance":
+            info["controlDependencies"] = len(fact.get("controlDependencies", []))
         facts[name] = info
     data["facts"] = facts
     return data

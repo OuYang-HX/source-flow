@@ -150,6 +150,8 @@ def arguments(node: Node, lang: str) -> tuple[Node, ...]:
 class DirectCalls:
     """Reuse direct targets and declaration checks only within one snapshot."""
 
+    _java_receivers = {"identifier", "field_access", "this"}
+
     def __init__(self, evaluator: Evaluator, *, max_nodes: int = 200_000, unit_for=None):
         _require(type(max_nodes) is int and max_nodes >= 0, "invalid direct call budget")
         self.ev = evaluator
@@ -212,13 +214,13 @@ class DirectCalls:
                      "expected a Java method name")
             receiver = node.child_by_field_name("object")
             if receiver is not None:
-                _require(receiver.type in {"identifier", "field_access", "this"} and
+                _require(receiver.type in self._java_receivers and
                          receiver.end_byte - receiver.start_byte <= 512, "unsupported Java receiver")
             index = self._index(lang)
             owner = index.owner(file, node)
             if isinstance(owner, str):
                 raise Unresolved(owner)
-            method = index.direct_method(owner, text(receiver) if receiver else None, text(name))
+            method = self._java_method(file, node, index, owner, receiver, text(name))
             if isinstance(method, str):
                 raise Unresolved(method)
             return self._locations[method.parent.parent.parent], method
@@ -241,6 +243,9 @@ class DirectCalls:
         if lang in _ECMA:
             return _ecma_lookup(index, file, fn, scope)
         return index.lookup(file, fn)
+
+    def _java_method(self, file, node, index, owner, receiver, name):
+        return index.direct_method(owner, text(receiver) if receiver else None, name)
 
     def _signature(self, source, unit):
         formal = self._signatures.get(unit)

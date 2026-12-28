@@ -82,6 +82,11 @@ def _loop_parts(node: Node, lang: str):
 class ControlFlow:
     """Build once per unit. Descriptions share the read-only blocks and edges."""
 
+    # Extended graphs share the syntax walk and budgets, but recognize
+    # additional statements and must still reject them inside expressions.
+    _opaque = _OPAQUE
+    _control = _CONTROL
+
     def __init__(self, unit: Node, lang: str):
         self.unit = unit
         self.lang = lang
@@ -125,13 +130,13 @@ class ControlFlow:
             node = pending.pop()
             if node.is_extra or node.type in _NESTED:
                 continue
-            if node.type in _OPAQUE:
+            if node.type in self._opaque:
                 self._reasons.add("unsupported control: " + node.type)
                 # Consumers with expression-level transfers can handle these
                 # arms, but still need to know about opaque syntax inside them.
                 if node.type not in _CHOICES:
                     continue
-            if node.type in _CONTROL:
+            if node.type in self._control:
                 self._pending.add(node)
             remaining -= node.child_count
             if remaining < 0:

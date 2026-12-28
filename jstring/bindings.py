@@ -63,6 +63,8 @@ class _Symbol:
 class Bindings:
     """Index one function or module. Never descend into a different function."""
 
+    _scopes = _BLOCKS
+
     def __init__(self, unit: Node, lang: str, *, max_nodes: int = 12_000):
         self.unit, self.lang = unit, lang
         self.body = unit.child_by_field_name("body") or unit
@@ -251,7 +253,7 @@ class Bindings:
                 continue
             if node.is_extra or node.type in {"type", "type_annotation"}:
                 continue
-            if node != self.body and self.lang != "python" and node.type in _BLOCKS:
+            if node != self.body and self.lang != "python" and node.type in self._scopes:
                 self._parent[node] = scope
                 scope = node
             if node.type in _NAMES:
@@ -301,6 +303,11 @@ class Bindings:
     def locals_in_order(self) -> tuple[tuple[Node, str, Node, int], ...]:
         """Declaration, display name, lexical scope and start of visibility."""
         return tuple((s.declaration, s.name, s.scope, s.visible) for s in self._symbols.values())
+
+    def references(self):
+        """Lexical identities and their original uses in source order, without JSON conversion."""
+        for symbol in self._symbols.values():
+            yield (symbol.declaration, symbol.kind, tuple(symbol.reads), tuple(symbol.writes))
 
     def unchanged_parameter(self, identifier: Node) -> bool:
         symbol = self._refs.get(identifier)

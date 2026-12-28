@@ -200,8 +200,12 @@ class Symbols:
 
     def is_jdk_builder(self, owner: Owner, spelling: str) -> bool:
         """Recognize only unambiguous uses of the standard builder type."""
+        return self._jdk_type(owner, spelling, "StringBuilder")
+
+    def _jdk_type(self, owner: Owner, spelling: str, simple: str) -> bool:
         node, root = owner.node, owner.node.parent
-        if spelling not in {"StringBuilder", "java.lang.StringBuilder"}:
+        path = "java.lang." + simple
+        if spelling not in {simple, path}:
             return False
         first = spelling.partition(".")[0]
         if (node in self._inherited or (node, first) in self._nested
@@ -209,12 +213,47 @@ class Symbols:
                 or (root, first) in self._static or (root, "*") in self._static
                 or self._imports.get((root, "*"), set()) - {"java.lang"}):
             return False
-        if "java.lang.StringBuilder" in self._types:
+        if path in self._types:
             return False
         candidates = self._candidates(owner, first)
         if first == "java":
             return not candidates and "java" not in self._types and "java.lang" not in self._types
-        return candidates <= {"java.lang.StringBuilder"}
+        return candidates <= {path}
+
+    def declared_type(self, owner: Owner, spelling: str) -> Owner | str:
+        """Resolve a simple, non-generic declaration for exact type comparisons."""
+        if self._jdk_type(owner, spelling, "String"):
+            return "java.lang.String"
+        if (owner.node.parent, "*") in self._imports:
+            return "unsupported wildcard type import"
+        target = self._resolve(owner, spelling, "")
+        if isinstance(target, Owner) and target.node.child_by_field_name("type_parameters"):
+            return "unsupported generic type"
+        return target
+
+    def unambiguous_local_receiver(self, owner: Owner, spelling: str) -> bool:
+        """A new instance lookup must not reinterpret a shadowed class or field."""
+        node, root = owner.node, owner.node.parent
+        return (not self._candidates(owner, spelling) and (node, spelling) not in self._nested
+                and (node, spelling) not in self._fields and (root, spelling) not in self._static
+                and (root, "*") not in self._static and (root, "*") not in self._imports)
+
+    def is_util_collection(self, owner: Owner, spelling: str) -> bool:
+        """Only explicit java.util imports or an unshadowed full spelling."""
+        simple = spelling.rpartition(".")[2]
+        path = "java.util." + simple
+        if simple not in {"ArrayList", "HashMap"} or spelling not in {simple, path}:
+            return False
+        node, root = owner.node, owner.node.parent
+        first = spelling.partition(".")[0]
+        if (node in self._inherited or path in self._types or (node, first) in self._nested
+                or (node, first) in self._fields or first in self._member_bindings(owner)[0]
+                or (root, first) in self._static or (root, "*") in self._static or (root, "*") in self._imports):
+            return False
+        candidates = self._candidates(owner, first)
+        if spelling == path:
+            return not candidates and "java" not in self._types and "java.util" not in self._types
+        return self._imports.get((root, first)) == candidates == {path}
 
     def _string(self, owner: Owner, declaration: Node) -> bool:
         kind = text(declaration.child_by_field_name("type"))
@@ -246,13 +285,23 @@ class Symbols:
             return "expected initialized String field"
         return Owner(target.qualified_name, target.node, decl), value
 
+    def method_group(self, owner: Owner, qualifier: str | None, name: str, *,
+                     receiver: Owner | None = None) -> tuple[Owner, list[Node]] | str:
+        """Keep overload candidates together until the caller can prove a signature."""
+        target = receiver or self._resolve(owner, qualifier, name)
+        if isinstance(target, str):
+            return target
+        if owner.node in self._inherited or target.node in self._inherited:
+            return "unsupported inheritance"
+        return target, self._methods.get((target.node, name), [])
+
     def _unique_method(
         self, owner: Owner, qualifier: str | None, name: str
     ) -> tuple[Owner, Node] | str:
-        target = self._resolve(owner, qualifier, name)
-        if isinstance(target, str):
-            return target
-        methods = self._methods.get((target.node, name), ())
+        group = self.method_group(owner, qualifier, name)
+        if isinstance(group, str):
+            return group
+        target, methods = group
         if len(methods) != 1:
             return "unresolved or overloaded method"
         return target, methods[0]
@@ -263,11 +312,24 @@ class Symbols:
         if isinstance(match, str):
             return match
         target, method = match
+        return self.check_direct(owner, qualifier, target, method)
+
+    def check_direct(self, owner: Owner, qualifier: str | None, target: Owner, method: Node,
+                     *, instance: bool = False) -> Node | str:
+        """Validate a unique target, including dispatch and enclosing context."""
         if method.child_by_field_name("type_parameters") or not method.child_by_field_name("body"):
             return "unsupported Java method declaration"
         modifiers = _modifiers(method)
         if "static" in modifiers:
-            return method if qualifier != "this" else "unsupported static receiver"
+            return method if qualifier != "this" and not instance else "unsupported static receiver"
+        if instance:
+            if target.node.type != "class_declaration":
+                return "unsupported instance type"
+            if "private" in modifiers and target.node != owner.node:
+                return "inaccessible private method"
+            if not modifiers & {"private", "final"} and "final" not in _modifiers(target.node):
+                return "overridable instance method"
+            return method
         if (qualifier not in {None, "this"} or target.node != owner.node
                 or owner.node.type != "class_declaration"):
             return "expected current instance"

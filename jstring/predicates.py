@@ -1,0 +1,149 @@
+"""Local storage conversions and inexpensive edge refinement for scalar facts."""
+from __future__ import annotations
+
+from .domain import BOOL, INT, NOT_NULL, UNKNOWN, narrow
+from .object_syntax import unwrap
+from .scalar import _JS, scalar
+
+_INVERT = {"<": ">=", "<=": ">", ">": "<=", ">=": "<", "==": "!=", "!=": "==",
+           "===": "!==", "!==": "===", "is": "is not", "is not": "is"}
+_SWAP = {"<": ">", "<=": ">=", ">": "<", ">=": "<="}
+_BINARY = {"binary_expression", "binary_operator", "comparison_operator", "boolean_operator"}
+_NOT = {"not_operator", "unary_expression", "unary_operator"}
+_DYNAMIC = _JS | {"python"}
+_PLAIN = {"java": {"int": "integer", "boolean": "boolean", "double": "float", "String": "string"},
+          "go": {"int": "integer", "bool": "boolean", "float64": "float", "string": "string"},
+          "rust": {"i32": "integer", "bool": "boolean", "f64": "float"},
+          "cpp": {"int": "integer", "bool": "boolean", "double": "float"},
+          "c": {"int": "integer", "_Bool": "boolean", "double": "float"}}
+
+
+def parts(node):
+    return [c for c in node.children if not c.is_extra]
+
+
+def condition_node(node):
+    if node.type == "condition_clause" and node.named_child_count == 1:
+        node = node.named_child(0)
+    return unwrap(node)
+
+
+def declared(decl, lang, *, result=False):
+    """Closed primitive vocabulary. 'infer' is limited to known inference syntax."""
+    if lang in _DYNAMIC:
+        return "dynamic"
+    context = decl if result else decl.parent
+    if context is None:
+        return "unknown"
+    if context.type in {"variable_declarator", "init_declarator", "expression_list"}:
+        if context.child_by_field_name("dimensions"):
+            return "unknown"
+        context = context.parent
+    if not context or context.child_by_field_name("dimensions"):
+        return "unknown"
+    if lang in {"c", "cpp"}:
+        if any((c.type == "type_qualifier" and c.text not in {b"const", b"constexpr"})
+               or c.type in {"storage_class_specifier", "reference_declarator", "pointer_declarator"}
+               and not (result and c.text in {b"static", b"inline"}) for c in context.named_children):
+            return "unknown"
+        if result:
+            d = context.child_by_field_name("declarator")
+            if not d or d.type != "function_declarator":
+                return "unknown"
+    if lang == "go" and context.type == "short_var_declaration":
+        return "infer"
+    key = {"rust": "return_type", "go": "result"}.get(lang, "type") if result else "type"
+    hint = context.child_by_field_name(key)
+    if context.type in {"let_declaration", "var_spec", "const_spec"} and hint is None:
+        return "infer"
+    if hint is None or hint.end_byte - hint.start_byte > 128:
+        return "unknown"
+    typ = hint.text.decode()
+    if lang == "java" and typ == "var" or lang == "cpp" and typ == "auto":
+        return "infer"
+    if kind := _PLAIN.get(lang, {}).get(typ):
+        return kind
+    if lang == "java" and hint.type in {"type_identifier", "generic_type", "array_type",
+                                         "scoped_type_identifier"}:
+        return "reference"
+    if lang == "go" and hint.type in {"map_type", "slice_type", "pointer_type"}:
+        return "reference"
+    return "unknown"
+
+
+def converted(value, storage):
+    if storage in {"dynamic", "infer"} or value.kind == storage:
+        return value
+    if storage in {"reference", "string"} and value.kind == "null":
+        return value
+    if value.kind == "unknown":
+        primitive = {"integer": INT, "boolean": BOOL, "float": NOT_NULL}.get(storage)
+        if primitive:
+            return primitive.via(value.steps)
+        if storage in {"reference", "string"}:
+            return value
+    return UNKNOWN.via(value.steps)
+
+
+def truth(value, lang):
+    if value.exact:
+        if value.kind == "boolean":
+            return value.values[0]
+        if lang in {"c", "cpp"} and value.kind == "integer":
+            return bool(value.values[0])
+    return None
+
+
+def assume(node, yes, frame, ir, *, depth=0):
+    """Restrict facts true on all paths of one edge, with no call evaluation."""
+    if depth >= 12:
+        return True
+    lang = ir.lang
+    node = condition_node(node)
+    if node.type == "identifier":
+        slot = ir.bindings.declaration(node)
+        if slot is not None and frame.env.get(slot, UNKNOWN).kind == "boolean":
+            value = narrow(frame.env[slot], "==", yes, lang)
+            if value is None:
+                return False
+            frame.env[slot] = value
+        return True
+    if node.type in _NOT:
+        ps = parts(node)
+        if len(ps) == 2 and ps[0].type in {"!", "not"}:
+            return assume(ps[1], not yes, frame, ir, depth=depth + 1)
+    if node.type not in _BINARY or node.child_count > 16:
+        return True
+    ps = parts(node)
+    if len(ps) != 3:
+        return True
+    left, op, right = unwrap(ps[0]), ps[1].type, unwrap(ps[2])
+    if op in {"and", "&&", "or", "||"}:
+        # A true AND or a false OR requires both operands. Other outcomes
+        # do not, and applying both assumptions would discard valid paths.
+        if yes == (op in {"and", "&&"}):
+            return (assume(left, yes, frame, ir, depth=depth + 1)
+                    and assume(right, yes, frame, ir, depth=depth + 1))
+        return True
+    if op not in _INVERT:
+        return True
+    if left.type != "identifier" and right.type == "identifier":
+        left, right = right, left
+        op = _SWAP.get(op, op)
+    if left.type != "identifier" or (slot := ir.bindings.declaration(left)) is None:
+        return True
+    if right.type == "identifier" and (other := ir.bindings.declaration(right)) is not None:
+        operand = frame.env.get(other, UNKNOWN)
+        if not operand.exact:
+            return True
+        wanted = operand.values[0]
+    else:
+        item = scalar(right, lang)
+        if not item["complete"] or item["kind"] not in {"integer", "boolean", "null"}:
+            return True
+        wanted = item["value"]
+    value = narrow(frame.env.get(slot, UNKNOWN), op if yes else _INVERT[op], wanted, lang)
+    if value is None:
+        return False
+    frame.env[slot] = value
+    return True

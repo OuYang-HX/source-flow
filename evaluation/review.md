@@ -1,5 +1,7 @@
 # 把 Source Flow 接到 PR 检视流程
 
+0.12.0 的按需数据流、类型、扩展控制流和函数复用见[数据流与增量检视指南](dataflow.md)。
+
 使用 `interproc`、`parameters` 或 `aliases` 比较跨过程证据时，见[0.8.0 增量检视示例](interproc.md#接入增量检视)。
 
 从 0.7.0 起可以直接用 `review --units` 比较函数，无需 ast-grep 记录。也可以用 `--facts` 为既有记录选择程序分析项。详见[函数、符号、控制流与值查询](analysis.md)。以下示例和默认字段描述沿用 0.6.0 的字符串检视模式。

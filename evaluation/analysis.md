@@ -1,5 +1,7 @@
 # Source Flow 基础程序分析
 
+0.12.0 的按需数据流、类型、扩展控制流和函数复用见[数据流与增量检视指南](dataflow.md)。
+
 本文介绍默认路径的六项事实。0.8.0 新增的 `interproc`、`parameters`、`aliases` 见[跨过程与对象分析](interproc.md)。
 
 `Inspector` 和 `review` 共用 Tree-sitter 快照。需要哪些结果，可以通过 `--facts` 指定。以下命令从工具根目录运行。安装命令行入口后，可把 `uv run --no-sync python -m jstring` 简写为 `source-flow`。

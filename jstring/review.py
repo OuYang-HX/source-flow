@@ -5,6 +5,7 @@ import os
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
+from pathlib import Path
 
 from tree_sitter import Node
 
@@ -53,9 +54,9 @@ class _Site:
         else:
             data = dict(self.facts)
             if not include_values:
-                for key in ("value", "interproc"):
+                for key in ("value", "interproc", "state", "constraints"):
                     if key in data:
-                        data[key] = {k: v for k, v in data[key].items() if k != "value"}
+                        data[key] = {k: v for k, v in data[key].items() if k not in {"value", "interval"}}
             result = {"facts": data}
         return dict(result, language=self.language, line=self.line,
                     byteOffset={"start": start, "end": end}, scope=list(self.names),
@@ -148,31 +149,41 @@ def _outside_units(base, head, before, after, old, new, changed, max_records, ma
                 sites.append(_Site(file, "file", "UNIT", root.byte_range, root.byte_range, node=root))
 
 
-def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex, facts: tuple[str, ...]):
-    inspector = Inspector(ev) if facts else None
+def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex, facts: tuple[str, ...],
+              inspector: Inspector | None = None) -> int:
+    if facts and inspector is None:
+        inspector = Inspector(ev)
     groups = defaultdict(list)
     for site in sites:
         groups[site.file].append(site)
+    evaluated = 0
     for file, group in groups.items():
         nodes = [s.node or ev.exact_node(file, *s.span) for s in group]
         if inspector:
-            results = inspector.facts_for(file, nodes, facts)
+            pending = [(s, n) for s, n in zip(group, nodes) if s.facts is None]
+            evaluated += len(pending)
+            if pending:
+                results = inspector.facts_for(file, [n for _, n in pending], facts)
+                for (site, _), result in zip(pending, results, strict=True):
+                    site.facts = result
         else:
+            evaluated += len(group)
             results = ev.at_many(file, [(*s.span, None) for s in group])
-        for site, node, result in zip(group, nodes, results, strict=True):
-            if facts:
-                site.facts = result
-            else:
+            for site, result in zip(group, results, strict=True):
                 site.value = result
+        # Even reused answers need the current coordinates and scope budget.
+        for site, node in zip(group, nodes, strict=True):
             site.language = ev.language_of(file)
             if node is not None:
                 site.line = node.start_point.row + 1
                 scope = scopes.describe(node, site.language)
                 site.names, site.digest = scope.names, scope.digest
+    return evaluated
 
 
 def _evaluate_pair(base: Evaluator, head: Evaluator, files: list[str], changed: list[str],
-                   old: list[_Site], new: list[_Site], facts: tuple[str, ...]):
+                   old: list[_Site], new: list[_Site], facts: tuple[str, ...], *,
+                   before: Sources, after: Sources, units: bool, stats: dict | None, cache):
     # The same bytes can switch between C and C++ as includers change.
     # Invalidate both groups whenever file membership or language changes.
     dirty = set()
@@ -189,8 +200,37 @@ def _evaluate_pair(base: Evaluator, head: Evaluator, files: list[str], changed: 
         else:
             refresh.append(site)
     scopes = ScopeIndex()
-    _evaluate(base, old + shared, scopes, facts)
-    _evaluate(head, refresh, scopes, facts)
+    if not units:
+        _evaluate(base, old + shared, scopes, facts)
+        _evaluate(head, refresh, scopes, facts)
+        if stats is not None:
+            # A shared snapshot can still contain a newly requested range.
+            seen = {(s.file, s.span) for s in old}
+            reused = sum((s.file, s.span) in seen for s in shared)
+            left, right = len(old), len(new) - reused
+    else:
+        if cache:
+            cache.load(base, before, old)
+        left = _evaluate(base, old, scopes, facts)
+        if shared:
+            previous = {s.location(): s.facts for s in old}
+            for site in shared:
+                site.facts = previous.get(site.location())
+        inspector = Inspector(head)
+        if dirty and old and refresh:
+            from .review_reuse import reuse
+            reuse(base, head, before, after, old, refresh, dirty, facts, inspector)
+        if stats is not None:
+            reused = sum(s.facts is not None for s in new)
+        if cache:
+            cache.load(head, after, new)
+        right = _evaluate(head, new, scopes, facts, inspector)
+        if cache:
+            cache.save()
+    if stats is not None:
+        stats.update(beforeEvaluated=left, afterEvaluated=right, reused=reused,
+                     cacheHits=cache.hits if cache else 0, cacheMisses=cache.misses if cache else 0,
+                     cacheWrites=cache.writes if cache else 0)
 
 
 class _Maps:
@@ -305,7 +345,14 @@ def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
         incomplete = bool(reasons)
         if method == "scope":
             reasons.append("position-not-mapped")
-        if a.language != b.language or a.names != b.names or a.digest != b.digest:
+        # A single explicit scalar query can compare its complete mapped
+        # expression, headers and derivation. Whole-unit or mixed queries
+        # retain the default requirement that the enclosing body also match.
+        focused = (not native and not incomplete and method == "mapped"
+                   and a.facts is not None and tuple(a.facts) == ("state",)
+                   and a.facts["state"].get("expressionOnly")
+                   and b.facts["state"].get("expressionOnly"))
+        if a.language != b.language or a.names != b.names or (a.digest != b.digest and not focused):
             reasons.append("scope-changed")
         if a.facts is not None:
             for key, data in a.facts.items():
@@ -339,11 +386,14 @@ def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
 def review(before: Sources | None, after: Sources, after_records: Iterable[dict] | None = None, *,
            captures: Captures | None = None, before_records: Iterable[dict] | None = None,
            include_values: bool = False, max_records: int = 2048,
-           facts: str | Iterable[str] | None = None) -> dict:
+           facts: str | Iterable[str] | None = None, cache_dir: Path | None = None,
+           stats: dict | None = None) -> dict:
     """Compare explicit records or, when omitted, functions from the supplied files.
 
     None as the base selects a full snapshot. With only head records, project
     unchanged head ranges. Only paired records can establish disappeared matches.
+    An explicit cache_dir enables a bounded, value-free cache for unit reviews.
+    Pass a stats dictionary for evaluation counts outside the returned report.
     """
     if before is None and before_records is not None:
         raise ValueError("baseline records require a baseline snapshot")
@@ -381,7 +431,12 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         counts = Counter(p.location() for p in projected if p)
         projected = [p if p and counts[p.location()] == 1 else None for p in projected]
         old = [s for s in projected if s]
-    _evaluate_pair(base, head, files, changed, old, new, selected)
+    cache = None
+    if cache_dir is not None and mode == "units":
+        from .review_cache import ReviewCache
+        cache = ReviewCache(cache_dir, selected, include_values, max_records)
+    _evaluate_pair(base, head, files, changed, old, new, selected, before=before, after=after,
+                   units=mode == "units", stats=stats, cache=cache)
     errors = [{"side": side, "file": file, "reason": error}
               for side, ev, sources in (("before", base, before), ("after", head, after))
               for file in sorted(sources) if (error := ev.source_error(file))]

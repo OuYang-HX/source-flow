@@ -24,10 +24,12 @@ def add_review(commands):
     mapping = cmd.add_mutually_exclusive_group(required=True)
     mapping.add_argument("--units", action="store_true", help="compare functions without ast-grep input")
     cmd.add_argument("--facts", help=FACTS_HELP)
+    cmd.add_argument("--cache-dir", type=Path, help="private persistent cache for supported --units facts")
+    cmd.add_argument("--stats", action="store_true", help="write evaluation counts as JSON on stderr")
     mapping.add_argument("--capture", help="single capture name, e.g. TITLE")
     mapping.add_argument("--bindings", help="JSON mapping each ruleId to a capture name")
     cmd.add_argument("--format", choices=("report", "context", "context-pages"), default="report")
-    cmd.add_argument("--include-values", action="store_true", help="show string values in report only")
+    cmd.add_argument("--include-values", action="store_true", help="show values and numeric intervals in report only")
     cmd.add_argument("--context-bytes", type=int, default=65536, help="context size including LF")
     cmd.add_argument("--max-report-bytes", type=int, help="report size limit (32 MiB for schema v2)")
     cmd.add_argument("--max-files", type=int, default=256, help="limit on distinct file paths")
@@ -67,6 +69,8 @@ def _run(args) -> int:
     from .review import review
     from .review_context import context_json, context_pages
 
+    if args.cache_dir is not None and not args.units:
+        raise ValueError("--cache-dir requires --units")
     if args.units and (args.before is not None or args.after is not None):
         raise ValueError("--units does not use --before or --after")
     if not args.units and args.after is None:
@@ -107,10 +111,12 @@ def _run(args) -> int:
     captures = args.capture
     if args.bindings is not None:
         captures = _bindings(args.bindings, data_bytes=read(args.bindings))
+    stats = {} if args.stats else None
     report = review(pair.before if args.base is not None else None, pair.after,
                     None if args.units else records(args.after), facts=args.facts,
                     before_records=records(args.before) if args.before is not None else None,
-                    captures=captures, include_values=args.include_values, max_records=args.max_records)
+                    captures=captures, include_values=args.include_values, max_records=args.max_records,
+                    cache_dir=args.cache_dir, stats=stats)
     report.update(base=pair.base_id, head=pair.head_id)
     if args.format == "context":
         output = context_json(report, max_bytes=args.context_bytes)
@@ -124,4 +130,6 @@ def _run(args) -> int:
         sys.stdout.buffer.write(output)
     else:
         sys.stdout.write(output.decode("utf-8"))
+    if stats is not None:
+        print(json.dumps(stats, separators=(",", ":")), file=sys.stderr)
     return 0

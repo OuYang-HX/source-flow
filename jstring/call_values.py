@@ -157,14 +157,20 @@ class _Query:
         if self.work < 0:
             raise _Unknown("call evaluation work limit exceeded")
 
-    def invoke(self, caller: _Frame, node: Node, depth: int):
+    def invoke(self, caller: _Frame, node: Node, depth: int, *, constants=None):
         if len(self.calls) >= self.owner.max_calls:
             raise _Unknown("call count limit exceeded")
         target = self.owner.resolver.resolve(caller.file, node)
         if len(target.arguments) > 32 or len(target.arguments) != len(target.params):
             raise _Unknown("unsupported argument count")
         self.calls.append(_Call(target.unit, target.file, caller.file, node))
-        args = tuple(caller.visit(n, depth + 1) for n in target.arguments)
+        if constants is None:
+            args = tuple(caller.visit(n, depth + 1) for n in target.arguments)
+        else:
+            if len(constants) != len(target.arguments) or any(type(v) not in _KINDS for v in constants):
+                raise _Unknown("expected one scalar constant per argument")
+            self.spend(len(constants))
+            args = tuple(caller.checked(v, depth + 1) for v in constants)
         if target.unit in self.active:
             raise _Unknown("recursive call")
         if len(self.active) >= self.owner.max_depth:
@@ -369,6 +375,28 @@ class CallValues:
             elif not n.is_extra and n.type not in _NESTED:
                 stack.extend(reversed(n.named_children))
         return sites
+
+    def apply_constants(self, file: str, node: Node, values: tuple) -> dict:
+        """Apply one resolved call to already proven positional scalar inputs.
+
+        The caller owns argument evaluation. The original syntax still determines
+        dispatch, signature, source positions and the callee evaluation budget.
+        """
+        query = _Query(self)
+        try:
+            if (type(values) is not tuple or not isinstance(node, Node) or node.type not in _CALLS
+                    or node.end_byte - node.start_byte > 16_384):
+                raise _Unknown("expected a bounded call and a tuple of constants")
+            query.spend()
+            caller = _Frame(query, file, enclosing(node))
+            value = query.invoke(caller, node, 0, constants=values)
+            return dict(complete=True, reasons=[], kind=_KINDS[type(value)], value=value,
+                        calls=[event.render() for event in query.calls])
+        except (_Unknown, Unresolved) as exc:
+            reason = str(exc)
+        except (ValueError, OverflowError, RecursionError):
+            reason = "unsupported or deeply nested call"
+        return dict(complete=False, reasons=[reason], kind="unknown", calls=[event.render() for event in query.calls])
 
     def describe(self, file: str, node: Node) -> dict:
         query = _Query(self)

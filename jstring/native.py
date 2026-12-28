@@ -267,9 +267,9 @@ class _Flow:
         if other:
             self.statement(_one(other), env, {})
         choice = object()
-        for name in env.keys() | yes.keys():
-            a, b = yes.get(name, _UNKNOWN), env.get(name, _UNKNOWN)
-            env[name] = a if a is b else join(a, b, choice)
+        for key in env.keys() | yes.keys():
+            a, b = yes.get(key, _UNKNOWN), env.get(key, _UNKNOWN)
+            env[key] = a if a is b else join(a, b, choice)
 
     def statement(self, n, env, shadow):
         n = _one(n)

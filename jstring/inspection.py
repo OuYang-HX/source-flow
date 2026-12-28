@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
+from functools import cached_property
 
 from tree_sitter import Node
 
@@ -13,7 +14,8 @@ from .structure import FUNCTIONS, CallIndex, enclosing, position, syntax
 
 STRUCTURAL = ("syntax", "symbols", "control", "flow", "calls")
 DEFAULT_FACTS = (*STRUCTURAL, "value")
-EXTENDED = ("interproc", "parameters", "aliases")
+EXTENDED = ("interproc", "parameters", "aliases", "ir", "reaching", "dominance", "types",
+            "state", "constraints")
 FACTS = (*DEFAULT_FACTS, *EXTENDED)
 FACTS_HELP = "all or comma-separated " + ",".join(FACTS)
 
@@ -88,6 +90,21 @@ class _Unit:
             self._cfg = ControlFlow(self.node, self.lang)
         return self._cfg
 
+    @cached_property
+    def deep_cfg(self):
+        from .control_plus import ExtendedGraph
+        return ExtendedGraph(self.node, self.lang)
+
+    @cached_property
+    def ir(self):
+        from .ir import Instructions
+        return Instructions(self)
+
+    @cached_property
+    def reaching(self):
+        from .reaching import Reaching
+        return Reaching(self.ir)
+
     def flow(self):
         if self._flow is None:
             self._flow = liveness(self.bindings.describe(self.node), self.cfg.describe(self.node))
@@ -143,6 +160,9 @@ class _Unit:
             return dict(value, definitions=evidence)
         except ValueError as exc:
             return {"complete": False, "kind": "unknown", "reasons": [str(exc)]}
+        finally:
+            # Break the recursive closure's link to its unit and expression cache.
+            fold = None
 
 
 class _UnitIndex:
@@ -182,7 +202,7 @@ class Inspector:
         self._unit = _UnitIndex()
         self._calls = {}
         self._scopes = ScopeIndex()
-        self._resolver = self._call_values = self._roles = self._aliases = None
+        self._resolver = self._call_values = self._roles = self._aliases = self._dataflow = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
         return Inspector(self.evaluator.updated(sources, languages=languages))
@@ -246,10 +266,25 @@ class Inspector:
             return dict(unknown, reasons=["unresolved return expression"], sites=sites)
         return dict(complete=True, reasons=[], kind="return-sites", value=known, sites=sites)
 
-    def _extended(self, key: str, file: str, node: Node) -> dict:
+    def _extended(self, key: str, file: str, node: Node, unit: _Unit) -> dict:
+        if key == "ir":
+            return unit.ir.describe(node)
+        if key == "reaching":
+            return unit.reaching.describe(node)
+        if key == "dominance":
+            from .control_plus import describe
+            return describe(unit, node)
         if self._resolver is None:
-            from .direct_calls import DirectCalls
-            self._resolver = DirectCalls(self.evaluator, unit_for=self._unit)
+            from .typed_calls import TypedCalls
+            self._resolver = TypedCalls(self.evaluator, unit_for=self._unit)
+        if key == "types":
+            return self._resolver.types.describe(file, node)
+        if key in {"state", "constraints"}:
+            if self._dataflow is None:
+                from .dataflow import DataFlow
+                self._dataflow = DataFlow(self.evaluator, self._resolver, self._unit, calls=self._call_values)
+                self._call_values = self._dataflow.calls
+            return self._dataflow.describe(key, file, node, unit)
         if key == "interproc":
             if self._call_values is None:
                 from .call_values import CallValues
@@ -286,7 +321,11 @@ class Inspector:
                         self._calls[group] = CallIndex(self.evaluator, group)
                     part = unit.calls(self._calls[group])
                 elif key in EXTENDED:
-                    part = self._extended(key, file, node)
+                    try:
+                        part = self._extended(key, file, node, unit)
+                    except (ValueError, RecursionError) as exc:
+                        reason = str(exc) if isinstance(exc, ValueError) else "nesting limit exceeded"
+                        part = {"complete": False, "reasons": [reason]}
                 else:
                     part = self._returns(file, node) if node.type in FUNCTIONS else unit.value(node)
                 result[key] = part
@@ -302,6 +341,16 @@ class Inspector:
                 answers[node] = (self._describe(file, node, names) if node else
                                  _incomplete(names, self.evaluator.source_error(file) or "no exact node"))
         if "value" in names:
+            # Explicit state requests can also answer an otherwise incomplete
+            # expression value. Keep the cheap standalone pass independent of CFGs.
+            if "state" in names:
+                for node, data in answers.items():
+                    state = data["state"]
+                    if (node is not None and node.type not in FUNCTIONS and not data["value"]["complete"]
+                            and state["complete"] and "value" in state):
+                        data["value"] = dict(complete=True, reasons=[], kind=state["kind"],
+                                             value=state["value"], basis="state",
+                                             evidence=state["evidence"])
             # Only pay for the string adapter on expressions the scalar pass
             # could not resolve. Retain cross-file and finite string evidence.
             pending = [node for node, data in answers.items()
