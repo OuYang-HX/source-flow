@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import TextIO
 
 from .engine import Evaluator
+from .inspection import DEFAULT_FACTS, FACTS_HELP, Inspector, select_facts
 from .languages import LANGUAGES, canonical
 from .model import Value, unknown
 from .records import _bindings, _query, _records
@@ -99,7 +100,7 @@ def main(argv=None) -> int:
         "at", help="evaluate one expression",
         description="Use --start and --end for a byte range or --line and --column for a position.",
     )
-    inspect = commands.add_parser("inspect", help="inspect syntax, symbols, control flow, calls and values")
+    inspect = commands.add_parser("inspect", help="inspect syntax, flow, values, parameters and aliases")
     inspect.add_argument("--unit", action="store_true", help="inspect the enclosing function at a position")
     for item in (at, inspect):
         _location_args(item)
@@ -116,7 +117,7 @@ def main(argv=None) -> int:
         help='UTF-8 JSON mapping each ruleId to a single capture name, e.g. {"ui-caption":"TITLE"}',
     )
     for command in (inspect, annotate):
-        command.add_argument("--facts", help="all or comma-separated syntax,symbols,control,flow,calls,value")
+        command.add_argument("--facts", help=FACTS_HELP)
     for command in (at, annotate):
         command.add_argument("--explain", action="store_true",
                              help="include the operations and source positions used to infer each value")
@@ -142,8 +143,7 @@ def main(argv=None) -> int:
         inspector = None
         facts = None
         if args.command == "inspect" or getattr(args, "facts", None) is not None:
-            from .inspection import Inspector, select_facts
-            facts = select_facts(args.facts if args.facts is not None else "all")
+            facts = select_facts(args.facts if args.facts is not None else DEFAULT_FACTS)
         sources = {os.path.abspath(name): Path(name).read_bytes() for name in args.files}
         overrides = {}
         if args.lang:

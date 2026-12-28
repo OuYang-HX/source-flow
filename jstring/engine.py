@@ -10,6 +10,7 @@ from tree_sitter import Node, Parser
 
 from . import languages as registry
 from .java import Java
+from .symbols import Symbols
 from .model import Value, unknown
 from .proof import Evidence, collecting
 
@@ -123,6 +124,11 @@ class Evaluator:
         if self.explain and value._proof is None:
             return Value(value.values, value.reason, Evidence(), value._paths)
         return value
+
+    @property
+    def java_symbols(self) -> Symbols:
+        """Share this snapshot's declaration index with on-demand analyses."""
+        return self._java.symbols
 
     def files(self) -> tuple[str, ...]:
         """Names in this snapshot, including any failures."""

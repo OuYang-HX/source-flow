@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
-from copy import deepcopy
 
 from tree_sitter import Node
 
@@ -13,7 +12,10 @@ from .review_scope import ScopeIndex
 from .structure import FUNCTIONS, CallIndex, enclosing, position, syntax
 
 STRUCTURAL = ("syntax", "symbols", "control", "flow", "calls")
-FACTS = (*STRUCTURAL, "value")
+DEFAULT_FACTS = (*STRUCTURAL, "value")
+EXTENDED = ("interproc", "parameters", "aliases")
+FACTS = (*DEFAULT_FACTS, *EXTENDED)
+FACTS_HELP = "all or comma-separated " + ",".join(FACTS)
 
 
 def select_facts(facts: str | Iterable[str]) -> tuple[str, ...]:
@@ -143,6 +145,29 @@ class _Unit:
             return {"complete": False, "kind": "unknown", "reasons": [str(exc)]}
 
 
+class _UnitIndex:
+    """Share a bounded set of units without retaining the owning Inspector."""
+
+    def __init__(self):
+        self.units = {}
+
+    def __call__(self, anchor: Node, lang: str) -> _Unit:
+        if anchor not in self.units:
+            if len(self.units) >= 2048:
+                raise ValueError("analysis unit limit exceeded")
+            self.units[anchor] = _Unit(anchor, lang)
+        return self.units[anchor]
+
+
+def _detach(data):
+    """Snapshot facts are JSON trees with immutable leaves. Copy their containers."""
+    if type(data) is dict:
+        return {key: _detach(value) for key, value in data.items()}
+    if type(data) is list:
+        return [_detach(value) for value in data]
+    return data
+
+
 class Inspector:
     """One source snapshot. Reuse syntax, function indexes and CFGs across queries."""
 
@@ -154,9 +179,10 @@ class Inspector:
             self.evaluator = sources
         else:
             self.evaluator = Evaluator(sources, languages=languages, explain=True)
-        self._units = {}
+        self._unit = _UnitIndex()
         self._calls = {}
         self._scopes = ScopeIndex()
+        self._resolver = self._call_values = self._roles = self._aliases = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
         return Inspector(self.evaluator.updated(sources, languages=languages))
@@ -220,15 +246,30 @@ class Inspector:
             return dict(unknown, reasons=["unresolved return expression"], sites=sites)
         return dict(complete=True, reasons=[], kind="return-sites", value=known, sites=sites)
 
+    def _extended(self, key: str, file: str, node: Node) -> dict:
+        if self._resolver is None:
+            from .direct_calls import DirectCalls
+            self._resolver = DirectCalls(self.evaluator, unit_for=self._unit)
+        if key == "interproc":
+            if self._call_values is None:
+                from .call_values import CallValues
+                self._call_values = CallValues(self.evaluator, self._resolver, unit_for=self._unit)
+            return self._call_values.describe(file, node)
+        if key == "parameters":
+            if self._roles is None:
+                from .parameter_roles import ParameterRoles
+                self._roles = ParameterRoles(self.evaluator, self._resolver, unit_for=self._unit)
+            return self._roles.describe(file, node)
+        if self._aliases is None:
+            from .aliases import AliasIndex
+            self._aliases = AliasIndex(self.evaluator, self._resolver, self._unit)
+        return self._aliases.describe(file, node)
+
     def _describe(self, file: str, node: Node, names: tuple[str, ...]) -> dict:
         lang = self.evaluator.language_of(file)
         try:
             anchor = enclosing(node)
-            if anchor not in self._units:
-                if len(self._units) >= 2048:
-                    return _incomplete(names, "analysis unit limit exceeded")
-                self._units[anchor] = _Unit(anchor, lang)
-            unit = self._units[anchor]
+            unit = self._unit(anchor, lang)
             result = {}
             for key in names:
                 if key == "syntax":
@@ -244,6 +285,8 @@ class Inspector:
                     if group not in self._calls:
                         self._calls[group] = CallIndex(self.evaluator, group)
                     part = unit.calls(self._calls[group])
+                elif key in EXTENDED:
+                    part = self._extended(key, file, node)
                 else:
                     part = self._returns(file, node) if node.type in FUNCTIONS else unit.value(node)
                 result[key] = part
@@ -279,7 +322,7 @@ class Inspector:
         return [answers[n] for n in nodes]
 
     def at_many(self, file: str, ranges: Iterable[tuple[int, int]], *,
-                facts: str | Iterable[str] = "all") -> list[dict]:
+                facts: str | Iterable[str] = DEFAULT_FACTS) -> list[dict]:
         names = select_facts(facts)
         nodes = []
         for start, end in ranges:
@@ -294,13 +337,13 @@ class Inspector:
         for n, data in zip(nodes, self.facts_for(file, nodes, names), strict=True):
             location = position(n) if n else {}
             scope = list(self._scopes.describe(n, lang).names) if n else []
-            output.append(dict(file=file, language=lang, scope=scope, facts=deepcopy(data), **location))
+            output.append(dict(file=file, language=lang, scope=scope, facts=_detach(data), **location))
         return output
 
-    def at(self, file: str, start: int, end: int, *, facts="all") -> dict:
+    def at(self, file: str, start: int, end: int, *, facts=DEFAULT_FACTS) -> dict:
         return self.at_many(file, [(start, end)], facts=facts)[0]
 
-    def at_position(self, file: str, line: int, column: int, *, facts="all", unit=False) -> dict:
+    def at_position(self, file: str, line: int, column: int, *, facts=DEFAULT_FACTS, unit=False) -> dict:
         names = select_facts(facts)
         if self.evaluator.source_error(file):
             return self._render(file, [None], names)[0]

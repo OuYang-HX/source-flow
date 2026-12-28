@@ -246,16 +246,47 @@ class Symbols:
             return "expected initialized String field"
         return Owner(target.qualified_name, target.node, decl), value
 
-    def method(
-        self, owner: Owner, qualifier: str | None, name: str, arity: int
-    ) -> tuple[Owner, tuple[str, ...], Node] | str:
+    def _unique_method(
+        self, owner: Owner, qualifier: str | None, name: str
+    ) -> tuple[Owner, Node] | str:
         target = self._resolve(owner, qualifier, name)
         if isinstance(target, str):
             return target
         methods = self._methods.get((target.node, name), ())
         if len(methods) != 1:
             return "unresolved or overloaded method"
-        method = methods[0]
+        return target, methods[0]
+
+    def direct_method(self, owner: Owner, qualifier: str | None, name: str) -> Node | str:
+        """Allow static calls and non-overridable calls on the current instance."""
+        match = self._unique_method(owner, None if qualifier == "this" else qualifier, name)
+        if isinstance(match, str):
+            return match
+        target, method = match
+        if method.child_by_field_name("type_parameters") or not method.child_by_field_name("body"):
+            return "unsupported Java method declaration"
+        modifiers = _modifiers(method)
+        if "static" in modifiers:
+            return method if qualifier != "this" else "unsupported static receiver"
+        if (qualifier not in {None, "this"} or target.node != owner.node
+                or owner.node.type != "class_declaration"):
+            return "expected current instance"
+        caller = owner._member
+        if (caller is None or caller.type not in {
+                "method_declaration", "constructor_declaration", "field_declaration", "block"
+        } or "static" in _modifiers(caller)):
+            return "expected instance context"
+        if not modifiers & {"private", "final"} and "final" not in _modifiers(owner.node):
+            return "overridable instance method"
+        return method
+
+    def method(
+        self, owner: Owner, qualifier: str | None, name: str, arity: int
+    ) -> tuple[Owner, tuple[str, ...], Node] | str:
+        match = self._unique_method(owner, qualifier, name)
+        if isinstance(match, str):
+            return match
+        target, method = match
         # Resolution above is caller-specific. Only the verified declaration
         # and its return expression are reusable across calls in this snapshot.
         cached = self._signatures.get(method)

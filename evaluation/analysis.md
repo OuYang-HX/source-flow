@@ -1,4 +1,6 @@
-# Source Flow 0.7.0 程序分析
+# Source Flow 基础程序分析
+
+本文介绍默认路径的六项事实。0.8.0 新增的 `interproc`、`parameters`、`aliases` 见[跨过程与对象分析](interproc.md)。
 
 `Inspector` 和 `review` 共用 Tree-sitter 快照。需要哪些结果，可以通过 `--facts` 指定。以下命令从工具根目录运行。安装命令行入口后，可把 `uv run --no-sync python -m jstring` 简写为 `source-flow`。
 
@@ -34,7 +36,7 @@ source-flow review --repo "$repo" --base "$base" --head "$head" \
 
 优先用未改动的字节区间匹配，必要时用两端唯一的有名作用域辅助比较。同名重载、匿名函数和重命名可能无法配对。解析失败的文件保留复核，不能据此确认函数增删。调用方原文未变而同名候选定义的内容变化时，调用关系会报告 `calls-changed`。该结果提醒检查候选定义，不能证明运行时一定调用它。
 
-`--units` 默认分析 `syntax,symbols,control,flow,calls`。加 `--facts all` 还会分析显式返回表达式。如只需比较控制流，可传 `--facts control`。整段函数有修改时会保留复核，即使选定指标恰好相同。工具不会遍历清单外的文件或扩展项目依赖。
+`--units` 默认分析 `syntax,symbols,control,flow,calls`。用 `--facts syntax,symbols,control,flow,calls,value` 可额外分析显式返回表达式。`--facts all` 会启用包括跨过程和别名在内的所有分析。如只需比较控制流，可传 `--facts control`。整段函数有修改时会保留复核，即使选定指标恰好相同。工具不会遍历清单外的文件或扩展项目依赖。
 
 ### 3. 复用 ast-grep 规则
 

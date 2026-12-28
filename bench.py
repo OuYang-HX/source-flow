@@ -179,6 +179,130 @@ def bench_units():
         print(f"{label}: {1000 * median(times):.1f} ms")
 
 
+def interproc_fixture():
+    """Two numeric expressions and one independent row update per file."""
+    templates = {
+        "py": ("""def scale(n):
+    return n * 2
+
+def pad(n):
+    return scale(n) + 1
+
+def width():
+    return ({first}) + ({second})
+
+def identity(x):
+    return x
+
+""", """def apply():
+    row = {}
+    mirror = identity(row)
+    mirror["width"] = 3
+    return row""", "\n"),
+        "ts": ("""type Row = {{ width?: number }};
+function scale(n: number): number {{ return n * 2; }}
+function pad(n: number): number {{ return scale(n) + 1; }}
+export function width() {{ return ({first}) + ({second}); }}
+function identity(x: Row): Row {{ return x; }}
+""", """function apply() {
+    const row: Row = {};
+    const mirror = identity(row);
+    mirror.width = 3;
+    return row;
+}""", "\n"),
+        "java": ("""package ui{id};
+class Row {{ int width; }}
+class Panel{id} {{
+    static int scale(int n) {{ return n * 2; }}
+    static int pad(int n) {{ return scale(n) + 1; }}
+    static int width() {{ return ({first}) + ({second}); }}
+    static Row identity(Row x) {{ return x; }}
+    """, """static Row apply() {
+        Row row = new Row();
+        Row mirror = identity(row);
+        mirror.width = 3;
+        return row;
+    }""", "\n}\n"),
+    }
+    sources, queries, expected = {}, {"interproc": {}, "aliases": {}, "parameters": {}}, {}
+    for i in range(50):
+        expressions = (f"pad({i}) + 1", f"pad({i + 1}) + 1")
+        for ext, (template, unit, suffix) in templates.items():
+            file = f"Panel{i}.{ext}"
+            prefix = template.format(id=i, first=expressions[0], second=expressions[1])
+            sources[file] = (prefix + unit + suffix).encode()
+            queries["interproc"][file] = [(prefix.index(expr), prefix.index(expr) + len(expr))
+                                           for expr in expressions]
+            queries["aliases"][file] = [(len(prefix), len(prefix) + len(unit))]
+            start = prefix.rindex("scale(n)")
+            queries["parameters"][file] = [(start, start + len("scale(n)"))]
+            expected[file] = [2 * i + 2, 2 * i + 4]
+    return sources, queries, expected
+
+
+def bench_interproc():
+    """Each analysis gets a fresh snapshot, then repeats the exact same batch."""
+    from jstring import Inspector
+    from jstring.review import review
+
+    sources, queries, expected = interproc_fixture()
+    print(f"{len(sources)} Java, TypeScript and Python files, {sum(map(len, sources.values()))} bytes, "
+          "median of 7 after warmup")
+    for name, batches in queries.items():
+        runs = []
+        for _ in range(8):
+            start = perf_counter()
+            inspector = Inspector(sources)
+            parsed = perf_counter()
+            cold = {f: inspector.at_many(f, batch, facts=name) for f, batch in batches.items()}
+            queried = perf_counter()
+            warm = {f: inspector.at_many(f, batch, facts=name) for f, batch in batches.items()}
+            end = perf_counter()
+            assert warm == cold
+            for file, rows in cold.items():
+                facts = [r["facts"][name] for r in rows]
+                assert len(facts) == len(batches[file]) and all(f["complete"] for f in facts), (file, facts)
+                if name == "interproc":
+                    assert [f["value"] for f in facts] == expected[file]
+                    assert all(f["kind"] == "integer" and len(f["calls"]) == 2 for f in facts)
+                elif name == "parameters":
+                    assert facts[0]["valueParameters"] == [0] and len(facts[0]["calls"]) == 1
+                    assert not facts[0]["unusedParameters"] and not facts[0]["conditionParameters"]
+                else:
+                    assert any(pair["relation"] == "must" for pair in facts[0]["pairs"])
+                    assert len(facts[0]["mutations"]) == 1
+            runs.append((parsed - start, queried - parsed, queried - start, end - queried))
+            del inspector, cold, warm
+        print(f"{name}, {sum(map(len, batches.values()))} queries")
+        labels = ("snapshot", "cold queries", "cold incl. snapshot", "warm queries")
+        for label, times in zip(labels, zip(*runs[1:])):
+            print(f"{label}: {1000 * median(times):.1f} ms")
+
+
+    # The selected functions do not change. Only their helpers switch from
+    # returning a supplied object to returning a new object.
+    head, records = dict(sources), []
+    for file, [(start, end)] in queries["aliases"].items():
+        if file.startswith("Panel0."):
+            new = b"new Row()" if file.endswith(".java") else b"{}"
+            head[file] = sources[file].replace(b"return x", b"return " + new)
+        text = sources[file][start:end]
+        offset = head[file].index(text)
+        selected = dict(text=text.decode(), range={"byteOffset": {"start": offset, "end": offset + len(text)}})
+        records.append(dict(selected, file=file, ruleId="preview",
+                            metaVariables={"single": {"UNIT": selected}}))
+    times = []
+    for _ in range(8):
+        start = perf_counter()
+        result = review(sources, head, records, captures="UNIT", facts="aliases")
+        times.append(perf_counter() - start)
+        assert result["summary"]["byStatus"] == {"unchanged": 147, "impacted": 3}, result["summary"]
+        assert {i["file"] for i in result["items"] if i["needsReview"]} == set(result["changedFiles"])
+        del result
+    print("alias review, 150 function captures, 3 changed dependencies")
+    print(f"review incl. snapshots: {1000 * median(times[1:]):.1f} ms")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--linked", action="store_true", help="use the linked non-Java examples")
@@ -189,8 +313,14 @@ def main():
                       help="compare two snapshots and encode review context, excluding Git")
     mode.add_argument("--units", action="store_true",
                       help="compare selected functions and separately time local value queries")
+    mode.add_argument("--interproc", action="store_true",
+                      help="time calls, parameter roles and object aliases on fresh and reused snapshots")
     args = parser.parse_args()
     linked = args.linked
+    if args.interproc:
+        if linked:
+            parser.error("--interproc uses its own fixtures and cannot be combined with --linked")
+        return bench_interproc()
     if args.units:
         if linked:
             parser.error("--units uses its own fixtures and cannot be combined with --linked")

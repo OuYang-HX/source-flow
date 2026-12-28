@@ -11,7 +11,7 @@
 在上述平台从分发 wheel 安装时，需要同时提供 ArkTS wheel。可在解压后的源码目录执行下面的命令，把最后一个路径换成主程序 wheel 的实际位置。
 
 ```sh
-uv pip install --only-binary=:all: --find-links vendor dist/source_flow-0.7.0-py3-none-any.whl
+uv pip install --only-binary=:all: --find-links vendor dist/source_flow-0.8.0-py3-none-any.whl
 ```
 
 ## 额外的原生语法库

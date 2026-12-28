@@ -24,6 +24,20 @@ def _fact_summary(side: dict) -> dict:
             info["statements"] = len(fact["query"]["statements"])
         if fact.get("kind") == "return-sites":
             info["returnSites"] = len(fact.get("sites", []))
+        if name in {"aliases", "interproc", "parameters"}:
+            calls = fact.get("calls", [])
+            info["callCount"] = len(calls)
+            if calls:
+                info["evidence"] = [[call["file"], call["line"]] for call in calls[:4]]
+        if name == "interproc" and "sites" in fact:
+            info["callSites"] = len(fact["sites"])
+        if name == "parameters" and "parameterCount" in fact:
+            for key in ("parameterCount", "valueParameters", "conditionParameters", "unusedParameters"):
+                info[key] = fact[key]
+        if name == "aliases" and "pairs" in fact:
+            must = sum(pair["relation"] == "must" for pair in fact["pairs"])
+            info.update(point=fact["point"], mustAlias=must, mayAlias=len(fact["pairs"]) - must,
+                        mutations=len(fact["mutations"]), effects=fact["effects"])
         facts[name] = info
     data["facts"] = facts
     return data

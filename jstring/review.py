@@ -52,8 +52,10 @@ class _Site:
                 del result["values"]
         else:
             data = dict(self.facts)
-            if not include_values and "value" in data:
-                data["value"] = {k: v for k, v in data["value"].items() if k != "value"}
+            if not include_values:
+                for key in ("value", "interproc"):
+                    if key in data:
+                        data[key] = {k: v for k, v in data[key].items() if k != "value"}
             result = {"facts": data}
         return dict(result, language=self.language, line=self.line,
                     byteOffset={"start": start, "end": end}, scope=list(self.names),

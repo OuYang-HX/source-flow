@@ -1,4 +1,4 @@
-# source-flow 0.7.0
+# source-flow 0.8.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -10,7 +10,7 @@
 
 用 `source-flow inspect` 查询一个位置，用 `source-flow review --units` 比较两版函数。用 `--facts` 选择一项或用逗号分隔多项。详见[接口、分析边界和基准](evaluation/analysis.md)。
 
-| 事实 | 可以问什么 | 0.7.0 支持范围 |
+| 事实 | 可以问什么 | 0.8.0 支持范围 |
 |---|---|---|
 | `syntax` | 这段代码是什么结构？ | 语法节点、父节点和所属函数。SQL 另给出投影、关系、连接、分组、排序与子查询 |
 | `symbols` | 这个局部名称在哪里声明、读取或改写？ | 形参、局部变量、词法范围、遮蔽和部分确定的初值 |
@@ -18,8 +18,13 @@
 | `flow` | 哪些变量的当前值在后续路径上还可能被读取？ | 按声明区分变量，迭代计算每个块的读取、写入、入口与出口活跃集 |
 | `calls` | 当前函数调用了哪些名字？哪里出现了同名调用？ | 限显式文件，列出调用位置、参数个数、同名候选定义与引用。动态分派仍需复核 |
 | `value` | 表达式或各个返回位置能求出哪些值？ | 布尔、整数、部分精确浮点、空值、数组与对象字面量、局部常量传播、有限字符串集合 |
+| `interproc` | 已知实参时，多层辅助函数会算出什么？ | 直接调用、简单局部初值、条件选择、数值与布尔结果、调用和定义位置 |
+| `parameters` | 没有具体实参时，哪些形参参与计算、控制分支或未被读取？ | 小型标量函数的形参角色，按调用位置重排实参，跨层保留声明证据 |
+| `aliases` | 哪些名字指向同一对象？调用会修改谁？ | 语句后的对象关系、字段和下标、分支合并、引用参数的读写及返回关系、调用点映射 |
 
 支持 Java、JavaScript、TypeScript、ArkTS、Python、Go、C、C++、Rust 和 SQLite 风格的 SQL。语言特性不同，SQL 主要支持查询结构与表达式。分析不完整时给出 `complete: false` 和原因。工具不判定输入是否外部可控，也不作安全结论。
+
+新增的三项分析按需启用。`inspect` 默认仍返回前六项，`review --units` 默认仍比较前五项。已有 ast-grep 批次可以按规则加 `--facts aliases` 或 `--facts interproc`。参见[跨过程与对象分析指南](evaluation/interproc.md)中的语言范围、性能对照及输出示例。
 
 ## 一分钟试用
 
@@ -42,6 +47,18 @@ uv run --no-sync python -m jstring inspect examples/analysis/Layout.java \
 ```
 
 上面的命令只安装锁定的二进制依赖，直接运行本仓库的 Python 源码。没有适配当前平台的依赖包时，`--no-build` 会终止安装。Apple Silicon macOS、Linux x86-64 和 Windows x64 随仓库提供 ArkTS 解析包，其他平台需自行提供兼容的 ArkTS wheel 才能处理 `.ets`。见 [解析器来源](vendor/README.md)。已安装命令行入口的用户也可直接用 `jstring` 代替 `uv run --no-sync python -m jstring`。
+
+## 看一次跨文件的对象变化
+
+运行[Java 示例](examples/interproc_review.py)。示例在内存中改动 [Layout.choose](examples/interproc/Layout.java#L11)，让它在选中分支返回新对象。[Panel.preview](examples/interproc/Panel.java#L12) 的代码完全相同，`resize(shown)` 对 `original` 的影响却变了。
+
+```sh
+uv run --no-sync python -m examples.interproc_review
+uv run --no-sync python -m jstring inspect examples/interproc/Panel.java \
+  --line 16 --column 11 --unit --facts aliases --with-source examples/interproc/Layout.java
+```
+
+第一条命令同时展示数值求解、形参角色和两版检视。第二条查看原版本的完整别名证据。检视中能看到 `Panel.preview` 标为 `impacted`，而无关的 `Panel.columns` 仍为 `unchanged`。
 
 ## PR 增量检视
 
@@ -308,7 +325,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
+新增分析与默认路径对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
 ```sh
 uv run --no-sync python -B -m unittest discover -s tests -v

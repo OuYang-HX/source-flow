@@ -29,7 +29,9 @@ _TRANSFERS = {
     "continue_statement": "continue", "continue_expression": "continue",
 }
 _CONTROL = _IF | _LOOPS | _TRANSFERS.keys()
-_OPAQUE = {
+_CHOICES = {"conditional_expression", "ternary_expression"}
+_CHOICE_REASONS = {"unsupported control: " + kind for kind in _CHOICES}
+_OPAQUE = _CHOICES | {
     "try_statement", "try_with_resources_statement", "try_expression", "try_block",
     "with_statement", "synchronized_statement", "switch_statement", "switch_expression",
     "expression_switch_statement", "type_switch_statement", "select_statement",
@@ -39,7 +41,7 @@ _OPAQUE = {
     "await_expression", "co_return_statement", "co_yield_statement", "throw_expression",
     "preproc_if", "preproc_ifdef", "preproc_elif", "macro_invocation",
     "asm_statement", "gnu_asm_expression", "co_await_expression",
-    "conditional_expression", "ternary_expression", "for_in_clause",
+    "for_in_clause",
 }
 
 
@@ -125,7 +127,10 @@ class ControlFlow:
                 continue
             if node.type in _OPAQUE:
                 self._reasons.add("unsupported control: " + node.type)
-                continue
+                # Consumers with expression-level transfers can handle these
+                # arms, but still need to know about opaque syntax inside them.
+                if node.type not in _CHOICES:
+                    continue
             if node.type in _CONTROL:
                 self._pending.add(node)
             remaining -= node.child_count
@@ -269,11 +274,20 @@ class ControlFlow:
             node = node.parent
         return None
 
-    def describe(self, node: Node) -> dict:
+    def block_nodes(self) -> tuple[Node, ...]:
+        """Original syntax in CFG order. Several parent nodes can select one block."""
+        nodes = [self.unit] * len(self._blocks)
+        for node, i in self._owners.items():
+            if i > 1 and nodes[i] == self.unit:
+                nodes[i] = node
+        return tuple(nodes)
+
+    def describe(self, node: Node, *, handles_choices=False) -> dict:
+        reasons = self._reasons - _CHOICE_REASONS if handles_choices else self._reasons
         selected = self._selected(node)
         path = self._branches[selected] if selected is not None else ()
         return {
-            "complete": not self._reasons, "reasons": sorted(self._reasons),
+            "complete": not reasons, "reasons": sorted(reasons),
             "blocks": self._blocks, "edges": self._edges, "complexity": 1 + self._decisions,
             "selectedBlock": selected,
             "reachable": self._blocks[selected]["reachable"] if selected is not None else None,

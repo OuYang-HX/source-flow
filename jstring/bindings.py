@@ -30,6 +30,7 @@ _UNCERTAIN = {
     "set_comprehension", "dictionary_comprehension", "macro_invocation", "goto_statement",
     "switch_expression", "switch_statement", "switch_block", "expression_switch_statement",
     "type_switch_statement", "select_statement", "catch_clause",
+    "use_declaration", "using_declaration", "type_declaration", "alias_declaration", "static_item",
     "instanceof_expression", "resource", "asm_statement", "gnu_asm_expression",
 }
 
@@ -189,7 +190,10 @@ class Bindings:
             fixed = bool(qualifiers & {b"const", b"constexpr"}) or any(c.type == "constexpr" for c in node.children)
             eligible = b"volatile" not in qualifiers and (fixed or self.lang == "c")
             for decl in node.children_by_field_name("declarator"):
-                name = decl.child_by_field_name("declarator") or decl
+                name = decl.child_by_field_name("declarator") if decl.type == "init_declarator" else decl
+                if name is not None and name.type in {"pointer_declarator", "reference_declarator"}:
+                    self._issues.add("possible alias")
+                    name = name.child_by_field_name("declarator") or name.named_child(0)
                 self._declare(name, scope, node, decl.child_by_field_name("value"), eligible=eligible)
         elif kind in _WRITES or kind in _UPDATES:
             left = _one(get("left") or get("argument") or node.named_child(0))
@@ -200,6 +204,10 @@ class Bindings:
                     op = get("operator")
                     self._writes[left] = (kind in _UPDATES or kind.startswith(("augmented", "compound"))
                                           or (op is not None and op.type != "="))
+            elif (left is not None and left.type in {"pointer_expression", "unary_expression"}
+                  and left.child_count >= 2 and left.child(0).type == "*"):
+                # A store through p reads the binding p, it does not reassign it.
+                self._issues.add("possible alias")
             elif left is None or left.type not in {
                 "attribute", "field_access", "member_expression", "field_expression", "selector_expression",
                 "subscript", "subscript_expression", "index_expression", "array_access",
@@ -280,6 +288,23 @@ class Bindings:
                 and symbol.writes == [symbol.declaration]
                 and (not symbol.reads or symbol.reads[0].start_byte >= symbol.value.end_byte)
                 and not (self.unit == self.body and self.lang in {"go", "c", "cpp", "rust", "java"}))
+
+    @property
+    def issues(self) -> frozenset[str]:
+        return frozenset(self._issues)
+
+    def declaration(self, identifier: Node) -> Node | None:
+        """Identity, not spelling, distinguishes shadowed locals."""
+        symbol = self._refs.get(identifier)
+        return symbol.declaration if symbol else None
+
+    def locals_in_order(self) -> tuple[tuple[Node, str, Node, int], ...]:
+        """Declaration, display name, lexical scope and start of visibility."""
+        return tuple((s.declaration, s.name, s.scope, s.visible) for s in self._symbols.values())
+
+    def unchanged_parameter(self, identifier: Node) -> bool:
+        symbol = self._refs.get(identifier)
+        return bool(symbol and symbol.kind == "parameter" and not symbol.writes and not self._issues)
 
     def initializer(self, identifier: Node) -> Node | None:
         """Return a unique dominating initializer for a direct read, if known."""

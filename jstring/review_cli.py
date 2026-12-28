@@ -6,6 +6,7 @@ import json
 import sys
 from pathlib import Path
 
+from .inspection import FACTS_HELP
 from .records import _bindings, _records
 
 
@@ -22,7 +23,7 @@ def add_review(commands):
     cmd.add_argument("--after", metavar="FILE", help="head JSON/NDJSON (default stdin)")
     mapping = cmd.add_mutually_exclusive_group(required=True)
     mapping.add_argument("--units", action="store_true", help="compare functions without ast-grep input")
-    cmd.add_argument("--facts", help="all or comma-separated syntax,symbols,control,flow,calls,value")
+    cmd.add_argument("--facts", help=FACTS_HELP)
     mapping.add_argument("--capture", help="single capture name, e.g. TITLE")
     mapping.add_argument("--bindings", help="JSON mapping each ruleId to a capture name")
     cmd.add_argument("--format", choices=("report", "context", "context-pages"), default="report")

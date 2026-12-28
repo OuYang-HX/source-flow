@@ -49,6 +49,10 @@ class Java:
         self._symbols = Symbols(roots)
         self._expr = Expressions(self._symbols)
 
+    @property
+    def symbols(self) -> Symbols:
+        return self._symbols
+
     def evaluate(self, file: str, targets: list[Node]) -> dict[Node, Value]:
         results = {}
         grouped = defaultdict(list)
