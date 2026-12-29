@@ -1,0 +1,6270 @@
+{
+  "changes": {},
+  "conditional": {
+    "binding": {},
+    "initialization": {}
+  },
+  "engineSha256": "cbb96f6c1448ea61af6ec2ad942f0f78c87ce5c91b613538a0f19a93dd72bdb0",
+  "grades": {
+    "binding": {
+      "matched": 37,
+      "missed": 24,
+      "overclaimed": 2,
+      "protected": 18
+    },
+    "initialization": {
+      "different": 7,
+      "matched": 22,
+      "missed": 32,
+      "overclaimed": 2,
+      "protected": 18
+    }
+  },
+  "inventory": {
+    "groups": {
+      "arms": {
+        "assigned": 6,
+        "missing": 2,
+        "mixed": 4
+      },
+      "cleanup": {
+        "assigned": 7,
+        "missing": 3,
+        "mixed": 5
+      },
+      "lexical": {
+        "assigned": 10,
+        "missing": 7,
+        "mixed": 1
+      },
+      "loops": {
+        "assigned": 7,
+        "missing": 4,
+        "mixed": 5
+      },
+      "protect": {
+        "unknown": 20
+      }
+    },
+    "sha256": "8832f0736356bfa4eae0c56a77fbe67bb6b926d655e35b471a35bdc4af68fb72",
+    "sites": 81
+  },
+  "policy": "function-local-binding-paths-v1",
+  "rows": [
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": true,
+        "definitelyInitialized": true,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned"
+        ],
+        "status": "assigned",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 47,
+              "start": 43
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 29,
+                "start": 25
+              },
+              "line": 2
+            },
+            "definitelyAssigned": true,
+            "definitelyInitialized": true,
+            "definitions": [
+              1
+            ],
+            "id": 0,
+            "line": 3,
+            "reasons": [],
+            "slot": 1,
+            "states": [
+              "assigned"
+            ],
+            "status": "assigned"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "entry",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "python-unbound"
+        ],
+        "status": "unassigned",
+        "uses": [
+          {
+            "block": 3,
+            "byteOffset": {
+              "end": 48,
+              "start": 45
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 56,
+                "start": 53
+              },
+              "line": 4
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [],
+            "id": 0,
+            "line": 3,
+            "reasons": [],
+            "slot": 3,
+            "states": [
+              "python-unbound"
+            ],
+            "status": "unassigned"
+          }
+        ]
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "future",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "python-unbound"
+        ],
+        "status": "unassigned",
+        "uses": [
+          {
+            "block": 3,
+            "byteOffset": {
+              "end": 47,
+              "start": 43
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 56,
+                "start": 52
+              },
+              "line": 4
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [],
+            "id": 0,
+            "line": 3,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "python-unbound"
+            ],
+            "status": "unassigned"
+          }
+        ]
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "after-exit",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported instruction: expression_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "annotation",
+      "reason": "unsupported instruction: expression_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": true,
+        "definitelyInitialized": true,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned"
+        ],
+        "status": "assigned",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 67,
+              "start": 62
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 41,
+                "start": 36
+              },
+              "line": 3
+            },
+            "definitelyAssigned": true,
+            "definitelyInitialized": true,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 4,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned"
+            ],
+            "status": "assigned"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "annotated-write",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unmodeled read",
+          "unmodeled write",
+          "unsupported instruction: expression_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "chain",
+      "reason": "unmodeled read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unmodeled read",
+          "unmodeled write",
+          "unsupported instruction: expression_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "chain-before-store",
+      "reason": "unmodeled read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported write target"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "flatten",
+      "reason": "unsupported write target",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported write target"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "starred",
+      "reason": "unsupported write target",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: delete_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "delete",
+      "reason": "unsupported binding construct: delete_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: delete_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "restore",
+      "reason": "unsupported binding construct: delete_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "non-local or unbound write"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "update",
+      "reason": "non-local or unbound write",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "nested declaration omitted"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "nested",
+      "reason": "nested declaration omitted",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "nested declaration omitted"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "nested-later",
+      "reason": "nested declaration omitted",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "nested declaration omitted"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "class",
+      "reason": "nested declaration omitted",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: import_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "import-alias",
+      "reason": "unsupported binding construct: import_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: import_from_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "select-import",
+      "reason": "unsupported binding construct: import_from_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": true,
+        "definitelyInitialized": true,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned"
+        ],
+        "status": "assigned",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 56,
+              "start": 53
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 37,
+                "start": 36
+              },
+              "line": 3
+            },
+            "definitelyAssigned": true,
+            "definitelyInitialized": true,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 4,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned"
+            ],
+            "status": "assigned"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "normalized",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": true,
+        "definitelyInitialized": true,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned"
+        ],
+        "status": "assigned",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 101,
+              "start": 98
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 56,
+                "start": 53
+              },
+              "line": 4
+            },
+            "definitelyAssigned": true,
+            "definitelyInitialized": true,
+            "definitions": [
+              2,
+              3
+            ],
+            "id": 0,
+            "line": 7,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned"
+            ],
+            "status": "assigned"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "arms",
+      "key": "two-arms",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned",
+          "python-unbound"
+        ],
+        "status": "mixed",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 75,
+              "start": 72
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 56,
+                "start": 53
+              },
+              "line": 4
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 5,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned",
+              "python-unbound"
+            ],
+            "status": "mixed"
+          }
+        ]
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "arms",
+      "key": "one-arm",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": true,
+        "definitelyInitialized": true,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned"
+        ],
+        "status": "assigned",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 104,
+              "start": 100
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 84,
+                "start": 80
+              },
+              "line": 6
+            },
+            "definitelyAssigned": true,
+            "definitelyInitialized": true,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 7,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned"
+            ],
+            "status": "assigned"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "arms",
+      "key": "early",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "python-unbound"
+        ],
+        "status": "unassigned",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 94,
+              "start": 90
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 57,
+                "start": 53
+              },
+              "line": 4
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [],
+            "id": 0,
+            "line": 6,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "python-unbound"
+            ],
+            "status": "unassigned"
+          }
+        ]
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "arms",
+      "key": "only-skip",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned",
+          "python-unbound"
+        ],
+        "status": "mixed",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 112,
+              "start": 108
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 92,
+                "start": 88
+              },
+              "line": 6
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 7,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned",
+              "python-unbound"
+            ],
+            "status": "mixed"
+          }
+        ]
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "arms",
+      "key": "elif",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: delete_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "arms",
+      "key": "erase-one",
+      "reason": "unsupported binding construct: delete_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unmodeled path to local read"
+        ],
+        "selectedUses": [
+          0
+        ],
+        "states": [],
+        "status": "unknown",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 90,
+              "start": 87
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 56,
+                "start": 53
+              },
+              "line": 4
+            },
+            "definitelyAssigned": null,
+            "definitelyInitialized": null,
+            "definitions": [
+              3
+            ],
+            "id": 0,
+            "line": 6,
+            "reasons": [
+              "unmodeled path to local read"
+            ],
+            "slot": 2,
+            "states": [],
+            "status": "unknown"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "arms",
+      "key": "previous-load",
+      "reason": "unmodeled path to local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned",
+          "python-unbound"
+        ],
+        "status": "mixed",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 78,
+              "start": 74
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 58,
+                "start": 54
+              },
+              "line": 4
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 5,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned",
+              "python-unbound"
+            ],
+            "status": "mixed"
+          }
+        ]
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "different",
+      "group": "arms",
+      "key": "altered-guard",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned",
+          "python-unbound"
+        ],
+        "status": "mixed",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 78,
+              "start": 74
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 58,
+                "start": 54
+              },
+              "line": 4
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 5,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned",
+              "python-unbound"
+            ],
+            "status": "mixed"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "different",
+      "group": "arms",
+      "key": "literal-arm",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "conditional or unsupported read"
+        ],
+        "selectedUses": [
+          2
+        ],
+        "states": [],
+        "status": "unknown",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 65,
+              "start": 61
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 29,
+                "start": 25
+              },
+              "line": 2
+            },
+            "definitelyAssigned": null,
+            "definitelyInitialized": null,
+            "definitions": [
+              1
+            ],
+            "id": 2,
+            "line": 3,
+            "reasons": [
+              "conditional or unsupported read"
+            ],
+            "slot": 1,
+            "states": [],
+            "status": "unknown"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "arms",
+      "key": "conditional-expression",
+      "reason": "conditional or unsupported read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": true,
+        "definitelyInitialized": true,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          1
+        ],
+        "states": [
+          "assigned"
+        ],
+        "status": "assigned",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 54,
+              "start": 50
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 23,
+                "start": 19
+              },
+              "line": 2
+            },
+            "definitelyAssigned": true,
+            "definitelyInitialized": true,
+            "definitions": [
+              0
+            ],
+            "id": 1,
+            "line": 3,
+            "reasons": [],
+            "slot": 0,
+            "states": [
+              "assigned"
+            ],
+            "status": "assigned"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "arms",
+      "key": "earlier-item",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned",
+          "python-unbound"
+        ],
+        "status": "mixed",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 74,
+              "start": 71
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 56,
+                "start": 53
+              },
+              "line": 4
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [
+              3
+            ],
+            "id": 0,
+            "line": 5,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned",
+              "python-unbound"
+            ],
+            "status": "mixed"
+          }
+        ]
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "arms",
+      "key": "assignment-after-read",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned",
+          "python-unbound"
+        ],
+        "status": "mixed",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 89,
+              "start": 86
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 66,
+                "start": 63
+              },
+              "line": 4
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 5,
+            "reasons": [],
+            "slot": 3,
+            "states": [
+              "assigned",
+              "python-unbound"
+            ],
+            "status": "mixed"
+          }
+        ]
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "loops",
+      "key": "unknown-count",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned",
+          "python-unbound"
+        ],
+        "status": "mixed",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 85,
+              "start": 81
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 65,
+                "start": 61
+              },
+              "line": 4
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 5,
+            "reasons": [],
+            "slot": 3,
+            "states": [
+              "assigned",
+              "python-unbound"
+            ],
+            "status": "mixed"
+          }
+        ]
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "different",
+      "group": "loops",
+      "key": "literal-empty",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned",
+          "python-unbound"
+        ],
+        "status": "mixed",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 91,
+              "start": 87
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 67,
+                "start": 63
+              },
+              "line": 4
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 5,
+            "reasons": [],
+            "slot": 3,
+            "states": [
+              "assigned",
+              "python-unbound"
+            ],
+            "status": "mixed"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "different",
+      "group": "loops",
+      "key": "literal-one",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": true,
+        "definitelyInitialized": true,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned"
+        ],
+        "status": "assigned",
+        "uses": [
+          {
+            "block": 3,
+            "byteOffset": {
+              "end": 75,
+              "start": 70
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 45,
+                "start": 40
+              },
+              "line": 3
+            },
+            "definitelyAssigned": true,
+            "definitelyInitialized": true,
+            "definitions": [
+              3
+            ],
+            "id": 0,
+            "line": 4,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned"
+            ],
+            "status": "assigned"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "loops",
+      "key": "iteration-name",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned",
+          "python-unbound"
+        ],
+        "status": "mixed",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 84,
+              "start": 79
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 45,
+                "start": 40
+              },
+              "line": 3
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 5,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned",
+              "python-unbound"
+            ],
+            "status": "mixed"
+          }
+        ]
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "loops",
+      "key": "post-target",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": true,
+        "definitelyInitialized": true,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned"
+        ],
+        "status": "assigned",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 117,
+              "start": 111
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 95,
+                "start": 89
+              },
+              "line": 6
+            },
+            "definitelyAssigned": true,
+            "definitelyInitialized": true,
+            "definitions": [
+              3
+            ],
+            "id": 0,
+            "line": 7,
+            "reasons": [],
+            "slot": 3,
+            "states": [
+              "assigned"
+            ],
+            "status": "assigned"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "loops",
+      "key": "for-else",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned",
+          "python-unbound"
+        ],
+        "status": "mixed",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 135,
+              "start": 129
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 113,
+                "start": 107
+              },
+              "line": 7
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [
+              3
+            ],
+            "id": 0,
+            "line": 8,
+            "reasons": [],
+            "slot": 3,
+            "states": [
+              "assigned",
+              "python-unbound"
+            ],
+            "status": "mixed"
+          }
+        ]
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "loops",
+      "key": "for-exit",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": true,
+        "definitelyInitialized": true,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned"
+        ],
+        "status": "assigned",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 111,
+              "start": 107
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 91,
+                "start": 87
+              },
+              "line": 6
+            },
+            "definitelyAssigned": true,
+            "definitelyInitialized": true,
+            "definitions": [
+              3
+            ],
+            "id": 0,
+            "line": 7,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned"
+            ],
+            "status": "assigned"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "loops",
+      "key": "while-else",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned",
+          "python-unbound"
+        ],
+        "status": "mixed",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 81,
+              "start": 77
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 61,
+                "start": 57
+              },
+              "line": 4
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 5,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned",
+              "python-unbound"
+            ],
+            "status": "mixed"
+          }
+        ]
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "different",
+      "group": "loops",
+      "key": "skipped",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned",
+          "python-unbound"
+        ],
+        "status": "mixed",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 94,
+              "start": 90
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 60,
+                "start": 56
+              },
+              "line": 4
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 6,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned",
+              "python-unbound"
+            ],
+            "status": "mixed"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "different",
+      "group": "loops",
+      "key": "unconditional-break",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned",
+          "python-unbound"
+        ],
+        "status": "mixed",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 127,
+              "start": 124
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 94,
+                "start": 91
+              },
+              "line": 6
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 8,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned",
+              "python-unbound"
+            ],
+            "status": "mixed"
+          }
+        ]
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "loops",
+      "key": "pre-break",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": true,
+        "definitelyInitialized": true,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          1
+        ],
+        "states": [
+          "assigned"
+        ],
+        "status": "assigned",
+        "uses": [
+          {
+            "block": 3,
+            "byteOffset": {
+              "end": 121,
+              "start": 117
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 98,
+                "start": 94
+              },
+              "line": 6
+            },
+            "definitelyAssigned": true,
+            "definitelyInitialized": true,
+            "definitions": [
+              3
+            ],
+            "id": 1,
+            "line": 7,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned"
+            ],
+            "status": "assigned"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "loops",
+      "key": "continues",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: delete_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "loops",
+      "key": "early-erase",
+      "reason": "unsupported binding construct: delete_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": true,
+        "definitelyInitialized": true,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned"
+        ],
+        "status": "assigned",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 134,
+              "start": 130
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 114,
+                "start": 110
+              },
+              "line": 7
+            },
+            "definitelyAssigned": true,
+            "definitelyInitialized": true,
+            "definitions": [
+              3
+            ],
+            "id": 0,
+            "line": 8,
+            "reasons": [],
+            "slot": 3,
+            "states": [
+              "assigned"
+            ],
+            "status": "assigned"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "loops",
+      "key": "inner-exit",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: delete_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "loops",
+      "key": "head-revisited",
+      "reason": "unsupported binding construct: delete_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "python-unbound"
+        ],
+        "status": "unassigned",
+        "uses": [
+          {
+            "block": 5,
+            "byteOffset": {
+              "end": 52,
+              "start": 48
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 44,
+                "start": 40
+              },
+              "line": 3
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [],
+            "id": 0,
+            "line": 3,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "python-unbound"
+            ],
+            "status": "unassigned"
+          }
+        ]
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "matched",
+      "group": "loops",
+      "key": "target-before-read",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unmodeled path to local read"
+        ],
+        "selectedUses": [
+          0
+        ],
+        "states": [],
+        "status": "unknown",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 96,
+              "start": 93
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 52,
+                "start": 49
+              },
+              "line": 4
+            },
+            "definitelyAssigned": null,
+            "definitelyInitialized": null,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 7,
+            "reasons": [
+              "unmodeled path to local read"
+            ],
+            "slot": 2,
+            "states": [],
+            "status": "unknown"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "literal-write",
+      "reason": "unmodeled path to local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unmodeled path to local read"
+        ],
+        "selectedUses": [
+          0
+        ],
+        "states": [],
+        "status": "unknown",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 101,
+              "start": 98
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 52,
+                "start": 49
+              },
+              "line": 4
+            },
+            "definitelyAssigned": null,
+            "definitelyInitialized": null,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 7,
+            "reasons": [
+              "unmodeled path to local read"
+            ],
+            "slot": 2,
+            "states": [],
+            "status": "unknown"
+          }
+        ]
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "opaque-value",
+      "reason": "unmodeled path to local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unmodeled path to local read"
+        ],
+        "selectedUses": [
+          0
+        ],
+        "states": [],
+        "status": "unknown",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 104,
+              "start": 101
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 52,
+                "start": 49
+              },
+              "line": 4
+            },
+            "definitelyAssigned": null,
+            "definitelyInitialized": null,
+            "definitions": [
+              2,
+              3
+            ],
+            "id": 0,
+            "line": 7,
+            "reasons": [
+              "unmodeled path to local read"
+            ],
+            "slot": 2,
+            "states": [],
+            "status": "unknown"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "opaque-recovered",
+      "reason": "unmodeled path to local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unmodeled path to local read"
+        ],
+        "selectedUses": [
+          0
+        ],
+        "states": [],
+        "status": "unknown",
+        "uses": [
+          {
+            "block": 4,
+            "byteOffset": {
+              "end": 92,
+              "start": 89
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 52,
+                "start": 49
+              },
+              "line": 4
+            },
+            "definitelyAssigned": null,
+            "definitelyInitialized": null,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 6,
+            "reasons": [
+              "unmodeled path to local read"
+            ],
+            "slot": 2,
+            "states": [],
+            "status": "unknown"
+          }
+        ]
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "handler-read",
+      "reason": "unmodeled path to local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unmodeled path to local read"
+        ],
+        "selectedUses": [
+          0
+        ],
+        "states": [],
+        "status": "unknown",
+        "uses": [
+          {
+            "block": 4,
+            "byteOffset": {
+              "end": 107,
+              "start": 102
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 85,
+                "start": 80
+              },
+              "line": 5
+            },
+            "definitelyAssigned": null,
+            "definitelyInitialized": null,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 6,
+            "reasons": [
+              "unmodeled path to local read"
+            ],
+            "slot": 2,
+            "states": [],
+            "status": "unknown"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "as-name",
+      "reason": "unmodeled path to local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "handler binding escapes clause"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "cleared",
+      "reason": "handler binding escapes clause",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "handler binding escapes clause"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "prior-role",
+      "reason": "handler binding escapes clause",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unmodeled path to local read"
+        ],
+        "selectedUses": [
+          0
+        ],
+        "states": [],
+        "status": "unknown",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 123,
+              "start": 119
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 80,
+                "start": 76
+              },
+              "line": 6
+            },
+            "definitelyAssigned": null,
+            "definitelyInitialized": null,
+            "definitions": [
+              2,
+              3
+            ],
+            "id": 0,
+            "line": 9,
+            "reasons": [
+              "unmodeled path to local read"
+            ],
+            "slot": 2,
+            "states": [],
+            "status": "unknown"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "try-else",
+      "reason": "unmodeled path to local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "kind": "local-initialization",
+        "reasons": [
+          "unmodeled path to local read"
+        ],
+        "selectedUses": [
+          2,
+          3,
+          4
+        ],
+        "uses": [
+          {
+            "block": 6,
+            "byteOffset": {
+              "end": 124,
+              "start": 120
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 94,
+                "start": 90
+              },
+              "line": 6
+            },
+            "definitelyAssigned": null,
+            "definitelyInitialized": null,
+            "definitions": [
+              2
+            ],
+            "id": 2,
+            "line": 8,
+            "reasons": [
+              "unmodeled path to local read"
+            ],
+            "slot": 2,
+            "states": [],
+            "status": "unknown"
+          },
+          {
+            "block": 8,
+            "byteOffset": {
+              "end": 124,
+              "start": 120
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 94,
+                "start": 90
+              },
+              "line": 6
+            },
+            "definitelyAssigned": null,
+            "definitelyInitialized": null,
+            "definitions": [
+              2
+            ],
+            "id": 3,
+            "line": 8,
+            "reasons": [
+              "unmodeled path to local read"
+            ],
+            "slot": 2,
+            "states": [],
+            "status": "unknown"
+          },
+          {
+            "block": 10,
+            "byteOffset": {
+              "end": 124,
+              "start": 120
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 94,
+                "start": 90
+              },
+              "line": 6
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [],
+            "id": 4,
+            "line": 8,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "python-unbound"
+            ],
+            "status": "unassigned"
+          }
+        ]
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "all-exits",
+      "reason": "unmodeled path to local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unmodeled path to local read"
+        ],
+        "selectedUses": [
+          0
+        ],
+        "states": [],
+        "status": "unknown",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 99,
+              "start": 95
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 81,
+                "start": 77
+              },
+              "line": 6
+            },
+            "definitelyAssigned": null,
+            "definitelyInitialized": null,
+            "definitions": [
+              3
+            ],
+            "id": 0,
+            "line": 7,
+            "reasons": [
+              "unmodeled path to local read"
+            ],
+            "slot": 2,
+            "states": [],
+            "status": "unknown"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "cleanup-store",
+      "reason": "unmodeled path to local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": false,
+        "definitelyInitialized": false,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned",
+          "python-unbound"
+        ],
+        "status": "mixed",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 130,
+              "start": 126
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 112,
+                "start": 108
+              },
+              "line": 7
+            },
+            "definitelyAssigned": false,
+            "definitelyInitialized": false,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 8,
+            "reasons": [],
+            "slot": 2,
+            "states": [
+              "assigned",
+              "python-unbound"
+            ],
+            "status": "mixed"
+          }
+        ]
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "different",
+      "group": "cleanup",
+      "key": "cleanup-break",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: delete_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "missing",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "cleanup-deletion",
+      "reason": "unsupported binding construct: delete_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: with_statement",
+          "unsupported control: with_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "assigned",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "with-target",
+      "reason": "unsupported binding construct: with_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: with_statement",
+          "unsupported control: with_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "suppression",
+      "reason": "unsupported binding construct: with_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: with_statement",
+          "unsupported control: with_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "mixed",
+      "fact": "initialization",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "second-context",
+      "reason": "unsupported binding construct: with_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "requires a supported function scope"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "module",
+      "reason": "requires a supported function scope",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "nested declaration omitted",
+          "requires a supported function scope"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "class-body",
+      "reason": "nested declaration omitted",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "no selected reachable local read"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "annotation-only",
+      "reason": "no selected reachable local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "no selected reachable local read"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "free-name",
+      "reason": "no selected reachable local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: global_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "global",
+      "reason": "unsupported binding construct: global_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: nonlocal_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "nonlocal",
+      "reason": "unsupported binding construct: nonlocal_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "nested declaration omitted"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "closure-write",
+      "reason": "nested declaration omitted",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": true,
+        "definitelyInitialized": true,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned"
+        ],
+        "status": "assigned",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 60,
+              "start": 56
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 29,
+                "start": 25
+              },
+              "line": 2
+            },
+            "definitelyAssigned": true,
+            "definitelyInitialized": true,
+            "definitions": [
+              1
+            ],
+            "id": 0,
+            "line": 4,
+            "reasons": [],
+            "slot": 1,
+            "states": [
+              "assigned"
+            ],
+            "status": "assigned"
+          }
+        ]
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "overclaimed",
+      "group": "protect",
+      "key": "dynamic",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: named_expression"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "expression-store",
+      "reason": "unsupported binding construct: named_expression",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "no selected reachable local read"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "lambda",
+      "reason": "no selected reachable local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: list_comprehension",
+          "unsupported control: for_in_clause"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "comprehension",
+      "reason": "unsupported binding construct: list_comprehension",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported binding construct: match_statement",
+          "unsupported control: match_statement"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "pattern",
+      "reason": "unsupported binding construct: match_statement",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "no selected reachable local read"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "target",
+      "reason": "no selected reachable local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "no selected reachable local read"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "attribute",
+      "reason": "no selected reachable local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "no selected reachable local read"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "dead",
+      "reason": "no selected reachable local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unmodeled path to local read"
+        ],
+        "selectedUses": [
+          0
+        ],
+        "states": [],
+        "status": "unknown",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 79,
+              "start": 74
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 58,
+                "start": 53
+              },
+              "line": 4
+            },
+            "definitelyAssigned": null,
+            "definitelyInitialized": null,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 5,
+            "reasons": [
+              "unmodeled path to local read"
+            ],
+            "slot": 3,
+            "states": [],
+            "status": "unknown"
+          }
+        ]
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "prior-failure",
+      "reason": "unmodeled path to local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": true,
+        "definitelyAssigned": true,
+        "definitelyInitialized": true,
+        "kind": "local-initialization",
+        "reasons": [],
+        "selectedUses": [
+          0
+        ],
+        "states": [
+          "assigned"
+        ],
+        "status": "assigned",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 80,
+              "start": 76
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 29,
+                "start": 25
+              },
+              "line": 2
+            },
+            "definitelyAssigned": true,
+            "definitelyInitialized": true,
+            "definitions": [
+              1
+            ],
+            "id": 0,
+            "line": 5,
+            "reasons": [],
+            "slot": 1,
+            "states": [
+              "assigned"
+            ],
+            "status": "assigned"
+          }
+        ]
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "overclaimed",
+      "group": "protect",
+      "key": "never",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "conditional or unsupported read"
+        ],
+        "selectedUses": [
+          0
+        ],
+        "states": [],
+        "status": "unknown",
+        "uses": [
+          {
+            "block": 2,
+            "byteOffset": {
+              "end": 57,
+              "start": 53
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 29,
+                "start": 25
+              },
+              "line": 2
+            },
+            "definitelyAssigned": null,
+            "definitelyInitialized": null,
+            "definitions": [
+              1
+            ],
+            "id": 0,
+            "line": 3,
+            "reasons": [
+              "conditional or unsupported read"
+            ],
+            "slot": 1,
+            "states": [],
+            "status": "unknown"
+          }
+        ]
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "skipped-operand",
+      "reason": "conditional or unsupported read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unmodeled path to local read"
+        ],
+        "selectedUses": [
+          0
+        ],
+        "states": [],
+        "status": "unknown",
+        "uses": [
+          {
+            "block": 4,
+            "byteOffset": {
+              "end": 91,
+              "start": 86
+            },
+            "declaration": {
+              "byteOffset": {
+                "end": 54,
+                "start": 49
+              },
+              "line": 4
+            },
+            "definitelyAssigned": null,
+            "definitelyInitialized": null,
+            "definitions": [
+              2
+            ],
+            "id": 0,
+            "line": 6,
+            "reasons": [
+              "unmodeled path to local read"
+            ],
+            "slot": 2,
+            "states": [],
+            "status": "unknown"
+          }
+        ]
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "not-entered",
+      "reason": "unmodeled path to local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "complete": false,
+        "definitelyAssigned": null,
+        "definitelyInitialized": null,
+        "kind": "local-initialization",
+        "reasons": [
+          "unsupported control: yield"
+        ],
+        "selectedUses": [],
+        "states": [],
+        "status": "unknown",
+        "uses": []
+      },
+      "expected": "unknown",
+      "fact": "initialization",
+      "grade": "protected",
+      "group": "protect",
+      "key": "generator",
+      "reason": "unsupported control: yield",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 47,
+          "start": 43
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 29,
+              "start": 25
+            },
+            "file": "subject.py",
+            "line": 2,
+            "role": "parameter"
+          },
+          {
+            "byteOffset": {
+              "end": 47,
+              "start": 43
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "entry",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 48,
+          "start": 45
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 56,
+              "start": 53
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 48,
+              "start": 45
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "missing"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "future",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 47,
+          "start": 43
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 56,
+              "start": 52
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 47,
+              "start": 43
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "missing"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "after-exit",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 63,
+          "start": 58
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 41,
+              "start": 36
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 63,
+              "start": 58
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "missing"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "annotation",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 67,
+          "start": 62
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 41,
+              "start": 36
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 41,
+              "start": 36
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 67,
+              "start": 62
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "annotated-write",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 64,
+          "start": 62
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "chained assignment"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "chain",
+      "reason": "chained assignment",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 45,
+          "start": 44
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "chained assignment"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "lexical",
+      "key": "chain-before-store",
+      "reason": "chained assignment",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 70,
+          "start": 66
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 47,
+              "start": 43
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 47,
+              "start": 43
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 70,
+              "start": 66
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "flatten",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 81,
+          "start": 75
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 50,
+              "start": 44
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 50,
+              "start": 44
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 81,
+              "start": 75
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "starred",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 60,
+          "start": 56
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 29,
+              "start": 25
+            },
+            "file": "subject.py",
+            "line": 2,
+            "role": "parameter"
+          },
+          {
+            "byteOffset": {
+              "end": 44,
+              "start": 40
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "delete"
+          },
+          {
+            "byteOffset": {
+              "end": 60,
+              "start": 56
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "missing"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "delete",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 73,
+          "start": 69
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 29,
+              "start": 25
+            },
+            "file": "subject.py",
+            "line": 2,
+            "role": "parameter"
+          },
+          {
+            "byteOffset": {
+              "end": 44,
+              "start": 40
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "delete"
+          },
+          {
+            "byteOffset": {
+              "end": 53,
+              "start": 49
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 73,
+              "start": 69
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "restore",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 41,
+          "start": 36
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 41,
+              "start": 36
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 41,
+              "start": 36
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "missing"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "update",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 80,
+          "start": 76
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 44,
+              "start": 40
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 44,
+              "start": 40
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "definition"
+          },
+          {
+            "byteOffset": {
+              "end": 80,
+              "start": 76
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "nested",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 48,
+          "start": 44
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 61,
+              "start": 57
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 48,
+              "start": 44
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "missing"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "nested-later",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 80,
+          "start": 74
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 48,
+              "start": 42
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 48,
+              "start": 42
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "definition"
+          },
+          {
+            "byteOffset": {
+              "end": 80,
+              "start": 74
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "class",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 72,
+          "start": 67
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 55,
+              "start": 50
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 55,
+              "start": 50
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "import"
+          },
+          {
+            "byteOffset": {
+              "end": 72,
+              "start": 67
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "import-alias",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 94,
+          "start": 92
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 80,
+              "start": 78
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 43,
+              "start": 39
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "guard"
+          },
+          {
+            "byteOffset": {
+              "end": 80,
+              "start": 78
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "import"
+          },
+          {
+            "byteOffset": {
+              "end": 94,
+              "start": 92
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "mixed"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "select-import",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 56,
+          "start": 53
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 37,
+              "start": 36
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 37,
+              "start": 36
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 56,
+              "start": 53
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "lexical",
+      "key": "normalized",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 101,
+          "start": 98
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 56,
+              "start": 53
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 43,
+              "start": 39
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "guard"
+          },
+          {
+            "byteOffset": {
+              "end": 56,
+              "start": 53
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 82,
+              "start": 79
+            },
+            "file": "subject.py",
+            "line": 6,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 101,
+              "start": 98
+            },
+            "file": "subject.py",
+            "line": 7,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "arms",
+      "key": "two-arms",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 75,
+          "start": 72
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 56,
+              "start": 53
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 43,
+              "start": 39
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "guard"
+          },
+          {
+            "byteOffset": {
+              "end": 56,
+              "start": 53
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 75,
+              "start": 72
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "mixed"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "arms",
+      "key": "one-arm",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 104,
+          "start": 100
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 84,
+              "start": 80
+            },
+            "file": "subject.py",
+            "line": 6,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 43,
+              "start": 39
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "guard"
+          },
+          {
+            "byteOffset": {
+              "end": 84,
+              "start": 80
+            },
+            "file": "subject.py",
+            "line": 6,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 104,
+              "start": 100
+            },
+            "file": "subject.py",
+            "line": 7,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "arms",
+      "key": "early",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 94,
+          "start": 90
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 57,
+              "start": 53
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 43,
+              "start": 39
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "guard"
+          },
+          {
+            "byteOffset": {
+              "end": 57,
+              "start": 53
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 94,
+              "start": 90
+            },
+            "file": "subject.py",
+            "line": 6,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "missing"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "arms",
+      "key": "only-skip",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 112,
+          "start": 108
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 92,
+              "start": 88
+            },
+            "file": "subject.py",
+            "line": 6,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 43,
+              "start": 39
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "guard"
+          },
+          {
+            "byteOffset": {
+              "end": 78,
+              "start": 74
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "guard"
+          },
+          {
+            "byteOffset": {
+              "end": 92,
+              "start": 88
+            },
+            "file": "subject.py",
+            "line": 6,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 112,
+              "start": 108
+            },
+            "file": "subject.py",
+            "line": 7,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "mixed"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "arms",
+      "key": "elif",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 77,
+          "start": 73
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 29,
+              "start": 25
+            },
+            "file": "subject.py",
+            "line": 2,
+            "role": "parameter"
+          },
+          {
+            "byteOffset": {
+              "end": 43,
+              "start": 39
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "guard"
+          },
+          {
+            "byteOffset": {
+              "end": 61,
+              "start": 57
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "delete"
+          },
+          {
+            "byteOffset": {
+              "end": 77,
+              "start": 73
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "mixed"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "arms",
+      "key": "erase-one",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 90,
+          "start": 87
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "earlier name load may fail"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "arms",
+      "key": "previous-load",
+      "reason": "earlier name load may fail",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 78,
+          "start": 74
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 58,
+              "start": 54
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 44,
+              "start": 39
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "guard"
+          },
+          {
+            "byteOffset": {
+              "end": 78,
+              "start": 74
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "missing"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "arms",
+      "key": "altered-guard",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 78,
+          "start": 74
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 58,
+              "start": 54
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 44,
+              "start": 39
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "guard"
+          },
+          {
+            "byteOffset": {
+              "end": 58,
+              "start": 54
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 78,
+              "start": 74
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "arms",
+      "key": "literal-arm",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 65,
+          "start": 61
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 29,
+              "start": 25
+            },
+            "file": "subject.py",
+            "line": 2,
+            "role": "parameter"
+          },
+          {
+            "byteOffset": {
+              "end": 65,
+              "start": 61
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "arms",
+      "key": "conditional-expression",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 54,
+          "start": 50
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 23,
+              "start": 19
+            },
+            "file": "subject.py",
+            "line": 2,
+            "role": "parameter"
+          },
+          {
+            "byteOffset": {
+              "end": 54,
+              "start": 50
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "arms",
+      "key": "earlier-item",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 74,
+          "start": 71
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 56,
+              "start": 53
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 43,
+              "start": 39
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "guard"
+          },
+          {
+            "byteOffset": {
+              "end": 56,
+              "start": 53
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 74,
+              "start": 71
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "mixed"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "arms",
+      "key": "assignment-after-read",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 89,
+          "start": 86
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 66,
+              "start": 63
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 53,
+              "start": 49
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "iteration"
+          },
+          {
+            "byteOffset": {
+              "end": 66,
+              "start": 63
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 89,
+              "start": 86
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "mixed"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "loops",
+      "key": "unknown-count",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 85,
+          "start": 81
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 65,
+              "start": 61
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 85,
+              "start": 81
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "missing"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "loops",
+      "key": "literal-empty",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 91,
+          "start": 87
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 67,
+              "start": 63
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 53,
+              "start": 49
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "iteration"
+          },
+          {
+            "byteOffset": {
+              "end": 67,
+              "start": 63
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 91,
+              "start": 87
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "loops",
+      "key": "literal-one",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 75,
+          "start": 70
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 45,
+              "start": 40
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 53,
+              "start": 49
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "iteration"
+          },
+          {
+            "byteOffset": {
+              "end": 45,
+              "start": 40
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "for-target"
+          },
+          {
+            "byteOffset": {
+              "end": 75,
+              "start": 70
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "loops",
+      "key": "iteration-name",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 84,
+          "start": 79
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 45,
+              "start": 40
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 53,
+              "start": 49
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "iteration"
+          },
+          {
+            "byteOffset": {
+              "end": 45,
+              "start": 40
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "for-target"
+          },
+          {
+            "byteOffset": {
+              "end": 84,
+              "start": 79
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "mixed"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "loops",
+      "key": "post-target",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 117,
+          "start": 111
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "loops",
+      "key": "for-else",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 135,
+          "start": 129
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "loops",
+      "key": "for-exit",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 111,
+          "start": 107
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "loops",
+      "key": "while-else",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 81,
+          "start": 77
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "loops",
+      "key": "skipped",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 94,
+          "start": 90
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "loops",
+      "key": "unconditional-break",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 127,
+          "start": 124
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "loops",
+      "key": "pre-break",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 121,
+          "start": 117
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "loops",
+      "key": "continues",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 103,
+          "start": 99
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "loops",
+      "key": "early-erase",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 134,
+          "start": 130
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "loops",
+      "key": "inner-exit",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 46,
+          "start": 42
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "loops",
+      "key": "head-revisited",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 52,
+          "start": 48
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 44,
+              "start": 40
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 52,
+              "start": 48
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "missing"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "loops",
+      "key": "target-before-read",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 96,
+          "start": 93
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "partial exception flow"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "literal-write",
+      "reason": "partial exception flow",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 101,
+          "start": 98
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "partial exception flow"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "opaque-value",
+      "reason": "partial exception flow",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 104,
+          "start": 101
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "partial exception flow"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "opaque-recovered",
+      "reason": "partial exception flow",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 92,
+          "start": 89
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "partial exception flow"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "handler-read",
+      "reason": "partial exception flow",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 107,
+          "start": 102
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 85,
+              "start": 80
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 85,
+              "start": 80
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "exception"
+          },
+          {
+            "byteOffset": {
+              "end": 107,
+              "start": 102
+            },
+            "file": "subject.py",
+            "line": 6,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "cleanup",
+      "key": "as-name",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 116,
+          "start": 111
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 85,
+              "start": 80
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 85,
+              "start": 80
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "exception"
+          },
+          {
+            "byteOffset": {
+              "end": 85,
+              "start": 80
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "exception-cleanup"
+          },
+          {
+            "byteOffset": {
+              "end": 116,
+              "start": 111
+            },
+            "file": "subject.py",
+            "line": 7,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "missing"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "cleanup",
+      "key": "cleared",
+      "reason": null,
+      "status": "missing"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 114,
+          "start": 110
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 23,
+              "start": 19
+            },
+            "file": "subject.py",
+            "line": 2,
+            "role": "parameter"
+          },
+          {
+            "byteOffset": {
+              "end": 84,
+              "start": 80
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "exception"
+          },
+          {
+            "byteOffset": {
+              "end": 84,
+              "start": 80
+            },
+            "file": "subject.py",
+            "line": 5,
+            "role": "exception-cleanup"
+          },
+          {
+            "byteOffset": {
+              "end": 114,
+              "start": 110
+            },
+            "file": "subject.py",
+            "line": 7,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "mixed"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "cleanup",
+      "key": "prior-role",
+      "reason": null,
+      "status": "mixed"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 123,
+          "start": 119
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "complex exception flow"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "try-else",
+      "reason": "complex exception flow",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 124,
+          "start": 120
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "all-exits",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 99,
+          "start": 95
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "cleanup-store",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 130,
+          "start": 126
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "cleanup-break",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 99,
+          "start": 95
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "missing",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "cleanup-deletion",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 76,
+          "start": 71
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 54,
+              "start": 49
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 54,
+              "start": 49
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "context"
+          },
+          {
+            "byteOffset": {
+              "end": 76,
+              "start": 71
+            },
+            "file": "subject.py",
+            "line": 4,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "assigned",
+      "fact": "binding",
+      "grade": "matched",
+      "group": "cleanup",
+      "key": "with-target",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 84,
+          "start": 79
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "possible suppressed failure"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "suppression",
+      "reason": "possible suppressed failure",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 98,
+          "start": 93
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "multiple context managers"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "mixed",
+      "fact": "binding",
+      "grade": "missed",
+      "group": "cleanup",
+      "key": "second-context",
+      "reason": "multiple context managers",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "assumptions": [
+          "unspecified builtin namespace",
+          "ordinary module initialization"
+        ],
+        "byteOffset": {
+          "end": 34,
+          "start": 28
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 15,
+              "start": 9
+            },
+            "file": "subject.py",
+            "line": 2,
+            "role": "lexical-binding"
+          },
+          {
+            "byteOffset": {
+              "end": 15,
+              "start": 9
+            },
+            "file": "subject.py",
+            "line": 2,
+            "role": "assignment"
+          },
+          {
+            "byteOffset": {
+              "end": 34,
+              "start": 28
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "module",
+        "status": "assigned"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "overclaimed",
+      "group": "protect",
+      "key": "module",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 44,
+          "start": 41
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "class namespace"
+        ],
+        "scope": null,
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "class-body",
+      "reason": "class namespace",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 27,
+          "start": 22
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "not an ordinary name read"
+        ],
+        "scope": null,
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "annotation-only",
+      "reason": "not an ordinary name read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 48,
+          "start": 43
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "no ordinary local read"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "free-name",
+      "reason": "no ordinary local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 71,
+          "start": 68
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "no ordinary local read"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "global",
+      "reason": "no ordinary local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 101,
+          "start": 97
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "no ordinary local read"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "nonlocal",
+      "reason": "no ordinary local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 124,
+          "start": 120
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "no ordinary local read"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "closure-write",
+      "reason": "no ordinary local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 60,
+          "start": 56
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "dynamic namespace"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "dynamic",
+      "reason": "dynamic namespace",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 72,
+          "start": 68
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "assignment expression"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "expression-store",
+      "reason": "assignment expression",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 55,
+          "start": 51
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "not an ordinary name read"
+        ],
+        "scope": null,
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "lambda",
+      "reason": "not an ordinary name read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 45,
+          "start": 44
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "comprehension",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 92,
+          "start": 88
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "pattern",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 42,
+          "start": 36
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "no ordinary local read"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "target",
+      "reason": "no ordinary local read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 54,
+          "start": 48
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "not an ordinary name read"
+        ],
+        "scope": null,
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "attribute",
+      "reason": "not an ordinary name read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 60,
+          "start": 56
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "no reachable ordinary read"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "dead",
+      "reason": "no reachable ordinary read",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 79,
+          "start": 74
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "earlier name load may fail"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "prior-failure",
+      "reason": "earlier name load may fail",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 80,
+          "start": 76
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "never",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 57,
+          "start": 53
+        },
+        "complete": true,
+        "evidence": [
+          {
+            "byteOffset": {
+              "end": 29,
+              "start": 25
+            },
+            "file": "subject.py",
+            "line": 2,
+            "role": "parameter"
+          },
+          {
+            "byteOffset": {
+              "end": 57,
+              "start": 53
+            },
+            "file": "subject.py",
+            "line": 3,
+            "role": "read"
+          }
+        ],
+        "reasons": [],
+        "scope": "function",
+        "status": "assigned"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "overclaimed",
+      "group": "protect",
+      "key": "skipped-operand",
+      "reason": null,
+      "status": "assigned"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 91,
+          "start": 86
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "partial exception flow"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "not-entered",
+      "reason": "partial exception flow",
+      "status": "unknown"
+    },
+    {
+      "conditional": null,
+      "evidence": {
+        "byteOffset": {
+          "end": 46,
+          "start": 42
+        },
+        "complete": false,
+        "evidence": [],
+        "reasons": [
+          "unsupported binding or control"
+        ],
+        "scope": "function",
+        "status": "unknown"
+      },
+      "expected": "unknown",
+      "fact": "binding",
+      "grade": "protected",
+      "group": "protect",
+      "key": "generator",
+      "reason": "unsupported binding or control",
+      "status": "unknown"
+    }
+  ],
+  "rowsSha256": "28bbe7e6bbb5514cf396dbbc4f6c556f4e8d6a09521e1284b5f059bc696a7811",
+  "timesMs": {
+    "binding": 12.587,
+    "initialization": 45.77
+  }
+}

@@ -8,6 +8,27 @@ commas and whitespace. File positions are one-based lines and half-open
 UTF-8 byte ranges. This is a source binding under PostgreSQL 18 semantics.
 No database, catalog, execution, plan, or assumed table layout is involved.
 
+## Exact byte queries when the grammar rejects a statement
+
+Use `Inspector.at` or `Inspector.at_many` with `facts="sql_projection"`.
+For a failed SQL parse, a [private parser view](../../jstring/sql_fragments.py)
+can supply a missing optional FROM context, an implicit ASC before
+NULLS FIRST/LAST, and an unambiguous equal-width encoding of doubled
+quotes inside identifiers. No marker may occur in the input. Each edit
+must occupy the expected grammar role. The adapted tree must parse in
+full. Both the selected token and the projection term must round-trip to
+the exact input bytes. No synthetic table is available as evidence.
+Without an explicit FROM, table-dependent terms remain unresolved.
+
+The base snapshot keeps its parse error and has no usable root. Other
+facts and line/column queries retain their ordinary failure behavior.
+Only the first 16 eligible failed SQL files in lexical filename order
+are retained, at most 32 KiB each. There are at most four cached views,
+4096 tokens, 16 insertions, 64 encoded identifiers and 48 grouping levels
+per view. Nested comments, uncertain quoting, other syntax errors and
+budget exhaustion can all prevent a result. The [regression tests](../../tests/test_sql_fragments.py)
+cover updates, mixed queries, mutation isolation and multi-byte evidence.
+
 ## Independent development checks
 
 The self-written drawing and layout fragments in

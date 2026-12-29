@@ -1,0 +1,647 @@
+{
+  "answerSha256": "c02b395d795747901e1024e40d08f4fb7d166d052a2900a9479af4b99b52acf6",
+  "cases": [
+    {
+      "decision": "pass",
+      "example": 3,
+      "grade": "agrees",
+      "incomplete": 0,
+      "label": "pass",
+      "sites": 1
+    },
+    {
+      "decision": "pass",
+      "example": 7,
+      "grade": "agrees",
+      "incomplete": 0,
+      "label": "pass",
+      "sites": 1
+    },
+    {
+      "decision": "pass",
+      "example": 12,
+      "grade": "agrees",
+      "incomplete": 0,
+      "label": "pass",
+      "sites": 1
+    },
+    {
+      "decision": "fail",
+      "example": 21,
+      "grade": "agrees",
+      "incomplete": 0,
+      "label": "fail",
+      "sites": 1
+    },
+    {
+      "decision": "fail",
+      "example": 25,
+      "grade": "agrees",
+      "incomplete": 0,
+      "label": "fail",
+      "sites": 1
+    },
+    {
+      "decision": "fail",
+      "example": 30,
+      "grade": "agrees",
+      "incomplete": 0,
+      "label": "fail",
+      "sites": 1
+    },
+    {
+      "decision": "fail",
+      "example": 39,
+      "grade": "disagrees",
+      "incomplete": 0,
+      "label": "pass",
+      "sites": 2
+    },
+    {
+      "decision": "pass",
+      "example": 44,
+      "grade": "agrees",
+      "incomplete": 0,
+      "label": "pass",
+      "sites": 2
+    },
+    {
+      "decision": "pass",
+      "example": 49,
+      "grade": "disagrees",
+      "incomplete": 0,
+      "label": "fail",
+      "sites": 2
+    },
+    {
+      "decision": "pass",
+      "example": 54,
+      "grade": "disagrees",
+      "incomplete": 0,
+      "label": "fail",
+      "sites": 2
+    },
+    {
+      "decision": "fail",
+      "example": 59,
+      "grade": "agrees",
+      "incomplete": 0,
+      "label": "fail",
+      "sites": 2
+    },
+    {
+      "decision": "fail",
+      "example": 64,
+      "grade": "agrees",
+      "incomplete": 0,
+      "label": "fail",
+      "sites": 3
+    },
+    {
+      "decision": "pass",
+      "example": 69,
+      "grade": "agrees",
+      "incomplete": 0,
+      "label": "pass",
+      "sites": 3
+    },
+    {
+      "decision": "pass",
+      "example": 74,
+      "grade": "agrees",
+      "incomplete": 0,
+      "label": "pass",
+      "sites": 1
+    },
+    {
+      "decision": "pass",
+      "example": 78,
+      "grade": "agrees",
+      "incomplete": 0,
+      "label": "pass",
+      "sites": 2
+    },
+    {
+      "decision": "no-target",
+      "example": 82,
+      "grade": "no-target",
+      "incomplete": 0,
+      "label": "pass",
+      "sites": 0
+    },
+    {
+      "decision": "pass",
+      "example": 87,
+      "grade": "agrees",
+      "incomplete": 0,
+      "label": "pass",
+      "sites": 1
+    },
+    {
+      "decision": "pass",
+      "example": 108,
+      "grade": "agrees",
+      "incomplete": 0,
+      "label": "pass",
+      "sites": 1
+    },
+    {
+      "decision": "unresolved",
+      "example": 129,
+      "grade": "unresolved",
+      "incomplete": 1,
+      "label": "pass",
+      "sites": 1
+    },
+    {
+      "decision": "unresolved",
+      "example": 140,
+      "grade": "unresolved",
+      "incomplete": 1,
+      "label": "pass",
+      "sites": 1
+    }
+  ],
+  "engineSha256": "2c5eddc75b5175ecb18f77de062d23dea31317cc90deec961609d171b0a7467e",
+  "extras": [],
+  "gradesSha256": "9e1cfb5c872a24e6ae205260215ecf8631757ef4e62cf44ebe319d867f681259",
+  "manifestSha256": "581b015f81328ba7e9717e2b0e67695cf0e5f4c278780b0f40c331899ff20bdd",
+  "policy": "sqlfluff-st10-comparison-operands-v1",
+  "sites": [
+    {
+      "example": 3,
+      "expected": "different",
+      "grade": "matched",
+      "id": "24bb8484985ec50f8412e05a1f7267d68d4bdfc2842dbf9c12b92a14ff182046",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        24,
+        31
+      ],
+      "status": "different"
+    },
+    {
+      "example": 7,
+      "expected": "different",
+      "grade": "matched",
+      "id": "ad34c18a871e4a7fa5d19a4a593453626d0a15f02139648f5212996f042ccbe9",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        7,
+        16
+      ],
+      "status": "different"
+    },
+    {
+      "example": 12,
+      "expected": "different",
+      "grade": "matched",
+      "id": "ce655a5ded2e620e13def745970c3c887fe4b746894cd5677f07d9ba2887a8e8",
+      "line": 6,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        54,
+        67
+      ],
+      "status": "different"
+    },
+    {
+      "example": 21,
+      "expected": "same",
+      "grade": "matched",
+      "id": "c6a806b44e1843e35367ba4409fa256196f7ecb7be6f6514ef397c56f3d65756",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        24,
+        33
+      ],
+      "status": "same"
+    },
+    {
+      "example": 25,
+      "expected": "same",
+      "grade": "matched",
+      "id": "96089588bb1372fd467ce5d45288ea3a5cd64429b01f802e04b428030e1b6a56",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        7,
+        16
+      ],
+      "status": "same"
+    },
+    {
+      "example": 30,
+      "expected": "same",
+      "grade": "matched",
+      "id": "9af1f003c4a70e53cb095f781a8ebcb642b08fce987e09dbe5abff807971717f",
+      "line": 6,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        54,
+        67
+      ],
+      "status": "same"
+    },
+    {
+      "example": 39,
+      "expected": "same",
+      "grade": "matched",
+      "id": "70e59a4adc09c26f3258e6181134f9bc00b24ab91554f3246653204fb3868423",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        26,
+        29
+      ],
+      "status": "same"
+    },
+    {
+      "example": 39,
+      "expected": "different",
+      "grade": "matched",
+      "id": "3a2af5be93411a804debf3c58a79ac53fe63888907bc1aa4d19e5ffb6414b5bf",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        34,
+        45
+      ],
+      "status": "different"
+    },
+    {
+      "example": 44,
+      "expected": "different",
+      "grade": "matched",
+      "id": "94fab690a8eaa1263409ee3d9422bc001a490bc781b0e24cfa75e0fdc8e71f52",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        26,
+        29
+      ],
+      "status": "different"
+    },
+    {
+      "example": 44,
+      "expected": "different",
+      "grade": "matched",
+      "id": "73ce3716057ed63b93036f890ff2281b212c0bd6f50f509ef9a8dd46933f3359",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        33,
+        44
+      ],
+      "status": "different"
+    },
+    {
+      "example": 49,
+      "expected": "different",
+      "grade": "matched",
+      "id": "80b4b5d0619fa48632a3579dafe260714778e33582dc9cf885e533c8723309e6",
+      "line": 1,
+      "operator": "!=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        26,
+        34
+      ],
+      "status": "different"
+    },
+    {
+      "example": 49,
+      "expected": "different",
+      "grade": "matched",
+      "id": "8930bc43bbf0c0034f28170fb4b444c74c2aaad181e51c03f573fa7018f8e6ec",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        39,
+        50
+      ],
+      "status": "different"
+    },
+    {
+      "example": 54,
+      "expected": "different",
+      "grade": "matched",
+      "id": "7660ad82a8a4e1d9189ece97363dc03570e159657e37c7f60efbc7c49b0300dd",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        26,
+        31
+      ],
+      "status": "different"
+    },
+    {
+      "example": 54,
+      "expected": "different",
+      "grade": "matched",
+      "id": "8258ea365a4ef537f6d71ad7819ab5b2c956f69e68adc17e14bd5dfa86d4f6b0",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        35,
+        46
+      ],
+      "status": "different"
+    },
+    {
+      "example": 59,
+      "expected": "same",
+      "grade": "matched",
+      "id": "5503374c8c4d8765c6ec3257dca00c525b3577d70df06d05607b0b3e5614f9e1",
+      "line": 1,
+      "operator": "<>",
+      "protect": [],
+      "reason": null,
+      "span": [
+        26,
+        32
+      ],
+      "status": "same"
+    },
+    {
+      "example": 59,
+      "expected": "different",
+      "grade": "matched",
+      "id": "96b9b0a554ee03dc2c72981901e903554448cd556fa2a027abb548ba2caeb62b",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        36,
+        47
+      ],
+      "status": "different"
+    },
+    {
+      "example": 64,
+      "expected": "different",
+      "grade": "matched",
+      "id": "cdc14ef1b0fae3de5b6e3443316bdcf76a6e820606e77dbe178b8cda6b68098d",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        26,
+        32
+      ],
+      "status": "different"
+    },
+    {
+      "example": 64,
+      "expected": "same",
+      "grade": "matched",
+      "id": "56084f87abf5671486e2335ccb0a97a6499032b8d1bd892938b751fdf2488b80",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        38,
+        49
+      ],
+      "status": "same"
+    },
+    {
+      "example": 64,
+      "expected": "different",
+      "grade": "matched",
+      "id": "b139053b8f90fa50c31122e8730850f268f18611cc9cf7a065bbf8808b3bfff7",
+      "line": 1,
+      "operator": ">=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        53,
+        67
+      ],
+      "status": "different"
+    },
+    {
+      "example": 69,
+      "expected": "different",
+      "grade": "matched",
+      "id": "9834aa482e6ecdb3f1148d29eddc740d13978e05fc2473959eaec5244eba9b9d",
+      "line": 1,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        28,
+        36
+      ],
+      "status": "different"
+    },
+    {
+      "example": 69,
+      "expected": "different",
+      "grade": "matched",
+      "id": "e955e1655b7ba4dddd72bf4bf4cc6c46f276f347ff3f73fc2eb0bc2f9dcb4689",
+      "line": 1,
+      "operator": "!=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        40,
+        49
+      ],
+      "status": "different"
+    },
+    {
+      "example": 69,
+      "expected": "different",
+      "grade": "matched",
+      "id": "b375f0a5241005cc6d657a7a66dcf8828707df1f313218db5b10e979d7a7586d",
+      "line": 1,
+      "operator": "<>",
+      "protect": [],
+      "reason": null,
+      "span": [
+        56,
+        65
+      ],
+      "status": "different"
+    },
+    {
+      "example": 74,
+      "expected": "different",
+      "grade": "matched",
+      "id": "ac0c415156d46e5102c000581117b82d0a20e672faca0cb131154290dc7a1579",
+      "line": 1,
+      "operator": ">",
+      "protect": [],
+      "reason": null,
+      "span": [
+        33,
+        38
+      ],
+      "status": "different"
+    },
+    {
+      "example": 78,
+      "expected": "different",
+      "grade": "matched",
+      "id": "8c65d04ff2bb51003356c41605a9608581acbd66d3ea82877f1398bbd4456672",
+      "line": 1,
+      "operator": "<",
+      "protect": [],
+      "reason": null,
+      "span": [
+        33,
+        38
+      ],
+      "status": "different"
+    },
+    {
+      "example": 78,
+      "expected": "different",
+      "grade": "matched",
+      "id": "0ceed59dbeac4c3f137f7d014e8f17eb3a9f4c6cc6f43f7c7627aca7969a6eda",
+      "line": 1,
+      "operator": "!=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        42,
+        48
+      ],
+      "status": "different"
+    },
+    {
+      "example": 87,
+      "expected": "different",
+      "grade": "matched",
+      "id": "aefc96900889abce804e55f10f4ed0d177b492c67646ecbf5e50c0f04c4eb363",
+      "line": 15,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        175,
+        186
+      ],
+      "status": "different"
+    },
+    {
+      "example": 108,
+      "expected": "different",
+      "grade": "matched",
+      "id": "e3e14ef6f65740cbf6be371a279db56f80887af57980c2f525f4317b931c1f95",
+      "line": 15,
+      "operator": "=",
+      "protect": [],
+      "reason": null,
+      "span": [
+        175,
+        188
+      ],
+      "status": "different"
+    },
+    {
+      "example": 129,
+      "expected": "protect",
+      "grade": "misaligned",
+      "id": "c4ea70d0f14d64b573a14732ea16789da66376542170fb7ab5efcc6b2f78d20f",
+      "line": 1,
+      "operator": "=",
+      "protect": [
+        "unrendered-config",
+        "parse-error",
+        "no-exact-node"
+      ],
+      "reason": "selection",
+      "span": [
+        27,
+        33
+      ],
+      "status": "misaligned"
+    },
+    {
+      "example": 140,
+      "expected": "protect",
+      "grade": "misaligned",
+      "id": "98444e880285a28debfa53045c302236babf2b965c254367071dbd2d8dce06da",
+      "line": 1,
+      "operator": "=",
+      "protect": [
+        "parse-error",
+        "no-exact-node"
+      ],
+      "reason": "selection",
+      "span": [
+        7,
+        24
+      ],
+      "status": "misaligned"
+    }
+  ],
+  "summary": {
+    "counted": 20,
+    "extra": 0,
+    "labels": {
+      "fail": {
+        "fail": 5,
+        "pass": 2
+      },
+      "pass": {
+        "fail": 1,
+        "no-target": 1,
+        "pass": 9,
+        "unresolved": 2
+      }
+    },
+    "observations": {
+      "different": 21,
+      "misaligned": 2,
+      "same": 6
+    },
+    "positions": 29,
+    "sites": {
+      "different": {
+        "matched": 21
+      },
+      "protect": {
+        "misaligned": 2
+      },
+      "same": {
+        "matched": 6
+      }
+    }
+  }
+}

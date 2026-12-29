@@ -402,6 +402,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 [0.18 实参来源与跨语言度量](evaluation/quality/portable.md)在 864 个冻结问题中选取 334 个独立位置做双向对照。[合并矩阵](evaluation/quality/results/portable/overview.csv)有 127/957 个编号具备练习，新增 9 个语言组合。性能改动前后重新核对了 [140 份结果](evaluation/quality/results/portable/unchanged18.json)。Linux 同机 PR 检视的中位数从 22.71 降至 21.29 毫秒。
 
+[0.19 局部路径、声明与投影](evaluation/quality/selected.md)的 2,119 个教学查询中，450 个不同位置用于新增的 14 个语言组合。[矩阵](evaluation/quality/results/selected/overview.csv)计有 129/957 个编号具备练习。另用五组公开质量测试检查可迁移性。ESLint 的 44 个标注位置从命中 20 个到 22 个，另有 2 个未标位置被提示。计入有条件结论时分别为 39 个和 5 个。默认 PR 检视中位数 21.44 → 21.53 毫秒，未更换筛选规则。
+
 最新的函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
 ```sh

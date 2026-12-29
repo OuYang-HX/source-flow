@@ -1,0 +1,1571 @@
+{
+  "baseline": true,
+  "baselineFacts": {
+    "state/span": {
+      "false": 6,
+      "open": 120,
+      "true": 2
+    },
+    "text_units/left": {
+      "complete": 56,
+      "open": 72
+    },
+    "text_units/right": {
+      "complete": 78,
+      "open": 50
+    },
+    "text_units/span": {
+      "open": 128
+    }
+  },
+  "engineSha256": "d1fea9f2ec0d03d371e4334e47861efd8749de62875949b70eeee5071775451c",
+  "inputsSha256": "3a84d7a2ee57188ed7b3610ad2a20e9efbcdc0f17732a9650b82b1a52a5a2777",
+  "policy": "whole-title-comparison-v1",
+  "reverse": false,
+  "rows": [
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "go/based-on-copy",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "go/bike",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "go/both",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "false",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "go/case-sensitive",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "go/copy-and-length",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "go/different",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "go/dynamic",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "go/empty-parts",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "go/empty-suffix",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "go/fold",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "go/fold-part",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "go/fold-unknown",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "go/foreign",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "go/front",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "go/full-prefix",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "true",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "go/identical",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "go/ideograph",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "go/joined",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "go/literal-count",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "go/long-prefix",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "go/middle",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "go/middle-bike",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "go/missed",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "go/nested",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "go/no-prefix",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "go/no-suffix",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "go/nontext",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "go/opaque-byte",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "go/out-of-range",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "false",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "go/oversize",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "go/prefix",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "go/same-both",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "go/shadow",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "go/slice-copy",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "go/standard-import",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "go/sub-unit",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "go/suffix",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "go/tail",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "go/two-empty",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "false",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "go/unstable",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "go/whole",
+      "language": "go"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "java/based-on-copy",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "java/bike",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "java/both",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "java/case-sensitive",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "java/copy-and-length",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "java/different",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "java/dynamic",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "java/empty-parts",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "java/empty-suffix",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "java/fold",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "java/fold-region",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "java/fold-unknown",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "java/front",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "java/full-prefix",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "java/identical",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "java/ideograph",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "java/joined",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "java/literal-count",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "java/locale",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "java/long-prefix",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "java/middle",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "java/middle-bike",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "java/missed",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "java/negative-region",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "java/nested",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "java/no-prefix",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "java/no-region",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "java/no-suffix",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "java/nontext",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "java/offset",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "java/out-of-range",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "java/oversize",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "java/prefix",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "java/reference",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "java/same-both",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "java/slice-copy",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "java/sub-unit",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "java/suffix",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "java/tail",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "java/two-empty",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "java/unstable",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "java/whole",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "java/whole-region",
+      "language": "java"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "python/based-on-copy",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "python/bike",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "python/both",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "python/bytes",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "false",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "python/case-sensitive",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "python/chained",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "python/clipped",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "python/copy-and-length",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "python/different",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "python/dynamic",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "python/empty-parts",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "python/empty-suffix",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "python/fold",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "python/fold-part",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "python/fold-unknown",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "python/front",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "python/full-prefix",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "true",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "python/identical",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "python/ideograph",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "python/joined",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "python/literal-count",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "python/long-prefix",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "python/middle",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "python/middle-bike",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "python/missed",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "python/negative",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "python/nested",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "python/no-prefix",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "python/no-suffix",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "python/nontext",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "python/one-sided",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "false",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "python/oversize",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "python/prefix",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "python/same-both",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "python/shadow",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "local",
+      "key": "python/slice-copy",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "python/stride",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "python/suffix",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "python/tuple",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "title",
+      "key": "python/two-empty",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "false",
+        "text_units/left": "open",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "unresolved",
+      "key": "python/unstable",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "open",
+        "text_units/right": "open",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "range",
+      "key": "python/whole",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "python/window-prefix",
+      "language": "python"
+    },
+    {
+      "answer": {
+        "state/span": "open",
+        "text_units/left": "complete",
+        "text_units/right": "complete",
+        "text_units/span": "open"
+      },
+      "grade": "observed",
+      "group": "dialect",
+      "key": "python/window-suffix",
+      "language": "python"
+    }
+  ],
+  "rowsSha256": "3c5021011a12291c7b48b42da2f2f28998c878657edd1c285de55938b9cc6953",
+  "timesMs": {
+    "first": 109.431,
+    "repeat": 12.701
+  },
+  "totals": {
+    "observed": 128
+  }
+}

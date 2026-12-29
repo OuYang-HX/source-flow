@@ -1,0 +1,1412 @@
+{
+  "engineSha256": "155ae25121c718f2f9a6d940e75f36a3ee3aa4a86efbe9aa4c1e357942d67e7c",
+  "evidence": {
+    "binding_paths.json": "2b6e0fbbbabf1a7fa1a4ce2bf28bff405a5ff98874daf7333ac13979f689bfc7",
+    "copy_members-score.json": "275c183021145a2f905b1f53ab6a5150677e617d12cc9592b1a7cac03f94ff71",
+    "copy_members.json": "23aceb1dcebfbeb97535be68c2e5f00c1ce85321a53f1ca1f925e9f6277e18ae",
+    "ecma_effects_oracle-score.json": "8d3e9d2e12c7987adeedd799c91af996873ac7574a83fdff88aaf9e4e1ce8e4c",
+    "ecma_effects_oracle.json": "af607e5a41505b0aa634dcb9710e84403a9f8eea4302c18e51d9659c81dba333",
+    "ecma_writes-score.json": "2ff682007cb3a98613d5655a8b396fe6feb5bd5127fad52ed39c5ed25980688c",
+    "ecma_writes.json": "5f5b6087cb83094a23f7846431c1664fab08ecea9b6c195672639816c472bef3",
+    "event_order-score.json": "570623b707c25777dff6f7eed3d7dcd7e00df1e5be8747ee6e281f9015be07d0",
+    "event_order.json": "4e353f2d1c27ff9c5222458d269744922fd16da111122344c149dde12411dfee",
+    "positional_origins.json": "d692392f1b3f55d079355b40d937cbad110f5754a6e9745794bb806eee31b84b",
+    "public_cpp_members-score.json": "bd2872105cca2ebfefa8127b46826737b2dc97b798a2d3f1da920e044a278b0a",
+    "public_cpp_members.json": "0158c0ce833dfbbf6fc3dc7a362a7eb6de04d82118770f443f041a9341579b89",
+    "public_java_writes-score.json": "aab4df4f262baf1ae502e3e3b69f62b7cb1e7a8356a084703880fb8ab2c360be",
+    "public_java_writes.json": "736f42f2c96c9df437126a466287d6f95f2b62289ea5ca908a3daf6be62db626",
+    "public_js_writes-use_paths-score.json": "777fb9da6c43bc834faa817797144d01010414d5a2e9a5fd0a125e7df62b1446",
+    "public_js_writes-use_paths.json": "4d4c1d648174caddcc9cf59373e87e013b63af826642bc48a34a26d6ac63183f",
+    "public_js_writes-uses-score.json": "2f413bd23e2e27f1802a52cb81b6b0f663ea8412336c8f8a77341a3e7919a409",
+    "public_js_writes-uses.json": "1d83b5543944d092d8aec95d069ef31c769fd6f1f863fc56d28cefcddf931c8f",
+    "public_python_bindings-base.json": "adb8a7ba177ab4cebd1892c8ddc694da595d087bdf957f45d94e9020002e4775",
+    "public_python_bindings.json": "cdbe27d6963569e8144f8bc4c0a72e7c01fa3f9c2392b5c71e7ead1dbd895076",
+    "public_sql_lint-score.json": "459265b53cd7cfd57986af5bfcc5616f8a9ffe7f177ced38bf4d92efa0b1f58e",
+    "public_sql_lint.json": "95840293c06da8cf780bc55b142ccad8b873ba9b04e8c5253a63c297401cc619",
+    "sql_projection_oracle-paired-score.json": "552bf736d962946064cb527b99498c71405238265e2013b98b9761b40f71b4c1",
+    "sql_projection_oracle-paired.json": "e653bca990b47a96ea495e16689999f7f865af0ffee34d1b3810455b66672f87",
+    "sql_projection_oracle-score.json": "ea5a448b39aa92e2b6f047a8b6707b4039655789f19d4aad31d5b604430d1eac",
+    "sql_projection_oracle.json": "e03af2abf0812f26fe5a97438bfa8947756fa6252386eee547970f198c506dae",
+    "text_comparison.json": "3740893a46a6ed985cd927afaf47fa81315e2c636edf00221204747b1457f241"
+  },
+  "external": {
+    "public_java_writes": {
+      "cases": 169,
+      "facts": {
+        "obligations": {
+          "additionalCaseLines": 1,
+          "located": {
+            "never": 4,
+            "no-write": 1
+          },
+          "scenes": {
+            "positive/all-must": 2,
+            "positive/no-write": 1,
+            "positive/report": 5,
+            "zero/no-write": 2,
+            "zero/report": 1
+          },
+          "uniqueWrites": {
+            "must": 7,
+            "never": 5
+          },
+          "unlocated": 4
+        },
+        "use_paths": {
+          "additionalCaseLines": 1,
+          "located": {
+            "never": 4,
+            "no-write": 1
+          },
+          "scenes": {
+            "positive/no-write": 1,
+            "positive/report": 5,
+            "positive/unresolved": 2,
+            "zero/no-write": 2,
+            "zero/report": 1
+          },
+          "uniqueWrites": {
+            "must": 6,
+            "never": 5,
+            "unknown": 1
+          },
+          "unlocated": 4
+        },
+        "uses": {
+          "additionalCaseLines": 1,
+          "located": {
+            "never": 4,
+            "no-write": 1
+          },
+          "scenes": {
+            "positive/no-write": 1,
+            "positive/report": 5,
+            "positive/unresolved": 2,
+            "zero/no-write": 2,
+            "zero/report": 1
+          },
+          "uniqueWrites": {
+            "must": 6,
+            "never": 5,
+            "unknown": 1
+          },
+          "unlocated": 4
+        }
+      },
+      "inventory": {
+        "active": {
+          "cases": 168,
+          "diagnostics": 135,
+          "located": 119,
+          "positive": 86,
+          "withLines": 74,
+          "zero": 82
+        },
+        "admitted": {
+          "cases": 11,
+          "diagnostics": 9,
+          "located": 5,
+          "positive": 8,
+          "withLines": 5,
+          "zero": 3
+        },
+        "caseWrites": 14,
+        "exclusions": {
+          "disabled": 1,
+          "nonlocal-or-complex-source": 80,
+          "not-one-ordinary-method": 1,
+          "outside-local-grammar": 35,
+          "provenance-or-context": 39,
+          "version-or-suppression": 2
+        },
+        "inputs": "3b24fa315e542955f8df58f33872e5a77fbd041adbd67e60ac75c6e4ee877999",
+        "labels": "0dfe3f0e66bee7224101861ad4b3ccbcd63811e85d2f52dabf2c86135f66989c",
+        "noWrite": 3,
+        "uniqueInputs": 9,
+        "uniqueWrites": 12,
+        "upstream": {
+          "cases": 169,
+          "diagnostics": 136,
+          "located": 120,
+          "positive": 87,
+          "withLines": 75,
+          "zero": 82
+        }
+      },
+      "sites": 12
+    },
+    "public_js_writes": {
+      "cases": 85,
+      "facts": {
+        "obligations": {
+          "byBoundary": {
+            "after-jump/unknown": 2,
+            "comparable/must": 12,
+            "comparable/never": 20,
+            "comparable/unknown": 162,
+            "export/unknown": 12,
+            "global/unknown": 4,
+            "lexically-unread/unknown": 5,
+            "outer-read/unknown": 2,
+            "outer-write/unknown": 2,
+            "plugin/never": 2,
+            "plugin/unknown": 6,
+            "unbound/unknown": 2
+          },
+          "comparable": {
+            "positions": {
+              "fn": 24,
+              "labelled": 44,
+              "missOpen": 24,
+              "silent": 150,
+              "silentOpen": 138,
+              "silentRead": 12,
+              "targets": 194,
+              "tp": 20
+            },
+            "scenes": {
+              "alignedFN": 17,
+              "alignedTP": 16,
+              "anyFN": 17,
+              "anyTP": 16,
+              "cases": 68,
+              "exactAlerts": 14,
+              "labelled": 33,
+              "silent": 35,
+              "silentOpen": 35,
+              "withOpen": 68
+            }
+          },
+          "comparableIncludingConditions": {
+            "positions": {
+              "fn": 24,
+              "labelled": 44,
+              "missOpen": 24,
+              "silent": 150,
+              "silentOpen": 138,
+              "silentRead": 12,
+              "targets": 194,
+              "tp": 20
+            },
+            "scenes": {
+              "alignedFN": 17,
+              "alignedTP": 16,
+              "anyFN": 17,
+              "anyTP": 16,
+              "cases": 68,
+              "exactAlerts": 14,
+              "labelled": 33,
+              "silent": 35,
+              "silentOpen": 35,
+              "withOpen": 68
+            }
+          },
+          "raw": {
+            "positions": {
+              "fn": 24,
+              "fp": 2,
+              "labelled": 44,
+              "missOpen": 24,
+              "silent": 187,
+              "silentOpen": 173,
+              "silentRead": 12,
+              "targets": 231,
+              "tp": 20
+            },
+            "scenes": {
+              "alignedFN": 17,
+              "alignedTP": 16,
+              "anyFN": 17,
+              "anyTP": 16,
+              "cases": 85,
+              "exactAlerts": 14,
+              "fp": 1,
+              "labelled": 33,
+              "silent": 52,
+              "silentOpen": 51,
+              "withOpen": 85
+            }
+          },
+          "rawIncludingConditions": {
+            "positions": {
+              "fn": 24,
+              "fp": 2,
+              "labelled": 44,
+              "missOpen": 24,
+              "silent": 187,
+              "silentOpen": 173,
+              "silentRead": 12,
+              "targets": 231,
+              "tp": 20
+            },
+            "scenes": {
+              "alignedFN": 17,
+              "alignedTP": 16,
+              "anyFN": 17,
+              "anyTP": 16,
+              "cases": 85,
+              "exactAlerts": 14,
+              "fp": 1,
+              "labelled": 33,
+              "silent": 52,
+              "silentOpen": 51,
+              "withOpen": 85
+            }
+          },
+          "status": {
+            "must": 12,
+            "never": 22,
+            "unknown": 197
+          }
+        },
+        "use_paths": {
+          "byBoundary": {
+            "after-jump/unknown": 2,
+            "comparable/may": 20,
+            "comparable/must": 103,
+            "comparable/never": 39,
+            "comparable/unknown": 32,
+            "export/must": 1,
+            "export/never": 1,
+            "export/unknown": 10,
+            "global/unknown": 4,
+            "lexically-unread/never": 1,
+            "lexically-unread/unknown": 4,
+            "outer-read/unknown": 2,
+            "outer-write/unknown": 2,
+            "plugin/must": 3,
+            "plugin/never": 3,
+            "plugin/unknown": 2,
+            "unbound/unknown": 2
+          },
+          "comparable": {
+            "positions": {
+              "conditional": 128,
+              "fn": 22,
+              "labelled": 44,
+              "missOpen": 22,
+              "silent": 150,
+              "silentOpen": 138,
+              "silentRead": 12,
+              "targets": 194,
+              "tp": 22
+            },
+            "scenes": {
+              "alignedFN": 15,
+              "alignedTP": 18,
+              "anyFN": 15,
+              "anyTP": 18,
+              "cases": 68,
+              "exactAlerts": 15,
+              "labelled": 33,
+              "silent": 35,
+              "silentOpen": 35,
+              "withOpen": 68
+            }
+          },
+          "comparableIncludingConditions": {
+            "positions": {
+              "conditional": 128,
+              "fn": 5,
+              "labelled": 44,
+              "missOpen": 5,
+              "silent": 150,
+              "silentOpen": 27,
+              "silentRead": 123,
+              "targets": 194,
+              "tp": 39
+            },
+            "scenes": {
+              "alignedFN": 4,
+              "alignedTP": 29,
+              "anyFN": 4,
+              "anyTP": 29,
+              "cases": 68,
+              "exactAlerts": 29,
+              "labelled": 33,
+              "silent": 35,
+              "silentOpen": 10,
+              "silentRead": 25,
+              "withOpen": 15
+            }
+          },
+          "raw": {
+            "positions": {
+              "conditional": 135,
+              "fn": 22,
+              "fp": 2,
+              "labelled": 44,
+              "missOpen": 22,
+              "silent": 187,
+              "silentOpen": 173,
+              "silentRead": 12,
+              "targets": 231,
+              "tp": 22
+            },
+            "scenes": {
+              "alignedFN": 15,
+              "alignedTP": 18,
+              "anyFN": 15,
+              "anyTP": 18,
+              "cases": 85,
+              "exactAlerts": 15,
+              "fp": 1,
+              "labelled": 33,
+              "silent": 52,
+              "silentOpen": 51,
+              "withOpen": 85
+            }
+          },
+          "rawIncludingConditions": {
+            "positions": {
+              "conditional": 135,
+              "fn": 5,
+              "fp": 5,
+              "labelled": 44,
+              "missOpen": 5,
+              "silent": 187,
+              "silentOpen": 55,
+              "silentRead": 127,
+              "targets": 231,
+              "tp": 39
+            },
+            "scenes": {
+              "alignedFN": 4,
+              "alignedTP": 29,
+              "anyFN": 4,
+              "anyTP": 29,
+              "cases": 85,
+              "exactAlerts": 29,
+              "fp": 4,
+              "labelled": 33,
+              "silent": 52,
+              "silentOpen": 25,
+              "silentRead": 23,
+              "withOpen": 32
+            }
+          },
+          "status": {
+            "may": 20,
+            "must": 107,
+            "never": 44,
+            "unknown": 60
+          }
+        },
+        "uses": {
+          "byBoundary": {
+            "after-jump/unknown": 2,
+            "comparable/unknown": 194,
+            "export/unknown": 12,
+            "global/unknown": 4,
+            "lexically-unread/unknown": 5,
+            "outer-read/unknown": 2,
+            "outer-write/unknown": 2,
+            "plugin/unknown": 8,
+            "unbound/unknown": 2
+          },
+          "comparable": {
+            "positions": {
+              "fn": 44,
+              "labelled": 44,
+              "missOpen": 44,
+              "silent": 150,
+              "silentOpen": 150,
+              "targets": 194
+            },
+            "scenes": {
+              "alignedFN": 33,
+              "anyFN": 33,
+              "cases": 68,
+              "labelled": 33,
+              "silent": 35,
+              "silentOpen": 35,
+              "withOpen": 68
+            }
+          },
+          "comparableIncludingConditions": {
+            "positions": {
+              "fn": 44,
+              "labelled": 44,
+              "missOpen": 44,
+              "silent": 150,
+              "silentOpen": 150,
+              "targets": 194
+            },
+            "scenes": {
+              "alignedFN": 33,
+              "anyFN": 33,
+              "cases": 68,
+              "labelled": 33,
+              "silent": 35,
+              "silentOpen": 35,
+              "withOpen": 68
+            }
+          },
+          "raw": {
+            "positions": {
+              "fn": 44,
+              "labelled": 44,
+              "missOpen": 44,
+              "silent": 187,
+              "silentOpen": 187,
+              "targets": 231
+            },
+            "scenes": {
+              "alignedFN": 33,
+              "anyFN": 33,
+              "cases": 85,
+              "labelled": 33,
+              "silent": 52,
+              "silentOpen": 52,
+              "withOpen": 85
+            }
+          },
+          "rawIncludingConditions": {
+            "positions": {
+              "fn": 44,
+              "labelled": 44,
+              "missOpen": 44,
+              "silent": 187,
+              "silentOpen": 187,
+              "targets": 231
+            },
+            "scenes": {
+              "alignedFN": 33,
+              "anyFN": 33,
+              "cases": 85,
+              "labelled": 33,
+              "silent": 52,
+              "silentOpen": 52,
+              "withOpen": 85
+            }
+          },
+          "status": {
+            "unknown": 231
+          }
+        }
+      },
+      "sites": 231
+    },
+    "public_python_bindings": {
+      "cases": 61,
+      "conditional": {
+        "other-error": {
+          "byScope": {},
+          "caseOutcomes": {},
+          "cases": 0,
+          "lines": 0,
+          "status": {},
+          "unknown": {}
+        },
+        "possibly-undefined": {
+          "byScope": {
+            "function_definition": {
+              "assigned": 2,
+              "missing": 2,
+              "mixed": 17
+            }
+          },
+          "caseOutcomes": {
+            "assigned+review": 1,
+            "review": 11
+          },
+          "cases": 12,
+          "lines": 21,
+          "status": {
+            "assigned": 2,
+            "missing": 2,
+            "mixed": 17
+          },
+          "unknown": {}
+        },
+        "silent": {
+          "byScope": {
+            "function_definition": {
+              "assigned": 6,
+              "mixed": 1
+            }
+          },
+          "caseOutcomes": {
+            "assigned": 6,
+            "review": 1
+          },
+          "cases": 7,
+          "lines": 7,
+          "status": {
+            "assigned": 6,
+            "mixed": 1
+          },
+          "unknown": {}
+        },
+        "suppressed": {
+          "byScope": {
+            "function_definition": {
+              "missing": 1
+            }
+          },
+          "caseOutcomes": {
+            "review": 1
+          },
+          "cases": 1,
+          "lines": 1,
+          "status": {
+            "missing": 1
+          },
+          "unknown": {}
+        },
+        "used-before-def": {
+          "byScope": {
+            "function_definition": {
+              "missing": 6
+            }
+          },
+          "caseOutcomes": {
+            "review": 3
+          },
+          "cases": 3,
+          "lines": 6,
+          "status": {
+            "missing": 6
+          },
+          "unknown": {}
+        }
+      },
+      "facts": {
+        "binding": {
+          "other-error": {
+            "byScope": {
+              "class_definition": {
+                "unknown": 2
+              },
+              "function_definition": {
+                "unknown": 2
+              }
+            },
+            "caseOutcomes": {
+              "unknown": 3
+            },
+            "cases": 3,
+            "lines": 4,
+            "status": {
+              "unknown": 4
+            },
+            "unknown": {
+              "class namespace": 2,
+              "no modeled handler entry": 1,
+              "no ordinary local read": 1
+            }
+          },
+          "possibly-undefined": {
+            "byScope": {
+              "class_definition": {
+                "unknown": 1
+              },
+              "function_definition": {
+                "missing": 1,
+                "mixed": 6,
+                "unknown": 27
+              },
+              "module": {
+                "unknown": 16
+              }
+            },
+            "caseOutcomes": {
+              "review": 6,
+              "unknown": 24
+            },
+            "cases": 30,
+            "lines": 51,
+            "status": {
+              "missing": 1,
+              "mixed": 6,
+              "unknown": 44
+            },
+            "unknown": {
+              "chained assignment": 1,
+              "class namespace": 1,
+              "complex exception flow": 2,
+              "loop else": 2,
+              "loop-carried read": 3,
+              "no modeled handler entry": 1,
+              "partial exception flow": 3,
+              "possible module namespace change": 11,
+              "unsupported binding or control": 18,
+              "unsupported statement": 2
+            }
+          },
+          "silent": {
+            "byScope": {
+              "function_definition": {
+                "assigned": 3,
+                "mixed": 1,
+                "unknown": 10
+              },
+              "module": {
+                "assigned": 5,
+                "unknown": 7
+              }
+            },
+            "caseOutcomes": {
+              "assigned": 5,
+              "assigned+unknown": 2,
+              "review": 1,
+              "unknown": 12
+            },
+            "cases": 20,
+            "lines": 26,
+            "status": {
+              "assigned": 8,
+              "mixed": 1,
+              "unknown": 17
+            },
+            "unknown": {
+              "earlier name load may fail": 1,
+              "loop-carried read": 1,
+              "module or builtins fallback": 2,
+              "no modeled handler entry": 1,
+              "no ordinary local read": 4,
+              "possible module namespace change": 2,
+              "unsupported binding or control": 6
+            }
+          },
+          "suppressed": {
+            "byScope": {
+              "function_definition": {
+                "missing": 1,
+                "mixed": 1,
+                "unknown": 1
+              },
+              "module": {
+                "unknown": 1
+              }
+            },
+            "caseOutcomes": {
+              "review": 1,
+              "unknown": 2
+            },
+            "cases": 3,
+            "lines": 4,
+            "status": {
+              "missing": 1,
+              "mixed": 1,
+              "unknown": 2
+            },
+            "unknown": {
+              "no ordinary local read": 1,
+              "possible module namespace change": 1
+            }
+          },
+          "used-before-def": {
+            "byScope": {
+              "class_definition": {
+                "unknown": 1
+              },
+              "function_definition": {
+                "missing": 10,
+                "unknown": 6
+              },
+              "module": {
+                "unknown": 10
+              }
+            },
+            "caseOutcomes": {
+              "review": 3,
+              "review+unknown": 3,
+              "unknown": 10
+            },
+            "cases": 16,
+            "lines": 27,
+            "status": {
+              "missing": 10,
+              "unknown": 17
+            },
+            "unknown": {
+              "class namespace": 1,
+              "earlier name load may fail": 4,
+              "module or builtins fallback": 4,
+              "no ordinary local read": 2,
+              "possible module namespace change": 6
+            }
+          }
+        },
+        "binding_paths": {
+          "other-error": {
+            "byScope": {
+              "class_definition": {
+                "unknown": 2
+              },
+              "function_definition": {
+                "missing": 1,
+                "unknown": 1
+              }
+            },
+            "caseOutcomes": {
+              "review": 1,
+              "unknown": 2
+            },
+            "cases": 3,
+            "lines": 4,
+            "status": {
+              "missing": 1,
+              "unknown": 3
+            },
+            "unknown": {
+              "class namespace": 2,
+              "expected an ordinary function local read": 1
+            }
+          },
+          "possibly-undefined": {
+            "byScope": {
+              "class_definition": {
+                "unknown": 1
+              },
+              "function_definition": {
+                "assigned": 8,
+                "missing": 4,
+                "mixed": 17,
+                "unknown": 5
+              },
+              "module": {
+                "unknown": 16
+              }
+            },
+            "caseOutcomes": {
+              "assigned": 1,
+              "assigned+review": 2,
+              "assigned+review+unknown": 1,
+              "review": 10,
+              "unknown": 16
+            },
+            "cases": 30,
+            "lines": 51,
+            "status": {
+              "assigned": 8,
+              "missing": 4,
+              "mixed": 17,
+              "unknown": 22
+            },
+            "unknown": {
+              "class namespace": 1,
+              "expected a function body": 16,
+              "no reachable selected read": 2,
+              "unsupported binding or control": 3
+            }
+          },
+          "silent": {
+            "byScope": {
+              "function_definition": {
+                "assigned": 6,
+                "mixed": 1,
+                "unknown": 7
+              },
+              "module": {
+                "unknown": 12
+              }
+            },
+            "caseOutcomes": {
+              "assigned": 4,
+              "assigned+unknown": 2,
+              "review": 1,
+              "unknown": 13
+            },
+            "cases": 20,
+            "lines": 26,
+            "status": {
+              "assigned": 6,
+              "mixed": 1,
+              "unknown": 19
+            },
+            "unknown": {
+              "expected a function body": 12,
+              "expected an ordinary function local read": 4,
+              "no reachable selected read": 2,
+              "unsupported binding or control": 1
+            }
+          },
+          "suppressed": {
+            "byScope": {
+              "function_definition": {
+                "missing": 1,
+                "unknown": 2
+              },
+              "module": {
+                "unknown": 1
+              }
+            },
+            "caseOutcomes": {
+              "review+unknown": 1,
+              "unknown": 2
+            },
+            "cases": 3,
+            "lines": 4,
+            "status": {
+              "missing": 1,
+              "unknown": 3
+            },
+            "unknown": {
+              "expected a function body": 1,
+              "expected an ordinary function local read": 1,
+              "no reachable selected read": 1
+            }
+          },
+          "used-before-def": {
+            "byScope": {
+              "class_definition": {
+                "unknown": 1
+              },
+              "function_definition": {
+                "missing": 11,
+                "unknown": 5
+              },
+              "module": {
+                "unknown": 10
+              }
+            },
+            "caseOutcomes": {
+              "review": 3,
+              "review+unknown": 3,
+              "unknown": 10
+            },
+            "cases": 16,
+            "lines": 27,
+            "status": {
+              "missing": 11,
+              "unknown": 16
+            },
+            "unknown": {
+              "class namespace": 1,
+              "expected a function body": 10,
+              "expected an ordinary function local read": 2,
+              "no reachable selected read": 3
+            }
+          }
+        },
+        "initialization": {
+          "other-error": {
+            "byScope": {
+              "class_definition": {
+                "unknown": 2
+              },
+              "function_definition": {
+                "unknown": 2
+              }
+            },
+            "caseOutcomes": {
+              "unknown": 3
+            },
+            "cases": 3,
+            "lines": 4,
+            "status": {
+              "unknown": 4
+            },
+            "unknown": {
+              "handler binding escapes clause": 1,
+              "nested declaration omitted": 3
+            }
+          },
+          "possibly-undefined": {
+            "byScope": {
+              "class_definition": {
+                "unknown": 1
+              },
+              "function_definition": {
+                "missing": 3,
+                "mixed": 7,
+                "unknown": 24
+              },
+              "module": {
+                "unknown": 16
+              }
+            },
+            "caseOutcomes": {
+              "review": 5,
+              "review+unknown": 3,
+              "unknown": 22
+            },
+            "cases": 30,
+            "lines": 51,
+            "status": {
+              "missing": 3,
+              "mixed": 7,
+              "unknown": 41
+            },
+            "unknown": {
+              "nested declaration omitted": 4,
+              "requires a supported function scope": 15,
+              "unmodeled path to local read": 17,
+              "unsupported binding construct: dictionary_comprehension": 2,
+              "unsupported binding construct: with_statement": 1,
+              "unsupported control: assert_statement": 2
+            }
+          },
+          "silent": {
+            "byScope": {
+              "function_definition": {
+                "assigned": 3,
+                "mixed": 1,
+                "unknown": 10
+              },
+              "module": {
+                "unknown": 12
+              }
+            },
+            "caseOutcomes": {
+              "assigned": 1,
+              "assigned+unknown": 2,
+              "review": 1,
+              "unknown": 16
+            },
+            "cases": 20,
+            "lines": 26,
+            "status": {
+              "assigned": 3,
+              "mixed": 1,
+              "unknown": 22
+            },
+            "unknown": {
+              "handler binding escapes clause": 1,
+              "nested declaration omitted": 3,
+              "no selected reachable local read": 3,
+              "requires a supported function scope": 11,
+              "unmodeled path to local read": 3,
+              "unsupported binding construct: global_statement": 1
+            }
+          },
+          "suppressed": {
+            "byScope": {
+              "function_definition": {
+                "missing": 1,
+                "unknown": 2
+              },
+              "module": {
+                "unknown": 1
+              }
+            },
+            "caseOutcomes": {
+              "review+unknown": 1,
+              "unknown": 2
+            },
+            "cases": 3,
+            "lines": 4,
+            "status": {
+              "missing": 1,
+              "unknown": 3
+            },
+            "unknown": {
+              "requires a supported function scope": 1,
+              "unmodeled path to local read": 1,
+              "unsupported binding construct: global_statement": 1
+            }
+          },
+          "used-before-def": {
+            "byScope": {
+              "class_definition": {
+                "unknown": 1
+              },
+              "function_definition": {
+                "missing": 9,
+                "unknown": 7
+              },
+              "module": {
+                "unknown": 10
+              }
+            },
+            "caseOutcomes": {
+              "review": 2,
+              "review+unknown": 3,
+              "unknown": 11
+            },
+            "cases": 16,
+            "lines": 27,
+            "status": {
+              "missing": 9,
+              "unknown": 18
+            },
+            "unknown": {
+              "nested declaration omitted": 9,
+              "requires a supported function scope": 4,
+              "unmodeled path to local read": 3,
+              "unsupported binding construct: global_statement": 2
+            }
+          }
+        }
+      },
+      "sites": 112
+    },
+    "public_sql_lint": {
+      "cases": 20,
+      "observations": {
+        "counted": 20,
+        "extra": 0,
+        "labels": {
+          "fail": {
+            "fail": 5,
+            "pass": 2
+          },
+          "pass": {
+            "fail": 1,
+            "no-target": 1,
+            "pass": 9,
+            "unresolved": 2
+          }
+        },
+        "observations": {
+          "different": 21,
+          "misaligned": 2,
+          "same": 6
+        },
+        "positions": 29,
+        "sites": {
+          "different": {
+            "matched": 21
+          },
+          "protect": {
+            "misaligned": 2
+          },
+          "same": {
+            "matched": 6
+          }
+        }
+      },
+      "sites": 29
+    }
+  },
+  "externalSites": 384,
+  "llvm": {
+    "changes": [],
+    "inventory": {
+      "clusters": 19,
+      "conflicts": 0,
+      "inputs": "bb854ed441ee38f22e342e68feac215d3ca9c66189ba3a4841b3d858219a63c2",
+      "inventory": "3373861cf14b2ab1c580a91da8cff93848455d2fb57359ed362258560944199a",
+      "labels": "9684eccccf35fd13f36d37d12db1ab8039aae1762e5f9bcca5a63df873b4b861",
+      "labelsByMode": {
+        "cxx98": 6,
+        "default": 12,
+        "deleted-copy-option": 10,
+        "relaxed": 8
+      },
+      "modes": {
+        "cxx98": 5,
+        "default": 11,
+        "deleted-copy-option": 8,
+        "relaxed": 15
+      },
+      "nonclass": 6,
+      "shapes": {
+        "derived": 1,
+        "ordinary": 36,
+        "template": 2
+      },
+      "total": 39,
+      "warnings": 20
+    },
+    "original": {
+      "labeledClasses": {
+        "cxx98/correct": 3,
+        "modern/correct": 14,
+        "modern/unresolved": 1
+      },
+      "records": {
+        "complete": 25,
+        "partial": 11,
+        "unknown": 3
+      },
+      "sourceAudit": {
+        "no-copy-label/exact": 4,
+        "silent/exact": 34,
+        "silent/unresolved": 4,
+        "warning/exact": 34,
+        "warning/unresolved": 2
+      },
+      "upstream": {
+        "cxx98": {
+          "completeOnly": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 2,
+            "TP": 0,
+            "total": 6,
+            "unresolvedNegative": 2,
+            "unresolvedPositive": 2
+          },
+          "declaration": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 4,
+            "TP": 2,
+            "total": 6,
+            "unresolvedNegative": 0,
+            "unresolvedPositive": 0
+          },
+          "distinct": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 4,
+            "TP": 2,
+            "total": 6,
+            "unresolvedNegative": 0,
+            "unresolvedPositive": 0
+          }
+        },
+        "default": {
+          "completeOnly": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 8,
+            "TP": 0,
+            "total": 12,
+            "unresolvedNegative": 2,
+            "unresolvedPositive": 2
+          },
+          "declaration": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 10,
+            "TP": 2,
+            "total": 12,
+            "unresolvedNegative": 0,
+            "unresolvedPositive": 0
+          },
+          "distinct": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 10,
+            "TP": 2,
+            "total": 12,
+            "unresolvedNegative": 0,
+            "unresolvedPositive": 0
+          }
+        },
+        "deleted-copy-option": {
+          "completeOnly": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 4,
+            "TP": 4,
+            "total": 10,
+            "unresolvedNegative": 0,
+            "unresolvedPositive": 2
+          },
+          "declaration": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 4,
+            "TP": 6,
+            "total": 10,
+            "unresolvedNegative": 0,
+            "unresolvedPositive": 0
+          },
+          "distinct": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 4,
+            "TP": 6,
+            "total": 10,
+            "unresolvedNegative": 0,
+            "unresolvedPositive": 0
+          }
+        },
+        "modern": {
+          "completeOnly": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 14,
+            "TP": 4,
+            "total": 30,
+            "unresolvedNegative": 5,
+            "unresolvedPositive": 7
+          },
+          "declaration": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 18,
+            "TP": 10,
+            "total": 30,
+            "unresolvedNegative": 1,
+            "unresolvedPositive": 1
+          },
+          "distinct": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 12,
+            "TP": 8,
+            "total": 22,
+            "unresolvedNegative": 1,
+            "unresolvedPositive": 1
+          }
+        },
+        "relaxed": {
+          "completeOnly": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 2,
+            "TP": 0,
+            "total": 8,
+            "unresolvedNegative": 3,
+            "unresolvedPositive": 3
+          },
+          "declaration": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 4,
+            "TP": 2,
+            "total": 8,
+            "unresolvedNegative": 1,
+            "unresolvedPositive": 1
+          },
+          "distinct": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 4,
+            "TP": 2,
+            "total": 8,
+            "unresolvedNegative": 1,
+            "unresolvedPositive": 1
+          }
+        }
+      }
+    },
+    "protocol": "0850dcf20ae7c6a2af7154e54125c5518fd2dd65d01fd875eeecc57195b15856",
+    "sites": 39
+  },
+  "lock": "b469307664ac91d9bc86247ccc5476ad2f968b4050b635a69a4f7ddc4c3816e5",
+  "paired": {
+    "outcomes": {
+      "matched": 29,
+      "protected": 6
+    },
+    "sites": 35
+  },
+  "panels": {
+    "binding_paths": {
+      "conditional": {
+        "binding": {},
+        "binding_paths": {
+          "matched": 36
+        },
+        "initialization": {}
+      },
+      "grades": {
+        "binding": {
+          "matched": 37,
+          "missed": 24,
+          "overclaimed": 2,
+          "protected": 18
+        },
+        "binding_paths": {
+          "matched": 61,
+          "protected": 20
+        },
+        "initialization": {
+          "different": 7,
+          "matched": 22,
+          "missed": 32,
+          "overclaimed": 2,
+          "protected": 18
+        }
+      },
+      "outcomes": {
+        "matched": 61,
+        "protected": 20
+      },
+      "sites": 81
+    },
+    "copy_members": {
+      "access": {
+        "public": 362
+      },
+      "expected": {
+        "False": 21,
+        "True": 341
+      },
+      "outcomes": {
+        "correct": 362
+      },
+      "sites": 362
+    },
+    "ecma_effects_oracle": {
+      "evidence": {
+        "exact": 271,
+        "not-scored": 35
+      },
+      "exact": {
+        "absent": 159,
+        "conditional": 112
+      },
+      "outcomes": {
+        "correct": 271,
+        "guard-direction": 3,
+        "guarded": 26,
+        "wrong-position": 6
+      },
+      "sites": 306
+    },
+    "ecma_writes": {
+      "outcomes": {
+        "matched": 316,
+        "protected": 20
+      },
+      "sites": 336
+    },
+    "event_order": {
+      "access": {
+        "direct-only": 45,
+        "public": 693
+      },
+      "expected": {
+        "all": 63,
+        "mixed": 261,
+        "none": 270,
+        "unknown": 90,
+        "unreachable": 54
+      },
+      "outcomes": {
+        "correct": 738
+      },
+      "sites": 738
+    },
+    "positional_origins": {
+      "groups": {
+        "contract/go/abstained": 8,
+        "contract/go/matched": 38,
+        "contract/go/partial": 7,
+        "contract/rust/abstained": 8,
+        "contract/rust/matched": 35,
+        "contract/rust/partial": 7,
+        "plain/go/abstained": 8,
+        "plain/go/matched": 38,
+        "plain/go/partial": 7,
+        "plain/rust/abstained": 8,
+        "plain/rust/matched": 35,
+        "plain/rust/partial": 7
+      },
+      "known": {
+        "contract": 172,
+        "plain": 172
+      },
+      "outcomes": {
+        "abstained": 16,
+        "matched": 73,
+        "partial": 14
+      },
+      "sites": 103
+    },
+    "sql_projection_oracle": {
+      "outcomes": {
+        "matched": 47,
+        "protected": 18
+      },
+      "sites": 65
+    },
+    "text_comparison": {
+      "outcomes": {
+        "matched": 99,
+        "protected": 29
+      },
+      "sites": 128
+    }
+  },
+  "primarySites": 2119,
+  "schema": 1
+}

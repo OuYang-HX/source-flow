@@ -1,5 +1,7 @@
 # 0.13 专项分析与评测
 
+[0.19 的五组公开质量测试与局部控制流对照](selected.md)和[累计矩阵](results/selected/overview.csv)单独列出。离线运行 `python -m evaluation.quality.catalog 696 go` 可查看一个限定问题及其证据。下文保留原始协议。
+
 0.16 的[局部存储和求值时序](lexical.md)包含独立留出组的首次结果、修复后回放、上游对照和[合并矩阵](results/lexical/overview.csv)。
 
 后续的[调用方回溯、有限域、参数、数值和架构实验](advanced.md)及[跨函数上下文、增量复用和契约对照](contextual.md)单独记录。此处保留 0.13 的原始证据和失分。
