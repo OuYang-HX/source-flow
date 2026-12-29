@@ -112,6 +112,8 @@ def main(argv=None) -> int:
     )
     inspect = commands.add_parser("inspect", help="inspect syntax, flow, values, parameters and aliases")
     inspect.add_argument("--unit", action="store_true", help="inspect the enclosing function at a position")
+    inspect.add_argument("--text-unit", choices=("unicode-scalars", "utf8-bytes", "utf16-units"),
+                         help="compare a selected length expression with this explicit counting unit")
     for item in (at, inspect):
         _location_args(item)
     annotate = commands.add_parser(
@@ -123,7 +125,7 @@ def main(argv=None) -> int:
     capture = annotate.add_mutually_exclusive_group(required=True)
     capture.add_argument("--match", action="store_true", help="inspect the entire validated match span")
     annotate.add_argument("--check-operator", action="store_true",
-                          help="mark unrelated binary operators for --facts shifts or quotients, retaining all rows")
+                          help="mark unrelated operators for shifts, shift_operands or quotients, retaining all rows")
     capture.add_argument("--capture", metavar="LABEL", help="single capture name for all records, e.g. TITLE")
     capture.add_argument(
         "--bindings", metavar="MAP.json",
@@ -157,8 +159,12 @@ def main(argv=None) -> int:
         facts = None
         if args.command == "inspect" or getattr(args, "facts", None) is not None:
             facts = select_facts(args.facts if args.facts is not None else DEFAULT_FACTS)
-        if args.command == "annotate" and args.check_operator and facts not in (("shifts",), ("quotients",)):
-            raise ValueError("--check-operator requires --facts shifts or --facts quotients")
+        if (args.command == "annotate" and args.check_operator
+                and facts not in (("shifts",), ("shift_operands",), ("quotients",))):
+            raise ValueError("--check-operator requires --facts shifts, shift_operands or quotients")
+        if (args.command == "inspect" and args.text_unit
+                and (facts != ("text_units",) or args.start is None)):
+            raise ValueError("--text-unit requires --start, --end and --facts text_units")
         sources = {os.path.abspath(name): Path(name).read_bytes() for name in args.files}
         overrides = {}
         if args.lang:
@@ -178,7 +184,9 @@ def main(argv=None) -> int:
                                else f"@{index}/{p.name}")
         if args.command == "inspect":
             path = os.path.abspath(args.file)
-            if args.start is not None:
+            if args.text_unit:
+                result = inspector.measure_text(path, args.start, args.end, required_unit=args.text_unit)
+            elif args.start is not None:
                 result = inspector.at(path, args.start, args.end, facts=facts)
             else:
                 result = inspector.at_position(path, args.line, args.column, facts=facts, unit=args.unit)

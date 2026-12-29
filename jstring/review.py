@@ -59,7 +59,8 @@ class _Site:
                         {k: v for k, v in row.items() if k != "value"}
                         for row in data["contexts"]["contexts"]])
                 for key in ("value", "interproc", "state", "constraints", "relations", "conversions",
-                            "shifts", "quotients", "guards", "truth", "sql_logic", "representation", "iterations"):
+                            "shifts", "shift_operands", "quotients", "guards", "truth", "text_units",
+                            "sql_logic", "representation", "iterations"):
                     if key in data:
                         data[key] = {k: v for k, v in data[key].items()
                                      if k not in {"value", "interval", "input", "output", "count",

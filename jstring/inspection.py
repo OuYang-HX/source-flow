@@ -23,10 +23,12 @@ STANDARD = (*DEFAULT_FACTS, "interproc", "parameters", "aliases", "ir", "reachin
 SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "conversions",
                "identities", "slice", "shifts", "quotients", "loops", "callers", "guards", "binding", "arity",
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
-               "use_paths", "truth")
+               "use_paths", "truth", "shift_operands", "text_units")
 _LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic",
-                  "representation", "iterations", "uses", "arguments", "promotions", "use_paths", "truth"}
-_OPERATORS = {"shifts": frozenset({"<<", ">>", ">>>"}), "quotients": frozenset({"/", "//", "%"})}
+                  "representation", "iterations", "uses", "arguments", "promotions", "use_paths", "truth",
+                  "shift_operands", "text_units"}
+_OPERATORS = {"shifts": frozenset({"<<", ">>", ">>>"}), "quotients": frozenset({"/", "//", "%"}),
+              "shift_operands": frozenset({"<<", ">>", ">>>", "<<=", ">>="})}
 FACTS = (*STANDARD, *SPECIALIZED)
 EXTENDED = FACTS[len(DEFAULT_FACTS):]
 FACTS_HELP = ("all (standard bundle), full (also specialized), or comma-separated "
@@ -363,6 +365,13 @@ class Inspector:
             from .conversions import describe
         elif key == "shifts":
             from .shifts import describe
+        elif key == "shift_operands":
+            original = self._local_query("shifts", file, node, unit)
+            if unit.lang != "go" or original["complete"]:
+                return original
+            from .go_integers import describe
+        elif key == "text_units":
+            from .units_of_text import describe
         elif key == "quotients":
             from .quotients import describe
         elif key == "loops":
@@ -564,14 +573,16 @@ class Inspector:
         skipping analysis. Selection is purely syntactic, independent of values.
         """
         if fact not in _OPERATORS:
-            raise ValueError("operator selection requires shifts or quotients")
+            raise ValueError("operator selection requires shifts, shift_operands or quotients")
         eligible, indexes, rows = [], [], []
         for start, end in ranges:
             if len(rows) >= 2048:
                 raise ValueError("inspection query limit exceeded")
             node = self.evaluator.exact_node(file, start, end)
             info = {"fact": fact, "status": "unknown"}
-            if (node and node.type in {"binary_expression", "binary_operator"} and not node.has_error
+            if (node and (node.type in {"binary_expression", "binary_operator"}
+                          or fact == "shift_operands" and node.type == "assignment_statement"
+                          and self.evaluator.language_of(file) == "go") and not node.has_error
                     and node.byte_range == (start, end) and node.child_count <= 32):
                 left, op, right = (node.child_by_field_name(k) for k in ("left", "operator", "right"))
                 if (op and left and right and not op.is_named and not op.is_missing
@@ -602,6 +613,18 @@ class Inspector:
 
     def at(self, file: str, start: int, end: int, *, facts=DEFAULT_FACTS) -> dict:
         return self.at_many(file, [(start, end)], facts=facts)[0]
+
+    def measure_text(self, file: str, start: int, end: int, *, required_unit: str) -> dict:
+        """Compare the native length at these exact bytes with a specified unit."""
+        from .units_of_text import TextRequirement, describe
+        response = self.at(file, start, end, facts="text_units")
+        if response["facts"]["text_units"]["complete"]:
+            node = self.evaluator.exact_node(file, start, end)
+            unit = self._unit(enclosing(node), self.evaluator.language_of(file))
+            requirement = TextRequirement(file, node, required_unit)
+            response["facts"]["text_units"] = describe(self._dataflow, file, node, unit,
+                                                       requirement=requirement)
+        return response
 
     def at_position(self, file: str, line: int, column: int, *, facts=DEFAULT_FACTS, unit=False) -> dict:
         names = select_facts(facts)

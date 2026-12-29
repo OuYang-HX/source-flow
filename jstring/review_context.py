@@ -68,7 +68,9 @@ def _fact_summary(side: dict) -> dict:
             info["proofSteps"] = len(fact.get("evidence", ()))
         if name == "conversions" and "preservation" in fact:
             info["preservation"] = fact["preservation"]
-        if name in {"shifts", "quotients"}:
+        if name == "text_units" and fact["complete"]:
+            info.update(operation=fact["operation"], unit=fact["unit"], basis=fact["basis"])
+        if name in {"shifts", "shift_operands", "quotients"}:
             for key in ("operator", "negative", "atLeastWidth", "outside", "rounding", "fractional",
                         "zeroDivisor", "quotientOverflow"):
                 if key in fact:
