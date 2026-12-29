@@ -303,6 +303,9 @@ def describe(flow, file: str, node: Node, unit, *, contract=None) -> dict:
     if getattr(unit, "lang", None) == "c":
         from .c_argument_origins import describe as describe_c
         return describe_c(flow, file, node, unit, contract=contract)
+    if getattr(unit, "lang", None) in {"go", "rust"}:
+        from .positional_origins import describe as positional
+        return positional(flow, file, node, unit, contract=contract)
     result = dict(kind="argument-origins", complete=False, arguments=[], caller=None, target=None,
                   call=None, assumptions=[])
     if isinstance(node, Node) and type(file) is str and len(file) <= 1024:

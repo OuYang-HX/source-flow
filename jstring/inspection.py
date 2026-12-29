@@ -23,7 +23,8 @@ STANDARD = (*DEFAULT_FACTS, "interproc", "parameters", "aliases", "ir", "reachin
 _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "invocations", "path_counts", "serial_fields", "sql_indexes",
                "number_formats", "array_ownership", "declared_truth", "data_models", "record_comparison",
-               "argument_origins")
+               "argument_origins", "sql_projection", "comparands", "binding_paths", "event_order",
+               "copy_members", "text_comparison")
 SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "conversions",
                "identities", "slice", "shifts", "quotients", "loops", "callers", "guards", "binding", "arity",
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
@@ -331,6 +332,7 @@ class Inspector:
         self._dependencies = self._callers = None
         self._contexts = None
         self._special = self._python = None
+        self._projections = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
         view = Inspector(self.evaluator.updated(sources, languages=languages))
@@ -462,6 +464,18 @@ class Inspector:
             from .serial_fields import describe
         elif key == "sql_indexes":
             from .sql_indexes import describe
+        elif key == "sql_projection":
+            from .sql_projection import describe
+        elif key == "comparands":
+            from .comparands import describe
+        elif key == "binding_paths":
+            from .binding_paths import describe
+        elif key == "event_order":
+            from .event_order import describe
+        elif key == "copy_members":
+            from .copy_members import describe
+        elif key == "text_comparison":
+            from .text_comparison import describe
         elif key == "number_formats":
             from .number_formats import describe
         elif key == "array_ownership":
@@ -647,12 +661,44 @@ class Inspector:
     def at_many(self, file: str, ranges: Iterable[tuple[int, int]], *,
                 facts: str | Iterable[str] = DEFAULT_FACTS) -> list[dict]:
         names = select_facts(facts)
+        if "sql_projection" in names and file in self.evaluator._sql_fragments:
+            return self._sql_projections(file, ranges, names)
         nodes = []
         for start, end in ranges:
             if len(nodes) >= 2048:
                 raise ValueError("inspection query limit exceeded")
             nodes.append(self.evaluator.exact_node(file, start, end))
         return self._render(file, nodes, names)
+
+    def _sql_projections(self, file, ranges, names):
+        """Only this opt-in fact may use a separate, bounded parser view."""
+        from .sql_fragments import project
+        if self._projections is None:
+            self._projections = OrderedDict()
+        if file not in self._projections:
+            self._projections[file] = project(self.evaluator._sql_fragments[file])
+            if len(self._projections) > 4:
+                self._projections.popitem(last=False)
+        self._projections.move_to_end(file)
+        view = self._projections[file]
+        spans = []
+        for start, end in ranges:
+            if len(spans) >= 2048:
+                raise ValueError("inspection query limit exceeded")
+            spans.append((start, end))
+        rows = self._render(file, [None] * len(spans), names)
+        if view is not None:
+            answers = {}
+            for row, (start, end) in zip(rows, spans, strict=True):
+                if type(start) is not int or type(end) is not int:
+                    continue
+                if (start, end) not in answers:
+                    answers[start, end] = view.describe(file, start, end)
+                if answer := answers[start, end]:
+                    site, conclusion = answer
+                    row.update(_detach(site))
+                    row["facts"]["sql_projection"] = _detach(conclusion)
+        return rows
 
     def screen_operators(self, file: str, ranges: Iterable[tuple[int, int]], *, fact: str) -> list[dict]:
         """Keep input order and mark proven non-members of a binary operator family.

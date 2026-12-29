@@ -45,6 +45,9 @@ def parse(text: str) -> dict:
                 if type(entry) is dict and type(entry.get("file")) is str:
                     _file(entry["file"])
                     entry["file"] = os.path.abspath(entry["file"])
+    target = data.get("target")
+    if type(target) is dict and type(target.get("file")) is str:
+        target["file"] = os.path.abspath(_file(target["file"]))
     return data
 
 
@@ -125,19 +128,37 @@ def _bind(ev, file, node, fact, obj):
         _require(type(obj["required"]) is str and obj["required"] in ("sign", "zero"),
                  "expected sign or zero extension")
         return None, obj["required"]
+    if fact == "event_order":
+        from .event_order import OrderContract, describe
+        _shape(obj, "predecessor")
+        _shape(obj["predecessor"], "start", "end")
+        return describe, OrderContract(file, node, _span(ev, file, obj["predecessor"]))
+    if fact == "text_comparison":
+        from .text_comparison import FullTextContract, describe
+        _shape(obj, "required")
+        _require(type(obj["required"]) is str and obj["required"] == "full-text",
+                 "expected a full-text requirement")
+        return describe, FullTextContract(file, node)
     if fact == "argument_origins":
         from .argument_origins import OriginContract, describe
 
-        def point(anchor):
+        def point(anchor, source):
             _shape(anchor, "start", "end")
-            return _span(ev, file, anchor)
+            return _span(ev, source, anchor)
 
         _shape(obj, "target", "pairs")
+        target, callee = obj["target"], file
+        if ev.language_of(file) == "go" and type(target) is dict and "file" in target:
+            _shape(target, "file", "start", "end")
+            callee = _file(target["file"])
+            identifier = _span(ev, callee, target)
+        else:
+            identifier = point(target, file)
         pairs = []
         for pair in _array(obj["pairs"], 32):
             _shape(pair, "parameter", "source")
-            pairs.append((point(pair["parameter"]), point(pair["source"])))
-        return describe, OriginContract(file, node, point(obj["target"]), tuple(pairs))
+            pairs.append((point(pair["parameter"], callee), point(pair["source"], file)))
+        return describe, OriginContract(file, node, identifier, tuple(pairs))
     if fact == "boxing":
         from .boxing import BoxingContract, describe
         _shape(obj, "performanceCritical", "maximum")

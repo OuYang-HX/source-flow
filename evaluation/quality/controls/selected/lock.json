@@ -1,0 +1,95 @@
+{
+  "external": {
+    "public_java_writes": {
+      "cases": 169,
+      "distinctSources": 9,
+      "inputs": "3b24fa315e542955f8df58f33872e5a77fbd041adbd67e60ac75c6e4ee877999",
+      "labels": "0dfe3f0e66bee7224101861ad4b3ccbcd63811e85d2f52dabf2c86135f66989c",
+      "selectedCases": 11,
+      "sites": 12
+    },
+    "public_js_writes": {
+      "cases": 85,
+      "inputs": "400ec2e9570a56f8430bbafe9dc1f07f03b1784674b7bcf340d4e759eca3c4f6",
+      "labels": "6bcfbc35d92864d2ce0c70fc075189c036fab85d8dfa7c92ab47b8a3d61e6130",
+      "sites": 231
+    },
+    "public_python_bindings": {
+      "cases": 61,
+      "frozen": "4edecdbf4854b11b63ba1422a272d0a0c9082f88f76d11dac37b9a5948ab38d4",
+      "sites": 112
+    },
+    "public_sql_lint": {
+      "cases": 20,
+      "frozen": "581b015f81328ba7e9717e2b0e67695cf0e5f4c278780b0f40c331899ff20bdd",
+      "sites": 29
+    }
+  },
+  "files": {
+    "java/LICENSE": "296dae48eae5658f449a89cf512b8e05386c9c5adfb23d74cfb24efa145625db",
+    "java/UnusedAssignment.xml": "15933f0ca3865c966598b3a6425b2e1181ed54b0bf5ee2c160d13dda34041b36",
+    "js/LICENSE": "3b6be04f862a077a4b97929dbf247299360824d9365f8603c263769303ace18c",
+    "js/no-useless-assignment.js": "fb65553403d05b41e1ca61ab03bf9ab0c39480001b824107aa52985f7fbf7f7e",
+    "python/LICENSE": "de341f6e031d021aab9eb27bdf713cc6fb844dee832ef3bcd4688bff5517220b",
+    "python/check-possibly-undefined.test": "e8d9e30284391c3d6d07efcc9b4857ea6ab8e5bc777219ca07564a3c7134c768",
+    "sql/LICENSE.md": "74be6306100baa19b0bada4ee1f61156223a2424cb690a5e3ea1d7301043bc64",
+    "sql/ST10.yml": "9bde163c8161c3c8ba226a76cc115862de99c9165ab5a04f32f40fc0a2203af0"
+  },
+  "primary": {
+    "binding_paths": {
+      "frozen": "8832f0736356bfa4eae0c56a77fbe67bb6b926d655e35b471a35bdc4af68fb72",
+      "sites": 81
+    },
+    "copy_members": {
+      "inputs": "22f4cffbaf5b9507bde2cd4c0cccd7234a8e83dadea029a1415c3c943bf51490",
+      "labels": "9b54f7f70c8b3069805babd25d9bc88dcb4598a070b97d2258240f941e298769",
+      "sites": 362
+    },
+    "ecma_effects_oracle": {
+      "inputs": "e04ba0afdd37f154775c48de5ecbfe7c6f8535d93e995f93ddb2f478a6b22423",
+      "labels": "f2f55f5e76d75fae3baea8833b5c01fd2a9ae4f2cf138ff2f40b23c353c70621",
+      "sites": 306
+    },
+    "ecma_writes": {
+      "inputs": "7614ada43c588901079cdd05adc6a9cc3ad79cfdf4faae40e6d8078198f894b0",
+      "labels": "3536654f2ef0aaf20b3bd4bdb6a31e7c9efb500508fec64eec38134797bc9160",
+      "sites": 336
+    },
+    "event_order": {
+      "inputs": "8348a260bb0461727da8f5f680e3808d157d496a0fd8947174c6c83949997622",
+      "labels": "d391cd11d3c337621e392c34cc2879e12c338508648b3a5661d310b699b2a405",
+      "sites": 738
+    },
+    "positional_origins": {
+      "inputs": "06688f1f553589783ff215d60f4b97bdd03f4a04767910326682f96e56e20151",
+      "labels": "dc2f2f1edcdd1b1aa51360d599ae16ea737b241945759e52ef961e89ba1e1c2a",
+      "sites": 103
+    },
+    "sql_projection_oracle": {
+      "frozen": {
+        "explicit": "753af359c808cfd22e2459339965724826722454c23d0841dd5ed5c713216b7e",
+        "original": "5c5188a95ed08d48c7cbca3d716b71d45d567d3e7019003d793b97b987b815fe"
+      },
+      "paired": 35,
+      "sites": 65
+    },
+    "text_comparison": {
+      "frozen": "3a84d7a2ee57188ed7b3610ad2a20e9efbcdc0f17732a9650b82b1a52a5a2777",
+      "sites": 128
+    }
+  },
+  "protocols": {
+    "binding_paths": "a660d03840c2e88b2affbe14dabd4bbb4dfc545c62386db6923b7f522b76d018",
+    "copy_members": "98273c1067c9c09ce3c4668013e68d7957db21e86578611a0474a4ba9e5cf5df",
+    "ecma_effects_oracle": "561ca7ceff78578c22d84f8d8f3073d24ca8207dee9d24d57b6e28d03e08394b",
+    "ecma_writes": "29ee9675de18ab26dd945cf81d53f55a92c7dad586071007cbae858c9c3e5a90",
+    "event_order": "e84b2afd64b078035e9ea0326aa0475b34970d4a15cb88f0dfedfa4979355a4b",
+    "positional_origins": "649b84aa8bb6e4bb539fa7500b4b18cda6832811c9478b5866985be24370107a",
+    "public_java_writes": "09461f9463fae0bd06a478de9383516cc647934705d1ef8e91a3bcb405502d58",
+    "public_js_writes": "0eef41f366e1894ae9ce160bf33ba15abbd93b24da8cd089d7db1416431e8ab3",
+    "public_python_bindings": "c0d1070eb4b88d22596bae3727502b748f4bff75ca7653e4a1391963add3b91e",
+    "public_sql_lint": "79959732123da1185f361832dd65be42d6794ce1a819d2ceb53611fc5d154b8c",
+    "sql_projection_oracle": "ab224d380a97093cf1b856171f31c92928f0c96add5edc8c5c3c5048d36e5060",
+    "text_comparison": "5969bc9dd3368904d891c095685e735a3c2a861e1b5cbca581e7e4e260dc773a"
+  }
+}

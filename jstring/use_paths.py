@@ -150,4 +150,7 @@ def refine(query, block, index, first, stops):
 
 def describe(flow, file, node, unit):
     """Refine correlated Booleans on demand, retaining the original proof shape."""
+    if unit.lang in {"javascript", "typescript", "tsx", "arkts"}:
+        from .ecma_paths import describe as ecma_paths
+        return ecma_paths(flow, file, node, unit)
     return _describe(flow, file, node, unit, refinement=refine)

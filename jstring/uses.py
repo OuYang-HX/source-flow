@@ -334,6 +334,9 @@ class _Query:
 
 def describe(flow, file, node, unit):
     """Select the destination identifier of one local assignment or update."""
+    if unit.lang in {"javascript", "typescript", "tsx", "arkts"}:
+        from .ecma_uses import describe as ecma
+        return ecma(flow, file, node, unit)
     return _describe(flow, file, node, unit, refinement=None)
 
 

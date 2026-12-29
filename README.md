@@ -1,4 +1,4 @@
-# source-flow 0.18.0
+# source-flow 0.19.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -39,8 +39,8 @@
 | `dependencies` | 哪些文件通过直接调用形成环？ | 已解析调用图的强连通分量，可另外提供显式分层契约 |
 | [`callers`](evaluation/quality/caller_oracle.md) | 读点依赖的形参来自哪些调用、哪些实参？ | 按快照中的直接调用向上追溯，支持重排、改名和部分跨文件调用。未解析的边界单列 |
 | [`contexts`](evaluation/quality/contextual.md) | 同一读点在各条直接调用链上分别取什么值？ | 分开求解成组实参、调用方的局部计算和短路分支。整数与布尔子集，保留未闭合的边界 |
-| [`uses`](evaluation/quality/uses.md) | Java 局部写入完成后，是否必定在覆盖或退出前被读取？ | 按操作数顺序记录可能的首读、覆盖、退出和循环 |
-| [`use_paths`](evaluation/quality/repeated_guards.md) | 后续的重复条件能否排除矛盾路径？ | 对首读仍有歧义的 Java 写入按布尔赋值分组，超限时保留原判断 |
+| [`uses`](evaluation/quality/uses.md) | 局部写入完成后，是否必定在覆盖或退出前被读取？ | Java、[JS、TS、TSX 和 ArkTS](evaluation/quality/ecma_writes.md) 的直接局部访问，按操作数顺序记录首读、覆盖、退出和循环 |
+| [`use_paths`](evaluation/quality/repeated_guards.md) | 更完整的控制流下还能知道哪些首读？ | Java 重复条件按布尔赋值分组。[JS 家族](evaluation/quality/ecma_effects_oracle.md) 扩展到解构、局部异常、成员访问、调用和循环，单列假设 |
 | [`truth`](evaluation/quality/lexical.md) | 选中的表达式在正常求值时能确定真假吗？ | Python 与 ECMAScript 子集。处理短路、词法绑定、别名写入和有限闭包，保留正常完成前提 |
 | [`declared_truth`](evaluation/quality/structural.md) | 严格 TypeScript 的类型信息是否足以判断条件？ | 保留可选参数和空值，尝试擦除类型再算一次。条件依赖声明时继续送审 |
 | [`array_ownership`](evaluation/quality/array_ownership.md) | Java 原始类型数组返回或写入后仍共享存储吗？ | 区分同一对象、不同对象与完整独立副本 |
@@ -49,7 +49,13 @@
 | [其他局部事实与显式约定](evaluation/quality/structural.md) | 哪些结果被丢弃？声明、字段图和记录比较符合约定吗？ | 用 `Inspector.assess` 或 `inspect --contract` 指定单次要求 |
 | [`text_units`](evaluation/quality/units_of_text.md) | 这个长度是字节数、UTF-16 单元数还是 Unicode 标量数？ | 十种语法的有限直接长度和短文本，可另给所需单位。[C23 与 C++23 的限定形式](evaluation/quality/portable_text.md) |
 | [`extensions`](evaluation/quality/extension_oracle.md) | 显式整数加宽实际填了哪些位？ | Java、Go、Rust、[C 和 C++](evaluation/quality/portable_extensions.md) 的已知位宽。可给出要求的补零或符号扩展方式 |
-| [`argument_origins`](evaluation/quality/portable.md) | 每个实参从哪个声明或常量传来？ | Java、C 的单文件直接调用。按目标形参位置提供约定后，区分顺序交换、超额重复和其他替换 |
+| [`argument_origins`](evaluation/quality/portable.md) | 每个实参从哪个声明或常量传来？ | Java、C、[Go 和 Rust](evaluation/quality/positional_origins.md) 的直接调用。Go 支持同一包内已提供的多个文件。按目标形参位置提供约定后，区分顺序交换、超额重复和其他替换 |
+| [`binding_paths`](evaluation/quality/binding_paths.md) | 到达这个 Python 读取位置的执行分支里，哪些给局部名赋过值？ | 单函数，区分已赋值、缺失、两者都有和未知 |
+| [`event_order`](evaluation/quality/event_order.md) | 到达一个语句时，另一个语句是否已经执行？ | 九种语法的普通语句路径。指定前序位置，区分首次与再次到达 |
+| [`comparands`](jstring/comparands.py) | 比较两侧的语法结构是否相同？ | 十一种语法，保留操作数位置，不推导值、纯度或真假 |
+| [`sql_projection`](evaluation/quality/sql_projection.md) | 这个排序或分组引用对应哪一个投影项？ | PostgreSQL 直接序号或独立名称。需要数据库元数据才能判定时保留未知 |
+| [`copy_members`](evaluation/quality/copy_members.md) | 这个类的复制构造与赋值如何声明？ | C++23 顶层无继承类的有限成员，分别给出形式、删除条件和位置 |
+| [`text_comparison`](evaluation/quality/text_comparison.md) | 比较了整段文本还是一个范围？ | Python、Java、Go 已知文本。可要求全文相等并验证匹配结果 |
 | [`shift_operands`](evaluation/quality/go_integers.md) | Go 位移左操作数有什么类型与位宽？ | 补充同包声明、别名、上下文转换和复合赋值，沿用已确认的 `shifts` 答案 |
 | [`guards`](evaluation/quality/guard_oracle.md) | 某个完整分支判断可能为真、假还是不可达？ | 至多八个布尔参数的有限域，保留相同变量各次读取的相关性和提前退出。附加假设保留复核 |
 | [`binding`](evaluation/quality/py_bindings.md) | Python 的读取是否有局部绑定？ | 函数词法作用域、局部删除、分支及部分异常处理 |

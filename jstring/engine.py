@@ -62,6 +62,7 @@ class Evaluator:
         self._roots: dict[str, Node] = {}
         self._languages: dict[str, str] = {}
         self._errors: dict[str, str] = {}
+        self._sql_fragments: dict[str, bytes] = {}
         self._c_bool_files: dict[str, frozenset[str]] = {}
         overrides = dict(languages or {})
         parsers = {}
@@ -96,6 +97,12 @@ class Evaluator:
             root = parsers[lang].parse(_line_data(data, lang)).root_node
             if root.has_error:
                 self._errors[file] = ("Java" if lang == "java" else lang) + " parse error"
+                if lang == "sql" and len(data) <= 32768:
+                    # Retain at most 512 KiB for the opt-in projection adapter.
+                    # Keep selection deterministic across source map orderings.
+                    self._sql_fragments[file] = data
+                    if len(self._sql_fragments) > 16:
+                        del self._sql_fragments[max(self._sql_fragments)]
                 return
             self._roots[file] = root
             self._data[file] = data

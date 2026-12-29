@@ -73,6 +73,10 @@ def _fact_summary(side: dict) -> dict:
                 info[field] = fact[field]
         if name == "text_units" and fact["complete"]:
             info.update(operation=fact["operation"], unit=fact["unit"], basis=fact["basis"])
+        if name == "text_comparison" and fact["complete"]:
+            for key in ("operation", "unit", "caseMode", "coverage", "match", "fullEqual",
+                        "exactEqual", "comparison", "assumptions"):
+                info[key] = fact[key]
         if name in {"shifts", "shift_operands", "quotients"}:
             for key in ("operator", "negative", "atLeastWidth", "outside", "rounding", "fractional",
                         "zeroDivisor", "quotientOverflow"):
@@ -93,6 +97,9 @@ def _fact_summary(side: dict) -> dict:
                     info[key] = fact[key]
         if name in {"uses", "use_paths"}:
             info.update(firstUses=len(fact.get("firstUses", ())), stops=len(fact.get("stops", ())))
+            for field in ("domain", "assumptions"):
+                if field in fact:
+                    info[field] = fact[field]
         if name == "arguments":
             info["positions"] = len(fact.get("arguments", ()))
         if name == "argument_origins":
@@ -112,9 +119,22 @@ def _fact_summary(side: dict) -> dict:
             info["evidenceCount"] = len(fact.get("evidence", ()))
         if name == "sql_logic" and fact["complete"]:
             info.update(rows=fact["rowCount"], filterTruth=fact["filterTruth"])
-        if name == "binding" and "status" in fact:
+        if name == "sql_projection" and fact["complete"]:
+            info.update(clause=fact["clause"], via=fact["via"], ordinal=fact["ordinal"],
+                        projection=fact["projection"], assumptions=fact["assumptions"])
+        if name == "comparands" and fact["complete"]:
+            info.update(operator=fact["operator"], status=fact["status"], domain=fact["domain"])
+        if name == "copy_members" and "copyConstructor" in fact:
+            info.update(copyConstructor=fact["copyConstructor"]["status"], pointers=len(fact["pointers"]),
+                        copyAssignment=fact["copyAssignment"]["status"], assumptions=fact["assumptions"])
+        if name == "event_order" and "status" in fact:
+            info.update(status=fact["status"], firstVisit=fact["firstVisit"],
+                        repeatVisit=fact["repeatVisit"], assumptions=fact["assumptions"])
+        if name in {"binding", "binding_paths"} and "status" in fact:
             info.update(status=fact["status"], scope=fact.get("scope"),
                         assumptions=fact.get("assumptions", []))
+            if name == "binding_paths":
+                info.update(conditional=fact["conditional"], evidenceCount=len(fact["evidence"]))
         if name == "arity" and "contract" in fact:
             info.update(contract=fact["contract"], comparison=fact["comparison"], issues=fact["issues"])
         if name == "callers" and "edges" in fact:
