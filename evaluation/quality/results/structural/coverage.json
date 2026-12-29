@@ -1,0 +1,457 @@
+{
+  "additionalCells": 28,
+  "coverage": {
+    "anyExercise": 125,
+    "current": 957,
+    "factCells": 117,
+    "factOnly": [
+      135,
+      192,
+      194,
+      195,
+      196,
+      198,
+      456,
+      457,
+      477,
+      495,
+      496,
+      589,
+      681,
+      685,
+      686,
+      687,
+      834,
+      835,
+      1023,
+      1025,
+      1044,
+      1047,
+      1050,
+      1054,
+      1068,
+      1070,
+      1083,
+      1084,
+      1089,
+      1092,
+      1097,
+      1100,
+      1102,
+      1120,
+      1164,
+      1177,
+      1235,
+      1335,
+      1339,
+      1389
+    ],
+    "open": 832,
+    "originalExercises": 85
+  },
+  "distinctSelections": 1008,
+  "excluded": {
+    "1089/repeated": 21,
+    "api_contracts/unknown": 21,
+    "array_ownership/abstained": 24,
+    "array_ownership/identity-only": 6,
+    "boxing/unknown": 21,
+    "comparison_methods/protected": 41,
+    "comparison_methods/unavailable": 1,
+    "data_models/unknown": 68,
+    "declared/no-projection": 241,
+    "discarded/protected": 185,
+    "invocations/crosses": 4,
+    "invocations/ordinary": 4,
+    "invocations/outside-loop": 10,
+    "invocations/unknown": 22,
+    "number_formats/no-pair": 67,
+    "number_formats/other-radix-direction": 12,
+    "path_counts/unknown": 60,
+    "record_comparison/protected": 263,
+    "record_comparison/unavailable": 1,
+    "serial_fields/protected": 45,
+    "serial_fields/unavailable": 1,
+    "sql_indexes/below-size": 13,
+    "sql_indexes/no-cap": 21,
+    "sql_indexes/protected": 60,
+    "sql_indexes/unavailable": 10
+  },
+  "previous": {
+    "anyExercise": 108,
+    "current": 957,
+    "factCells": 89,
+    "factOnly": [
+      135,
+      192,
+      194,
+      195,
+      196,
+      456,
+      457,
+      681,
+      685,
+      686,
+      687,
+      834,
+      835,
+      1044,
+      1047,
+      1054,
+      1068,
+      1083,
+      1084,
+      1092,
+      1100,
+      1335,
+      1339
+    ],
+    "open": 849,
+    "originalExercises": 85
+  },
+  "sharedControls": 27,
+  "stats": {
+    "198": {
+      "python": {
+        "conditional": 0,
+        "correctNegative": 15,
+        "correctPositive": 28,
+        "negative": 15,
+        "negativeRetained": 0,
+        "positive": 28,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "477": {
+      "java": {
+        "conditional": 0,
+        "correctNegative": 6,
+        "correctPositive": 6,
+        "negative": 6,
+        "negativeRetained": 0,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "495": {
+      "java": {
+        "conditional": 0,
+        "correctNegative": 9,
+        "correctPositive": 7,
+        "negative": 9,
+        "negativeRetained": 0,
+        "positive": 7,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "496": {
+      "java": {
+        "conditional": 0,
+        "correctNegative": 6,
+        "correctPositive": 7,
+        "negative": 6,
+        "negativeRetained": 0,
+        "positive": 7,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "589": {
+      "java": {
+        "conditional": 0,
+        "correctNegative": 4,
+        "correctPositive": 5,
+        "negative": 4,
+        "negativeRetained": 0,
+        "positive": 5,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "1023": {
+      "java": {
+        "conditional": 0,
+        "correctNegative": 27,
+        "correctPositive": 22,
+        "negative": 27,
+        "negativeRetained": 0,
+        "positive": 22,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "1025": {
+      "java": {
+        "conditional": 0,
+        "correctNegative": 27,
+        "correctPositive": 29,
+        "negative": 27,
+        "negativeRetained": 0,
+        "positive": 29,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "1050": {
+      "java": {
+        "conditional": 0,
+        "correctNegative": 8,
+        "correctPositive": 10,
+        "negative": 8,
+        "negativeRetained": 0,
+        "positive": 10,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "python": {
+        "conditional": 0,
+        "correctNegative": 8,
+        "correctPositive": 10,
+        "negative": 8,
+        "negativeRetained": 0,
+        "positive": 10,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "1070": {
+      "java": {
+        "conditional": 0,
+        "correctNegative": 63,
+        "correctPositive": 65,
+        "negative": 63,
+        "negativeRetained": 0,
+        "positive": 65,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "1089": {
+      "sql": {
+        "conditional": 0,
+        "correctNegative": 1,
+        "correctPositive": 4,
+        "negative": 1,
+        "negativeRetained": 0,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "1097": {
+      "java": {
+        "conditional": 0,
+        "correctNegative": 9,
+        "correctPositive": 39,
+        "negative": 9,
+        "negativeRetained": 0,
+        "positive": 39,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "1102": {
+      "c": {
+        "conditional": 0,
+        "correctNegative": 12,
+        "correctPositive": 19,
+        "negative": 12,
+        "negativeRetained": 0,
+        "positive": 19,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "cpp": {
+        "conditional": 0,
+        "correctNegative": 12,
+        "correctPositive": 19,
+        "negative": 12,
+        "negativeRetained": 0,
+        "positive": 19,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "1120": {
+      "java": {
+        "conditional": 0,
+        "correctNegative": 14,
+        "correctPositive": 7,
+        "negative": 14,
+        "negativeRetained": 0,
+        "positive": 7,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "javascript": {
+        "conditional": 0,
+        "correctNegative": 16,
+        "correctPositive": 7,
+        "negative": 16,
+        "negativeRetained": 0,
+        "positive": 7,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "python": {
+        "conditional": 0,
+        "correctNegative": 15,
+        "correctPositive": 7,
+        "negative": 15,
+        "negativeRetained": 0,
+        "positive": 7,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "tsx": {
+        "conditional": 0,
+        "correctNegative": 16,
+        "correctPositive": 7,
+        "negative": 16,
+        "negativeRetained": 0,
+        "positive": 7,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "typescript": {
+        "conditional": 0,
+        "correctNegative": 16,
+        "correctPositive": 7,
+        "negative": 16,
+        "negativeRetained": 0,
+        "positive": 7,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "1164": {
+      "arkts": {
+        "conditional": 0,
+        "correctNegative": 22,
+        "correctPositive": 24,
+        "negative": 22,
+        "negativeRetained": 0,
+        "positive": 24,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "javascript": {
+        "conditional": 0,
+        "correctNegative": 32,
+        "correctPositive": 34,
+        "negative": 32,
+        "negativeRetained": 0,
+        "positive": 34,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "python": {
+        "conditional": 0,
+        "correctNegative": 32,
+        "correctPositive": 34,
+        "negative": 32,
+        "negativeRetained": 0,
+        "positive": 34,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "tsx": {
+        "conditional": 0,
+        "correctNegative": 32,
+        "correctPositive": 34,
+        "negative": 32,
+        "negativeRetained": 0,
+        "positive": 34,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "typescript": {
+        "conditional": 0,
+        "correctNegative": 32,
+        "correctPositive": 34,
+        "negative": 32,
+        "negativeRetained": 0,
+        "positive": 34,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "1177": {
+      "java": {
+        "conditional": 0,
+        "correctNegative": 4,
+        "correctPositive": 4,
+        "negative": 4,
+        "negativeRetained": 0,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "1235": {
+      "java": {
+        "conditional": 0,
+        "correctNegative": 39,
+        "correctPositive": 66,
+        "negative": 39,
+        "negativeRetained": 0,
+        "positive": 66,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "1389": {
+      "java": {
+        "conditional": 0,
+        "correctNegative": 3,
+        "correctPositive": 8,
+        "negative": 3,
+        "negativeRetained": 0,
+        "positive": 8,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "python": {
+        "conditional": 0,
+        "correctNegative": 3,
+        "correctPositive": 9,
+        "negative": 3,
+        "negativeRetained": 0,
+        "positive": 9,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    }
+  }
+}

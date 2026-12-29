@@ -1,4 +1,4 @@
-# source-flow 0.16.0
+# source-flow 0.17.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -42,6 +42,11 @@
 | [`uses`](evaluation/quality/uses.md) | Java 局部写入完成后，是否必定在覆盖或退出前被读取？ | 按操作数顺序记录可能的首读、覆盖、退出和循环 |
 | [`use_paths`](evaluation/quality/repeated_guards.md) | 后续的重复条件能否排除矛盾路径？ | 对首读仍有歧义的 Java 写入按布尔赋值分组，超限时保留原判断 |
 | [`truth`](evaluation/quality/lexical.md) | 选中的表达式在正常求值时能确定真假吗？ | Python 与 ECMAScript 子集。处理短路、词法绑定、别名写入和有限闭包，保留正常完成前提 |
+| [`declared_truth`](evaluation/quality/structural.md) | 严格 TypeScript 的类型信息是否足以判断条件？ | 保留可选参数和空值，尝试擦除类型再算一次。条件依赖声明时继续送审 |
+| [`array_ownership`](evaluation/quality/array_ownership.md) | Java 原始类型数组返回或写入后仍共享存储吗？ | 区分同一对象、不同对象与完整独立副本 |
+| [`invocations`、`path_counts`、`boxing`](evaluation/quality/structural.md) | 调用频率、无环路径和隐式转换各有多少？ | 计量和上限分开提供。调用次数可为区间，结构路径不保证可行 |
+| [`number_formats`、`data_models`](evaluation/quality/structural.md) | 改变数字格式或机器表示后结果会变化吗？ | 指定进制、字节序或 C/C++ 数据模型 |
+| [其他局部事实与显式约定](evaluation/quality/structural.md) | 哪些结果被丢弃？声明、字段图和记录比较符合约定吗？ | 用 `Inspector.assess` 或 `inspect --contract` 指定单次要求 |
 | [`text_units`](evaluation/quality/units_of_text.md) | 这个长度是字节数、UTF-16 单元数还是 Unicode 标量数？ | 八种语法的直接长度和短文本，可另给所需单位 |
 | [`extensions`](evaluation/quality/extension_oracle.md) | 显式整数加宽实际填了哪些位？ | Java、Go、Rust 的已知源位宽和目标位宽，区分源最高位、转换方式与新增高位 |
 | [`shift_operands`](evaluation/quality/go_integers.md) | Go 位移左操作数有什么类型与位宽？ | 补充同包声明、别名、上下文转换和复合赋值，沿用已确认的 `shifts` 答案 |
@@ -384,7 +389,9 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 [0.15 跨调用链与契约实测](evaluation/quality/contextual.md)增加 4 个有局部练习的编号，共 105 / 957。新[合并矩阵](evaluation/quality/results/contexts/overview.csv)逐格区分 666 个语法例对、6 个场景评分、75 个局部事实、263 个选定构造的范围限制和 9,517 个空缺。用 `python -B -m evaluation.quality.catalog 686 Java` 可离线查证。保留原始规则状态、正反例分母和额外送审数。
 
-[0.16 局部存储和求值时序](evaluation/quality/lexical.md)将 Java 独立重复条件组的可定向首读判定从 25/94 提到 88/94。新增 135、192、194 三个编号的局部证据。[本版矩阵](evaluation/quality/results/lexical/overview.csv)中 108/957 个现行编号有练习，其中仍只有 6 个有固定场景评分。原始规则、未决、失败版本与上游测试的静默位置单独保留。
+[0.16 局部存储和求值时序](evaluation/quality/lexical.md)将 Java 独立重复条件组的可定向首读判定从 25/94 提到 88/94。新增 135、192、194 三个编号的局部证据。[当期矩阵](evaluation/quality/results/lexical/overview.csv)中 108/957 个现行编号有练习。原始规则、未决、失败版本与上游测试的静默位置单独保留。
+
+[0.17 结构事实和项目约定](evaluation/quality/structural.md)在 2,230 个冻结查询上验证了 13 种专项事实。[覆盖矩阵](evaluation/quality/results/structural/overview.csv)中 125/957 个编号有练习，79 个仅有语法正反例，40 个有局部事实对照，6 个有 Java 场景评分。每个选点与问题只取一份合格约定。其余 832 个编号继续标为空缺。
 
 最新的函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

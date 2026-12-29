@@ -1,0 +1,31 @@
+{
+  "cases": 221,
+  "engineSha256": "c3b8027d4eba4f592944e8524e7f317c6a438592771d058a9da98827b7bb4dd1",
+  "inputs": "941002ef2ebf94cd03a54c726e389e2322c750580186caeb8fc7432c693c249b",
+  "labels": "b90a4d0ea627fbc5d8f37af32e8d82edd95dbbee7140b1e296441f5e3ab9c46d",
+  "locks": {
+    "first": "0680a3af324e0075c5e6ff9e9209114f31a8e93f5440b1d19fffdd96c8c65d5a",
+    "original": "ef27e3869700b550129aafacf7671ff03aa389881899165979e9bfbe883062a0",
+    "protocol": "5574a78271873427db8b73c5a1af49ea5bf22c07fa3558228ffb35118a17c1fc"
+  },
+  "outcomes": {
+    "declared": 75,
+    "extra-assumptions": 4,
+    "independent": 42,
+    "protected": 100
+  },
+  "predictions": "f364b1925f1b81c34aced8b3028f5cb96abe3368f0de744308ce659af5be9b31",
+  "score": "410170f48918d0f3a7756ac9752e52f3ae610713b972a8d3f75601c0429b586a",
+  "transitions": {
+    "declared/unresolved/declared/declared": 70,
+    "declared/unresolved/unresolved/declared": 5,
+    "empty/protected/protected/protected": 10,
+    "independent/unresolved/extra-assumptions/extra-assumptions": 4,
+    "independent/unresolved/extra-assumptions/independent": 6,
+    "independent/unresolved/independent/independent": 32,
+    "independent/unresolved/unresolved/independent": 4,
+    "mixed/protected/protected/protected": 69,
+    "unsupported/protected/protected/protected": 20,
+    "unsupported/unsupported-direction/protected/protected": 1
+  }
+}

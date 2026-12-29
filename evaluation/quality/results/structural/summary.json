@@ -1,0 +1,314 @@
+{
+  "engineSha256": "c3b8027d4eba4f592944e8524e7f317c6a438592771d058a9da98827b7bb4dd1",
+  "evidence": {
+    "api_contracts.json": "bd5c50fc8504c888a63a8dea105f0674ff65527f4f6a17bfc02e2c9493cad50d",
+    "array_ownership.json": "33b63d08168e0b08d07e8781ada821fe729b480c11bcc5f4424939b48c44a4ed",
+    "boxing-original.json": "4924bde3af10a6fab65b1d88b4381804a45e76d48c3ef3fa0458f541def862fd",
+    "boxing-selected.json": "e8a39d75dd4dd93c16c7571f7daea4d38427c3c2032f89a4ef00d0117082bd8b",
+    "boxing.json": "c18d0906e79e11abf84f562c530ed0f6b08f336d75b25dc85d5df4ce9cfef540",
+    "comparison_methods-score.json": "784aef05282e770918b3b5c53a2d5a027f39cb2f69d9ea9e5ae0df16142b1a29",
+    "comparison_methods.json": "7d751cf6804437c25a774b58292bd729b30cd62627017f2e08442ee164a01469",
+    "data_models-original.json": "29c2a7555ad23b61fde6ceebeb4741c671476ccbe01134b16b34d713e1e9c2cb",
+    "data_models-selected.json": "bd55c87348c7931062d6158c228b77b5e4e43903af59667b45e138f1df563a74",
+    "data_models.json": "df99a9817ecd99368d64f995c2937c18fa2a0a004c0541e6ec632a65ce2f1762",
+    "declaration-boundaries.json": "815d4b012673e328ace942a24709088dab6d79b9b78459d5327c699dd62225e5",
+    "declared_truth-score.json": "f6782f9b44ee2d217a0b5f572d1b5bbe794d24ae2010a82fa725cc2eb27d741d",
+    "declared_truth.json": "daffcd9e7a44b27196ba3ef095dfe37ee919e434d3f3605c603a6a2ddb5dca23",
+    "discarded-score.json": "7bc0ea0e0db45eec356daea0dac81bf16e9167d84ff633782e608c3fbbbc20be",
+    "discarded.json": "a66233ce0251023011ce281cf9595161c179f6bf938c3a101cb13e0afe380222",
+    "invocations.json": "bc5a9a04f681b963d293bcd7c6e0aefec10181a883685d5d7b8fc54e62e0b563",
+    "number_formats-original.json": "8fba20aa392ede254aab0485ab033e5b9be008ac04cc4fbb3fc865518931321f",
+    "number_formats-selected.json": "f05c2cf840ff543bb6ba1089402e3283e4c45c458fdd0e6e0424f500686593f3",
+    "number_formats.json": "01be7d39c34ea1f23ae2608d9a01bfb179784e1546ea69b3eee3bf1f11e227e4",
+    "path_counts-original.json": "4ce675837305001dcac2e0922e0183684810479f878835923e9ed12d07ff7312",
+    "path_counts-selected.json": "d3bab1892509ac4fc7aed350a7e51f92374638274d38811fde123edffaf7ea30",
+    "path_counts.json": "50e587c843475ee37bf2da48e396081f88718b06fc59e833dcfea6c4ef279bb9",
+    "record_comparison-score.json": "d7548be46f233548d04f2e41f523cf387d8f92c54f6aac6b98f2bcdeff9f8b08",
+    "record_comparison.json": "11c7e169df88b53ca1a79b309ca74c5010b9c8d3d104afee1b5d19ace638c6d5",
+    "serial_fields-score.json": "c2efde9f0edf1db8f2e9ebaf19d6cfcf53334f02194ec1392fa3bfd183970452",
+    "serial_fields.json": "83fec11992dcd16f76d1f022d2f31f4cda58d169e796016fa1d8827437555420",
+    "sql_indexes-score.json": "5d375e955cc0d4e266107bab4fbc6715927cc8d110f2f4fefef65fbd93ffaaeb",
+    "sql_indexes.json": "12bbb229af771a5fc225e0762388f82988bb690104719272a64433aae68e7cde",
+    "upstream-declared-score.json": "a75941fb697d2085320d5104cc74c77339646b1dc03e960e12e8f2b76f0b11b2",
+    "upstream-declared.json": "705375c19fd1343fe41acebf0b533486c717e58f35a078ada7ce063046c3a117",
+    "upstream-ordinary-score.json": "9c4ae01b45e3c44d351196a8b754d1ec8bc3b815a39157fd4ba11f9e970c9bb2",
+    "upstream-ordinary.json": "8b564bd928d0ae75c39fbaf81892092739d1657d74f4cd7fde25a2dfbd2054bb"
+  },
+  "history": {
+    "first-boundaries": "4c74d6b2523bf38c88f456908c567a7111ef0fe35da2e138ec4dcada0f661808",
+    "first-lint-scores": "77dc2d125e098af17938e8b60d474151853da8c345ed20d408a3e021054dc0c6",
+    "first-scores": "106e85a13ec8d2cad92ff71fa19c839b588679e4980480a3157290bb6b0092e3",
+    "original-scores": "757c814c1e80ca41526736338cb9ad5913caf6b687e5b850d7d699dc6c8170ac"
+  },
+  "panels": {
+    "api_contracts": {
+      "access": {
+        "public": 50
+      },
+      "outcomes": {
+        "abstained": 21,
+        "matched": 29
+      }
+    },
+    "array_ownership": {
+      "access": {
+        "public": 59
+      },
+      "outcomes": {
+        "abstained": 24,
+        "identity-only": 6,
+        "matched": 29
+      }
+    },
+    "boxing": {
+      "access": {
+        "public": 126
+      },
+      "comparisons": 318,
+      "outcomes": {
+        "matched": 105,
+        "protected": 21
+      }
+    },
+    "comparison_methods": {
+      "access": {
+        "direct-only": 6,
+        "public": 83,
+        "unavailable": 1
+      },
+      "outcomes": {
+        "matched": 48,
+        "protected": 41,
+        "unavailable": 1
+      }
+    },
+    "data_models": {
+      "access": {
+        "public": 130
+      },
+      "comparisons": 520,
+      "outcomes": {
+        "matched": 62,
+        "protected": 68
+      }
+    },
+    "declared_truth": {
+      "access": {
+        "public": 241
+      },
+      "addedControls": {
+        "always-false/always-false/always-false": 4,
+        "always-true/always-true/always-true": 7,
+        "unknown/always-false/unknown": 2,
+        "unknown/always-true/unknown": 2,
+        "unknown/unknown/unknown": 12
+      },
+      "outcomes": {
+        "declared": 109,
+        "independent": 38,
+        "misplaced": 2,
+        "protected": 92
+      },
+      "transitions": {
+        "declared/unresolved/declared/declared": 109,
+        "empty/protected/protected/protected": 4,
+        "independent/independent/independent/independent": 26,
+        "independent/unresolved/independent/independent": 12,
+        "mixed/protected/protected/protected": 65,
+        "unsupported/misplaced/misplaced/misplaced": 2,
+        "unsupported/protected/protected/protected": 23
+      }
+    },
+    "discarded": {
+      "access": {
+        "public": 495
+      },
+      "outcomes": {
+        "matched": 310,
+        "protected": 185
+      }
+    },
+    "invocations": {
+      "access": {
+        "public": 76
+      },
+      "outcomes": {
+        "abstained": 22,
+        "matched": 54
+      }
+    },
+    "number_formats": {
+      "access": {
+        "public": 145
+      },
+      "comparisons": 248,
+      "outcomes": {
+        "matched": 108,
+        "protected": 37
+      }
+    },
+    "path_counts": {
+      "access": {
+        "public": 172
+      },
+      "comparisons": 456,
+      "outcomes": {
+        "matched": 112,
+        "protected": 60
+      }
+    },
+    "record_comparison": {
+      "access": {
+        "direct-only": 10,
+        "public": 331,
+        "unavailable": 1
+      },
+      "outcomes": {
+        "matched": 78,
+        "protected": 263,
+        "unavailable": 1
+      }
+    },
+    "serial_fields": {
+      "access": {
+        "public": 173,
+        "unavailable": 1
+      },
+      "outcomes": {
+        "matched": 128,
+        "protected": 45,
+        "unavailable": 1
+      }
+    },
+    "sql_indexes": {
+      "access": {
+        "direct-only": 4,
+        "invalid-input": 10,
+        "public": 106,
+        "unavailable": 10
+      },
+      "outcomes": {
+        "matched": 60,
+        "protected": 60,
+        "unavailable": 10
+      }
+    }
+  },
+  "protocol": "2e797ec6988a8d0183ba14728b645bfbd143fb98844c5cb4eb80c7d9be81db0b",
+  "schema": 1,
+  "sites": 2230,
+  "typescript": {
+    "combined": {
+      "range/additional/agree": 1,
+      "range/unresolved": 11,
+      "silent/additional/-": 1,
+      "silent/ordinary/-": 53,
+      "silent/unresolved": 330,
+      "start/additional/agree": 8,
+      "start/ordinary/agree": 18,
+      "start/unresolved": 34,
+      "unpaired/additional/-": 23,
+      "unpaired/ordinary/-": 38,
+      "unpaired/unresolved": 207
+    },
+    "declared": {
+      "range/other/agree": 1,
+      "range/unknown/-": 11,
+      "start/other/agree": 10,
+      "start/plain/agree": 3,
+      "start/unknown/-": 47
+    },
+    "inventory": {
+      "anchors": {
+        "invalid": 1,
+        "line": 14,
+        "none": 3,
+        "range": 66,
+        "start": 119
+      },
+      "cases": {
+        "invalid": 136,
+        "valid": 157
+      },
+      "commit": "d520b88990e1b20674dcfa3db3b0461c1d6d9aa2",
+      "directions": {
+        "ambiguous/start/always-false": 1,
+        "ambiguous/start/always-true": 7,
+        "not-comparison/start/always-true": 1,
+        "paired/range/always-false": 4,
+        "paired/range/always-true": 8,
+        "paired/start/always-false": 18,
+        "paired/start/always-true": 42,
+        "unlocated/line/always-false": 5,
+        "unlocated/line/always-true": 6,
+        "unlocated/none/always-false": 2,
+        "unlocated/none/always-true": 1
+      },
+      "inputs": "0a42031bb188632a599b12af5cbc5061c91241c816709a73d63513fee6b63ca0",
+      "labels": "7cca7a414b77e6a01aaa7d69cf0cc473114670d36a5ff42b7344629d9d49f24b",
+      "messages": {
+        "alwaysFalsy": 21,
+        "alwaysFalsyFunc": 2,
+        "alwaysNullish": 4,
+        "alwaysTruthy": 53,
+        "alwaysTruthyFunc": 2,
+        "comparisonBetweenLiteralTypes": 21,
+        "never": 4,
+        "neverNullish": 9,
+        "neverOptionalChain": 51,
+        "noOverlapBooleanExpression": 32,
+        "noStrictNullCheck": 1,
+        "typeGuardAlreadyIsType": 3
+      },
+      "methods": {
+        "literal": 246,
+        "tag-payload": 3,
+        "template-substitution": 44
+      },
+      "noSite": {
+        "valid": 2
+      },
+      "pairing": {
+        "ambiguous/start": 8,
+        "non-truth/invalid": 1,
+        "non-truth/line": 3,
+        "non-truth/range": 54,
+        "non-truth/start": 50,
+        "not-comparison/start": 1,
+        "paired/range": 12,
+        "paired/start": 60,
+        "unlocated/line": 11,
+        "unlocated/none": 3
+      },
+      "parseErrors": 0,
+      "sites": {
+        "invalid": 340,
+        "valid": 384
+      },
+      "uniqueSources": 278
+    },
+    "ordinary": {
+      "range/unknown/-": 12,
+      "start/plain/agree": 18,
+      "start/unknown/-": 42
+    },
+    "transitions": {
+      "range/unknown/other/other": 1,
+      "range/unknown/unknown/unknown": 11,
+      "silent/plain/unknown/unknown": 53,
+      "silent/unknown/other/other": 1,
+      "silent/unknown/unknown/unknown": 330,
+      "start/plain/other/other": 2,
+      "start/plain/plain/plain": 3,
+      "start/plain/unknown/unknown": 13,
+      "start/unknown/other/other": 8,
+      "start/unknown/unknown/unknown": 34,
+      "unpaired/plain/plain/plain": 13,
+      "unpaired/plain/unknown/unknown": 25,
+      "unpaired/unknown/other/other": 20,
+      "unpaired/unknown/plain/other": 2,
+      "unpaired/unknown/plain/plain": 1,
+      "unpaired/unknown/unknown/unknown": 207
+    }
+  }
+}
