@@ -1,0 +1,123 @@
+# Synthetic Java fixtures only. Exclude a single print in the then branch
+# when the same parameter or local has just been checked. Keep writes in scope.
+id: juliet-369
+language: Java
+severity: info
+message: Check the divisor $V.
+rule:
+  all:
+    - any:
+        - pattern: $A / $V
+        - pattern: $A % $V
+    - not:
+        inside:
+          stopBy: end
+          kind: expression_statement
+          pattern: IO.writeLine($ARG);
+          not:
+            has:
+              stopBy: end
+              any:
+                - kind: assignment_expression
+                - kind: update_expression
+                - kind: lambda_expression
+                - kind: class_body
+          any:
+            - inside: &positive
+                field: consequence
+                kind: if_statement
+                has:
+                  field: condition
+                  any:
+                    - pattern: ($V != 0)
+                    - pattern: (0 != $V)
+                any:
+                  - follows: &declared
+                      stopBy: end
+                      kind: local_variable_declaration
+                      has:
+                        kind: variable_declarator
+                        has: {field: name, pattern: $V}
+                  - inside:
+                      stopBy: {kind: method_declaration}
+                      follows: *declared
+                  - inside:
+                      stopBy: {kind: method_declaration}
+                      kind: method_declaration
+                      has:
+                        field: parameters
+                        has:
+                          kind: formal_parameter
+                          has: {field: name, pattern: $V}
+            - inside:
+                pattern: '{ IO.writeLine($ARG); }'
+                inside: *positive
+constraints:
+  A:
+    any:
+      - kind: identifier
+      - kind: decimal_integer_literal
+      - kind: hex_integer_literal
+      - kind: octal_integer_literal
+      - kind: binary_integer_literal
+  V:
+    kind: identifier
+---
+id: juliet-476
+language: Java
+severity: info
+message: Check the receiver $V.
+rule:
+  all:
+    - any:
+        - pattern: $V.length()
+        - pattern: $V.toString()
+        - pattern:
+            context: int n = $V.length;
+            selector: field_access
+    - not:
+        inside:
+          stopBy: end
+          kind: expression_statement
+          pattern: IO.writeLine($ARG);
+          not:
+            has:
+              stopBy: end
+              any:
+                - kind: assignment_expression
+                - kind: update_expression
+                - kind: lambda_expression
+                - kind: class_body
+          any:
+            - inside: &positive
+                field: consequence
+                kind: if_statement
+                has:
+                  field: condition
+                  any:
+                    - pattern: ($V != null)
+                    - pattern: (null != $V)
+                any:
+                  - follows: &declared
+                      stopBy: end
+                      kind: local_variable_declaration
+                      has:
+                        kind: variable_declarator
+                        has: {field: name, pattern: $V}
+                  - inside:
+                      stopBy: {kind: method_declaration}
+                      follows: *declared
+                  - inside:
+                      stopBy: {kind: method_declaration}
+                      kind: method_declaration
+                      has:
+                        field: parameters
+                        has:
+                          kind: formal_parameter
+                          has: {field: name, pattern: $V}
+            - inside:
+                pattern: '{ IO.writeLine($ARG); }'
+                inside: *positive
+constraints:
+  V:
+    kind: identifier

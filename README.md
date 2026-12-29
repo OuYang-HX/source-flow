@@ -343,6 +343,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
+在 [NIST Juliet Java 两类 CWE 的配对评测](evaluation/cwe/README.md)中，带简单保护条件的 ast-grep 规则先筛出 503 个方法。接入 `state,constraints` 并保留同一方法的多处命中后，送审 447 个方法，反例误报从 308 个降到 252 个。195 个正例方法均保留，其中 178 个至少命中一个官方标注行。详见[逐方法明细](evaluation/cwe/reference.csv)。这组结果仅覆盖所选的整数除零与空引用教学样例。
+
 最新的函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
 ```sh

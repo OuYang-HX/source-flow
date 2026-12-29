@@ -1,0 +1,36 @@
+# Synthetic Java fixtures only. V is the identifier used for scoring each site.
+id: juliet-369
+language: Java
+severity: info
+message: Check the divisor $V.
+rule:
+  all:
+    - any:
+        - pattern: $A / $V
+        - pattern: $A % $V
+constraints:
+  A:
+    any:
+      - kind: identifier
+      - kind: decimal_integer_literal
+      - kind: hex_integer_literal
+      - kind: octal_integer_literal
+      - kind: binary_integer_literal
+  V:
+    kind: identifier
+---
+id: juliet-476
+language: Java
+severity: info
+message: Check the receiver $V.
+rule:
+  all:
+    - any:
+        - pattern: $V.length()
+        - pattern: $V.toString()
+        - pattern:
+            context: int n = $V.length;
+            selector: field_access
+constraints:
+  V:
+    kind: identifier

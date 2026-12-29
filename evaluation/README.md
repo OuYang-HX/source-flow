@@ -11,6 +11,10 @@ uv run --no-sync python -m unittest tests.test_evaluation -q
 
 此集合是合成回归样例。全部通过只能说明这些样例符合预期，不能据此估算其他项目的准确率或误报率。`bench.py` 单独测量性能。
 
+## 带标签的 Java 教学样例
+
+[Juliet CWE-369 和 CWE-476 配对评测](cwe/README.md)有独立的数据集、两组 ast-grep 规则和方法级评分。用 `python -m evaluation.cwe --help` 查看入口。该实验不改变文案评测的样例和分母。
+
 ## 分支及投影配对
 
 ```sh
