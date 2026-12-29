@@ -360,6 +360,11 @@ class DataFlow:
         """Optional local declaration tables. Never transfer across snapshots."""
         return OrderedDict()
 
+    @cached_property
+    def text_encodings(self):
+        """At most a small number of checked source headers per snapshot."""
+        return OrderedDict()
+
     def primitive_context(self, file, lang):
         if lang not in {"go", "rust"}:
             return True

@@ -9,7 +9,6 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from itertools import product
 import operator
-from os.path import dirname, normpath
 import re
 
 from tree_sitter import Node
@@ -177,10 +176,11 @@ class _Observation:
     def go_names(self):
         """Supplement package lookup for grouped variables and implicit imports."""
         names = {name for _, name, *_ in self.unit.bindings.locals_in_order()}
-        directory = dirname(normpath(self.file))
+        from .go_scope import directory as go_directory
+        directory = go_directory(self.file)
         remaining = 8192
         for file in self.flow.resolver._index("go").imports:
-            if dirname(normpath(file)) != directory:
+            if go_directory(file) != directory:
                 continue
             root = self.flow.ev.root_of(file)
             remaining -= root.child_count

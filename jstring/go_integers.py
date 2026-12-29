@@ -3,12 +3,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import operator
-from posixpath import dirname, normpath
 from types import MappingProxyType
 
 from tree_sitter import Node
 
 from .conversions import _GO, _Input, _Observation, _literal, _points, _require
+from .go_scope import directory, package_of
 from .structure import enclosing, position
 
 
@@ -168,21 +168,21 @@ class _Integers(_Observation):
         _require(fn.descendant_count <= 4096, "Go function limit exceeded")
         self.declarations = {}
         self.imports = {}
-        folder = dirname(normpath(self.file.replace("\\", "/")))
+        folder = directory(self.file)
         budget = 4096
         files = ev.files()
         _require(len(files) <= 256, "Go snapshot file limit exceeded")
         package = None
         for file in files:
-            if ev.language_of(file) != "go" or dirname(normpath(file.replace("\\", "/"))) != folder:
+            if ev.language_of(file) != "go" or directory(file) != folder:
                 continue
             root = ev.root_of(file)
             _require(root and root.child_count <= budget, "incomplete or oversized Go package")
             budget -= root.child_count
-            stack = list(root.named_children)
-            names = [_name(_one(n)) for n in stack if n.type == "package_clause"]
-            _require(len(names) == 1 and package in (None, names[0]), "inconsistent Go package")
-            package = names[0]
+            stack = [node for node in root.named_children if not node.is_extra]
+            declared = package_of(stack)
+            _require(declared and package in (None, declared), "inconsistent Go package")
+            package = declared
             while stack:
                 spec = stack.pop()
                 if spec.type in _GROUPS:

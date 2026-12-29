@@ -624,14 +624,8 @@ class Inspector:
 
     def measure_text(self, file: str, start: int, end: int, *, required_unit: str) -> dict:
         """Compare the native length at these exact bytes with a specified unit."""
-        from .units_of_text import TextRequirement, with_requirement
-        response = self.at(file, start, end, facts="text_units")
-        if response["facts"]["text_units"]["complete"]:
-            node = self.evaluator.exact_node(file, start, end)
-            requirement = TextRequirement(file, node, required_unit)
-            response["facts"]["text_units"] = with_requirement(
-                response["facts"]["text_units"], file, node, requirement)
-        return response
+        from .units_of_text import measure
+        return measure(self, file, start, end, required_unit)
 
     def at_position(self, file: str, line: int, column: int, *, facts=DEFAULT_FACTS, unit=False) -> dict:
         names = select_facts(facts)

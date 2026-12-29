@@ -6,12 +6,13 @@ Unsupported overloads deliberately occupy their name in the index.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from os.path import basename, dirname, normpath
+from os.path import basename
 from unicodedata import normalize
 
 from tree_sitter import Node
 
 from .model import children, text
+from .go_scope import directory as go_directory, package_of
 from .snapshot import Paths
 
 
@@ -236,9 +237,11 @@ class Links:
                     self.blocked.add(f)
                 self.nodes[f] = parsed or []
         self.items = {f: _declarations(f, languages[f], nodes) for f, nodes in self.nodes.items()}
-        self.packages = {f: next((text(_only(n)) for n in nodes
-                                  if n.type == "package_clause" and _only(n)), None)
-                         for f, nodes in self.nodes.items() if languages[f] == "go"}
+        self.packages = {f: package_of(nodes) for f, nodes in self.nodes.items() if languages[f] == "go"}
+        self.go_files = {}
+        for file, language in languages.items():
+            if language == "go":
+                self.go_files.setdefault(go_directory(file), []).append(file)
         self.scopes = {}
         self.headers = {}
         self.rust_children = set()
@@ -254,13 +257,11 @@ class Links:
 
     def _go(self, file):
         package = self.packages.get(file)
-        key = dirname(normpath(file)), package
+        key = go_directory(file), package
         if key not in self.scopes:
             result = {}
-            for sibling in self.paths.siblings(file):
-                if self.languages[sibling] != "go":
-                    continue
-                if sibling not in self.nodes or not package:
+            for sibling in self.go_files.get(key[0], ()):
+                if sibling not in self.nodes or not package or not self.packages[sibling]:
                     result = {}
                     break
                 if self.packages[sibling] == package:

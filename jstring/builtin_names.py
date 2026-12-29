@@ -1,12 +1,12 @@
 """Prove a small set of builtin names without importing anything from a target."""
 from __future__ import annotations
 
-from os.path import dirname, normpath
 from unicodedata import normalize
 
 from tree_sitter import Node
 
 from .engine import Evaluator
+from .go_scope import directory as go_directory, package_of
 from .model import children
 from .symbols import Owner
 
@@ -85,12 +85,12 @@ class BuiltinNames:
             return set()
         bad_dirs, blocked, packages = set(), set(), {}
         for file, root in roots.items():
-            directory = dirname(normpath(file))
-            package = next((c for c in root.named_children if c.type == "package_clause"), None) if root else None
-            if not package or package.named_child_count != 1 or package.end_byte - package.start_byte > 256:
+            directory = go_directory(file)
+            package = package_of(children(root)) if root else None
+            if not package:
                 bad_dirs.add(directory)
                 continue
-            key = directory, package.named_child(0).text
+            key = directory, package
             self._blocked[root] = _shadows(root, False)
             if root in self._blocked[root]:
                 blocked.add(key)

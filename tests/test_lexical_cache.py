@@ -65,3 +65,16 @@ class LexicalCacheTests(TestCase):
             self.assertEqual(request("unicode-scalars")["comparison"]["status"], "same-unit")
             self.assertFalse(request("invalid")["complete"])
             self.assertIsNone(_at(view, expr, "text_units", file)["comparison"])
+
+    def test_encoding_validation_is_once_per_source_snapshot(self):
+        file = "captions.py"
+        samples = ['"map"', '"pane"', '"🎈"']
+        source = "# " + "a"*320000 + "\n" + "\n".join(samples)
+        view = Inspector({file: source})
+        with patch.object(units_of_text, "_header", wraps=units_of_text._header) as read:
+            for sample in samples:
+                self.assertTrue(_at(view, sample, "text_units", file)["complete"])
+            self.assertEqual(read.call_count, 1)
+            new = view.updated({file: "# coding: latin-1\n"+source})
+            self.assertFalse(_at(new, samples[0], "text_units", file)["complete"])
+            self.assertEqual(read.call_count, 2)

@@ -175,13 +175,38 @@ def _comparison(file, node, native, counts, requirement):
     return dict(unit=desired, count=counts[desired], sameUnit=same_unit, sameCount=same_count, status=status)
 
 
-def with_requirement(fact, file, node, requirement):
-    """Attach a validated requirement to a detached, already measured site."""
+def measure(view, file, start, end, required_unit):
+    """Take the observation and its exact anchor from one immutable snapshot."""
+    result = view.at(file, start, end, facts="text_units")
+    fact = result["facts"]["text_units"]
+    if not fact["complete"]:
+        return result
+    node = view.evaluator.exact_node(file, start, end)
+    requirement = TextRequirement(file, node, required_unit)
     try:
-        comparison = _comparison(file, node, fact["unit"], fact["counts"], requirement)
-        return dict(fact, comparison=comparison)
+        fact["comparison"] = _comparison(file, node, fact["unit"], fact["counts"], requirement)
     except Unresolved as exc:
-        return _unknown(str(exc))
+        result["facts"]["text_units"] = _unknown(str(exc))
+    return result
+
+
+def _header(root):
+    for line in root.text.split(b"\n", 2)[:2]:
+        cookie = b"coding" in line and _CODING.match(line)
+        if cookie and cookie[1].lower() not in {b"utf-8", b"utf8"}:
+            return False
+    return True
+
+
+def _encoding(flow, root):
+    checked = flow.text_encodings
+    if root not in checked:
+        checked[root] = _header(root)
+        if len(checked) > 16:
+            checked.popitem(last=False)
+    else:
+        checked.move_to_end(root)
+    return checked[root]
 
 
 def describe(flow, file: str, node: Node, unit, *, requirement: TextRequirement | None = None) -> dict:
@@ -202,10 +227,7 @@ def describe(flow, file: str, node: Node, unit, *, requirement: TextRequirement 
                  and node.end_byte - node.start_byte <= 4096 and node.descendant_count <= 128,
                  "text inspection limit exceeded")
         if lang == "python":
-            for line in root.text.split(b"\n", 2)[:2]:
-                cookie = _CODING.match(line)
-                _require(not cookie or cookie[1].lower() in {b"utf-8", b"utf8"},
-                         "unsupported Python source encoding")
+            _require(_encoding(flow, root), "unsupported Python source encoding")
         operand, operation, basis, native = _operation(flow, file, root, node, unit)
         text = _text(flow, file, operand, lang)
         # Strict encoders reject surrogate code points. Explicit endianness

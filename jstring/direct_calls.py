@@ -420,21 +420,23 @@ class _Native:
     """Only unqualified functions at file scope, or in one supplied Go package."""
 
     def __init__(self, roots, langs, lang):
-        from os.path import dirname, normpath
+        from .go_scope import directory as go_directory, package_of
         from .native_links import _c_unit
 
         self.lang = lang
         self.tables = {}
         self.imports = {}
         packages = {}
-        bad_dirs = {dirname(normpath(f)) for f in langs if f not in roots} if lang == "go" else set()
+        bad_dirs = {go_directory(f) for f in langs if f not in roots} if lang == "go" else set()
         for file, root in roots.items():
             nodes = children(root)
             if lang == "go":
-                directory = dirname(normpath(file))
-                if directory in bad_dirs or not nodes or nodes[0].type != "package_clause":
+                directory = go_directory(file)
+                package = package_of(nodes)
+                if directory in bad_dirs or not package:
+                    bad_dirs.add(directory)
                     continue
-                key = (directory, nodes[0].text.split()[-1])
+                key = (directory, package)
                 table = packages.setdefault(key, {})
                 # Dot imports can introduce unqualified functions.
                 self.imports[file] = _go_imports(nodes)
@@ -453,9 +455,15 @@ class _Native:
                     continue
             for n in nodes:
                 if lang == "go" and n.type in {"type_declaration", "const_declaration", "var_declaration"}:
-                    for spec in children(n):
+                    declarations = children(n)
+                    while declarations:
+                        spec = declarations.pop()
+                        if spec.type == "var_spec_list":
+                            declarations.extend(children(spec))
+                            continue
                         for ident in spec.children_by_field_name("name"):
-                            table[_name(ident, lang)] = None
+                            if ident.is_named and not ident.is_extra:
+                                table[_name(ident, lang)] = None
                 if n.type not in {"function_declaration", "function_item", "function_definition"}:
                     continue
                 ident = _c_function(n) if lang in _C else n.child_by_field_name("name")
@@ -466,6 +474,8 @@ class _Native:
                         # introduces an ordinary package-level callable name.
                         continue
                     table[key] = None if key in table else (file, n)
+        if bad_dirs:
+            self.tables = {f: table for f, table in self.tables.items() if go_directory(f) not in bad_dirs}
 
     def lookup(self, file, fn):
         _require(fn.type == "identifier" and fn.text not in self.imports.get(file, ()),
