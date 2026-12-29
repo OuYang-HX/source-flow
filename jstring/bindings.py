@@ -304,6 +304,10 @@ class Bindings:
         symbol = self._refs.get(identifier)
         return symbol.declaration if symbol else None
 
+    def external_writes(self):
+        """Identifier stores in this body without a declaration in this unit."""
+        return tuple(node for node in self._writes if node not in self._refs)
+
     def locals_in_order(self) -> tuple[tuple[Node, str, Node, int], ...]:
         """Declaration, display name, lexical scope and start of visibility."""
         return tuple((s.declaration, s.name, s.scope, s.visible) for s in self._symbols.values())

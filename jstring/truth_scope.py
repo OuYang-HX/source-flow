@@ -76,12 +76,33 @@ class Lexical:
         self.unit, self.owner, self.lang = unit, unit.node, unit.lang
         self.plans = {}
         self.outer = {}
+        self.ecma_effects = {}
         self.python_scope = None
         self.remaining = 16384
 
     def _charge(self, amount):
         self.remaining -= amount
         expect(self.remaining >= 0, "binding work limit exceeded")
+
+    def _ecma_effects(self, model, key):
+        """Do not correlate an entry value across an unmodeled name store.
+
+        Ordinary non-strict functions can share storage between parameters
+        and the arguments object. Neither strictness nor escapes of that
+        object can be inferred from a single later reference.
+        """
+        if model.unit not in self.ecma_effects:
+            self._charge(model.body.descendant_count)
+            writes = frozenset(_name(n) for n in model.external_writes())
+            pending = [model.body]
+            while pending:
+                node = pending.pop()
+                if node.type in {"identifier", "shorthand_property_identifier"}:
+                    expect(_name(node) != "arguments", "possible mapped arguments object")
+                elif node.type not in {"comment", "string", "type_annotation"}:
+                    pending.extend(node.named_children)
+            self.ecma_effects[model.unit] = writes
+        expect(key not in self.ecma_effects[model.unit], "possible write to captured or free name")
 
     def _outside(self, point, key):
         owner = self.owner
@@ -102,6 +123,8 @@ class Lexical:
                 expect(owner.descendant_count <= 4096, "enclosing binding size limit exceeded")
                 self.outer[owner] = Bindings(owner, self.lang, max_nodes=4096)
             model = self.outer[owner]
+            if self.lang != "python":
+                self._ecma_effects(model, key)
             if not model.issues <= {"nested declaration omitted"}:
                 raise NeedsStore("uncertain enclosing bindings")
             self._charge(len(model.locals_in_order()) + 1)
@@ -219,6 +242,8 @@ class Lexical:
         expect(len(self.plans) < 64 and self.owner.descendant_count <= 4096 and not self.owner.has_error,
                "binding context limit exceeded")
         key = _name(node)
+        if self.lang != "python":
+            self._ecma_effects(self.unit.bindings, key)
         # A Python default executes while creating the function. Looking it
         # up in the callee frame could accidentally resolve its own parameter.
         params = self.owner.child_by_field_name("parameters")

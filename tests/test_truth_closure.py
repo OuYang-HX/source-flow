@@ -34,6 +34,15 @@ class ClosureTests(TestCase):
         self.probe("ts", "function f(){ const g=(a,b=@a@)=>b;return g;}")
         self.probe("js", "function f(){ const g=(a,b=@a && false@)=>b;return g;}", False)
 
+    def test_entry_storage_cannot_survive_unmodeled_assignments(self):
+        for ext in ("js", "ts", "tsx"):
+            self.probe(ext, "function f(x){return ()=>{const z=x; x=!x;return @z||!x@;};}")
+            self.probe(ext, "function f(x){return function g(){let z=x;x=!x;return @z||!x@;};}")
+            self.probe(ext, "function f(x){const z=x;arguments[0]=!x;return @z||!x@;}")
+            self.probe(ext, "function f(x){x=0;arguments[0]=1;return @x@;}")
+            self.probe(ext, "function f(x){let args=arguments;const z=x;args[0]=!x;return @z||!x@;}")
+            self.probe(ext, "function f(x){const y=x;return @y||!x@;}", True)
+
     def test_capture_requires_unique_escape(self):
         self.probe("js", "function f(){let n=1;const g=()=>@n@;g();n=0;return g;}")
         self.probe("js", "function f(){let n=1;const g=()=>@n@;copy(g);n=0;return g;}")
