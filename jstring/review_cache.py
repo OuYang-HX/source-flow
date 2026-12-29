@@ -61,7 +61,11 @@ def _snapshot(ev, sources, options):
     # Length framing keeps boundaries unambiguous even for unusual paths.
     key = sha256(json.dumps([_SCHEMA, __version__, _version("tree-sitter"),
                              parsers, options]).encode())
+    if "c" in languages:
+        key.update(b"c-enumerator-bindings-v2")
     for file, data in sources.items():
+        if ev.language_of(file) == "java" and b"\r" in data and data.count(b"\r") != data.count(b"\r\n"):
+            key.update(b"java-line-terminators-v2")
         key.update(json.dumps([file, ev.language_of(file), len(data)]).encode())
         key.update(data)
     return key.hexdigest()

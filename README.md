@@ -12,7 +12,7 @@
 
 用 `source-flow inspect` 查询一个位置，用 `source-flow review --units` 比较两版函数。用 `--facts` 选择一项或用逗号分隔多项。详见[接口、分析边界和基准](evaluation/analysis.md)。
 
-| 事实 | 可以问什么 | 0.12.0 支持范围 |
+| 事实 | 可以问什么 | 支持范围 |
 |---|---|---|
 | `syntax` | 这段代码是什么结构？ | 语法节点、父节点和所属函数。SQL 另给出投影、关系、连接、分组、排序与子查询 |
 | `symbols` | 这个局部名称在哪里声明、读取或改写？ | 形参、局部变量、词法范围、遮蔽和部分确定的初值 |
@@ -27,6 +27,7 @@
 | `reaching` | 一次读取可能来自哪些赋值？一次写入还会影响哪些读取？ | 到达定义、双向的定义使用关系、可能未赋值的路径 |
 | `state` | 在这一行，表达式有哪些可能的值？ | 按需传播标量、字段、固定下标和部分库操作，按实际参数应用直接调用及写回 |
 | `constraints` | 当前路径上整数的范围和空值情况怎样？ | 单侧和双侧整数区间、空值、提前返回后的条件收窄、循环扩大 |
+| `reachability` | 条件收窄后还可能走到选中的语句块吗？ | [块级可达性](evaluation/dataflow.md#条件收窄后的可达性)、被排除的分支、求值记录及其来源。SQL 无过程式控制流图 |
 | `dominance` | 哪些分支控制这一行？清理代码如何影响退出？ | 支配、后支配、控制依赖、多路分支与结构化异常处理 |
 | `types` | 能从源码确认哪些类型？ | 声明和有限表达式类型、Java 精确重载与部分封闭实例调用 |
 
@@ -343,9 +344,11 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-在 [NIST Juliet Java 全量评测](evaluation/cwe/full.md)中，112 类、28,881 个用例均参与运行。6 类有专属判定的教学场景中，带保护条件的 ast-grep 规则先选出 47,669 个场景。接入 Source Flow 和保守送审策略后，送审 42,497 个，反例误报从 34,077 降到 28,905（减少 15.18%）。13,592 个正例均仍送审，其中 4,740 个命中官方标注行。另有覆盖 112 类的模拟单方法 PR，对照按变化文件送审全部方法的基线，少送审 56.84%，所有改动目标均保留。两种实验的分母不同。
+[跨语言目录与对照实验](evaluation/cwe/catalog.md)按 11 种语法列出 957 个现行 CWE 的评估范围。85 个编号有课堂样例，涉及 672 个编号与语言组合，其中 6 个 Java 编号有固定的送审评分。可以用 `python -m evaluation.cwe.example 484 C++` 查看一对示例和对应规则。目录中 `open` 表示还没有相应证据。
 
-[全量规则覆盖与计分](evaluation/cwe/results/coverage.csv) · [模拟 PR 明细](evaluation/cwe/results/pr.csv) · [两类方法内基线](evaluation/cwe/README.md)
+[NIST Juliet Java 1.3](evaluation/cwe/catalog.md#固定规则下的引擎对照) 的 112 类、28,881 例均参与运行。对其中 6 类，带条件的 ast-grep 基线送审 47,669 个场景，接入 Source Flow 和保守策略后送审 42,385 个。入队反例从 34,077 个减至 28,793 个，减少 15.51%。固定全部规则，只比较是否读取同类常量字段时，少送审 124 个反例，另有 12 个回到队列，净减少 112 个。13,592 个原本命中的正例场景都保留，命中官方标注行的仍有 4,740 个。单独的模拟 PR 实验减少 56.84% 的方法复核，所有编辑目标均保留。结果限于合成样例。
+
+[语言矩阵](evaluation/cwe/results/catalog/matrix.csv) · [逐类结果](evaluation/cwe/results/catalog/java-coverage.csv) · [按方法比较](evaluation/cwe/results/catalog/primitive-fields.csv) · [模拟 PR](evaluation/cwe/results/pr.csv) · [历史基线](evaluation/cwe/full.md)
 
 最新的函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

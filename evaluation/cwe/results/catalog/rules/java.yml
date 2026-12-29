@@ -1,0 +1,1121 @@
+id: edu-java-491-nonfinal-clone
+language: Java
+severity: info
+message: A non-final class listing Cloneable declares a public non-final clone() that directly returns super.clone().
+rule:
+  kind: method_declaration
+  all:
+    - has:
+        kind: modifiers
+        has: {regex: '^public$'}
+        not:
+          has: {regex: '^(final|static)$'}
+    - has: {field: name, regex: '^clone$'}
+    - has: {field: parameters, regex: '^\(\s*\)$'}
+    - has:
+        field: body
+        kind: block
+        has:
+          kind: return_statement
+          has: {pattern: super.clone()}
+    - inside:
+        kind: class_body
+        inside:
+          field: body
+          kind: class_declaration
+          has:
+            field: interfaces
+            kind: super_interfaces
+            has:
+              kind: type_list
+              has: {kind: type_identifier, regex: '^Cloneable$'}
+          not:
+            has:
+              kind: modifiers
+              has: {regex: '^final$'}
+---
+id: edu-java-500-public-static-field
+language: Java
+severity: info
+message: A class field explicitly declares public and static without final.
+rule:
+  kind: field_declaration
+  inside: {kind: class_body}
+  has:
+    kind: modifiers
+    all:
+      - has: {regex: '^public$'}
+      - has: {regex: '^static$'}
+      - not:
+          has: {regex: '^final$'}
+---
+id: edu-java-1052-repeated-fraction
+language: Java
+severity: info
+message: The classroom rule flags two local doubles initialized to the same decimal fraction between zero and one in one declaration.
+rule:
+  kind: local_variable_declaration
+  pattern: double $A = $RATE, $B = $RATE;
+constraints:
+  RATE:
+    kind: decimal_floating_point_literal
+    regex: '^0\.[0-9]*[1-9][0-9]*[dD]?$'
+---
+id: edu-java-1078-mixed-if-braces
+language: Java
+severity: info
+message: The classroom rule requires braces on both branches when an unbraced return is paired with an else block.
+rule:
+  kind: if_statement
+  all:
+    - has: {field: consequence, kind: return_statement}
+    - has: {field: alternative, kind: block}
+---
+id: edu-java-1080-long-top-level-class
+language: Java
+severity: info
+message: A top-level class without comments or text blocks starts with 13 nonblank lines, exceeding the classroom file limit of 12 lines.
+rule:
+  kind: class_declaration
+  inside: {kind: program}
+  regex: '^(?:[ \t]*[^ \t\r\n][^\r\n]*\r?\n){12}[ \t]*[^ \t\r\n]'
+  not:
+    has:
+      stopBy: end
+      any:
+        - kind: line_comment
+        - kind: block_comment
+        - kind: string_literal
+          regex: '^"""'
+---
+id: edu-java-1085-commented-assignments
+language: Java
+severity: info
+message: The classroom rule flags a direct method-body block comment consisting of at least three apparent integer assignments.
+rule:
+  kind: block_comment
+  regex: '^/\*(?:\s*[A-Za-z_][A-Za-z_0-9]*\s*=\s*(?:0|[1-9][0-9]*)\s*;){3,}\s*\*/$'
+  inside:
+    kind: block
+    inside: {field: body, kind: method_declaration}
+---
+id: edu-java-1113-line-comment-spacing
+language: Java
+severity: info
+message: The classroom rule requires a space between // and an initial ASCII letter in a method-body line comment.
+rule:
+  kind: line_comment
+  regex: '^//[A-Za-z]'
+  inside:
+    kind: block
+    inside: {field: body, kind: method_declaration}
+---
+id: edu-java-1114-if-spacing
+language: Java
+severity: info
+message: The classroom rule requires whitespace between if and the opening parenthesis of its condition.
+rule:
+  kind: if_statement
+  regex: '^if\('
+---
+id: edu-java-1115-class-prologue
+language: Java
+severity: info
+message: The classroom rule requires a Javadoc header starting with /** and whitespace immediately before a public top-level class.
+rule:
+  kind: class_declaration
+  inside: {kind: program}
+  has:
+    kind: modifiers
+    has: {regex: '^public$'}
+  not:
+    follows:
+      kind: block_comment
+      regex: '^/\*\*\s'
+---
+id: edu-java-546-open-comment
+language: Java
+severity: info
+message: A method-body line comment starts with a TODO or FIXME marker and some text.
+rule:
+  kind: line_comment
+  regex: '^//[ \t]*(?:FIXME|TODO)\b[ \t:.-]*[A-Za-z0-9_]'
+  inside:
+    kind: block
+    inside: {field: body, kind: method_declaration}
+---
+id: edu-java-1043-many-reference-fields
+language: Java
+severity: info
+message: A class declares at least six separate instance fields with simple reference types.
+rule:
+  kind: class_body
+  inside: {kind: class_declaration}
+  has:
+    kind: field_declaration
+    nthChild:
+      position: 6
+      ofRule:
+        kind: field_declaration
+        has: {field: type, kind: type_identifier}
+        not:
+          has:
+            kind: modifiers
+            has: {regex: '^static$'}
+---
+id: edu-java-1117-undocumented-method
+language: Java
+severity: info
+message: A public int method with a parameter has no immediately preceding Javadoc block.
+rule:
+  kind: method_declaration
+  all:
+    - has:
+        kind: modifiers
+        has: {regex: '^public$'}
+    - has: {field: type, regex: '^int$'}
+    - has:
+        field: parameters
+        has: {kind: formal_parameter}
+    - not:
+        follows:
+          kind: block_comment
+          regex: '^/\*\*\s'
+---
+id: edu-java-1121-direct-decisions
+language: Java
+severity: info
+message: Four direct if statements give a classroom cyclomatic complexity lower bound of five.
+rule:
+  kind: method_declaration
+  has:
+    field: body
+    kind: block
+    has:
+      kind: if_statement
+      nthChild:
+        position: 4
+        ofRule: {kind: if_statement}
+---
+id: edu-java-1122-addition-volume
+language: Java
+severity: info
+message: A returned chain of ten additions gives a classroom Halstead volume lower bound of 21.
+rule:
+  kind: binary_expression
+  pattern: $A + $B + $C + $D + $E + $F + $G + $H + $I + $J + $K
+  inside: {kind: return_statement}
+---
+id: edu-java-486-class-name-equality
+language: Java
+severity: info
+message: An equals call compares two getClass().getName() results.
+rule:
+  pattern: $LEFT.getClass().getName().equals($RIGHT.getClass().getName())
+---
+id: edu-java-568-finalize-without-super
+language: Java
+severity: info
+message: A void finalize() body contains no super.finalize() call.
+rule:
+  kind: method_declaration
+  all:
+    - has: {field: type, kind: void_type}
+    - has: {field: name, regex: '^finalize$'}
+    - has: {field: parameters, regex: '^\(\s*\)$'}
+    - has:
+        field: body
+        kind: block
+        not:
+          has:
+            pattern: super.finalize()
+            stopBy: end
+---
+id: edu-java-572-thread-run
+language: Java
+severity: info
+message: A run() call directly follows a new Thread expression.
+rule:
+  pattern: new Thread($$$ARGS).run()
+---
+id: edu-java-580-clone-new-instance
+language: Java
+severity: info
+message: A clone() body directly returns a new instance and contains no super.clone() call.
+rule:
+  kind: method_declaration
+  all:
+    - has: {field: name, regex: '^clone$'}
+    - has: {field: parameters, regex: '^\(\s*\)$'}
+    - has:
+        field: body
+        kind: block
+        has:
+          kind: return_statement
+          has: {kind: object_creation_expression}
+        not:
+          has:
+            pattern: super.clone()
+            stopBy: end
+---
+id: edu-java-581-equals-without-hashcode
+language: Java
+severity: info
+message: A class declares boolean equals(Object) without a sibling int hashCode() declaration.
+rule:
+  kind: method_declaration
+  all:
+    - has: {field: type, regex: '^boolean$'}
+    - has: {field: name, regex: '^equals$'}
+    - has:
+        field: parameters
+        pattern:
+          context: boolean equals(Object $OTHER) {}
+          selector: formal_parameters
+    - inside:
+        kind: class_body
+        not:
+          has:
+            kind: method_declaration
+            all:
+              - has: {field: type, regex: '^int$'}
+              - has: {field: name, regex: '^hashCode$'}
+              - has: {field: parameters, regex: '^\(\s*\)$'}
+---
+id: edu-java-582-public-static-final-array
+language: Java
+severity: info
+message: An array field has public, static and final modifiers.
+rule:
+  kind: field_declaration
+  all:
+    - has: {field: type, kind: array_type}
+    - has:
+        kind: modifiers
+        all:
+          - has: {regex: '^public$'}
+          - has: {regex: '^static$'}
+          - has: {regex: '^final$'}
+---
+id: edu-java-583-public-finalize
+language: Java
+severity: info
+message: A void finalize() declaration has a public modifier.
+rule:
+  kind: method_declaration
+  all:
+    - has:
+        kind: modifiers
+        has: {regex: '^public$'}
+    - has: {field: type, kind: void_type}
+    - has: {field: name, regex: '^finalize$'}
+    - has: {field: parameters, regex: '^\(\s*\)$'}
+---
+id: edu-java-586-direct-finalize
+language: Java
+severity: info
+message: A non-finalizer method directly calls finalize() on this or an implicit receiver.
+rule:
+  kind: method_invocation
+  any:
+    - pattern: this.finalize()
+    - pattern: finalize()
+  inside:
+    kind: expression_statement
+    inside:
+      kind: block
+      inside:
+        field: body
+        kind: method_declaration
+        has:
+          field: name
+          kind: identifier
+          not: {regex: '^finalize$'}
+---
+id: edu-java-597-string-literal-comparison
+language: Java
+severity: info
+message: An equality or inequality operator has a string literal operand.
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: operator, regex: '^(==|!=)$'}
+    - has: {kind: string_literal}
+---
+id: edu-java-1041-duplicate-methods
+language: Java
+severity: info
+message: Adjacent int methods without parameters return the same expression.
+rule:
+  pattern: int $NAME() { return $VALUE; }
+  precedes:
+    pattern: int $OTHER() { return $VALUE; }
+---
+id: edu-java-1046-loop-string-append
+language: Java
+severity: info
+message: A loop body directly appends a string literal to an identifier with +=.
+rule:
+  pattern: $TARGET += $TEXT
+  inside:
+    kind: expression_statement
+    inside:
+      kind: block
+      inside:
+        any:
+          - kind: for_statement
+          - kind: enhanced_for_statement
+          - kind: while_statement
+          - kind: do_statement
+constraints:
+  TARGET: {kind: identifier}
+  TEXT: {kind: string_literal}
+---
+id: edu-java-1056-variadic-parameter
+language: Java
+severity: info
+message: A method declares a variadic parameter.
+rule:
+  kind: spread_parameter
+  inside:
+    kind: formal_parameters
+    inside: {kind: method_declaration}
+---
+id: edu-java-1063-static-block-instance
+language: Java
+severity: info
+message: A local variable in a static initializer is initialized with a new instance.
+rule:
+  kind: object_creation_expression
+  inside:
+    field: value
+    kind: variable_declarator
+    inside:
+      kind: local_variable_declaration
+      inside:
+        kind: block
+        inside: {kind: static_initializer}
+---
+id: edu-java-1064-eight-parameters
+language: Java
+severity: info
+message: A method declares at least eight fixed parameters.
+rule:
+  kind: formal_parameters
+  inside: {kind: method_declaration}
+  has:
+    kind: formal_parameter
+    nthChild:
+      position: 8
+      ofRule: {kind: formal_parameter}
+---
+id: edu-java-396-catch-exception
+language: Java
+severity: info
+message: A catch clause names the simple type Exception.
+rule:
+  kind: catch_clause
+  has:
+    kind: catch_formal_parameter
+    has:
+      kind: catch_type
+      regex: '^Exception$'
+---
+id: edu-java-397-throws-exception
+language: Java
+severity: info
+message: A throws clause lists the simple type Exception.
+rule:
+  kind: throws
+  has:
+    kind: type_identifier
+    regex: '^Exception$'
+---
+id: edu-java-478-switch-without-default
+language: Java
+severity: info
+message: A switch with colon-style case groups has no default label.
+rule:
+  kind: switch_expression
+  has:
+    field: body
+    kind: switch_block
+    has:
+      kind: switch_block_statement_group
+    not:
+      has:
+        kind: switch_block_statement_group
+        has:
+          kind: switch_label
+          has:
+            regex: '^default$'
+---
+id: edu-java-481-if-assignment
+language: Java
+severity: info
+message: An if condition is a simple assignment between two identifiers.
+rule:
+  kind: assignment_expression
+  all:
+    - has:
+        field: left
+        kind: identifier
+    - has:
+        field: operator
+        regex: '^=$'
+    - has:
+        field: right
+        kind: identifier
+  inside:
+    kind: parenthesized_expression
+    inside:
+      field: condition
+      kind: if_statement
+---
+id: edu-java-561-constant-ternary
+language: Java
+severity: info
+message: A ternary expression has a literal true condition and an unselected alternative.
+rule:
+  kind: ternary_expression
+  has:
+    field: condition
+    kind: 'true'
+---
+id: edu-java-570-if-false
+language: Java
+severity: info
+message: An if condition consists of the literal false.
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    kind: parenthesized_expression
+    has:
+      kind: 'false'
+---
+id: edu-java-571-if-true
+language: Java
+severity: info
+message: An if condition consists of the literal true.
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    kind: parenthesized_expression
+    has:
+      kind: 'true'
+---
+id: edu-java-584-finally-return
+language: Java
+severity: info
+message: A return statement is a direct child of a finally block.
+rule:
+  kind: return_statement
+  inside:
+    kind: block
+    inside:
+      kind: finally_clause
+---
+id: edu-java-585-empty-synchronized
+language: Java
+severity: info
+message: A synchronized statement has an empty body.
+rule:
+  kind: synchronized_statement
+  has:
+    field: body
+    kind: block
+    regex: '^\{\s*\}$'
+---
+id: edu-java-1069-empty-catch
+language: Java
+severity: info
+message: A catch clause has an empty body.
+rule:
+  kind: catch_clause
+  has:
+    field: body
+    kind: block
+    regex: '^\{\s*\}$'
+---
+id: edu-java-1071-empty-if
+language: Java
+severity: info
+message: The then branch of an if statement is an empty block.
+rule:
+  kind: if_statement
+  has:
+    field: consequence
+    kind: block
+    regex: '^\{\s*\}$'
+---
+id: edu-java-1077-floating-equality
+language: Java
+severity: info
+message: An equality comparison has a decimal floating-point literal on the right.
+rule:
+  kind: binary_expression
+  all:
+    - has:
+        field: operator
+        regex: '^==$'
+    - has:
+        field: right
+        kind: decimal_floating_point_literal
+---
+id: edu-java-1124-four-nested-ifs
+language: Java
+severity: info
+message: Four if statements are nested directly in consecutive then blocks.
+rule:
+  pattern: 'if ($A) { if ($B) { if ($C) { if ($D) { $$$BODY } } } }'
+---
+id: edu-java-1042-constructible-static-field
+language: Java
+severity: info
+message: A public concrete top-level class has a public empty no-arg constructor and a non-final static field.
+rule:
+  kind: field_declaration
+  has:
+    kind: modifiers
+    has: {regex: '^static$'}
+    not:
+      has: {regex: '^final$'}
+  inside:
+    kind: class_body
+    all:
+      - inside:
+          kind: class_declaration
+          inside: {kind: program}
+          all:
+            - has: {field: name, pattern: $NAME}
+            - has:
+                kind: modifiers
+                has: {regex: '^public$'}
+                not:
+                  has: {regex: '^abstract$'}
+      - has:
+          pattern:
+            context: class Example { public $NAME() {} }
+            selector: constructor_declaration
+---
+id: edu-java-1048-six-parameter-receivers
+language: Java
+severity: info
+message: An int method calls the same no-argument method on each of six parameters in declaration order.
+rule:
+  pattern: |
+    int $TOTAL($TYPE $A, $TYPE $B, $TYPE $C, $TYPE $D, $TYPE $E, $TYPE $F) {
+      return $A.$GET() + $B.$GET() + $C.$GET() + $D.$GET() + $E.$GET() + $F.$GET();
+    }
+constraints:
+  TYPE: {kind: type_identifier}
+---
+id: edu-java-1061-public-bounded-field
+language: Java
+severity: info
+message: A public method assigns Math.max(0, parameter) to a public writable int instance field.
+rule:
+  pattern: public void $SET(int $VALUE) { this.$FIELD = Math.max(0, $VALUE); }
+  inside:
+    kind: class_body
+    inside: {kind: class_declaration}
+    has:
+      kind: field_declaration
+      all:
+        - has: {field: type, regex: '^int$'}
+        - has:
+            kind: modifiers
+            has: {regex: '^public$'}
+            not:
+              has: {regex: '^(static|final)$'}
+        - has:
+            field: declarator
+            has: {field: name, pattern: $FIELD}
+---
+id: edu-java-1062-child-typed-field
+language: Java
+severity: info
+message: A field type names the immediately following direct subclass.
+rule:
+  kind: class_declaration
+  all:
+    - has: {field: name, pattern: $BASE}
+    - precedes:
+        pattern: class $CHILD extends $BASE { $$$ }
+    - has:
+        field: body
+        has:
+          kind: field_declaration
+          has: {field: type, kind: type_identifier, pattern: $CHILD}
+---
+id: edu-java-1074-eight-ancestors
+language: Java
+severity: info
+message: Eight consecutive extends clauses link this class to eight preceding ancestor declarations.
+rule:
+  pattern: class $_ extends $P1 { $$$ }
+  follows:
+    pattern: class $P1 extends $P2 { $$$ }
+    follows:
+      pattern: class $P2 extends $P3 { $$$ }
+      follows:
+        pattern: class $P3 extends $P4 { $$$ }
+        follows:
+          pattern: class $P4 extends $P5 { $$$ }
+          follows:
+            pattern: class $P5 extends $P6 { $$$ }
+            follows:
+              pattern: class $P6 extends $P7 { $$$ }
+              follows:
+                pattern: class $P7 extends $P8 { $$$ }
+                follows:
+                  kind: class_declaration
+                  has: {field: name, pattern: $P8}
+---
+id: edu-java-1086-eleven-subclasses
+language: Java
+severity: info
+message: At least eleven top-level classes in this file directly extend the same named class.
+rule:
+  kind: class_declaration
+  all:
+    - has: {field: name, pattern: $BASE}
+    - inside:
+        kind: program
+        has:
+          kind: class_declaration
+          nthChild:
+            position: 11
+            ofRule:
+              kind: class_declaration
+              has:
+                field: superclass
+                has: {kind: type_identifier, pattern: $BASE}
+---
+id: edu-java-1090-adjacent-field-read
+language: Java
+severity: info
+message: An int method returns a field declared in the preceding class via a parameter of that type.
+rule:
+  pattern: int $READ($TYPE $ARG) { return $ARG.$FIELD; }
+  inside:
+    kind: class_body
+    inside:
+      kind: class_declaration
+      follows:
+        kind: class_declaration
+        all:
+          - has: {field: name, pattern: $TYPE}
+          - has:
+              field: body
+              has:
+                kind: field_declaration
+                has:
+                  field: declarator
+                  has: {field: name, pattern: $FIELD}
+---
+id: edu-java-462-duplicate-string-key
+language: Java
+severity: info
+message: "Two key-value entries in a sequence repeat a string literal key."
+rule:
+  kind: method_invocation
+  pattern: 'List.of(Map.entry($KEY, $A), Map.entry($KEY, $B))'
+constraints:
+  KEY: {kind: string_literal}
+---
+id: edu-java-390-ignored-format
+language: Java
+severity: info
+message: "A conversion result is assigned, then a format error is caught without action."
+rule:
+  kind: try_statement
+  all:
+    - has:
+        field: body
+        kind: block
+        has: {pattern: '$VALUE = Integer.parseInt($TEXT);'}
+    - has:
+        kind: catch_clause
+        pattern:
+          context: 'try {} catch (NumberFormatException $PROBLEM) {}'
+          selector: catch_clause
+        has: {field: body, kind: block, regex: '^\{\s*\}$'}
+---
+id: edu-java-395-null-fallback
+language: Java
+severity: info
+message: "A method call is wrapped in a catch for NullPointerException with a literal fallback."
+rule:
+  pattern: 'try { return $X.$GET(); } catch (NullPointerException $E) { return $FALLBACK; }'
+constraints:
+  X: {kind: identifier}
+  FALLBACK: {kind: decimal_integer_literal}
+---
+id: edu-java-483-empty-if
+language: Java
+severity: info
+message: "An empty if statement directly precedes two assignments."
+rule:
+  kind: if_statement
+  has: {field: consequence, regex: '^;$'}
+  not:
+    has: {field: alternative, kind: block}
+  precedes:
+    kind: expression_statement
+    has: {kind: assignment_expression}
+    precedes:
+      kind: expression_statement
+      has: {kind: assignment_expression}
+---
+id: edu-java-484-adjacent-cases
+language: Java
+severity: info
+message: "A single assignment in a colon case directly precedes another case."
+rule:
+  kind: switch_block_statement_group
+  has:
+    kind: expression_statement
+    has: {kind: assignment_expression}
+  all:
+    - has:
+        kind: switch_label
+        has: {regex: '^case$'}
+    - not:
+        has: {nthChild: 3}
+  precedes:
+    kind: switch_block_statement_group
+    has:
+      kind: switch_label
+      has: {regex: '^case$'}
+---
+id: edu-java-563-overwritten-local
+language: Java
+severity: info
+message: "The statement immediately after an int declaration replaces its literal value."
+rule:
+  kind: local_variable_declaration
+  pattern: 'int $NAME = $A;'
+  precedes:
+    kind: expression_statement
+    pattern: '$NAME = $B;'
+constraints:
+  NAME: {kind: identifier}
+  A: {kind: decimal_integer_literal}
+  B: {kind: decimal_integer_literal}
+---
+id: edu-java-595-fresh-comparison
+language: Java
+severity: info
+message: "Reference equality compares two newly created objects of the same spelling."
+rule:
+  kind: binary_expression
+  pattern: 'new $TYPE() == new $TYPE()'
+---
+id: edu-java-607-mutable-field
+language: Java
+severity: info
+message: "A public static final reference directly initializes a StringBuilder."
+rule:
+  kind: field_declaration
+  pattern:
+    context: 'class C { public static final StringBuilder $NAME = new StringBuilder(); }'
+    selector: field_declaration
+---
+id: edu-java-783-mixed-boolean
+language: Java
+severity: info
+message: "The right operand of logical OR is an unparenthesized logical AND."
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: operator, regex: '^\|\|$'}
+    - has:
+        field: right
+        kind: binary_expression
+        has: {field: operator, regex: '^&&$'}
+---
+id: edu-java-1024-different-boxes
+language: Java
+severity: info
+message: "An Integer value calls equals on a Long value."
+rule:
+  pattern: 'Integer.valueOf($A).equals(Long.valueOf($B))'
+---
+id: edu-java-1093-nested-lists
+language: Java
+severity: info
+message: "A method parameter has four nested single-argument generic types."
+rule:
+  kind: generic_type
+  inside: {field: type, kind: formal_parameter}
+  pattern:
+    context: 'class C { $T<$U<$V<$W<$X>>>> field; }'
+    selector: generic_type
+---
+id: edu-java-1095-extra-index-increment
+language: Java
+severity: info
+message: "A for loop increments the same counter in its body and update clause."
+rule:
+  pattern: 'for (int $I = 0; $I < $LIMIT; $I++) { $I++; }'
+constraints:
+  I: {kind: identifier}
+---
+id: edu-java-1099-parameter-styles
+language: Java
+severity: info
+message: "The same parameter list mixes snake_case and lowerCamelCase."
+rule:
+  kind: formal_parameters
+  all:
+    - has:
+        kind: formal_parameter
+        has: {field: name, regex: '^[a-z]+(_[a-z]+)+$'}
+    - has:
+        kind: formal_parameter
+        has: {field: name, regex: '^[a-z]+([A-Z][a-z]+)+$'}
+---
+id: edu-java-1106-repeated-factor
+language: Java
+severity: info
+message: "Two products in an addition share the same decimal literal."
+rule:
+  pattern: '$X * $RATE + $Y * $RATE'
+constraints:
+  RATE: {kind: decimal_floating_point_literal}
+---
+id: edu-java-1126-branch-local
+language: Java
+severity: info
+message: "A local literal is read only in one branch of a short method."
+rule:
+  pattern:
+    context: 'class C { int $M(boolean $OK) { int $X = $V; if ($OK) { return $X; } return $OTHER; } }'
+    selector: method_declaration
+    strictness: cst
+constraints:
+  V: {kind: decimal_integer_literal}
+  OTHER: {kind: decimal_integer_literal}
+---
+id: edu-java-193-inclusive-count
+language: Java
+severity: info
+message: "The zero-based counting loop includes its upper bound."
+rule:
+  pattern: |
+    int $F(int $N) { int $TOTAL = 0; for (int $I = 0; $I <= $N; $I++) { $TOTAL++; } return $TOTAL; }
+---
+id: edu-java-252-discarded-absolute
+language: Java
+severity: info
+message: "The absolute value is computed as a standalone statement."
+rule:
+  pattern:
+    context: 'Math.abs($X);'
+    selector: method_invocation
+  inside: {kind: expression_statement}
+constraints:
+  X: {kind: identifier}
+---
+id: edu-java-674-halve-again
+language: Java
+severity: info
+message: "The sole return calls the same name with the parameter divided by two."
+rule:
+  pattern:
+    context: |
+      class Lesson {
+      int $F(int $N) {
+          return $F($N / 2);
+      }
+      }
+    selector: method_declaration
+    strictness: cst
+constraints:
+  N: {kind: identifier, not: {pattern: $F}}
+---
+id: edu-java-768-conditional-increment
+language: Java
+severity: info
+message: "The right operand of a short-circuit test increments a local counter."
+rule:
+  pattern:
+    context: |
+      class Lesson {
+      int $F(boolean $ON, int $LIMIT) {
+          int $I = 0;
+          if ($ON && ++$I > $LIMIT) { return $LIMIT; }
+          return $I;
+      }
+      }
+    selector: method_declaration
+    strictness: cst
+constraints:
+  I: {kind: identifier}
+---
+id: edu-java-1109-reset-counter
+language: Java
+severity: info
+message: "Two loops with distinct bound names reuse one local counter."
+rule:
+  pattern:
+    context: |
+      class Lesson {
+      int $F(int $A, int $B) {
+          int $I = 0;
+          while ($I < $A) { $I++; }
+          int $SAVED = $I;
+          $I = 0;
+          while ($I < $B) { $I++; }
+          return $SAVED - $I;
+      }
+      }
+    selector: method_declaration
+    strictness: cst
+constraints:
+  A: {kind: identifier}
+  B: {kind: identifier, not: {pattern: $A}}
+  I: {kind: identifier}
+  SAVED: {kind: identifier, not: {pattern: $I}}
+---
+id: edu-java-1107-split-step
+language: Java
+severity: info
+message: "Adjacent functions each define the same named numeric step."
+rule:
+  inside: {kind: class_body}
+  pattern:
+    context: |
+      class Lesson {
+          static int $G(int $Y) {
+              final int $K = $V;
+              return $Y - $K;
+          }
+      }
+    selector: method_declaration
+    strictness: cst
+  follows:
+    pattern:
+      context: |
+        class Lesson {
+            static int $F(int $X) {
+                final int $K = $V;
+                return $X + $K;
+            }
+        }
+      selector: method_declaration
+      strictness: cst
+constraints:
+  G: {kind: identifier, not: {pattern: $F}}
+  K: {kind: identifier}
+  V: {regex: '^[0-9]+$'}
+---
+id: edu-java-1108-shared-counters
+language: Java
+severity: info
+message: "Two functions update and sum the same three shared counters."
+rule:
+  inside: {kind: class_body}
+  pattern:
+    context: |
+      class Lesson {
+          static int $G() {
+              return $A + $B + $C;
+          }
+      }
+    selector: method_declaration
+    strictness: cst
+  follows:
+    pattern:
+      context: |
+        class Lesson {
+            static void $F() {
+                $A++;
+                $B++;
+                $C++;
+            }
+        }
+      selector: method_declaration
+      strictness: cst
+    follows:
+      pattern:
+        context: |
+          class Lesson {
+              public static int $C = 0;
+          }
+        selector: field_declaration
+        strictness: cst
+      follows:
+        pattern:
+          context: |
+            class Lesson {
+                public static int $B = 0;
+            }
+          selector: field_declaration
+          strictness: cst
+        follows:
+          pattern:
+            context: |
+              class Lesson {
+                  public static int $A = 0;
+              }
+            selector: field_declaration
+            strictness: cst
+constraints:
+  G: {kind: identifier, not: {pattern: $F}}
+  A: {kind: identifier}
+  B: {kind: identifier, not: {pattern: $A}}
+  C: {kind: identifier, not: {any: [{pattern: $A}, {pattern: $B}]}}
+---
+id: edu-java-1111-empty-output
+language: Java
+severity: info
+message: "The input is documented but the output field is empty."
+rule:
+  kind: line_comment
+  regex: '^//[ \t]+Input:[ \t]+\S[^:\r\n]*[ \t]+Output:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        class Lesson {
+        int $F(int $N) {
+            return $N * $RATE;
+        }
+        }
+      selector: method_declaration
+      strictness: cst
+constraints:
+  RATE: {regex: '^[1-9][0-9]{0,2}$'}
+---
+id: edu-java-1118-empty-handling
+language: Java
+severity: info
+message: "A negative input is labeled as an error but the handling field is empty."
+rule:
+  kind: line_comment
+  regex: '^//[ \t]+Error:[ \t]+negative[ \t]+\S[^:\r\n]*[ \t]+Handling:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        class Lesson {
+        int $F(int $N) {
+            if ($N < 0) { return -1; }
+            return $N;
+        }
+        }
+      selector: method_declaration
+      strictness: cst
+---
+id: edu-java-1116-claims-zero
+language: Java
+severity: info
+message: "The inline comment says zero beside a positive integer literal."
+rule:
+  kind: line_comment
+  follows: {kind: return_statement}
+  inside:
+    kind: block
+    regex: '^\s*(?:\{\s*)?return[ \t]+[1-9][0-9]{0,2};[ \t]+//[ \t]+Returns[ \t]+0\.[ \t]*\s*\}?$'

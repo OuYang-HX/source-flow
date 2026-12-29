@@ -1,0 +1,202 @@
+id: edu-java-486-class-name-equality
+language: Java
+severity: info
+message: An equals call compares two getClass().getName() results.
+rule:
+  pattern: $LEFT.getClass().getName().equals($RIGHT.getClass().getName())
+---
+id: edu-java-568-finalize-without-super
+language: Java
+severity: info
+message: A void finalize() body contains no super.finalize() call.
+rule:
+  kind: method_declaration
+  all:
+    - has: {field: type, kind: void_type}
+    - has: {field: name, regex: '^finalize$'}
+    - has: {field: parameters, regex: '^\(\s*\)$'}
+    - has:
+        field: body
+        kind: block
+        not:
+          has:
+            pattern: super.finalize()
+            stopBy: end
+---
+id: edu-java-572-thread-run
+language: Java
+severity: info
+message: A run() call directly follows a new Thread expression.
+rule:
+  pattern: new Thread($$$ARGS).run()
+---
+id: edu-java-580-clone-new-instance
+language: Java
+severity: info
+message: A clone() body directly returns a new instance and contains no super.clone() call.
+rule:
+  kind: method_declaration
+  all:
+    - has: {field: name, regex: '^clone$'}
+    - has: {field: parameters, regex: '^\(\s*\)$'}
+    - has:
+        field: body
+        kind: block
+        has:
+          kind: return_statement
+          has: {kind: object_creation_expression}
+        not:
+          has:
+            pattern: super.clone()
+            stopBy: end
+---
+id: edu-java-581-equals-without-hashcode
+language: Java
+severity: info
+message: A class declares boolean equals(Object) without a sibling int hashCode() declaration.
+rule:
+  kind: method_declaration
+  all:
+    - has: {field: type, regex: '^boolean$'}
+    - has: {field: name, regex: '^equals$'}
+    - has:
+        field: parameters
+        pattern:
+          context: boolean equals(Object $OTHER) {}
+          selector: formal_parameters
+    - inside:
+        kind: class_body
+        not:
+          has:
+            kind: method_declaration
+            all:
+              - has: {field: type, regex: '^int$'}
+              - has: {field: name, regex: '^hashCode$'}
+              - has: {field: parameters, regex: '^\(\s*\)$'}
+---
+id: edu-java-582-public-static-final-array
+language: Java
+severity: info
+message: An array field has public, static and final modifiers.
+rule:
+  kind: field_declaration
+  all:
+    - has: {field: type, kind: array_type}
+    - has:
+        kind: modifiers
+        all:
+          - has: {regex: '^public$'}
+          - has: {regex: '^static$'}
+          - has: {regex: '^final$'}
+---
+id: edu-java-583-public-finalize
+language: Java
+severity: info
+message: A void finalize() declaration has a public modifier.
+rule:
+  kind: method_declaration
+  all:
+    - has:
+        kind: modifiers
+        has: {regex: '^public$'}
+    - has: {field: type, kind: void_type}
+    - has: {field: name, regex: '^finalize$'}
+    - has: {field: parameters, regex: '^\(\s*\)$'}
+---
+id: edu-java-586-direct-finalize
+language: Java
+severity: info
+message: A non-finalizer method directly calls finalize() on this or an implicit receiver.
+rule:
+  kind: method_invocation
+  any:
+    - pattern: this.finalize()
+    - pattern: finalize()
+  inside:
+    kind: expression_statement
+    inside:
+      kind: block
+      inside:
+        field: body
+        kind: method_declaration
+        has:
+          field: name
+          kind: identifier
+          not: {regex: '^finalize$'}
+---
+id: edu-java-597-string-literal-comparison
+language: Java
+severity: info
+message: An equality or inequality operator has a string literal operand.
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: operator, regex: '^(==|!=)$'}
+    - has: {kind: string_literal}
+---
+id: edu-java-1041-duplicate-methods
+language: Java
+severity: info
+message: Adjacent int methods without parameters return the same expression.
+rule:
+  pattern: int $NAME() { return $VALUE; }
+  precedes:
+    pattern: int $OTHER() { return $VALUE; }
+---
+id: edu-java-1046-loop-string-append
+language: Java
+severity: info
+message: A loop body directly appends a string literal to an identifier with +=.
+rule:
+  pattern: $TARGET += $TEXT
+  inside:
+    kind: expression_statement
+    inside:
+      kind: block
+      inside:
+        any:
+          - kind: for_statement
+          - kind: enhanced_for_statement
+          - kind: while_statement
+          - kind: do_statement
+constraints:
+  TARGET: {kind: identifier}
+  TEXT: {kind: string_literal}
+---
+id: edu-java-1056-variadic-parameter
+language: Java
+severity: info
+message: A method declares a variadic parameter.
+rule:
+  kind: spread_parameter
+  inside:
+    kind: formal_parameters
+    inside: {kind: method_declaration}
+---
+id: edu-java-1063-static-block-instance
+language: Java
+severity: info
+message: A local variable in a static initializer is initialized with a new instance.
+rule:
+  kind: object_creation_expression
+  inside:
+    field: value
+    kind: variable_declarator
+    inside:
+      kind: local_variable_declaration
+      inside:
+        kind: block
+        inside: {kind: static_initializer}
+---
+id: edu-java-1064-eight-parameters
+language: Java
+severity: info
+message: A method declares at least eight fixed parameters.
+rule:
+  kind: formal_parameters
+  inside: {kind: method_declaration}
+  has:
+    kind: formal_parameter
+    nthChild:
+      position: 8
+      ofRule: {kind: formal_parameter}

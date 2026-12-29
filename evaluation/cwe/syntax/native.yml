@@ -1,0 +1,218 @@
+id: edu-c-482-unused-comparison
+language: C
+severity: info
+message: An equality comparison between two identifiers is a standalone statement.
+rule:
+  kind: expression_statement
+  has:
+    kind: binary_expression
+    all:
+      - has: {field: left, kind: identifier}
+      - has: {field: operator, regex: '^==$'}
+      - has: {field: right, kind: identifier}
+---
+id: edu-c-483-empty-if-before-statements
+language: C
+severity: info
+message: An if with a bare semicolon and no else is followed by two expression statements.
+rule:
+  kind: if_statement
+  has: {field: consequence, kind: expression_statement, regex: '^;$'}
+  not:
+    has: {field: alternative, kind: else_clause}
+  precedes:
+    kind: expression_statement
+    precedes: {kind: expression_statement}
+---
+id: edu-c-484-adjacent-cases
+language: C
+severity: info
+message: A case with only an assignment directly precedes another case with an expression statement.
+rule:
+  pattern:
+    context: 'switch (n) { case $FIRST: $NAME = $VALUE; }'
+    selector: case_statement
+    strictness: cst
+  inside:
+    kind: compound_statement
+    inside: {field: body, kind: switch_statement}
+  precedes:
+    kind: case_statement
+    all:
+      - has: {field: value, kind: number_literal}
+      - has: {kind: expression_statement}
+constraints:
+  FIRST: {kind: number_literal}
+  NAME: {kind: identifier}
+  VALUE: {kind: number_literal}
+---
+id: edu-c-783-bitwise-and-equality
+language: C
+severity: info
+message: The right operand of bitwise AND is an unparenthesized equality comparison.
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: operator, regex: '^&$'}
+    - has:
+        field: right
+        kind: binary_expression
+        has: {field: operator, regex: '^==$'}
+---
+id: edu-c-1056-variadic-parameter
+language: C
+severity: info
+message: A function definition has a variadic parameter.
+rule:
+  kind: variadic_parameter
+  inside:
+    kind: parameter_list
+    inside:
+      kind: function_declarator
+      inside: {kind: function_definition}
+---
+id: edu-c-1075-direct-goto
+language: C
+severity: info
+message: A goto statement is a direct child of a function body.
+rule:
+  kind: goto_statement
+  inside:
+    kind: compound_statement
+    inside: {field: body, kind: function_definition}
+---
+id: edu-c-1095-while-decrement
+language: C
+severity: info
+message: A while loop tests an identifier against zero and subtracts one from it in the body.
+rule:
+  pattern: 'while ($COUNT > 0) { $COUNT -= 1; }'
+constraints:
+  COUNT: {kind: identifier}
+---
+id: edu-c-1119-three-guarded-gotos
+language: C
+severity: info
+message: At least three top-level if statements in a function have a goto as their then branch.
+rule:
+  kind: compound_statement
+  inside: {field: body, kind: function_definition}
+  has:
+    kind: if_statement
+    nthChild:
+      position: 3
+      ofRule:
+        kind: if_statement
+        has: {field: consequence, kind: goto_statement}
+---
+id: edu-cpp-478-switch-without-default
+language: Cpp
+severity: info
+message: A switch has at least two case labels and no default label.
+rule:
+  kind: switch_statement
+  has:
+    field: body
+    kind: compound_statement
+    has:
+      kind: case_statement
+      nthChild:
+        position: 2
+        ofRule: {kind: case_statement}
+    not:
+      has:
+        kind: case_statement
+        has: {regex: '^default$'}
+---
+id: edu-cpp-481-if-assignment
+language: Cpp
+severity: info
+message: An if condition uses a simple assignment between two identifiers as its value.
+rule:
+  kind: assignment_expression
+  all:
+    - has: {field: left, kind: identifier}
+    - has: {field: operator, regex: '^=$'}
+    - has: {field: right, kind: identifier}
+  inside:
+    field: value
+    kind: condition_clause
+    inside: {field: condition, kind: if_statement}
+---
+id: edu-cpp-1055-two-empty-bases
+language: Cpp
+severity: info
+message: A struct lists two base names matching the preceding empty struct definitions.
+rule:
+  pattern:
+    context: 'struct $TYPE : $LEFT, $RIGHT {};'
+    selector: struct_specifier
+    strictness: cst
+  follows:
+    regex: '^;$'
+    follows:
+      pattern:
+        context: 'struct $RIGHT {};'
+        selector: struct_specifier
+        strictness: cst
+      follows:
+        regex: '^;$'
+        follows:
+          pattern:
+            context: 'struct $LEFT {};'
+            selector: struct_specifier
+            strictness: cst
+---
+id: edu-cpp-1077-floating-equality
+language: Cpp
+severity: info
+message: An equality comparison has a decimal floating-point literal on the right.
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: operator, regex: '^==$'}
+    - has: {field: right, kind: number_literal, regex: '^[0-9]+\.[0-9]+[fFlL]?$'}
+---
+id: edu-cpp-1079-base-destructor
+language: Cpp
+severity: info
+message: A struct with a defaulted destructor lacking virtual is named as the next struct's base.
+rule:
+  pattern:
+    context: 'struct $BASE { ~$BASE() = default; };'
+    selector: struct_specifier
+    strictness: cst
+  precedes:
+    regex: '^;$'
+    precedes:
+      pattern:
+        context: 'struct $CHILD : $BASE {};'
+        selector: struct_specifier
+        strictness: cst
+---
+id: edu-cpp-1087-virtual-method-destructor
+language: Cpp
+severity: info
+message: A struct defines a virtual method and a defaulted destructor without the virtual keyword.
+rule:
+  pattern:
+    context: 'struct $TYPE { virtual int $METHOD() { return $VALUE; } ~$TYPE() = default; };'
+    selector: struct_specifier
+    strictness: cst
+---
+id: edu-cpp-1099-mixed-parameter-names
+language: Cpp
+severity: info
+message: A function parameter list mixes snake_case and lowerCamelCase identifiers.
+rule:
+  kind: parameter_list
+  inside:
+    kind: function_declarator
+    inside: {kind: function_definition}
+  all:
+    - has:
+        kind: parameter_declaration
+        has: {field: declarator, kind: identifier, regex: '^[a-z]+(_[a-z]+)+$'}
+    - has:
+        kind: parameter_declaration
+        has: {field: declarator, kind: identifier, regex: '^[a-z]+([A-Z][a-z]+)+$'}

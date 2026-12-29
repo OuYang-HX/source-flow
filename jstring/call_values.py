@@ -7,6 +7,7 @@ is compiled, imported, or executed. Caches are owned by one source snapshot.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import partial
 from unicodedata import normalize
 
 from tree_sitter import Node
@@ -56,7 +57,7 @@ def _name(node: Node, lang: str) -> bytes:
     return token
 
 
-def _type(lang: str, node: Node, value, *, result=False):
+def _type(lang: str, node: Node, value, *, result=False, c_bool=None):
     """Only transfer scalar values without implicit conversion."""
     if lang in {"python", "javascript"}:
         return value
@@ -87,6 +88,8 @@ def _type(lang: str, node: Node, value, *, result=False):
     if not hint or hint.end_byte - hint.start_byte > 16:
         raise _Unknown("missing scalar type")
     token = hint.text
+    if lang == "c" and token == b"_Bool" and c_bool and not c_bool("_Bool"):
+        raise _Unknown("uncertain C boolean type")
     if (token == _TYPES[lang][type(value)]
             or token == b"var" and lang == "java" and node.type == "local_variable_declaration"
             or token == b"auto" and lang == "cpp" and node.type == "declaration"):
@@ -208,7 +211,9 @@ class _Frame(_Evaluation):
     """One caller expression or function application."""
 
     def __init__(self, query: _Query, file: str, unit: Node, local=False):
-        super().__init__(query.owner.evaluator.language_of(file), {})
+        ev = query.owner.evaluator
+        lang = ev.language_of(file)
+        super().__init__(lang, {}, c_bool=partial(ev._c_bool_context, file) if lang == "c" else None)
         self.query, self.file, self.unit = query, file, unit
         self.local = local
         self.env = {}
@@ -234,7 +239,7 @@ class _Frame(_Evaluation):
             if outer is None:
                 raise _Unknown("missing local declaration")
             _declaration(outer)
-            self.initials[initial] = _type(self.lang, outer, self.visit(initial, depth + 1))
+            self.initials[initial] = _type(self.lang, outer, self.visit(initial, depth + 1), c_bool=self.c_bool)
         return self.initials[initial]
 
     def visit(self, node, depth):
@@ -260,7 +265,7 @@ class _Frame(_Evaluation):
             key = _name(name, self.lang)
             if key in self.env:
                 raise _Unknown("ambiguous parameter")
-            self.env[key] = _type(self.lang, name.parent, value)
+            self.env[key] = _type(self.lang, name.parent, value, c_bool=self.c_bool)
         body = self.unit.child_by_field_name("body")
         if self.unit.type == "arrow_function" and body.type != "statement_block":
             value = self.visit(body, 0)
@@ -268,7 +273,7 @@ class _Frame(_Evaluation):
             value = self._statement(body, 0, tail=self.lang == "rust")
         if value is None:
             raise _Unknown("no scalar return on this path")
-        return _type(self.lang, self.unit, value, result=True)
+        return _type(self.lang, self.unit, value, result=True, c_bool=self.c_bool)
 
     def _statement(self, node, depth, tail=False):
         self.query.spend()
@@ -312,7 +317,7 @@ class _Frame(_Evaluation):
         key = _name(name, self.lang)
         if key in self.env:
             raise _Unknown("reassigned local")
-        self.env[key] = _type(self.lang, node, self.visit(expr, 0))
+        self.env[key] = _type(self.lang, node, self.visit(expr, 0), c_bool=self.c_bool)
         return None
 
 

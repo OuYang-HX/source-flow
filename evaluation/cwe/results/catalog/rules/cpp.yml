@@ -1,0 +1,996 @@
+id: edu-cpp-478-switch-without-default
+language: Cpp
+severity: info
+message: A switch has at least two case labels and no default label.
+rule:
+  kind: switch_statement
+  has:
+    field: body
+    kind: compound_statement
+    has:
+      kind: case_statement
+      nthChild:
+        position: 2
+        ofRule: {kind: case_statement}
+    not:
+      has:
+        kind: case_statement
+        has: {regex: '^default$'}
+---
+id: edu-cpp-481-if-assignment
+language: Cpp
+severity: info
+message: An if condition uses a simple assignment between two identifiers as its value.
+rule:
+  kind: assignment_expression
+  all:
+    - has: {field: left, kind: identifier}
+    - has: {field: operator, regex: '^=$'}
+    - has: {field: right, kind: identifier}
+  inside:
+    field: value
+    kind: condition_clause
+    inside: {field: condition, kind: if_statement}
+---
+id: edu-cpp-1055-two-empty-bases
+language: Cpp
+severity: info
+message: A struct lists two base names matching the preceding empty struct definitions.
+rule:
+  pattern:
+    context: 'struct $TYPE : $LEFT, $RIGHT {};'
+    selector: struct_specifier
+    strictness: cst
+  follows:
+    regex: '^;$'
+    follows:
+      pattern:
+        context: 'struct $RIGHT {};'
+        selector: struct_specifier
+        strictness: cst
+      follows:
+        regex: '^;$'
+        follows:
+          pattern:
+            context: 'struct $LEFT {};'
+            selector: struct_specifier
+            strictness: cst
+---
+id: edu-cpp-1077-floating-equality
+language: Cpp
+severity: info
+message: An equality comparison has a decimal floating-point literal on the right.
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: operator, regex: '^==$'}
+    - has: {field: right, kind: number_literal, regex: '^[0-9]+\.[0-9]+[fFlL]?$'}
+---
+id: edu-cpp-1079-base-destructor
+language: Cpp
+severity: info
+message: A struct with a defaulted destructor lacking virtual is named as the next struct's base.
+rule:
+  pattern:
+    context: 'struct $BASE { ~$BASE() = default; };'
+    selector: struct_specifier
+    strictness: cst
+  precedes:
+    regex: '^;$'
+    precedes:
+      pattern:
+        context: 'struct $CHILD : $BASE {};'
+        selector: struct_specifier
+        strictness: cst
+---
+id: edu-cpp-1087-virtual-method-destructor
+language: Cpp
+severity: info
+message: A struct defines a virtual method and a defaulted destructor without the virtual keyword.
+rule:
+  pattern:
+    context: 'struct $TYPE { virtual int $METHOD() { return $VALUE; } ~$TYPE() = default; };'
+    selector: struct_specifier
+    strictness: cst
+---
+id: edu-cpp-1099-mixed-parameter-names
+language: Cpp
+severity: info
+message: A function parameter list mixes snake_case and lowerCamelCase identifiers.
+rule:
+  kind: parameter_list
+  inside:
+    kind: function_declarator
+    inside: {kind: function_definition}
+  all:
+    - has:
+        kind: parameter_declaration
+        has: {field: declarator, kind: identifier, regex: '^[a-z]+(_[a-z]+)+$'}
+    - has:
+        kind: parameter_declaration
+        has: {field: declarator, kind: identifier, regex: '^[a-z]+([A-Z][a-z]+)+$'}
+---
+id: edu-cpp-462-duplicate-string-key
+language: Cpp
+severity: info
+message: "Two key-value entries in a sequence repeat a string literal key."
+rule:
+  pattern:
+    context: 'struct Row $NAME[] = {{$KEY, $A}, {$KEY, $B}};'
+    selector: init_declarator
+    strictness: cst
+constraints:
+  KEY: {kind: string_literal}
+  A: {kind: number_literal}
+  B: {kind: number_literal}
+---
+id: edu-cpp-390-ignored-nan
+language: Cpp
+severity: info
+message: "A square root is tested for NaN with only a null statement before returning the result."
+rule:
+  pattern:
+    context: 'if (std::isnan($VALUE)) { ; }'
+    selector: if_statement
+    strictness: cst
+  follows:
+    pattern: 'double $VALUE = std::sqrt($X);'
+  precedes:
+    kind: return_statement
+    pattern: 'return $VALUE;'
+constraints:
+  X: {kind: identifier}
+  VALUE: {kind: identifier}
+---
+id: edu-cpp-396-catch-exception
+language: Cpp
+severity: info
+message: "A catch clause takes an unnamed const std::exception reference."
+rule:
+  pattern:
+    context: 'try {} catch (const std::exception&) { $$$BODY }'
+    selector: catch_clause
+---
+id: edu-cpp-397-throw-exception
+language: Cpp
+severity: info
+message: "A throw statement constructs std::exception without arguments."
+rule:
+  kind: throw_statement
+  pattern: 'throw std::exception();'
+---
+id: edu-cpp-500-public-static-field
+language: Cpp
+severity: info
+message: "An inline static int field directly after public lacks const."
+rule:
+  pattern:
+    context: 'class Example { inline static int $FIELD = $N; };'
+    selector: field_declaration
+    strictness: cst
+  follows:
+    regex: '^:$'
+    follows: {kind: access_specifier, regex: '^public$'}
+constraints:
+  FIELD: {kind: field_identifier}
+  N: {kind: number_literal}
+---
+id: edu-cpp-597-string-literals
+language: Cpp
+severity: info
+message: "Equality directly compares two character string literals."
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: left, kind: string_literal}
+    - has: {field: right, kind: string_literal}
+    - has: {field: operator, regex: '^==$'}
+---
+id: edu-cpp-595-point-identity
+language: Cpp
+severity: info
+message: "Equality directly compares the two point addresses."
+rule:
+  pattern: 'int $F(struct $P *$A, struct $P *$B) { return $A == $B; }'
+---
+id: edu-cpp-561-second-return
+language: Cpp
+severity: info
+message: "Two return statements are consecutive siblings in a block."
+rule:
+  kind: return_statement
+  follows: {kind: return_statement}
+  inside: {kind: compound_statement}
+---
+id: edu-cpp-563-overwritten-local
+language: Cpp
+severity: info
+message: "An int local is initialized and immediately overwritten with another literal."
+rule:
+  kind: declaration
+  pattern: int $NAME = $INITIAL;
+  inside: {kind: compound_statement}
+  precedes:
+    kind: expression_statement
+    pattern: $NAME = $NEXT;
+constraints:
+  NAME: {kind: identifier}
+  INITIAL: {kind: number_literal, regex: '^[0-9]+$'}
+  NEXT: {kind: number_literal, regex: '^[0-9]+$'}
+---
+id: edu-cpp-570-if-0
+language: Cpp
+severity: info
+message: "An if condition consists of the integer literal 0."
+rule:
+  kind: if_statement
+  has: {field: condition, regex: '^\(\s*0\s*\)$'}
+---
+id: edu-cpp-571-if-1
+language: Cpp
+severity: info
+message: "An if condition consists of the integer literal 1."
+rule:
+  kind: if_statement
+  has: {field: condition, regex: '^\(\s*1\s*\)$'}
+---
+id: edu-cpp-1071-empty-if
+language: Cpp
+severity: info
+message: "An if statement has an empty then block."
+rule:
+  kind: if_statement
+  has: {field: consequence, kind: compound_statement, regex: '^\{\s*\}$'}
+---
+id: edu-cpp-1106-literal-limit
+language: Cpp
+severity: info
+message: "A conditional expression repeats a multi-digit literal as a comparison and a cap."
+rule:
+  kind: conditional_expression
+  pattern: '$VALUE > $CAP ? $CAP : $VALUE'
+constraints:
+  VALUE: {kind: identifier}
+  CAP: {kind: number_literal, regex: '^[1-9][0-9]+$'}
+---
+id: edu-cpp-1126-branch-local
+language: Cpp
+severity: info
+message: "An int local is initialized before an if and read only inside its then block."
+rule:
+  pattern:
+    context: 'int $F(int $FLAG) { int $X = $N; if ($FLAG) { return $X; } return $OTHER; }'
+    selector: function_definition
+    strictness: cst
+constraints:
+  FLAG: {kind: identifier}
+  X: {kind: identifier}
+  N: {kind: number_literal}
+  OTHER: {kind: number_literal}
+---
+id: edu-cpp-1041-duplicate-functions
+language: Cpp
+severity: info
+message: "Adjacent int functions have the same single parameter and return expression."
+rule:
+  pattern:
+    context: 'int $FIRST(int $ARG) { return $RESULT; }'
+    selector: function_definition
+    strictness: cst
+  precedes:
+    pattern:
+      context: 'int $NEXT(int $ARG) { return $RESULT; }'
+      selector: function_definition
+      strictness: cst
+constraints:
+  ARG: {kind: identifier}
+---
+id: edu-cpp-1043-six-struct-fields
+language: Cpp
+severity: info
+message: "A struct has at least six direct field declarations with explicit struct types."
+rule:
+  kind: field_declaration_list
+  inside: {kind: struct_specifier}
+  has:
+    kind: field_declaration
+    nthChild:
+      position: 6
+      ofRule:
+        kind: field_declaration
+        all:
+          - has: {field: type, kind: struct_specifier}
+          - has: {field: declarator, kind: field_identifier}
+          - not:
+              has: {kind: storage_class_specifier, regex: '^static$'}
+---
+id: edu-cpp-1052-repeated-fraction
+language: Cpp
+severity: info
+message: "A local declaration initializes two doubles to the same decimal fraction."
+rule:
+  kind: declaration
+  inside: {kind: compound_statement}
+  pattern: double $A = $RATE, $B = $RATE;
+constraints:
+  A: {kind: identifier}
+  B: {kind: identifier}
+  RATE: {kind: number_literal, regex: '^0\.[0-9]*[1-9][0-9]*$'}
+---
+id: edu-cpp-1064-eight-parameters
+language: Cpp
+severity: info
+message: "A function definition has at least eight ordinary parameters."
+rule:
+  kind: parameter_list
+  inside:
+    kind: function_declarator
+    inside: {kind: function_definition}
+  has:
+    kind: parameter_declaration
+    nthChild:
+      position: 8
+      ofRule: {kind: parameter_declaration}
+---
+id: edu-cpp-1093-nested-structs
+language: Cpp
+severity: info
+message: "Four struct definitions are nested directly through member declarations."
+rule:
+  pattern:
+    context: 'struct $NAME { struct { struct { struct { $$$FIELDS } $A; } $B; } $C; };'
+    selector: struct_specifier
+    strictness: cst
+---
+id: edu-cpp-546-open-comment
+language: Cpp
+severity: info
+message: "A line comment in a function body begins with TODO or FIXME and a note."
+rule:
+  kind: comment
+  regex: '^//[ \t]*(?:TODO|FIXME)\b[ \t:.-]*[A-Za-z0-9_]'
+  inside:
+    kind: compound_statement
+    inside: {field: body, kind: function_definition}
+---
+id: edu-cpp-1078-mixed-braces
+language: Cpp
+severity: info
+message: "An unbraced return is paired with a braced else branch."
+rule:
+  kind: if_statement
+  all:
+    - has: {field: consequence, kind: return_statement}
+    - has:
+        field: alternative
+        kind: else_clause
+        has: {kind: compound_statement}
+---
+id: edu-cpp-1085-commented-assignments
+language: Cpp
+severity: info
+message: "A block comment in a function contains at least three apparent assignments."
+rule:
+  kind: comment
+  regex: '^/\*(?:\s*[A-Za-z_][A-Za-z_0-9]*\s*=\s*(?:0|[1-9][0-9]*)\s*;){3,}\s*\*/$'
+  inside:
+    kind: compound_statement
+    inside: {field: body, kind: function_definition}
+---
+id: edu-cpp-1113-line-comment-spacing
+language: Cpp
+severity: info
+message: "A line comment in a function starts with an ASCII letter immediately after //."
+rule:
+  kind: comment
+  regex: '^//[A-Za-z]'
+  inside:
+    kind: compound_statement
+    inside: {field: body, kind: function_definition}
+---
+id: edu-cpp-1114-if-spacing
+language: Cpp
+severity: info
+message: "The opening parenthesis immediately follows the if keyword."
+rule:
+  kind: if_statement
+  regex: '^if\('
+---
+id: edu-cpp-1115-struct-prologue
+language: Cpp
+severity: info
+message: "The block header before a top-level struct lacks the required @brief opening."
+rule:
+  kind: struct_specifier
+  inside: {kind: translation_unit}
+  all:
+    - has: {field: name, kind: type_identifier}
+    - has: {field: body, kind: field_declaration_list}
+    - follows:
+        kind: comment
+        regex: '^/\*'
+        not: {regex: '^/\*\*\s+@brief\b'}
+---
+id: edu-cpp-1117-undocumented-function
+language: Cpp
+severity: info
+message: "A single-letter int function with one return lacks a preceding comment."
+rule:
+  kind: function_definition
+  inside: {kind: translation_unit}
+  pattern: int $F(int $ARG) { return $VALUE; }
+  not:
+    follows: {kind: comment}
+constraints:
+  F: {kind: identifier, regex: '^[a-z]$'}
+  ARG: {kind: identifier, regex: '^[a-z]$'}
+---
+id: edu-cpp-1080-long-struct
+language: Cpp
+severity: info
+message: "A single top-level struct starts with at least 13 consecutive nonblank source lines."
+rule:
+  kind: struct_specifier
+  inside: {kind: translation_unit}
+  regex: '^(?:[ \t]*[^ \t\r\n][^\r\n]*\r?\n){12}[ \t]*[^ \t\r\n]'
+  not:
+    any:
+      - regex: '["#\\]'
+      - has: {kind: comment, stopBy: end}
+---
+id: edu-cpp-1121-four-decisions
+language: Cpp
+severity: info
+message: "Four direct if statements give a classroom cyclomatic complexity of at least five."
+rule:
+  kind: compound_statement
+  inside: {field: body, kind: function_definition}
+  has:
+    kind: if_statement
+    nthChild: {position: 4, ofRule: {kind: if_statement}}
+---
+id: edu-cpp-1122-addition-volume
+language: Cpp
+severity: info
+message: "Ten additions of the same identifier yield a Halstead volume of 21."
+rule:
+  kind: binary_expression
+  pattern: $X + $X + $X + $X + $X + $X + $X + $X + $X + $X + $X
+  inside: {kind: return_statement}
+constraints:
+  X: {kind: identifier}
+---
+id: edu-cpp-1124-four-nested-ifs
+language: Cpp
+severity: info
+message: "Four if statements are nested directly in consecutive then blocks."
+rule:
+  pattern: 'if ($A) { if ($B) { if ($C) { if ($D) { $$$BODY } } } }'
+---
+id: edu-cpp-482-standalone-equality
+language: Cpp
+severity: info
+message: "A standalone expression compares two identifiers with ==."
+rule:
+  kind: binary_expression
+  pattern: $LEFT == $RIGHT
+  inside: {kind: expression_statement}
+constraints:
+  LEFT: {kind: identifier}
+  RIGHT: {kind: identifier}
+---
+id: edu-cpp-483-unbraced-assignments
+language: Cpp
+severity: info
+message: "An unbraced if controls one assignment and is followed by a second assignment."
+rule:
+  kind: if_statement
+  has:
+    field: consequence
+    kind: expression_statement
+    has: {kind: assignment_expression}
+  not:
+    has: {field: alternative, kind: else_clause}
+  precedes:
+    kind: expression_statement
+    has: {kind: assignment_expression}
+---
+id: edu-cpp-484-adjacent-cases
+language: Cpp
+severity: info
+message: "A case containing just an assignment immediately precedes another numeric case."
+rule:
+  pattern:
+    context: 'switch (x) { case $FIRST: $NAME = $VALUE; }'
+    selector: case_statement
+    strictness: cst
+  inside:
+    kind: compound_statement
+    inside: {field: body, kind: switch_statement}
+  precedes:
+    kind: case_statement
+    all:
+      - has: {field: value, kind: number_literal}
+      - has: {kind: expression_statement}
+constraints:
+  FIRST: {kind: number_literal}
+  NAME: {kind: identifier}
+  VALUE: {kind: number_literal}
+---
+id: edu-cpp-783-bitwise-and-comparison
+language: Cpp
+severity: info
+message: "The right operand of bitwise AND is an unparenthesized inequality."
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: operator, regex: '^&$'}
+    - has:
+        field: right
+        kind: binary_expression
+        has: {field: operator, regex: '^!=$'}
+---
+id: edu-cpp-1056-variadic-function
+language: Cpp
+severity: info
+message: "A function definition ends its parameter list with an ellipsis."
+rule:
+  kind: parameter_list
+  has: {regex: '^\.\.\.$'}
+  inside:
+    kind: function_declarator
+    inside: {kind: function_definition}
+---
+id: edu-cpp-1069-empty-catch
+language: Cpp
+severity: info
+message: "A catch clause has an empty body."
+rule:
+  kind: catch_clause
+  has: {field: body, kind: compound_statement, regex: '^\{\s*\}$'}
+---
+id: edu-cpp-1075-direct-goto
+language: Cpp
+severity: info
+message: "A goto statement is a direct child of a function body."
+rule:
+  kind: goto_statement
+  inside:
+    kind: compound_statement
+    inside: {field: body, kind: function_definition}
+---
+id: edu-cpp-1095-extra-index-increment
+language: Cpp
+severity: info
+message: "A for loop increments its index in the update clause and in the loop body."
+rule:
+  kind: for_statement
+  pattern: 'for (int $I = 0; $I < $LIMIT; $I++) { $I++; $$$REST }'
+constraints:
+  I: {kind: identifier}
+  LIMIT: {kind: number_literal}
+---
+id: edu-cpp-1119-three-guarded-gotos
+language: Cpp
+severity: info
+message: "At least three top-level if statements directly guard a goto."
+rule:
+  kind: compound_statement
+  inside: {field: body, kind: function_definition}
+  has:
+    kind: if_statement
+    nthChild:
+      position: 3
+      ofRule:
+        kind: if_statement
+        has: {field: consequence, kind: goto_statement}
+---
+id: edu-cpp-1042-constructible-static-field
+language: Cpp
+severity: info
+message: "A simple struct contains a single writable inline static int."
+rule:
+  pattern:
+    context: 'struct $TYPE { inline static int $FIELD = 0; };'
+    selector: struct_specifier
+    strictness: cst
+---
+id: edu-cpp-1048-six-parameter-receivers
+language: Cpp
+severity: info
+message: "A function calls the same method on each of six by-value parameters."
+rule:
+  pattern: |
+    int $TOTAL($T $A, $T $B, $T $C, $T $D, $T $E, $T $F) {
+      return $A.$GET() + $B.$GET() + $C.$GET() + $D.$GET() + $E.$GET() + $F.$GET();
+    }
+constraints:
+  T: {kind: type_identifier}
+---
+id: edu-cpp-1061-public-bounded-field
+language: Cpp
+severity: info
+message: "A struct exposes the same int field that a setter limits to nonnegative values."
+rule:
+  pattern:
+    context: 'struct $TYPE { int $FIELD; void $SET(int $N) { $FIELD = $N < 0 ? 0 : $N; } };'
+    selector: struct_specifier
+    strictness: cst
+---
+id: edu-cpp-1062-child-typed-parameter
+language: Cpp
+severity: info
+message: "A struct declares a method taking its immediately following subclass by value."
+rule:
+  pattern:
+    context: 'struct $CHILD : $BASE {};'
+    selector: struct_specifier
+    strictness: cst
+  follows:
+    regex: '^;$'
+    follows:
+      pattern:
+        context: 'struct $BASE { void $METHOD($CHILD); };'
+        selector: struct_specifier
+        strictness: cst
+---
+id: edu-cpp-1074-eight-ancestors
+language: Cpp
+severity: info
+message: "Eight consecutive direct inheritance clauses link nine simple structs."
+rule:
+  pattern:
+    context: 'struct $L8 : $L7 {};'
+    selector: struct_specifier
+    strictness: cst
+  follows:
+    regex: '^;$'
+    follows:
+      pattern:
+        context: 'struct $L7 : $L6 {};'
+        selector: struct_specifier
+        strictness: cst
+      follows:
+        regex: '^;$'
+        follows:
+          pattern:
+            context: 'struct $L6 : $L5 {};'
+            selector: struct_specifier
+            strictness: cst
+          follows:
+            regex: '^;$'
+            follows:
+              pattern:
+                context: 'struct $L5 : $L4 {};'
+                selector: struct_specifier
+                strictness: cst
+              follows:
+                regex: '^;$'
+                follows:
+                  pattern:
+                    context: 'struct $L4 : $L3 {};'
+                    selector: struct_specifier
+                    strictness: cst
+                  follows:
+                    regex: '^;$'
+                    follows:
+                      pattern:
+                        context: 'struct $L3 : $L2 {};'
+                        selector: struct_specifier
+                        strictness: cst
+                      follows:
+                        regex: '^;$'
+                        follows:
+                          pattern:
+                            context: 'struct $L2 : $L1 {};'
+                            selector: struct_specifier
+                            strictness: cst
+                          follows:
+                            regex: '^;$'
+                            follows:
+                              pattern:
+                                context: 'struct $L1 : $L0 {};'
+                                selector: struct_specifier
+                                strictness: cst
+                              follows:
+                                regex: '^;$'
+                                follows:
+                                  pattern:
+                                    context: 'struct $L0 {};'
+                                    selector: struct_specifier
+                                    strictness: cst
+---
+id: edu-cpp-1086-eleven-subclasses
+language: Cpp
+severity: info
+message: "At least eleven top-level structs list the same struct as a direct base."
+rule:
+  kind: struct_specifier
+  all:
+    - has: {field: name, kind: type_identifier, pattern: $BASE}
+    - has: {field: body, kind: field_declaration_list}
+    - inside:
+        kind: translation_unit
+        has:
+          kind: struct_specifier
+          nthChild:
+            position: 11
+            ofRule:
+              kind: struct_specifier
+              has:
+                kind: base_class_clause
+                has: {kind: type_identifier, pattern: $BASE}
+---
+id: edu-cpp-1090-adjacent-field-read
+language: Cpp
+severity: info
+message: "A method reads an int field of a parameter whose type is the preceding struct."
+rule:
+  pattern:
+    context: 'struct $USER { int $GET($TYPE $ITEM) { return $ITEM.$FIELD; } };'
+    selector: struct_specifier
+    strictness: cst
+  follows:
+    regex: '^;$'
+    follows:
+      pattern:
+        context: 'struct $TYPE { int $FIELD; };'
+        selector: struct_specifier
+        strictness: cst
+---
+id: edu-cpp-129-two-scores
+language: Cpp
+severity: info
+message: "The two-score exercise returns an element selected by its parameter."
+rule:
+  pattern: |
+    int $FUNC(int $ITEM) { int $SCORES[2] = {$FIRST, $SECOND}; return $SCORES[$ITEM]; }
+constraints:
+  FIRST: {regex: '^[0-9]+$'}
+  SECOND: {regex: '^[0-9]+$'}
+---
+id: edu-cpp-190-increase
+language: Cpp
+severity: info
+message: "The fixed-width exercise uses a one-unit increase."
+rule:
+  pattern: |
+    unsigned char $FUNC(unsigned char $ITEM) { return $ITEM + 1; }
+---
+id: edu-cpp-191-decrease
+language: Cpp
+severity: info
+message: "The fixed-width exercise uses a one-unit decrease."
+rule:
+  pattern: |
+    unsigned char $FUNC(unsigned char $ITEM) { return $ITEM - 1; }
+---
+id: edu-cpp-197-narrow-value
+language: Cpp
+severity: info
+message: "The exercise explicitly stores a parameter in a narrower representation."
+rule:
+  pattern: |
+    unsigned int $FUNC(unsigned int $ITEM) { return static_cast<unsigned char>($ITEM); }
+---
+id: edu-cpp-369-twelve-parts
+language: Cpp
+severity: info
+message: "The divisor of twelve is the sole function parameter."
+rule:
+  pattern: |
+    int $FUNC(int $ITEM) { return 12 / $ITEM; }
+---
+id: edu-cpp-476-point-x
+language: Cpp
+severity: info
+message: "The point exercise reads a coordinate through its pointer parameter."
+rule:
+  pattern: |
+    int $FUNC(const struct Point *$ITEM) { return $ITEM->x; }
+---
+id: edu-cpp-193-inclusive-count
+language: Cpp
+severity: info
+message: "The zero-based counting loop includes its upper bound."
+rule:
+  pattern: |
+    int $F(int $N) { int $TOTAL = 0; for (int $I = 0; $I <= $N; $I++) { $TOTAL++; } return $TOTAL; }
+---
+id: edu-cpp-252-discarded-absolute
+language: Cpp
+severity: info
+message: "The absolute value is computed as a standalone statement."
+rule:
+  pattern:
+    context: 'std::fabs($X);'
+    selector: call_expression
+  inside: {kind: expression_statement}
+constraints:
+  X: {kind: identifier}
+---
+id: edu-cpp-674-halve-again
+language: Cpp
+severity: info
+message: "The sole return calls the same name with the parameter divided by two."
+rule:
+  pattern:
+    context: |
+      int $F(int $N) {
+          return $F($N / 2);
+      }
+    selector: function_definition
+    strictness: cst
+constraints:
+  N: {kind: identifier, not: {pattern: $F}}
+---
+id: edu-cpp-768-conditional-increment
+language: Cpp
+severity: info
+message: "The right operand of a short-circuit test increments a local counter."
+rule:
+  pattern:
+    context: |
+      int $F(bool $ON, int $LIMIT) {
+          int $I = 0;
+          if ($ON && ++$I > $LIMIT) { return $LIMIT; }
+          return $I;
+      }
+    selector: function_definition
+    strictness: cst
+constraints:
+  I: {kind: identifier}
+---
+id: edu-cpp-1109-reset-counter
+language: Cpp
+severity: info
+message: "Two loops with distinct bound names reuse one local counter."
+rule:
+  pattern:
+    context: |
+      int $F(int $A, int $B) {
+          int $I = 0;
+          while ($I < $A) { $I++; }
+          int $SAVED = $I;
+          $I = 0;
+          while ($I < $B) { $I++; }
+          return $SAVED - $I;
+      }
+    selector: function_definition
+    strictness: cst
+constraints:
+  A: {kind: identifier}
+  B: {kind: identifier, not: {pattern: $A}}
+  I: {kind: identifier}
+  SAVED: {kind: identifier, not: {pattern: $I}}
+---
+id: edu-cpp-1024-unrelated-enums
+language: Cpp
+severity: info
+message: "A comparison uses parameters with two differently named enum tags."
+rule:
+  kind: function_definition
+  pattern: 'int $F(enum $A $X, enum $B $Y) { return $X == $Y; }'
+  not:
+    pattern: 'int $F(enum $TYPE $X, enum $TYPE $Y) { return $X == $Y; }'
+---
+id: edu-cpp-1107-split-step
+language: Cpp
+severity: info
+message: "Adjacent functions each define the same named numeric step."
+rule:
+  inside: {kind: translation_unit}
+  pattern:
+    context: |
+      int $G(int $Y) {
+          const int $K = $V;
+          return $Y - $K;
+      }
+    selector: function_definition
+    strictness: cst
+  follows:
+    pattern:
+      context: |
+        int $F(int $X) {
+            const int $K = $V;
+            return $X + $K;
+        }
+      selector: function_definition
+      strictness: cst
+constraints:
+  G: {kind: identifier, not: {pattern: $F}}
+  K: {kind: identifier}
+  V: {regex: '^[0-9]+$'}
+---
+id: edu-cpp-1108-shared-counters
+language: Cpp
+severity: info
+message: "Two functions update and sum the same three shared counters."
+rule:
+  inside: {kind: translation_unit}
+  pattern:
+    context: |
+      int $G() {
+          return $A + $B + $C;
+      }
+    selector: function_definition
+    strictness: cst
+  follows:
+    pattern:
+      context: |
+        void $F() {
+            $A++;
+            $B++;
+            $C++;
+        }
+      selector: function_definition
+      strictness: cst
+    follows:
+      pattern:
+        context: |
+          int $C = 0;
+        selector: declaration
+        strictness: cst
+      follows:
+        pattern:
+          context: |
+            int $B = 0;
+          selector: declaration
+          strictness: cst
+        follows:
+          pattern:
+            context: |
+              int $A = 0;
+            selector: declaration
+            strictness: cst
+constraints:
+  G: {kind: identifier, not: {pattern: $F}}
+  A: {kind: identifier}
+  B: {kind: identifier, not: {pattern: $A}}
+  C: {kind: identifier, not: {any: [{pattern: $A}, {pattern: $B}]}}
+---
+id: edu-cpp-1111-empty-output
+language: Cpp
+severity: info
+message: "The input is documented but the output field is empty."
+rule:
+  kind: comment
+  regex: '^//[ \t]+Input:[ \t]+\S[^:\r\n]*[ \t]+Output:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        int $F(int $N) {
+            return $N * $RATE;
+        }
+      selector: function_definition
+      strictness: cst
+constraints:
+  RATE: {regex: '^[1-9][0-9]{0,2}$'}
+---
+id: edu-cpp-1118-empty-handling
+language: Cpp
+severity: info
+message: "A negative input is labeled as an error but the handling field is empty."
+rule:
+  kind: comment
+  regex: '^//[ \t]+Error:[ \t]+negative[ \t]+\S[^:\r\n]*[ \t]+Handling:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        int $F(int $N) {
+            if ($N < 0) { return -1; }
+            return $N;
+        }
+      selector: function_definition
+      strictness: cst
+---
+id: edu-cpp-1116-claims-zero
+language: Cpp
+severity: info
+message: "The inline comment says zero beside a positive integer literal."
+rule:
+  kind: comment
+  follows: {kind: return_statement}
+  inside:
+    kind: compound_statement
+    regex: '^\s*(?:\{\s*)?return[ \t]+[1-9][0-9]{0,2};[ \t]+//[ \t]+Returns[ \t]+0\.[ \t]*\s*\}?$'

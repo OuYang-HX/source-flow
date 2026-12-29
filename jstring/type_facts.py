@@ -267,6 +267,8 @@ class _Inference:
         if token in _PRIMITIVES[lang]:
             if lang == "go":
                 self.owner._go_builtin(file, token)
+            elif lang == "c" and token == "_Bool":
+                _require(self.ev._c_bool_context(file, token), "uncertain C boolean type")
             elif lang == "rust":
                 _require(hint.text not in self.owner._table(file), "shadowed primitive type")
             return _Type(token, evidence, hint=lang == "python")
@@ -344,6 +346,8 @@ class _Inference:
         if token := _literal(lang, node):
             if lang == "go" and kind in {"true", "false"}:
                 self.owner._go_builtin(file, kind)
+            elif lang == "c" and kind in {"true", "false"}:
+                _require(self.ev._c_bool_context(file, kind), "possibly shadowed C boolean literal")
             return _Type(token, ((file, node, "literal"),))
         if kind in _CONSTRUCTION:
             _require(not node.child_by_field_name("type_arguments") and not any(

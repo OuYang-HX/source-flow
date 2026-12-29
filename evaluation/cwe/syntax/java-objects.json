@@ -1,0 +1,128 @@
+[
+  {
+    "id": "edu-java-486-class-name-equality",
+    "cwe": 486,
+    "language": "Java",
+    "positive": "class Shapes { boolean sameKind(Object a, Object b) { return a.getClass().getName().equals(b.getClass().getName()); } }",
+    "negative": "class Shapes { boolean sameKind(Object a, Object b) { return a.getClass().equals(b.getClass()); } }",
+    "focus": "a.getClass().getName().equals(b.getClass().getName())",
+    "boundary": "需要区分调用方想比较类名还是运行时类型身份。"
+  },
+  {
+    "id": "edu-java-568-finalize-without-super",
+    "cwe": 568,
+    "language": "Java",
+    "positive": "class Chalk { protected void finalize() throws Throwable {} }",
+    "negative": "class Chalk { protected void finalize() throws Throwable { super.finalize(); } }",
+    "focus": "protected void finalize() throws Throwable {}",
+    "boundary": "需要确认父类是否有清理职责，出现调用也不能说明每条路径都会执行它。"
+  },
+  {
+    "id": "edu-java-572-thread-run",
+    "cwe": 572,
+    "language": "Java",
+    "positive": "class Pause { void observe() { new Thread().run(); } }",
+    "negative": "class Pause { void observe() { new Thread().isAlive(); } }",
+    "focus": "new Thread().run()",
+    "boundary": "需要解析 Thread 的实际类型，并确认调用者是否期望异步执行。"
+  },
+  {
+    "id": "edu-java-580-clone-new-instance",
+    "cwe": 580,
+    "language": "Java",
+    "positive": "class Dot implements Cloneable { public Object clone() throws CloneNotSupportedException { return new Dot(); } }",
+    "negative": "class Dot implements Cloneable { public Object clone() throws CloneNotSupportedException { return super.clone(); } }",
+    "focus": "public Object clone() throws CloneNotSupportedException { return new Dot(); }",
+    "boundary": "需要核对复制约定、继承关系和应保留的对象状态。"
+  },
+  {
+    "id": "edu-java-581-equals-without-hashcode",
+    "cwe": 581,
+    "language": "Java",
+    "positive": "final class Token { public boolean equals(Object other) { return other instanceof Token; } }",
+    "negative": "final class Token { public boolean equals(Object other) { return other instanceof Token; } public int hashCode() { return 1; } }",
+    "focus": "public boolean equals(Object other) { return other instanceof Token; }",
+    "boundary": "还需检查继承的 hashCode 实现是否满足相等对象具有相同哈希值的约定。"
+  },
+  {
+    "id": "edu-java-582-public-static-final-array",
+    "cwe": 582,
+    "language": "Java",
+    "positive": "class Scale { public static final int[] STEPS = {1, 2, 3}; }",
+    "negative": "class Scale { private static final int[] STEPS = {1, 2, 3}; }",
+    "focus": "public static final int[] STEPS = {1, 2, 3};",
+    "boundary": "需要核对声明类的可见范围，以及使用方是否依赖数组元素保持不变。"
+  },
+  {
+    "id": "edu-java-583-public-finalize",
+    "cwe": 583,
+    "language": "Java",
+    "positive": "class Slate { public void finalize() throws Throwable { super.finalize(); } }",
+    "negative": "class Slate { protected void finalize() throws Throwable { super.finalize(); } }",
+    "focus": "public void finalize() throws Throwable { super.finalize(); }",
+    "boundary": "公开声明本身不能证明存在外部调用或对象状态变化。"
+  },
+  {
+    "id": "edu-java-586-direct-finalize",
+    "cwe": 586,
+    "language": "Java",
+    "positive": "class Sketch { void finalize(int page) {} void finish() throws Throwable { this.finalize(); } }",
+    "negative": "class Sketch { protected void finalize() throws Throwable { this.finalize(); } }",
+    "focus": "this.finalize()",
+    "boundary": "只看方法体直接调用，不解析实现和调用时机。反例用于检查外围方法的名称，递归本身是另一个问题。"
+  },
+  {
+    "id": "edu-java-597-string-literal-comparison",
+    "cwe": 597,
+    "language": "Java",
+    "positive": "class Palette { boolean isBlue(String shade) { return shade == \"blue\"; } }",
+    "negative": "class Palette { boolean isBlue(String shade) { return \"blue\".equals(shade); } }",
+    "focus": "shade == \"blue\"",
+    "boundary": "需要区分比较引用身份和比较文本内容这两种意图。"
+  },
+  {
+    "id": "edu-java-1041-duplicate-methods",
+    "cwe": 1041,
+    "language": "Java",
+    "positive": "class Stroke { int scale; int width() { return scale + 2; } int height() { return scale + 2; } }",
+    "negative": "class Stroke { int scale; int width() { return scale + 2; } int height() { return scale + 1; } }",
+    "focus": "int width() { return scale + 2; }",
+    "boundary": "仅检查紧邻的两个无参整数方法。是否应合并重复实现仍要结合接口契约。"
+  },
+  {
+    "id": "edu-java-1046-loop-string-append",
+    "cwe": 1046,
+    "language": "Java",
+    "positive": "class Dots { String row() { String text = \"\"; for (int i = 0; i < 3; i++) { text += \".\"; } return text; } }",
+    "negative": "class Dots { String row() { String text = \"\"; for (int i = 0; i < 3; i++) { text = \".\"; } return text; } }",
+    "focus": "text += \".\"",
+    "boundary": "实际开销取决于迭代次数、累积文本长度和运行时优化。"
+  },
+  {
+    "id": "edu-java-1056-variadic-parameter",
+    "cwe": 1056,
+    "language": "Java",
+    "positive": "class Tally { int count(int... values) { return values.length; } }",
+    "negative": "class Tally { int count(int[] values) { return values.length; } }",
+    "focus": "int... values",
+    "boundary": "变长参数是合法语法，是否适合需要结合接口约定和调用方式判断。"
+  },
+  {
+    "id": "edu-java-1063-static-block-instance",
+    "cwe": 1063,
+    "language": "Java",
+    "positive": "class Frame { static { Object marker = new Object(); } }",
+    "negative": "class Frame { { Object marker = new Object(); } }",
+    "focus": "new Object()",
+    "boundary": "是否影响类初始化，取决于构造过程的成本、依赖和副作用。"
+  },
+  {
+    "id": "edu-java-1064-eight-parameters",
+    "cwe": 1064,
+    "language": "Java",
+    "positive": "class Tones { int sum(int a, int b, int c, int d, int e, int f, int g, int h) { return a + b + c + d + e + f + g + h; } }",
+    "negative": "class Tones { int sum(int a, int b, int c, int d, int e, int f, int g) { return a + b + c + d + e + f + g; } }",
+    "focus": "(int a, int b, int c, int d, int e, int f, int g, int h)",
+    "boundary": "课堂阈值为至少 8 个普通形参，不计变长形参，是否过多取决于接口约定。"
+  }
+]

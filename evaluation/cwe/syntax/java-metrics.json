@@ -1,0 +1,47 @@
+[
+  {
+    "id": "edu-java-546-open-comment",
+    "cwe": 546,
+    "language": "Java",
+    "positive": "class Notes { int size() { // FIXME: update the example\n return 2; } }",
+    "negative": "class Notes { int size() { // The TODO list is separate\n return 2; } }",
+    "focus": "// FIXME: update the example",
+    "boundary": "只识别直接位于方法体中的行注释。待办标记有时只是文档提醒，仍需对照项目约定。"
+  },
+  {
+    "id": "edu-java-1043-many-reference-fields",
+    "cwe": 1043,
+    "language": "Java",
+    "positive": "class Page { String a; String b; String c; String d; String e; String f; }",
+    "negative": "class Page { String a; String b; String c; String d; String e; static String f; }",
+    "focus": "{ String a; String b; String c; String d; String e; String f; }",
+    "boundary": "上限为五个实例引用字段声明。只统计直接用简单类型名声明的字段，不递归分析组成对象。"
+  },
+  {
+    "id": "edu-java-1117-undocumented-method",
+    "cwe": 1117,
+    "language": "Java",
+    "positive": "class Notes { public int round(int n) { return n; } }",
+    "negative": "class Notes { /** Round n to an integer. */ public int round(int n) { return n; } }",
+    "focus": "public int round(int n) { return n; }",
+    "boundary": "课堂约定要求这类方法有紧邻的文档注释。签名是否自说明、继承文档是否充分都需要另行判断。"
+  },
+  {
+    "id": "edu-java-1121-direct-decisions",
+    "cwe": 1121,
+    "language": "Java",
+    "positive": "class Points { int score(int n) { if (n < 0) n++; if (n > 1) n--; if (n == 1) n++; if (n == 2) n--; return n; } }",
+    "negative": "class Points { int score(int n) { if (n < 0) n++; if (n > 1) n--; if (n == 1) n++; return n; } }",
+    "focus": "int score(int n) { if (n < 0) n++; if (n > 1) n--; if (n == 1) n++; if (n == 2) n--; return n; }",
+    "boundary": "教学上限为四。按入口基数一、每个 if 各加一计算下界。忽略循环、短路、嵌套及异常边，未计算完整控制流图。"
+  },
+  {
+    "id": "edu-java-1122-addition-volume",
+    "cwe": 1122,
+    "language": "Java",
+    "positive": "class Sum { int repeat(int x) { return x + x + x + x + x + x + x + x + x + x + x; } }",
+    "negative": "class Sum { int repeat(int x) { return x + x + x + x + x + x + x + x + x + x; } }",
+    "focus": "x + x + x + x + x + x + x + x + x + x + x",
+    "boundary": "教学上限为返回表达式的 Halstead 体积 20。10 个加号和至少 11 个操作数，至少两种词元，给出 N log2(n) ≥ 21 的下界。其他结构也可能超限，未实现通用度量。"
+  }
+]

@@ -189,11 +189,28 @@ def _compare(op: str, a, b, lang: str) -> bool:
 
 
 class _Evaluation:
-    def __init__(self, lang: str, bindings: dict[str, dict]):
+    def __init__(self, lang: str, bindings: dict[str, dict], *, c_bool=None):
         self.lang = lang
         self.bindings = bindings
         self.remaining = _MAX_NODES
         self.go_shadows = None
+        self.c_bool = c_bool
+
+    def c_literal(self, node):
+        if self.c_bool is None:
+            # Standalone scalar() has no snapshot cache. Check the root once.
+            from .predicates import c_bool_context
+            root = node
+            for _ in range(128):
+                if root.parent is None:
+                    break
+                root = root.parent
+            else:
+                raise _Unknown("C declaration depth limit exceeded")
+            self.c_bool = c_bool_context(root).__contains__
+        if not self.c_bool(node.type) or node.type in self.bindings:
+            raise _Unknown("possibly shadowed C boolean literal")
+        return node.type == "true"
 
     def spend(self, depth: int):
         self.remaining -= 1
@@ -318,6 +335,8 @@ class _Evaluation:
                 self.go_shadows = _go_shadows(node)
             if typ in self.go_shadows or typ in self.bindings:
                 raise _Unknown("possibly shadowed Go predeclared name")
+        if self.lang == "c" and typ in {"true", "false"}:
+            return self.c_literal(node)
         if typ in {"true", "false", "boolean_literal", "keyword_true", "keyword_false"}:
             return _text(node).lower() == "true"
         if typ in {"null", "null_literal", "none", "nil", "keyword_null"}:
@@ -403,7 +422,7 @@ class _Evaluation:
         raise _Unknown("unsupported scalar expression")
 
 
-def scalar(node: Node, lang: str, *, bindings: dict[str, dict] | None = None) -> dict:
+def scalar(node: Node, lang: str, *, bindings: dict[str, dict] | None = None, c_bool=None) -> dict:
     """Evaluate a bounded literal expression under caller-provided known facts.
 
     This does not infer declaration types, resolve names, expand macros or execute
@@ -415,7 +434,7 @@ def scalar(node: Node, lang: str, *, bindings: dict[str, dict] | None = None) ->
             raise _Unknown("invalid bindings")
         if node is None or node.end_byte - node.start_byte > 16384:
             raise _Unknown("invalid or oversized expression")
-        value = _Evaluation(lang, bindings if bindings is not None else {}).visit(node, 0)
+        value = _Evaluation(lang, bindings if bindings is not None else {}, c_bool=c_bool).visit(node, 0)
         if len(json.dumps(value, ensure_ascii=False, allow_nan=False).encode()) > _MAX_BYTES:
             raise _Unknown("scalar result size limit exceeded")
         return {"complete": True, "reasons": [], "kind": _KINDS[type(value)], "value": value}

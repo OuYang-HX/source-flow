@@ -1,0 +1,144 @@
+id: edu-java-1042-constructible-static-field
+language: Java
+severity: info
+message: A public concrete top-level class has a public empty no-arg constructor and a non-final static field.
+rule:
+  kind: field_declaration
+  has:
+    kind: modifiers
+    has: {regex: '^static$'}
+    not:
+      has: {regex: '^final$'}
+  inside:
+    kind: class_body
+    all:
+      - inside:
+          kind: class_declaration
+          inside: {kind: program}
+          all:
+            - has: {field: name, pattern: $NAME}
+            - has:
+                kind: modifiers
+                has: {regex: '^public$'}
+                not:
+                  has: {regex: '^abstract$'}
+      - has:
+          pattern:
+            context: class Example { public $NAME() {} }
+            selector: constructor_declaration
+---
+id: edu-java-1048-six-parameter-receivers
+language: Java
+severity: info
+message: An int method calls the same no-argument method on each of six parameters in declaration order.
+rule:
+  pattern: |
+    int $TOTAL($TYPE $A, $TYPE $B, $TYPE $C, $TYPE $D, $TYPE $E, $TYPE $F) {
+      return $A.$GET() + $B.$GET() + $C.$GET() + $D.$GET() + $E.$GET() + $F.$GET();
+    }
+constraints:
+  TYPE: {kind: type_identifier}
+---
+id: edu-java-1061-public-bounded-field
+language: Java
+severity: info
+message: A public method assigns Math.max(0, parameter) to a public writable int instance field.
+rule:
+  pattern: public void $SET(int $VALUE) { this.$FIELD = Math.max(0, $VALUE); }
+  inside:
+    kind: class_body
+    inside: {kind: class_declaration}
+    has:
+      kind: field_declaration
+      all:
+        - has: {field: type, regex: '^int$'}
+        - has:
+            kind: modifiers
+            has: {regex: '^public$'}
+            not:
+              has: {regex: '^(static|final)$'}
+        - has:
+            field: declarator
+            has: {field: name, pattern: $FIELD}
+---
+id: edu-java-1062-child-typed-field
+language: Java
+severity: info
+message: A field type names the immediately following direct subclass.
+rule:
+  kind: class_declaration
+  all:
+    - has: {field: name, pattern: $BASE}
+    - precedes:
+        pattern: class $CHILD extends $BASE { $$$ }
+    - has:
+        field: body
+        has:
+          kind: field_declaration
+          has: {field: type, kind: type_identifier, pattern: $CHILD}
+---
+id: edu-java-1074-eight-ancestors
+language: Java
+severity: info
+message: Eight consecutive extends clauses link this class to eight preceding ancestor declarations.
+rule:
+  pattern: class $_ extends $P1 { $$$ }
+  follows:
+    pattern: class $P1 extends $P2 { $$$ }
+    follows:
+      pattern: class $P2 extends $P3 { $$$ }
+      follows:
+        pattern: class $P3 extends $P4 { $$$ }
+        follows:
+          pattern: class $P4 extends $P5 { $$$ }
+          follows:
+            pattern: class $P5 extends $P6 { $$$ }
+            follows:
+              pattern: class $P6 extends $P7 { $$$ }
+              follows:
+                pattern: class $P7 extends $P8 { $$$ }
+                follows:
+                  kind: class_declaration
+                  has: {field: name, pattern: $P8}
+---
+id: edu-java-1086-eleven-subclasses
+language: Java
+severity: info
+message: At least eleven top-level classes in this file directly extend the same named class.
+rule:
+  kind: class_declaration
+  all:
+    - has: {field: name, pattern: $BASE}
+    - inside:
+        kind: program
+        has:
+          kind: class_declaration
+          nthChild:
+            position: 11
+            ofRule:
+              kind: class_declaration
+              has:
+                field: superclass
+                has: {kind: type_identifier, pattern: $BASE}
+---
+id: edu-java-1090-adjacent-field-read
+language: Java
+severity: info
+message: An int method returns a field declared in the preceding class via a parameter of that type.
+rule:
+  pattern: int $READ($TYPE $ARG) { return $ARG.$FIELD; }
+  inside:
+    kind: class_body
+    inside:
+      kind: class_declaration
+      follows:
+        kind: class_declaration
+        all:
+          - has: {field: name, pattern: $TYPE}
+          - has:
+              field: body
+              has:
+                kind: field_declaration
+                has:
+                  field: declarator
+                  has: {field: name, pattern: $FIELD}

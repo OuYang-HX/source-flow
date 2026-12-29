@@ -1,0 +1,820 @@
+id: edu-go-478-switch-without-default
+language: Go
+severity: info
+message: An expression switch has at least two case clauses and no default clause.
+rule:
+  kind: expression_switch_statement
+  has:
+    kind: expression_case
+    nthChild:
+      position: 2
+      ofRule: {kind: expression_case}
+  not:
+    has: {kind: default_case}
+---
+id: edu-go-563-overwritten-local
+language: Go
+severity: info
+message: Two adjacent statements initialize and then overwrite the same local with integer literals.
+utils:
+  single-integer:
+    kind: expression_list
+    has: {kind: int_literal}
+    not:
+      has: {nthChild: 2}
+rule:
+  kind: short_var_declaration
+  pattern: $NAME := $FIRST
+  precedes:
+    kind: assignment_statement
+    pattern: $NAME = $SECOND
+constraints:
+  NAME:
+    kind: expression_list
+    has: {kind: identifier}
+    not:
+      has: {nthChild: 2}
+  FIRST: {matches: single-integer}
+  SECOND: {matches: single-integer}
+---
+id: edu-go-570-false-conjunction
+language: Go
+severity: info
+message: The left operand of a conjunction is false and the right operand is an identifier.
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: left, kind: 'false'}
+    - has: {field: operator, regex: '^&&$'}
+    - has: {field: right, kind: identifier}
+---
+id: edu-go-1046-range-string-append
+language: Go
+severity: info
+message: A range loop directly appends a double-quoted string literal to an identifier with +=.
+rule:
+  kind: assignment_statement
+  pattern: $TEXT += $SUFFIX
+  inside:
+    kind: statement_list
+    inside:
+      kind: block
+      inside:
+        field: body
+        kind: for_statement
+        has: {kind: range_clause}
+constraints:
+  TEXT:
+    kind: expression_list
+    has: {kind: identifier}
+    not:
+      has: {nthChild: 2}
+  SUFFIX:
+    kind: expression_list
+    has: {kind: interpreted_string_literal}
+    not:
+      has: {nthChild: 2}
+---
+id: edu-go-1056-variadic-function
+language: Go
+severity: info
+message: A named function declares a variadic parameter.
+rule:
+  kind: variadic_parameter_declaration
+  inside:
+    kind: parameter_list
+    inside: {field: parameters, kind: function_declaration}
+---
+id: edu-go-1071-empty-else
+language: Go
+severity: info
+message: An if statement has an empty else block.
+rule:
+  kind: if_statement
+  has: {field: alternative, kind: block, regex: '^\{\s*\}$'}
+---
+id: edu-go-1095-extra-index-increment
+language: Go
+severity: info
+message: A counted loop increments its index in both the update clause and a direct body statement.
+rule:
+  kind: for_statement
+  all:
+    - has:
+        kind: for_clause
+        all:
+          - has: {field: initializer, pattern: '$INDEX := 0'}
+          - has: {field: condition, pattern: '$INDEX < $LIMIT'}
+          - has: {field: update, pattern: '$INDEX++'}
+    - has:
+        field: body
+        kind: block
+        has:
+          kind: statement_list
+          has: {kind: inc_statement, pattern: '$INDEX++'}
+constraints:
+  INDEX: {kind: identifier}
+---
+id: edu-go-1099-mixed-field-names
+language: Go
+severity: info
+message: A struct mixes snake_case and lowerCamelCase field names.
+rule:
+  kind: field_declaration_list
+  inside: {kind: struct_type}
+  all:
+    - has:
+        kind: field_declaration
+        has: {field: name, kind: field_identifier, regex: '^[a-z]+(_[a-z]+)+$'}
+    - has:
+        kind: field_declaration
+        has: {field: name, kind: field_identifier, regex: '^[a-z]+([A-Z][a-z]+)+$'}
+---
+id: edu-go-1121-four-decisions
+language: Go
+severity: info
+message: Four or more direct if statements put a function above the classroom cyclomatic complexity limit of four.
+rule:
+  kind: block
+  inside: {field: body, kind: function_declaration}
+  has:
+    kind: statement_list
+    has:
+      kind: if_statement
+      nthChild:
+        position: 4
+        ofRule: {kind: if_statement}
+---
+id: edu-go-1126-branch-local
+language: Go
+severity: info
+message: A function initializes an integer local, returns it in one if branch and otherwise returns a literal.
+utils:
+  single-integer:
+    kind: expression_list
+    has: {kind: int_literal}
+    not:
+      has: {nthChild: 2}
+rule:
+  kind: block
+  inside: {field: body, kind: function_declaration}
+  pattern:
+    context: |
+      func example() int {
+          $VALUE := $INITIAL
+          if $FLAG { return $VALUE }
+          return $FALLBACK
+      }
+    selector: block
+    strictness: cst
+constraints:
+  VALUE:
+    kind: expression_list
+    has: {kind: identifier}
+    not:
+      has: {nthChild: 2}
+  INITIAL: {matches: single-integer}
+  FLAG: {kind: identifier}
+  FALLBACK: {matches: single-integer}
+---
+id: edu-go-462-duplicate-string-key
+language: Go
+severity: info
+message: "Two key-value entries in a sequence repeat a string literal key."
+rule:
+  kind: composite_literal
+  pattern: '[]$ROW{{$KEY, $A}, {$KEY, $B}}'
+constraints:
+  ROW: {kind: type_identifier}
+  KEY: {kind: literal_element, has: {kind: interpreted_string_literal}}
+---
+id: edu-go-390-ignored-conversion
+language: Go
+severity: info
+message: "A check for a non-nil error immediately after strconv.Atoi has an empty body."
+rule:
+  pattern:
+    context: 'func check() { if $ERR != nil {} }'
+    selector: if_statement
+    strictness: cst
+  follows:
+    kind: short_var_declaration
+    pattern: '$N, $ERR := strconv.Atoi($TEXT)'
+  precedes:
+    kind: return_statement
+    pattern: 'return $N'
+constraints:
+  ERR: {kind: identifier}
+  N: {kind: identifier}
+  TEXT: {kind: identifier}
+---
+id: edu-go-1061-public-bounded-field
+language: Go
+severity: info
+message: "An exported setter clamps an exported int field of its receiver."
+rule:
+  kind: method_declaration
+  pattern:
+    context: 'func ($OBJ *$TYPE) $SET($N int) { $OBJ.$FIELD = max(0, $N) }'
+    selector: method_declaration
+    strictness: cst
+  follows:
+    pattern: |
+      type $TYPE struct { $FIELD int }
+constraints:
+  TYPE: {regex: '^[A-Z]'}
+  SET: {regex: '^[A-Z]'}
+  FIELD: {regex: '^[A-Z]'}
+---
+id: edu-go-1090-adjacent-field-read
+language: Go
+severity: info
+message: "A receiver method reads a field of another named struct through a parameter."
+rule:
+  kind: method_declaration
+  pattern: 'func ($V $VIEW) $READ($OBJ $TYPE) int { return $OBJ.$FIELD + $V.$OFFSET }'
+  follows:
+    pattern: |
+      type $VIEW struct { $OFFSET int }
+    follows:
+      pattern: |
+        type $TYPE struct { $FIELD int }
+---
+id: edu-go-1093-nested-slices
+language: Go
+severity: info
+message: "A named type starts with four nested slices."
+rule:
+  kind: slice_type
+  inside: {field: type, kind: type_spec}
+  has:
+    field: element
+    kind: slice_type
+    has:
+      field: element
+      kind: slice_type
+      has: {field: element, kind: slice_type}
+---
+id: edu-go-561-second-return
+language: Go
+severity: info
+message: "A return statement directly follows another return in the same statement list."
+rule:
+  kind: return_statement
+  follows:
+    any:
+      - kind: return_statement
+      - regex: '^;$'
+        follows: {kind: return_statement}
+  inside: {kind: statement_list}
+---
+id: edu-go-571-true-disjunction
+language: Go
+severity: info
+message: "A disjunction starts with true and has a bare identifier on the right."
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: left, kind: 'true'}
+    - has: {field: operator, regex: '^\|\|$'}
+    - has: {field: right, kind: identifier}
+---
+id: edu-go-1041-duplicate-functions
+language: Go
+severity: info
+message: "Adjacent int functions use the same parameter name and return the same expression."
+utils:
+  single-return:
+    pattern:
+      context: 'func $_($ARG int) int { return $VALUE }'
+      selector: function_declaration
+      strictness: cst
+rule:
+  matches: single-return
+  precedes: {matches: single-return}
+constraints:
+  ARG: {kind: identifier}
+---
+id: edu-go-1043-six-slice-fields
+language: Go
+severity: info
+message: "A struct exceeds the classroom limit of five separate slice field declarations."
+rule:
+  kind: field_declaration_list
+  inside: {kind: struct_type}
+  has:
+    kind: field_declaration
+    nthChild:
+      position: 6
+      ofRule:
+        kind: field_declaration
+        has: {field: type, kind: slice_type}
+---
+id: edu-go-1064-eight-parameter-declarations
+language: Go
+severity: info
+message: "A named function has at least eight ordinary parameter declarations."
+rule:
+  kind: parameter_list
+  inside: {field: parameters, kind: function_declaration}
+  has:
+    kind: parameter_declaration
+    nthChild:
+      position: 8
+      ofRule: {kind: parameter_declaration}
+---
+id: edu-go-1075-direct-goto
+language: Go
+severity: info
+message: "A goto statement appears directly in a named function body."
+rule:
+  kind: goto_statement
+  inside:
+    kind: statement_list
+    inside:
+      kind: block
+      inside: {field: body, kind: function_declaration}
+---
+id: edu-go-1077-decimal-equality
+language: Go
+severity: info
+message: "An equality test has an explicit decimal fraction on its right."
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: operator, regex: '^==$'}
+    - has: {field: right, kind: float_literal, regex: '^[0-9]+\.[0-9]+$'}
+---
+id: edu-go-1119-three-guarded-gotos
+language: Go
+severity: info
+message: "Three direct if statements with goto in their then blocks exceed the classroom limit of two."
+rule:
+  kind: statement_list
+  inside:
+    kind: block
+    inside: {field: body, kind: function_declaration}
+  has:
+    kind: if_statement
+    nthChild:
+      position: 3
+      ofRule:
+        kind: if_statement
+        has:
+          field: consequence
+          kind: block
+          has:
+            kind: statement_list
+            has: {kind: goto_statement}
+---
+id: edu-go-1124-four-nested-ifs
+language: Go
+severity: info
+message: "Four nested if statements exceed the classroom limit of three levels."
+rule:
+  pattern:
+    context: 'func example() { if $A { if $B { if $C { if $D { $$$BODY } } } } }'
+    selector: if_statement
+---
+id: edu-go-783-addition-and-shift
+language: Go
+severity: info
+message: "An unparenthesized left shift is the right operand of addition."
+rule:
+  kind: binary_expression
+  pattern: $X + $Y << 1
+constraints:
+  X: {kind: identifier}
+  Y: {kind: identifier}
+---
+id: edu-go-1048-six-parameter-receivers
+language: Go
+severity: info
+message: "A function adds the results of the same no-argument method on six parameters in order."
+rule:
+  pattern:
+    context: |
+      func $FN($A, $B, $C, $D, $E, $F $TYPE) int {
+        return $A.$GET() + $B.$GET() + $C.$GET() + $D.$GET() + $E.$GET() + $F.$GET()
+      }
+    selector: function_declaration
+    strictness: cst
+constraints:
+  TYPE: {kind: type_identifier}
+---
+id: edu-go-1052-repeated-fraction
+language: Go
+severity: info
+message: "Two locals in one declaration are initialized to the same nonzero decimal fraction."
+rule:
+  kind: short_var_declaration
+  pattern: $X, $Y := $RATE, $RATE
+constraints:
+  X: {kind: identifier}
+  Y: {kind: identifier}
+  RATE: {kind: float_literal, regex: '^0\.[0-9]*[1-9][0-9]*$'}
+---
+id: edu-go-1106-literal-cap
+language: Go
+severity: info
+message: "An if compares a name with a multi-digit integer and returns the same literal."
+rule:
+  pattern:
+    context: 'if $N > $LIMIT { return $LIMIT }'
+    selector: if_statement
+    strictness: cst
+constraints:
+  N: {kind: identifier}
+  LIMIT: {regex: '^[1-9][0-9]+$'}
+---
+id: edu-go-1122-addition-volume
+language: Go
+severity: info
+message: "Ten additions in a returned expression give a classroom Halstead volume lower bound of 21."
+rule:
+  kind: binary_expression
+  pattern: $A + $B + $C + $D + $E + $F + $G + $H + $I + $J + $K
+  inside:
+    kind: expression_list
+    inside: {kind: return_statement}
+---
+id: edu-go-546-open-comment
+language: Go
+severity: info
+message: "A line comment directly in a function block starts with TODO or FIXME and some text."
+rule:
+  kind: comment
+  regex: '^//[ \t]*(?:FIXME|TODO)\b[ \t:.-]*[A-Za-z0-9_]'
+  inside:
+    kind: block
+    inside: {field: body, kind: function_declaration}
+---
+id: edu-go-1078-mixed-indentation
+language: Go
+severity: info
+message: "The first two assignment lines of a function use a tab and four spaces for the same level."
+rule:
+  kind: block
+  inside: {field: body, kind: function_declaration}
+  regex: '^\{\r?\n\t[a-zA-Z_]\w* \+= [0-9]+;?\r?\n    [a-zA-Z_]\w* \+= [0-9]+;?\r?\n'
+---
+id: edu-go-1080-long-function-in-file
+language: Go
+severity: info
+message: "One top-level function starts with 13 nonblank code lines, exceeding the classroom file limit of 12."
+rule:
+  kind: function_declaration
+  inside: {kind: source_file}
+  regex: '^(?:[ \t]*[^ \t\r\n][^\r\n]*\r?\n){12}[ \t]*[^ \t\r\n]'
+  not:
+    has:
+      stopBy: end
+      any:
+        - kind: comment
+        - kind: interpreted_string_literal
+        - kind: raw_string_literal
+---
+id: edu-go-1085-commented-assignments
+language: Go
+severity: info
+message: "A function-body comment contains at least three apparent integer assignments."
+rule:
+  kind: comment
+  regex: '^/\*(?:\s*[A-Za-z_][A-Za-z_0-9]*\s*=\s*(?:0|[1-9][0-9]*)\s*;){3,}\s*\*/$'
+  inside:
+    kind: block
+    inside: {field: body, kind: function_declaration}
+---
+id: edu-go-1113-line-comment-spacing
+language: Go
+severity: info
+message: "The classroom convention requires a space before the first letter of an ordinary line comment."
+rule:
+  kind: comment
+  regex: '^//[A-Za-z]+ '
+  inside:
+    kind: block
+    inside: {field: body, kind: function_declaration}
+---
+id: edu-go-1114-if-spacing
+language: Go
+severity: info
+message: "The classroom convention requires whitespace between if and an opening parenthesis."
+rule:
+  kind: if_statement
+  regex: '^if\('
+---
+id: edu-go-1115-struct-prologue
+language: Go
+severity: info
+message: "A public top-level struct lacks the classroom header immediately before its declaration."
+rule:
+  kind: type_declaration
+  inside: {kind: source_file}
+  has:
+    kind: type_spec
+    all:
+      - has: {field: name, regex: '^[A-Z]'}
+      - has: {field: type, kind: struct_type}
+  not:
+    follows: {kind: comment, regex: '^// [A-Z]'}
+---
+id: edu-go-1117-undocumented-function
+language: Go
+severity: info
+message: "A public function with a parameter lacks an immediately preceding line of documentation."
+rule:
+  kind: function_declaration
+  all:
+    - has: {field: name, regex: '^[A-Z]'}
+    - has:
+        field: parameters
+        has: {kind: parameter_declaration}
+    - not:
+        follows: {kind: comment, regex: '^// [A-Za-z]'}
+---
+id: edu-go-595-point-identity
+language: Go
+severity: info
+message: "Equality compares two addresses in this exercise."
+rule:
+  pattern: 'func $F($A, $B *$TYPE) bool { return $A == $B }'
+constraints:
+  TYPE: {kind: type_identifier, not: {regex: '^string$'}}
+---
+id: edu-go-597-string-identity
+language: Go
+severity: info
+message: "Equality compares two addresses in this exercise."
+rule:
+  pattern: 'func $F($A, $B *string) bool { return $A == $B }'
+---
+id: edu-go-129-two-scores
+language: Go
+severity: info
+message: "The two-score exercise returns an element selected by its parameter."
+rule:
+  pattern: |
+    func $FUNC($ITEM int) int { $SCORES := [2]int{$FIRST, $SECOND}; return $SCORES[$ITEM] }
+constraints:
+  FIRST: {regex: '^[0-9]+$'}
+  SECOND: {regex: '^[0-9]+$'}
+---
+id: edu-go-190-increase
+language: Go
+severity: info
+message: "The fixed-width exercise uses a one-unit increase."
+rule:
+  pattern: |
+    func $FUNC($ITEM uint8) uint8 { return $ITEM + 1 }
+---
+id: edu-go-191-decrease
+language: Go
+severity: info
+message: "The fixed-width exercise uses a one-unit decrease."
+rule:
+  pattern: |
+    func $FUNC($ITEM uint8) uint8 { return $ITEM - 1 }
+---
+id: edu-go-197-narrow-value
+language: Go
+severity: info
+message: "The exercise explicitly stores a parameter in a narrower representation."
+rule:
+  pattern: |
+    func $FUNC($ITEM uint16) uint16 { return uint16(uint8($ITEM)) }
+---
+id: edu-go-369-twelve-parts
+language: Go
+severity: info
+message: "The divisor of twelve is the sole function parameter."
+rule:
+  pattern: |
+    func $FUNC($ITEM int) int { return 12 / $ITEM }
+---
+id: edu-go-476-point-x
+language: Go
+severity: info
+message: "The point exercise reads a coordinate through its pointer parameter."
+rule:
+  pattern: |
+    func $FUNC($ITEM *Point) int { return $ITEM.X }
+---
+id: edu-go-193-inclusive-count
+language: Go
+severity: info
+message: "The zero-based counting loop includes its upper bound."
+rule:
+  pattern: |
+    func $F($N int) int { $TOTAL := 0; for $I := 0; $I <= $N; $I++ { $TOTAL++ }; return $TOTAL }
+---
+id: edu-go-252-discarded-absolute
+language: Go
+severity: info
+message: "The absolute value is computed as a standalone statement."
+rule:
+  pattern:
+    context: 'math.Abs($X);'
+    selector: call_expression
+  inside: {kind: expression_statement}
+constraints:
+  X: {kind: identifier}
+---
+id: edu-go-674-halve-again
+language: Go
+severity: info
+message: "The sole return calls the same name with the parameter divided by two."
+rule:
+  pattern:
+    context: |
+      package lesson
+      func $F($N int) int {
+          return $F($N / 2)
+      }
+    selector: function_declaration
+    strictness: cst
+constraints:
+  N: {kind: identifier, not: {pattern: $F}}
+---
+id: edu-go-768-conditional-increment
+language: Go
+severity: info
+message: "The right operand of a short-circuit test increments a local counter."
+rule:
+  pattern:
+    context: |
+      package lesson
+      func $F($ON bool, $LIMIT int) int {
+          $I := 0
+          if $ON && func() bool { $I++; return $I > $LIMIT }() { return $LIMIT }
+          return $I
+      }
+    selector: function_declaration
+    strictness: cst
+constraints:
+  I: {kind: expression_list, has: {kind: identifier}}
+---
+id: edu-go-1109-reset-counter
+language: Go
+severity: info
+message: "Two loops with distinct bound names reuse one local counter."
+rule:
+  pattern:
+    context: |
+      package lesson
+      func $F($A int, $B int) int {
+          $I := 0
+          for $I < $A { $I++ }
+          $SAVED := $I
+          $I = 0
+          for $I < $B { $I++ }
+          return $SAVED - $I
+      }
+    selector: function_declaration
+    strictness: cst
+constraints:
+  A: {kind: identifier}
+  B: {kind: identifier, not: {pattern: $A}}
+  I: {kind: identifier}
+  SAVED: {kind: identifier, not: {pattern: $I}}
+---
+id: edu-go-1024-boxed-literals
+language: Go
+severity: info
+message: "Two interface values wrap literal operands of distinct types."
+rule:
+  kind: binary_expression
+  pattern: any($N) == any($S)
+constraints:
+  N: {kind: int_literal}
+  S: {kind: interpreted_string_literal}
+---
+id: edu-go-1107-split-step
+language: Go
+severity: info
+message: "Adjacent functions each define the same named numeric step."
+rule:
+  inside: {kind: source_file}
+  pattern:
+    context: |
+      package lesson
+      func $G($Y int) int {
+          const $K int = $V
+          return $Y - $K
+      }
+    selector: function_declaration
+    strictness: cst
+  follows:
+    pattern:
+      context: |
+        package lesson
+        func $F($X int) int {
+            const $K int = $V
+            return $X + $K
+        }
+      selector: function_declaration
+      strictness: cst
+constraints:
+  G: {kind: identifier, not: {pattern: $F}}
+  K: {kind: identifier}
+  V: {regex: '^[0-9]+$'}
+---
+id: edu-go-1108-shared-counters
+language: Go
+severity: info
+message: "Two functions update and sum the same three shared counters."
+rule:
+  inside: {kind: source_file}
+  pattern:
+    context: |
+      package lesson
+      func $G() int {
+          return $A + $B + $C
+      }
+    selector: function_declaration
+    strictness: cst
+  follows:
+    pattern:
+      context: |
+        package lesson
+        func $F() {
+            $A++
+            $B++
+            $C++
+        }
+      selector: function_declaration
+      strictness: cst
+    follows:
+      pattern:
+        context: |
+          package lesson
+          var $C int = 0
+        selector: var_declaration
+        strictness: cst
+      follows:
+        pattern:
+          context: |
+            package lesson
+            var $B int = 0
+          selector: var_declaration
+          strictness: cst
+        follows:
+          pattern:
+            context: |
+              package lesson
+              var $A int = 0
+            selector: var_declaration
+            strictness: cst
+constraints:
+  G: {kind: identifier, not: {pattern: $F}}
+  A: {kind: identifier}
+  B: {kind: identifier, not: {pattern: $A}}
+  C: {kind: identifier, not: {any: [{pattern: $A}, {pattern: $B}]}}
+---
+id: edu-go-1111-empty-output
+language: Go
+severity: info
+message: "The input is documented but the output field is empty."
+rule:
+  kind: comment
+  regex: '^//[ \t]+Input:[ \t]+\S[^:\r\n]*[ \t]+Output:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        package lesson
+        func $F($N int) int {
+            return $N * $RATE
+        }
+      selector: function_declaration
+      strictness: cst
+constraints:
+  RATE: {regex: '^[1-9][0-9]{0,2}$'}
+---
+id: edu-go-1118-empty-handling
+language: Go
+severity: info
+message: "A negative input is labeled as an error but the handling field is empty."
+rule:
+  kind: comment
+  regex: '^//[ \t]+Error:[ \t]+negative[ \t]+\S[^:\r\n]*[ \t]+Handling:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        package lesson
+        func $F($N int) int {
+            if $N < 0 { return -1 }
+            return $N
+        }
+      selector: function_declaration
+      strictness: cst
+---
+id: edu-go-1116-claims-zero
+language: Go
+severity: info
+message: "The inline comment says zero beside a positive integer literal."
+rule:
+  kind: comment
+  follows: {kind: return_statement}
+  inside:
+    kind: statement_list
+    regex: '^\s*(?:\{\s*)?return[ \t]+[1-9][0-9]{0,2}[ \t]+//[ \t]+Returns[ \t]+0\.[ \t]*\s*\}?$'

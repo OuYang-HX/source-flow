@@ -1,5 +1,7 @@
 # Juliet Java 全量运行与 PR 复核工作量
 
+本文是[原始版本](https://github.com/OuYang-HX/source-flow/tree/de5d6f3dde0a8498592560996e8f1a708774beae)的历史报告，保留当时的结果和对照。当前版本的同规则数据、差异及复现命令见[固定规则下的引擎对照](catalog.md#固定规则下的引擎对照)。下文命令在当前分支会产生新版结果。
+
 [112 类明细](results/coverage.csv) · [模拟 PR 明细](results/pr.csv) · [汇总与摘要](results/summary.json) · [评测版本](https://github.com/OuYang-HX/source-flow/tree/de5d6f3dde0a8498592560996e8f1a708774beae)
 
 [NIST SARD #111](https://samate.nist.gov/SARD/test-suites/111) 的 28,881 个合成用例全部参与，覆盖 112 类 CWE，含 10,927 个多 Java 文件用例。只解析清单关联的 46,177 个 Java 文件，保留原始字节，无需构建、JDK 或服务。既有的[两类方法内基线](README.md)仍可单独复现。

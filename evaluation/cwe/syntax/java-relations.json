@@ -1,0 +1,65 @@
+[
+  {
+    "id": "edu-java-1042-constructible-static-field",
+    "cwe": 1042,
+    "language": "Java",
+    "positive": "public final class Score { public static final Score DEFAULT = new Score(); private static int count; public Score() {} }",
+    "negative": "public final class Score { public static final Score DEFAULT = new Score(); private static int count; private Score() {} }",
+    "focus": "private static int count;",
+    "boundary": "课堂假设公开的非抽象顶层类可通过显式 public 无参构造器反复实例化。只看构造器体为空的情况，不统计实际创建次数。"
+  },
+  {
+    "id": "edu-java-1048-six-parameter-receivers",
+    "cwe": 1048,
+    "language": "Java",
+    "positive": "class Die { int face; int dots() { return face; } } class Board { int total(Die a, Die b, Die c, Die d, Die e, Die f) { return a.dots() + b.dots() + c.dots() + d.dots() + e.dots() + f.dots(); } }",
+    "negative": "class Die { int face; int dots() { return face; } } class Board { int total(Die a, Die b, Die c, Die d, Die e, Die f) { return a.dots() + b.dots() + c.dots() + d.dots() + e.dots() + e.dots(); } }",
+    "focus": "int total(Die a, Die b, Die c, Die d, Die e, Die f) { return a.dots() + b.dots() + c.dots() + d.dots() + e.dots() + f.dots(); }",
+    "boundary": "课堂上限为 5 个外部对象，假设每个形参代表一个外部对象。样例中有 6 个不同的形参名。规则只按声明顺序核对调用的接收者，未判断实参是否指向同一对象。"
+  },
+  {
+    "id": "edu-java-1061-public-bounded-field",
+    "cwe": 1061,
+    "language": "Java",
+    "positive": "public class Counter { public int count; public void setCount(int value) { this.count = Math.max(0, value); } }",
+    "negative": "public class Counter { private int count; public void setCount(int value) { this.count = Math.max(0, value); } }",
+    "focus": "public void setCount(int value) { this.count = Math.max(0, value); }",
+    "boundary": "课堂约定计数是必须保持非负的内部状态，只能通过设值方法更新。同名实例字段公开可写就不符合这项约定，其他类的封装要求需另行判断。"
+  },
+  {
+    "id": "edu-java-1062-child-typed-field",
+    "cwe": 1062,
+    "language": "Java",
+    "positive": "class Shape { private Circle preview; } class Circle extends Shape {}",
+    "negative": "class Shape { private Shape preview; } class Circle extends Shape {}",
+    "focus": "class Shape { private Circle preview; }",
+    "boundary": "假设简单类名在同一作用域内唯一。只检查相邻的父类和直接子类，看父类是否以该子类为字段类型，不跨文件追踪。"
+  },
+  {
+    "id": "edu-java-1074-eight-ancestors",
+    "cwe": 1074,
+    "language": "Java",
+    "positive": "class Level0 {} class Level1 extends Level0 {} class Level2 extends Level1 {} class Level3 extends Level2 {} class Level4 extends Level3 {} class Level5 extends Level4 {} class Level6 extends Level5 {} class Level7 extends Level6 {} class Level8 extends Level7 {}",
+    "negative": "class Level0 {} class Level1 extends Level0 {} class Level2 extends Level1 {} class Level3 extends Level2 {} class Level4 extends Level3 {} class Level5 extends Level4 {} class Level6 extends Level5 {} class Level7 extends Level6 {} class Level8 extends Level6 {}",
+    "focus": "class Level8 extends Level7 {}",
+    "boundary": "课堂上限为 7 个显式祖先。按相邻声明的简单类名逐层核对 8 条直接继承关系，假设名称唯一，不计隐式 Object，也不跨文件追踪。"
+  },
+  {
+    "id": "edu-java-1086-eleven-subclasses",
+    "cwe": 1086,
+    "language": "Java",
+    "positive": "class Shape {} class Line extends Shape {} class Arc extends Shape {} class Circle extends Shape {} class Oval extends Shape {} class Triangle extends Shape {} class Rectangle extends Shape {} class Diamond extends Shape {} class Pentagon extends Shape {} class Hexagon extends Shape {} class Star extends Shape {} class Square extends Shape {}",
+    "negative": "class Shape {} class Line extends Shape {} class Arc extends Shape {} class Circle extends Shape {} class Oval extends Shape {} class Triangle extends Shape {} class Rectangle extends Shape {} class Diamond extends Shape {} class Pentagon extends Shape {} class Hexagon extends Shape {} class Star extends Shape {} class Square extends Rectangle {}",
+    "focus": "class Shape {}",
+    "boundary": "课堂上限为 10 个直接子类。假设顶层类名唯一，只统计同文件中以简单类名显式继承该类的顶层声明，不计间接子类。"
+  },
+  {
+    "id": "edu-java-1090-adjacent-field-read",
+    "cwe": 1090,
+    "language": "Java",
+    "positive": "class Dot { int x; } class Plot { int x; int read(Dot d) { return d.x; } }",
+    "negative": "class Dot { int x; } class Plot { int x; int read(Dot d) { return this.x; } }",
+    "focus": "int read(Dot d) { return d.x; }",
+    "boundary": "假设形参类型名唯一指向紧邻的前一个类。只检查整数方法直接返回形参字段值的情况，按字段名核对该类中的声明，不判断字段是否应对外公开。"
+  }
+]

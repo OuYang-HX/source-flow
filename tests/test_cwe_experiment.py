@@ -13,11 +13,13 @@ from unittest.mock import patch
 from evaluation.cwe import experiment as ex
 from evaluation.cwe.__main__ import write_csv
 from evaluation.cwe.juliet import Case, load_juliet
+from jstring.symbols import Symbols
 
 FILE = "Fixture0042.java"
 DATA = "/* 宽 */ class Panel { int size(){ int n=4; return 12 / n; } }\r\n".encode()
 AT = DATA.rindex(b"n;")
 REFERENCE = Path(__file__).resolve().parents[1] / "evaluation" / "cwe" / "reference.csv"
+CURRENT = REFERENCE.parent / "results" / "catalog" / "primitive-fields.csv"
 
 
 def capture(start, end):
@@ -112,7 +114,9 @@ class ExperimentTests(unittest.TestCase):
 class CorpusTests(unittest.TestCase):
     def test_real_pair_and_blinded_method_names(self):
         archive, cli = Path(os.environ["JULIET_JAVA_ZIP"]), os.environ["AST_GREP"]
-        results = ex.experiment(archive, cli, rounds=1, details=True)
+        # Keep the published, pre-field ablation and all its assertions alive.
+        with patch.object(Symbols, "primitive_literal", return_value=None):
+            results = ex.experiment(archive, cli, rounds=1, details=True)
         stream = StringIO()
         write_csv(results, stream)
         self.assertEqual(stream.getvalue(), REFERENCE.read_text(encoding="utf-8"))
@@ -133,6 +137,42 @@ class CorpusTests(unittest.TestCase):
         cases, stats = load_juliet(archive)
         renamed = [replace(c, source=c.source.replace(b"good", b"unit").replace(b"bad", b"run"))
                    for c in cases]
+        with patch.object(ex, "load_juliet", return_value=(renamed, stats)), \
+                patch.object(Symbols, "primitive_literal", return_value=None):
+            blind = ex.experiment(archive, cli, rounds=1, details=True)
+        self.assertEqual(results["profiles"], blind["profiles"])
+
+    def test_current_results_and_blinded_method_names(self):
+        archive, cli = Path(os.environ["JULIET_JAVA_ZIP"]), os.environ["AST_GREP"]
+        results = ex.experiment(archive, cli, rounds=1, details=True)
+        stream = StringIO()
+        write_csv(results, stream)
+        self.assertEqual(stream.getvalue(), CURRENT.read_text("utf-8"))
+        cases, stats = load_juliet(archive)
+        renamed = [replace(c, source=c.source.replace(b"good", b"unit").replace(b"bad", b"run"))
+                   for c in cases]
         with patch.object(ex, "load_juliet", return_value=(renamed, stats)):
             blind = ex.experiment(archive, cli, rounds=1, details=True)
         self.assertEqual(results["profiles"], blind["profiles"])
+        for profile, (raw, kept, fp) in {"basic": (828, 744, 472), "guarded": (564, 480, 224)}.items():
+            item = results["profiles"][profile]
+            group = item["overall"]
+            self.assertEqual(group["baseline"]["sites"], raw)
+            self.assertEqual(group["combined"]["sites"], kept)
+            self.assertEqual((group["combined"]["tp"], group["combined"]["fp"]), (195, fp))
+            self.assertEqual(item["manifestOverlap"]["combinedMethods"], 178)
+            self.assertEqual(item["pointOnly"]["overall"]["combined"]["fn"], 17)
+            self.assertEqual(len(item["methods"]), 781)
+        with REFERENCE.open(encoding="utf-8", newline="") as old:
+            before = list(csv.DictReader(old))
+        changed = []
+        for a, b in zip(before, csv.DictReader(StringIO(stream.getvalue())), strict=True):
+            for col in ("key", "positive", "flaw_lines", "basic_sites", "guarded_sites",
+                        "basic_lines", "guarded_lines"):
+                self.assertEqual(a[col], b[col])
+            if a != b:
+                self.assertEqual(a["positive"], "0")
+                for name in ("basic_kept", "guarded_kept"):
+                    self.assertEqual((a[name], b[name]), ("1", "0"))
+                changed.append(a["key"])
+        self.assertEqual(len(changed), 28)

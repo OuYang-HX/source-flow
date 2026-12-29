@@ -1,0 +1,662 @@
+id: edu-rust-482-standalone-equality
+language: Rust
+severity: info
+message: A standalone expression statement compares two identifiers with ==.
+rule:
+  kind: expression_statement
+  has:
+    kind: binary_expression
+    all:
+      - has: {field: left, kind: identifier}
+      - has: {field: operator, regex: '^==$'}
+      - has: {field: right, kind: identifier}
+---
+id: edu-rust-571-true-disjunction
+language: Rust
+severity: info
+message: A disjunction starts with the literal true and has an identifier on the right.
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: left, kind: boolean_literal, regex: '^true$'}
+    - has: {field: operator, regex: '^\|\|$'}
+    - has: {field: right, kind: identifier}
+---
+id: edu-rust-1041-duplicate-functions
+language: Rust
+severity: info
+message: Adjacent i32 functions have the same single i32 parameter and the same tail expression.
+utils:
+  single-expression:
+    kind: function_item
+    pattern:
+      context: 'fn $_($ARG: i32) -> i32 { $VALUE }'
+      selector: function_item
+      strictness: cst
+rule:
+  matches: single-expression
+  precedes: {matches: single-expression}
+constraints:
+  ARG: {kind: identifier}
+---
+id: edu-rust-1043-six-tuple-fields
+language: Rust
+severity: info
+message: A struct exceeds the classroom limit of five fields with explicit tuple types.
+rule:
+  kind: field_declaration_list
+  inside: {field: body, kind: struct_item}
+  has:
+    kind: field_declaration
+    nthChild:
+      position: 6
+      ofRule:
+        kind: field_declaration
+        has: {field: type, kind: tuple_type}
+---
+id: edu-rust-1064-eight-parameters
+language: Rust
+severity: info
+message: A function exceeds the classroom limit of seven ordinary parameters.
+rule:
+  kind: parameters
+  inside: {field: parameters, kind: function_item}
+  has:
+    kind: parameter
+    nthChild:
+      position: 8
+      ofRule: {kind: parameter}
+---
+id: edu-rust-1071-empty-match-arm
+language: Rust
+severity: info
+message: A match arm evaluates to an empty block.
+rule:
+  kind: match_arm
+  has: {field: value, kind: block, regex: '^\{\s*\}$'}
+---
+id: edu-rust-1077-float-equality
+language: Rust
+severity: info
+message: An equality comparison has a decimal fraction with an explicit f32 or f64 suffix on the right.
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: operator, regex: '^==$'}
+    - has: {field: right, kind: float_literal, regex: '^[0-9]+\.[0-9]+f(32|64)$'}
+---
+id: edu-rust-1093-nested-tuple-alias
+language: Rust
+severity: info
+message: A type alias exceeds the classroom limit of three directly nested tuple levels.
+rule:
+  kind: tuple_type
+  inside: {field: type, kind: type_item}
+  has:
+    kind: tuple_type
+    has:
+      kind: tuple_type
+      has: {kind: tuple_type}
+---
+id: edu-rust-1099-mixed-parameter-names
+language: Rust
+severity: info
+message: A function mixes snake_case and lowerCamelCase parameter names.
+rule:
+  kind: parameters
+  inside: {field: parameters, kind: function_item}
+  all:
+    - has:
+        kind: parameter
+        has: {field: pattern, kind: identifier, regex: '^[a-z]+(_[a-z]+)+$'}
+    - has:
+        kind: parameter
+        has: {field: pattern, kind: identifier, regex: '^[a-z]+([A-Z][a-z]+)+$'}
+---
+id: edu-rust-1124-four-nested-ifs
+language: Rust
+severity: info
+message: Four directly nested if expressions exceed the classroom limit of three levels.
+rule:
+  pattern:
+    context: 'if $A { if $B { if $C { if $D { $$$BODY } } } }'
+    selector: if_expression
+---
+id: edu-rust-462-duplicate-string-key
+language: Rust
+severity: info
+message: "Two key-value entries in a sequence repeat a string literal key."
+rule:
+  kind: array_expression
+  pattern: '[($KEY, $A), ($KEY, $B)]'
+constraints:
+  KEY: {kind: string_literal}
+---
+id: edu-rust-390-ignored-nan
+language: Rust
+severity: info
+message: "An empty is_nan branch immediately follows a square root calculation."
+rule:
+  pattern:
+    context: 'fn check() { if $VALUE.is_nan() {} }'
+    selector: if_expression
+    strictness: cst
+  inside:
+    kind: expression_statement
+    follows:
+      kind: let_declaration
+      pattern: 'let $VALUE = $X.sqrt();'
+    precedes: {kind: identifier, pattern: '$VALUE'}
+constraints:
+  X: {kind: identifier}
+  VALUE: {kind: identifier}
+---
+id: edu-rust-1061-public-bounded-field
+language: Rust
+severity: info
+message: "A public setter clamps a public i32 field of the preceding struct."
+rule:
+  kind: impl_item
+  pattern:
+    context: 'impl $TYPE { pub fn $SET(&mut self, $N: i32) { self.$FIELD = $N.max(0); } }'
+    selector: impl_item
+    strictness: cst
+  follows:
+    pattern:
+      context: 'pub struct $TYPE { pub $FIELD: i32 }'
+      selector: struct_item
+      strictness: cst
+---
+id: edu-rust-1090-adjacent-field-read
+language: Rust
+severity: info
+message: "An inherent method reads a field of another struct through a reference."
+rule:
+  kind: function_item
+  pattern: 'fn $READ(&self, $OBJ: &$TYPE) -> i32 { $OBJ.$FIELD + self.$OFFSET }'
+  inside:
+    kind: declaration_list
+    inside:
+      pattern: 'impl $VIEW { $$$ }'
+      follows:
+        pattern: 'struct $VIEW { $OFFSET: i32 }'
+        follows:
+          pattern: 'struct $TYPE { $FIELD: i32 }'
+---
+id: edu-rust-561-tail-after-return
+language: Rust
+severity: info
+message: "A function body ends with an integer expression immediately after a return statement."
+rule:
+  kind: integer_literal
+  follows:
+    kind: expression_statement
+    has: {kind: return_expression}
+  inside:
+    kind: block
+    inside: {field: body, kind: function_item}
+---
+id: edu-rust-563-overwritten-initializer
+language: Rust
+severity: info
+message: "A mutable local initialized with an integer is immediately assigned another integer."
+rule:
+  kind: let_declaration
+  pattern: let mut $NAME = $FIRST;
+  precedes:
+    kind: expression_statement
+    has:
+      kind: assignment_expression
+      pattern: $NAME = $SECOND
+constraints:
+  NAME: {kind: identifier}
+  FIRST: {kind: integer_literal}
+  SECOND: {kind: integer_literal}
+---
+id: edu-rust-570-false-conjunction
+language: Rust
+severity: info
+message: "A conjunction starts with false and has a bare identifier on the right."
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: left, kind: boolean_literal, regex: '^false$'}
+    - has: {field: operator, regex: '^&&$'}
+    - has: {field: right, kind: identifier}
+---
+id: edu-rust-1095-while-decrement
+language: Rust
+severity: info
+message: "A while loop tests an identifier against zero and subtracts one from it in the body."
+rule:
+  pattern:
+    context: 'while $N > 0 { $N -= 1; }'
+    selector: while_expression
+    strictness: cst
+constraints:
+  N: {kind: identifier}
+---
+id: edu-rust-1121-four-decisions
+language: Rust
+severity: info
+message: "Four direct if statements give a classroom cyclomatic complexity lower bound of five."
+rule:
+  kind: block
+  inside: {field: body, kind: function_item}
+  has:
+    kind: expression_statement
+    nthChild:
+      position: 4
+      ofRule:
+        kind: expression_statement
+        has: {kind: if_expression}
+---
+id: edu-rust-1126-branch-local
+language: Rust
+severity: info
+message: "A function initializes an integer local used only as the value of one if branch."
+rule:
+  kind: block
+  inside: {field: body, kind: function_item}
+  pattern:
+    context: 'fn example() -> i32 { let $N = $VALUE; if $FLAG { $N } else { $OTHER } }'
+    selector: block
+    strictness: cst
+constraints:
+  N: {kind: identifier}
+  VALUE: {kind: integer_literal}
+  FLAG: {kind: identifier, not: {pattern: $N}}
+  OTHER: {kind: integer_literal}
+---
+id: edu-rust-783-addition-and-shift
+language: Rust
+severity: info
+message: "An unparenthesized addition is the left operand of a left shift."
+rule:
+  kind: binary_expression
+  pattern: $X + $Y << 1
+constraints:
+  X: {kind: identifier}
+  Y: {kind: identifier}
+---
+id: edu-rust-1048-six-parameter-receivers
+language: Rust
+severity: info
+message: "A function adds the results of the same no-argument method on six parameters in order."
+rule:
+  pattern:
+    context: |
+      fn $FN($A: $TYPE, $B: $TYPE, $C: $TYPE, $D: $TYPE, $E: $TYPE, $F: $TYPE) -> i32 {
+        $A.$GET() + $B.$GET() + $C.$GET() + $D.$GET() + $E.$GET() + $F.$GET()
+      }
+    selector: function_item
+    strictness: cst
+constraints:
+  TYPE: {kind: type_identifier}
+---
+id: edu-rust-1052-repeated-fraction
+language: Rust
+severity: info
+message: "Two locals in one declaration are initialized to the same nonzero decimal fraction."
+rule:
+  kind: let_declaration
+  pattern: let ($X, $Y) = ($RATE, $RATE);
+constraints:
+  X: {kind: identifier}
+  Y: {kind: identifier}
+  RATE: {kind: float_literal, regex: '^0\.[0-9]*[1-9][0-9]*$'}
+---
+id: edu-rust-1106-literal-cap
+language: Rust
+severity: info
+message: "An if compares a name with a multi-digit integer and returns the same literal."
+rule:
+  pattern:
+    context: 'if $N > $LIMIT { return $LIMIT; }'
+    selector: if_expression
+    strictness: cst
+constraints:
+  N: {kind: identifier}
+  LIMIT: {regex: '^[1-9][0-9]+$'}
+---
+id: edu-rust-1122-addition-volume
+language: Rust
+severity: info
+message: "Ten additions in a returned expression give a classroom Halstead volume lower bound of 21."
+rule:
+  kind: binary_expression
+  pattern: $A + $B + $C + $D + $E + $F + $G + $H + $I + $J + $K
+  inside:
+    kind: return_expression
+---
+id: edu-rust-546-open-comment
+language: Rust
+severity: info
+message: "A line comment directly in a function block starts with TODO or FIXME and some text."
+rule:
+  kind: line_comment
+  regex: '^//[ \t]*(?:FIXME|TODO)\b[ \t:.-]*[A-Za-z0-9_]'
+  inside:
+    kind: block
+    inside: {field: body, kind: function_item}
+---
+id: edu-rust-1078-mixed-indentation
+language: Rust
+severity: info
+message: "The first two assignment lines of a function use a tab and four spaces for the same level."
+rule:
+  kind: block
+  inside: {field: body, kind: function_item}
+  regex: '^\{\r?\n\t[a-zA-Z_]\w* \+= [0-9]+;?\r?\n    [a-zA-Z_]\w* \+= [0-9]+;?\r?\n'
+---
+id: edu-rust-1080-long-function-in-file
+language: Rust
+severity: info
+message: "One top-level function starts with 13 nonblank code lines, exceeding the classroom file limit of 12."
+rule:
+  kind: function_item
+  inside: {kind: source_file}
+  regex: '^(?:[ \t]*[^ \t\r\n][^\r\n]*\r?\n){12}[ \t]*[^ \t\r\n]'
+  not:
+    has:
+      stopBy: end
+      any:
+        - kind: line_comment
+        - kind: block_comment
+        - kind: raw_string_literal
+        - kind: string_literal
+---
+id: edu-rust-1085-commented-assignments
+language: Rust
+severity: info
+message: "A function-body comment contains at least three apparent integer assignments."
+rule:
+  kind: block_comment
+  regex: '^/\*(?:\s*[A-Za-z_][A-Za-z_0-9]*\s*=\s*(?:0|[1-9][0-9]*)\s*;){3,}\s*\*/$'
+  inside:
+    kind: block
+    inside: {field: body, kind: function_item}
+---
+id: edu-rust-1113-line-comment-spacing
+language: Rust
+severity: info
+message: "The classroom convention requires a space before the first letter of an ordinary line comment."
+rule:
+  kind: line_comment
+  regex: '^//[A-Za-z]+ '
+  inside:
+    kind: block
+    inside: {field: body, kind: function_item}
+---
+id: edu-rust-1114-if-spacing
+language: Rust
+severity: info
+message: "The classroom convention requires whitespace between if and an opening parenthesis."
+rule:
+  kind: if_expression
+  regex: '^if\('
+---
+id: edu-rust-1115-struct-prologue
+language: Rust
+severity: info
+message: "A public top-level struct lacks the classroom header immediately before its declaration."
+rule:
+  kind: struct_item
+  inside: {kind: source_file}
+  has: {kind: visibility_modifier, regex: '^pub$'}
+  not:
+    follows: {kind: line_comment, regex: '^/// '}
+---
+id: edu-rust-1117-undocumented-function
+language: Rust
+severity: info
+message: "A public function with a parameter lacks an immediately preceding line of documentation."
+rule:
+  kind: function_item
+  inside: {kind: source_file}
+  all:
+    - has: {kind: visibility_modifier, regex: '^pub$'}
+    - has:
+        field: parameters
+        has: {kind: parameter}
+    - not:
+        follows: {kind: line_comment, regex: '^/// '}
+---
+id: edu-rust-129-two-scores
+language: Rust
+severity: info
+message: "The two-score exercise returns an element selected by its parameter."
+rule:
+  pattern: |
+    fn $FUNC($ITEM: usize) -> i32 { let $SCORES = [$FIRST, $SECOND]; $SCORES[$ITEM] }
+constraints:
+  FIRST: {regex: '^[0-9]+$'}
+  SECOND: {regex: '^[0-9]+$'}
+---
+id: edu-rust-190-increase
+language: Rust
+severity: info
+message: "The fixed-width exercise uses a one-unit increase."
+rule:
+  pattern: |
+    fn $FUNC($ITEM: u8) -> u8 { $ITEM + 1 }
+---
+id: edu-rust-191-decrease
+language: Rust
+severity: info
+message: "The fixed-width exercise uses a one-unit decrease."
+rule:
+  pattern: |
+    fn $FUNC($ITEM: u8) -> u8 { $ITEM - 1 }
+---
+id: edu-rust-197-narrow-value
+language: Rust
+severity: info
+message: "The exercise explicitly stores a parameter in a narrower representation."
+rule:
+  pattern: |
+    fn $FUNC($ITEM: u16) -> u16 { ($ITEM as u8) as u16 }
+---
+id: edu-rust-369-twelve-parts
+language: Rust
+severity: info
+message: "The divisor of twelve is the sole function parameter."
+rule:
+  pattern: |
+    fn $FUNC($ITEM: i32) -> i32 { 12 / $ITEM }
+---
+id: edu-rust-193-inclusive-count
+language: Rust
+severity: info
+message: "The zero-based counting loop includes its upper bound."
+rule:
+  pattern: |
+    fn $F($N: i32) -> i32 { let mut $TOTAL = 0; for $I in 0..=$N { $TOTAL += 1; } $TOTAL }
+---
+id: edu-rust-252-discarded-absolute
+language: Rust
+severity: info
+message: "The absolute value is computed as a standalone statement."
+rule:
+  pattern:
+    context: 'f64::abs($X);'
+    selector: call_expression
+  inside: {kind: expression_statement}
+constraints:
+  X: {kind: identifier}
+---
+id: edu-rust-674-halve-again
+language: Rust
+severity: info
+message: "The sole return calls the same name with the parameter divided by two."
+rule:
+  pattern:
+    context: |
+      fn $F($N: i32) -> i32 {
+          return $F($N / 2);
+      }
+    selector: function_item
+    strictness: cst
+constraints:
+  N: {kind: identifier, not: {pattern: $F}}
+---
+id: edu-rust-768-conditional-increment
+language: Rust
+severity: info
+message: "The right operand of a short-circuit test increments a local counter."
+rule:
+  pattern:
+    context: |
+      fn $F($ON: bool, $LIMIT: i32) -> i32 {
+          let mut $I = 0;
+          if $ON && { $I += 1; $I > $LIMIT } { return $LIMIT; }
+          return $I;
+      }
+    selector: function_item
+    strictness: cst
+constraints:
+  I: {kind: identifier}
+---
+id: edu-rust-1109-reset-counter
+language: Rust
+severity: info
+message: "Two loops with distinct bound names reuse one local counter."
+rule:
+  pattern:
+    context: |
+      fn $F($A: i32, $B: i32) -> i32 {
+          let mut $I = 0;
+          while $I < $A { $I += 1; }
+          let $SAVED = $I;
+          $I = 0;
+          while $I < $B { $I += 1; }
+          return $SAVED - $I;
+      }
+    selector: function_item
+    strictness: cst
+constraints:
+  A: {kind: identifier}
+  B: {kind: identifier, not: {pattern: $A}}
+  I: {kind: identifier}
+  SAVED: {kind: identifier, not: {pattern: $I}}
+---
+id: edu-rust-1107-split-step
+language: Rust
+severity: info
+message: "Adjacent functions each define the same named numeric step."
+rule:
+  inside: {kind: source_file}
+  pattern:
+    context: |
+      fn $G($Y: i32) -> i32 {
+          const $K: i32 = $V;
+          $Y - $K
+      }
+    selector: function_item
+    strictness: cst
+  follows:
+    pattern:
+      context: |
+        fn $F($X: i32) -> i32 {
+            const $K: i32 = $V;
+            $X + $K
+        }
+      selector: function_item
+      strictness: cst
+constraints:
+  G: {kind: identifier, not: {pattern: $F}}
+  K: {kind: identifier}
+  V: {regex: '^[0-9]+$'}
+---
+id: edu-rust-1108-shared-counters
+language: Rust
+severity: info
+message: "Two functions update and sum the same three shared counters."
+rule:
+  inside: {kind: source_file}
+  pattern:
+    context: |
+      fn $G() -> i32 {
+          $A.load(Ordering::SeqCst) + $B.load(Ordering::SeqCst) + $C.load(Ordering::SeqCst)
+      }
+    selector: function_item
+    strictness: cst
+  follows:
+    pattern:
+      context: |
+        fn $F() {
+            $A.fetch_add(1, Ordering::SeqCst);
+            $B.fetch_add(1, Ordering::SeqCst);
+            $C.fetch_add(1, Ordering::SeqCst);
+        }
+      selector: function_item
+      strictness: cst
+    follows:
+      pattern:
+        context: |
+          static $C: AtomicI32 = AtomicI32::new(0);
+        selector: static_item
+        strictness: cst
+      follows:
+        pattern:
+          context: |
+            static $B: AtomicI32 = AtomicI32::new(0);
+          selector: static_item
+          strictness: cst
+        follows:
+          pattern:
+            context: |
+              static $A: AtomicI32 = AtomicI32::new(0);
+            selector: static_item
+            strictness: cst
+constraints:
+  G: {kind: identifier, not: {pattern: $F}}
+  A: {kind: identifier}
+  B: {kind: identifier, not: {pattern: $A}}
+  C: {kind: identifier, not: {any: [{pattern: $A}, {pattern: $B}]}}
+---
+id: edu-rust-1111-empty-output
+language: Rust
+severity: info
+message: "The input is documented but the output field is empty."
+rule:
+  kind: line_comment
+  regex: '^//[ \t]+Input:[ \t]+\S[^:\r\n]*[ \t]+Output:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        fn $F($N: i32) -> i32 {
+            return $N * $RATE;
+        }
+      selector: function_item
+      strictness: cst
+constraints:
+  RATE: {regex: '^[1-9][0-9]{0,2}$'}
+---
+id: edu-rust-1118-empty-handling
+language: Rust
+severity: info
+message: "A negative input is labeled as an error but the handling field is empty."
+rule:
+  kind: line_comment
+  regex: '^//[ \t]+Error:[ \t]+negative[ \t]+\S[^:\r\n]*[ \t]+Handling:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        fn $F($N: i32) -> i32 {
+            if $N < 0 { return -1; }
+            return $N;
+        }
+      selector: function_item
+      strictness: cst
+---
+id: edu-rust-1116-claims-zero
+language: Rust
+severity: info
+message: "The inline comment says zero beside a positive integer literal."
+rule:
+  kind: line_comment
+  follows: {kind: expression_statement}
+  inside:
+    kind: block
+    regex: '^\s*(?:\{\s*)?return[ \t]+[1-9][0-9]{0,2};[ \t]+//[ \t]+Returns[ \t]+0\.[ \t]*\s*\}?$'

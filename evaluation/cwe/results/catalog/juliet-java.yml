@@ -1,0 +1,323 @@
+# A package declaration is a per-file transport check in this pinned corpus.
+id: suite-package
+language: Java
+severity: info
+message: Confirm the file passed through both parsers.
+rule:
+  kind: package_declaration
+---
+# Neutral task. Unknown provenance is different from a CWE classification.
+id: suite-argument
+language: Java
+severity: info
+message: Classify a bare identifier used as an argument.
+rule:
+  all:
+    - kind: identifier
+    - inside:
+        kind: argument_list
+
+---
+# Synthetic Java fixtures only. V is the identifier used for scoring each site.
+id: juliet-369
+language: Java
+severity: info
+message: Check the divisor $V.
+rule:
+  all:
+    - any:
+        - pattern: $A / $V
+        - pattern: $A % $V
+constraints:
+  A:
+    any:
+      - kind: identifier
+      - kind: decimal_integer_literal
+      - kind: hex_integer_literal
+      - kind: octal_integer_literal
+      - kind: binary_integer_literal
+  V:
+    kind: identifier
+---
+id: juliet-476
+language: Java
+severity: info
+message: Check the receiver $V.
+rule:
+  all:
+    - any:
+        - pattern: $V.length()
+        - pattern: $V.toString()
+        - pattern:
+            context: int n = $V.length;
+            selector: field_access
+constraints:
+  V:
+    kind: identifier
+
+---
+# Synthetic Java fixtures only. Exclude a single print in the then branch
+# when the same parameter or local has just been checked. Keep writes in scope.
+id: guard-369
+language: Java
+severity: info
+message: Check the divisor $V.
+rule:
+  all:
+    - any:
+        - pattern: $A / $V
+        - pattern: $A % $V
+    - not:
+        inside:
+          stopBy: end
+          kind: expression_statement
+          pattern: IO.writeLine($ARG);
+          not:
+            has:
+              stopBy: end
+              any:
+                - kind: assignment_expression
+                - kind: update_expression
+                - kind: lambda_expression
+                - kind: class_body
+          any:
+            - inside: &positive
+                field: consequence
+                kind: if_statement
+                has:
+                  field: condition
+                  any:
+                    - pattern: ($V != 0)
+                    - pattern: (0 != $V)
+                any:
+                  - follows: &declared
+                      stopBy: end
+                      kind: local_variable_declaration
+                      has:
+                        kind: variable_declarator
+                        has: {field: name, pattern: $V}
+                  - inside:
+                      stopBy: {kind: method_declaration}
+                      follows: *declared
+                  - inside:
+                      stopBy: {kind: method_declaration}
+                      kind: method_declaration
+                      has:
+                        field: parameters
+                        has:
+                          kind: formal_parameter
+                          has: {field: name, pattern: $V}
+            - inside:
+                pattern: '{ IO.writeLine($ARG); }'
+                inside: *positive
+constraints:
+  A:
+    any:
+      - kind: identifier
+      - kind: decimal_integer_literal
+      - kind: hex_integer_literal
+      - kind: octal_integer_literal
+      - kind: binary_integer_literal
+  V:
+    kind: identifier
+---
+id: guard-476
+language: Java
+severity: info
+message: Check the receiver $V.
+rule:
+  all:
+    - any:
+        - pattern: $V.length()
+        - pattern: $V.toString()
+        - pattern:
+            context: int n = $V.length;
+            selector: field_access
+    - not:
+        inside:
+          stopBy: end
+          kind: expression_statement
+          pattern: IO.writeLine($ARG);
+          not:
+            has:
+              stopBy: end
+              any:
+                - kind: assignment_expression
+                - kind: update_expression
+                - kind: lambda_expression
+                - kind: class_body
+          any:
+            - inside: &positive
+                field: consequence
+                kind: if_statement
+                has:
+                  field: condition
+                  any:
+                    - pattern: ($V != null)
+                    - pattern: (null != $V)
+                any:
+                  - follows: &declared
+                      stopBy: end
+                      kind: local_variable_declaration
+                      has:
+                        kind: variable_declarator
+                        has: {field: name, pattern: $V}
+                  - inside:
+                      stopBy: {kind: method_declaration}
+                      follows: *declared
+                  - inside:
+                      stopBy: {kind: method_declaration}
+                      kind: method_declaration
+                      has:
+                        field: parameters
+                        has:
+                          kind: formal_parameter
+                          has: {field: name, pattern: $V}
+            - inside:
+                pattern: '{ IO.writeLine($ARG); }'
+                inside: *positive
+constraints:
+  V:
+    kind: identifier
+
+---
+# Arithmetic exercises from the fixed Juliet Java 1.3 teaching corpus.
+# V is the operand to query. Doubling belongs to both grading categories.
+id: op-add
+language: Java
+severity: info
+message: Add one to $V.
+rule:
+  any:
+    - pattern: $V + 1
+    - pattern: $V + 1L
+    - pattern: $V + 1l
+constraints:
+  V: {kind: identifier}
+---
+id: op-subtract
+language: Java
+severity: info
+message: Subtract one from $V.
+rule:
+  any:
+    - pattern: $V - 1
+    - pattern: $V - 1L
+    - pattern: $V - 1l
+constraints:
+  V: {kind: identifier}
+---
+id: op-multiply
+language: Java
+severity: info
+message: Double $V in the upper bound exercise.
+rule:
+  any:
+    - pattern: $V * 2
+    - pattern: $V * 2L
+    - pattern: $V * 2l
+constraints:
+  V: {kind: identifier}
+---
+id: op-multiply-low
+language: Java
+severity: info
+message: Double $V in the lower bound exercise.
+rule:
+  any:
+    - pattern: $V * 2
+    - pattern: $V * 2L
+    - pattern: $V * 2l
+constraints:
+  V: {kind: identifier}
+---
+id: op-square
+language: Java
+severity: info
+message: Square $V.
+rule:
+  pattern: $V * $V
+constraints:
+  V: {kind: identifier}
+---
+id: op-increment
+language: Java
+severity: info
+message: Increment $V.
+rule:
+  any:
+    - pattern: '++$V'
+    - pattern: '$V++'
+constraints:
+  V: {kind: identifier}
+---
+id: op-decrement
+language: Java
+severity: info
+message: Decrement $V.
+rule:
+  any:
+    - pattern: '--$V'
+    - pattern: '$V--'
+constraints:
+  V: {kind: identifier}
+---
+id: op-narrow
+language: Java
+severity: info
+message: Convert $V to a signed integral type.
+rule:
+  kind: cast_expression
+  any:
+    - pattern: {context: 'int k = (byte)($V);', selector: cast_expression}
+    - pattern: {context: 'int k = (short)($V);', selector: cast_expression}
+    - pattern: {context: 'int k = (int)($V);', selector: cast_expression}
+    - pattern: {context: 'int k = (byte)$V;', selector: cast_expression}
+    - pattern: {context: 'int k = (short)$V;', selector: cast_expression}
+    - pattern: {context: 'int k = (int)$V;', selector: cast_expression}
+constraints:
+  V: {kind: identifier}
+---
+id: op-index
+language: Java
+severity: info
+message: Use $V as the array index.
+rule:
+  pattern:
+    context: int n = $A[$V];
+    selector: array_access
+constraints:
+  A: {kind: identifier}
+  V: {kind: identifier}
+---
+id: op-size
+language: Java
+severity: info
+message: Use $V as the length in the first-element exercise.
+rule:
+  pattern:
+    context: int[] a = new int[$V];
+    selector: array_creation_expression
+  # The pattern alone also matches the prefix of new int[n][m].
+  not:
+    has:
+      any:
+        - kind: dimensions
+        - kind: array_initializer
+        - kind: dimensions_expr
+          follows:
+            stopBy: end
+            kind: dimensions_expr
+constraints:
+  V: {kind: identifier}
+---
+id: op-floating
+language: Java
+severity: info
+message: Record the floating point divisor $V separately.
+rule:
+  any:
+    - pattern: 100.0 / $V
+    - pattern: 100.0 % $V
+constraints:
+  V: {kind: identifier}

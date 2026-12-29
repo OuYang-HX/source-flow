@@ -34,6 +34,7 @@ uv run --no-sync python -m jstring annotate --capture WIDTH \
 | 当前位置或普通返回路径上的值 | `state` | `kind`、`value`、`evidence`、`complete`、`reasons` |
 | 局部定义到使用、使用到定义 | `reaching` | `selectedUses`、`reachingDefinitions`、`selectedDefinitions`、`reachedUses` |
 | 条件收窄后的范围 | `constraints` | `interval.lower`、`interval.upper`、`nullness` |
+| 条件收窄后哪些语句块仍有可能执行 | `reachability` | `mayReach`、`reachedBlocks`、`excludedBlocks`、`expressionObserved` |
 | 声明、分支与控制依赖 | `types,dominance` | `basis`、`selectedBlocks`、`controlDependencies` |
 | 排查一次写入怎样进入求解器 | `ir,reaching,aliases` | `instructions`、`slots`、`definitions`、`uses`、`pairs`、`mutations` |
 
@@ -63,6 +64,20 @@ assert writes == [("Layout.java", 17)]
 ```
 
 `at_many` 复用同一快照。`updated(files)` 接收下一版完整文件映射，返回隔离的新检视器。若希望比较两个快照并利用函数复用，使用 `jstring.review.review`。`inspect` 默认六项和 `review --units` 默认五项保持不变。单独的 `value` 仍走轻量表达式与字符串路径。一起请求 `value,state` 时，已证明的表达式 `state` 可以补上缺失的 `value`，会标注 `basis = state`。`interproc` 继续表示受限调用解释，`parameters` 描述形参角色，`aliases` 描述对象关系和读写效果。`all` 会比较全部请求，任一不完整都会保留检视。
+
+## 条件收窄后的可达性
+
+在 [Spacing.java](../examples/dataflow/Spacing.java) 中，外层条件要求整数宽度大于同类常量 4。走到内层分支时，宽度至少为 5，无法同时小于 3。查询第 9 行的 `9` 和第 11 行的 `width` 可以分别看到被排除的分支和仍然有效的区间。
+
+```sh
+python -m jstring inspect examples/dataflow/Spacing.java --line 9 --column 24 --facts control,reachability,state
+python -m jstring inspect examples/dataflow/Spacing.java --line 11 --column 20 --facts constraints,reachability
+```
+
+- `control.reachable` 只看控制流图中是否存在边。第一条查询中它为真，`reachability.mayReach` 为假。证据给出被排除的分支方向、条件位置和推导用到的声明。不会制造该处的值。
+- 只在前驱闭包求解完成后报告块级结果。若同一语句在 `finally` 中有多个副本，任意一个收到输入就保留可能性。未知条件、潜在异常和未能排除的分支也保留。结果只适用于当前源码模型和调用上下文。
+- `mayReach=true` 仍允许短路。在 `False and paint()` 中，语句块可能执行，右侧调用的 `expressionObserved` 为假。该字段只表示求解器是否记录过所选节点，单独使用不能证明不可达。
+- 整函数查询返回所有真实块的 `reachedBlocks` 和 `excludedBlocks`，不包含虚拟入口和出口。块号与 `ir` 对齐。用 `--facts reachability,state` 可与值事实共用已求解的前驱。查不到可执行块、语法不支持或预算不足时返回不完整结果，继续送审。此事实不参与默认过滤。
 
 ## 怎样读证据
 
@@ -95,7 +110,7 @@ uv run --no-sync python -m jstring review --units --facts parameters \
 
 - `beforeEvaluated` 和 `afterEvaluated` 统计两边交给分析器的顶层选择数，`reused` 统计从基线直接复用的新版项。`cacheHits`、`cacheMisses`、`cacheWrites` 分别统计持久化命中、未命中和写入条数。统计的是查询次数，不是文件读取次数或保证节省的时间。
 - 内存复用检查文件成员、语言、解析状态、函数顺序、声明头、函数间内容和语法形状，重新定位行号与字节区间，必要时重新建立 `calls` 候选。少量单层直接调用还会核对当前解析到的目标及其内容。`state` 和 `constraints` 仅复用没有调用、外部依赖或对象创建的简单局部标量单元，Go 在这两项上重新求解。无法确认就重算。
-- 持久化默认关闭，仅支持 `--units`。Python 接口为 `review(..., cache_dir=Path(...), stats={})`。以整个显式快照、解析器、模式和选项的摘要区分条目。只写入允许的、完整且无求值内容的函数事实。`value`、`state`、`constraints`、`types` 或含跨文件证据的结果不写入。名称从声明坐标重建，缓存不写入原始文件路径、源码或字面量。
+- 持久化默认关闭，仅支持 `--units`。Python 接口为 `review(..., cache_dir=Path(...), stats={})`。以整个显式快照、解析器、模式和选项的摘要区分条目。只写入允许的、完整且无求值内容的函数事实。`value`、`state`、`constraints`、`reachability`、`types` 或含跨文件证据的结果不写入。名称从声明坐标重建，缓存不写入原始文件路径、源码或字面量。
 - 仅使用自己控制的本地目录。缓存采用带校验和的 JSON 和原子替换，保留最近一次写入的快照对，文件上限 2 MiB，单条 32 KiB，最多 2,048 条。损坏、超限、版本不符或目录不可写时回退。校验和只用于检测损坏。首次写入、输入频繁变化或计算成本极低时，启用缓存可能更慢。
 - `review` 默认不输出求值结果或区间端点。完整报告可以显式加 `--include-values`。`context` 和 `context-pages` 只保留简要计数、原因与有限的文件行号证据。`inspect` 和 `annotate` 是本地详细视图，后者还保留原始匹配内容。
 
@@ -108,13 +123,21 @@ uv run --no-sync python -m jstring review --units --facts parameters \
 | Python | 赋值、常量键字典、列表、`append`、`pop`、`get`、`clear`、可确认的 `len` 和简单模块调用 | 注解不足以证明运行时类型，动态执行、复杂推导、未知就地修改和逃逸会失去精度 |
 | Go | 单目标赋值、`int`、切片、映射、`&T{...}`、可确认的 `len` | 普通取地址、动态索引、复制语义不清、预声明名称被遮蔽 |
 | C、C++、Rust | 简单标量赋值、局部单层指针、引用或借用，有限的同文件直接辅助函数写回 | 指针算术、复杂借用期、类型转换、潜在悬空、重叠实参、宏和未建模的别名路径 |
-| SQL | 独立字面量表达式，以及不访问表的单行 CTE 或子查询投影、明确列别名和小整数加减乘 | 外表、星号、重名、过滤、集合运算、递归或方言转换。没有过程式控制流图 |
+| SQL | 独立字面量表达式、封闭的单行 CTE 或子查询、明确列别名、小整数加减乘、最外层 `WHERE` 的布尔列输入 | 外表、星号、重名、过滤后的结果集、集合运算、递归或方言转换。没有过程式控制流图 |
 
 这些是支持的子集。源码应符合所在语言的语法和类型规则。分析假设标准库和常规运算保持通常语义，不模拟自定义运算符、并发修改、反射、动态加载、运行时替换方法或构建系统选择的其他源文件。结果描述给定源码模型中的事实，`unchanged` 只意味着本次选定事实及其所需证据相符。
 
 Java 调用先复用直接目标索引。新增重载路径会检查候选签名，按实参数量和可确认类型筛选唯一目标。部分封闭实例方法可参与求解。不推测动态接收者，不靠方法名相同或隐式转换选出一个目标。标准集合限可核验的完整类名或显式导入和无参构造，支持小范围的 `add/get/set/size/clear` 和 `put/get/size/clear`。
 
 字段写回使用分配位置和调用上下文表示身份。例子里的 `mirror = row` 共享同一个对象，`saved = columns` 复制当时的标量。相同工厂在两个不同调用点分配的对象独立跟踪。可能指向同一对象的两个形参不能据此区分，写入一方时会丢弃另一方可能过时的内容。循环中重复分配、未知调用、动态写、精度不足的转换都会触发保守处理。
+
+### 标量与名字解析的边界
+
+- Java 支持在顶层类的方法里直接读取本类唯一的 `static final boolean` 或 `static final int` 字面量字段，整数限受支持的十进制写法。比较两侧均可使用该值收窄局部整数区间。局部同名变量、模式变量、重复类型、其他接收者或动态初始化不会借用该字段值。单独的 CR 与 LF、CRLF 均按行终止符处理，保留原始字节区间。
+- C 按快照惰性检查 `bool`、`_Bool`、`true` 和 `false`。含不确定预处理指令、宏重定义、遮蔽或超过 32,768 个语法节点时放弃相关推断。不会展开头文件。局部枚举项有独立绑定，不继承同名外层变量的值。
+- SQL 仅对过滤前的单个明确布尔列传播值。多义列名、同名投影别名、字符串和数字的真假转换都保留未知。不会执行语句或连接数据库。
+
+[可达性测试](../tests/test_reachability.py) · [Java 常量](../tests/test_java_constant_state.py) · [C 布尔](../tests/test_c_bool_state.py) · [SQL 投影](../tests/test_sql_state.py)
 
 ## 算法与限制
 
@@ -137,6 +160,18 @@ Java 调用先复用直接目标索引。新增重载路径会检查候选签名
 超出能力或预算时优先失去精度、返回 `complete: false` 与原因。独立事实仍可用。相关测试覆盖[求解顺序和内存释放](../tests/test_dataflow_demand.py)、[控制流](../tests/test_control_plus.py)、[值与路径](../tests/test_dataflow.py)、[字段与跨文件调用](../tests/test_state_objects.py)、[原生借用](../tests/test_native_state.py)、[SQL 投影](../tests/test_sql_state.py)、[增量复用](../tests/test_review_reuse.py)、[持久化](../tests/test_review_cache.py)和[检视与信息裁剪](../tests/test_state_review.py)。
 
 ## 性能复现
+
+### 常量字段和块级可达性
+
+在同一台 Linux x86-64、CPython 3.13 环境交替运行[此前版本](https://github.com/OuYang-HX/source-flow/tree/4cdd3ccf56cb7e9aac8f9c3d69a555ae8d02166b)和本次引擎。沿用[表达式负载](bench_dataflow.py)的 150 个小文件、300 个表达式。两组各交替 8 轮，每个新进程先预热，再计时 3 次。合计每版 48 次，取中位数。首次查询含创建快照，重复查询用同一快照，所有结果按预期值校验。
+
+| 查询 | 先前首次 / 重复，毫秒 | 当前首次 / 重复，毫秒 |
+|---|---:|---:|
+| `state,constraints` | 145.63 / 10.43 | 146.69 / 10.73 |
+
+本次首次耗时增加约 0.73%，重复耗时增加约 0.30 毫秒。另在同机独立运行 `python -m evaluation.bench_dataflow`，预热后 7 次中位数为 `reachability` 135.96 / 4.04 毫秒，`state,reachability` 144.16 / 7.49 毫秒。这是特定合成负载的耗时，不能推算大项目的扫描速度。单独查询 `control` 不会启动数据流求解。
+
+### 0.12.0 历史对照
 
 同一台 Apple Silicon Mac，CPython 3.12，预热 1 次后取 7 次的中位数。旧负载对照 [0.8.0](https://github.com/OuYang-HX/source-flow/tree/c6f6a8b3b5a614d028caac0f1e14cf715f96d0e9) 使用相同的 `bench.py`，交替启动新旧进程 4 轮，再对每组耗时取中位数。单位为毫秒。
 

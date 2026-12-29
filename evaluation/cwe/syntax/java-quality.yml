@@ -1,0 +1,161 @@
+id: edu-java-396-catch-exception
+language: Java
+severity: info
+message: A catch clause names the simple type Exception.
+rule:
+  kind: catch_clause
+  has:
+    kind: catch_formal_parameter
+    has:
+      kind: catch_type
+      regex: '^Exception$'
+---
+id: edu-java-397-throws-exception
+language: Java
+severity: info
+message: A throws clause lists the simple type Exception.
+rule:
+  kind: throws
+  has:
+    kind: type_identifier
+    regex: '^Exception$'
+---
+id: edu-java-478-switch-without-default
+language: Java
+severity: info
+message: A switch with colon-style case groups has no default label.
+rule:
+  kind: switch_expression
+  has:
+    field: body
+    kind: switch_block
+    has:
+      kind: switch_block_statement_group
+    not:
+      has:
+        kind: switch_block_statement_group
+        has:
+          kind: switch_label
+          has:
+            regex: '^default$'
+---
+id: edu-java-481-if-assignment
+language: Java
+severity: info
+message: An if condition is a simple assignment between two identifiers.
+rule:
+  kind: assignment_expression
+  all:
+    - has:
+        field: left
+        kind: identifier
+    - has:
+        field: operator
+        regex: '^=$'
+    - has:
+        field: right
+        kind: identifier
+  inside:
+    kind: parenthesized_expression
+    inside:
+      field: condition
+      kind: if_statement
+---
+id: edu-java-561-constant-ternary
+language: Java
+severity: info
+message: A ternary expression has a literal true condition and an unselected alternative.
+rule:
+  kind: ternary_expression
+  has:
+    field: condition
+    kind: 'true'
+---
+id: edu-java-570-if-false
+language: Java
+severity: info
+message: An if condition consists of the literal false.
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    kind: parenthesized_expression
+    has:
+      kind: 'false'
+---
+id: edu-java-571-if-true
+language: Java
+severity: info
+message: An if condition consists of the literal true.
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    kind: parenthesized_expression
+    has:
+      kind: 'true'
+---
+id: edu-java-584-finally-return
+language: Java
+severity: info
+message: A return statement is a direct child of a finally block.
+rule:
+  kind: return_statement
+  inside:
+    kind: block
+    inside:
+      kind: finally_clause
+---
+id: edu-java-585-empty-synchronized
+language: Java
+severity: info
+message: A synchronized statement has an empty body.
+rule:
+  kind: synchronized_statement
+  has:
+    field: body
+    kind: block
+    regex: '^\{\s*\}$'
+---
+id: edu-java-1069-empty-catch
+language: Java
+severity: info
+message: A catch clause has an empty body.
+rule:
+  kind: catch_clause
+  has:
+    field: body
+    kind: block
+    regex: '^\{\s*\}$'
+---
+id: edu-java-1071-empty-if
+language: Java
+severity: info
+message: The then branch of an if statement is an empty block.
+rule:
+  kind: if_statement
+  has:
+    field: consequence
+    kind: block
+    regex: '^\{\s*\}$'
+---
+id: edu-java-1077-floating-equality
+language: Java
+severity: info
+message: An equality comparison has a decimal floating-point literal on the right.
+rule:
+  kind: binary_expression
+  all:
+    - has:
+        field: operator
+        regex: '^==$'
+    - has:
+        field: right
+        kind: decimal_floating_point_literal
+---
+id: edu-java-1124-four-nested-ifs
+language: Java
+severity: info
+message: Four if statements are nested directly in consecutive then blocks.
+rule:
+  pattern: 'if ($A) { if ($B) { if ($C) { if ($D) { $$$BODY } } } }'

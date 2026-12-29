@@ -6,6 +6,7 @@ parameter is still read by its caller, even though it contributes no result.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import partial
 
 from tree_sitter import Node
 
@@ -86,7 +87,8 @@ class _Function:
                 raise _Unknown("ambiguous formal binding")
         self.formals = {name: 1 << i for i, name in enumerate(params)}
         self.locals = dict(self.formals)
-        self.literals = _Evaluation(self.lang, {})
+        c_bool = partial(owner.syntax.evaluator._c_bool_context, file) if self.lang == "c" else None
+        self.literals = _Evaluation(self.lang, {}, c_bool=c_bool)
         self.values = self.conditions = self.reads = self.height = 0
         self.calls = []
 

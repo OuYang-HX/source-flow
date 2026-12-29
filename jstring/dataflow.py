@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from collections import OrderedDict, deque
 from dataclasses import replace
+from functools import partial
 
 from .builtin_names import BuiltinNames
 from .call_values import CallValues
@@ -72,7 +73,9 @@ class _Analysis:
         if self.reasons:
             self.owner = None
             return
-        storage = self.storage = {slot: declared(slot, unit.lang) for slot in self.ir.slots}
+        self.c_bool = partial(owner.ev._c_bool_context, file) if unit.lang == "c" else None
+        c_bool = self.c_bool if unit.node.type == "function_definition" else None
+        storage = self.storage = {slot: declared(slot, unit.lang, c_bool=c_bool) for slot in self.ir.slots}
         self.cycles = cyclic(self.ir.edges, [[dst for dst, _ in s] for s in self.ir.succ])
         self.body = unit.node.child_by_field_name("body")
         self.frontier = [None] * len(self.ir.code)
@@ -177,7 +180,7 @@ class _Analysis:
                     out = run.frame.copy()
                     test = ir.nodes[src]
                     out.guards = evidence(out.guards, run.test.steps, {Step(self.file, test, "guard")})
-                    if not assume(test, yes, out, ir):
+                    if not assume(test, yes, out, ir, c_bool=self.c_bool, constants=run.constants):
                         continue
                 elif label in {"case", "default", "no-match"}:
                     out = run.frame.copy()
@@ -241,7 +244,9 @@ class _Analysis:
         unit = self.owner.unit_for(target.unit, lang)
         if unit.ir.reasons or tuple(unit.ir.params) != target.params:
             return run.opaque(node, "unsupported-callee")
-        if lang in {"c", "cpp", "rust"} and any(declared(p, lang) == "unknown" for p in target.params):
+        c_bool = partial(self.owner.ev._c_bool_context, target.file) if lang == "c" else None
+        if lang in {"c", "cpp", "rust"} and any(
+                declared(p, lang, c_bool=c_bool) == "unknown" for p in target.params):
             return run.opaque(node, "unsupported-parameter")
         # Unmodeled Java instance fields must not stand in for a caller's receiver.
         steps = {Step(self.file, node, "call"), Step(target.file, target.unit, "callee")}
@@ -260,7 +265,7 @@ class _Analysis:
                           for address, shape in end.heap.items()}
         if end.result is None:
             return UNKNOWN.via(steps)
-        return converted(end.result, declared(target.unit, lang, result=True)).via(steps)
+        return converted(end.result, declared(target.unit, lang, result=True, c_bool=c_bool)).via(steps)
 
     def query(self, node):
         if self.reasons:
@@ -268,7 +273,7 @@ class _Analysis:
         if node == self.ir.node:
             if self.exit is None or self.exit.result is None:
                 return UNKNOWN, ["no modeled return value"]
-            value = converted(self.exit.result, declared(self.ir.node, self.ir.lang, result=True))
+            value = converted(self.exit.result, declared(self.ir.node, self.ir.lang, result=True, c_bool=self.c_bool))
             return value, []
         values = [row[node] for row in self.observed.values() if node in row]
         if not values:
@@ -310,6 +315,9 @@ def _headers(file, scope):
 
 
 def _render(key, value, reasons):
+    if key == "reachability":
+        from .reachability import unknown
+        return unknown(reasons)
     steps = [dict(file=s.file, role=s.role, **position(s.node)) for s in sorted(
         value.steps, key=lambda s: (s.file, s.node.start_byte, s.node.end_byte, s.role))]
     item = dict(kind=value.kind, nullness=value.nullness, evidence=steps)
@@ -362,9 +370,9 @@ class DataFlow:
             self.primitive_files[file] = ok
         return self.primitive_files[file]
 
-    def constant(self, node, lang):
+    def constant(self, node, lang, c_bool=None):
         if node not in self.literals:
-            result = scalar(node, lang)
+            result = scalar(node, lang, c_bool=c_bool)
             value = (literal(result["value"]) if result["complete"] and result["kind"] not in {"array", "object"}
                      else UNKNOWN)
             if len(self.literals) >= 4096:
@@ -383,6 +391,8 @@ class DataFlow:
         value = result.get("value")
         values = value if type(value) is list else (value,)
         cost = 1 + len(result["evidence"]) + sum(len(x) // 64 for x in values if type(x) is str)
+        if key == "reachability":
+            cost += len(result["selectedBlocks"])
         self.reports[point] = result, cost
         self.report_weight += cost
         while self.report_weight > 8192 or len(self.reports) > 1024:
@@ -391,6 +401,8 @@ class DataFlow:
 
     def _evaluate(self, key, file, node, unit):
         if unit.lang == "sql":
+            if key == "reachability":
+                return _render(key, UNKNOWN, ["no procedural control graph for SQL"])
             from .sql_state import describe
             value = describe(file, node, unit)
             return _render(key, value or self.constant(node, unit.lang), [])
@@ -421,6 +433,9 @@ class DataFlow:
                 self.failed.popitem(last=False)
             self.failed[file, node] = str(exc)
             return _render(key, UNKNOWN, [str(exc)])
+        if key == "reachability":
+            from .reachability import describe
+            return describe(analysis, node)
         value, reasons = analysis.query(node)
         if (unit.lang in {"c", "cpp", "rust"} and (reasons or not value.values)
                 and self.primitive_context(file, unit.lang)):

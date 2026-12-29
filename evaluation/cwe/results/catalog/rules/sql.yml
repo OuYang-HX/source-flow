@@ -1,0 +1,271 @@
+id: edu-sql-1078-select-style
+language: sql
+severity: info
+message: "The SELECT keyword is entirely lowercase."
+rule:
+  kind: keyword_select
+  regex: '^select$'
+---
+id: edu-sql-1121-case-decisions
+language: sql
+severity: info
+message: "Four WHEN arms give a classroom decision-count lower bound of five."
+rule:
+  kind: case
+  has:
+    kind: keyword_when
+    nthChild: {position: 4, ofRule: {kind: keyword_when}}
+---
+id: edu-sql-369-literal-zero-divisor
+language: sql
+severity: info
+message: "A division in a projection uses a literal zero."
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: operator, regex: '^/$'}
+    - has: {field: right, kind: literal, regex: '^0$'}
+  inside: {kind: term}
+---
+id: edu-sql-478-case-no-else
+language: sql
+severity: info
+message: "A CASE expression has multiple WHEN clauses but no ELSE."
+rule:
+  kind: case
+  has:
+    kind: keyword_when
+    nthChild: {position: 2, ofRule: {kind: keyword_when}}
+  not:
+    has: {kind: keyword_else}
+---
+id: edu-sql-546-open-comment
+language: sql
+severity: info
+message: "A line comment starts with a TODO or FIXME marker."
+rule:
+  kind: comment
+  regex: '^--[ \t]*(?:TODO|FIXME)\b'
+---
+id: edu-sql-561-repeated-when
+language: sql
+severity: info
+message: "Two consecutive integer WHEN labels repeat in a simple CASE."
+rule:
+  pattern:
+    context: "SELECT CASE $ITEM WHEN $KEY THEN $ONE WHEN $KEY THEN $TWO ELSE $OTHER END;"
+    selector: case
+constraints:
+  KEY: {regex: '^[0-9]+$'}
+---
+id: edu-sql-570-where-false
+language: sql
+severity: info
+message: "The complete WHERE predicate is the integer 0."
+rule:
+  kind: literal
+  regex: '^0$'
+  inside: {field: predicate, kind: where}
+---
+id: edu-sql-571-where-true
+language: sql
+severity: info
+message: "The complete WHERE predicate is the integer 1."
+rule:
+  kind: literal
+  regex: '^1$'
+  inside: {field: predicate, kind: where}
+---
+id: edu-sql-783-mixed-boolean
+language: sql
+severity: info
+message: "The right operand of OR is an unparenthesized AND in WHERE."
+rule:
+  kind: binary_expression
+  inside: {field: predicate, kind: where}
+  all:
+    - has: {field: operator, kind: keyword_or}
+    - has:
+        field: right
+        kind: binary_expression
+        has: {field: operator, kind: keyword_and}
+---
+id: edu-sql-1024-literal-types
+language: sql
+severity: info
+message: "An integer literal is compared to a quoted string with equality."
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: left, kind: literal, regex: '^[0-9]+$'}
+    - has: {field: operator, regex: '^=$'}
+    - has: {field: right, kind: literal, regex: "^'[0-9]+'$"}
+---
+id: edu-sql-1052-fraction-defaults
+language: sql
+severity: info
+message: "Two columns have explicit decimal fraction defaults."
+rule:
+  kind: column_definitions
+  has:
+    kind: column_definition
+    nthChild:
+      position: 2
+      ofRule:
+        kind: column_definition
+        all:
+          - has: {kind: keyword_default}
+          - has: {kind: literal, regex: '^0\.[0-9]+$'}
+---
+id: edu-sql-1077-decimal-equality
+language: sql
+severity: info
+message: "An equality uses a decimal fraction on the right."
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: operator, regex: '^=$'}
+    - has: {field: right, kind: literal, regex: '^[0-9]+\.[0-9]+$'}
+---
+id: edu-sql-1080-long-projection
+language: sql
+severity: info
+message: "A SELECT expression spans at least thirteen nonblank lines."
+rule:
+  kind: select
+  regex: '^(?:[^\r\n]*\S[^\r\n]*\r?\n){12}[^\r\n]*\S'
+  not:
+    has:
+      stopBy: end
+      any:
+        - kind: comment
+        - kind: literal
+          regex: '[\r\n]'
+---
+id: edu-sql-1099-mixed-columns
+language: sql
+severity: info
+message: "Selected field names mix snake_case and lowerCamelCase."
+rule:
+  kind: select_expression
+  all:
+    - has:
+        kind: term
+        has: {kind: field, regex: '^[a-z]+(_[a-z]+)+$'}
+    - has:
+        kind: term
+        has: {kind: field, regex: '^[a-z]+([A-Z][a-z]+)+$'}
+---
+id: edu-sql-1106-repeated-factor
+language: sql
+severity: info
+message: "A projection repeats a decimal factor on two terms."
+rule:
+  pattern:
+    context: 'SELECT $A * $RATE, $B * $RATE;'
+    selector: select_expression
+constraints:
+  RATE: {regex: '^0\.[0-9]+$'}
+---
+id: edu-sql-1113-comment-space
+language: sql
+severity: info
+message: "A line comment starts immediately with a letter."
+rule:
+  kind: comment
+  regex: '^--[A-Za-z]'
+---
+id: edu-sql-1114-projection-space
+language: sql
+severity: info
+message: "Two simple column names lack a space after the comma."
+rule:
+  kind: select_expression
+  regex: '^[A-Za-z_]+,[A-Za-z_]+$'
+---
+id: edu-sql-1115-query-header
+language: sql
+severity: info
+message: "A single statement starts a script without a purpose comment."
+rule:
+  kind: statement
+  inside: {kind: program}
+  nthChild: 1
+  has: {kind: select}
+---
+id: edu-sql-1122-addition-volume
+language: sql
+severity: info
+message: "A projection has a chain of at least ten additions."
+rule:
+  pattern:
+    context: 'SELECT $A + $B + $C + $D + $E + $F + $G + $H + $I + $J + $K;'
+    selector: binary_expression
+  inside: {kind: term}
+---
+id: edu-sql-1124-nested-cases
+language: sql
+severity: info
+message: "A projection directly nests four CASE expressions."
+rule:
+  kind: case
+  has:
+    kind: case
+    has:
+      kind: case
+      has: {kind: case}
+---
+id: edu-sql-193-inclusive-count
+language: sql
+severity: info
+message: "The recursive count includes the upper bound when adding a row."
+rule:
+  pattern:
+    context: |
+      WITH RECURSIVE $T($I) AS (SELECT 0 UNION ALL SELECT $I + 1 FROM $T
+      WHERE $I + 1 <= $N) SELECT COUNT(*) FROM $T;
+    selector: statement
+constraints:
+  N: {kind: literal, regex: '^[1-9][0-9]*$'}
+---
+id: edu-sql-1111-empty-output
+language: sql
+severity: info
+message: "The input is documented but the output field is empty."
+rule:
+  kind: comment
+  regex: '^--[ \t]+Input:[ \t]+\S[^:\r\n]*[ \t]+Output:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        SELECT $N * $RATE AS $F FROM $TABLE;
+      selector: statement
+      strictness: cst
+constraints:
+  RATE: {regex: '^[1-9][0-9]{0,2}$'}
+---
+id: edu-sql-1118-empty-handling
+language: sql
+severity: info
+message: "A negative input is labeled as an error but the handling field is empty."
+rule:
+  kind: comment
+  regex: '^--[ \t]+Error:[ \t]+negative[ \t]+\S[^:\r\n]*[ \t]+Handling:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        SELECT CASE WHEN $N < 0 THEN NULL ELSE $N END AS $F FROM $TABLE;
+      selector: statement
+      strictness: cst
+---
+id: edu-sql-1116-claims-zero
+language: sql
+severity: info
+message: "The inline comment says zero beside a positive integer literal."
+rule:
+  kind: comment
+  follows: {kind: literal}
+  inside:
+    kind: term
+    regex: '^[1-9][0-9]{0,2}[ \t]+--[ \t]+Returns[ \t]+0\.[ \t]*\r?\n'
+    has: {field: value, kind: literal}

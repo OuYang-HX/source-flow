@@ -1,0 +1,1153 @@
+{
+  "byCwe": {
+    "570": {
+      "combined": {
+        "bad": 16,
+        "badHit": 3,
+        "badHitRate": 0.1875,
+        "badUnknown": 13,
+        "badWrong": 0,
+        "good": 16,
+        "goodHit": 0,
+        "goodHitRate": 0.0,
+        "goodHitSites": 0
+      },
+      "delta": {
+        "added": 2,
+        "goodHitChange": 0,
+        "lost": 0
+      },
+      "pairedCases": 16,
+      "sites": 34,
+      "syntax": {
+        "bad": 16,
+        "badHit": 1,
+        "badHitRate": 0.0625,
+        "badUnknown": 15,
+        "badWrong": 0,
+        "good": 16,
+        "goodHit": 0,
+        "goodHitRate": 0.0,
+        "goodHitSites": 0
+      }
+    },
+    "571": {
+      "combined": {
+        "bad": 16,
+        "badHit": 3,
+        "badHitRate": 0.1875,
+        "badUnknown": 13,
+        "badWrong": 0,
+        "good": 16,
+        "goodHit": 0,
+        "goodHitRate": 0.0,
+        "goodHitSites": 0
+      },
+      "delta": {
+        "added": 2,
+        "goodHitChange": 0,
+        "lost": 0
+      },
+      "pairedCases": 16,
+      "sites": 34,
+      "syntax": {
+        "bad": 16,
+        "badHit": 1,
+        "badHitRate": 0.0625,
+        "badUnknown": 15,
+        "badWrong": 0,
+        "good": 16,
+        "goodHit": 0,
+        "goodHitRate": 0.0,
+        "goodHitSites": 0
+      }
+    }
+  },
+  "dataset": {
+    "archive_sha256": "ada9d7e1c323d283446df3f55bdee0d00bda1fed786785fe98764d58688f38eb",
+    "catalog_testcases": 64099,
+    "manifest_testcases": 64123,
+    "selected_cases": 32,
+    "suite": "https://samate.nist.gov/SARD/test-suites/112"
+  },
+  "decisions": [
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 262,
+        "line": 13,
+        "start": 251,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46803,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 483,
+          "line": 27,
+          "start": 442,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 13,
+      "sourceSha256": "0813f28ec66bae5c68c7adc5375d236b141f26b3e60d8883d1baf3e13e571edb"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 275,
+        "line": 13,
+        "start": 257,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46804,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 503,
+          "line": 27,
+          "start": 455,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 13,
+      "sourceSha256": "80f4602247c5ecba2bc7bb3942e4a4b335af44a3c176d4826d82476511ff25cb"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 284,
+        "line": 13,
+        "start": 262,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46805,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 517,
+          "line": 27,
+          "start": 464,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 13,
+      "sourceSha256": "5ba39e8e951989e8aebd9b054b926c2ecd591b509a2c54583663d927f6d8858a"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 271,
+        "line": 13,
+        "start": 256,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46806,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 497,
+          "line": 27,
+          "start": 451,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 13,
+      "sourceSha256": "bad2c15cc090adbcb372771c9ed33db61a6de0cd58dff93ea730b68da346f9ef"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 278,
+        "line": 13,
+        "start": 258,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46807,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 508,
+          "line": 27,
+          "start": 458,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 13,
+      "sourceSha256": "a5164b9d4fcc03688e9761cb2a0e4cfa676321de1eb7ea40569441a9e26826b7"
+    },
+    {
+      "bad": {
+        "combined": "false",
+        "end": 317,
+        "line": 15,
+        "start": 291,
+        "state": "false",
+        "stateComplete": true,
+        "syntax": "unknown",
+        "value": "false",
+        "valueComplete": true
+      },
+      "case": 46808,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 642,
+          "line": 33,
+          "start": 622,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 15,
+      "sourceSha256": "5c5f177edbfe2b5adb40450f717cc9bec3990d1ef21fb0e81661019a049ae4a0"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 373,
+        "line": 16,
+        "start": 356,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46809,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 663,
+          "line": 33,
+          "start": 649,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 16,
+      "sourceSha256": "b71cce8afb32df856484ab9e1d79f5bb2b261b988a6c488dcb9ee9a34b87e0c0"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 305,
+        "line": 15,
+        "start": 294,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46810,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 526,
+          "line": 29,
+          "start": 485,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 15,
+      "sourceSha256": "5b182508065217f9b65b1a17f58169b11e7fd8f1c36e0f62289c4fdcb061f52d"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 331,
+        "line": 15,
+        "start": 313,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46811,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 559,
+          "line": 29,
+          "start": 511,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 15,
+      "sourceSha256": "de035f48fb9c678088aa52fa19d14aa6cc8fd70049c64185732a4a6d6050ad53"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 327,
+        "line": 15,
+        "start": 305,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46812,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 544,
+          "line": 29,
+          "start": 507,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 15,
+      "sourceSha256": "3127613ae20905276946cd7d10008941076d3ddb98967ee172813e743eb24a89"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 301,
+        "line": 15,
+        "start": 286,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46813,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 518,
+          "line": 29,
+          "start": 481,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 15,
+      "sourceSha256": "d509b109e256029e58e1a13f7d581604a50900916e4e65f768d0d40cd22566c3"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 335,
+        "line": 18,
+        "start": 315,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46814,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 565,
+          "line": 32,
+          "start": 515,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 18,
+      "sourceSha256": "8be8036c7da2d4c6a92b4bffbdfacccd5902d311435cdbbafa063f544db6efe4"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 327,
+        "line": 15,
+        "start": 296,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46815,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 558,
+          "line": 31,
+          "start": 522,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        },
+        {
+          "combined": "unknown",
+          "end": 807,
+          "line": 41,
+          "start": 790,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        },
+        {
+          "combined": "unknown",
+          "end": 951,
+          "line": 47,
+          "start": 920,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 15,
+      "sourceSha256": "b570c614c907183c20266e7dab060a79e713bec6fa7f107e03c0c990900aa76d"
+    },
+    {
+      "bad": {
+        "combined": "false",
+        "end": 267,
+        "line": 13,
+        "start": 261,
+        "state": "false",
+        "stateComplete": true,
+        "syntax": "unknown",
+        "value": "false",
+        "valueComplete": true
+      },
+      "case": 46816,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 477,
+          "line": 27,
+          "start": 446,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 13,
+      "sourceSha256": "a42160d415c44df3a0f48382a3d413b71fd23a6fdd9310d5c1b15aeebd2ffb4f"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 404,
+        "line": 16,
+        "start": 393,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46817,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 637,
+          "line": 32,
+          "start": 613,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 16,
+      "sourceSha256": "1b29155aded6b75bff6dd2f5166317e8263d0c4e8d7b78c4f82552a1bcdfc455"
+    },
+    {
+      "bad": {
+        "combined": "false",
+        "end": 235,
+        "line": 13,
+        "start": 234,
+        "state": "false",
+        "stateComplete": true,
+        "syntax": "false",
+        "value": "false",
+        "valueComplete": true
+      },
+      "case": 46818,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 439,
+          "line": 26,
+          "start": 413,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 13,
+      "sourceSha256": "95c6461452d439393ad38d8f1813b45af2e011e98a7036034f0e75005cba76ab"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 257,
+        "line": 13,
+        "start": 247,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46819,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 479,
+          "line": 27,
+          "start": 439,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 13,
+      "sourceSha256": "ff1c305c8c92aab7d1721a9f92d8b80fa3878395ae922f243fab7115d0f9aca9"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 270,
+        "line": 13,
+        "start": 253,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46820,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 499,
+          "line": 27,
+          "start": 452,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 13,
+      "sourceSha256": "2311e4e61977bce3aa91404e039725c427d8de5ed1c7c376ca45b8836d736538"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 280,
+        "line": 13,
+        "start": 258,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46821,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 515,
+          "line": 27,
+          "start": 462,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 13,
+      "sourceSha256": "c7f73e310d14b8f572f468482afe2d303d4de7eb441db00bba499b88e02e9365"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 267,
+        "line": 13,
+        "start": 252,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46822,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 495,
+          "line": 27,
+          "start": 449,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 13,
+      "sourceSha256": "ddb7e25c1a1598ac65e2dbd30efe04d00d525500d3da49ad8eb255c71f95418c"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 273,
+        "line": 13,
+        "start": 254,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46823,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 504,
+          "line": 27,
+          "start": 455,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 13,
+      "sourceSha256": "69b3368900d900a556273e92b0a34fcb961ec414ddc5f610fca1c5ad342e6ccb"
+    },
+    {
+      "bad": {
+        "combined": "true",
+        "end": 337,
+        "line": 16,
+        "start": 311,
+        "state": "true",
+        "stateComplete": true,
+        "syntax": "unknown",
+        "value": "true",
+        "valueComplete": true
+      },
+      "case": 46824,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 664,
+          "line": 34,
+          "start": 644,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 16,
+      "sourceSha256": "53234ba22556716c6c866319e5af04ca33be1117eef1fc6fc371950f9ae7008d"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 370,
+        "line": 16,
+        "start": 352,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46825,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 662,
+          "line": 33,
+          "start": 648,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 16,
+      "sourceSha256": "f0fc44223c3e8107a7e929580072b9266805470ff4ec0c41ceb51360283b2363"
+    },
+    {
+      "bad": {
+        "combined": "true",
+        "end": 231,
+        "line": 13,
+        "start": 230,
+        "state": "true",
+        "stateComplete": true,
+        "syntax": "true",
+        "value": "true",
+        "valueComplete": true
+      },
+      "case": 46826,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 439,
+          "line": 27,
+          "start": 413,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 13,
+      "sourceSha256": "f2200c53a66ec0a723c40af90fd2c1a6d6c13c7bf9342d40c2aa969d61275be2"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 298,
+        "line": 15,
+        "start": 288,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46827,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 520,
+          "line": 29,
+          "start": 480,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 15,
+      "sourceSha256": "fdbaeabdde88f6ca77a06297982990cb5d9cdf1866dee3d7ea3d8880e2c916b2"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 324,
+        "line": 15,
+        "start": 307,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46828,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 553,
+          "line": 29,
+          "start": 506,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 15,
+      "sourceSha256": "c82f2f380ac8a85a7c16bdb6c7d12b411d30f4f3e10e50e8a773512f7a865918"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 323,
+        "line": 15,
+        "start": 301,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46829,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 542,
+          "line": 29,
+          "start": 505,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 15,
+      "sourceSha256": "cb8b6ae054704ec62a7d98c9044e27cbdf2f3676ad6b4584e2f8c4b66400a693"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 297,
+        "line": 15,
+        "start": 282,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46830,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 516,
+          "line": 29,
+          "start": 479,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 15,
+      "sourceSha256": "d04c00db8f582ff4591c794cbb030dcd4c3d9ec5379a7853fcde27e0a14d9c73"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 329,
+        "line": 18,
+        "start": 310,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46831,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 560,
+          "line": 32,
+          "start": 511,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 18,
+      "sourceSha256": "ddf83cf07445dac9877c7813207e019ca84667bd6648bfaa58a45f46ca2a3624"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 322,
+        "line": 15,
+        "start": 291,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46832,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 554,
+          "line": 31,
+          "start": 518,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        },
+        {
+          "combined": "unknown",
+          "end": 803,
+          "line": 41,
+          "start": 786,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        },
+        {
+          "combined": "unknown",
+          "end": 948,
+          "line": 47,
+          "start": 917,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 15,
+      "sourceSha256": "d292da4d2aa742d34fdb9140d10c72cadf20a3defa1f19c1fd67c98f938b58bb"
+    },
+    {
+      "bad": {
+        "combined": "true",
+        "end": 261,
+        "line": 13,
+        "start": 255,
+        "state": "true",
+        "stateComplete": true,
+        "syntax": "unknown",
+        "value": "true",
+        "valueComplete": true
+      },
+      "case": 46833,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 473,
+          "line": 27,
+          "start": 442,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 13,
+      "sourceSha256": "62cd921c22026b3d61945c51ec83f22c9be7a3cf551c437c3d936a5a1f66e6d9"
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 402,
+        "line": 16,
+        "start": 390,
+        "state": "unknown",
+        "stateComplete": false,
+        "syntax": "unknown",
+        "value": "unknown",
+        "valueComplete": false
+      },
+      "case": 46834,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 636,
+          "line": 32,
+          "start": 612,
+          "state": "unknown",
+          "stateComplete": false,
+          "syntax": "unknown",
+          "value": "unknown",
+          "valueComplete": false
+        }
+      ],
+      "manifestLine": 16,
+      "sourceSha256": "c280ffb7eee5ab24b1f618d840194549605828ec1988836a48b64369dbd57b59"
+    }
+  ],
+  "engine": {
+    "astGrep": "ast-grep 0.51.4",
+    "facts": "state,value",
+    "sourceFlow": "0.12.0"
+  },
+  "labels": "Manifest flaw line and direction for the positive. Any constant guard in good1 counts once per control. Template labels only, with no headers loaded.",
+  "ledgerSha256": "b669c2e2c24ac6073e7c3f1463e06189d9d298736360ded98d5e720c16507b5e",
+  "overall": {
+    "combined": {
+      "bad": 32,
+      "badHit": 6,
+      "badHitRate": 0.1875,
+      "badUnknown": 26,
+      "badWrong": 0,
+      "good": 32,
+      "goodHit": 0,
+      "goodHitRate": 0.0,
+      "goodHitSites": 0
+    },
+    "delta": {
+      "added": 4,
+      "goodHitChange": 0,
+      "lost": 0
+    },
+    "pairedCases": 32,
+    "sites": 68,
+    "syntax": {
+      "bad": 32,
+      "badHit": 2,
+      "badHitRate": 0.0625,
+      "badUnknown": 30,
+      "badWrong": 0,
+      "good": 32,
+      "goodHit": 0,
+      "goodHitRate": 0.0,
+      "goodHitSites": 0
+    }
+  },
+  "rule": "ast-grep run --stdin --lang c --json=stream --kind if_statement\ncondition: [0-9]+ (zero/nonzero)\n",
+  "ruleSha256": "95418260466eebea1010f833f61b67b9d543b833ae647bc8afe3d814e98d7f52",
+  "schema": 1,
+  "task": "Direct digit literals vs added complete boolean or integer facts on Juliet C if conditions."
+}

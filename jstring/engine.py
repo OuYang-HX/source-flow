@@ -15,6 +15,7 @@ from .model import Value, unknown
 from .proof import Evidence, collecting
 
 _UNICODE_ESCAPE = re.compile(rb"\\u+[0-9a-fA-F]{4}")
+_JAVA_CR = re.compile(rb"\r(?!\n)")
 _UNRESOLVED = unknown("unresolved expression")
 _STRINGS = {
     "string_literal", "string", "template_string", "raw_string_literal",
@@ -27,6 +28,13 @@ _EXPRESSION_TYPES = _STRINGS | {
     "invocation", "field", "member_expression", "attribute", "scoped_identifier",
     "subscript", "subscript_expression",
 }
+
+
+def _line_data(data: bytes, lang: str) -> bytes:
+    # JLS 3.4 counts a lone CR as a line terminator. The parser otherwise
+    # absorbs following declarations into a // comment. Keep offsets identical
+    # and leave the original bytes available for exact capture comparisons.
+    return _JAVA_CR.sub(b"\n", data) if lang == "java" and b"\r" in data else data
 
 
 class Evaluator:
@@ -54,6 +62,7 @@ class Evaluator:
         self._roots: dict[str, Node] = {}
         self._languages: dict[str, str] = {}
         self._errors: dict[str, str] = {}
+        self._c_bool_files: dict[str, frozenset[str]] = {}
         overrides = dict(languages or {})
         parsers = {}
 
@@ -64,8 +73,7 @@ class Evaluator:
                 data = src.encode("utf-8") if isinstance(src, str) else src
                 if not isinstance(data, bytes):
                     raise TypeError("source must be str or bytes")
-                # Only successful parses populate _data. Keep the exact bytes
-                # backing the tree, without retaining the previous snapshot.
+                # Retain exact source bytes, without retaining the previous snapshot.
                 if (previous is not None and previous._languages.get(file) == lang
                         and previous._data.get(file) == data):
                     self._data[file] = previous._data[file]
@@ -85,7 +93,7 @@ class Evaluator:
                 except (ImportError, ValueError) as exc:
                     self._errors[file] = f"{lang} parser unavailable: {exc}"
                     return
-            root = parsers[lang].parse(data).root_node
+            root = parsers[lang].parse(_line_data(data, lang)).root_node
             if root.has_error:
                 self._errors[file] = ("Java" if lang == "java" else lang) + " parse error"
                 return
@@ -140,6 +148,13 @@ class Evaluator:
 
     def language_of(self, file: str) -> str | None:
         return self._languages.get(file)
+
+    def _c_bool_context(self, file: str, token: str) -> bool:
+        """Share the C23 keyword check across local value, state and review."""
+        if file not in self._c_bool_files:
+            from .predicates import c_bool_context
+            self._c_bool_files[file] = c_bool_context(self.root_of(file))
+        return token in self._c_bool_files[file]
 
     def source_error(self, file: str) -> str | None:
         """Return the source loading error, if any, without evaluating queries."""
@@ -216,7 +231,7 @@ class Evaluator:
             raise ValueError(self._errors.get(file, "source not provided"))
         if min(line, column) < 1:
             raise ValueError("invalid source position")
-        data = self._data[file]
+        data = _line_data(self._data[file], self._languages[file])
         start = 0
         for _ in range(line - 1):
             start = data.find(b"\n", start) + 1

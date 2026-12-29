@@ -1,0 +1,898 @@
+id: edu-py-396-except-exception
+language: Python
+severity: info
+message: An except clause names the simple type Exception.
+rule:
+  kind: except_clause
+  has:
+    field: value
+    kind: identifier
+    regex: '^Exception$'
+---
+id: edu-py-462-duplicate-string-key
+language: Python
+severity: info
+message: A two-entry list of key-value tuples repeats a quoted string key.
+rule:
+  kind: list
+  pattern: '[($KEY, $FIRST), ($KEY, $SECOND)]'
+constraints:
+  KEY:
+    kind: string
+    regex: '^["'']'
+---
+id: edu-py-482-standalone-equality
+language: Python
+severity: info
+message: An expression statement compares two identifiers with ==.
+rule:
+  kind: expression_statement
+  has:
+    kind: comparison_operator
+    pattern: $LEFT == $RIGHT
+    not:
+      has: {nthChild: 3}
+constraints:
+  LEFT: {kind: identifier}
+  RIGHT: {kind: identifier}
+---
+id: edu-py-563-consecutive-assignments
+language: Python
+severity: info
+message: Two consecutive statements assign integer literals to the same identifier.
+rule:
+  kind: expression_statement
+  has: {pattern: $NAME = $FIRST}
+  precedes:
+    kind: expression_statement
+    has: {pattern: $NAME = $SECOND}
+constraints:
+  NAME: {kind: identifier}
+  FIRST: {kind: integer}
+  SECOND: {kind: integer}
+---
+id: edu-py-584-finally-return
+language: Python
+severity: info
+message: A return statement is a direct child of a finally block.
+rule:
+  kind: return_statement
+  inside:
+    kind: block
+    inside: {kind: finally_clause}
+---
+id: edu-py-1041-duplicate-functions
+language: Python
+severity: info
+message: Two adjacent functions have the same single parameter and the same return expression.
+utils:
+  single-return:
+    kind: function_definition
+    pattern: 'def $_($ARG): return $VALUE'
+    has:
+      field: body
+      kind: block
+      not:
+        has: {nthChild: 2}
+rule:
+  matches: single-return
+  precedes: {matches: single-return}
+constraints:
+  ARG: {kind: identifier}
+---
+id: edu-py-397-raise-exception
+language: Python
+severity: info
+message: "A raise statement calls Exception with one string argument."
+rule:
+  kind: raise_statement
+  pattern: 'raise Exception($MESSAGE)'
+constraints:
+  MESSAGE: {kind: string}
+---
+id: edu-py-1061-public-bounded-field
+language: Python
+severity: info
+message: "A setter clamps a public instance attribute initialized in __init__."
+rule:
+  kind: class_definition
+  pattern:
+    context: |
+      class $TYPE:
+          def __init__(self):
+              self.$FIELD = 0
+          def $SET(self, $N):
+              self.$FIELD = max(0, $N)
+    selector: class_definition
+    strictness: cst
+constraints:
+  FIELD: {kind: identifier, regex: '^[a-zA-Z][a-zA-Z0-9_]*$'}
+  N: {kind: identifier}
+---
+id: edu-py-1062-construct-direct-subclass
+language: Python
+severity: info
+message: "A parent method constructs the next class, a direct subclass."
+rule:
+  kind: class_definition
+  pattern: |
+    class $BASE:
+        def $MAKE(self):
+            return $CHILD()
+  precedes:
+    pattern: 'class $CHILD($BASE): $$$'
+  inside: {kind: module}
+---
+id: edu-py-1074-eight-ancestors
+language: Python
+severity: info
+message: "Eight adjacent single-inheritance steps lead to a class with no explicit base."
+rule:
+  kind: class_definition
+  pattern: 'class $_($P1): $$$'
+  follows:
+    pattern: 'class $P1($P2): $$$'
+    follows:
+      pattern: 'class $P2($P3): $$$'
+      follows:
+        pattern: 'class $P3($P4): $$$'
+        follows:
+          pattern: 'class $P4($P5): $$$'
+          follows:
+            pattern: 'class $P5($P6): $$$'
+            follows:
+              pattern: 'class $P6($P7): $$$'
+              follows:
+                pattern: 'class $P7($P8): $$$'
+                follows:
+                  pattern: 'class $P8: $$$'
+---
+id: edu-py-1085-commented-assignments
+language: Python
+severity: info
+message: "At least three function-body comments resemble integer assignments."
+rule:
+  kind: function_definition
+  has:
+    field: body
+    kind: block
+    has:
+      kind: comment
+      nthChild:
+        position: 3
+        ofRule:
+          kind: comment
+          regex: '^#[ \t]*[A-Za-z_][A-Za-z_0-9]*[ \t]*=[ \t]*(?:0|[1-9][0-9]*)[ \t]*\r?$'
+---
+id: edu-py-1086-eleven-subclasses
+language: Python
+severity: info
+message: "At least eleven top-level classes name the same direct base."
+rule:
+  kind: class_definition
+  all:
+    - has: {field: name, pattern: $BASE}
+    - inside:
+        kind: module
+        has:
+          kind: class_definition
+          nthChild:
+            position: 11
+            ofRule:
+              kind: class_definition
+              pattern: 'class $_($BASE): $$$'
+---
+id: edu-py-1090-adjacent-field-read
+language: Python
+severity: info
+message: "A method returns an attribute initialized in the preceding class."
+rule:
+  kind: function_definition
+  pattern: |
+    def $READ(self, $OBJ: $TYPE):
+        return $OBJ.$FIELD
+  inside:
+    kind: block
+    inside:
+      kind: class_definition
+      inside: {kind: module}
+      follows:
+        pattern: |
+          class $TYPE:
+              def __init__(self):
+                  self.$FIELD = 0
+              $$$
+---
+id: edu-py-1093-nested-lists
+language: Python
+severity: info
+message: "A parameter annotation starts with four nested list types."
+rule:
+  kind: typed_parameter
+  pattern:
+    context: 'def read($ARG: list[list[list[list[$ITEM]]]]): pass'
+    selector: typed_parameter
+---
+id: edu-py-1042-mutable-class-attribute
+language: Python
+severity: info
+message: "A class variable annotation is followed by two constructions."
+rule:
+  kind: class_definition
+  pattern: 'class $C: $N: ClassVar[int] = $VALUE'
+  precedes:
+    kind: expression_statement
+    has: {pattern: '$A = $C()'}
+    precedes:
+      kind: expression_statement
+      has: {pattern: '$B = $C()'}
+constraints:
+  VALUE: {kind: integer}
+---
+id: edu-py-129-two-scores
+language: Python
+severity: info
+message: "The two-score exercise returns an element selected by its parameter."
+rule:
+  pattern: |
+    def $FUNC($ITEM):
+        $SCORES = [$FIRST, $SECOND]
+        return $SCORES[$ITEM]
+constraints:
+  FIRST: {regex: '^[0-9]+$'}
+  SECOND: {regex: '^[0-9]+$'}
+---
+id: edu-py-190-increase
+language: Python
+severity: info
+message: "The fixed-width exercise uses a one-unit increase."
+rule:
+  pattern: |
+    def $FUNC($ITEM):
+        return np.uint8($ITEM) + np.uint8(1)
+---
+id: edu-py-191-decrease
+language: Python
+severity: info
+message: "The fixed-width exercise uses a one-unit decrease."
+rule:
+  pattern: |
+    def $FUNC($ITEM):
+        return np.uint8($ITEM) - np.uint8(1)
+---
+id: edu-py-197-narrow-value
+language: Python
+severity: info
+message: "The exercise explicitly stores a parameter in a narrower representation."
+rule:
+  pattern: |
+    def $FUNC($ITEM):
+        return np.uint16($ITEM).astype(np.uint8)
+---
+id: edu-py-369-twelve-parts
+language: Python
+severity: info
+message: "The divisor of twelve is the sole function parameter."
+rule:
+  pattern: |
+    def $FUNC($ITEM):
+        return 12 / $ITEM
+---
+id: edu-py-476-point-x
+language: Python
+severity: info
+message: "The point exercise reads an attribute of its sole parameter."
+rule:
+  pattern: |
+    def $FUNC($ITEM):
+        return $ITEM.x
+---
+id: edu-py-390-discarded-conversion
+language: Python
+severity: info
+message: "An int conversion has an empty ValueError handler."
+rule:
+  kind: try_statement
+  pattern: |
+    try:
+        $N = int($S)
+    except ValueError:
+        pass
+---
+id: edu-py-478-no-wildcard
+language: Python
+severity: info
+message: "A match with integer patterns lacks a wildcard case."
+rule:
+  kind: match_statement
+  has:
+    field: body
+    kind: block
+    has:
+      kind: case_clause
+      nthChild:
+        position: 2
+        ofRule:
+          kind: case_clause
+          has:
+            kind: case_pattern
+            has: {kind: integer}
+    not:
+      has:
+        kind: case_clause
+        has: {kind: case_pattern, regex: '^_$'}
+---
+id: edu-py-481-named-condition
+language: Python
+severity: info
+message: "The entire if condition binds one name to another with a walrus."
+rule:
+  kind: named_expression
+  has: {field: value, kind: identifier}
+  inside: {field: condition, kind: if_statement}
+---
+id: edu-py-546-open-comment
+language: Python
+severity: info
+message: "A comment starts with a TODO or FIXME marker."
+rule:
+  kind: comment
+  regex: '^#[ \t]*(TODO|FIXME)\b'
+---
+id: edu-py-561-unused-alternative
+language: Python
+severity: info
+message: "A conditional expression has an unselected alternative."
+rule:
+  kind: conditional_expression
+  pattern: $LEFT if True else $RIGHT
+---
+id: edu-py-570-literal-false
+language: Python
+severity: info
+message: "An if statement tests the literal False."
+rule:
+  kind: if_statement
+  has: {field: condition, kind: 'false'}
+---
+id: edu-py-571-literal-true
+language: Python
+severity: info
+message: "An if statement tests the literal True."
+rule:
+  kind: if_statement
+  has: {field: condition, kind: 'true'}
+---
+id: edu-py-595-list-identity
+language: Python
+severity: info
+message: "Two list displays are compared for identity."
+rule:
+  kind: comparison_operator
+  pattern: $A is $B
+constraints:
+  A: {kind: list}
+  B: {kind: list}
+---
+id: edu-py-597-string-identity
+language: Python
+severity: info
+message: "Identity comparison uses a string literal on the right."
+rule:
+  kind: comparison_operator
+  pattern: $LEFT is $RIGHT
+constraints:
+  LEFT: {kind: identifier}
+  RIGHT: {kind: string}
+---
+id: edu-py-783-mixed-boolean
+language: Python
+severity: info
+message: "The right operand of or is an unparenthesized and."
+rule:
+  kind: boolean_operator
+  pattern: $A or $B and $C
+  has: {field: right, kind: boolean_operator}
+---
+id: edu-py-1024-integer-string
+language: Python
+severity: info
+message: "Equality compares an integer literal with a string literal."
+rule:
+  kind: comparison_operator
+  pattern: $N == $TEXT
+  not:
+    has: {nthChild: 3}
+constraints:
+  N: {kind: integer}
+  TEXT: {kind: string}
+---
+id: edu-py-1043-six-containers
+language: Python
+severity: info
+message: "A class has six annotated fields using generic container types."
+rule:
+  kind: class_definition
+  has:
+    field: body
+    kind: block
+    has:
+      kind: expression_statement
+      nthChild:
+        position: 6
+        ofRule:
+          kind: expression_statement
+          has:
+            kind: assignment
+            has:
+              field: type
+              kind: type
+              has: {kind: generic_type}
+---
+id: edu-py-1046-loop-string-append
+language: Python
+severity: info
+message: "A loop directly appends a literal string to a name."
+rule:
+  kind: augmented_assignment
+  pattern: $NAME += $END
+  inside:
+    kind: expression_statement
+    inside:
+      kind: block
+      inside: {kind: for_statement}
+constraints:
+  NAME: {kind: identifier}
+  END: {kind: string}
+---
+id: edu-py-1048-six-receivers
+language: Python
+severity: info
+message: "A function calls the same method on each of six parameters."
+rule:
+  kind: function_definition
+  pattern: |
+    def $F($A, $B, $C, $D, $E, $G):
+        return $A.$GET() + $B.$GET() + $C.$GET() + $D.$GET() + $E.$GET() + $G.$GET()
+---
+id: edu-py-1052-fraction-defaults
+language: Python
+severity: info
+message: "Two parameters use literal decimal defaults."
+rule:
+  kind: parameters
+  has:
+    kind: default_parameter
+    nthChild:
+      position: 2
+      ofRule:
+        kind: default_parameter
+        has: {field: value, kind: float}
+---
+id: edu-py-1055-two-bases
+language: Python
+severity: info
+message: "A class names two preceding empty base classes."
+rule:
+  kind: class_definition
+  pattern: 'class $TYPE($A, $B): pass'
+  follows:
+    pattern: 'class $B: pass'
+    follows:
+      pattern: 'class $A: pass'
+---
+id: edu-py-1056-variadic-arguments
+language: Python
+severity: info
+message: "A function has a variadic positional parameter."
+rule:
+  kind: list_splat_pattern
+  inside:
+    kind: parameters
+    inside: {kind: function_definition}
+---
+id: edu-py-1064-eight-parameters
+language: Python
+severity: info
+message: "A function has at least eight plain parameters."
+rule:
+  kind: parameters
+  inside: {kind: function_definition}
+  has:
+    kind: identifier
+    nthChild: {position: 8, ofRule: {kind: identifier}}
+---
+id: edu-py-1069-pass-only
+language: Python
+severity: info
+message: "The only statement in this block is pass."
+rule:
+  kind: except_clause
+  has:
+    kind: block
+    has: {kind: pass_statement}
+    not:
+      has: {nthChild: 2}
+---
+id: edu-py-1071-pass-only
+language: Python
+severity: info
+message: "The only statement in this block is pass."
+rule:
+  kind: if_statement
+  has:
+    kind: block
+    has: {kind: pass_statement}
+    not:
+      has: {nthChild: 2}
+---
+id: edu-py-1077-float-equality
+language: Python
+severity: info
+message: "An equality comparison uses a float literal on the right."
+rule:
+  kind: comparison_operator
+  pattern: $VALUE == $NUMBER
+  not:
+    has: {nthChild: 3}
+constraints:
+  NUMBER: {kind: float}
+---
+id: edu-py-1078-inline-suite
+language: Python
+severity: info
+message: "An if statement and its return share one line."
+rule:
+  kind: if_statement
+  regex: '^if [A-Za-z_]+:[ \t]+return '
+  has:
+    field: consequence
+    has: {kind: return_statement}
+---
+id: edu-py-1080-long-function
+language: Python
+severity: info
+message: "A function spans at least thirteen consecutive lines of code."
+rule:
+  kind: function_definition
+  regex: '^(?:[ \t]*[^ \t\r\n][^\r\n]*\r?\n){12}[ \t]*[^ \t\r\n]'
+  not:
+    has:
+      stopBy: end
+      any:
+        - kind: comment
+        - kind: string
+---
+id: edu-py-1095-loop-update
+language: Python
+severity: info
+message: "A while loop directly decrements its tested counter."
+rule:
+  pattern: |
+    while $N > 0:
+        $N -= 1
+constraints:
+  N: {kind: identifier}
+---
+id: edu-py-1099-mixed-names
+language: Python
+severity: info
+message: "A parameter list combines snake_case and lowerCamelCase."
+rule:
+  kind: parameters
+  all:
+    - has: {kind: identifier, regex: '^[a-z]+(_[a-z]+)+$'}
+    - has: {kind: identifier, regex: '^[a-z]+([A-Z][a-z]+)+$'}
+---
+id: edu-py-1106-repeated-factor
+language: Python
+severity: info
+message: "Two terms of a sum share the same float factor."
+rule:
+  pattern: $A * $RATE + $B * $RATE
+constraints:
+  RATE: {kind: float}
+---
+id: edu-py-1113-comment-space
+language: Python
+severity: info
+message: "A comment starts with a letter immediately after the hash."
+rule:
+  kind: comment
+  regex: '^#[A-Za-z]'
+---
+id: edu-py-1114-if-spacing
+language: Python
+severity: info
+message: "An if keyword immediately precedes an opening parenthesis."
+rule:
+  kind: if_statement
+  regex: '^if\('
+---
+id: edu-py-1115-module-header
+language: Python
+severity: info
+message: "A module starts with a function instead of a module docstring."
+rule:
+  kind: function_definition
+  nthChild: 1
+  inside: {kind: module}
+---
+id: edu-py-1117-callable-docstring
+language: Python
+severity: info
+message: "A function starts with a return instead of documenting its input."
+rule:
+  kind: function_definition
+  all:
+    - has:
+        field: parameters
+        has: {kind: identifier}
+    - has:
+        field: body
+        has: {kind: return_statement, nthChild: 1}
+---
+id: edu-py-1121-four-decisions
+language: Python
+severity: info
+message: "Four direct if statements give a cyclomatic lower bound of five."
+rule:
+  kind: function_definition
+  has:
+    field: body
+    has:
+      kind: if_statement
+      nthChild: {position: 4, ofRule: {kind: if_statement}}
+---
+id: edu-py-1122-addition-volume
+language: Python
+severity: info
+message: "A returned addition chain has Halstead volume of at least 21."
+rule:
+  kind: binary_operator
+  pattern: $A + $B + $C + $D + $E + $F + $G + $H + $I + $J + $K
+  inside: {kind: return_statement}
+---
+id: edu-py-1124-nested-if
+language: Python
+severity: info
+message: "Four if statements nest directly in consecutive then blocks."
+rule:
+  pattern: |
+    if $A:
+        if $B:
+            if $C:
+                if $D:
+                    $$$BODY
+---
+id: edu-py-1126-module-name
+language: Python
+severity: info
+message: "A module-level integer is read by the next function."
+rule:
+  kind: expression_statement
+  has: {pattern: '$NAME = $N'}
+  inside: {kind: module}
+  nthChild: {position: 1, ofRule: {not: {kind: comment}}}
+  precedes:
+    kind: function_definition
+    pattern: 'def $F(): return $NAME'
+    has:
+      field: body
+      not:
+        has: {nthChild: 2}
+constraints:
+  NAME: {kind: identifier}
+  N: {kind: integer}
+---
+id: edu-py-193-inclusive-count
+language: Python
+severity: info
+message: "The zero-based counting loop includes its upper bound."
+rule:
+  pattern: |
+    def $F($N):
+        $TOTAL = 0
+        for $I in range($N + 1):
+            $TOTAL += 1
+        return $TOTAL
+---
+id: edu-py-252-discarded-absolute
+language: Python
+severity: info
+message: "The absolute value is computed as a standalone statement."
+rule:
+  pattern:
+    context: 'abs($X);'
+    selector: call
+  inside: {kind: expression_statement}
+constraints:
+  X: {kind: identifier}
+---
+id: edu-py-674-halve-again
+language: Python
+severity: info
+message: "The sole return calls the same name with the parameter divided by two."
+rule:
+  pattern:
+    context: |
+      def $F($N):
+          return $F($N // 2)
+    selector: function_definition
+    strictness: cst
+constraints:
+  N: {kind: identifier, not: {pattern: $F}}
+---
+id: edu-py-768-conditional-increment
+language: Python
+severity: info
+message: "The right operand of a short-circuit test increments a local counter."
+rule:
+  pattern:
+    context: |
+      def $F($ON, $LIMIT):
+          $I = 0
+          if $ON and ($I := $I + 1) > $LIMIT:
+              return $LIMIT
+          return $I
+    selector: function_definition
+    strictness: cst
+constraints:
+  I: {kind: identifier}
+---
+id: edu-py-1109-reset-counter
+language: Python
+severity: info
+message: "Two loops with distinct bound names reuse one local counter."
+rule:
+  pattern:
+    context: |
+      def $F($A, $B):
+          $I = 0
+          while $I < $A:
+              $I += 1
+          $SAVED = $I
+          $I = 0
+          while $I < $B:
+              $I += 1
+          return $SAVED - $I
+    selector: function_definition
+    strictness: cst
+constraints:
+  A: {kind: identifier}
+  B: {kind: identifier, not: {pattern: $A}}
+  I: {kind: identifier}
+  SAVED: {kind: identifier, not: {pattern: $I}}
+---
+id: edu-py-500-writable-class-variable
+language: Python
+severity: info
+message: "A public name is annotated as a writable integer ClassVar."
+rule:
+  kind: assignment
+  pattern: '$FIELD: ClassVar[int] = $N'
+  inside:
+    kind: expression_statement
+    inside:
+      kind: block
+      inside: {kind: class_definition}
+constraints:
+  FIELD: {kind: identifier, regex: '^[A-Za-z]'}
+  N: {kind: integer}
+---
+id: edu-py-1107-split-step
+language: Python
+severity: info
+message: "Adjacent functions each define the same named numeric step."
+rule:
+  inside: {kind: module}
+  pattern:
+    context: |
+      def $G($Y):
+          $K: Final[int] = $V
+          return $Y - $K
+    selector: function_definition
+    strictness: cst
+  follows:
+    pattern:
+      context: |
+        def $F($X):
+            $K: Final[int] = $V
+            return $X + $K
+      selector: function_definition
+      strictness: cst
+constraints:
+  G: {kind: identifier, not: {pattern: $F}}
+  K: {kind: identifier}
+  V: {regex: '^[0-9]+$'}
+---
+id: edu-py-1108-shared-counters
+language: Python
+severity: info
+message: "Two functions update and sum the same three shared counters."
+rule:
+  inside: {kind: module}
+  pattern:
+    context: |
+      def $G():
+          return $A + $B + $C
+    selector: function_definition
+    strictness: cst
+  follows:
+    pattern:
+      context: |
+        def $F():
+            global $A, $B, $C
+            $A += 1
+            $B += 1
+            $C += 1
+      selector: function_definition
+      strictness: cst
+    follows:
+      pattern:
+        context: |
+          $C = 0
+        selector: expression_statement
+        strictness: cst
+      follows:
+        pattern:
+          context: |
+            $B = 0
+          selector: expression_statement
+          strictness: cst
+        follows:
+          pattern:
+            context: |
+              $A = 0
+            selector: expression_statement
+            strictness: cst
+constraints:
+  G: {kind: identifier, not: {pattern: $F}}
+  A: {kind: identifier}
+  B: {kind: identifier, not: {pattern: $A}}
+  C: {kind: identifier, not: {any: [{pattern: $A}, {pattern: $B}]}}
+---
+id: edu-py-1111-empty-output
+language: Python
+severity: info
+message: "The input is documented but the output field is empty."
+rule:
+  kind: comment
+  regex: '^#[ \t]+Input:[ \t]+\S[^:\r\n]*[ \t]+Output:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        def $F($N):
+            return $N * $RATE
+      selector: function_definition
+      strictness: cst
+constraints:
+  RATE: {regex: '^[1-9][0-9]{0,2}$'}
+---
+id: edu-py-1118-empty-handling
+language: Python
+severity: info
+message: "A negative input is labeled as an error but the handling field is empty."
+rule:
+  kind: comment
+  regex: '^#[ \t]+Error:[ \t]+negative[ \t]+\S[^:\r\n]*[ \t]+Handling:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        def $F($N):
+            if $N < 0:
+                return -1
+            return $N
+      selector: function_definition
+      strictness: cst
+---
+id: edu-py-1116-claims-zero
+language: Python
+severity: info
+message: "The inline comment says zero beside a positive integer literal."
+rule:
+  kind: comment
+  follows: {kind: return_statement}
+  inside:
+    kind: block
+    regex: '^\s*(?:\{\s*)?return[ \t]+[1-9][0-9]{0,2}[ \t]+#[ \t]+Returns[ \t]+0\.[ \t]*\s*\}?$'

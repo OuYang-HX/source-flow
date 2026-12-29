@@ -1,0 +1,83 @@
+[
+  {
+    "id": "edu-java-491-nonfinal-clone",
+    "cwe": 491,
+    "language": "Java",
+    "positive": "class Tile implements Cloneable { public Object clone() throws CloneNotSupportedException { return super.clone(); } }",
+    "negative": "class Tile implements Cloneable { public final Object clone() throws CloneNotSupportedException { return super.clone(); } }",
+    "focus": "public Object clone() throws CloneNotSupportedException { return super.clone(); }",
+    "boundary": "按 Java 的 Cloneable 接口和 clone() 方法解释目录中的复制行为。只看非 final 类显式列出的简单接口名、公开非 final 无参方法及直接返回的 super.clone()，需核实实际类型、继承关系和复制约定。"
+  },
+  {
+    "id": "edu-java-500-public-static-field",
+    "cwe": 500,
+    "language": "Java",
+    "positive": "class Palette { public static int size = 8; }",
+    "negative": "class Palette { public static final int size = 8; }",
+    "focus": "public static int size = 8;",
+    "boundary": "只看类体内显式声明 public static 且缺少 final 的字段，还需核实类的可见范围与字段是否允许重新赋值。"
+  },
+  {
+    "id": "edu-java-1052-repeated-fraction",
+    "cwe": 1052,
+    "language": "Java",
+    "positive": "class Margin { static final double GAP = 0.25; double total() { double left = 0.25, right = 0.25; return left + right; } }",
+    "negative": "class Margin { static final double GAP = 0.25; double total() { double left = GAP, right = GAP; return left + right; } }",
+    "focus": "double left = 0.25, right = 0.25;",
+    "boundary": "课堂阈值为一条局部声明中的两个 double 变量都用写法相同、介于 0 和 1 之间的十进制小数字面量初始化，是否应共用常量取决于两个值的含义。"
+  },
+  {
+    "id": "edu-java-1078-mixed-if-braces",
+    "cwe": 1078,
+    "language": "Java",
+    "positive": "class Score { int points(boolean won) { if (won) return 2; else { return 1; } } }",
+    "negative": "class Score { int points(boolean won) { if (won) { return 2; } else { return 1; } } }",
+    "focus": "if (won) return 2; else { return 1; }",
+    "boundary": "课堂要求 if 和 else 两侧都加花括号。只识别前一分支直接 return、后一分支为块的写法，实际要求取决于项目风格。"
+  },
+  {
+    "id": "edu-java-1080-long-top-level-class",
+    "cwe": 1080,
+    "language": "Java",
+    "positive": "class Scale {\n    final int factor;\n    Scale(int value) {\n        factor = value;\n    }\n    int apply(int input) {\n        return factor * input;\n    }\n    int twice(int input) {\n        int result = apply(input);\n        return result + result;\n    }\n}",
+    "negative": "class Scale {\n    final int factor;\n    Scale(int value) {\n        factor = value;\n    }\n    int apply(int input) {\n        return factor * input;\n    }\n    int twice(int input) {\n        return 2 * apply(input);\n    }\n}",
+    "focus": "class Scale {\n    final int factor;\n    Scale(int value) {\n        factor = value;\n    }\n    int apply(int input) {\n        return factor * input;\n    }\n    int twice(int input) {\n        int result = apply(input);\n        return result + result;\n    }\n}",
+    "boundary": "课堂文件上限为 12 行。仅当一个无注释和文本块的顶层类开头连续有至少 13 个非空物理行时报告，单独的花括号也计一行。类的行数只是文件行数的下界，多类合计超限可能漏报。"
+  },
+  {
+    "id": "edu-java-1085-commented-assignments",
+    "cwe": 1085,
+    "language": "Java",
+    "positive": "class Mix { int sum(int a, int b, int c) { /* a = 1; b = 2; c = 3; */ return a + b + c; } }",
+    "negative": "class Mix { int sum(int a, int b, int c) { /* a = 1; b = 2; */ return a + b + c; } }",
+    "focus": "/* a = 1; b = 2; c = 3; */",
+    "boundary": "课堂阈值为方法体直接包含的单个块注释内至少 3 条形如变量赋整数值的语句，且无其他内容。注释也可能是示例，需人工确认是否为停用代码。"
+  },
+  {
+    "id": "edu-java-1113-line-comment-spacing",
+    "cwe": 1113,
+    "language": "Java",
+    "positive": "class Pair { int twice(int n) {\n    //Double the count.\n    return n + n;\n} }",
+    "negative": "class Pair { int twice(int n) {\n    // Double the count.\n    return n + n;\n} }",
+    "focus": "//Double the count.",
+    "boundary": "课堂约定在 // 后加空格，只识别方法体直接包含的、在 // 后紧接 ASCII 字母的行注释，项目可对工具指令另作约定。"
+  },
+  {
+    "id": "edu-java-1114-if-spacing",
+    "cwe": 1114,
+    "language": "Java",
+    "positive": "class Meter { int clamp(int n) { if(n < 0) { return 0; } return n; } }",
+    "negative": "class Meter { int clamp(int n) { if (n < 0) { return 0; } return n; } }",
+    "focus": "if(n < 0) { return 0; }",
+    "boundary": "课堂约定 if 关键字和条件左括号之间留空白，只检查两者紧邻的写法，不推断控制流是否符合意图。"
+  },
+  {
+    "id": "edu-java-1115-class-prologue",
+    "cwe": 1115,
+    "language": "Java",
+    "positive": "/* A grid cell. */\npublic class Cell {}",
+    "negative": "/** A grid cell. */\npublic class Cell {}",
+    "focus": "public class Cell {}",
+    "boundary": "课堂要求公开顶层类的前一个同级节点是以 /** 和空白开头的 Javadoc 头注释。仅检查位置与起始格式，内容和适用例外由项目约定。"
+  }
+]

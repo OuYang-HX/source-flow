@@ -42,7 +42,13 @@ def _fact_summary(side: dict) -> dict:
             for field in ("nullness", "basis", "elementKind"):
                 if field in fact:
                     info[field] = fact[field]
-        if name in {"state", "constraints", "types", "value"} and fact.get("evidence"):
+        if name == "reachability":
+            for field in ("scope", "mayReach", "expressionObserved"):
+                if field in fact:
+                    info[field] = fact[field]
+            for field in ("reachedBlocks", "excludedBlocks"):
+                info[field] = len(fact.get(field, []))
+        if name in {"state", "constraints", "types", "value", "reachability"} and fact.get("evidence"):
             # Deduplicate positions and retain a short, source-free explanation.
             sites = list(dict.fromkeys((s["file"], s["line"], s["role"])
                                        for s in fact["evidence"] if s["role"] != "signature"))

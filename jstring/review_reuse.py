@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from functools import partial
 
 from .languages import analysis_group
 from .structure import CALLS, CallIndex, function_name, position
@@ -64,7 +65,18 @@ def _matches(old, new, before, after, lang):
     return matches
 
 
-def _dependencies(node):
+def _changed_c_keyword(base, head, file, part):
+    # A directive in another function can affect this unchanged body.
+    token = part.type
+    if token not in {"true", "false"}:
+        if (token not in {"primitive_type", "type_identifier"} or part.end_byte - part.start_byte > 5
+                or part.text not in {b"bool", b"_Bool"}):
+            return False
+        token = part.text.decode()
+    return base._c_bool_context(file, token) != head._c_bool_context(file, token)
+
+
+def _dependencies(node, changed=None):
     """Return zero or one call site. None means the unit needs a fresh query.
 
     A failed lookup is also a dependency. Empty reported evidence alone cannot
@@ -81,6 +93,8 @@ def _dependencies(node):
     stack = [node]
     while stack:
         part = stack.pop()
+        if changed and changed(part):
+            return None
         if part.type in CALLS:
             if calls:
                 return None
@@ -176,11 +190,13 @@ def reuse(base, head, before, after, old, new, dirty, facts, inspector):
         for a, b in pairs:
             if not a.digest:
                 continue
+            changed = (partial(_changed_c_keyword, base, head, a.file)
+                       if a.language == "c" and a.node != b.node and extended else None)
             if state:
-                if not _local_state(a, b.node, state, inspector):
+                if not _local_state(a, b.node, state, inspector, changed):
                     continue
             elif extended:
-                dependencies = _dependencies(b.node)
+                dependencies = _dependencies(b.node, changed)
                 if dependencies is None:
                     continue
                 if dependencies:
@@ -202,7 +218,7 @@ def reuse(base, head, before, after, old, new, dirty, facts, inspector):
             _recheck(head, pairs, pending)
 
 
-def _local_state(site, node, keys, inspector):
+def _local_state(site, node, keys, inspector, changed):
     """Only reuse a closed scalar unit with exclusively local evidence."""
     # Go's true, false, nil and len can depend on file or package declarations.
     # Keep those queries on the ordinary solver path.
@@ -228,6 +244,8 @@ def _local_state(site, node, keys, inspector):
         part = pending.pop()
         if part in names or part.type in {"comment", "line_comment", "block_comment"}:
             continue
+        if changed and changed(part):
+            return False
         if part.type == "identifier":
             if bindings is None:
                 bindings = inspector._unit(node, site.language).bindings

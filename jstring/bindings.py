@@ -187,6 +187,10 @@ class Bindings:
                 self._declare(get("name"), scope, node.parent, _one(get("value")))
             else:
                 self._issues.add("multiple declaration targets")
+        elif kind == "enumerator" and self.lang == "c":
+            # An enumerator shadows an ordinary name in the containing block.
+            # Keep its own slot without trying to fold enum values.
+            self._declare(get("name"), scope, node, eligible=False)
         elif kind == "declaration" and self.lang in {"c", "cpp"}:
             qualifiers = {c.text for c in node.named_children if c.type == "type_qualifier"}
             fixed = bool(qualifiers & {b"const", b"constexpr"}) or any(c.type == "constexpr" for c in node.children)

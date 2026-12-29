@@ -1,0 +1,134 @@
+id: edu-java-491-nonfinal-clone
+language: Java
+severity: info
+message: A non-final class listing Cloneable declares a public non-final clone() that directly returns super.clone().
+rule:
+  kind: method_declaration
+  all:
+    - has:
+        kind: modifiers
+        has: {regex: '^public$'}
+        not:
+          has: {regex: '^(final|static)$'}
+    - has: {field: name, regex: '^clone$'}
+    - has: {field: parameters, regex: '^\(\s*\)$'}
+    - has:
+        field: body
+        kind: block
+        has:
+          kind: return_statement
+          has: {pattern: super.clone()}
+    - inside:
+        kind: class_body
+        inside:
+          field: body
+          kind: class_declaration
+          has:
+            field: interfaces
+            kind: super_interfaces
+            has:
+              kind: type_list
+              has: {kind: type_identifier, regex: '^Cloneable$'}
+          not:
+            has:
+              kind: modifiers
+              has: {regex: '^final$'}
+---
+id: edu-java-500-public-static-field
+language: Java
+severity: info
+message: A class field explicitly declares public and static without final.
+rule:
+  kind: field_declaration
+  inside: {kind: class_body}
+  has:
+    kind: modifiers
+    all:
+      - has: {regex: '^public$'}
+      - has: {regex: '^static$'}
+      - not:
+          has: {regex: '^final$'}
+---
+id: edu-java-1052-repeated-fraction
+language: Java
+severity: info
+message: The classroom rule flags two local doubles initialized to the same decimal fraction between zero and one in one declaration.
+rule:
+  kind: local_variable_declaration
+  pattern: double $A = $RATE, $B = $RATE;
+constraints:
+  RATE:
+    kind: decimal_floating_point_literal
+    regex: '^0\.[0-9]*[1-9][0-9]*[dD]?$'
+---
+id: edu-java-1078-mixed-if-braces
+language: Java
+severity: info
+message: The classroom rule requires braces on both branches when an unbraced return is paired with an else block.
+rule:
+  kind: if_statement
+  all:
+    - has: {field: consequence, kind: return_statement}
+    - has: {field: alternative, kind: block}
+---
+id: edu-java-1080-long-top-level-class
+language: Java
+severity: info
+message: A top-level class without comments or text blocks starts with 13 nonblank lines, exceeding the classroom file limit of 12 lines.
+rule:
+  kind: class_declaration
+  inside: {kind: program}
+  regex: '^(?:[ \t]*[^ \t\r\n][^\r\n]*\r?\n){12}[ \t]*[^ \t\r\n]'
+  not:
+    has:
+      stopBy: end
+      any:
+        - kind: line_comment
+        - kind: block_comment
+        - kind: string_literal
+          regex: '^"""'
+---
+id: edu-java-1085-commented-assignments
+language: Java
+severity: info
+message: The classroom rule flags a direct method-body block comment consisting of at least three apparent integer assignments.
+rule:
+  kind: block_comment
+  regex: '^/\*(?:\s*[A-Za-z_][A-Za-z_0-9]*\s*=\s*(?:0|[1-9][0-9]*)\s*;){3,}\s*\*/$'
+  inside:
+    kind: block
+    inside: {field: body, kind: method_declaration}
+---
+id: edu-java-1113-line-comment-spacing
+language: Java
+severity: info
+message: The classroom rule requires a space between // and an initial ASCII letter in a method-body line comment.
+rule:
+  kind: line_comment
+  regex: '^//[A-Za-z]'
+  inside:
+    kind: block
+    inside: {field: body, kind: method_declaration}
+---
+id: edu-java-1114-if-spacing
+language: Java
+severity: info
+message: The classroom rule requires whitespace between if and the opening parenthesis of its condition.
+rule:
+  kind: if_statement
+  regex: '^if\('
+---
+id: edu-java-1115-class-prologue
+language: Java
+severity: info
+message: The classroom rule requires a Javadoc header starting with /** and whitespace immediately before a public top-level class.
+rule:
+  kind: class_declaration
+  inside: {kind: program}
+  has:
+    kind: modifiers
+    has: {regex: '^public$'}
+  not:
+    follows:
+      kind: block_comment
+      regex: '^/\*\*\s'

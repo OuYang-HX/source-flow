@@ -1,0 +1,231 @@
+id: edu-py-396-except-exception
+language: Python
+severity: info
+message: An except clause names the simple type Exception.
+rule:
+  kind: except_clause
+  has:
+    field: value
+    kind: identifier
+    regex: '^Exception$'
+---
+id: edu-py-462-duplicate-string-key
+language: Python
+severity: info
+message: A two-entry list of key-value tuples repeats a quoted string key.
+rule:
+  kind: list
+  pattern: '[($KEY, $FIRST), ($KEY, $SECOND)]'
+constraints:
+  KEY:
+    kind: string
+    regex: '^["'']'
+---
+id: edu-py-482-standalone-equality
+language: Python
+severity: info
+message: An expression statement compares two identifiers with ==.
+rule:
+  kind: expression_statement
+  has:
+    kind: comparison_operator
+    pattern: $LEFT == $RIGHT
+    not:
+      has: {nthChild: 3}
+constraints:
+  LEFT: {kind: identifier}
+  RIGHT: {kind: identifier}
+---
+id: edu-py-563-consecutive-assignments
+language: Python
+severity: info
+message: Two consecutive statements assign integer literals to the same identifier.
+rule:
+  kind: expression_statement
+  has: {pattern: $NAME = $FIRST}
+  precedes:
+    kind: expression_statement
+    has: {pattern: $NAME = $SECOND}
+constraints:
+  NAME: {kind: identifier}
+  FIRST: {kind: integer}
+  SECOND: {kind: integer}
+---
+id: edu-py-584-finally-return
+language: Python
+severity: info
+message: A return statement is a direct child of a finally block.
+rule:
+  kind: return_statement
+  inside:
+    kind: block
+    inside: {kind: finally_clause}
+---
+id: edu-py-1041-duplicate-functions
+language: Python
+severity: info
+message: Two adjacent functions have the same single parameter and the same return expression.
+utils:
+  single-return:
+    kind: function_definition
+    pattern: 'def $_($ARG): return $VALUE'
+    has:
+      field: body
+      kind: block
+      not:
+        has: {nthChild: 2}
+rule:
+  matches: single-return
+  precedes: {matches: single-return}
+constraints:
+  ARG: {kind: identifier}
+---
+id: edu-js-478-switch-without-default
+language: JavaScript
+severity: info
+message: A switch statement has case clauses and no default clause.
+rule:
+  kind: switch_statement
+  has:
+    field: body
+    kind: switch_body
+    has: {kind: switch_case}
+    not:
+      has: {kind: switch_default}
+---
+id: edu-js-481-if-assignment
+language: JavaScript
+severity: info
+message: An if condition assigns one identifier to another.
+rule:
+  kind: assignment_expression
+  pattern: $LEFT = $RIGHT
+  inside:
+    kind: parenthesized_expression
+    inside: {field: condition, kind: if_statement}
+constraints:
+  LEFT: {kind: identifier}
+  RIGHT: {kind: identifier}
+---
+id: edu-js-570-if-false
+language: JavaScript
+severity: info
+message: An if condition consists of the literal false.
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    kind: parenthesized_expression
+    has: {kind: 'false'}
+---
+id: edu-js-595-array-identity
+language: JavaScript
+severity: info
+message: A strict equality comparison has array literals on both sides.
+rule:
+  kind: binary_expression
+  pattern: $LEFT === $RIGHT
+constraints:
+  LEFT: {kind: array}
+  RIGHT: {kind: array}
+---
+id: edu-js-1024-number-string-equality
+language: JavaScript
+severity: info
+message: A strict equality comparison has a number literal on the left and a string literal on the right.
+rule:
+  kind: binary_expression
+  pattern: $LEFT === $RIGHT
+constraints:
+  LEFT: {kind: number}
+  RIGHT: {kind: string}
+---
+id: edu-js-1069-empty-catch
+language: JavaScript
+severity: info
+message: A catch clause has an empty body.
+rule:
+  kind: catch_clause
+  has:
+    field: body
+    kind: statement_block
+    regex: '^\{\s*\}$'
+---
+id: edu-ts-484-case-fallthrough
+language: TypeScript
+severity: info
+message: A case containing only an assignment is immediately followed by another case.
+rule:
+  kind: switch_case
+  has:
+    field: body
+    kind: expression_statement
+    has:
+      kind: assignment_expression
+      has: {field: left, kind: identifier}
+  not:
+    has: {nthChild: 3}
+  precedes: {kind: switch_case}
+---
+id: edu-ts-571-true-ternary
+language: TypeScript
+severity: info
+message: A ternary expression has the literal true as its condition.
+rule:
+  kind: ternary_expression
+  has: {field: condition, kind: 'true'}
+---
+id: edu-ts-1056-rest-parameter
+language: TypeScript
+severity: info
+message: A function declaration has a rest parameter with a type annotation.
+rule:
+  kind: required_parameter
+  all:
+    - has: {field: pattern, kind: rest_pattern}
+    - has: {field: type, kind: type_annotation}
+  inside:
+    kind: formal_parameters
+    inside: {kind: function_declaration}
+---
+id: edu-ts-1071-empty-if
+language: TypeScript
+severity: info
+message: The then branch of an if statement is an empty block.
+rule:
+  kind: if_statement
+  has:
+    field: consequence
+    kind: statement_block
+    regex: '^\{\s*\}$'
+---
+id: edu-ts-1077-decimal-equality
+language: TypeScript
+severity: info
+message: A strict equality comparison has a decimal fraction literal on the right.
+rule:
+  kind: binary_expression
+  pattern: $LEFT === $FRACTION
+constraints:
+  FRACTION:
+    kind: number
+    regex: '^[0-9]+\.[0-9]+$'
+---
+id: edu-ts-1095-loop-index-update
+language: TypeScript
+severity: info
+message: A for loop increments the same index in its update clause and directly in its body.
+rule:
+  kind: for_statement
+  all:
+    - has: {field: initializer, pattern: 'let $INDEX = 0;'}
+    - has: {field: condition, pattern: '$INDEX < $LIMIT'}
+    - has: {field: increment, pattern: '$INDEX++'}
+    - has:
+        field: body
+        kind: statement_block
+        has:
+          kind: expression_statement
+          has: {pattern: '$INDEX++'}
+constraints:
+  INDEX: {kind: identifier}

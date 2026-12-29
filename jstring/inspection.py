@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
-from functools import cached_property
+from functools import cached_property, partial
 
 from tree_sitter import Node
 
@@ -15,7 +15,7 @@ from .structure import FUNCTIONS, CallIndex, enclosing, position, syntax
 STRUCTURAL = ("syntax", "symbols", "control", "flow", "calls")
 DEFAULT_FACTS = (*STRUCTURAL, "value")
 EXTENDED = ("interproc", "parameters", "aliases", "ir", "reaching", "dominance", "types",
-            "state", "constraints")
+            "state", "constraints", "reachability")
 FACTS = (*DEFAULT_FACTS, *EXTENDED)
 FACTS_HELP = "all or comma-separated " + ",".join(FACTS)
 
@@ -35,7 +35,7 @@ def _incomplete(facts, reason):
     return {key: {"complete": False, "reasons": [reason]} for key in facts}
 
 
-def _compatible(initial: Node, lang: str, result: dict) -> bool:
+def _compatible(initial: Node, lang: str, result: dict, c_bool=None) -> bool:
     """Do not transfer a value through an unmodeled declaration conversion."""
     kind = result["kind"]
     if kind not in {"integer", "boolean", "null", "string"}:
@@ -63,6 +63,9 @@ def _compatible(initial: Node, lang: str, result: dict) -> bool:
     if hint.end_byte - hint.start_byte > 32:
         return False
     token = hint.text.decode()
+    if lang == "c" and token in {"bool", "_Bool", "boolean"}:
+        from .predicates import declared
+        return kind == "boolean" and declared(name, lang, c_bool=c_bool) == "boolean"
     if token in {"var", "auto"}:
         return lang in {"java", "cpp"}
     if kind == "integer":
@@ -115,7 +118,7 @@ class _Unit:
             self._calls = index.describe(self.node, self.lang)
         return self._calls
 
-    def value(self, node: Node) -> dict:
+    def value(self, node: Node, c_bool=None) -> dict:
         from .scalar import scalar
         work = 1024
         computed = {}
@@ -127,7 +130,7 @@ class _Unit:
                 return computed[expr]
             if depth > 16 or work <= 0:
                 raise ValueError("local value budget exceeded")
-            result = scalar(expr, self.lang)
+            result = scalar(expr, self.lang, c_bool=c_bool)
             if not result["complete"]:
                 stack = [expr]
                 values = {}
@@ -145,11 +148,11 @@ class _Unit:
                     if initial is None or initial.end_byte > name.start_byte:
                         continue
                     value = fold(initial, depth + 1)
-                    if value["complete"] and _compatible(initial, self.lang, value):
+                    if value["complete"] and _compatible(initial, self.lang, value, c_bool):
                         values[name.text.decode()] = value
                         evidence.append(position(initial))
                 if values:
-                    result = scalar(expr, self.lang, bindings=values)
+                    result = scalar(expr, self.lang, bindings=values, c_bool=c_bool)
             computed[expr] = result
             return result
 
@@ -279,7 +282,7 @@ class Inspector:
             self._resolver = TypedCalls(self.evaluator, unit_for=self._unit)
         if key == "types":
             return self._resolver.types.describe(file, node)
-        if key in {"state", "constraints"}:
+        if key in {"state", "constraints", "reachability"}:
             if self._dataflow is None:
                 from .dataflow import DataFlow
                 self._dataflow = DataFlow(self.evaluator, self._resolver, self._unit, calls=self._call_values)
@@ -326,8 +329,11 @@ class Inspector:
                     except (ValueError, RecursionError) as exc:
                         reason = str(exc) if isinstance(exc, ValueError) else "nesting limit exceeded"
                         part = {"complete": False, "reasons": [reason]}
+                elif node.type in FUNCTIONS:
+                    part = self._returns(file, node)
                 else:
-                    part = self._returns(file, node) if node.type in FUNCTIONS else unit.value(node)
+                    c_bool = partial(self.evaluator._c_bool_context, file) if lang == "c" else None
+                    part = unit.value(node, c_bool)
                 result[key] = part
             return result
         except (ValueError, RecursionError) as exc:

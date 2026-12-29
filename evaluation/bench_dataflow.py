@@ -65,7 +65,7 @@ def width(compact):
 def main():
     files, spans = fixture()
     print("150 Java, TypeScript and Python files, 300 expressions, median of 7 after warmup")
-    for name in ("state", "state,constraints", "reaching", "dominance"):
+    for name in ("state", "state,constraints", "reachability", "state,reachability", "reaching", "dominance"):
         times = []
         for _ in range(8):
             start = perf_counter()
@@ -80,6 +80,8 @@ def main():
                 assert all(fact["complete"] for row in batch for fact in row["facts"].values()), batch
                 if name.startswith("state"):
                     assert [r["facts"]["state"]["value"] for r in batch] == [4, [7, 9]]
+                if "reachability" in name:
+                    assert all(r["facts"]["reachability"]["mayReach"] for r in batch)
             times.append((ready-start, again-start, end-again))
             del view, cold, warm
         setup, first, repeat = [1000*median(col) for col in zip(*times[1:], strict=True)]

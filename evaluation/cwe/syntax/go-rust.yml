@@ -1,0 +1,302 @@
+id: edu-go-478-switch-without-default
+language: Go
+severity: info
+message: An expression switch has at least two case clauses and no default clause.
+rule:
+  kind: expression_switch_statement
+  has:
+    kind: expression_case
+    nthChild:
+      position: 2
+      ofRule: {kind: expression_case}
+  not:
+    has: {kind: default_case}
+---
+id: edu-go-563-overwritten-local
+language: Go
+severity: info
+message: Two adjacent statements initialize and then overwrite the same local with integer literals.
+utils:
+  single-integer:
+    kind: expression_list
+    has: {kind: int_literal}
+    not:
+      has: {nthChild: 2}
+rule:
+  kind: short_var_declaration
+  pattern: $NAME := $FIRST
+  precedes:
+    kind: assignment_statement
+    pattern: $NAME = $SECOND
+constraints:
+  NAME:
+    kind: expression_list
+    has: {kind: identifier}
+    not:
+      has: {nthChild: 2}
+  FIRST: {matches: single-integer}
+  SECOND: {matches: single-integer}
+---
+id: edu-go-570-false-conjunction
+language: Go
+severity: info
+message: The left operand of a conjunction is false and the right operand is an identifier.
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: left, kind: 'false'}
+    - has: {field: operator, regex: '^&&$'}
+    - has: {field: right, kind: identifier}
+---
+id: edu-go-1046-range-string-append
+language: Go
+severity: info
+message: A range loop directly appends a double-quoted string literal to an identifier with +=.
+rule:
+  kind: assignment_statement
+  pattern: $TEXT += $SUFFIX
+  inside:
+    kind: statement_list
+    inside:
+      kind: block
+      inside:
+        field: body
+        kind: for_statement
+        has: {kind: range_clause}
+constraints:
+  TEXT:
+    kind: expression_list
+    has: {kind: identifier}
+    not:
+      has: {nthChild: 2}
+  SUFFIX:
+    kind: expression_list
+    has: {kind: interpreted_string_literal}
+    not:
+      has: {nthChild: 2}
+---
+id: edu-go-1056-variadic-function
+language: Go
+severity: info
+message: A named function declares a variadic parameter.
+rule:
+  kind: variadic_parameter_declaration
+  inside:
+    kind: parameter_list
+    inside: {field: parameters, kind: function_declaration}
+---
+id: edu-go-1071-empty-else
+language: Go
+severity: info
+message: An if statement has an empty else block.
+rule:
+  kind: if_statement
+  has: {field: alternative, kind: block, regex: '^\{\s*\}$'}
+---
+id: edu-go-1095-extra-index-increment
+language: Go
+severity: info
+message: A counted loop increments its index in both the update clause and a direct body statement.
+rule:
+  kind: for_statement
+  all:
+    - has:
+        kind: for_clause
+        all:
+          - has: {field: initializer, pattern: '$INDEX := 0'}
+          - has: {field: condition, pattern: '$INDEX < $LIMIT'}
+          - has: {field: update, pattern: '$INDEX++'}
+    - has:
+        field: body
+        kind: block
+        has:
+          kind: statement_list
+          has: {kind: inc_statement, pattern: '$INDEX++'}
+constraints:
+  INDEX: {kind: identifier}
+---
+id: edu-go-1099-mixed-field-names
+language: Go
+severity: info
+message: A struct mixes snake_case and lowerCamelCase field names.
+rule:
+  kind: field_declaration_list
+  inside: {kind: struct_type}
+  all:
+    - has:
+        kind: field_declaration
+        has: {field: name, kind: field_identifier, regex: '^[a-z]+(_[a-z]+)+$'}
+    - has:
+        kind: field_declaration
+        has: {field: name, kind: field_identifier, regex: '^[a-z]+([A-Z][a-z]+)+$'}
+---
+id: edu-go-1121-four-decisions
+language: Go
+severity: info
+message: Four or more direct if statements put a function above the classroom cyclomatic complexity limit of four.
+rule:
+  kind: block
+  inside: {field: body, kind: function_declaration}
+  has:
+    kind: statement_list
+    has:
+      kind: if_statement
+      nthChild:
+        position: 4
+        ofRule: {kind: if_statement}
+---
+id: edu-go-1126-branch-local
+language: Go
+severity: info
+message: A function initializes an integer local, returns it in one if branch and otherwise returns a literal.
+utils:
+  single-integer:
+    kind: expression_list
+    has: {kind: int_literal}
+    not:
+      has: {nthChild: 2}
+rule:
+  kind: block
+  inside: {field: body, kind: function_declaration}
+  pattern:
+    context: |
+      func example() int {
+          $VALUE := $INITIAL
+          if $FLAG { return $VALUE }
+          return $FALLBACK
+      }
+    selector: block
+    strictness: cst
+constraints:
+  VALUE:
+    kind: expression_list
+    has: {kind: identifier}
+    not:
+      has: {nthChild: 2}
+  INITIAL: {matches: single-integer}
+  FLAG: {kind: identifier}
+  FALLBACK: {matches: single-integer}
+---
+id: edu-rust-482-standalone-equality
+language: Rust
+severity: info
+message: A standalone expression statement compares two identifiers with ==.
+rule:
+  kind: expression_statement
+  has:
+    kind: binary_expression
+    all:
+      - has: {field: left, kind: identifier}
+      - has: {field: operator, regex: '^==$'}
+      - has: {field: right, kind: identifier}
+---
+id: edu-rust-571-true-disjunction
+language: Rust
+severity: info
+message: A disjunction starts with the literal true and has an identifier on the right.
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: left, kind: boolean_literal, regex: '^true$'}
+    - has: {field: operator, regex: '^\|\|$'}
+    - has: {field: right, kind: identifier}
+---
+id: edu-rust-1041-duplicate-functions
+language: Rust
+severity: info
+message: Adjacent i32 functions have the same single i32 parameter and the same tail expression.
+utils:
+  single-expression:
+    kind: function_item
+    pattern:
+      context: 'fn $_($ARG: i32) -> i32 { $VALUE }'
+      selector: function_item
+      strictness: cst
+rule:
+  matches: single-expression
+  precedes: {matches: single-expression}
+constraints:
+  ARG: {kind: identifier}
+---
+id: edu-rust-1043-six-tuple-fields
+language: Rust
+severity: info
+message: A struct exceeds the classroom limit of five fields with explicit tuple types.
+rule:
+  kind: field_declaration_list
+  inside: {field: body, kind: struct_item}
+  has:
+    kind: field_declaration
+    nthChild:
+      position: 6
+      ofRule:
+        kind: field_declaration
+        has: {field: type, kind: tuple_type}
+---
+id: edu-rust-1064-eight-parameters
+language: Rust
+severity: info
+message: A function exceeds the classroom limit of seven ordinary parameters.
+rule:
+  kind: parameters
+  inside: {field: parameters, kind: function_item}
+  has:
+    kind: parameter
+    nthChild:
+      position: 8
+      ofRule: {kind: parameter}
+---
+id: edu-rust-1071-empty-match-arm
+language: Rust
+severity: info
+message: A match arm evaluates to an empty block.
+rule:
+  kind: match_arm
+  has: {field: value, kind: block, regex: '^\{\s*\}$'}
+---
+id: edu-rust-1077-float-equality
+language: Rust
+severity: info
+message: An equality comparison has a decimal fraction with an explicit f32 or f64 suffix on the right.
+rule:
+  kind: binary_expression
+  all:
+    - has: {field: operator, regex: '^==$'}
+    - has: {field: right, kind: float_literal, regex: '^[0-9]+\.[0-9]+f(32|64)$'}
+---
+id: edu-rust-1093-nested-tuple-alias
+language: Rust
+severity: info
+message: A type alias exceeds the classroom limit of three directly nested tuple levels.
+rule:
+  kind: tuple_type
+  inside: {field: type, kind: type_item}
+  has:
+    kind: tuple_type
+    has:
+      kind: tuple_type
+      has: {kind: tuple_type}
+---
+id: edu-rust-1099-mixed-parameter-names
+language: Rust
+severity: info
+message: A function mixes snake_case and lowerCamelCase parameter names.
+rule:
+  kind: parameters
+  inside: {field: parameters, kind: function_item}
+  all:
+    - has:
+        kind: parameter
+        has: {field: pattern, kind: identifier, regex: '^[a-z]+(_[a-z]+)+$'}
+    - has:
+        kind: parameter
+        has: {field: pattern, kind: identifier, regex: '^[a-z]+([A-Z][a-z]+)+$'}
+---
+id: edu-rust-1124-four-nested-ifs
+language: Rust
+severity: info
+message: Four directly nested if expressions exceed the classroom limit of three levels.
+rule:
+  pattern:
+    context: 'if $A { if $B { if $C { if $D { $$$BODY } } } }'
+    selector: if_expression

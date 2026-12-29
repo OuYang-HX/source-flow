@@ -1,0 +1,72 @@
+id: edu-java-546-open-comment
+language: Java
+severity: info
+message: A method-body line comment starts with a TODO or FIXME marker and some text.
+rule:
+  kind: line_comment
+  regex: '^//[ \t]*(?:FIXME|TODO)\b[ \t:.-]*[A-Za-z0-9_]'
+  inside:
+    kind: block
+    inside: {field: body, kind: method_declaration}
+---
+id: edu-java-1043-many-reference-fields
+language: Java
+severity: info
+message: A class declares at least six separate instance fields with simple reference types.
+rule:
+  kind: class_body
+  inside: {kind: class_declaration}
+  has:
+    kind: field_declaration
+    nthChild:
+      position: 6
+      ofRule:
+        kind: field_declaration
+        has: {field: type, kind: type_identifier}
+        not:
+          has:
+            kind: modifiers
+            has: {regex: '^static$'}
+---
+id: edu-java-1117-undocumented-method
+language: Java
+severity: info
+message: A public int method with a parameter has no immediately preceding Javadoc block.
+rule:
+  kind: method_declaration
+  all:
+    - has:
+        kind: modifiers
+        has: {regex: '^public$'}
+    - has: {field: type, regex: '^int$'}
+    - has:
+        field: parameters
+        has: {kind: formal_parameter}
+    - not:
+        follows:
+          kind: block_comment
+          regex: '^/\*\*\s'
+---
+id: edu-java-1121-direct-decisions
+language: Java
+severity: info
+message: Four direct if statements give a classroom cyclomatic complexity lower bound of five.
+rule:
+  kind: method_declaration
+  has:
+    field: body
+    kind: block
+    has:
+      kind: if_statement
+      nthChild:
+        position: 4
+        ofRule: {kind: if_statement}
+---
+id: edu-java-1122-addition-volume
+language: Java
+severity: info
+message: A returned chain of ten additions gives a classroom Halstead volume lower bound of 21.
+rule:
+  kind: binary_expression
+  pattern: $A + $B + $C + $D + $E + $F + $G + $H + $I + $J + $K
+  inside: {kind: return_statement}

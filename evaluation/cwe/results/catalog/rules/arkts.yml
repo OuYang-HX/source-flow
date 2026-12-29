@@ -1,0 +1,921 @@
+id: edu-arkts-462-duplicate-string-key
+language: arkts
+severity: info
+message: "Two key-value entries in a sequence repeat a string literal key."
+rule:
+  kind: array
+  pattern: '[[$KEY, $A], [$KEY, $B]]'
+constraints:
+  KEY: {kind: string}
+  A: {kind: string}
+  B: {kind: string}
+---
+id: edu-arkts-390-ignored-nan
+language: arkts
+severity: info
+message: "A square root is tested for NaN with only a null statement before returning the result."
+rule:
+  pattern:
+    context: 'if (Number.isNaN($VALUE)) { ; }'
+    selector: if_statement
+    strictness: cst
+  follows:
+    pattern: 'const $VALUE: number = Math.sqrt($X);'
+  precedes:
+    kind: return_statement
+    pattern: 'return $VALUE;'
+constraints:
+  X: {kind: identifier}
+  VALUE: {kind: identifier}
+---
+id: edu-arkts-500-public-static-field
+language: arkts
+severity: info
+message: "A public static number field lacks readonly."
+rule:
+  pattern:
+    context: 'class Example { public static $FIELD: number = $N; }'
+    selector: public_field_definition
+    strictness: cst
+constraints:
+  FIELD: {kind: property_identifier}
+  N: {kind: number}
+---
+id: edu-arkts-483-unbraced-assignments
+language: arkts
+severity: info
+message: "An unbraced if controls one assignment and immediately precedes another."
+rule:
+  kind: if_statement
+  has:
+    field: consequence
+    kind: expression_statement
+    has: {kind: assignment_expression}
+  not:
+    has: {field: alternative, kind: else_clause}
+  precedes:
+    kind: expression_statement
+    has: {kind: assignment_expression}
+---
+id: edu-arkts-478-switch-without-default
+language: arkts
+severity: info
+message: "A switch contains at least one case and no default clause."
+rule:
+  kind: switch_statement
+  has:
+    field: body
+    kind: switch_body
+    has: {kind: switch_case}
+    not:
+      has: {kind: switch_default}
+---
+id: edu-arkts-481-returned-assignment
+language: arkts
+severity: info
+message: "A boolean function returns an assignment of its second boolean parameter to its first."
+rule:
+  kind: function_declaration
+  pattern: 'function $F($A: boolean, $B: boolean): boolean { return $A = $B; }'
+constraints:
+  A: {kind: identifier}
+  B: {kind: identifier}
+---
+id: edu-arkts-482-discarded-equality
+language: arkts
+severity: info
+message: "A standalone statement discards a strict equality comparison of two identifiers."
+rule:
+  kind: binary_expression
+  pattern: $LEFT === $RIGHT
+  inside: {kind: expression_statement}
+constraints:
+  LEFT: {kind: identifier}
+  RIGHT: {kind: identifier}
+---
+id: edu-arkts-484-case-fallthrough
+language: arkts
+severity: info
+message: "A case containing only a simple assignment is immediately followed by another case."
+rule:
+  kind: switch_case
+  has:
+    field: body
+    kind: expression_statement
+    has:
+      kind: assignment_expression
+      has: {field: left, kind: identifier}
+  not:
+    has: {nthChild: 3}
+  precedes: {kind: switch_case}
+---
+id: edu-arkts-561-short-circuit-right
+language: arkts
+severity: info
+message: "A literal false left operand of && prevents evaluation of its right operand."
+rule:
+  kind: binary_expression
+  pattern: false && $RIGHT
+  inside: {kind: return_statement}
+---
+id: edu-arkts-563-overwritten-initializer
+language: arkts
+severity: info
+message: "A local numeric initializer is followed immediately by another numeric assignment to the same name."
+rule:
+  kind: lexical_declaration
+  pattern: let $NAME = $INITIAL;
+  inside: {kind: statement_block}
+  precedes:
+    kind: expression_statement
+    has: {pattern: $NAME = $NEXT}
+constraints:
+  NAME: {kind: identifier}
+  INITIAL: {kind: number}
+  NEXT: {kind: number}
+---
+id: edu-arkts-570-if-false
+language: arkts
+severity: info
+message: "An if condition consists of the literal false."
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    kind: parenthesized_expression
+    has: {kind: 'false'}
+---
+id: edu-arkts-571-if-true
+language: arkts
+severity: info
+message: "An if condition consists of the literal true."
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    kind: parenthesized_expression
+    has: {kind: 'true'}
+---
+id: edu-arkts-584-finally-return
+language: arkts
+severity: info
+message: "A return statement is a direct child of a finally block."
+rule:
+  kind: return_statement
+  inside:
+    kind: statement_block
+    inside: {field: body, kind: finally_clause}
+---
+id: edu-arkts-595-instance-identity
+language: arkts
+severity: info
+message: "A boolean function compares two parameters typed as the same preceding class by identity."
+rule:
+  kind: function_declaration
+  pattern: 'function $F($A: $TYPE, $B: $TYPE): boolean { return $A === $B; }'
+  follows:
+    kind: class_declaration
+    has: {field: name, pattern: $TYPE}
+---
+id: edu-arkts-1024-string-entry-number-comparison
+language: arkts
+severity: info
+message: "A one-string array initializer precedes a strict comparison of element zero with a number."
+rule:
+  kind: binary_expression
+  pattern: $CELLS[0] === $NUMBER
+  inside:
+    kind: return_statement
+    follows:
+      kind: lexical_declaration
+      pattern: 'const $CELLS: (string | number)[] = [$TEXT];'
+constraints:
+  CELLS: {kind: identifier}
+  NUMBER: {kind: number}
+  TEXT: {kind: string}
+---
+id: edu-arkts-783-mixed-boolean-precedence
+language: arkts
+severity: info
+message: "An unparenthesized && forms the right operand of || in a return expression."
+rule:
+  kind: binary_expression
+  pattern: $A || $B && $C
+  inside: {kind: return_statement}
+constraints:
+  A: {kind: identifier}
+  B: {kind: identifier}
+  C: {kind: identifier}
+---
+id: edu-arkts-1041-duplicate-functions
+language: arkts
+severity: info
+message: "Adjacent single-parameter functions have the same parameter name and the same single return expression."
+rule:
+  kind: function_declaration
+  pattern: 'function $NAME($N: number): number { return $RESULT; }'
+  precedes:
+    kind: function_declaration
+    pattern: 'function $OTHER($N: number): number { return $RESULT; }'
+---
+id: edu-arkts-1046-loop-string-append
+language: arkts
+severity: info
+message: "A for loop body directly appends a string literal to an identifier using +=."
+rule:
+  kind: augmented_assignment_expression
+  pattern: $TARGET += $TEXT
+  inside:
+    kind: expression_statement
+    inside:
+      kind: statement_block
+      inside: {field: body, kind: for_statement}
+constraints:
+  TARGET: {kind: identifier}
+  TEXT: {kind: string}
+---
+id: edu-arkts-1052-repeated-fraction
+language: arkts
+severity: info
+message: "Two adjacent local let declarations use the same decimal fraction between zero and one."
+rule:
+  kind: lexical_declaration
+  pattern: let $A = $RATE;
+  inside: {kind: statement_block}
+  precedes:
+    kind: lexical_declaration
+    pattern: let $B = $RATE;
+constraints:
+  A: {kind: identifier}
+  B: {kind: identifier}
+  RATE: {kind: number, regex: '^0\.[0-9]*[1-9][0-9]*$'}
+---
+id: edu-arkts-1056-rest-parameter
+language: arkts
+severity: info
+message: "A function declaration accepts a variable number of arguments using a rest parameter."
+rule:
+  kind: required_parameter
+  all:
+    - has: {field: pattern, kind: rest_pattern}
+    - has:
+        field: type
+        kind: type_annotation
+        has: {kind: array_type}
+  inside:
+    kind: formal_parameters
+    inside: {kind: function_declaration}
+---
+id: edu-arkts-1064-eight-parameters
+language: arkts
+severity: info
+message: "A function declares at least eight fixed parameters with simple names."
+rule:
+  kind: formal_parameters
+  inside: {kind: function_declaration}
+  has:
+    nthChild:
+      position: 8
+      ofRule: {kind: required_parameter, has: {field: pattern, kind: identifier}}
+---
+id: edu-arkts-1069-empty-catch
+language: arkts
+severity: info
+message: "A catch clause has a body containing only braces and optional whitespace."
+rule:
+  kind: catch_clause
+  has:
+    field: body
+    kind: statement_block
+    regex: '^\{\s*\}$'
+---
+id: edu-arkts-1071-empty-if
+language: arkts
+severity: info
+message: "An if statement has an empty then block."
+rule:
+  kind: if_statement
+  has:
+    field: consequence
+    kind: statement_block
+    regex: '^\{\s*\}$'
+---
+id: edu-arkts-1077-fraction-sum-equality
+language: arkts
+severity: info
+message: "A sum with a decimal fraction is compared to another decimal fraction using strict equality."
+rule:
+  kind: binary_expression
+  pattern: $X + $STEP === $GOAL
+constraints:
+  X: {kind: identifier}
+  STEP: {kind: number, regex: '^[0-9]+\.[0-9]*[1-9][0-9]*$'}
+  GOAL: {kind: number, regex: '^[0-9]+\.[0-9]*[1-9][0-9]*$'}
+---
+id: edu-arkts-1095-loop-index-update
+language: arkts
+severity: info
+message: "The same for index is incremented in the update clause and directly in the loop body."
+rule:
+  kind: for_statement
+  all:
+    - has: {field: initializer, pattern: 'let $INDEX = 0;'}
+    - has: {field: condition, pattern: '$INDEX < $LIMIT'}
+    - has: {field: increment, pattern: '$INDEX++'}
+    - has:
+        field: body
+        kind: statement_block
+        has:
+          kind: expression_statement
+          has: {pattern: '$INDEX++'}
+constraints:
+  INDEX: {kind: identifier}
+---
+id: edu-arkts-1106-repeated-cap
+language: arkts
+severity: info
+message: "An if block immediately returns the same multi-digit integer literal used as an upper limit."
+rule:
+  kind: if_statement
+  pattern: 'if ($N > $CAP) { return $CAP; }'
+constraints:
+  N: {kind: identifier}
+  CAP: {kind: number, regex: '^[1-9][0-9]+$'}
+---
+id: edu-arkts-1126-branch-only-constant
+language: arkts
+severity: info
+message: "A local numeric constant in a three-statement function is used only inside its if block."
+rule:
+  kind: function_declaration
+  pattern: 'function $F($ACTIVE: boolean): number { const $VALUE = $NUM; if ($ACTIVE) { return $VALUE; } return 0; }'
+constraints:
+  ACTIVE: {kind: identifier}
+  VALUE: {kind: identifier}
+  NUM: {kind: number}
+---
+id: edu-arkts-1042-constructible-static-field
+language: arkts
+severity: info
+message: "A class has a mutable numeric static field and an empty public no-argument constructor."
+rule:
+  kind: class_declaration
+  pattern: 'class $TYPE { static $FIELD: number = $INITIAL; constructor() {} }'
+  inside: {kind: program}
+constraints:
+  INITIAL: {kind: number}
+---
+id: edu-arkts-1043-six-array-fields
+language: arkts
+severity: info
+message: "A class has at least six instance fields initialized with array literals."
+rule:
+  kind: class_body
+  inside: {kind: class_declaration}
+  has:
+    nthChild:
+      position: 6
+      ofRule:
+        kind: public_field_definition
+        has: {field: value, kind: array}
+        not:
+          has: {regex: '^static$'}
+---
+id: edu-arkts-1048-six-parameter-receivers
+language: arkts
+severity: info
+message: "A function sums calls to the same no-argument method on each of six parameters in order."
+rule:
+  kind: function_declaration
+  pattern: 'function $TOTAL($A: $TYPE, $B: $TYPE, $C: $TYPE, $D: $TYPE, $E: $TYPE, $F: $TYPE): number { return $A.$GET() + $B.$GET() + $C.$GET() + $D.$GET() + $E.$GET() + $F.$GET(); }'
+---
+id: edu-arkts-1061-public-bounded-field
+language: arkts
+severity: info
+message: "A class exposes a writable numeric field also set through a method that clamps its input to zero or above."
+rule:
+  kind: class_declaration
+  pattern: |
+    class $TYPE {
+      $FIELD: number = 0;
+      $SET($VALUE: number): void { this.$FIELD = Math.max(0, $VALUE); }
+    }
+constraints:
+  FIELD: {kind: property_identifier}
+---
+id: edu-arkts-1062-construct-direct-subclass
+language: arkts
+severity: info
+message: "A method in a parent class directly constructs the child class declared immediately after it."
+rule:
+  kind: class_declaration
+  pattern: 'class $BASE { $MAKE(): $BASE { return new $CHILD(); } }'
+  precedes:
+    pattern: 'class $CHILD extends $BASE { $$$ }'
+---
+id: edu-arkts-1063-static-block-instance
+language: arkts
+severity: info
+message: "A variable declared directly in a class static block is initialized using new."
+rule:
+  kind: new_expression
+  inside:
+    field: value
+    kind: variable_declarator
+    inside:
+      kind: lexical_declaration
+      inside:
+        kind: statement_block
+        inside: {field: body, kind: class_static_block}
+---
+id: edu-arkts-1074-eight-ancestors
+language: arkts
+severity: info
+message: "Eight consecutive extends clauses link this class to eight preceding ancestors."
+rule:
+  kind: class_declaration
+  pattern: 'class $_ extends $P1 { $$$ }'
+  follows:
+    pattern: 'class $P1 extends $P2 { $$$ }'
+    follows:
+      pattern: 'class $P2 extends $P3 { $$$ }'
+      follows:
+        pattern: 'class $P3 extends $P4 { $$$ }'
+        follows:
+          pattern: 'class $P4 extends $P5 { $$$ }'
+          follows:
+            pattern: 'class $P5 extends $P6 { $$$ }'
+            follows:
+              pattern: 'class $P6 extends $P7 { $$$ }'
+              follows:
+                pattern: 'class $P7 extends $P8 { $$$ }'
+                follows:
+                  pattern: 'class $P8 { $$$ }'
+---
+id: edu-arkts-1086-eleven-subclasses
+language: arkts
+severity: info
+message: "At least eleven top-level class declarations in the file directly extend the same named class."
+rule:
+  kind: class_declaration
+  all:
+    - has: {field: name, pattern: $BASE}
+    - inside:
+        kind: program
+        has:
+          nthChild:
+            position: 11
+            ofRule:
+              kind: class_declaration
+              pattern: 'class $_ extends $BASE { $$$ }'
+---
+id: edu-arkts-1090-adjacent-field-read
+language: arkts
+severity: info
+message: "A method instantiates the preceding class and directly returns a field declared by that class."
+rule:
+  kind: method_definition
+  pattern:
+    context: 'class Example { $READ(): number { const $OBJ = new $TYPE(); return $OBJ.$FIELD; } }'
+    selector: method_definition
+  inside:
+    kind: class_body
+    inside:
+      kind: class_declaration
+      follows:
+        pattern: 'class $TYPE { $FIELD: number = $INIT; $$$ }'
+constraints:
+  INIT: {kind: number}
+---
+id: edu-arkts-1093-four-array-layers
+language: arkts
+severity: info
+message: "The classroom limit of three layers is exceeded by four nested array types in a field declaration."
+rule:
+  kind: public_field_definition
+  has:
+    field: type
+    kind: type_annotation
+    has:
+      kind: array_type
+      has:
+        kind: array_type
+        has:
+          kind: array_type
+          has: {kind: array_type}
+---
+id: edu-arkts-546-open-comment
+language: arkts
+severity: info
+message: "A line comment in a function starts with TODO or FIXME and a short note."
+rule:
+  kind: comment
+  regex: '^//[ \t]*(?:TODO|FIXME)\b[ \t:.-]*[A-Za-z0-9_]'
+  inside:
+    kind: statement_block
+    inside: {field: body, kind: function_declaration}
+---
+id: edu-arkts-1078-mixed-if-braces
+language: arkts
+severity: info
+message: "The classroom style requires braces on both branches when an unbraced return is paired with an else block."
+rule:
+  kind: if_statement
+  all:
+    - has: {field: consequence, kind: return_statement}
+    - has:
+        field: alternative
+        kind: else_clause
+        has: {kind: statement_block}
+---
+id: edu-arkts-1080-long-top-level-class
+language: arkts
+severity: info
+message: "A top-level class starts with thirteen nonblank lines, exceeding the classroom file limit of twelve."
+rule:
+  kind: class_declaration
+  inside: {kind: program}
+  regex: '^(?:[ \t]*[^ \t\r\n][^\r\n]*\r?\n){12}[ \t]*[^ \t\r\n]'
+  not:
+    has:
+      stopBy: end
+      any:
+        - kind: comment
+        - kind: template_string
+        - kind: string
+---
+id: edu-arkts-1085-commented-assignments
+language: arkts
+severity: info
+message: "A function-body block comment contains at least three apparent integer assignments and nothing else."
+rule:
+  kind: comment
+  regex: '^/\*(?:\s*[A-Za-z_][A-Za-z_0-9]*\s*=\s*(?:0|[1-9][0-9]*)\s*;){3,}\s*\*/$'
+  inside:
+    kind: statement_block
+    inside: {field: body, kind: function_declaration}
+---
+id: edu-arkts-1099-mixed-parameter-names
+language: arkts
+severity: info
+message: "A two-parameter function mixes lower camel case and lower snake case within the same signature."
+rule:
+  kind: formal_parameters
+  inside: {kind: function_declaration}
+  pattern:
+    context: 'function pair($FIRST: number, $SECOND: number): number { return 0; }'
+    selector: formal_parameters
+constraints:
+  FIRST: {kind: identifier, regex: '^[a-z]+(?:[A-Z][a-z]+)+$'}
+  SECOND: {kind: identifier, regex: '^[a-z]+(?:_[a-z]+)+$'}
+---
+id: edu-arkts-1113-line-comment-spacing
+language: arkts
+severity: info
+message: "A function-body line comment begins with // immediately followed by an ASCII letter."
+rule:
+  kind: comment
+  regex: '^//[A-Za-z]'
+  inside:
+    kind: statement_block
+    inside: {field: body, kind: function_declaration}
+---
+id: edu-arkts-1114-if-spacing
+language: arkts
+severity: info
+message: "The classroom style requires whitespace between if and its opening parenthesis."
+rule:
+  kind: if_statement
+  regex: '^if\('
+---
+id: edu-arkts-1115-class-prologue
+language: arkts
+severity: info
+message: "The classroom style requires a documentation header before a top-level exported class."
+rule:
+  kind: export_statement
+  inside: {kind: program}
+  has: {kind: class_declaration}
+  not:
+    follows:
+      kind: comment
+      regex: '^/\*\*\s'
+---
+id: edu-arkts-1117-undocumented-export
+language: arkts
+severity: info
+message: "An exported function with a named parameter has no preceding documentation block."
+rule:
+  kind: export_statement
+  has:
+    kind: function_declaration
+    has:
+      field: parameters
+      has: {kind: required_parameter, has: {field: pattern, kind: identifier}}
+  not:
+    follows:
+      kind: comment
+      regex: '^/\*\*\s'
+---
+id: edu-arkts-1121-direct-decisions
+language: arkts
+severity: info
+message: "Four direct if statements give a classroom cyclomatic complexity lower bound of five."
+rule:
+  kind: function_declaration
+  has:
+    field: body
+    kind: statement_block
+    has:
+      kind: if_statement
+      nthChild:
+        position: 4
+        ofRule: {kind: if_statement}
+---
+id: edu-arkts-1122-addition-volume
+language: arkts
+severity: info
+message: "Ten additions in the return expression give a classroom Halstead volume lower bound of 21."
+rule:
+  kind: binary_expression
+  pattern: $A + $B + $C + $D + $E + $F + $G + $H + $I + $J + $K
+  inside: {kind: return_statement}
+---
+id: edu-arkts-1124-four-nested-ifs
+language: arkts
+severity: info
+message: "Four if statements are nested directly inside successive then blocks."
+rule:
+  kind: if_statement
+  pattern: 'if ($A) { if ($B) { if ($C) { if ($D) { $$$BODY } } } }'
+---
+id: edu-arkts-129-two-scores
+language: arkts
+severity: info
+message: "The two-score exercise returns an element selected by its parameter."
+rule:
+  pattern: |
+    function $FUNC($ITEM: number): number { const $SCORES = [$FIRST, $SECOND]; return $SCORES[$ITEM]; }
+constraints:
+  FIRST: {regex: '^[0-9]+$'}
+  SECOND: {regex: '^[0-9]+$'}
+---
+id: edu-arkts-190-increase
+language: arkts
+severity: info
+message: "The fixed-width exercise uses a one-unit increase."
+rule:
+  pattern: |
+    function $FUNC($ITEM: number): Uint8Array { return new Uint8Array([$ITEM + 1]); }
+---
+id: edu-arkts-191-decrease
+language: arkts
+severity: info
+message: "The fixed-width exercise uses a one-unit decrease."
+rule:
+  pattern: |
+    function $FUNC($ITEM: number): Uint8Array { return new Uint8Array([$ITEM - 1]); }
+---
+id: edu-arkts-197-narrow-value
+language: arkts
+severity: info
+message: "The exercise explicitly stores a parameter in a narrower representation."
+rule:
+  pattern: |
+    function $FUNC($ITEM: number): Uint8Array { return new Uint8Array([$ITEM]); }
+---
+id: edu-arkts-369-twelve-parts
+language: arkts
+severity: info
+message: "The divisor of twelve is the sole function parameter."
+rule:
+  pattern: |
+    function $FUNC($ITEM: number): number { return 12 / $ITEM; }
+---
+id: edu-arkts-476-label-length
+language: arkts
+severity: info
+message: "The length exercise reads a member without a runtime null check."
+rule:
+  pattern: |
+    function $FUNC($ITEM: string | null): number { return $ITEM!.length; }
+---
+id: edu-arkts-193-inclusive-count
+language: arkts
+severity: info
+message: "The zero-based counting loop includes its upper bound."
+rule:
+  pattern: |
+    function $F($N: number): number { let $TOTAL = 0; for (let $I = 0; $I <= $N; $I++) { $TOTAL++; } return $TOTAL; }
+---
+id: edu-arkts-252-discarded-absolute
+language: arkts
+severity: info
+message: "The absolute value is computed as a standalone statement."
+rule:
+  pattern:
+    context: 'Math.abs($X);'
+    selector: call_expression
+  inside: {kind: expression_statement}
+constraints:
+  X: {kind: identifier}
+---
+id: edu-arkts-674-halve-again
+language: arkts
+severity: info
+message: "The sole return calls the same name with the parameter divided by two."
+rule:
+  pattern:
+    context: |
+      function $F($N: number): number {
+          return $F($N / 2);
+      }
+    selector: function_declaration
+    strictness: cst
+constraints:
+  N: {kind: identifier, not: {pattern: $F}}
+---
+id: edu-arkts-768-conditional-increment
+language: arkts
+severity: info
+message: "The right operand of a short-circuit test increments a local counter."
+rule:
+  pattern:
+    context: |
+      function $F($ON: boolean, $LIMIT: number): number {
+          let $I = 0;
+          if ($ON && ++$I > $LIMIT) { return $LIMIT; }
+          return $I;
+      }
+    selector: function_declaration
+    strictness: cst
+constraints:
+  I: {kind: identifier}
+---
+id: edu-arkts-1109-reset-counter
+language: arkts
+severity: info
+message: "Two loops with distinct bound names reuse one local counter."
+rule:
+  pattern:
+    context: |
+      function $F($A: number, $B: number): number {
+          let $I = 0;
+          while ($I < $A) { $I++; }
+          let $SAVED = $I;
+          $I = 0;
+          while ($I < $B) { $I++; }
+          return $SAVED - $I;
+      }
+    selector: function_declaration
+    strictness: cst
+constraints:
+  A: {kind: identifier}
+  B: {kind: identifier, not: {pattern: $A}}
+  I: {kind: identifier}
+  SAVED: {kind: identifier, not: {pattern: $I}}
+---
+id: edu-arkts-396-all-errors
+language: arkts
+severity: info
+message: "An unfiltered catch immediately returns a number."
+rule:
+  kind: catch_clause
+  pattern:
+    context: 'try {} catch ($E) { return $N; }'
+    selector: catch_clause
+    strictness: cst
+constraints:
+  E: {kind: identifier}
+  N: {kind: number}
+---
+id: edu-arkts-397-generic-error
+language: arkts
+severity: info
+message: "A throw statement creates a generic Error with a text argument."
+rule:
+  kind: throw_statement
+  pattern: 'throw new Error($TEXT);'
+constraints:
+  TEXT: {kind: string}
+---
+id: edu-arkts-1107-split-step
+language: arkts
+severity: info
+message: "Adjacent functions each define the same named numeric step."
+rule:
+  inside: {kind: program}
+  pattern:
+    context: |
+      function $G($Y: number): number {
+          const $K: number = $V;
+          return $Y - $K;
+      }
+    selector: function_declaration
+    strictness: cst
+  follows:
+    pattern:
+      context: |
+        function $F($X: number): number {
+            const $K: number = $V;
+            return $X + $K;
+        }
+      selector: function_declaration
+      strictness: cst
+constraints:
+  G: {kind: identifier, not: {pattern: $F}}
+  K: {kind: identifier}
+  V: {regex: '^[0-9]+$'}
+---
+id: edu-arkts-1108-shared-counters
+language: arkts
+severity: info
+message: "Two functions update and sum the same three shared counters."
+rule:
+  inside: {kind: program}
+  pattern:
+    context: |
+      function $G(): number {
+          return $A + $B + $C;
+      }
+    selector: function_declaration
+    strictness: cst
+  follows:
+    pattern:
+      context: |
+        function $F(): void {
+            $A++;
+            $B++;
+            $C++;
+        }
+      selector: function_declaration
+      strictness: cst
+    follows:
+      pattern:
+        context: |
+          let $C: number = 0;
+        selector: lexical_declaration
+        strictness: cst
+      follows:
+        pattern:
+          context: |
+            let $B: number = 0;
+          selector: lexical_declaration
+          strictness: cst
+        follows:
+          pattern:
+            context: |
+              let $A: number = 0;
+            selector: lexical_declaration
+            strictness: cst
+constraints:
+  G: {kind: identifier, not: {pattern: $F}}
+  A: {kind: identifier}
+  B: {kind: identifier, not: {pattern: $A}}
+  C: {kind: identifier, not: {any: [{pattern: $A}, {pattern: $B}]}}
+---
+id: edu-arkts-1111-empty-output
+language: arkts
+severity: info
+message: "The input is documented but the output field is empty."
+rule:
+  kind: comment
+  regex: '^//[ \t]+Input:[ \t]+\S[^:\r\n]*[ \t]+Output:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        function $F($N: number): number {
+            return $N * $RATE;
+        }
+      selector: function_declaration
+      strictness: cst
+constraints:
+  RATE: {regex: '^[1-9][0-9]{0,2}$'}
+---
+id: edu-arkts-1118-empty-handling
+language: arkts
+severity: info
+message: "A negative input is labeled as an error but the handling field is empty."
+rule:
+  kind: comment
+  regex: '^//[ \t]+Error:[ \t]+negative[ \t]+\S[^:\r\n]*[ \t]+Handling:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        function $F($N: number): number {
+            if ($N < 0) { return -1; }
+            return $N;
+        }
+      selector: function_declaration
+      strictness: cst
+---
+id: edu-arkts-1116-claims-zero
+language: arkts
+severity: info
+message: "The inline comment says zero beside a positive integer literal."
+rule:
+  kind: comment
+  follows: {kind: return_statement}
+  inside:
+    kind: statement_block
+    regex: '^\s*(?:\{\s*)?return[ \t]+[1-9][0-9]{0,2};[ \t]+//[ \t]+Returns[ \t]+0\.[ \t]*\s*\}?$'

@@ -1,5 +1,7 @@
 # ast-grep 与 Source Flow 的配对评测
 
+本文保留第一轮数据。[最新跨语言目录与固定规则对照](catalog.md)中，同一批 781 个方法的送审数为 503 → 447 → 419，依次对应带条件的语法基线、关闭常量字段读取、开启常量字段读取。最新[逐方法决策](results/catalog/primitive-fields.csv)与原始[对照文件](reference.csv)分别保存。
+
 **[查看全量 28,881 例和跨平台复现实验](full.md)**。全量实验包含多文件输入，覆盖 112 类的实参和模拟 PR 测试，并单独统计 6 类有判定规则的场景。下文保留第一轮的 195 文件基线，计数单位为方法。
 
 在 [NIST Juliet Java 1.3](https://samate.nist.gov/SARD/test-suites/111) 的 **195 个合成测试文件、781 个标注方法**上，先让 ast-grep 识别简单保护条件，再接 Source Flow 0.12.0 的 `state,constraints` 和下述保守送审策略。**送审方法从 503 个降到 447 个，少 11.13%。误报从 308 个降到 252 个，少 18.18%。** 195 个正例方法都留在队列中。其中 178 个方法的命中位置与官方标注行有交集。
@@ -65,7 +67,7 @@ uv run --no-sync python -B -m unittest discover -s tests -p 'test_cwe*.py' -v
 ```
 
 - `--ast-grep` 可直接传可执行文件路径。默认预热 1 次再计时 7 次，`--rounds` 指定计时轮数。`--json` 输出汇总、各组指标、决策原因和耗时。`--details` 输出包含原始标注行和每个命中位置决策的 JSON。
-- `--csv` 可直接与 [reference.csv](reference.csv) 比较。每个方法一行。`positive` 是方法标签，`sites` 为语法命中数，`kept` 为保守策略保留数，`point_only` 为只按单个位置过滤时的保留数。`lines` 和 `actions` 按源码顺序以竖线分隔。`key` 由 CWE、模板、变体和方法名组成。零命中行也保留。
+- 当前版本的 `--csv` 可直接与 [primitive-fields.csv](results/catalog/primitive-fields.csv) 比较。每个方法一行。`positive` 是方法标签，`sites` 为语法命中数，`kept` 为保守策略保留数，`point_only` 为只按单个位置过滤时的保留数。`lines` 和 `actions` 按源码顺序以竖线分隔。`key` 由 CWE、模板、变体和方法名组成。零命中行也保留。
 - 默认单测不下载数据。提供 `AST_GREP` 后运行真实规则测试。再提供 `JULIET_JAVA_ZIP` 后核对全选集和逐方法 CSV，并将源码中的 `good`、`bad` 替换为等长中性名称，检查位置和决策是否一致。
 
 ## 样例来源和计数方法

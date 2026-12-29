@@ -1,0 +1,908 @@
+{
+  "byCwe": {
+    "570": {
+      "combined": {
+        "bad": 16,
+        "badHit": 5,
+        "badHitRate": 0.3125,
+        "badUnknown": 11,
+        "badWrong": 0,
+        "good": 16,
+        "goodHit": 0,
+        "goodHitRate": 0.0,
+        "goodHitSites": 0
+      },
+      "delta": {
+        "added": 4,
+        "goodHitChange": 0,
+        "lost": 0
+      },
+      "pairedCases": 16,
+      "sites": 35,
+      "syntax": {
+        "bad": 16,
+        "badHit": 1,
+        "badHitRate": 0.0625,
+        "badUnknown": 15,
+        "badWrong": 0,
+        "good": 16,
+        "goodHit": 0,
+        "goodHitRate": 0.0,
+        "goodHitSites": 0
+      }
+    },
+    "571": {
+      "combined": {
+        "bad": 16,
+        "badHit": 5,
+        "badHitRate": 0.3125,
+        "badUnknown": 11,
+        "badWrong": 0,
+        "good": 16,
+        "goodHit": 0,
+        "goodHitRate": 0.0,
+        "goodHitSites": 0
+      },
+      "delta": {
+        "added": 4,
+        "goodHitChange": 0,
+        "lost": 0
+      },
+      "pairedCases": 16,
+      "sites": 35,
+      "syntax": {
+        "bad": 16,
+        "badHit": 1,
+        "badHitRate": 0.0625,
+        "badUnknown": 15,
+        "badWrong": 0,
+        "good": 16,
+        "goodHit": 0,
+        "goodHitRate": 0.0,
+        "goodHitSites": 0
+      }
+    }
+  },
+  "dataset": {
+    "archive_sha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+    "cases_without_flaws": 3455,
+    "cwes": 112,
+    "excluded_non_java": [
+      "JNITest.dll",
+      "libJNITest.so"
+    ],
+    "flaws": 37277,
+    "java_files": 46177,
+    "manifest_extra_closing_tags": 2,
+    "manifest_files": 46179,
+    "manifest_testcases": 28881,
+    "out_of_range_flaws": []
+  },
+  "decisions": [
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 594,
+        "start": 545,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 20997,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 1091,
+          "start": 1018,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "false",
+        "end": 372,
+        "start": 367,
+        "state": "false",
+        "syntax": "false",
+        "value": "false"
+      },
+      "case": 20998,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 639,
+          "start": 610,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "false",
+        "end": 476,
+        "start": 448,
+        "state": "false",
+        "syntax": "unknown",
+        "value": "false"
+      },
+      "case": 20999,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 878,
+          "start": 842,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 510,
+        "start": 475,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21000,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 833,
+          "start": 811,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 426,
+        "start": 414,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21001,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 709,
+          "start": 664,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 464,
+        "start": 448,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21002,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 747,
+          "start": 702,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 480,
+        "start": 459,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21003,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 772,
+          "start": 718,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "false",
+        "end": 480,
+        "start": 454,
+        "state": "false",
+        "syntax": "unknown",
+        "value": "false"
+      },
+      "case": 21004,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 777,
+          "start": 718,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "false",
+        "end": 518,
+        "start": 488,
+        "state": "false",
+        "syntax": "unknown",
+        "value": "false"
+      },
+      "case": 21005,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 815,
+          "start": 756,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 382,
+        "start": 368,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21006,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 667,
+          "start": 620,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 395,
+        "start": 374,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21007,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 687,
+          "start": 633,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 442,
+        "start": 417,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21008,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 734,
+          "start": 680,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 429,
+        "start": 411,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21009,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 714,
+          "start": 667,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 398,
+        "start": 375,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21010,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 692,
+          "start": 636,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 571,
+        "start": 545,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21011,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 1448,
+          "start": 1426,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        },
+        {
+          "combined": "unknown",
+          "end": 1836,
+          "start": 1811,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        },
+        {
+          "combined": "unknown",
+          "end": 2181,
+          "start": 2174,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        },
+        {
+          "combined": "unknown",
+          "end": 2325,
+          "start": 2292,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "false",
+        "end": 384,
+        "start": 378,
+        "state": "false",
+        "syntax": "unknown",
+        "value": "false"
+      },
+      "case": 21012,
+      "cwe": 570,
+      "expected": "false",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 651,
+          "start": 622,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 595,
+        "start": 545,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21013,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 1093,
+          "start": 1020,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "true",
+        "end": 505,
+        "start": 474,
+        "state": "true",
+        "syntax": "unknown",
+        "value": "true"
+      },
+      "case": 21014,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 908,
+          "start": 872,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 506,
+        "start": 471,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21015,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 830,
+          "start": 808,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 419,
+        "start": 408,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21016,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 702,
+          "start": 658,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 464,
+        "start": 448,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21017,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 748,
+          "start": 703,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 473,
+        "start": 453,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21018,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 765,
+          "start": 712,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "true",
+        "end": 473,
+        "start": 448,
+        "state": "true",
+        "syntax": "unknown",
+        "value": "true"
+      },
+      "case": 21019,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 770,
+          "start": 712,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "true",
+        "end": 518,
+        "start": 488,
+        "state": "true",
+        "syntax": "unknown",
+        "value": "true"
+      },
+      "case": 21020,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 816,
+          "start": 757,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 377,
+        "start": 364,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21021,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 662,
+          "start": 616,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 390,
+        "start": 370,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21022,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 682,
+          "start": 629,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 438,
+        "start": 413,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21023,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 731,
+          "start": 677,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 425,
+        "start": 407,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21024,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 711,
+          "start": 664,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 393,
+        "start": 371,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21025,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 687,
+          "start": 632,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "unknown",
+        "end": 564,
+        "start": 539,
+        "state": "unknown",
+        "syntax": "unknown",
+        "value": "unknown"
+      },
+      "case": 21026,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 1442,
+          "start": 1420,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        },
+        {
+          "combined": "unknown",
+          "end": 1818,
+          "start": 1793,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        },
+        {
+          "combined": "unknown",
+          "end": 2169,
+          "start": 2162,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        },
+        {
+          "combined": "unknown",
+          "end": 2315,
+          "start": 2282,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "true",
+        "end": 366,
+        "start": 362,
+        "state": "true",
+        "syntax": "true",
+        "value": "true"
+      },
+      "case": 21027,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 634,
+          "start": 605,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "bad": {
+        "combined": "true",
+        "end": 378,
+        "start": 372,
+        "state": "true",
+        "syntax": "unknown",
+        "value": "true"
+      },
+      "case": 21028,
+      "cwe": 571,
+      "expected": "true",
+      "good": [
+        {
+          "combined": "unknown",
+          "end": 646,
+          "start": 617,
+          "state": "unknown",
+          "syntax": "unknown",
+          "value": "unknown"
+        }
+      ]
+    }
+  ],
+  "engine": {
+    "astGrep": "ast-grep 0.51.4",
+    "facts": "state,value",
+    "sourceFlow": "0.12.0"
+  },
+  "labels": "Template labels only. Case 21015 retains the true label even though nextInt() can equal Integer.MAX_VALUE.",
+  "ledgerSha256": "8172838f4228e5827ffd3add142f2ab8286f61e5399b46f1b6ccfed896124e56",
+  "overall": {
+    "combined": {
+      "bad": 32,
+      "badHit": 10,
+      "badHitRate": 0.3125,
+      "badUnknown": 22,
+      "badWrong": 0,
+      "good": 32,
+      "goodHit": 0,
+      "goodHitRate": 0.0,
+      "goodHitSites": 0
+    },
+    "delta": {
+      "added": 8,
+      "goodHitChange": 0,
+      "lost": 0
+    },
+    "pairedCases": 32,
+    "sites": 70,
+    "syntax": {
+      "bad": 32,
+      "badHit": 2,
+      "badHitRate": 0.0625,
+      "badUnknown": 30,
+      "badWrong": 0,
+      "good": 32,
+      "goodHit": 0,
+      "goodHitRate": 0.0,
+      "goodHitSites": 0
+    }
+  },
+  "ruleSha256": "4fdc8ec4d047ee5a67a20751d3daf2cfb6b4bf5bdba2a51ac1059efa20d4e3cb",
+  "schema": 1,
+  "task": "Literal vs added complete boolean facts on paired Juliet Java 1.3 if conditions."
+}

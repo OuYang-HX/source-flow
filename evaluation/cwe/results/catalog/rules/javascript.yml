@@ -1,0 +1,922 @@
+id: edu-js-478-switch-without-default
+language: JavaScript
+severity: info
+message: A switch statement has case clauses and no default clause.
+rule:
+  kind: switch_statement
+  has:
+    field: body
+    kind: switch_body
+    has: {kind: switch_case}
+    not:
+      has: {kind: switch_default}
+---
+id: edu-js-481-if-assignment
+language: JavaScript
+severity: info
+message: An if condition assigns one identifier to another.
+rule:
+  kind: assignment_expression
+  pattern: $LEFT = $RIGHT
+  inside:
+    kind: parenthesized_expression
+    inside: {field: condition, kind: if_statement}
+constraints:
+  LEFT: {kind: identifier}
+  RIGHT: {kind: identifier}
+---
+id: edu-js-570-if-false
+language: JavaScript
+severity: info
+message: An if condition consists of the literal false.
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    kind: parenthesized_expression
+    has: {kind: 'false'}
+---
+id: edu-js-595-array-identity
+language: JavaScript
+severity: info
+message: A strict equality comparison has array literals on both sides.
+rule:
+  kind: binary_expression
+  pattern: $LEFT === $RIGHT
+constraints:
+  LEFT: {kind: array}
+  RIGHT: {kind: array}
+---
+id: edu-js-1024-number-string-equality
+language: JavaScript
+severity: info
+message: A strict equality comparison has a number literal on the left and a string literal on the right.
+rule:
+  kind: binary_expression
+  pattern: $LEFT === $RIGHT
+constraints:
+  LEFT: {kind: number}
+  RIGHT: {kind: string}
+---
+id: edu-js-1069-empty-catch
+language: JavaScript
+severity: info
+message: A catch clause has an empty body.
+rule:
+  kind: catch_clause
+  has:
+    field: body
+    kind: statement_block
+    regex: '^\{\s*\}$'
+---
+id: edu-js-462-duplicate-string-key
+language: JavaScript
+severity: info
+message: "Two key-value entries in a sequence repeat a string literal key."
+rule:
+  kind: array
+  pattern: '[[$KEY, $A], [$KEY, $B]]'
+constraints:
+  KEY: {kind: string}
+  A: {kind: string}
+  B: {kind: string}
+---
+id: edu-js-390-ignored-nan
+language: JavaScript
+severity: info
+message: "A square root is tested for NaN with only a null statement before returning the result."
+rule:
+  pattern:
+    context: 'if (Number.isNaN($VALUE)) { ; }'
+    selector: if_statement
+    strictness: cst
+  follows:
+    pattern: 'const $VALUE = Math.sqrt($X);'
+  precedes:
+    kind: return_statement
+    pattern: 'return $VALUE;'
+constraints:
+  X: {kind: identifier}
+  VALUE: {kind: identifier}
+---
+id: edu-js-500-public-static-field
+language: JavaScript
+severity: info
+message: "A class declares a public static data field with a numeric initializer."
+rule:
+  pattern:
+    context: 'class Example { static $FIELD = $N; }'
+    selector: field_definition
+    strictness: cst
+constraints:
+  FIELD: {kind: property_identifier}
+  N: {kind: number}
+---
+id: edu-js-483-empty-if-before-assignments
+language: JavaScript
+severity: info
+message: "An if with a null statement and no else immediately precedes two assignments."
+rule:
+  kind: if_statement
+  has: {field: consequence, kind: empty_statement}
+  not:
+    has: {field: alternative, kind: else_clause}
+  precedes:
+    kind: expression_statement
+    has: {kind: assignment_expression}
+    precedes:
+      kind: expression_statement
+      has: {kind: assignment_expression}
+---
+id: edu-js-482-discarded-equality
+language: JavaScript
+severity: info
+message: "A standalone statement discards a strict equality comparison of two identifiers."
+rule:
+  kind: binary_expression
+  pattern: $LEFT === $RIGHT
+  inside: {kind: expression_statement}
+constraints:
+  LEFT: {kind: identifier}
+  RIGHT: {kind: identifier}
+---
+id: edu-js-484-case-fallthrough
+language: JavaScript
+severity: info
+message: "A case containing only a simple assignment is immediately followed by another case."
+rule:
+  kind: switch_case
+  has:
+    field: body
+    kind: expression_statement
+    has:
+      kind: assignment_expression
+      has: {field: left, kind: identifier}
+  not:
+    has: {nthChild: 3}
+  precedes: {kind: switch_case}
+---
+id: edu-js-561-short-circuit-right
+language: JavaScript
+severity: info
+message: "A literal false left operand of && prevents evaluation of its right operand."
+rule:
+  kind: binary_expression
+  pattern: false && $RIGHT
+  inside: {kind: return_statement}
+---
+id: edu-js-563-overwritten-initializer
+language: JavaScript
+severity: info
+message: "A local numeric initializer is followed immediately by another numeric assignment to the same name."
+rule:
+  kind: lexical_declaration
+  pattern: let $NAME = $INITIAL;
+  inside: {kind: statement_block}
+  precedes:
+    kind: expression_statement
+    has: {pattern: $NAME = $NEXT}
+constraints:
+  NAME: {kind: identifier}
+  INITIAL: {kind: number}
+  NEXT: {kind: number}
+---
+id: edu-js-571-if-true
+language: JavaScript
+severity: info
+message: "An if condition consists of the literal true."
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    kind: parenthesized_expression
+    has: {kind: 'true'}
+---
+id: edu-js-584-finally-return
+language: JavaScript
+severity: info
+message: "A return statement is a direct child of a finally block."
+rule:
+  kind: return_statement
+  inside:
+    kind: statement_block
+    inside: {field: body, kind: finally_clause}
+---
+id: edu-js-783-mixed-boolean-precedence
+language: JavaScript
+severity: info
+message: "An unparenthesized && forms the right operand of || in a return expression."
+rule:
+  kind: binary_expression
+  pattern: $A || $B && $C
+  inside: {kind: return_statement}
+constraints:
+  A: {kind: identifier}
+  B: {kind: identifier}
+  C: {kind: identifier}
+---
+id: edu-js-1041-duplicate-functions
+language: JavaScript
+severity: info
+message: "Adjacent single-parameter functions have the same parameter name and the same single return expression."
+rule:
+  kind: function_declaration
+  pattern: 'function $NAME($N) { return $RESULT; }'
+  precedes:
+    kind: function_declaration
+    pattern: 'function $OTHER($N) { return $RESULT; }'
+---
+id: edu-js-1046-loop-string-append
+language: JavaScript
+severity: info
+message: "A for loop body directly appends a string literal to an identifier using +=."
+rule:
+  kind: augmented_assignment_expression
+  pattern: $TARGET += $TEXT
+  inside:
+    kind: expression_statement
+    inside:
+      kind: statement_block
+      inside: {field: body, kind: for_statement}
+constraints:
+  TARGET: {kind: identifier}
+  TEXT: {kind: string}
+---
+id: edu-js-1052-repeated-fraction
+language: JavaScript
+severity: info
+message: "Two adjacent local let declarations use the same decimal fraction between zero and one."
+rule:
+  kind: lexical_declaration
+  pattern: let $A = $RATE;
+  inside: {kind: statement_block}
+  precedes:
+    kind: lexical_declaration
+    pattern: let $B = $RATE;
+constraints:
+  A: {kind: identifier}
+  B: {kind: identifier}
+  RATE: {kind: number, regex: '^0\.[0-9]*[1-9][0-9]*$'}
+---
+id: edu-js-1056-rest-parameter
+language: JavaScript
+severity: info
+message: "A function declaration accepts a variable number of arguments using a rest parameter."
+rule:
+  kind: rest_pattern
+  has: {kind: identifier}
+  inside:
+    kind: formal_parameters
+    inside: {kind: function_declaration}
+---
+id: edu-js-1064-eight-parameters
+language: JavaScript
+severity: info
+message: "A function declares at least eight fixed parameters with simple names."
+rule:
+  kind: formal_parameters
+  inside: {kind: function_declaration}
+  has:
+    nthChild:
+      position: 8
+      ofRule: {kind: identifier}
+---
+id: edu-js-1071-empty-if
+language: JavaScript
+severity: info
+message: "An if statement has an empty then block."
+rule:
+  kind: if_statement
+  has:
+    field: consequence
+    kind: statement_block
+    regex: '^\{\s*\}$'
+---
+id: edu-js-1077-fraction-sum-equality
+language: JavaScript
+severity: info
+message: "A sum with a decimal fraction is compared to another decimal fraction using strict equality."
+rule:
+  kind: binary_expression
+  pattern: $X + $STEP === $GOAL
+constraints:
+  X: {kind: identifier}
+  STEP: {kind: number, regex: '^[0-9]+\.[0-9]*[1-9][0-9]*$'}
+  GOAL: {kind: number, regex: '^[0-9]+\.[0-9]*[1-9][0-9]*$'}
+---
+id: edu-js-1095-loop-index-update
+language: JavaScript
+severity: info
+message: "The same for index is incremented in the update clause and directly in the loop body."
+rule:
+  kind: for_statement
+  all:
+    - has: {field: initializer, pattern: 'let $INDEX = 0;'}
+    - has: {field: condition, pattern: '$INDEX < $LIMIT'}
+    - has: {field: increment, pattern: '$INDEX++'}
+    - has:
+        field: body
+        kind: statement_block
+        has:
+          kind: expression_statement
+          has: {pattern: '$INDEX++'}
+constraints:
+  INDEX: {kind: identifier}
+---
+id: edu-js-1106-repeated-cap
+language: JavaScript
+severity: info
+message: "An if block immediately returns the same multi-digit integer literal used as an upper limit."
+rule:
+  kind: if_statement
+  pattern: 'if ($N > $CAP) { return $CAP; }'
+constraints:
+  N: {kind: identifier}
+  CAP: {kind: number, regex: '^[1-9][0-9]+$'}
+---
+id: edu-js-1126-branch-only-constant
+language: JavaScript
+severity: info
+message: "A local numeric constant in a three-statement function is used only inside its if block."
+rule:
+  kind: function_declaration
+  pattern: 'function $F($ACTIVE) { const $VALUE = $NUM; if ($ACTIVE) { return $VALUE; } return 0; }'
+constraints:
+  ACTIVE: {kind: identifier}
+  VALUE: {kind: identifier}
+  NUM: {kind: number}
+---
+id: edu-js-1042-constructible-static-field
+language: JavaScript
+severity: info
+message: "A class has a mutable numeric static field and an empty public no-argument constructor."
+rule:
+  kind: class_declaration
+  pattern: 'class $TYPE { static $FIELD = $INITIAL; constructor() {} }'
+  inside: {kind: program}
+constraints:
+  INITIAL: {kind: number}
+---
+id: edu-js-1043-six-array-fields
+language: JavaScript
+severity: info
+message: "A class has at least six instance fields initialized with array literals."
+rule:
+  kind: class_body
+  inside: {kind: class_declaration}
+  has:
+    nthChild:
+      position: 6
+      ofRule:
+        kind: field_definition
+        has: {field: value, kind: array}
+        not:
+          has: {regex: '^static$'}
+---
+id: edu-js-1048-six-parameter-receivers
+language: JavaScript
+severity: info
+message: "A function sums calls to the same no-argument method on each of six parameters in order."
+rule:
+  kind: function_declaration
+  pattern: 'function $TOTAL($A, $B, $C, $D, $E, $F) { return $A.$GET() + $B.$GET() + $C.$GET() + $D.$GET() + $E.$GET() + $F.$GET(); }'
+---
+id: edu-js-1061-public-bounded-field
+language: JavaScript
+severity: info
+message: "A class exposes a writable numeric field also set through a method that clamps its input to zero or above."
+rule:
+  kind: class_declaration
+  pattern: |
+    class $TYPE {
+      $FIELD = 0;
+      $SET($VALUE) { this.$FIELD = Math.max(0, $VALUE); }
+    }
+constraints:
+  FIELD: {kind: property_identifier}
+---
+id: edu-js-1062-construct-direct-subclass
+language: JavaScript
+severity: info
+message: "A method in a parent class directly constructs the child class declared immediately after it."
+rule:
+  kind: class_declaration
+  pattern: 'class $BASE { $MAKE() { return new $CHILD(); } }'
+  precedes:
+    pattern: 'class $CHILD extends $BASE { $$$ }'
+---
+id: edu-js-1063-static-block-instance
+language: JavaScript
+severity: info
+message: "A variable declared directly in a class static block is initialized using new."
+rule:
+  kind: new_expression
+  inside:
+    field: value
+    kind: variable_declarator
+    inside:
+      kind: lexical_declaration
+      inside:
+        kind: statement_block
+        inside: {field: body, kind: class_static_block}
+---
+id: edu-js-1074-eight-ancestors
+language: JavaScript
+severity: info
+message: "Eight consecutive extends clauses link this class to eight preceding ancestors."
+rule:
+  kind: class_declaration
+  pattern: 'class $_ extends $P1 { $$$ }'
+  follows:
+    pattern: 'class $P1 extends $P2 { $$$ }'
+    follows:
+      pattern: 'class $P2 extends $P3 { $$$ }'
+      follows:
+        pattern: 'class $P3 extends $P4 { $$$ }'
+        follows:
+          pattern: 'class $P4 extends $P5 { $$$ }'
+          follows:
+            pattern: 'class $P5 extends $P6 { $$$ }'
+            follows:
+              pattern: 'class $P6 extends $P7 { $$$ }'
+              follows:
+                pattern: 'class $P7 extends $P8 { $$$ }'
+                follows:
+                  pattern: 'class $P8 { $$$ }'
+---
+id: edu-js-1086-eleven-subclasses
+language: JavaScript
+severity: info
+message: "At least eleven top-level class declarations in the file directly extend the same named class."
+rule:
+  kind: class_declaration
+  all:
+    - has: {field: name, pattern: $BASE}
+    - inside:
+        kind: program
+        has:
+          nthChild:
+            position: 11
+            ofRule:
+              kind: class_declaration
+              pattern: 'class $_ extends $BASE { $$$ }'
+---
+id: edu-js-1090-adjacent-field-read
+language: JavaScript
+severity: info
+message: "A method instantiates the preceding class and directly returns a field declared by that class."
+rule:
+  kind: method_definition
+  pattern:
+    context: 'class Example { $READ() { const $OBJ = new $TYPE(); return $OBJ.$FIELD; } }'
+    selector: method_definition
+  inside:
+    kind: class_body
+    inside:
+      kind: class_declaration
+      follows:
+        pattern: 'class $TYPE { $FIELD = $INIT; $$$ }'
+constraints:
+  INIT: {kind: number}
+---
+id: edu-js-1093-four-array-layers
+language: JavaScript
+severity: info
+message: "The classroom limit of three layers is exceeded by four nested array literals in a field initializer."
+rule:
+  kind: field_definition
+  has:
+    field: value
+    kind: array
+    has:
+      kind: array
+      has:
+        kind: array
+        has: {kind: array}
+---
+id: edu-js-546-open-comment
+language: JavaScript
+severity: info
+message: "A line comment in a function starts with TODO or FIXME and a short note."
+rule:
+  kind: comment
+  regex: '^//[ \t]*(?:TODO|FIXME)\b[ \t:.-]*[A-Za-z0-9_]'
+  inside:
+    kind: statement_block
+    inside: {field: body, kind: function_declaration}
+---
+id: edu-js-1078-mixed-if-braces
+language: JavaScript
+severity: info
+message: "The classroom style requires braces on both branches when an unbraced return is paired with an else block."
+rule:
+  kind: if_statement
+  all:
+    - has: {field: consequence, kind: return_statement}
+    - has:
+        field: alternative
+        kind: else_clause
+        has: {kind: statement_block}
+---
+id: edu-js-1080-long-top-level-class
+language: JavaScript
+severity: info
+message: "A top-level class starts with thirteen nonblank lines, exceeding the classroom file limit of twelve."
+rule:
+  kind: class_declaration
+  inside: {kind: program}
+  regex: '^(?:[ \t]*[^ \t\r\n][^\r\n]*\r?\n){12}[ \t]*[^ \t\r\n]'
+  not:
+    has:
+      stopBy: end
+      any:
+        - kind: comment
+        - kind: template_string
+        - kind: string
+---
+id: edu-js-1085-commented-assignments
+language: JavaScript
+severity: info
+message: "A function-body block comment contains at least three apparent integer assignments and nothing else."
+rule:
+  kind: comment
+  regex: '^/\*(?:\s*[A-Za-z_][A-Za-z_0-9]*\s*=\s*(?:0|[1-9][0-9]*)\s*;){3,}\s*\*/$'
+  inside:
+    kind: statement_block
+    inside: {field: body, kind: function_declaration}
+---
+id: edu-js-1099-mixed-parameter-names
+language: JavaScript
+severity: info
+message: "A two-parameter function mixes lower camel case and lower snake case within the same signature."
+rule:
+  kind: formal_parameters
+  inside: {kind: function_declaration}
+  pattern:
+    context: 'function pair($FIRST, $SECOND) { return 0; }'
+    selector: formal_parameters
+constraints:
+  FIRST: {kind: identifier, regex: '^[a-z]+(?:[A-Z][a-z]+)+$'}
+  SECOND: {kind: identifier, regex: '^[a-z]+(?:_[a-z]+)+$'}
+---
+id: edu-js-1113-line-comment-spacing
+language: JavaScript
+severity: info
+message: "A function-body line comment begins with // immediately followed by an ASCII letter."
+rule:
+  kind: comment
+  regex: '^//[A-Za-z]'
+  inside:
+    kind: statement_block
+    inside: {field: body, kind: function_declaration}
+---
+id: edu-js-1114-if-spacing
+language: JavaScript
+severity: info
+message: "The classroom style requires whitespace between if and its opening parenthesis."
+rule:
+  kind: if_statement
+  regex: '^if\('
+---
+id: edu-js-1115-class-prologue
+language: JavaScript
+severity: info
+message: "The classroom style requires a documentation header before a top-level exported class."
+rule:
+  kind: export_statement
+  inside: {kind: program}
+  has: {kind: class_declaration}
+  not:
+    follows:
+      kind: comment
+      regex: '^/\*\*\s'
+---
+id: edu-js-1117-undocumented-export
+language: JavaScript
+severity: info
+message: "An exported function with a named parameter has no preceding documentation block."
+rule:
+  kind: export_statement
+  has:
+    kind: function_declaration
+    has:
+      field: parameters
+      has: {kind: identifier}
+  not:
+    follows:
+      kind: comment
+      regex: '^/\*\*\s'
+---
+id: edu-js-1121-direct-decisions
+language: JavaScript
+severity: info
+message: "Four direct if statements give a classroom cyclomatic complexity lower bound of five."
+rule:
+  kind: function_declaration
+  has:
+    field: body
+    kind: statement_block
+    has:
+      kind: if_statement
+      nthChild:
+        position: 4
+        ofRule: {kind: if_statement}
+---
+id: edu-js-1122-addition-volume
+language: JavaScript
+severity: info
+message: "Ten additions in the return expression give a classroom Halstead volume lower bound of 21."
+rule:
+  kind: binary_expression
+  pattern: $A + $B + $C + $D + $E + $F + $G + $H + $I + $J + $K
+  inside: {kind: return_statement}
+---
+id: edu-js-1124-four-nested-ifs
+language: JavaScript
+severity: info
+message: "Four if statements are nested directly inside successive then blocks."
+rule:
+  kind: if_statement
+  pattern: 'if ($A) { if ($B) { if ($C) { if ($D) { $$$BODY } } } }'
+---
+id: edu-js-597-boxed-strings
+language: JavaScript
+severity: info
+message: "Strict equality compares two newly boxed strings."
+rule:
+  kind: binary_expression
+  pattern: new String($A) === new String($B)
+constraints:
+  A: {kind: string}
+  B: {kind: string}
+---
+id: edu-js-129-two-scores
+language: JavaScript
+severity: info
+message: "The two-score exercise returns an element selected by its parameter."
+rule:
+  pattern: |
+    function $FUNC($ITEM) { const $SCORES = [$FIRST, $SECOND]; return $SCORES[$ITEM]; }
+constraints:
+  FIRST: {regex: '^[0-9]+$'}
+  SECOND: {regex: '^[0-9]+$'}
+---
+id: edu-js-190-increase
+language: JavaScript
+severity: info
+message: "The fixed-width exercise uses a one-unit increase."
+rule:
+  pattern: |
+    function $FUNC($ITEM) { return new Uint8Array([$ITEM + 1]); }
+---
+id: edu-js-191-decrease
+language: JavaScript
+severity: info
+message: "The fixed-width exercise uses a one-unit decrease."
+rule:
+  pattern: |
+    function $FUNC($ITEM) { return new Uint8Array([$ITEM - 1]); }
+---
+id: edu-js-197-narrow-value
+language: JavaScript
+severity: info
+message: "The exercise explicitly stores a parameter in a narrower representation."
+rule:
+  pattern: |
+    function $FUNC($ITEM) { return new Uint8Array([$ITEM]); }
+---
+id: edu-js-369-twelve-parts
+language: JavaScript
+severity: info
+message: "The divisor of twelve is the sole function parameter."
+rule:
+  pattern: |
+    function $FUNC($ITEM) { return 12 / $ITEM; }
+---
+id: edu-js-476-label-length
+language: JavaScript
+severity: info
+message: "The length exercise reads a member without a runtime null check."
+rule:
+  pattern: |
+    function $FUNC($ITEM) { return $ITEM.length; }
+---
+id: edu-js-193-inclusive-count
+language: JavaScript
+severity: info
+message: "The zero-based counting loop includes its upper bound."
+rule:
+  pattern: |
+    function $F($N) { let $TOTAL = 0; for (let $I = 0; $I <= $N; $I++) { $TOTAL++; } return $TOTAL; }
+---
+id: edu-js-252-discarded-absolute
+language: JavaScript
+severity: info
+message: "The absolute value is computed as a standalone statement."
+rule:
+  pattern:
+    context: 'Math.abs($X);'
+    selector: call_expression
+  inside: {kind: expression_statement}
+constraints:
+  X: {kind: identifier}
+---
+id: edu-js-674-halve-again
+language: JavaScript
+severity: info
+message: "The sole return calls the same name with the parameter divided by two."
+rule:
+  pattern:
+    context: |
+      function $F($N) {
+          return $F($N / 2);
+      }
+    selector: function_declaration
+    strictness: cst
+constraints:
+  N: {kind: identifier, not: {pattern: $F}}
+---
+id: edu-js-768-conditional-increment
+language: JavaScript
+severity: info
+message: "The right operand of a short-circuit test increments a local counter."
+rule:
+  pattern:
+    context: |
+      function $F($ON, $LIMIT) {
+          let $I = 0;
+          if ($ON && ++$I > $LIMIT) { return $LIMIT; }
+          return $I;
+      }
+    selector: function_declaration
+    strictness: cst
+constraints:
+  I: {kind: identifier}
+---
+id: edu-js-1109-reset-counter
+language: JavaScript
+severity: info
+message: "Two loops with distinct bound names reuse one local counter."
+rule:
+  pattern:
+    context: |
+      function $F($A, $B) {
+          let $I = 0;
+          while ($I < $A) { $I++; }
+          let $SAVED = $I;
+          $I = 0;
+          while ($I < $B) { $I++; }
+          return $SAVED - $I;
+      }
+    selector: function_declaration
+    strictness: cst
+constraints:
+  A: {kind: identifier}
+  B: {kind: identifier, not: {pattern: $A}}
+  I: {kind: identifier}
+  SAVED: {kind: identifier, not: {pattern: $I}}
+---
+id: edu-js-396-all-errors
+language: JavaScript
+severity: info
+message: "An unfiltered catch immediately returns a number."
+rule:
+  kind: catch_clause
+  pattern:
+    context: 'try {} catch ($E) { return $N; }'
+    selector: catch_clause
+    strictness: cst
+constraints:
+  E: {kind: identifier}
+  N: {kind: number}
+---
+id: edu-js-397-generic-error
+language: JavaScript
+severity: info
+message: "A throw statement creates a generic Error with a text argument."
+rule:
+  kind: throw_statement
+  pattern: 'throw new Error($TEXT);'
+constraints:
+  TEXT: {kind: string}
+---
+id: edu-js-1107-split-step
+language: JavaScript
+severity: info
+message: "Adjacent functions each define the same named numeric step."
+rule:
+  inside: {kind: program}
+  pattern:
+    context: |
+      function $G($Y) {
+          const $K = $V;
+          return $Y - $K;
+      }
+    selector: function_declaration
+    strictness: cst
+  follows:
+    pattern:
+      context: |
+        function $F($X) {
+            const $K = $V;
+            return $X + $K;
+        }
+      selector: function_declaration
+      strictness: cst
+constraints:
+  G: {kind: identifier, not: {pattern: $F}}
+  K: {kind: identifier}
+  V: {regex: '^[0-9]+$'}
+---
+id: edu-js-1108-shared-counters
+language: JavaScript
+severity: info
+message: "Two functions update and sum the same three shared counters."
+rule:
+  inside: {kind: program}
+  pattern:
+    context: |
+      function $G() {
+          return $A + $B + $C;
+      }
+    selector: function_declaration
+    strictness: cst
+  follows:
+    pattern:
+      context: |
+        function $F() {
+            $A++;
+            $B++;
+            $C++;
+        }
+      selector: function_declaration
+      strictness: cst
+    follows:
+      pattern:
+        context: |
+          let $C = 0;
+        selector: lexical_declaration
+        strictness: cst
+      follows:
+        pattern:
+          context: |
+            let $B = 0;
+          selector: lexical_declaration
+          strictness: cst
+        follows:
+          pattern:
+            context: |
+              let $A = 0;
+            selector: lexical_declaration
+            strictness: cst
+constraints:
+  G: {kind: identifier, not: {pattern: $F}}
+  A: {kind: identifier}
+  B: {kind: identifier, not: {pattern: $A}}
+  C: {kind: identifier, not: {any: [{pattern: $A}, {pattern: $B}]}}
+---
+id: edu-js-1111-empty-output
+language: JavaScript
+severity: info
+message: "The input is documented but the output field is empty."
+rule:
+  kind: comment
+  regex: '^//[ \t]+Input:[ \t]+\S[^:\r\n]*[ \t]+Output:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        function $F($N) {
+            return $N * $RATE;
+        }
+      selector: function_declaration
+      strictness: cst
+constraints:
+  RATE: {regex: '^[1-9][0-9]{0,2}$'}
+---
+id: edu-js-1118-empty-handling
+language: JavaScript
+severity: info
+message: "A negative input is labeled as an error but the handling field is empty."
+rule:
+  kind: comment
+  regex: '^//[ \t]+Error:[ \t]+negative[ \t]+\S[^:\r\n]*[ \t]+Handling:[ \t]*\r?$'
+  precedes:
+    pattern:
+      context: |
+        function $F($N) {
+            if ($N < 0) { return -1; }
+            return $N;
+        }
+      selector: function_declaration
+      strictness: cst
+---
+id: edu-js-1116-claims-zero
+language: JavaScript
+severity: info
+message: "The inline comment says zero beside a positive integer literal."
+rule:
+  kind: comment
+  follows: {kind: return_statement}
+  inside:
+    kind: statement_block
+    regex: '^\s*(?:\{\s*)?return[ \t]+[1-9][0-9]{0,2};[ \t]+//[ \t]+Returns[ \t]+0\.[ \t]*\s*\}?$'

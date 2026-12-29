@@ -15,7 +15,7 @@ _PLAIN = {"java": {"int": "integer", "boolean": "boolean", "double": "float", "S
           "go": {"int": "integer", "bool": "boolean", "float64": "float", "string": "string"},
           "rust": {"i32": "integer", "bool": "boolean", "f64": "float"},
           "cpp": {"int": "integer", "bool": "boolean", "double": "float"},
-          "c": {"int": "integer", "_Bool": "boolean", "double": "float"}}
+          "c": {"int": "integer", "double": "float"}}
 
 
 def parts(node):
@@ -28,7 +28,40 @@ def condition_node(node):
     return unwrap(node)
 
 
-def declared(decl, lang, *, result=False):
+def c_bool_context(root):
+    """Which C boolean spellings are unambiguous in this source snapshot?"""
+    if not root or root.has_error or root.descendant_count > 32_768:
+        return frozenset()
+    clear = {"bool", "_Bool", "true", "false"}
+    pending = [root]
+    while pending:
+        part = pending.pop()
+        if part.type.startswith("preproc_"):
+            # A named macro need not invalidate unrelated literals or _Bool.
+            # Includes and other directives have no such local bound.
+            if part.type not in {"preproc_def", "preproc_function_def"}:
+                return frozenset()
+            clear.discard("bool")
+            name = part.child_by_field_name("name")
+            if name is None:
+                return frozenset()
+            if name.end_byte - name.start_byte <= 5:
+                clear.discard(name.text.decode())
+            continue
+        if part.end_byte - part.start_byte <= 5:
+            if part.type in {"identifier", "type_identifier"} and part.text in {b"bool", b"true", b"false"}:
+                clear.discard(part.text.decode())
+                clear.discard("bool")
+            # Even the name in 'typedef int bool;' parses as primitive_type.
+            if (part.type == "primitive_type" and part.text == b"bool"
+                    and part.parent.child_by_field_name("type") != part):
+                clear.discard("bool")
+        if part.named_child_count:
+            pending.extend(part.named_children)
+    return frozenset(clear)
+
+
+def declared(decl, lang, *, result=False, c_bool=None):
     """Closed primitive vocabulary. 'infer' is limited to known inference syntax."""
     if lang in _DYNAMIC:
         return "dynamic"
@@ -59,6 +92,10 @@ def declared(decl, lang, *, result=False):
     if hint is None or hint.end_byte - hint.start_byte > 128:
         return "unknown"
     typ = hint.text.decode()
+    if lang == "c" and typ in {"bool", "_Bool"}:
+        if typ == "bool" and (context.type != "declaration" or hint.type != "primitive_type"):
+            return "unknown"
+        return "boolean" if c_bool and c_bool(typ) else "unknown"
     if lang == "java" and typ == "var" or lang == "cpp" and typ == "auto":
         return "infer"
     if kind := _PLAIN.get(lang, {}).get(typ):
@@ -126,7 +163,7 @@ def truth(value, lang):
     return None
 
 
-def assume(node, yes, frame, ir, *, depth=0):
+def assume(node, yes, frame, ir, *, depth=0, c_bool=None, constants=None):
     """Restrict facts true on all paths of one edge, with no call evaluation."""
     if depth >= 12:
         return True
@@ -143,7 +180,7 @@ def assume(node, yes, frame, ir, *, depth=0):
     if node.type in _NOT:
         ps = parts(node)
         if len(ps) == 2 and ps[0].type in {"!", "not"}:
-            return assume(ps[1], not yes, frame, ir, depth=depth + 1)
+            return assume(ps[1], not yes, frame, ir, depth=depth + 1, c_bool=c_bool, constants=constants)
     if node.type not in _BINARY or node.child_count > 16:
         return True
     ps = parts(node)
@@ -154,28 +191,31 @@ def assume(node, yes, frame, ir, *, depth=0):
         # A true AND or a false OR requires both operands. Other outcomes
         # do not, and applying both assumptions would discard valid paths.
         if yes == (op in {"and", "&&"}):
-            return (assume(left, yes, frame, ir, depth=depth + 1)
-                    and assume(right, yes, frame, ir, depth=depth + 1))
+            return (assume(left, yes, frame, ir, depth=depth + 1, c_bool=c_bool, constants=constants)
+                    and assume(right, yes, frame, ir, depth=depth + 1, c_bool=c_bool, constants=constants))
         return True
     if op not in _INVERT:
         return True
-    if left.type != "identifier" and right.type == "identifier":
+    if right.type == "identifier" and (left.type != "identifier" or constants and left in constants):
         left, right = right, left
         op = _SWAP.get(op, op)
     if left.type != "identifier" or (slot := ir.bindings.declaration(left)) is None:
         return True
-    if right.type == "identifier" and (other := ir.bindings.declaration(right)) is not None:
+    immutable = constants.get(right) if constants else None
+    if immutable is not None:
+        wanted = immutable.values[0]
+    elif right.type == "identifier" and (other := ir.bindings.declaration(right)) is not None:
         operand = frame.env.get(other, UNKNOWN)
         if not operand.exact:
             return True
         wanted = operand.values[0]
     else:
-        item = scalar(right, lang)
+        item = scalar(right, lang, c_bool=c_bool)
         if not item["complete"] or item["kind"] not in {"integer", "boolean", "null"}:
             return True
         wanted = item["value"]
     value = narrow(frame.env.get(slot, UNKNOWN), op if yes else _INVERT[op], wanted, lang)
     if value is None:
         return False
-    frame.env[slot] = value
+    frame.env[slot] = value.via(immutable.steps) if immutable is not None else value
     return True

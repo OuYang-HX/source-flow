@@ -265,6 +265,38 @@ class Symbols:
                 and (owner.node, "String") not in self._nested
                 and (owner.node.parent, "String") not in self._static)
 
+    def primitive_literal(self, method: Node, reference: Node) -> Node | None:
+        """An unqualified, unbound read of a literal declared on this very class."""
+        if (method.type != "method_declaration" or method.parent.type != "class_body"
+                or reference.type != "identifier" or reference.end_byte - reference.start_byte > 256):
+            return None
+        cls = method.parent.parent
+        path = self._paths.get(cls)
+        if not path or len(self._types[path]) != 1 or cls.type != "class_declaration":
+            return None
+        name = text(reference)
+        fields = self._fields.get((cls, name), ())
+        if len(fields) != 1:
+            return None
+        var = fields[0]
+        decl = var.parent
+        if (decl.type != "field_declaration" or var.child_by_field_name("dimensions")
+                or decl.end_byte - decl.start_byte > 4096 or decl.child_count > 64
+                or not {"static", "final"} <= _modifiers(decl)):
+            return None
+        value = var.child_by_field_name("value")
+        hint = decl.child_by_field_name("type")
+        if not value or not hint or value.end_byte - value.start_byte > 16:
+            return None
+        if not ((hint.text == b"boolean" and value.type in {"true", "false"})
+                or (hint.text == b"int" and value.type == "decimal_integer_literal" and value.text.isdigit())):
+            return None
+        # The immediate class's field hides inherited names. A local, catch
+        # parameter or pattern variable can in turn hide that field.
+        if name in self._member_bindings(Owner(path, cls, method))[0]:
+            return None
+        return value
+
     def field(self, owner: Owner, qualifier: str | None, name: str) -> tuple[Owner, Node] | str:
         target = self._resolve(owner, qualifier, name)
         if isinstance(target, str):

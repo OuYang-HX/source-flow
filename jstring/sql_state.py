@@ -1,4 +1,4 @@
-"""Closed, single-row SQL projections. No catalog, connection or dialect coercions."""
+"""Closed SQL projections and their input to a simple outer WHERE condition."""
 from __future__ import annotations
 
 from tree_sitter import Node
@@ -19,7 +19,9 @@ def _identifier(node):
     _need(node and node.type == "identifier" and node.end_byte - node.start_byte <= 63
           and node.text.isascii() and not node.text.startswith(b'"'))
     key = _name(node)
-    _need(key)
+    # SQLite can resolve TRUE and FALSE as names before treating them
+    # as literals. Do not propagate booleans through an ambiguous binding.
+    _need(key and key not in {"true", "false"})
     return key
 
 
@@ -73,8 +75,7 @@ class _Projection:
             self.result = value
         return value
 
-    def _source(self, clause, ctes):
-        parts = children(clause)
+    def _source(self, parts, ctes):
         _need(len(parts) == 2 and parts[0].type == "keyword_from" and parts[1].type == "relation")
         relation = parts[1]
         terms = children(relation)
@@ -87,6 +88,21 @@ class _Projection:
         name = _identifier(source.child_by_field_name("name"))
         _need(name in ctes)
         return alias or name, ctes[name]
+
+    def _condition(self, where):
+        # Only observe the input field, before filtering. A statement with
+        # WHERE cannot establish a one-row result for any output projection.
+        parts = children(where)
+        _need(len(parts) == 2 and parts[0].type == "keyword_where")
+        expr = parts[1]
+        for _ in range(16):
+            if expr.type != "parenthesized_expression":
+                break
+            nodes = children(expr)
+            _need(len(nodes) == 1)
+            expr = nodes[0]
+        _need(expr == self.target and expr.type == "field")
+        return expr
 
     def query(self, block, ctes, *, outer=False, names=()):
         self.blocks -= 1
@@ -107,10 +123,13 @@ class _Projection:
                 # are absent while checking this entire SELECT.
                 ctes[key] = self.query(items[-1], ctes, names=args)
         _need(1 <= len(parts) <= 2 and parts[0].type == "select")
-        qualifier, row = None, {}
+        qualifier, row, condition = None, {}, None
         if len(parts) == 2:
             _need(parts[1].type == "from")
-            qualifier, row = self._source(parts[1], ctes)
+            source = children(parts[1])
+            if outer and len(source) == 3 and source[-1].type == "where":
+                condition = self._condition(source.pop())
+            qualifier, row = self._source(source, ctes)
         select = parts[0]
         _need([c.type for c in children(select)] == ["keyword_select", "select_expression"])
         terms = _terms(select)
@@ -119,6 +138,8 @@ class _Projection:
         for i, term in enumerate(terms):
             expr = term.child_by_field_name("value")
             alias = _alias(term, expr)
+            if condition is not None and alias:
+                _need(alias != _identifier(condition.child_by_field_name("name")))
             label = alias
             if not label and expr.type == "field":
                 label = _identifier(expr.child_by_field_name("name"))
@@ -136,11 +157,15 @@ class _Projection:
                 if names:
                     proof.add(Step(self.file, names[i], "sql-column"))
                 output[key] = value.via(proof)
+        if condition is not None:
+            # Do not use SELECT-list aliases or coerce numbers and strings.
+            value = self._expr(condition, qualifier, row)
+            _need(value.kind == "boolean")
         return output
 
 
 def describe(file: str, node: Node, unit) -> Datum | None:
-    """Resolve a selected projection through an entirely closed statement."""
+    """Resolve a projection or boolean filter input through a closed statement."""
     root = unit if isinstance(unit, Node) else getattr(unit, "node", None)
     if not isinstance(node, Node) or not isinstance(root, Node) or root.type != "program" or root.has_error:
         return None

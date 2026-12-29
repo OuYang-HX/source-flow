@@ -32,6 +32,7 @@ class Interpreter(Objects):
         self.lang, self.file = flow.ir.lang, flow.file
         self.repeated = flow.repeated or block in flow.cycles
         self.observed = {}
+        self.constants = None
         self.depth = 0
         self.test = UNKNOWN
 
@@ -60,9 +61,21 @@ class Interpreter(Objects):
         kind = node.type
         if kind in _NAMES:
             slot = self.flow.ir.bindings.declaration(node)
+            if slot is None and self.lang == "java":
+                solver = self.flow.owner
+                expr = solver.ev.java_symbols.primitive_literal(self.flow.ir.node, node)
+                if expr is not None:
+                    value = solver.constant(expr, self.lang).via({Step(self.file, expr, "field")})
+                    if value.exact:
+                        # Only immutable, resolved inputs may be reapplied to
+                        # a branch edge. Keep these even inside a callee.
+                        if self.constants is None:
+                            self.constants = {}
+                        self.constants[node] = value
+                    return value
             return self.frame.env.get(slot, UNKNOWN)
         if kind in _LITERALS:
-            return self.flow.owner.constant(node, self.lang)
+            return self.flow.owner.constant(node, self.lang, self.flow.c_bool)
         if kind == "cast_expression" and self.lang == "java":
             target = node.child_by_field_name("type")
             operand = node.child_by_field_name("value")
@@ -143,7 +156,8 @@ class Interpreter(Objects):
     def _arm(self, condition, yes, frame, steps):
         self.frame = frame.copy()
         self.frame.guards = evidence(self.frame.guards, steps, {Step(self.file, condition, "guard")})
-        return assume(condition, yes, self.frame, self.flow.ir)
+        return assume(condition, yes, self.frame, self.flow.ir,
+                      c_bool=self.flow.c_bool, constants=self.constants)
 
     def logical(self, left, value, op, right):
         known = truth(value, self.lang)

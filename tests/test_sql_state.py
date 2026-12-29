@@ -101,6 +101,50 @@ class SqlStateTests(unittest.TestCase):
         self.assertIsNone(describe(file, first, updated.root_of(file)))
         self.assertEqual(describe(file, updated.exact_node(file, a, a + 5), updated.root_of(file)).values, (8,))
 
+    def test_filter_input_is_known_before_filtering_a_closed_row(self):
+        for query, expected, columns in [
+            ("SELECT 1 FROM (SELECT FALSE AS flag) AS s WHERE «flag»;", False, 1),
+            ("SELECT 1 FROM (SELECT TRUE AS flag) AS s WHERE ((«s.flag»));", True, 1),
+            ("SELECT 1 FROM (SELECT FALSE AS flag) AS s WHERE s.«FLAG»;", False, 1),
+            ("WITH seed AS (SELECT TRUE AS flag) SELECT 1 FROM seed WHERE «flag»;", True, 1),
+            ("SELECT 1 FROM (SELECT t.enabled AS flag FROM (SELECT TRUE AS enabled) t) s "
+             "WHERE «flag»;", True, 2),
+            ("SELECT 1 FROM (SELECT FALSE AS flag FROM (SELECT TRUE AS flag) t) s "
+             "WHERE «flag»;", False, 1),
+        ]:
+            with self.subTest(query=query):
+                state = selected(query)["state"]
+                self.assertTrue(state["complete"], state)
+                self.assertIs(state["value"], expected)
+                roles = [step["role"] for step in state["evidence"]]
+                self.assertEqual(roles.count("sql-column"), columns)
+                self.assertIn("sql-reference", roles)
+
+    def test_input_does_not_prove_cardinality_or_names_beyond_the_closed_row(self):
+        for query in [
+            "SELECT «flag» FROM (SELECT FALSE AS flag) AS s WHERE flag;",
+            "SELECT «flag» FROM (SELECT TRUE AS flag) AS s WHERE flag;",
+            "SELECT 1 FROM (SELECT 1 AS flag) s WHERE «flag»;",
+            "SELECT 1 FROM (SELECT NULL AS flag) s WHERE «flag»;",
+            "SELECT 1 FROM (SELECT $1 AS flag) s WHERE «flag»;",
+            "SELECT 1 FROM (SELECT TRUE AS flag) s WHERE NOT «flag»;",
+            "SELECT 1 FROM (SELECT TRUE AS flag) s WHERE «flag» AND FALSE;",
+            "SELECT 1 FROM (SELECT TRUE AS flag) s WHERE «other.flag»;",
+            "SELECT 1 FROM (SELECT TRUE AS flag) s WHERE «flag» LIMIT 1;",
+            "SELECT 1 FROM (SELECT TRUE AS flag) s WHERE «flag» ORDER BY 1;",
+            "SELECT 1 FROM (SELECT TRUE AS flag) s, t WHERE «flag»;",
+            "SELECT 1 FROM items WHERE «flag»;",
+            "SELECT TRUE AS flag FROM (SELECT FALSE AS flag) s WHERE «flag»;",
+            "SELECT 1 FROM (SELECT FALSE AS flag, TRUE AS Flag) s WHERE «flag»;",
+            "SELECT 1 FROM (SELECT TRUE AS flag FROM (SELECT FALSE AS TRUE) s) t WHERE «flag»;",
+            "SELECT 1 FROM (SELECT FALSE AS flag FROM (SELECT TRUE AS False) s) t WHERE «flag»;",
+            "SELECT 1 FROM (SELECT flag AS keep FROM (SELECT FALSE AS flag) s WHERE flag) t WHERE «keep»;",
+        ]:
+            with self.subTest(query=query):
+                state = selected(query)["state"]
+                self.assertFalse(state["complete"], state)
+                self.assertNotIn("value", state)
+
     def test_small_bounds_and_existing_scalar_fallback(self):
         wide = ", ".join(f"{i} AS w{i}" for i in range(17))
         self.assertFalse(selected(f"SELECT «w0» FROM (SELECT {wide}) f;")["state"]["complete"])
