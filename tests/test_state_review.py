@@ -186,3 +186,20 @@ class StateReviewTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         self.assertEqual(jstring.__version__, tomllib.loads(
             (root / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"])
+        lock = tomllib.loads((root / "uv.lock").read_text(encoding="utf-8"))
+        self.assertEqual([package["version"] for package in lock["package"]
+                          if package["name"] == "source-flow"], [jstring.__version__])
+
+    def test_local_parser_wheels_match_the_lock(self):
+        import hashlib
+        import tomllib
+
+        root = Path(__file__).resolve().parents[1]
+        lock = tomllib.loads((root / "uv.lock").read_text(encoding="utf-8"))
+        local = [p for p in lock["package"] if "path" in p["source"]]
+        self.assertTrue(local)
+        for package in local:
+            wheel = root / package["source"]["path"]
+            with self.subTest(wheel=wheel.name):
+                self.assertEqual([item["hash"] for item in package["wheels"] if item["filename"] == wheel.name],
+                                 ["sha256:" + hashlib.sha256(wheel.read_bytes()).hexdigest()])
