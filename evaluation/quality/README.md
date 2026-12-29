@@ -46,6 +46,17 @@ python -B -m jstring inspect examples/analysis/Layout.java \
 - **[Pylint W0101](python_corpus.md)**。已证明不可达的位置从 4 / 12 增至 5 / 12。35 个静默位置中另有 2 个给出了不可达结论。**[ESLint no-unreachable](ecma_corpus.md)** 在有作用域的函数题中从 18 / 22 增至 20 / 22。16 个静默函数没有多报不可达。直接调用扩展在两组上都未带来额外命中。静默项缺少独立真值。
 - **[Pylint E0601 与 E0606](unbound_corpus.md)**。冻结的 90 个警告中，原到达定义与 33 个一致，1 个相反，38 个未知，18 个无对应位置。初版初始化查询与 5 个一致，85 个未知。127 个静默处，原查询另报 17 个，初始化另报 1 个。新能力更保守，不能替换旧事实或把未知当成通过。
 
+### 普通实参、索引和字面量中的读取
+
+[第二轮](eager_reads.md)在入口、接收者、索引等求值位置补充局部读取的证据。120 个新片段内，90 个有确定答案的位置从 1 个答对增至 90 个，30 个边界都保留未知。在原有 72 个样例上结果不变。
+
+把[初版](https://github.com/OuYang-HX/source-flow/tree/4b70df7756edb6f17a5ce40ac67a6af3e7ec8dbf)和本轮重放输出按 Pylint 原始位置[逐项配对](pairs.py)。原 5 个命中全部保留，另 4 个未知变成命中，剩余 81 个警告未知。127 个静默位置中，3 个未知变为提示，8 个未知变为明确静默。现在额外提示 4 个、静默 11 个、未知 112 个。两个语料的结果差距很大。不得将缺乏答案的 81 个位置计作正确，也不能根据这组数据替换 `reaching`。
+
+```sh
+python -B -m evaluation.quality.pairs dist/quality-initial dist/quality
+python -B -m evaluation.quality.pairs dist/quality-initial dist/quality --fact reaching
+```
+
 ## 性能和复现
 
 [24 轮计时原始数据](results/initial/perf-quality13a.json)来自同一台 Linux x86-64 设备。基线 `releasecwe` 为 [934f109](https://github.com/OuYang-HX/source-flow/tree/934f109b1710ec2499747fef1bce2d1ed401f006)，`quality13a` 为[初版摘要](results/initial/summary.json)记录的引擎。每版 8 个独立进程，逐对交换次序，每进程预热一次后测 3 次。用换算前的返回值摘要检查两版结果相同。

@@ -3,7 +3,9 @@
 Reaching definitions supply stable identities and candidate evidence. Their
 unassigned sentinel conflates an absent binding with an implicit initial
 value. Replay just the requested declaration over the CFG to separate them.
-This describes storage at a read, not value validity or compiler acceptance.
+This describes storage if a read is reached, not value validity or compiler
+acceptance. A preceding receiver, argument or index can complete abruptly.
+No eager operand here proves that execution actually reaches its position.
 """
 from __future__ import annotations
 
@@ -17,6 +19,9 @@ _ECMA = {"javascript", "typescript", "tsx", "arkts"}
 _ABSENT = {"python": "python-unbound", "c": "c-indeterminate", "cpp": "cpp-uninitialized",
            "java": "java-unassigned", "rust": "rust-unassigned"}
 _SUPPORTED = _ECMA | _ABSENT.keys() | {"go"}
+_OPERANDS = _ECMA | {"python", "java"}
+_SPREAD = {"list_splat", "dictionary_splat", "spread_element"}
+_CHAIN = {"call_expression": "function", "member_expression": "object", "subscript_expression": "object"}
 _EXCEPTION = {"exception", "throw", "catch", "uncaught", "finally"}
 _EAGER = {"+", "-", "*", "/", "%", "==", "!=", "===", "!==", "is", "is not",
           "<", "<=", ">", ">=", "&", "|", "^", "<<", ">>", ">>>"}
@@ -47,16 +52,99 @@ def _classify(lang, state):
                 definitelyInitialized=not state & _MISSING, reasons=[])
 
 
-def _direct(ins, name):
+def _optional(node):
+    return any(c.type in {"optional_chain", "?."} for c in node.children)
+
+
+def _ordinary_chain(node):
+    """In obj?.a.b(arg), the optional marker is a sibling's descendant.
+
+    A named optional_chain and an anonymous ?. occur in different grammars.
+    Reject unknown prefixes, including type wrappers which may hide a chain.
+    """
+    for _ in range(_MAX_DEPTH):
+        if node is None:
+            return False
+        field = _CHAIN.get(node.type)
+        if field is None:
+            # Parentheses end an optional chain in the ECMAScript grammar.
+            return node.type in {"identifier", "this", "super", "new_expression", "parenthesized_expression",
+                                 "string", "array", "object"}
+        if node.child_count > 16 or _optional(node):
+            return False
+        node = node.child_by_field_name(field)
+    return False
+
+
+def _eager_operand(lang, parent, child):
+    """Prove one immediate child role. Never descend into a callee body."""
+    kind, field = parent.type, parent.child_by_field_name
+    if lang == "python":
+        if kind == "call":
+            args = field("arguments")
+            return args is not None and args.type == "argument_list" and child in (field("function"), args)
+        if kind in {"argument_list", "list", "tuple", "set", "dictionary"}:
+            return not any(c.type in _SPREAD for c in parent.named_children)
+        if kind == "keyword_argument":
+            return child == field("value")
+        if kind == "pair":
+            return child in (field("key"), field("value"))
+        if kind == "attribute":
+            return child == field("object")
+        if kind == "subscript":
+            return child == field("value") or child in parent.children_by_field_name("subscript")
+        return kind == "slice" and parent.parent.type == "subscript"
+    if lang == "java":
+        if kind in {"method_invocation", "object_creation_expression"}:
+            return child in (field("object"), field("arguments"))
+        if kind == "field_access":
+            return child == field("object")
+        if kind == "array_access":
+            return child in (field("array"), field("index"))
+        if kind == "array_creation_expression":
+            return child == field("value") or child in parent.children_by_field_name("dimensions")
+        if kind == "dimensions_expr":
+            return parent.named_child_count == 1
+        return kind in {"argument_list", "array_initializer"}
+    if lang in _ECMA:
+        if kind in {"arguments", "array", "object"}:
+            return not any(c.type in _SPREAD for c in parent.named_children)
+        if kind == "pair":
+            return child == field("value") or child.type == "computed_property_name" and child == field("key")
+        if kind == "computed_property_name":
+            return child.is_named and parent.named_child_count == 1
+        if kind == "new_expression":
+            return child in (field("constructor"), field("arguments"))
+        if kind in _CHAIN:
+            if kind == "call_expression":
+                args = field("arguments")
+                if args is None or args.type != "arguments":
+                    return False
+            # A base has already been checked on the way up. For an index
+            # or argument, also check the adjacent callee/receiver prefix.
+            if child == field(_CHAIN[kind]):
+                return not _optional(parent)
+            return child in (field("arguments"), field("index")) and _ordinary_chain(parent)
+    return False
+
+
+def _direct(ins, name, lang):
     """Exclude optional, unevaluated and indirect operands from read claims."""
     a = ins.action
     if a.compound and a.target == name:
         return True  # Even a logical update first reads its left operand.
-    if (ins.conditional or a.kind not in {"bind", "invalidate", "return", "test", "expr"}
-            or a.value is None or not contains(a.value, name)):
+    root = a.value
+    if a.kind == "store" and lang in _OPERANDS:
+        # A store reads its receiver and index. It does not define either
+        # local binding, and the stored member itself is outside this fact.
+        if a.target is not None and contains(a.target, name):
+            root = a.target
+    elif a.kind not in {"bind", "invalidate", "return", "test", "expr"}:
+        return False
+    if ins.conditional or root is None or not contains(root, name):
         return False
     for _ in range(_MAX_DEPTH):
-        if name == a.value:
+        if name == root:
             return True
         parent = name.parent
         if not parent or parent.child_count > 16:
@@ -72,10 +160,20 @@ def _direct(ins, name):
             children = parts(parent)
             if len(children) != 2 or children[0].type not in {"+", "-", "!", "not", "~"}:
                 return False
-        elif parent.type not in {"condition_clause", "expression_list", "parenthesized_expression"}:
+        elif (parent.type not in {"condition_clause", "expression_list", "parenthesized_expression"}
+              and not _eager_operand(lang, parent, name)):
             return False
         name = parent
     return False
+
+
+def _ordered_reads(ins, lang):
+    # Plain Python assignments evaluate the RHS first, unlike augmented
+    # assignments. Ordinary argument lists and displays keep source order.
+    a = ins.action
+    if lang == "python" and a.kind == "store" and not a.compound and a.value is not None:
+        return sorted(ins.reads, key=lambda name: not contains(a.value, name))
+    return ins.reads
 
 
 def _storage(ir, slot):
@@ -164,6 +262,7 @@ class Initialization:
         self.results = {}
         self.events = defaultdict(list)
         self.uncertain = {}
+        self.after_failure = set()
         locations = {(u["block"], name): u for u, name in
                      zip(self.reaching.uses, self.reaching.use_nodes, strict=True)}
         for block, code in enumerate(ir.code):
@@ -171,14 +270,18 @@ class Initialization:
                 target = ir.slots.get(ins.slot)
                 reads = defaultdict(list)
                 suspect = False
-                for name in ins.reads:
+                blocked = False
+                for name in _ordered_reads(ins, ir.lang):
                     use = locations.get((block, name))
                     if use is None:  # No use IDs are allocated in disconnected blocks.
                         continue
-                    direct = _direct(ins, name)
+                    direct = _direct(ins, name, ir.lang)
                     reads[use["slot"]].append((use["id"], direct))
+                    if blocked:
+                        self.after_failure.add(use["id"])
                     if use["mayBeUnassigned"] and _uncertain_read(ir.lang, self.slots[use["slot"]], name):
                         self.uncertain.setdefault(block, index)
+                        blocked = ir.lang in _OPERANDS
                     if use["slot"] != target and ir.lang in _ABSENT and not direct:
                         suspect = True
                 if target is not None:
@@ -244,7 +347,9 @@ class Initialization:
             except ValueError as exc:
                 self.results[slot] = str(exc)
         rows = self.results[slot]
-        if isinstance(rows, str):
+        if use["id"] in self.after_failure:
+            result = _unknown(["preceding local read may not complete"])
+        elif isinstance(rows, str):
             result = _unknown([rows])
         elif use["id"] not in rows:
             result = _unknown(["missing control-flow evidence"])

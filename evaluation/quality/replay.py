@@ -12,7 +12,7 @@ from pathlib import Path
 import subprocess
 
 from evaluation.cwe.replay import engine_digest
-from . import (anchors, dependency_graph, ecma_corpus, identity_paths, initialization, local_identity,
+from . import (anchors, dependency_graph, eager_reads, ecma_corpus, identity_paths, initialization, local_identity,
                numeric_conversions, order_relations, python_corpus, read_paths, slice_oracle,
                slice_trial, store_obligations, unbound_corpus)
 
@@ -37,6 +37,10 @@ def _untimed(result, times, key, fields=("coldMs", "warmMs", "repeatMs", "coldNs
 
 def _synthetic(out, times):
     summary = {}
+    eager = _untimed(eager_reads.run(), times, "operands")
+    _check(eager["fixtureSha256"] == eager_reads._FIXTURE_SHA256 and not eager["failures"]
+           and eager["counts"] == {"exact": 90, "guarded": 30}, "eager operand disagreements")
+    summary["operands"] = eager
     for key, module in (("initialization", initialization), ("reads", read_paths)):
         data = _untimed(module.run(), times, key)
         _check(not data["differences"], f"{key} mismatches")
