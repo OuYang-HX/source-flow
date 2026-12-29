@@ -343,7 +343,9 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-在 [NIST Juliet Java 两类 CWE 的配对评测](evaluation/cwe/README.md)中，带简单保护条件的 ast-grep 规则先筛出 503 个方法。接入 `state,constraints` 并保留同一方法的多处命中后，送审 447 个方法，反例误报从 308 个降到 252 个。195 个正例方法均保留，其中 178 个至少命中一个官方标注行。详见[逐方法明细](evaluation/cwe/reference.csv)。这组结果仅覆盖所选的整数除零与空引用教学样例。
+在 [NIST Juliet Java 全量评测](evaluation/cwe/full.md)中，112 类、28,881 个用例均参与运行。6 类有专属判定的教学场景中，带保护条件的 ast-grep 规则先选出 47,669 个场景。接入 Source Flow 和保守送审策略后，送审 42,497 个，反例误报从 34,077 降到 28,905（减少 15.18%）。13,592 个正例均仍送审，其中 4,740 个命中官方标注行。另有覆盖 112 类的模拟单方法 PR，对照按变化文件送审全部方法的基线，少送审 56.84%，所有改动目标均保留。两种实验的分母不同。
+
+[全量规则覆盖与计分](evaluation/cwe/results/coverage.csv) · [模拟 PR 明细](evaluation/cwe/results/pr.csv) · [两类方法内基线](evaluation/cwe/README.md)
 
 最新的函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

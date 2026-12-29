@@ -1,0 +1,1266 @@
+{
+  "coverage": {
+    "allFixedNegative": 1368,
+    "allFixedPositive": 116,
+    "annotatedCases": 25426,
+    "annotatedLines": 37272,
+    "arguments": 433778,
+    "basicKept": 87829,
+    "basicLostOverlapLines": 0,
+    "basicOverlap": 4740,
+    "basicRetainedOverlap": 4740,
+    "basicSites": 93562,
+    "cases": 28881,
+    "casesWithArguments": 28881,
+    "casesWithFixed": 7350,
+    "files": 46177,
+    "fixedArguments": 11937,
+    "fixedOnAnnotatedLine": 23,
+    "guardedKept": 86185,
+    "guardedLostOverlapLines": 0,
+    "guardedOverlap": 4740,
+    "guardedRetainedOverlap": 4740,
+    "guardedSites": 91835,
+    "labeledCases": 28866,
+    "multiFile": 10927,
+    "pairedCases": 28753,
+    "scenariosNegative": 67642,
+    "scenariosPositive": 28866,
+    "withArgumentsNegative": 47287,
+    "withArgumentsPositive": 24930
+  },
+  "dataset": {
+    "archive_sha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+    "cases_without_flaws": 3455,
+    "cwes": 112,
+    "excluded_non_java": [
+      "JNITest.dll",
+      "libJNITest.so"
+    ],
+    "flaws": 37277,
+    "java_files": 46177,
+    "manifest_extra_closing_tags": 2,
+    "manifest_files": 46179,
+    "manifest_testcases": 28881,
+    "out_of_range_flaws": []
+  },
+  "engine": {
+    "astGrep": "ast-grep 0.51.4",
+    "java": "0.23.5",
+    "sourceFlow": "0.12.0",
+    "treeSitter": "0.25.2"
+  },
+  "guardedRoles": {
+    "bad/all": {
+      "baseline": 13592,
+      "combined": 13592,
+      "scenarios": 13592
+    },
+    "bad/local": {
+      "baseline": 6639,
+      "combined": 6639,
+      "scenarios": 6639
+    },
+    "bad/multiFile": {
+      "baseline": 5489,
+      "combined": 5489,
+      "scenarios": 5489
+    },
+    "bad/oneFileHelpers": {
+      "baseline": 1464,
+      "combined": 1464,
+      "scenarios": 1464
+    },
+    "goodB2G/all": {
+      "baseline": 15652,
+      "combined": 15272,
+      "scenarios": 17315
+    },
+    "goodB2G/local": {
+      "baseline": 9331,
+      "combined": 9217,
+      "scenarios": 10323
+    },
+    "goodB2G/multiFile": {
+      "baseline": 4816,
+      "combined": 4620,
+      "scenarios": 5327
+    },
+    "goodB2G/oneFileHelpers": {
+      "baseline": 1505,
+      "combined": 1435,
+      "scenarios": 1665
+    },
+    "goodG2B/all": {
+      "baseline": 18365,
+      "combined": 13573,
+      "scenarios": 18365
+    },
+    "goodG2B/local": {
+      "baseline": 11346,
+      "combined": 6554,
+      "scenarios": 11346
+    },
+    "goodG2B/multiFile": {
+      "baseline": 5522,
+      "combined": 5522,
+      "scenarios": 5522
+    },
+    "goodG2B/oneFileHelpers": {
+      "baseline": 1497,
+      "combined": 1497,
+      "scenarios": 1497
+    },
+    "goodN/all": {
+      "baseline": 60,
+      "combined": 60,
+      "scenarios": 90
+    },
+    "goodN/local": {
+      "baseline": 60,
+      "combined": 60,
+      "scenarios": 90
+    }
+  },
+  "ledgerSha256": "c75df4d68647a09a82ef2296aadce379f60660b760a11d478332cf0c28402a4a",
+  "modeled": [
+    129,
+    190,
+    191,
+    197,
+    369,
+    476
+  ],
+  "pr": {
+    "batchSize": 256,
+    "comparison": "Paired method declarations, local symbols and enclosing scope consistency",
+    "engine": {
+      "astGrep": "ast-grep 0.51.4",
+      "facts": "symbols",
+      "sourceFlow": "0.12.0"
+    },
+    "ledgerSha256": "87be349b895d20494826466eea5409992402fca751c3c245b76a160550c314e7",
+    "noCandidateCaseNumbers": [],
+    "overall": {
+      "beforeOnly": 7,
+      "candidates": 161931,
+      "caseFallbacks": 0,
+      "cases": 28881,
+      "editedCases": 28881,
+      "extraKept": 41011,
+      "fileFallbacks": 0,
+      "missedEdits": 0,
+      "needsReview": 69892,
+      "noCandidateCases": 0,
+      "unpaired": 7,
+      "unresolved": 40991
+    },
+    "ruleSha256": "efb2cc1056cbb45bd7401568c9e4bdf3d2927725064bf8ec3b4a7a29157f33c8",
+    "schema": 1,
+    "task": "Synthetic single-method PR workload only. No vulnerability detection."
+  },
+  "profiles": {
+    "basic": {
+      "actions": {
+        "drop:fits-cast": 638,
+        "drop:fits-result": 1526,
+        "drop:in-bounds": 1684,
+        "drop:no-wrap": 756,
+        "drop:non-null": 107,
+        "drop:nonzero": 224,
+        "drop:positive-length": 320,
+        "keep:floating": 3124,
+        "keep:includes-zero": 618,
+        "keep:index-range": 1914,
+        "keep:length-check": 103,
+        "keep:length-range": 782,
+        "keep:multi-site": 530,
+        "keep:null": 102,
+        "keep:result-range": 1676,
+        "keep:shape": 156,
+        "keep:type": 12366,
+        "keep:unknown": 24069,
+        "keep:zero": 34
+      },
+      "byAnnotation": {
+        "marked": {
+          "baseline": {
+            "f1": 0.4357938179785908,
+            "fn": 0,
+            "fp": 26248,
+            "fpr": 0.99885836060583,
+            "precision": 0.2786038202555998,
+            "recall": 1.0,
+            "reviews": 36385,
+            "sites": 37368,
+            "tn": 30,
+            "tp": 10137
+          },
+          "combined": {
+            "f1": 0.48245008685719726,
+            "fn": 0,
+            "fp": 21749,
+            "fpr": 0.8276505061267981,
+            "precision": 0.31791381797654145,
+            "recall": 1.0,
+            "reviews": 31886,
+            "sites": 32869,
+            "tn": 4529,
+            "tp": 10137
+          },
+          "delta": {
+            "falsePositiveReduction": 0.17140353550746723,
+            "falsePositivesRemoved": 4499,
+            "lostPositives": 0,
+            "precisionGain": 0.039309997720941625,
+            "recallGain": 0.0,
+            "reviewReduction": 0.12364985570977051,
+            "reviewsRemoved": 4499,
+            "siteReduction": 0.12039713123528152,
+            "sitesRemoved": 4499
+          },
+          "methods": 36415,
+          "negatives": 26278,
+          "positives": 10137
+        },
+        "unmarked": {
+          "baseline": {
+            "f1": 0.42129008657480793,
+            "fn": 0,
+            "fp": 9492,
+            "fpr": 1.0,
+            "precision": 0.26685718699312583,
+            "recall": 1.0,
+            "reviews": 12947,
+            "sites": 13361,
+            "tn": 0,
+            "tp": 3455
+          },
+          "combined": {
+            "f1": 0.4416464272018407,
+            "fn": 0,
+            "fp": 8736,
+            "fpr": 0.9203539823008849,
+            "precision": 0.2834057911574112,
+            "recall": 1.0,
+            "reviews": 12191,
+            "sites": 12605,
+            "tn": 756,
+            "tp": 3455
+          },
+          "delta": {
+            "falsePositiveReduction": 0.07964601769911504,
+            "falsePositivesRemoved": 756,
+            "lostPositives": 0,
+            "precisionGain": 0.016548604164285385,
+            "recallGain": 0.0,
+            "reviewReduction": 0.058391905460724494,
+            "reviewsRemoved": 756,
+            "siteReduction": 0.05658259112341891,
+            "sitesRemoved": 756
+          },
+          "methods": 12947,
+          "negatives": 9492,
+          "positives": 3455
+        }
+      },
+      "byCwe": {
+        "129": {
+          "baseline": {
+            "f1": 0.42045454545454547,
+            "fn": 0,
+            "fp": 7344,
+            "fpr": 1.0,
+            "precision": 0.26618705035971224,
+            "recall": 1.0,
+            "reviews": 10008,
+            "sites": 10224,
+            "tn": 0,
+            "tp": 2664
+          },
+          "combined": {
+            "f1": 0.49943757030371205,
+            "fn": 0,
+            "fp": 5340,
+            "fpr": 0.7271241830065359,
+            "precision": 0.3328335832083958,
+            "recall": 1.0,
+            "reviews": 8004,
+            "sites": 8220,
+            "tn": 2004,
+            "tp": 2664
+          },
+          "delta": {
+            "falsePositiveReduction": 0.272875816993464,
+            "falsePositivesRemoved": 2004,
+            "lostPositives": 0,
+            "precisionGain": 0.06664653284868355,
+            "recallGain": 0.0,
+            "reviewReduction": 0.20023980815347722,
+            "reviewsRemoved": 2004,
+            "siteReduction": 0.1960093896713615,
+            "sitesRemoved": 2004
+          },
+          "methods": 10008,
+          "negatives": 7344,
+          "positives": 2664
+        },
+        "190": {
+          "baseline": {
+            "f1": 0.42045454545454547,
+            "fn": 0,
+            "fp": 11730,
+            "fpr": 1.0,
+            "precision": 0.26618705035971224,
+            "recall": 1.0,
+            "reviews": 15985,
+            "sites": 16675,
+            "tn": 0,
+            "tp": 4255
+          },
+          "combined": {
+            "f1": 0.4543998291328492,
+            "fn": 0,
+            "fp": 10218,
+            "fpr": 0.8710997442455243,
+            "precision": 0.29399571616112763,
+            "recall": 1.0,
+            "reviews": 14473,
+            "sites": 15163,
+            "tn": 1512,
+            "tp": 4255
+          },
+          "delta": {
+            "falsePositiveReduction": 0.1289002557544757,
+            "falsePositivesRemoved": 1512,
+            "lostPositives": 0,
+            "precisionGain": 0.02780866580141539,
+            "recallGain": 0.0,
+            "reviewReduction": 0.0945886768845793,
+            "reviewsRemoved": 1512,
+            "siteReduction": 0.09067466266866567,
+            "sitesRemoved": 1512
+          },
+          "methods": 15985,
+          "negatives": 11730,
+          "positives": 4255
+        },
+        "191": {
+          "baseline": {
+            "f1": 0.42045454545454547,
+            "fn": 0,
+            "fp": 9384,
+            "fpr": 1.0,
+            "precision": 0.26618705035971224,
+            "recall": 1.0,
+            "reviews": 12788,
+            "sites": 13064,
+            "tn": 0,
+            "tp": 3404
+          },
+          "combined": {
+            "f1": 0.441447283102062,
+            "fn": 0,
+            "fp": 8614,
+            "fpr": 0.9179454390451833,
+            "precision": 0.28324180396072557,
+            "recall": 1.0,
+            "reviews": 12018,
+            "sites": 12294,
+            "tn": 770,
+            "tp": 3404
+          },
+          "delta": {
+            "falsePositiveReduction": 0.08205456095481671,
+            "falsePositivesRemoved": 770,
+            "lostPositives": 0,
+            "precisionGain": 0.01705475360101333,
+            "recallGain": 0.0,
+            "reviewReduction": 0.060212699405692835,
+            "reviewsRemoved": 770,
+            "siteReduction": 0.05894060012247397,
+            "sitesRemoved": 770
+          },
+          "methods": 12788,
+          "negatives": 9384,
+          "positives": 3404
+        },
+        "197": {
+          "baseline": {
+            "f1": 0.5873015873015873,
+            "fn": 0,
+            "fp": 1716,
+            "fpr": 1.0,
+            "precision": 0.4157303370786517,
+            "recall": 1.0,
+            "reviews": 2937,
+            "sites": 2937,
+            "tn": 0,
+            "tp": 1221
+          },
+          "combined": {
+            "f1": 0.69375,
+            "fn": 0,
+            "fp": 1078,
+            "fpr": 0.6282051282051282,
+            "precision": 0.5311004784688995,
+            "recall": 1.0,
+            "reviews": 2299,
+            "sites": 2299,
+            "tn": 638,
+            "tp": 1221
+          },
+          "delta": {
+            "falsePositiveReduction": 0.3717948717948718,
+            "falsePositivesRemoved": 638,
+            "lostPositives": 0,
+            "precisionGain": 0.11537014139024782,
+            "recallGain": 0.0,
+            "reviewReduction": 0.21722846441947566,
+            "reviewsRemoved": 638,
+            "siteReduction": 0.21722846441947566,
+            "sitesRemoved": 638
+          },
+          "methods": 2937,
+          "negatives": 1716,
+          "positives": 1221
+        },
+        "369": {
+          "baseline": {
+            "f1": 0.42045454545454547,
+            "fn": 0,
+            "fp": 5100,
+            "fpr": 1.0,
+            "precision": 0.26618705035971224,
+            "recall": 1.0,
+            "reviews": 6950,
+            "sites": 7100,
+            "tn": 0,
+            "tp": 1850
+          },
+          "combined": {
+            "f1": 0.4314365671641791,
+            "fn": 0,
+            "fp": 4876,
+            "fpr": 0.956078431372549,
+            "precision": 0.2750520368718406,
+            "recall": 1.0,
+            "reviews": 6726,
+            "sites": 6876,
+            "tn": 224,
+            "tp": 1850
+          },
+          "delta": {
+            "falsePositiveReduction": 0.04392156862745098,
+            "falsePositivesRemoved": 224,
+            "lostPositives": 0,
+            "precisionGain": 0.008864986512128359,
+            "recallGain": 0.0,
+            "reviewReduction": 0.03223021582733813,
+            "reviewsRemoved": 224,
+            "siteReduction": 0.031549295774647886,
+            "sitesRemoved": 224
+          },
+          "methods": 6950,
+          "negatives": 5100,
+          "positives": 1850
+        },
+        "476": {
+          "baseline": {
+            "f1": 0.4593967517401392,
+            "fn": 0,
+            "fp": 466,
+            "fpr": 0.9395161290322581,
+            "precision": 0.29819277108433734,
+            "recall": 1.0,
+            "reviews": 664,
+            "sites": 729,
+            "tn": 30,
+            "tp": 198
+          },
+          "combined": {
+            "f1": 0.5245033112582781,
+            "fn": 0,
+            "fp": 359,
+            "fpr": 0.7237903225806451,
+            "precision": 0.35547576301615796,
+            "recall": 1.0,
+            "reviews": 557,
+            "sites": 622,
+            "tn": 137,
+            "tp": 198
+          },
+          "delta": {
+            "falsePositiveReduction": 0.2296137339055794,
+            "falsePositivesRemoved": 107,
+            "lostPositives": 0,
+            "precisionGain": 0.057282991931820626,
+            "recallGain": 0.0,
+            "reviewReduction": 0.16114457831325302,
+            "reviewsRemoved": 107,
+            "siteReduction": 0.1467764060356653,
+            "sitesRemoved": 107
+          },
+          "methods": 694,
+          "negatives": 496,
+          "positives": 198
+        }
+      },
+      "byLayout": {
+        "local": {
+          "baseline": {
+            "f1": 0.37929556945753706,
+            "fn": 0,
+            "fp": 21729,
+            "fpr": 0.9986212601682063,
+            "precision": 0.23403130287648055,
+            "recall": 1.0,
+            "reviews": 28368,
+            "sites": 29765,
+            "tn": 30,
+            "tp": 6639
+          },
+          "combined": {
+            "f1": 0.44111491312580975,
+            "fn": 0,
+            "fp": 16823,
+            "fpr": 0.7731513396755365,
+            "precision": 0.2829682039041855,
+            "recall": 1.0,
+            "reviews": 23462,
+            "sites": 24859,
+            "tn": 4936,
+            "tp": 6639
+          },
+          "delta": {
+            "falsePositiveReduction": 0.2257812140457453,
+            "falsePositivesRemoved": 4906,
+            "lostPositives": 0,
+            "precisionGain": 0.04893690102770493,
+            "recallGain": 0.0,
+            "reviewReduction": 0.17294134235758601,
+            "reviewsRemoved": 4906,
+            "siteReduction": 0.16482445825634134,
+            "sitesRemoved": 4906
+          },
+          "methods": 28398,
+          "negatives": 21759,
+          "positives": 6639
+        },
+        "multiFile": {
+          "baseline": {
+            "f1": 0.5029550556650021,
+            "fn": 0,
+            "fp": 10849,
+            "fpr": 1.0,
+            "precision": 0.33596523442281795,
+            "recall": 1.0,
+            "reviews": 16338,
+            "sites": 16338,
+            "tn": 0,
+            "tp": 5489
+          },
+          "combined": {
+            "f1": 0.5089948071216617,
+            "fn": 0,
+            "fp": 10590,
+            "fpr": 0.9761268319660799,
+            "precision": 0.3413769513029417,
+            "recall": 1.0,
+            "reviews": 16079,
+            "sites": 16079,
+            "tn": 259,
+            "tp": 5489
+          },
+          "delta": {
+            "falsePositiveReduction": 0.023873168033920176,
+            "falsePositivesRemoved": 259,
+            "lostPositives": 0,
+            "precisionGain": 0.0054117168801237625,
+            "recallGain": 0.0,
+            "reviewReduction": 0.015852613538988862,
+            "reviewsRemoved": 259,
+            "siteReduction": 0.015852613538988862,
+            "sitesRemoved": 259
+          },
+          "methods": 16338,
+          "negatives": 10849,
+          "positives": 5489
+        },
+        "oneFileHelpers": {
+          "baseline": {
+            "f1": 0.4807881773399015,
+            "fn": 0,
+            "fp": 3162,
+            "fpr": 1.0,
+            "precision": 0.3164721141374838,
+            "recall": 1.0,
+            "reviews": 4626,
+            "sites": 4626,
+            "tn": 0,
+            "tp": 1464
+          },
+          "combined": {
+            "f1": 0.488,
+            "fn": 0,
+            "fp": 3072,
+            "fpr": 0.9715370018975332,
+            "precision": 0.32275132275132273,
+            "recall": 1.0,
+            "reviews": 4536,
+            "sites": 4536,
+            "tn": 90,
+            "tp": 1464
+          },
+          "delta": {
+            "falsePositiveReduction": 0.028462998102466792,
+            "falsePositivesRemoved": 90,
+            "lostPositives": 0,
+            "precisionGain": 0.00627920861383896,
+            "recallGain": 0.0,
+            "reviewReduction": 0.019455252918287938,
+            "reviewsRemoved": 90,
+            "siteReduction": 0.019455252918287938,
+            "sitesRemoved": 90
+          },
+          "methods": 4626,
+          "negatives": 3162,
+          "positives": 1464
+        }
+      },
+      "lost": [],
+      "overall": {
+        "baseline": {
+          "f1": 0.43201322229991734,
+          "fn": 0,
+          "fp": 35740,
+          "fpr": 0.99916130835896,
+          "precision": 0.27552096002594667,
+          "recall": 1.0,
+          "reviews": 49332,
+          "sites": 50729,
+          "tn": 30,
+          "tp": 13592
+        },
+        "combined": {
+          "f1": 0.4713797707607207,
+          "fn": 0,
+          "fp": 30485,
+          "fpr": 0.8522504892367906,
+          "precision": 0.30836944438142344,
+          "recall": 1.0,
+          "reviews": 44077,
+          "sites": 45474,
+          "tn": 5285,
+          "tp": 13592
+        },
+        "delta": {
+          "falsePositiveReduction": 0.1470341354224958,
+          "falsePositivesRemoved": 5255,
+          "lostPositives": 0,
+          "precisionGain": 0.03284848435547677,
+          "recallGain": 0.0,
+          "reviewReduction": 0.10652314927430472,
+          "reviewsRemoved": 5255,
+          "siteReduction": 0.10358966271757772,
+          "sitesRemoved": 5255
+        },
+        "methods": 49362,
+        "negatives": 35770,
+        "positives": 13592
+      },
+      "pointOnly": {
+        "baseline": {
+          "f1": 0.43201322229991734,
+          "fn": 0,
+          "fp": 35740,
+          "fpr": 0.99916130835896,
+          "precision": 0.27552096002594667,
+          "recall": 1.0,
+          "reviews": 49332,
+          "sites": 50729,
+          "tn": 30,
+          "tp": 13592
+        },
+        "combined": {
+          "f1": 0.47337298749324075,
+          "fn": 23,
+          "fp": 30168,
+          "fpr": 0.8433883142298015,
+          "precision": 0.3102407572535839,
+          "recall": 0.9983078281341966,
+          "reviews": 43737,
+          "sites": 44841,
+          "tn": 5602,
+          "tp": 13569
+        },
+        "delta": {
+          "falsePositiveReduction": 0.15590374930050363,
+          "falsePositivesRemoved": 5572,
+          "lostPositives": 23,
+          "precisionGain": 0.03471979722763724,
+          "recallGain": -0.0016921718658033935,
+          "reviewReduction": 0.11341522743857942,
+          "reviewsRemoved": 5595,
+          "siteReduction": 0.11606773246072266,
+          "sitesRemoved": 5888
+        },
+        "methods": 49362,
+        "negatives": 35770,
+        "positives": 13592
+      }
+    },
+    "guarded": {
+      "actions": {
+        "drop:fits-cast": 638,
+        "drop:fits-result": 1526,
+        "drop:in-bounds": 1684,
+        "drop:no-wrap": 756,
+        "drop:non-null": 24,
+        "drop:nonzero": 224,
+        "drop:positive-length": 320,
+        "keep:floating": 3124,
+        "keep:includes-zero": 618,
+        "keep:index-range": 1914,
+        "keep:length-check": 103,
+        "keep:length-range": 782,
+        "keep:multi-site": 524,
+        "keep:null": 102,
+        "keep:result-range": 1676,
+        "keep:shape": 156,
+        "keep:type": 12366,
+        "keep:unknown": 22431,
+        "keep:zero": 34
+      },
+      "byAnnotation": {
+        "marked": {
+          "baseline": {
+            "f1": 0.4519494415836287,
+            "fn": 0,
+            "fp": 24585,
+            "fpr": 0.935573483522338,
+            "precision": 0.29194746846379815,
+            "recall": 1.0,
+            "reviews": 34722,
+            "sites": 35641,
+            "tn": 1693,
+            "tp": 10137
+          },
+          "combined": {
+            "f1": 0.5012981232846228,
+            "fn": 0,
+            "fp": 20169,
+            "fpr": 0.7675241647005099,
+            "precision": 0.33448822015442486,
+            "recall": 1.0,
+            "reviews": 30306,
+            "sites": 31225,
+            "tn": 6109,
+            "tp": 10137
+          },
+          "delta": {
+            "falsePositiveReduction": 0.17962172056131787,
+            "falsePositivesRemoved": 4416,
+            "lostPositives": 0,
+            "precisionGain": 0.04254075169062671,
+            "recallGain": 0.0,
+            "reviewReduction": 0.12718161396232935,
+            "reviewsRemoved": 4416,
+            "siteReduction": 0.12390224741168879,
+            "sitesRemoved": 4416
+          },
+          "methods": 36415,
+          "negatives": 26278,
+          "positives": 10137
+        },
+        "unmarked": {
+          "baseline": {
+            "f1": 0.42129008657480793,
+            "fn": 0,
+            "fp": 9492,
+            "fpr": 1.0,
+            "precision": 0.26685718699312583,
+            "recall": 1.0,
+            "reviews": 12947,
+            "sites": 13361,
+            "tn": 0,
+            "tp": 3455
+          },
+          "combined": {
+            "f1": 0.4416464272018407,
+            "fn": 0,
+            "fp": 8736,
+            "fpr": 0.9203539823008849,
+            "precision": 0.2834057911574112,
+            "recall": 1.0,
+            "reviews": 12191,
+            "sites": 12605,
+            "tn": 756,
+            "tp": 3455
+          },
+          "delta": {
+            "falsePositiveReduction": 0.07964601769911504,
+            "falsePositivesRemoved": 756,
+            "lostPositives": 0,
+            "precisionGain": 0.016548604164285385,
+            "recallGain": 0.0,
+            "reviewReduction": 0.058391905460724494,
+            "reviewsRemoved": 756,
+            "siteReduction": 0.05658259112341891,
+            "sitesRemoved": 756
+          },
+          "methods": 12947,
+          "negatives": 9492,
+          "positives": 3455
+        }
+      },
+      "byCwe": {
+        "129": {
+          "baseline": {
+            "f1": 0.42045454545454547,
+            "fn": 0,
+            "fp": 7344,
+            "fpr": 1.0,
+            "precision": 0.26618705035971224,
+            "recall": 1.0,
+            "reviews": 10008,
+            "sites": 10224,
+            "tn": 0,
+            "tp": 2664
+          },
+          "combined": {
+            "f1": 0.49943757030371205,
+            "fn": 0,
+            "fp": 5340,
+            "fpr": 0.7271241830065359,
+            "precision": 0.3328335832083958,
+            "recall": 1.0,
+            "reviews": 8004,
+            "sites": 8220,
+            "tn": 2004,
+            "tp": 2664
+          },
+          "delta": {
+            "falsePositiveReduction": 0.272875816993464,
+            "falsePositivesRemoved": 2004,
+            "lostPositives": 0,
+            "precisionGain": 0.06664653284868355,
+            "recallGain": 0.0,
+            "reviewReduction": 0.20023980815347722,
+            "reviewsRemoved": 2004,
+            "siteReduction": 0.1960093896713615,
+            "sitesRemoved": 2004
+          },
+          "methods": 10008,
+          "negatives": 7344,
+          "positives": 2664
+        },
+        "190": {
+          "baseline": {
+            "f1": 0.42045454545454547,
+            "fn": 0,
+            "fp": 11730,
+            "fpr": 1.0,
+            "precision": 0.26618705035971224,
+            "recall": 1.0,
+            "reviews": 15985,
+            "sites": 16675,
+            "tn": 0,
+            "tp": 4255
+          },
+          "combined": {
+            "f1": 0.4543998291328492,
+            "fn": 0,
+            "fp": 10218,
+            "fpr": 0.8710997442455243,
+            "precision": 0.29399571616112763,
+            "recall": 1.0,
+            "reviews": 14473,
+            "sites": 15163,
+            "tn": 1512,
+            "tp": 4255
+          },
+          "delta": {
+            "falsePositiveReduction": 0.1289002557544757,
+            "falsePositivesRemoved": 1512,
+            "lostPositives": 0,
+            "precisionGain": 0.02780866580141539,
+            "recallGain": 0.0,
+            "reviewReduction": 0.0945886768845793,
+            "reviewsRemoved": 1512,
+            "siteReduction": 0.09067466266866567,
+            "sitesRemoved": 1512
+          },
+          "methods": 15985,
+          "negatives": 11730,
+          "positives": 4255
+        },
+        "191": {
+          "baseline": {
+            "f1": 0.42045454545454547,
+            "fn": 0,
+            "fp": 9384,
+            "fpr": 1.0,
+            "precision": 0.26618705035971224,
+            "recall": 1.0,
+            "reviews": 12788,
+            "sites": 13064,
+            "tn": 0,
+            "tp": 3404
+          },
+          "combined": {
+            "f1": 0.441447283102062,
+            "fn": 0,
+            "fp": 8614,
+            "fpr": 0.9179454390451833,
+            "precision": 0.28324180396072557,
+            "recall": 1.0,
+            "reviews": 12018,
+            "sites": 12294,
+            "tn": 770,
+            "tp": 3404
+          },
+          "delta": {
+            "falsePositiveReduction": 0.08205456095481671,
+            "falsePositivesRemoved": 770,
+            "lostPositives": 0,
+            "precisionGain": 0.01705475360101333,
+            "recallGain": 0.0,
+            "reviewReduction": 0.060212699405692835,
+            "reviewsRemoved": 770,
+            "siteReduction": 0.05894060012247397,
+            "sitesRemoved": 770
+          },
+          "methods": 12788,
+          "negatives": 9384,
+          "positives": 3404
+        },
+        "197": {
+          "baseline": {
+            "f1": 0.5873015873015873,
+            "fn": 0,
+            "fp": 1716,
+            "fpr": 1.0,
+            "precision": 0.4157303370786517,
+            "recall": 1.0,
+            "reviews": 2937,
+            "sites": 2937,
+            "tn": 0,
+            "tp": 1221
+          },
+          "combined": {
+            "f1": 0.69375,
+            "fn": 0,
+            "fp": 1078,
+            "fpr": 0.6282051282051282,
+            "precision": 0.5311004784688995,
+            "recall": 1.0,
+            "reviews": 2299,
+            "sites": 2299,
+            "tn": 638,
+            "tp": 1221
+          },
+          "delta": {
+            "falsePositiveReduction": 0.3717948717948718,
+            "falsePositivesRemoved": 638,
+            "lostPositives": 0,
+            "precisionGain": 0.11537014139024782,
+            "recallGain": 0.0,
+            "reviewReduction": 0.21722846441947566,
+            "reviewsRemoved": 638,
+            "siteReduction": 0.21722846441947566,
+            "sitesRemoved": 638
+          },
+          "methods": 2937,
+          "negatives": 1716,
+          "positives": 1221
+        },
+        "369": {
+          "baseline": {
+            "f1": 0.5038126361655774,
+            "fn": 0,
+            "fp": 3644,
+            "fpr": 0.7145098039215686,
+            "precision": 0.336730979250091,
+            "recall": 1.0,
+            "reviews": 5494,
+            "sites": 5588,
+            "tn": 1456,
+            "tp": 1850
+          },
+          "combined": {
+            "f1": 0.5196629213483146,
+            "fn": 0,
+            "fp": 3420,
+            "fpr": 0.6705882352941176,
+            "precision": 0.3510436432637571,
+            "recall": 1.0,
+            "reviews": 5270,
+            "sites": 5364,
+            "tn": 1680,
+            "tp": 1850
+          },
+          "delta": {
+            "falsePositiveReduction": 0.06147091108671789,
+            "falsePositivesRemoved": 224,
+            "lostPositives": 0,
+            "precisionGain": 0.014312664013666099,
+            "recallGain": 0.0,
+            "reviewReduction": 0.0407717510010921,
+            "reviewsRemoved": 224,
+            "siteReduction": 0.04008589835361489,
+            "sitesRemoved": 224
+          },
+          "methods": 6950,
+          "negatives": 5100,
+          "positives": 1850
+        },
+        "476": {
+          "baseline": {
+            "f1": 0.6045801526717557,
+            "fn": 0,
+            "fp": 259,
+            "fpr": 0.5221774193548387,
+            "precision": 0.43326039387308535,
+            "recall": 1.0,
+            "reviews": 457,
+            "sites": 514,
+            "tn": 237,
+            "tp": 198
+          },
+          "combined": {
+            "f1": 0.6275752773375595,
+            "fn": 0,
+            "fp": 235,
+            "fpr": 0.4737903225806452,
+            "precision": 0.45727482678983833,
+            "recall": 1.0,
+            "reviews": 433,
+            "sites": 490,
+            "tn": 261,
+            "tp": 198
+          },
+          "delta": {
+            "falsePositiveReduction": 0.09266409266409266,
+            "falsePositivesRemoved": 24,
+            "lostPositives": 0,
+            "precisionGain": 0.02401443291675298,
+            "recallGain": 0.0,
+            "reviewReduction": 0.0525164113785558,
+            "reviewsRemoved": 24,
+            "siteReduction": 0.04669260700389105,
+            "sitesRemoved": 24
+          },
+          "methods": 694,
+          "negatives": 496,
+          "positives": 198
+        }
+      },
+      "byLayout": {
+        "local": {
+          "baseline": {
+            "f1": 0.39035719535499047,
+            "fn": 0,
+            "fp": 20737,
+            "fpr": 0.9530309297302266,
+            "precision": 0.24251168907071888,
+            "recall": 1.0,
+            "reviews": 27376,
+            "sites": 28709,
+            "tn": 1022,
+            "tp": 6639
+          },
+          "combined": {
+            "f1": 0.456147583221684,
+            "fn": 0,
+            "fp": 15831,
+            "fpr": 0.7275610092375568,
+            "precision": 0.2954606141522029,
+            "recall": 1.0,
+            "reviews": 22470,
+            "sites": 23803,
+            "tn": 5928,
+            "tp": 6639
+          },
+          "delta": {
+            "falsePositiveReduction": 0.2365819549597338,
+            "falsePositivesRemoved": 4906,
+            "lostPositives": 0,
+            "precisionGain": 0.05294892508148405,
+            "recallGain": 0.0,
+            "reviewReduction": 0.17920806545879603,
+            "reviewsRemoved": 4906,
+            "siteReduction": 0.17088717823678987,
+            "sitesRemoved": 4906
+          },
+          "methods": 28398,
+          "negatives": 21759,
+          "positives": 6639
+        },
+        "multiFile": {
+          "baseline": {
+            "f1": 0.5150121974103959,
+            "fn": 0,
+            "fp": 10338,
+            "fpr": 0.9528988846898332,
+            "precision": 0.346812409174196,
+            "recall": 1.0,
+            "reviews": 15827,
+            "sites": 15827,
+            "tn": 511,
+            "tp": 5489
+          },
+          "combined": {
+            "f1": 0.5197916666666667,
+            "fn": 0,
+            "fp": 10142,
+            "fpr": 0.9348327034749746,
+            "precision": 0.35116115411681914,
+            "recall": 1.0,
+            "reviews": 15631,
+            "sites": 15631,
+            "tn": 707,
+            "tp": 5489
+          },
+          "delta": {
+            "falsePositiveReduction": 0.018959179725285356,
+            "falsePositivesRemoved": 196,
+            "lostPositives": 0,
+            "precisionGain": 0.004348744942623162,
+            "recallGain": 0.0,
+            "reviewReduction": 0.01238390092879257,
+            "reviewsRemoved": 196,
+            "siteReduction": 0.01238390092879257,
+            "sitesRemoved": 196
+          },
+          "methods": 16338,
+          "negatives": 10849,
+          "positives": 5489
+        },
+        "oneFileHelpers": {
+          "baseline": {
+            "f1": 0.49376053962900507,
+            "fn": 0,
+            "fp": 3002,
+            "fpr": 0.9493991144845034,
+            "precision": 0.3278101209135692,
+            "recall": 1.0,
+            "reviews": 4466,
+            "sites": 4466,
+            "tn": 160,
+            "tp": 1464
+          },
+          "combined": {
+            "f1": 0.49965870307167237,
+            "fn": 0,
+            "fp": 2932,
+            "fpr": 0.9272612270714737,
+            "precision": 0.3330300272975432,
+            "recall": 1.0,
+            "reviews": 4396,
+            "sites": 4396,
+            "tn": 230,
+            "tp": 1464
+          },
+          "delta": {
+            "falsePositiveReduction": 0.023317788141239172,
+            "falsePositivesRemoved": 70,
+            "lostPositives": 0,
+            "precisionGain": 0.005219906383974016,
+            "recallGain": 0.0,
+            "reviewReduction": 0.01567398119122257,
+            "reviewsRemoved": 70,
+            "siteReduction": 0.01567398119122257,
+            "sitesRemoved": 70
+          },
+          "methods": 4626,
+          "negatives": 3162,
+          "positives": 1464
+        }
+      },
+      "lost": [],
+      "overall": {
+        "baseline": {
+          "f1": 0.4437407159530533,
+          "fn": 0,
+          "fp": 34077,
+          "fpr": 0.9526698350573106,
+          "precision": 0.2851328955925234,
+          "recall": 1.0,
+          "reviews": 47669,
+          "sites": 49002,
+          "tn": 1693,
+          "tp": 13592
+        },
+        "combined": {
+          "f1": 0.4846583108987502,
+          "fn": 0,
+          "fp": 28905,
+          "fpr": 0.8080793961420184,
+          "precision": 0.3198343412476175,
+          "recall": 1.0,
+          "reviews": 42497,
+          "sites": 43830,
+          "tn": 6865,
+          "tp": 13592
+        },
+        "delta": {
+          "falsePositiveReduction": 0.15177392376089444,
+          "falsePositivesRemoved": 5172,
+          "lostPositives": 0,
+          "precisionGain": 0.03470144565509409,
+          "recallGain": 0.0,
+          "reviewReduction": 0.10849818540351172,
+          "reviewsRemoved": 5172,
+          "siteReduction": 0.10554671237908657,
+          "sitesRemoved": 5172
+        },
+        "methods": 49362,
+        "negatives": 35770,
+        "positives": 13592
+      },
+      "pointOnly": {
+        "baseline": {
+          "f1": 0.4437407159530533,
+          "fn": 0,
+          "fp": 34077,
+          "fpr": 0.9526698350573106,
+          "precision": 0.2851328955925234,
+          "recall": 1.0,
+          "reviews": 47669,
+          "sites": 49002,
+          "tn": 1693,
+          "tp": 13592
+        },
+        "combined": {
+          "f1": 0.4867890006995641,
+          "fn": 23,
+          "fp": 28588,
+          "fpr": 0.7992172211350294,
+          "precision": 0.3218682543824276,
+          "recall": 0.9983078281341966,
+          "reviews": 42157,
+          "sites": 43203,
+          "tn": 7182,
+          "tp": 13569
+        },
+        "delta": {
+          "falsePositiveReduction": 0.16107638583208617,
+          "falsePositivesRemoved": 5489,
+          "lostPositives": 23,
+          "precisionGain": 0.03673535878990419,
+          "recallGain": -0.0016921718658033935,
+          "reviewReduction": 0.11563070339214164,
+          "reviewsRemoved": 5512,
+          "siteReduction": 0.11834210848536794,
+          "sitesRemoved": 5799
+        },
+        "methods": 49362,
+        "negatives": 35770,
+        "positives": 13592
+      }
+    }
+  },
+  "revision": "de5d6f3dde0a8498592560996e8f1a708774beae",
+  "ruleSha256": "027e1b185566d23c7d3d05ea9e5aa9a96d182b6201a2ad8a1069070330eec68c"
+}
