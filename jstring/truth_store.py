@@ -13,6 +13,7 @@ from . import py_bindings
 from .guard_values import UNDEFINED, expect
 from .predicates import parts
 from .structure import FUNCTIONS
+from . import truth_closure as closure
 from .truth_scope import _contains, _name
 from .truth_values import _INHERITED, OPEN, Abrupt, Abstract, Object, truth
 
@@ -44,10 +45,26 @@ class Store:
     def __init__(self, proof, point):
         self.proof, self.py = proof, proof.lang == "python"
         self.owner = proof.unit.node
+        self.point = point
+        self.phase = closure.phase(self.owner, point, self.py)
         self.boolean = set()
+        self.prefix = []
+        if self.phase != "body":
+            self.initial, self.fixed = {}, set()
+            if self.phase == "initialize":
+                # Later parameters and the parameter under initialization
+                # are not yet bound. Body declarations are not visible.
+                prior = True
+                for name, value in closure.parameters(self.owner):
+                    key = self._key(name)
+                    expect(key not in self.initial and len(self.initial) < _MAX_ITEMS,
+                           "ambiguous parameter slot")
+                    if value == point:
+                        prior = False
+                    self.initial[key] = _Input(name) if prior else _MISSING
+            return
         self.initial, self.fixed = self._locals(self.owner)
         body = self._body(self.owner)
-        self.prefix = []
         if body == point:
             return
         for stmt in _children(body):
@@ -100,9 +117,9 @@ class Store:
         self.proof.scope._charge(owner.descendant_count)
         expect(owner.descendant_count <= 4096 and not owner.has_error, "store scope limit exceeded")
         body = self._body(owner)
-        if self.py:
+        if self.py and owner.type != "lambda":
             try:
-                model = py_bindings._Scope(owner, 4096)
+                model = closure.EnclosingPython(owner, child)
             except py_bindings._Unknown as exc:
                 raise ValueError("unsupported Python frame") from exc
             expect(not model.external and len(model.locals) <= _MAX_ITEMS,
@@ -114,15 +131,14 @@ class Store:
             return bindings, set()
         bindings, fixed = {}, set()
         if owner.type in FUNCTIONS:
-            params = owner.child_by_field_name("parameters")
-            single = owner.child_by_field_name("parameter")
-            for name in _children(params) if params else ([single] if single else []):
-                if name.type in {"required_parameter", "optional_parameter"}:
-                    name = name.child_by_field_name("pattern")
+            for name, _ in closure.parameters(owner):
                 key = self._key(name)
                 expect(key not in bindings and len(bindings) < _MAX_ITEMS,
                        "duplicate or excessive parameters")
                 bindings[key] = _Input(name)
+        if self.py:
+            self._classify(body, bindings)
+            return bindings, fixed
         # Use only a flat JS lexical frame. In particular a var hidden in an
         # unexecuted branch must never be mistaken for a captured binding.
         pending = [body]
@@ -196,69 +212,49 @@ class Store:
         return value
 
     def _capture(self, node):
-        # A sole returned function, with no calls or escaping references in
-        # the defining frame. Only scalar captures survive repeated calls.
         child, key = self.owner, self._key(node)
         if child.type in {"function_expression", "generator_function"}:
             name = child.child_by_field_name("name")
             if name and self._key(name) == key:
                 return Object("function", origin=child)
-        stmt = child
-        for _ in range(16):
-            if stmt.parent is None or stmt.parent.type in _BLOCKS:
-                break
-            stmt = stmt.parent
-        else:
-            raise ValueError("closure nesting limit exceeded")
-        body = stmt.parent
-        owner = body.parent if body else None
-        expect(owner and owner.type in FUNCTIONS and body == self._body(owner),
-               "unproven captured binding")
-        expect(owner.descendant_count <= 4096 and body.named_child_count <= _MAX_STATEMENTS,
-               "closure size limit exceeded")
-        if not hasattr(self, "outer_items"):
-            self.outer_items = tuple(_children(body))
-        items = self.outer_items
-        last = items[-1]
-        expect(last.type == "return_statement", "uncertain closure escape")
-        if stmt == last:
-            expect(_one(last) == child, "unsupported returned expression")
-        else:
-            expect(stmt == child and child.type in {"function_declaration", "function_definition"}
-                   and self._key(child.child_by_field_name("name")) == self._key(_one(last)),
-                   "unsupported returned closure")
-            params = child.child_by_field_name("parameters")
-            expect(params and all(p.type == "identifier" for p in _children(params)),
-                   "unproven closure initialization")
         if not hasattr(self, "enclosing"):
-            outer, fixed = self._locals(owner, child)
-            expect(key in outer, "unresolved outer binding")
-            self.enclosing = outer, fixed
+            self.plan = closure.plan(self, _MAX_STATEMENTS)
+            self.enclosing = self._locals(self.plan.owner, child)
         outer, fixed = self.enclosing
-        expect(key in outer, "unresolved outer binding")
-        calling = self.cells, self.constants, self.heap
-        self.cells, self.constants, self.heap = outer.copy(), fixed, {}
+        expect(key in outer and key != self.plan.binding, "unresolved outer binding")
+        calling = self.cells, self.constants
         self.outer = True
         try:
-            for item in items[:-1]:
-                if item != child:
+            self.cells, self.constants = self.closed if self.closed is not None else outer.copy(), fixed
+            if self.closed is None:
+                for item in self.plan.steps:
                     self._step(item)
-                elif key == self._key(child.child_by_field_name("name")):
-                    raise ValueError("recursive closure reference")
+                self.closed = self.cells
             result = self.read(node)
-            expect(not isinstance(result, Object), "mutable closure capture")
-            self.proof.note(node, "captured value")
+            if isinstance(result, Object) and self.phase != "create":
+                if self.plan.overwrite:
+                    expect(not self.prefix_active or node == self.receiver, "read before closure overwrite")
+                else:
+                    expect(self.plan.private_read, "mutable closure capture")
+                self.private = True
+            self.proof.note(node, "definition-time value" if self.phase == "create" else "captured value")
             return result
         finally:
-            self.cells, self.constants, self.heap = calling
+            self.cells, self.constants = calling
             self.outer = False
 
+    def check_escape(self, result):
+        expect(not self.private or not isinstance(result, Object), "possible captured object escape")
+
     def prepare(self):
+        self.closed, self.private = None, False
+        self.receiver, self.prefix_active = None, True
         self.heap, self.outer = {}, False
         self.cells, self.constants = self.initial.copy(), self.fixed
         self.statements = _MAX_STATEMENTS
         for node in self.prefix:
             self._step(node)
+        self.prefix_active = False
 
     def _step(self, node, depth=0):
         expect(self.proof.remaining > 0, "truth work limit exceeded")
@@ -340,8 +336,14 @@ class Store:
             children = _children(target)
             values = self.current(value).contents
             expect(len(children) == len(values), "unsupported destructuring arity")
-            for child, item in zip(children, values):
-                expect(child.type in _PATTERN | {"identifier"}, "unmodeled destructuring target")
+            for index, child in enumerate(children):
+                expect(child.type in _PATTERN | {"identifier", "member_expression",
+                       "subscript_expression", "subscript"} and (not init or child.type in _PATTERN | {"identifier"}),
+                       "unmodeled destructuring target")
+                # Python unpacks the whole level before the first store.
+                # An ordinary JS array iterator reads each element in turn.
+                # A preceding target may have written the next element.
+                item = values[index] if self.py else self.current(value).contents[index]
                 self._assign(child, item, init, depth+1)
         else:
             self._write(target, value)
@@ -349,7 +351,15 @@ class Store:
     def _write(self, target, value):
         expect(target.type in {"member_expression", "subscript_expression", "subscript"}
                and not target.child_by_field_name("optional_chain"), "unsupported store target")
-        base = self.proof.evaluate(target.child_by_field_name("value" if self.py else "object"))
+        receiver = target.child_by_field_name("value" if self.py else "object")
+        previous, self.receiver = self.receiver, receiver
+        try:
+            base = self.proof.evaluate(receiver)
+        finally:
+            self.receiver = previous
+        if not self.outer and hasattr(self, "plan") and self.plan.overwrite:
+            expect(not isinstance(value, Object) and value is not _DELETE, "unstable captured write")
+            self.proof.note(target, "overwritten on each invocation")
         if target.type == "member_expression":
             key = self.proof.property_name(target.child_by_field_name("property"))
         else:

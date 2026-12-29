@@ -102,7 +102,8 @@ class Lexical:
                 expect(owner.descendant_count <= 4096, "enclosing binding size limit exceeded")
                 self.outer[owner] = Bindings(owner, self.lang, max_nodes=4096)
             model = self.outer[owner]
-            expect(model.issues <= {"nested declaration omitted"}, "uncertain enclosing bindings")
+            if not model.issues <= {"nested declaration omitted"}:
+                raise NeedsStore("uncertain enclosing bindings")
             self._charge(len(model.locals_in_order()) + 1)
             for decl, kind, _, writes in model.references():
                 spelling = _name(decl)
@@ -126,6 +127,8 @@ class Lexical:
         from . import py_bindings as py
         try:
             if self.python_scope is None:
+                if self.owner.type == "lambda":
+                    raise NeedsStore("lambda body capture")
                 expect(self.owner.type in {"module", "function_definition"}, "unsupported Python scope")
                 self.python_scope = py._Scope(self.owner, 4096)
             model = self.python_scope
@@ -221,6 +224,8 @@ class Lexical:
         params = self.owner.child_by_field_name("parameters")
         if self.lang == "python" and params and _contains(params, node):
             plan = self._outside(node, normalize("NFKC", key))
+        elif params and _contains(params, node):
+            raise NeedsStore("parameter initialization environment")
         elif self.unit.bindings.unchanged_parameter(node):
             decl = self.unit.bindings.declaration(node)
             plan = Plan(_entry(decl, self.lang), decl)

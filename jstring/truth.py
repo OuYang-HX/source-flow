@@ -358,7 +358,10 @@ class _Truth:
             try:
                 if self.store is not None:
                     self.store.prepare()
-                directions.add(truth(self.evaluate(node), self.lang))
+                value = self.evaluate(node)
+                if self.store is not None:
+                    self.store.check_escape(value)
+                directions.add(truth(value, self.lang))
                 expect(len(directions) < 2, "both truth directions possible")
             except _Split as split:
                 name, tags = split.args
