@@ -175,6 +175,15 @@ def _comparison(file, node, native, counts, requirement):
     return dict(unit=desired, count=counts[desired], sameUnit=same_unit, sameCount=same_count, status=status)
 
 
+def with_requirement(fact, file, node, requirement):
+    """Attach a validated requirement to a detached, already measured site."""
+    try:
+        comparison = _comparison(file, node, fact["unit"], fact["counts"], requirement)
+        return dict(fact, comparison=comparison)
+    except Unresolved as exc:
+        return _unknown(str(exc))
+
+
 def describe(flow, file: str, node: Node, unit, *, requirement: TextRequirement | None = None) -> dict:
     """Select a text constant or the entire direct length operation.
 

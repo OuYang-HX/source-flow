@@ -369,10 +369,15 @@ class Inspector:
         elif key == "shifts":
             from .shifts import describe
         elif key == "shift_operands":
-            original = self._local_query("shifts", file, node, unit)
-            if unit.lang != "go" or original["complete"]:
+            if unit.lang != "go":
+                return self._local_query("shifts", file, node, unit)
+            original = self._special.get(("shifts", file, node))
+            if original is None:
+                from .go_integers import refined as describe
+            elif original["complete"]:
                 return original
-            from .go_integers import describe
+            else:
+                from .go_integers import describe
         elif key == "text_units":
             from .units_of_text import describe
         elif key == "quotients":
@@ -619,14 +624,13 @@ class Inspector:
 
     def measure_text(self, file: str, start: int, end: int, *, required_unit: str) -> dict:
         """Compare the native length at these exact bytes with a specified unit."""
-        from .units_of_text import TextRequirement, describe
+        from .units_of_text import TextRequirement, with_requirement
         response = self.at(file, start, end, facts="text_units")
         if response["facts"]["text_units"]["complete"]:
             node = self.evaluator.exact_node(file, start, end)
-            unit = self._unit(enclosing(node), self.evaluator.language_of(file))
             requirement = TextRequirement(file, node, required_unit)
-            response["facts"]["text_units"] = describe(self._dataflow, file, node, unit,
-                                                       requirement=requirement)
+            response["facts"]["text_units"] = with_requirement(
+                response["facts"]["text_units"], file, node, requirement)
         return response
 
     def at_position(self, file: str, line: int, column: int, *, facts=DEFAULT_FACTS, unit=False) -> dict:

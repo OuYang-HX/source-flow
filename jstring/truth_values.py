@@ -224,6 +224,11 @@ def _javascript(op, a, b):
 
 
 def _python(op, a, b):
+    if op in {"is", "is not"} and isinstance(a, Object) and isinstance(b, Object):
+        fresh = {"list", "dictionary", "set", "function"}
+        expect(a.kind in fresh and b.kind in fresh and a.origin is not None and b.origin is not None,
+               "unproven Python reference identity")
+        return (a.origin == b.origin) == (op == "is")
     if op in {"in", "not in"}:
         if type(a) is type(b) and type(a) in {bytes, str}:
             present = a in b
@@ -237,6 +242,8 @@ def _python(op, a, b):
             for x in elements:
                 expect(not isinstance(x, (Object, Abstract)) and not isinstance(a, Object),
                        "unproven membership equality")
+                expect(not (type(a) is float and math.isnan(a) and type(x) is float and math.isnan(x)),
+                       "unproven NaN identity in container")
                 if x == a:
                     present = True
                     break
@@ -271,7 +278,28 @@ def _python(op, a, b):
     return operation(op, a, b, "python")
 
 
-def combine(op, a, b, lang):
+def _set_operation(op, a, b, origin):
+    # Only builtin, non-overloaded elements. Never delegate comparisons,
+    # hashing or conversions to code selected by the input.
+    expect(all(type(v) in {int, str, bool, bytes, type(None)} for v in (*a.contents, *b.contents)),
+           "unproven set elements")
+    left, right = set(a.contents), set(b.contents)
+    if op in {"==", "!="}:
+        return (left == right) == (op == "==")
+    if op in _ORDER:
+        return _ORDER[op](left, right)
+    operation = {"&": operator.and_, "|": operator.or_, "^": operator.xor, "-": operator.sub}.get(op)
+    expect(operation, "unproven set operator")
+    values = operation(left, right)
+    expect(len(values) <= 64, "set size limit exceeded")
+    # No iteration order is observable through this domain.
+    return Object("set", bool(values), tuple(values), origin)
+
+
+def combine(op, a, b, lang, *, origin=None):
+    if (lang == "python" and isinstance(a, Object) and isinstance(b, Object)
+            and a.kind == b.kind == "set" and op not in {"is", "is not"}):
+        return _set_operation(op, a, b, origin)
     if lang == "python" and op in {"in", "not in"} and isinstance(b, Object):
         if b.kind in {"list", "tuple"} and not b.contents:
             return op == "not in"

@@ -14,6 +14,10 @@ from .guard_values import expect
 from .structure import FUNCTIONS
 
 
+class NeedsStore(ValueError):
+    """The nearest definition alone cannot establish a read's value."""
+
+
 def _contains(parent, child):
     return parent.start_byte <= child.start_byte and child.end_byte <= parent.end_byte
 
@@ -73,7 +77,6 @@ class Lexical:
         self.plans = {}
         self.outer = {}
         self.python_scope = None
-        self.effects = {}
         self.remaining = 16384
 
     def _charge(self, amount):
@@ -82,6 +85,10 @@ class Lexical:
 
     def _outside(self, point, key):
         owner = self.owner
+        if self.lang != "python" and owner.type in {"function_expression", "generator_function"}:
+            name = owner.child_by_field_name("name")
+            if name and _name(name) == key:
+                return Plan("self", name)
         for _ in range(48):
             owner = owner.parent
             if owner is None:
@@ -101,8 +108,8 @@ class Lexical:
                 spelling = _name(decl)
                 if (normalize("NFKC", spelling) if self.lang == "python" else spelling) != key:
                     continue
-                expect(kind == "parameter" and not writes and owner.type in FUNCTIONS,
-                       "uncertain captured value")
+                if kind != "parameter" or writes or owner.type not in FUNCTIONS:
+                    raise NeedsStore("uncertain captured value")
                 # No mutable sibling closures or shadowing declarations.
                 pending = [model.body]
                 self._charge(model.body.descendant_count)
@@ -139,9 +146,9 @@ class Lexical:
                            "unsupported deletion target")
                     writes.append(Write(target, None, _guards(site, node), "delete"))
                 else:
-                    expect(site.type == "assignment" and site.parent.type == "expression_statement"
-                           and target == site.child_by_field_name("left") and site.child_by_field_name("right"),
-                           "unsupported Python definition")
+                    if (site.type != "assignment" or site.parent.type != "expression_statement"
+                            or target != site.child_by_field_name("left") or not site.child_by_field_name("right")):
+                        raise NeedsStore("unsupported Python definition")
                     writes.append(Write(target, site.child_by_field_name("right"),
                                         _guards(site.parent, node), "write"))
             if initial == "missing" and model.module and not writes:
@@ -152,6 +159,8 @@ class Lexical:
 
     def _ecma(self, node, key):
         model = self.unit.bindings
+        if model.issues & {"unsupported write target", "unsupported binding pattern"}:
+            raise NeedsStore("uncertain destructuring or assignment")
         expect(not model.issues and node.type == "identifier" and _contains(model.body, node),
                "unproven ECMAScript scope")
         decl = model.declaration(node)
@@ -191,52 +200,15 @@ class Lexical:
             if assignment.end_byte > node.start_byte:
                 expect(_contains(assignment.child_by_field_name("right"), node), "unproven update order")
                 continue
+            if kind != "parameter":
+                mode = decl.parent.parent.child_by_field_name("kind")
+                expect(not mode or mode.type != "const", "assignment to immutable name")
             expect(kind == "parameter" or decl.parent.parent.type == "variable_declaration"
                    or decl.parent.end_byte <= target.start_byte, "assignment before initialization")
             writes.append(Write(target, assignment.child_by_field_name("right"),
                                 _guards(assignment.parent, node), "write"))
         writes.sort(key=lambda w: w.target.start_byte)
         return Plan(initial, decl, tuple(writes), reads == (node,))
-
-    def object_writes(self, point, plan, source):
-        """Prove the lifetime of one fresh object up to the selected read.
-
-        Accept direct property stores and deletions with fixed keys. Any
-        prior use as a value (including a copy, call or return) may escape.
-        """
-        from .object_syntax import access
-        from .truth_values import _INHERITED
-
-        if point in self.effects:
-            return self.effects[point]
-        expect(self.lang != "python" and source.type == "object" and len(plan.writes) == 1
-               and plan.declaration.parent.type == "variable_declarator",
-               "possible object alias or mutation")
-        model = self.unit.bindings
-        self._charge(len(model.locals_in_order()) + 1)
-        reads = next((r for d, _, r, _ in model.references() if d == plan.declaration), ())
-        expect(point in reads and len(reads) <= 32, "uncertain object lifetime")
-        changes = []
-        for read in reads:
-            if read.start_byte >= point.start_byte:
-                continue
-            member = read.parent
-            path = access(member, self.lang)
-            expect(read.start_byte >= source.end_byte and path and path[0] == read and path[1] is not None
-                   and path[1] not in _INHERITED, "possible object alias or effect")
-            write = member.parent
-            expect(write.parent.type == "expression_statement" and write.end_byte <= point.start_byte,
-                   "unsupported property use")
-            if write.type == "unary_expression" and write.child_by_field_name("operator").type == "delete":
-                value = None
-            else:
-                expect(write.type == "assignment_expression" and write.child_by_field_name("left") == member,
-                       "unsupported property update")
-                value = write.child_by_field_name("right")
-                expect(value, "missing property value")
-            changes.append((path[1], member, value, _guards(write.parent, point)))
-        self.effects[point] = changes
-        return changes
 
     def lookup(self, node):
         if node in self.plans:

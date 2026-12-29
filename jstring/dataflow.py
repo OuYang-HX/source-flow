@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from collections import OrderedDict, deque
 from dataclasses import replace
-from functools import partial
+from functools import cached_property, partial
 
 from .builtin_names import BuiltinNames
 from .call_values import CallValues
@@ -354,6 +354,11 @@ class DataFlow:
         self.primitive_files = {}
         self.reports = OrderedDict()
         self.report_weight = self.unit_weight = 0
+
+    @cached_property
+    def go_integer_indexes(self):
+        """Optional local declaration tables. Never transfer across snapshots."""
+        return OrderedDict()
 
     def primitive_context(self, file, lang):
         if lang not in {"go", "rust"}:

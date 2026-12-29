@@ -13,7 +13,7 @@ from .guard_values import DYNAMIC, UNDEFINED, expect
 from .predicates import parts
 from .scalar import _JS, _NUMBER
 from .structure import FUNCTIONS, position
-from .truth_scope import Lexical
+from .truth_scope import Lexical, NeedsStore
 from .truth_values import OPEN, Abrupt, Abstract, Big, Object, combine, literal, own_property, truth, unary
 
 _MAX_STEPS = 2048
@@ -43,6 +43,8 @@ class _Truth:
         self.literals = {}
         self.bound = {}
         self.scope = Lexical(unit)
+        self.store = None
+        self.states = _MAX_STATES
 
     def note(self, node, role):
         if (node, role) not in self.proof:
@@ -50,11 +52,12 @@ class _Truth:
             self.proof[node, role] = dict(file=self.file, role=role, **position(node))
 
     def evaluate(self, node, depth=0):
+        expect(self.remaining > 0, "truth work limit exceeded")
         self.remaining -= 1
-        expect(self.remaining >= 0, "truth work limit exceeded")
         expect(node and not node.has_error and not node.is_missing, "invalid expression")
         expect(depth <= _MAX_DEPTH and node.child_count <= 64, "truth expression limit exceeded")
-        return self.visit(node, depth + 1)
+        value = self.visit(node, depth + 1)
+        return self.store.current(value) if self.store is not None else value
 
     def collection(self, node, depth):
         elements = [n for n in node.named_children if not n.is_extra]
@@ -199,6 +202,11 @@ class _Truth:
         return self.bound[node]
 
     def name(self, node, depth):
+        expect(node.end_byte - node.start_byte <= 256, "unproven name")
+        if self.lang in _JS and node.text == b"arguments":
+            raise ValueError("implicit arguments binding")
+        if self.store is not None:
+            return self.store.read(node)
         plan = self.scope.lookup(node)
         for write in reversed(plan.writes):
             if not all(truth(self.evaluate(test, depth), self.lang) == positive
@@ -206,25 +214,19 @@ class _Truth:
                 continue
             self.note(write.target, write.action)
             if write.action == "delete":
+                expect(self.unit.node.type != "module", "possible builtin after module deletion")
                 raise Abrupt
             if write.action == "undefined":
                 return UNDEFINED
+            if (write.value.type in {"assignment", "assignment_expression", "expression_list"}
+                    or not plan.fresh and write.value.type in {"array", "object", "list", "dictionary", "set"}):
+                raise NeedsStore("shared allocation")
             x = self.evaluate(write.value, depth)
-            if isinstance(x, Object) and not plan.fresh:
-                changes = self.scope.object_writes(node, plan, write.value)
-                fields = dict(x.contents)
-                for field, member, value, conditions in changes:
-                    if all(truth(self.evaluate(condition, depth), self.lang) == positive
-                           for condition, positive in conditions):
-                        if value is None:
-                            self.note(member, "deleted field")
-                            fields.pop(field, None)
-                        else:
-                            self.note(member, "updated field")
-                            fields[field] = self.evaluate(value, depth)
-                return Object("object", bool(fields), tuple(fields.items()), x.origin)
+            if isinstance(x, Object) and (not plan.fresh or write.value != x.origin):
+                raise NeedsStore("possible alias or prior mutation")
             return x
         if plan.entry == "missing":
+            expect(self.unit.node.type != "module", "possible builtin in module scope")
             self.note(plan.declaration, "binding unavailable")
             raise Abrupt
         if plan.entry == "undefined":
@@ -233,6 +235,9 @@ class _Truth:
         if plan.entry == "rest":
             self.note(plan.declaration, "rest array")
             return Object("rest", origin=plan.declaration)
+        if plan.entry == "self":
+            self.note(plan.declaration, "function expression name")
+            return Object("function", origin=plan.declaration.parent)
         if plan.entry == "parameter":
             self.note(plan.declaration, "entry parameter")
             key = plan.declaration
@@ -242,8 +247,11 @@ class _Truth:
             key = node.text.decode()
             if self.lang == "python":
                 key = normalize("NFKC", key)
+        return self.input(key)
+
+    def input(self, key, tags=OPEN):
         if key not in self.env:
-            raise _Split(key)
+            raise _Split(key, tags)
         return self.env[key]
 
     def compare(self, items, depth):
@@ -322,25 +330,39 @@ class _Truth:
             if b is None or b is UNDEFINED:
                 raise Abrupt
             return own_property(b, self.property_key(a))[0]
-        return combine(op, a, b, self.lang)
+        return combine(op, a, b, self.lang, origin=node)
 
     def solve(self, node):
         self.note(node, "selected expression")
         expect(self.lang in DYNAMIC, "unsupported expression truth language")
         expect(node.descendant_count <= 512 and node.end_byte - node.start_byte <= 16384,
                "truth syntax limit exceeded")
+        try:
+            return self._join(node)
+        except NeedsStore:
+            from .truth_store import Store
+            # Re-evaluate every path with one consistent model. Keep the work
+            # already spent against the same query budget.
+            self.proof.clear()
+            self.note(node, "selected expression")
+            self.assumptions.clear()
+            self.store = Store(self, node)
+            return self._join(node)
+
+    def _join(self, node):
         pending, directions = [{}], set()
-        remaining = _MAX_STATES
         while pending:
-            remaining -= 1
-            expect(remaining >= 0, "truth state limit exceeded")
+            self.states -= 1
+            expect(self.states >= 0, "truth state limit exceeded")
             self.env = pending.pop()
             try:
+                if self.store is not None:
+                    self.store.prepare()
                 directions.add(truth(self.evaluate(node), self.lang))
                 expect(len(directions) < 2, "both truth directions possible")
             except _Split as split:
-                name, = split.args
-                pending.extend({**self.env, name: tag} for tag in OPEN)
+                name, tags = split.args
+                pending.extend({**self.env, name: tag} for tag in tags)
             except Abrupt:
                 self.note(node, "abrupt completion on a path")
                 self.conditional()

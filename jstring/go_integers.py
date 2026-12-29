@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import operator
 from posixpath import dirname, normpath
+from types import MappingProxyType
 
 from tree_sitter import Node
 
@@ -12,6 +13,7 @@ from .structure import enclosing, position
 
 
 _NATIVE = {"int", "uint", "uintptr"}
+_MAX_INDEXES = 8
 _ALIASES = {"byte": "uint8", "rune": "int32"}
 _SPECS = {"const_spec", "var_spec", "type_spec", "type_alias"}
 _GROUPS = {"type_declaration", "var_declaration", "var_spec_list", "const_declaration",
@@ -130,11 +132,33 @@ class _Integers(_Observation):
         else:
             names = _names(spec)
         for name in names:
+            self.declaration_limit -= 1
+            _require(self.declaration_limit >= 0, "Go binding count limit exceeded")
             key = _name(name)
             if key != "_":
                 self.declarations.setdefault(key, []).append(_Binding(file, name, spec, scope))
 
     def _package(self):
+        key = self.file, self.unit.node
+        indexes = getattr(self.flow, "go_integer_indexes", None)
+        if indexes is not None and key in indexes:
+            indexes.move_to_end(key)
+            self.declarations, self.imports, self.writes, self.may_alias = indexes[key]
+            return
+        self.declaration_limit = 4096
+        self._build()
+        # Cache only successful, immutable symbol tables. Proof evidence,
+        # arithmetic budgets and contextual conversions are query-local.
+        if indexes is not None:
+            indexes[key] = (
+                MappingProxyType({k: tuple(v) for k, v in self.declarations.items()}),
+                MappingProxyType({k: frozenset(v) for k, v in self.imports.items()}),
+                frozenset(self.writes), self.may_alias,
+            )
+            if len(indexes) > _MAX_INDEXES:
+                indexes.popitem(last=False)
+
+    def _build(self):
         ev = self.flow.ev
         root = ev.root_of(self.file)
         fn = self.unit.node
@@ -458,3 +482,10 @@ class _Integers(_Observation):
 def describe(flow, file: str, node: Node, unit) -> dict:
     """Describe a Go shift or simple compound shift assignment, without updating any fact."""
     return _Integers(flow, file, unit).describe(node)
+
+
+def refined(flow, file, node, unit):
+    """Preserve complete facts without caching an extra unsuccessful lookup."""
+    from .shifts import describe as basic
+    result = basic(flow, file, node, unit)
+    return result if result["complete"] else describe(flow, file, node, unit)
