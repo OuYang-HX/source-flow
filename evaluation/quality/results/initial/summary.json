@@ -1,0 +1,1958 @@
+{
+  "engineSha256": "f728ceb9516808249819917f35b3d37c6aeeda33e4f3f864159ca0f63813f7e7",
+  "evidence": {
+    "anchors.json": "54fdfb28f2ef7830f3dd0a394d6fe71d2f0695d8dbe42476f06edf37420fecbc",
+    "conversions.jsonl": "2e3847ad012618bf6ff94bc9d4e54565f712a66abe49f66aefcb8fd1db103eb7",
+    "conversions.yml": "95748f27f310a87ea8ee301c3399edcd790c93bb16b838b94fc1e2235920b782",
+    "ecma.json": "aeddf1415dd3ec647df6ef3e7c829c40c2e28865c8f268577d3b9c27184f3780",
+    "expanded.json": "c05f5d233e47301d215338a8b0229604addeb0713451dfd35a223444b2060c0d",
+    "initialization.jsonl": "b0210d0b171f2952e86d8a58d44795a1963e069452b0b63dd20232b7f09c1785",
+    "initialization.yml": "54e7dfdd420dc87041724b0728ba40c43738257400a81fa550088cb406524c08",
+    "numbers-baseline.json": "3755d15f7d8d9cd9f19a4712d8bcdf59958fa05e0d904f8018151c74a2458524",
+    "numbers-conversions.json": "2142cb1e44f1d509dd098a9040cd0f72453a987f7e24bc4392e2bed5498af14c",
+    "order-baseline.json": "18d18ff7f0d43caaf7bc790224d5423eb68ed071425d634109e4bbc3e92c2860",
+    "order-relations.json": "fdfa0f59d1f0d63f35cb1ccda652b1b5de06456de12bdcf0db4955bf94d2f7ce",
+    "pointer.json": "db2ffe6148f9fd8a6012818c5064006a1d186b9fc612ad04e04f3b9f76f07bb5",
+    "python.json": "a1d938166b19821cd1081b85d10cdcee0f42231579b270467da51375a125d896",
+    "reaching.json": "6310cf3e721c5525a9f229a147871f2eed8b4436c82d0f47c7896de6f284ceec",
+    "slice.json": "ba0048f04bf6f6f45a21ecaced7f5d3b38e6f14cb5b0a8ea777cd71120ce7370",
+    "unbound-initialization.json": "fb54df92e13c5c5d33033f41b69c0ed6a812d21130627c87b982287077dee274",
+    "unbound-reaching.json": "738ae7b53c1a60967acbdcc757cee9acdfb5f31391f5f08a41ea54bc5322289e",
+    "write-trial.json": "2a88843b335a503bed2448f1e374e3c4dea9c49d01e6b96502ae15d5d9140988"
+  },
+  "expansion": {
+    "incompleteSlices": 2,
+    "newLocations": 11,
+    "newNegativeReview": 0,
+    "newReviews": 5,
+    "newUnknown": 0,
+    "recoveredPositive": 5
+  },
+  "external": {
+    "ecma": {
+      "diagnostics": {
+        "case-only": 14,
+        "error": 0,
+        "may-reach": 0,
+        "unknown": 0,
+        "unreachable": 12,
+        "unscored": 17
+      },
+      "invalid": {
+        "error": 0,
+        "may-reach": 0,
+        "unknown": 2,
+        "unreachable": 20,
+        "unscored": 14
+      },
+      "statements": {
+        "error": 0,
+        "may-reach": 67,
+        "unknown": 11,
+        "unreachable": 30,
+        "unscored": 0
+      },
+      "valid": {
+        "error": 0,
+        "may-reach": 13,
+        "unknown": 3,
+        "unreachable": 0,
+        "unscored": 15
+      }
+    },
+    "pointer": {
+      "conflicts": 0,
+      "counts": {
+        "aliases": {
+          "alias": {
+            "alias": 11,
+            "distinct": 0,
+            "error": 0,
+            "unknown": 15,
+            "unmatched": 0
+          },
+          "distinct": {
+            "alias": 0,
+            "distinct": 7,
+            "error": 0,
+            "unknown": 41,
+            "unmatched": 0
+          }
+        },
+        "combined": {
+          "alias": {
+            "alias": 11,
+            "distinct": 0,
+            "error": 0,
+            "unknown": 15,
+            "unmatched": 0
+          },
+          "distinct": {
+            "alias": 0,
+            "distinct": 11,
+            "error": 0,
+            "unknown": 37,
+            "unmatched": 0
+          }
+        },
+        "identities": {
+          "alias": {
+            "alias": 2,
+            "distinct": 0,
+            "error": 0,
+            "unknown": 24,
+            "unmatched": 0
+          },
+          "distinct": {
+            "alias": 0,
+            "distinct": 5,
+            "error": 0,
+            "unknown": 43,
+            "unmatched": 0
+          }
+        }
+      },
+      "inapplicable": {
+        "conflict": 2,
+        "null": 3,
+        "path": 3,
+        "primitive": 3,
+        "self": 35
+      }
+    },
+    "python": {
+      "silent": {
+        "error": 0,
+        "may-reach": 23,
+        "unknown": 10,
+        "unreachable": 2,
+        "untested": 0
+      },
+      "warning": {
+        "error": 0,
+        "may-reach": 5,
+        "unknown": 2,
+        "unreachable": 5,
+        "untested": 0
+      }
+    },
+    "unbound-initialization": {
+      "E0601": {
+        "error": 0,
+        "hit": 4,
+        "miss": 0,
+        "unknown": 78,
+        "unmatched": 0
+      },
+      "E0606": {
+        "error": 0,
+        "hit": 1,
+        "miss": 0,
+        "unknown": 7,
+        "unmatched": 0
+      },
+      "silent": {
+        "error": 0,
+        "extra": 1,
+        "quiet": 3,
+        "unknown": 123,
+        "unmatched": 0
+      }
+    },
+    "unbound-reaching": {
+      "E0601": {
+        "error": 0,
+        "hit": 32,
+        "miss": 1,
+        "unknown": 34,
+        "unmatched": 15
+      },
+      "E0606": {
+        "error": 0,
+        "hit": 1,
+        "miss": 0,
+        "unknown": 4,
+        "unmatched": 3
+      },
+      "silent": {
+        "error": 0,
+        "extra": 17,
+        "quiet": 35,
+        "unknown": 69,
+        "unmatched": 6
+      }
+    }
+  },
+  "generated": {
+    "aliases": {
+      "A.java": {
+        "cases": 144,
+        "changed": 0,
+        "expectedObserved": {
+          "distinct/distinct": 35,
+          "distinct/may": 14,
+          "may/may": 70,
+          "must/must": 25
+        },
+        "falseDefinites": 0,
+        "inputSha256": "bb624e0e28ffe2f07999b503385a8bb7340b9c64910f2d50134abaf8d5025f46",
+        "oracle": {
+          "distinct": 49,
+          "may": 70,
+          "must": 25
+        }
+      },
+      "a.ets": {
+        "cases": 144,
+        "changed": 0,
+        "expectedObserved": {
+          "distinct/distinct": 35,
+          "distinct/may": 14,
+          "may/may": 70,
+          "must/must": 25
+        },
+        "falseDefinites": 0,
+        "inputSha256": "c3d1da6acf35041a83b9e11078cbb27c0d95a3f453354d1b772078cfb3312777",
+        "oracle": {
+          "distinct": 49,
+          "may": 70,
+          "must": 25
+        }
+      },
+      "a.js": {
+        "cases": 144,
+        "changed": 0,
+        "expectedObserved": {
+          "distinct/distinct": 35,
+          "distinct/may": 14,
+          "may/may": 70,
+          "must/must": 25
+        },
+        "falseDefinites": 0,
+        "inputSha256": "65a5446c0d1669809d228b30a19d2e77ae800385c6c9c04cbf77c8d0e51e1e3d",
+        "oracle": {
+          "distinct": 49,
+          "may": 70,
+          "must": 25
+        }
+      },
+      "a.py": {
+        "cases": 144,
+        "changed": 0,
+        "expectedObserved": {
+          "distinct/distinct": 35,
+          "distinct/may": 14,
+          "may/may": 70,
+          "must/must": 25
+        },
+        "falseDefinites": 0,
+        "inputSha256": "76232282ca43d1d68357441406cb5bb3eb6b2c72dbf209be72177e0c0ca258a5",
+        "oracle": {
+          "distinct": 49,
+          "may": 70,
+          "must": 25
+        }
+      },
+      "a.ts": {
+        "cases": 144,
+        "changed": 0,
+        "expectedObserved": {
+          "distinct/distinct": 35,
+          "distinct/may": 14,
+          "may/may": 70,
+          "must/must": 25
+        },
+        "falseDefinites": 0,
+        "inputSha256": "c3d1da6acf35041a83b9e11078cbb27c0d95a3f453354d1b772078cfb3312777",
+        "oracle": {
+          "distinct": 49,
+          "may": 70,
+          "must": 25
+        }
+      },
+      "a.tsx": {
+        "cases": 144,
+        "changed": 0,
+        "expectedObserved": {
+          "distinct/distinct": 35,
+          "distinct/may": 14,
+          "may/may": 70,
+          "must/must": 25
+        },
+        "falseDefinites": 0,
+        "inputSha256": "c3d1da6acf35041a83b9e11078cbb27c0d95a3f453354d1b772078cfb3312777",
+        "oracle": {
+          "distinct": 49,
+          "may": 70,
+          "must": 25
+        }
+      }
+    },
+    "dependencies": {
+      "java": {
+        "contracts": {
+          "horizontal": {
+            "adjacent": 64,
+            "skips": 32,
+            "upward": 96
+          },
+          "partial": {
+            "adjacent": 32,
+            "unknown": 128,
+            "upward": 32
+          },
+          "peers": {
+            "same": 192
+          },
+          "vertical": {
+            "adjacent": 32,
+            "upward": 32,
+            "utility": 128
+          }
+        },
+        "counts": {
+          "differentRepeats": 0,
+          "edges": 192,
+          "exactGraphs": 64,
+          "files": 192,
+          "graphs": 64,
+          "negative": 96,
+          "negative_correct": 96,
+          "positive": 96,
+          "positive_correct": 96,
+          "syntaxUnknown": 0
+        },
+        "resolved": {
+          "candidates": 192,
+          "correct": 192,
+          "extra": 0,
+          "missing": 0
+        },
+        "sha256": "0910372cd88432b9d8d13eff69e3340b48c057cd526f887976138fc4a8e45eda",
+        "syntax": {
+          "candidates": 384,
+          "correct": 192,
+          "extra": 192,
+          "missing": 0
+        }
+      },
+      "javascript": {
+        "contracts": {
+          "horizontal": {
+            "adjacent": 64,
+            "skips": 32,
+            "upward": 96
+          },
+          "partial": {
+            "adjacent": 32,
+            "unknown": 128,
+            "upward": 32
+          },
+          "peers": {
+            "same": 192
+          },
+          "vertical": {
+            "adjacent": 32,
+            "upward": 32,
+            "utility": 128
+          }
+        },
+        "counts": {
+          "differentRepeats": 0,
+          "edges": 192,
+          "exactGraphs": 64,
+          "files": 192,
+          "graphs": 64,
+          "negative": 96,
+          "negative_correct": 96,
+          "positive": 96,
+          "positive_correct": 96,
+          "syntaxUnknown": 0
+        },
+        "resolved": {
+          "candidates": 192,
+          "correct": 192,
+          "extra": 0,
+          "missing": 0
+        },
+        "sha256": "9f39ebcea22dd0f22f9030dcf2bb5d91271207a790bc77853e9d828f19ea07ce",
+        "syntax": {
+          "candidates": 384,
+          "correct": 192,
+          "extra": 192,
+          "missing": 0
+        }
+      },
+      "python": {
+        "contracts": {
+          "horizontal": {
+            "adjacent": 64,
+            "skips": 32,
+            "upward": 96
+          },
+          "partial": {
+            "adjacent": 32,
+            "unknown": 128,
+            "upward": 32
+          },
+          "peers": {
+            "same": 192
+          },
+          "vertical": {
+            "adjacent": 32,
+            "upward": 32,
+            "utility": 128
+          }
+        },
+        "counts": {
+          "differentRepeats": 0,
+          "edges": 192,
+          "exactGraphs": 64,
+          "files": 192,
+          "graphs": 64,
+          "negative": 96,
+          "negative_correct": 96,
+          "positive": 96,
+          "positive_correct": 96,
+          "syntaxUnknown": 0
+        },
+        "resolved": {
+          "candidates": 192,
+          "correct": 192,
+          "extra": 0,
+          "missing": 0
+        },
+        "sha256": "25ba96efa6e28aa88c09600c486a0204f4c4a968ed40b3a5a827c979d1636f4a",
+        "syntax": {
+          "candidates": 384,
+          "correct": 192,
+          "extra": 192,
+          "missing": 0
+        }
+      },
+      "typescript": {
+        "contracts": {
+          "horizontal": {
+            "adjacent": 64,
+            "skips": 32,
+            "upward": 96
+          },
+          "partial": {
+            "adjacent": 32,
+            "unknown": 128,
+            "upward": 32
+          },
+          "peers": {
+            "same": 192
+          },
+          "vertical": {
+            "adjacent": 32,
+            "upward": 32,
+            "utility": 128
+          }
+        },
+        "counts": {
+          "differentRepeats": 0,
+          "edges": 192,
+          "exactGraphs": 64,
+          "files": 192,
+          "graphs": 64,
+          "negative": 96,
+          "negative_correct": 96,
+          "positive": 96,
+          "positive_correct": 96,
+          "syntaxUnknown": 0
+        },
+        "resolved": {
+          "candidates": 192,
+          "correct": 192,
+          "extra": 0,
+          "missing": 0
+        },
+        "sha256": "18818e9bbaf5eb59cc15b1810eea64795c361ca709f69fc31eccf4814aa67e9b",
+        "syntax": {
+          "candidates": 384,
+          "correct": 192,
+          "extra": 192,
+          "missing": 0
+        }
+      }
+    },
+    "identities": {
+      "A.java": {
+        "cases": 144,
+        "changed": 0,
+        "expectedObserved": {
+          "distinct/distinct": 49,
+          "may/may": 70,
+          "must/must": 25
+        },
+        "falseDefinites": 0,
+        "inputSha256": "bb624e0e28ffe2f07999b503385a8bb7340b9c64910f2d50134abaf8d5025f46",
+        "oracle": {
+          "distinct": 49,
+          "may": 70,
+          "must": 25
+        }
+      },
+      "a.ets": {
+        "cases": 144,
+        "changed": 0,
+        "expectedObserved": {
+          "distinct/distinct": 49,
+          "may/may": 70,
+          "must/must": 25
+        },
+        "falseDefinites": 0,
+        "inputSha256": "c3d1da6acf35041a83b9e11078cbb27c0d95a3f453354d1b772078cfb3312777",
+        "oracle": {
+          "distinct": 49,
+          "may": 70,
+          "must": 25
+        }
+      },
+      "a.js": {
+        "cases": 144,
+        "changed": 0,
+        "expectedObserved": {
+          "distinct/distinct": 49,
+          "may/may": 70,
+          "must/must": 25
+        },
+        "falseDefinites": 0,
+        "inputSha256": "65a5446c0d1669809d228b30a19d2e77ae800385c6c9c04cbf77c8d0e51e1e3d",
+        "oracle": {
+          "distinct": 49,
+          "may": 70,
+          "must": 25
+        }
+      },
+      "a.py": {
+        "cases": 144,
+        "changed": 0,
+        "expectedObserved": {
+          "distinct/distinct": 49,
+          "may/may": 70,
+          "must/must": 25
+        },
+        "falseDefinites": 0,
+        "inputSha256": "76232282ca43d1d68357441406cb5bb3eb6b2c72dbf209be72177e0c0ca258a5",
+        "oracle": {
+          "distinct": 49,
+          "may": 70,
+          "must": 25
+        }
+      },
+      "a.ts": {
+        "cases": 144,
+        "changed": 0,
+        "expectedObserved": {
+          "distinct/distinct": 49,
+          "may/may": 70,
+          "must/must": 25
+        },
+        "falseDefinites": 0,
+        "inputSha256": "c3d1da6acf35041a83b9e11078cbb27c0d95a3f453354d1b772078cfb3312777",
+        "oracle": {
+          "distinct": 49,
+          "may": 70,
+          "must": 25
+        }
+      },
+      "a.tsx": {
+        "cases": 144,
+        "changed": 0,
+        "expectedObserved": {
+          "distinct/distinct": 49,
+          "may/may": 70,
+          "must/must": 25
+        },
+        "falseDefinites": 0,
+        "inputSha256": "c3d1da6acf35041a83b9e11078cbb27c0d95a3f453354d1b772078cfb3312777",
+        "oracle": {
+          "distinct": 49,
+          "may": 70,
+          "must": 25
+        }
+      }
+    },
+    "initialization": {
+      "cases": 72,
+      "differences": [],
+      "fixtureSha256": "194ce09240a712e84ee6ac7b66ad94455895c25f0394819607c21dc80e0f4127",
+      "observed": {
+        "assigned": 31,
+        "implicit": 8,
+        "mixed": 15,
+        "unassigned": 11,
+        "unknown": 7
+      },
+      "oracle": {
+        "assigned": 31,
+        "implicit": 8,
+        "mixed": 15,
+        "unassigned": 11,
+        "unknown": 7
+      },
+      "reaching": {
+        "clearInitialized": 29,
+        "flaggedInitialized": 14,
+        "flaggedNotInitialized": 22,
+        "outsideBinaryScope": 7
+      },
+      "schema": 1,
+      "timedFact": "initialization"
+    },
+    "numbers-baseline": {
+      "inputSha256": "f1e239bba7706bf2f67e3470ef670580e128265e7ca680fc2e7adb1dfbb304aa",
+      "mode": "baseline",
+      "oracleSha256": "e80816e5f2a6322f7679c7cfa41ffffa5eb07399b2af4a406b2d3c260114872b",
+      "predictionSha256": "717bf20a772f40c3cf120fea2848d789bec14ca37041fcb9f582ec4bbf19796d",
+      "schema": 1,
+      "scores": {
+        "c": {
+          "control": {
+            "abstained": 1,
+            "queries": 1
+          }
+        },
+        "cpp": {
+          "control": {
+            "abstained": 1,
+            "queries": 1
+          }
+        },
+        "go": {
+          "control": {
+            "abstained": 3,
+            "queries": 3
+          },
+          "copy": {
+            "expected_all": 270,
+            "expected_none": 100,
+            "queries": 370,
+            "unknown": 370
+          },
+          "expression": {
+            "expected_all": 270,
+            "expected_none": 100,
+            "queries": 370,
+            "unknown": 370
+          },
+          "grid": {
+            "expected_all": 836,
+            "expected_none": 200,
+            "expected_some": 38,
+            "queries": 1074,
+            "unknown": 1074
+          },
+          "literal": {
+            "expected_all": 270,
+            "queries": 270,
+            "unknown": 270
+          },
+          "parameter": {
+            "expected_all": 26,
+            "expected_some": 38,
+            "queries": 64,
+            "unknown": 64
+          }
+        },
+        "java": {
+          "choice": {
+            "correctOutput": 49,
+            "expected_all": 159,
+            "expected_none": 26,
+            "expected_some": 60,
+            "queries": 245,
+            "unknown": 196
+          },
+          "control": {
+            "abstained": 3,
+            "queries": 3
+          },
+          "copy": {
+            "correctOutput": 6,
+            "expected_all": 132,
+            "expected_none": 40,
+            "queries": 172,
+            "unknown": 166
+          },
+          "expression": {
+            "correctOutput": 5,
+            "expected_all": 132,
+            "expected_none": 40,
+            "queries": 172,
+            "unknown": 167
+          },
+          "grid": {
+            "correctOutput": 78,
+            "expected_all": 604,
+            "expected_none": 158,
+            "expected_some": 84,
+            "queries": 846,
+            "unknown": 768
+          },
+          "guard": {
+            "correctOutput": 12,
+            "expected_all": 36,
+            "expected_none": 12,
+            "expected_some": 12,
+            "queries": 60,
+            "unknown": 48
+          },
+          "literal": {
+            "correctOutput": 6,
+            "expected_all": 132,
+            "expected_none": 40,
+            "queries": 172,
+            "unknown": 166
+          },
+          "parameter": {
+            "expected_all": 13,
+            "expected_some": 12,
+            "queries": 25,
+            "unknown": 25
+          }
+        },
+        "rust": {
+          "control": {
+            "abstained": 3,
+            "queries": 3
+          },
+          "copy": {
+            "expected_all": 420,
+            "expected_none": 160,
+            "queries": 580,
+            "unknown": 580
+          },
+          "expression": {
+            "expected_all": 420,
+            "expected_none": 160,
+            "queries": 580,
+            "unknown": 580
+          },
+          "grid": {
+            "expected_all": 1300,
+            "expected_none": 480,
+            "expected_some": 60,
+            "queries": 1840,
+            "unknown": 1840
+          },
+          "literal": {
+            "expected_all": 420,
+            "expected_none": 160,
+            "queries": 580,
+            "unknown": 580
+          },
+          "parameter": {
+            "expected_all": 40,
+            "expected_some": 60,
+            "queries": 100,
+            "unknown": 100
+          }
+        }
+      }
+    },
+    "numbers-conversions": {
+      "inputSha256": "f1e239bba7706bf2f67e3470ef670580e128265e7ca680fc2e7adb1dfbb304aa",
+      "mode": "conversions",
+      "oracleSha256": "e80816e5f2a6322f7679c7cfa41ffffa5eb07399b2af4a406b2d3c260114872b",
+      "predictionSha256": "032586f929b5535ab623d55a1ff86cf51c1e158521cd858b61429772616d72e7",
+      "schema": 1,
+      "scores": {
+        "c": {
+          "control": {
+            "abstained": 1,
+            "queries": 1
+          }
+        },
+        "cpp": {
+          "control": {
+            "abstained": 1,
+            "queries": 1
+          }
+        },
+        "go": {
+          "control": {
+            "abstained": 3,
+            "queries": 3
+          },
+          "copy": {
+            "correctFact": 370,
+            "correctOutput": 370,
+            "expected_all": 270,
+            "expected_none": 100,
+            "queries": 370
+          },
+          "expression": {
+            "correctFact": 370,
+            "correctOutput": 370,
+            "expected_all": 270,
+            "expected_none": 100,
+            "queries": 370
+          },
+          "grid": {
+            "correctFact": 1074,
+            "correctOutput": 1074,
+            "expected_all": 836,
+            "expected_none": 200,
+            "expected_some": 38,
+            "queries": 1074
+          },
+          "literal": {
+            "correctFact": 270,
+            "correctOutput": 270,
+            "expected_all": 270,
+            "queries": 270
+          },
+          "parameter": {
+            "correctFact": 64,
+            "correctOutput": 64,
+            "expected_all": 26,
+            "expected_some": 38,
+            "queries": 64
+          }
+        },
+        "java": {
+          "choice": {
+            "correctFact": 245,
+            "correctOutput": 245,
+            "expected_all": 159,
+            "expected_none": 26,
+            "expected_some": 60,
+            "queries": 245
+          },
+          "control": {
+            "abstained": 3,
+            "queries": 3
+          },
+          "copy": {
+            "correctFact": 172,
+            "correctOutput": 172,
+            "expected_all": 132,
+            "expected_none": 40,
+            "queries": 172
+          },
+          "expression": {
+            "correctFact": 172,
+            "correctOutput": 172,
+            "expected_all": 132,
+            "expected_none": 40,
+            "queries": 172
+          },
+          "grid": {
+            "correctFact": 846,
+            "correctOutput": 846,
+            "expected_all": 604,
+            "expected_none": 158,
+            "expected_some": 84,
+            "queries": 846
+          },
+          "guard": {
+            "correctFact": 60,
+            "correctOutput": 60,
+            "expected_all": 36,
+            "expected_none": 12,
+            "expected_some": 12,
+            "queries": 60
+          },
+          "literal": {
+            "correctFact": 172,
+            "correctOutput": 172,
+            "expected_all": 132,
+            "expected_none": 40,
+            "queries": 172
+          },
+          "parameter": {
+            "correctFact": 25,
+            "correctOutput": 25,
+            "expected_all": 13,
+            "expected_some": 12,
+            "queries": 25
+          }
+        },
+        "rust": {
+          "control": {
+            "abstained": 3,
+            "queries": 3
+          },
+          "copy": {
+            "correctFact": 580,
+            "correctOutput": 580,
+            "expected_all": 420,
+            "expected_none": 160,
+            "queries": 580
+          },
+          "expression": {
+            "correctFact": 580,
+            "correctOutput": 580,
+            "expected_all": 420,
+            "expected_none": 160,
+            "queries": 580
+          },
+          "grid": {
+            "correctFact": 1840,
+            "correctOutput": 1840,
+            "expected_all": 1300,
+            "expected_none": 480,
+            "expected_some": 60,
+            "queries": 1840
+          },
+          "literal": {
+            "correctFact": 580,
+            "correctOutput": 580,
+            "expected_all": 420,
+            "expected_none": 160,
+            "queries": 580
+          },
+          "parameter": {
+            "correctFact": 100,
+            "correctOutput": 100,
+            "expected_all": 40,
+            "expected_some": 60,
+            "queries": 100
+          }
+        }
+      }
+    },
+    "order-baseline": {
+      "inputSha256": "9ca76b62eaadb1d20281955c3c418e1d82535b6cbada877f41369387ea64ebc4",
+      "mode": "baseline",
+      "oracleSha256": "050f7c4b2f3e0c90437932b0b3f0ffb3d385c62014fbda1e4dd0b7dbbe745a60",
+      "predictionSha256": "fc3884757ca7f2c57e93b2ef116a110e2abbdf733c8ec49ebacfa4889d18300f",
+      "schema": 1,
+      "scores": {
+        "all": {
+          "excluded": 24,
+          "excluded/unknown": 24,
+          "false": 260,
+          "false/unknown": 260,
+          "mixed": 762,
+          "mixed/unknown": 762,
+          "queries": 1306,
+          "true": 260,
+          "true/unknown": 260,
+          "unknown": 1306
+        },
+        "chain": {
+          "false": 164,
+          "false/unknown": 164,
+          "mixed": 536,
+          "mixed/unknown": 536,
+          "queries": 864,
+          "true": 164,
+          "true/unknown": 164,
+          "unknown": 864
+        },
+        "counterexample": {
+          "mixed": 10,
+          "mixed/unknown": 10,
+          "queries": 10,
+          "unknown": 10
+        },
+        "direct": {
+          "false": 24,
+          "false/unknown": 24,
+          "mixed": 24,
+          "mixed/unknown": 24,
+          "queries": 72,
+          "true": 24,
+          "true/unknown": 24,
+          "unknown": 72
+        },
+        "logical": {
+          "false": 12,
+          "false/unknown": 12,
+          "mixed": 48,
+          "mixed/unknown": 48,
+          "queries": 72,
+          "true": 12,
+          "true/unknown": 12,
+          "unknown": 72
+        },
+        "nested": {
+          "excluded": 24,
+          "excluded/unknown": 24,
+          "mixed": 48,
+          "mixed/unknown": 48,
+          "queries": 72,
+          "unknown": 72
+        },
+        "operand": {
+          "false": 24,
+          "false/unknown": 24,
+          "mixed": 24,
+          "mixed/unknown": 24,
+          "queries": 72,
+          "true": 24,
+          "true/unknown": 24,
+          "unknown": 72
+        },
+        "write": {
+          "false": 36,
+          "false/unknown": 36,
+          "mixed": 72,
+          "mixed/unknown": 72,
+          "queries": 144,
+          "true": 36,
+          "true/unknown": 36,
+          "unknown": 144
+        }
+      }
+    },
+    "order-relations": {
+      "inputSha256": "9ca76b62eaadb1d20281955c3c418e1d82535b6cbada877f41369387ea64ebc4",
+      "mode": "relations",
+      "oracleSha256": "050f7c4b2f3e0c90437932b0b3f0ffb3d385c62014fbda1e4dd0b7dbbe745a60",
+      "predictionSha256": "6ab1bd85e3d2c77c9f718992f925967ad34073e0b5940a0cce3d8e8d08f103ed",
+      "schema": 1,
+      "scores": {
+        "all": {
+          "correct": 544,
+          "excluded": 24,
+          "excluded/excluded": 24,
+          "false": 260,
+          "false/false": 260,
+          "mixed": 762,
+          "mixed/unknown": 762,
+          "queries": 1306,
+          "true": 260,
+          "true/true": 260,
+          "unknown": 762
+        },
+        "chain": {
+          "correct": 328,
+          "false": 164,
+          "false/false": 164,
+          "mixed": 536,
+          "mixed/unknown": 536,
+          "queries": 864,
+          "true": 164,
+          "true/true": 164,
+          "unknown": 536
+        },
+        "counterexample": {
+          "mixed": 10,
+          "mixed/unknown": 10,
+          "queries": 10,
+          "unknown": 10
+        },
+        "direct": {
+          "correct": 48,
+          "false": 24,
+          "false/false": 24,
+          "mixed": 24,
+          "mixed/unknown": 24,
+          "queries": 72,
+          "true": 24,
+          "true/true": 24,
+          "unknown": 24
+        },
+        "logical": {
+          "correct": 24,
+          "false": 12,
+          "false/false": 12,
+          "mixed": 48,
+          "mixed/unknown": 48,
+          "queries": 72,
+          "true": 12,
+          "true/true": 12,
+          "unknown": 48
+        },
+        "nested": {
+          "correct": 24,
+          "excluded": 24,
+          "excluded/excluded": 24,
+          "mixed": 48,
+          "mixed/unknown": 48,
+          "queries": 72,
+          "unknown": 48
+        },
+        "operand": {
+          "correct": 48,
+          "false": 24,
+          "false/false": 24,
+          "mixed": 24,
+          "mixed/unknown": 24,
+          "queries": 72,
+          "true": 24,
+          "true/true": 24,
+          "unknown": 24
+        },
+        "write": {
+          "correct": 72,
+          "false": 36,
+          "false/false": 36,
+          "mixed": 72,
+          "mixed/unknown": 72,
+          "queries": 144,
+          "true": 36,
+          "true/true": 36,
+          "unknown": 72
+        }
+      }
+    },
+    "reaching": {
+      "byExtension": {
+        "c": {
+          "definitions": {
+            "fn": 109,
+            "fp": 0,
+            "negative": 595,
+            "outside": 0,
+            "positive": 248,
+            "tn": 595,
+            "tp": 139
+          },
+          "direct": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 704,
+            "outside": 0,
+            "positive": 139,
+            "tn": 704,
+            "tp": 139
+          },
+          "roots": {
+            "answered": 113,
+            "exact": 62,
+            "total": 113
+          },
+          "uses": {
+            "fn": 117,
+            "fp": 0,
+            "negative": 525,
+            "outside": 0,
+            "positive": 230,
+            "tn": 525,
+            "tp": 113
+          }
+        },
+        "cpp": {
+          "definitions": {
+            "fn": 109,
+            "fp": 0,
+            "negative": 595,
+            "outside": 0,
+            "positive": 248,
+            "tn": 595,
+            "tp": 139
+          },
+          "direct": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 704,
+            "outside": 0,
+            "positive": 139,
+            "tn": 704,
+            "tp": 139
+          },
+          "roots": {
+            "answered": 113,
+            "exact": 62,
+            "total": 113
+          },
+          "uses": {
+            "fn": 117,
+            "fp": 0,
+            "negative": 525,
+            "outside": 0,
+            "positive": 230,
+            "tn": 525,
+            "tp": 113
+          }
+        },
+        "ets": {
+          "definitions": {
+            "fn": 109,
+            "fp": 0,
+            "negative": 595,
+            "outside": 0,
+            "positive": 248,
+            "tn": 595,
+            "tp": 139
+          },
+          "direct": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 704,
+            "outside": 0,
+            "positive": 139,
+            "tn": 704,
+            "tp": 139
+          },
+          "roots": {
+            "answered": 113,
+            "exact": 62,
+            "total": 113
+          },
+          "uses": {
+            "fn": 117,
+            "fp": 0,
+            "negative": 525,
+            "outside": 0,
+            "positive": 230,
+            "tn": 525,
+            "tp": 113
+          }
+        },
+        "go": {
+          "definitions": {
+            "fn": 109,
+            "fp": 0,
+            "negative": 595,
+            "outside": 0,
+            "positive": 248,
+            "tn": 595,
+            "tp": 139
+          },
+          "direct": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 704,
+            "outside": 0,
+            "positive": 139,
+            "tn": 704,
+            "tp": 139
+          },
+          "roots": {
+            "answered": 113,
+            "exact": 62,
+            "total": 113
+          },
+          "uses": {
+            "fn": 117,
+            "fp": 0,
+            "negative": 525,
+            "outside": 0,
+            "positive": 230,
+            "tn": 525,
+            "tp": 113
+          }
+        },
+        "java": {
+          "definitions": {
+            "fn": 104,
+            "fp": 0,
+            "negative": 552,
+            "outside": 0,
+            "positive": 235,
+            "tn": 552,
+            "tp": 131
+          },
+          "direct": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 656,
+            "outside": 0,
+            "positive": 131,
+            "tn": 656,
+            "tp": 131
+          },
+          "roots": {
+            "answered": 106,
+            "exact": 58,
+            "total": 106
+          },
+          "uses": {
+            "fn": 112,
+            "fp": 0,
+            "negative": 488,
+            "outside": 0,
+            "positive": 218,
+            "tn": 488,
+            "tp": 106
+          }
+        },
+        "js": {
+          "definitions": {
+            "fn": 109,
+            "fp": 0,
+            "negative": 595,
+            "outside": 0,
+            "positive": 248,
+            "tn": 595,
+            "tp": 139
+          },
+          "direct": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 704,
+            "outside": 0,
+            "positive": 139,
+            "tn": 704,
+            "tp": 139
+          },
+          "roots": {
+            "answered": 113,
+            "exact": 62,
+            "total": 113
+          },
+          "uses": {
+            "fn": 117,
+            "fp": 0,
+            "negative": 525,
+            "outside": 0,
+            "positive": 230,
+            "tn": 525,
+            "tp": 113
+          }
+        },
+        "py": {
+          "definitions": {
+            "fn": 101,
+            "fp": 0,
+            "negative": 540,
+            "outside": 0,
+            "positive": 229,
+            "tn": 540,
+            "tp": 128
+          },
+          "direct": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 641,
+            "outside": 0,
+            "positive": 128,
+            "tn": 641,
+            "tp": 128
+          },
+          "roots": {
+            "answered": 103,
+            "exact": 57,
+            "total": 103
+          },
+          "uses": {
+            "fn": 109,
+            "fp": 0,
+            "negative": 485,
+            "outside": 0,
+            "positive": 212,
+            "tn": 485,
+            "tp": 103
+          }
+        },
+        "rs": {
+          "definitions": {
+            "fn": 106,
+            "fp": 0,
+            "negative": 583,
+            "outside": 0,
+            "positive": 242,
+            "tn": 583,
+            "tp": 136
+          },
+          "direct": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 689,
+            "outside": 0,
+            "positive": 136,
+            "tn": 689,
+            "tp": 136
+          },
+          "roots": {
+            "answered": 110,
+            "exact": 61,
+            "total": 110
+          },
+          "uses": {
+            "fn": 114,
+            "fp": 0,
+            "negative": 522,
+            "outside": 0,
+            "positive": 224,
+            "tn": 522,
+            "tp": 110
+          }
+        },
+        "ts": {
+          "definitions": {
+            "fn": 109,
+            "fp": 0,
+            "negative": 595,
+            "outside": 0,
+            "positive": 248,
+            "tn": 595,
+            "tp": 139
+          },
+          "direct": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 704,
+            "outside": 0,
+            "positive": 139,
+            "tn": 704,
+            "tp": 139
+          },
+          "roots": {
+            "answered": 113,
+            "exact": 62,
+            "total": 113
+          },
+          "uses": {
+            "fn": 117,
+            "fp": 0,
+            "negative": 525,
+            "outside": 0,
+            "positive": 230,
+            "tn": 525,
+            "tp": 113
+          }
+        },
+        "tsx": {
+          "definitions": {
+            "fn": 109,
+            "fp": 0,
+            "negative": 595,
+            "outside": 0,
+            "positive": 248,
+            "tn": 595,
+            "tp": 139
+          },
+          "direct": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 704,
+            "outside": 0,
+            "positive": 139,
+            "tn": 704,
+            "tp": 139
+          },
+          "roots": {
+            "answered": 113,
+            "exact": 62,
+            "total": 113
+          },
+          "uses": {
+            "fn": 117,
+            "fp": 0,
+            "negative": 525,
+            "outside": 0,
+            "positive": 230,
+            "tn": 525,
+            "tp": 113
+          }
+        }
+      },
+      "overall": {
+        "definitions": {
+          "fn": 1074,
+          "fp": 0,
+          "negative": 5840,
+          "outside": 0,
+          "positive": 2442,
+          "tn": 5840,
+          "tp": 1368
+        },
+        "direct": {
+          "fn": 0,
+          "fp": 0,
+          "negative": 6914,
+          "outside": 0,
+          "positive": 1368,
+          "tn": 6914,
+          "tp": 1368
+        },
+        "roots": {
+          "answered": 1110,
+          "exact": 610,
+          "total": 1110
+        },
+        "uses": {
+          "fn": 1154,
+          "fp": 0,
+          "negative": 5170,
+          "outside": 0,
+          "positive": 2264,
+          "tn": 5170,
+          "tp": 1110
+        }
+      },
+      "programs": 196,
+      "sha256": "25ab9b4aa6b1031e19587889b1849e02fbaaa1b229c6f1a4777de22c8c4611d1"
+    },
+    "reads": {
+      "cases": 324,
+      "differences": [],
+      "observed": {
+        "may": 197,
+        "must": 21,
+        "never": 106
+      },
+      "oracle": {
+        "may": 197,
+        "must": 21,
+        "never": 106
+      },
+      "possibleReads": 218,
+      "schema": 1,
+      "sourceSha256": "60a9cce4463e6972b27e8ba17f17f57012e64cf74522ca4fbcd707c08cbd0e1f"
+    },
+    "slice": {
+      "byExtension": {
+        "c": {
+          "definitions": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 595,
+            "outside": 0,
+            "positive": 248,
+            "tn": 595,
+            "tp": 248
+          },
+          "roots": {
+            "answered": 113,
+            "exact": 113,
+            "total": 113
+          },
+          "uses": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 525,
+            "outside": 0,
+            "positive": 230,
+            "tn": 525,
+            "tp": 230
+          }
+        },
+        "cpp": {
+          "definitions": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 595,
+            "outside": 0,
+            "positive": 248,
+            "tn": 595,
+            "tp": 248
+          },
+          "roots": {
+            "answered": 113,
+            "exact": 113,
+            "total": 113
+          },
+          "uses": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 525,
+            "outside": 0,
+            "positive": 230,
+            "tn": 525,
+            "tp": 230
+          }
+        },
+        "ets": {
+          "definitions": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 595,
+            "outside": 0,
+            "positive": 248,
+            "tn": 595,
+            "tp": 248
+          },
+          "roots": {
+            "answered": 113,
+            "exact": 113,
+            "total": 113
+          },
+          "uses": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 525,
+            "outside": 0,
+            "positive": 230,
+            "tn": 525,
+            "tp": 230
+          }
+        },
+        "go": {
+          "definitions": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 595,
+            "outside": 0,
+            "positive": 248,
+            "tn": 595,
+            "tp": 248
+          },
+          "roots": {
+            "answered": 113,
+            "exact": 113,
+            "total": 113
+          },
+          "uses": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 525,
+            "outside": 0,
+            "positive": 230,
+            "tn": 525,
+            "tp": 230
+          }
+        },
+        "java": {
+          "definitions": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 552,
+            "outside": 0,
+            "positive": 235,
+            "tn": 552,
+            "tp": 235
+          },
+          "roots": {
+            "answered": 106,
+            "exact": 106,
+            "total": 106
+          },
+          "uses": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 488,
+            "outside": 0,
+            "positive": 218,
+            "tn": 488,
+            "tp": 218
+          }
+        },
+        "js": {
+          "definitions": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 595,
+            "outside": 0,
+            "positive": 248,
+            "tn": 595,
+            "tp": 248
+          },
+          "roots": {
+            "answered": 113,
+            "exact": 113,
+            "total": 113
+          },
+          "uses": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 525,
+            "outside": 0,
+            "positive": 230,
+            "tn": 525,
+            "tp": 230
+          }
+        },
+        "py": {
+          "definitions": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 540,
+            "outside": 0,
+            "positive": 229,
+            "tn": 540,
+            "tp": 229
+          },
+          "roots": {
+            "answered": 103,
+            "exact": 103,
+            "total": 103
+          },
+          "uses": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 485,
+            "outside": 0,
+            "positive": 212,
+            "tn": 485,
+            "tp": 212
+          }
+        },
+        "rs": {
+          "definitions": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 583,
+            "outside": 0,
+            "positive": 242,
+            "tn": 583,
+            "tp": 242
+          },
+          "roots": {
+            "answered": 110,
+            "exact": 110,
+            "total": 110
+          },
+          "uses": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 522,
+            "outside": 0,
+            "positive": 224,
+            "tn": 522,
+            "tp": 224
+          }
+        },
+        "ts": {
+          "definitions": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 595,
+            "outside": 0,
+            "positive": 248,
+            "tn": 595,
+            "tp": 248
+          },
+          "roots": {
+            "answered": 113,
+            "exact": 113,
+            "total": 113
+          },
+          "uses": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 525,
+            "outside": 0,
+            "positive": 230,
+            "tn": 525,
+            "tp": 230
+          }
+        },
+        "tsx": {
+          "definitions": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 595,
+            "outside": 0,
+            "positive": 248,
+            "tn": 595,
+            "tp": 248
+          },
+          "roots": {
+            "answered": 113,
+            "exact": 113,
+            "total": 113
+          },
+          "uses": {
+            "fn": 0,
+            "fp": 0,
+            "negative": 525,
+            "outside": 0,
+            "positive": 230,
+            "tn": 525,
+            "tp": 230
+          }
+        }
+      },
+      "overall": {
+        "definitions": {
+          "fn": 0,
+          "fp": 0,
+          "negative": 5840,
+          "outside": 0,
+          "positive": 2442,
+          "tn": 5840,
+          "tp": 2442
+        },
+        "roots": {
+          "answered": 1110,
+          "exact": 1110,
+          "total": 1110
+        },
+        "uses": {
+          "fn": 0,
+          "fp": 0,
+          "negative": 5170,
+          "outside": 0,
+          "positive": 2264,
+          "tn": 5170,
+          "tp": 2264
+        }
+      },
+      "programs": 196,
+      "sha256": "25ab9b4aa6b1031e19587889b1849e02fbaaa1b229c6f1a4777de22c8c4611d1"
+    }
+  },
+  "rejectedPolicy": {
+    "fewerNegativeReviews": 0,
+    "fewerReviews": 4,
+    "lostPositives": 4
+  },
+  "schema": 1,
+  "selectors": {
+    "conversions": {
+      "c": {
+        "boundary": 1,
+        "boundaryHit": 1,
+        "boundaryRemoved": 0,
+        "otherUnscored": 0,
+        "syntaxHit": 1,
+        "total": 1,
+        "unknown": 1
+      },
+      "cpp": {
+        "boundary": 1,
+        "boundaryHit": 1,
+        "boundaryRemoved": 0,
+        "otherUnscored": 0,
+        "syntaxHit": 1,
+        "total": 1,
+        "unknown": 1
+      },
+      "go": {
+        "addedMiss": 0,
+        "boundary": 3,
+        "boundaryHit": 3,
+        "boundaryRemoved": 0,
+        "negative": 836,
+        "negativeReview": 0,
+        "otherUnscored": 270,
+        "positive": 238,
+        "positiveReview": 238,
+        "syntaxHit": 1077,
+        "syntaxMiss": 0,
+        "syntaxNegativeReview": 836,
+        "total": 1077,
+        "unknown": 3
+      },
+      "java": {
+        "addedMiss": 0,
+        "boundary": 3,
+        "boundaryHit": 2,
+        "boundaryRemoved": 0,
+        "negative": 604,
+        "negativeReview": 0,
+        "otherUnscored": 172,
+        "positive": 242,
+        "positiveReview": 242,
+        "syntaxHit": 848,
+        "syntaxMiss": 0,
+        "syntaxNegativeReview": 604,
+        "total": 849,
+        "unknown": 2
+      },
+      "rs": {
+        "addedMiss": 0,
+        "boundary": 3,
+        "boundaryHit": 3,
+        "boundaryRemoved": 0,
+        "negative": 1300,
+        "negativeReview": 0,
+        "otherUnscored": 0,
+        "positive": 540,
+        "positiveReview": 540,
+        "syntaxHit": 1843,
+        "syntaxMiss": 0,
+        "syntaxNegativeReview": 1300,
+        "total": 1843,
+        "unknown": 3
+      }
+    },
+    "initialization": {
+      "c": {
+        "addedMiss": 0,
+        "boundary": 1,
+        "boundaryHit": 1,
+        "boundaryRemoved": 0,
+        "negative": 4,
+        "negativeReview": 0,
+        "otherUnscored": 1,
+        "positive": 4,
+        "positiveReview": 3,
+        "syntaxHit": 8,
+        "syntaxMiss": 1,
+        "syntaxNegativeReview": 4,
+        "total": 9,
+        "unknown": 1
+      },
+      "cpp": {
+        "addedMiss": 0,
+        "boundary": 2,
+        "boundaryHit": 2,
+        "boundaryRemoved": 0,
+        "negative": 4,
+        "negativeReview": 0,
+        "otherUnscored": 1,
+        "positive": 4,
+        "positiveReview": 3,
+        "syntaxHit": 9,
+        "syntaxMiss": 1,
+        "syntaxNegativeReview": 4,
+        "total": 10,
+        "unknown": 2
+      },
+      "go": {
+        "negative": 9,
+        "negativeReview": 0,
+        "otherUnscored": 1,
+        "syntaxHit": 8,
+        "syntaxNegativeReview": 8,
+        "total": 9,
+        "unknown": 0
+      },
+      "java": {
+        "addedMiss": 0,
+        "boundary": 1,
+        "boundaryHit": 1,
+        "boundaryRemoved": 0,
+        "negative": 4,
+        "negativeReview": 0,
+        "otherUnscored": 1,
+        "positive": 4,
+        "positiveReview": 3,
+        "syntaxHit": 8,
+        "syntaxMiss": 1,
+        "syntaxNegativeReview": 4,
+        "total": 9,
+        "unknown": 1
+      },
+      "js": {
+        "addedMiss": 0,
+        "boundary": 1,
+        "boundaryHit": 1,
+        "boundaryRemoved": 0,
+        "negative": 14,
+        "negativeReview": 0,
+        "otherUnscored": 3,
+        "positive": 1,
+        "positiveReview": 1,
+        "syntaxHit": 14,
+        "syntaxMiss": 0,
+        "syntaxNegativeReview": 12,
+        "total": 16,
+        "unknown": 1
+      },
+      "py": {
+        "addedMiss": 0,
+        "boundary": 1,
+        "boundaryHit": 1,
+        "boundaryRemoved": 0,
+        "negative": 4,
+        "negativeReview": 0,
+        "otherUnscored": 1,
+        "positive": 5,
+        "positiveReview": 4,
+        "syntaxHit": 9,
+        "syntaxMiss": 1,
+        "syntaxNegativeReview": 4,
+        "total": 10,
+        "unknown": 1
+      },
+      "rs": {
+        "addedMiss": 0,
+        "boundary": 1,
+        "boundaryHit": 0,
+        "boundaryRemoved": 0,
+        "negative": 4,
+        "negativeReview": 0,
+        "otherUnscored": 1,
+        "positive": 4,
+        "positiveReview": 3,
+        "syntaxHit": 7,
+        "syntaxMiss": 1,
+        "syntaxNegativeReview": 4,
+        "total": 9,
+        "unknown": 0
+      }
+    }
+  }
+}

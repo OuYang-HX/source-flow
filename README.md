@@ -1,4 +1,4 @@
-# source-flow 0.12.0
+# source-flow 0.13.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -30,10 +30,19 @@
 | `reachability` | 条件收窄后还可能走到选中的语句块吗？ | [块级可达性](evaluation/dataflow.md#条件收窄后的可达性)、被排除的分支、求值记录及其来源。SQL 无过程式控制流图 |
 | `dominance` | 哪些分支控制这一行？清理代码如何影响退出？ | 支配、后支配、控制依赖、多路分支与结构化异常处理 |
 | `types` | 能从源码确认哪些类型？ | 声明和有限表达式类型、Java 精确重载与部分封闭实例调用 |
+| `slice` | 这次读取沿局部定义回溯，会遇到哪些上游读取和形参？ | 函数内传递的定义和使用边，含合流与回边 |
+| `initialization` | 读到的值已经初始化吗？ | 语言初值、局部赋值、未赋值与混合路径 |
+| `obligations` | 这次写入后，在覆盖或离开前能确定会读吗？ | 语句图上所有路径、部分路径、没有路径与不确定 |
+| `relations` | 前面的条件能证明两个整数之间的次序吗？ | Java 局部整数的差分约束，分开报告条件值和不可达 |
+| `conversions` | 显式整数转换会改变哪些可能的值？ | Java、Go、Rust 已知位宽的整数，含有符号和无符号转换 |
+| `identities` | 分支合并后，两个局部引用还指向同一对象吗？ | 追踪各分支中的局部引用关系，独立于原来的对象写入分析 |
+| `dependencies` | 哪些文件通过直接调用形成环？ | 已解析调用图的强连通分量，可另外提供显式分层契约 |
 
 支持 Java、JavaScript、TypeScript、TSX、ArkTS、Python、Go、C、C++、Rust 和 SQLite 风格的 SQL。各语言的支持深度不同，SQL 主要支持查询结构、表达式及闭合单行投影。分析不完整时给出 `complete: false` 和原因。工具不判定输入是否外部可控，也不作安全结论。
 
 扩展分析均按需启用。`inspect` 默认仍返回前六项，`review --units` 默认仍比较前五项。已有 ast-grep 批次可以按规则加 `--facts aliases` 或 `--facts interproc`。参见[跨过程与对象分析指南](evaluation/interproc.md)中的语言范围、性能对照及输出示例。
+
+`--facts all` 保留 0.12 的 16 项常用事实。`--facts full` 才会同时请求专项分析。建议只选需要的事实，例如 `--facts slice,initialization`。选中的任一事实缺乏证据，记录都会保留复核。见[专项分析的实验和反例](evaluation/quality/README.md)。
 
 ## 一分钟试用
 
@@ -349,6 +358,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [NIST Juliet Java 1.3](evaluation/cwe/catalog.md#固定规则下的引擎对照) 的 112 类、28,881 例均参与运行。对其中 6 类，带条件的 ast-grep 基线送审 47,669 个场景，接入 Source Flow 和保守策略后送审 42,385 个。入队反例从 34,077 个减至 28,793 个，减少 15.51%。固定全部规则，只比较是否读取同类常量字段时，少送审 124 个反例，另有 12 个回到队列，净减少 112 个。13,592 个原本命中的正例场景都保留，命中官方标注行的仍有 4,740 个。单独的模拟 PR 实验减少 56.84% 的方法复核，所有编辑目标均保留。结果限于合成样例。
 
 [语言矩阵](evaluation/cwe/results/catalog/matrix.csv) · [逐类结果](evaluation/cwe/results/catalog/java-coverage.csv) · [按方法比较](evaluation/cwe/results/catalog/primitive-fields.csv) · [模拟 PR](evaluation/cwe/results/pr.csv) · [历史基线](evaluation/cwe/full.md)
+
+[0.13 的独立实验](evaluation/quality/README.md)新增 7 个有局部事实正反例的编号，合计 92 个有练习，另 865 个尚无相应练习。新的 27 个语言组合没有加入原始规则矩阵或 6 类 Java 成绩。写入后读取实验会额外漏掉 4 个正例，因而未启用该过滤策略。
 
 最新的函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

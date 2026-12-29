@@ -54,9 +54,10 @@ class _Site:
         else:
             data = dict(self.facts)
             if not include_values:
-                for key in ("value", "interproc", "state", "constraints"):
+                for key in ("value", "interproc", "state", "constraints", "relations", "conversions"):
                     if key in data:
-                        data[key] = {k: v for k, v in data[key].items() if k not in {"value", "interval"}}
+                        data[key] = {k: v for k, v in data[key].items()
+                                     if k not in {"value", "interval", "input", "output"}}
             result = {"facts": data}
         return dict(result, language=self.language, line=self.line,
                     byteOffset={"start": start, "end": end}, scope=list(self.names),

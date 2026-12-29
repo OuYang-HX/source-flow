@@ -2,5 +2,6 @@
 # Captures in the stored ast-grep records use UTF-8 byte offsets.
 examples/** text eol=lf
 evaluation/paired/** text eol=lf
+evaluation/quality/results/** text eol=lf
 *.dylib binary
 *.whl binary

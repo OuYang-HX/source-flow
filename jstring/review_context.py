@@ -43,11 +43,45 @@ def _fact_summary(side: dict) -> dict:
                 if field in fact:
                     info[field] = fact[field]
         if name == "reachability":
-            for field in ("scope", "mayReach", "expressionObserved"):
+            for field in ("scope", "basis", "mayReach", "expressionObserved"):
                 if field in fact:
                     info[field] = fact[field]
             for field in ("reachedBlocks", "excludedBlocks"):
                 info[field] = len(fact.get(field, []))
+        if name == "obligations":
+            if "status" in fact:
+                info["status"] = fact["status"]
+            items = fact.get("definitions", ())
+            info["definitions"] = len(items)
+            info["reads"] = {key: sum(d["status"] == key for d in items)
+                             for key in ("must", "may", "never", "unknown")}
+        if name == "dependencies":
+            if fact.get("component") is not None:
+                info["componentSize"] = len(fact["component"])
+            for field in ("cyclic", "subgraphComplete", "outgoingCount", "unresolvedCount",
+                          "groupUnresolvedCount"):
+                if field in fact:
+                    info[field] = fact[field]
+        if name == "relations":
+            if "mayReach" in fact:
+                info["mayReach"] = fact["mayReach"]
+            info["proofSteps"] = len(fact.get("evidence", ()))
+        if name == "conversions" and "preservation" in fact:
+            info["preservation"] = fact["preservation"]
+        if name == "identities":
+            pairs = fact.get("pairs", ())
+            info["identities"] = {key: sum(p["relation"] == key for p in pairs)
+                                  for key in ("must", "may", "distinct", "unknown")}
+        if name == "slice" and fact["complete"]:
+            info.update(links=fact["links"], parameters=len(fact["parameterDefinitions"]),
+                        reads=len(fact["uses"]), possiblyUnassigned=len(fact["unassignedUses"]),
+                        definitions=len(fact["definitions"]))
+            info["definitionLines"] = sorted({d["line"] for d in fact["definitions"]})[:8]
+        if name == "initialization":
+            uses = fact.get("uses", ())
+            info["uses"] = len(uses)
+            info["initialization"] = {key: sum(u["status"] == key for u in uses)
+                                      for key in ("assigned", "implicit", "unassigned", "mixed", "unknown")}
         if name in {"state", "constraints", "types", "value", "reachability"} and fact.get("evidence"):
             # Deduplicate positions and retain a short, source-free explanation.
             sites = list(dict.fromkeys((s["file"], s["line"], s["role"])

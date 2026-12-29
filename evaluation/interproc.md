@@ -44,7 +44,7 @@ uv run --no-sync python -m jstring inspect examples/interproc/Panel.java \
 
 ## 接入增量检视
 
-`review --units` 默认使用 `syntax,symbols,control,flow,calls`。`inspect` 默认还会计算 `value`。`--facts all` 显式请求九项。原有的字符串接口不受影响。
+`review --units` 默认使用 `syntax,symbols,control,flow,calls`。`inspect` 默认还会计算 `value`。`--facts all` 在 0.8 中显式请求九项，从 0.12 起请求 16 项常用事实。0.13 起可按名请求[专项查询](quality/README.md)，或传入 `--facts full`。原有的字符串接口不受影响。
 
 两个提交都包含示例文件时，可以直接在本地 Git 对象上检视。用实际 PR 的基线和目标提交替换环境变量。若检视对象在两个版本中没有变化，精简输出的 `items` 为空。
 

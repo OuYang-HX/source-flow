@@ -435,7 +435,7 @@ class DataFlow:
             return _render(key, UNKNOWN, [str(exc)])
         if key == "reachability":
             from .reachability import describe
-            return describe(analysis, node)
+            return describe(analysis, node, self.resolver)
         value, reasons = analysis.query(node)
         if (unit.lang in {"c", "cpp", "rust"} and (reasons or not value.values)
                 and self.primitive_context(file, unit.lang)):

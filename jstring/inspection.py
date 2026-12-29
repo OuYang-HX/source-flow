@@ -14,20 +14,29 @@ from .structure import FUNCTIONS, CallIndex, enclosing, position, syntax
 
 STRUCTURAL = ("syntax", "symbols", "control", "flow", "calls")
 DEFAULT_FACTS = (*STRUCTURAL, "value")
-EXTENDED = ("interproc", "parameters", "aliases", "ir", "reaching", "dominance", "types",
-            "state", "constraints", "reachability")
-FACTS = (*DEFAULT_FACTS, *EXTENDED)
-FACTS_HELP = "all or comma-separated " + ",".join(FACTS)
+# Keep the published 'all' review bundle stable. A query for a cast or for
+# architecture has no meaningful result at many ordinary expressions. Any
+# incomplete requested fact intentionally retains the whole item for review.
+STANDARD = (*DEFAULT_FACTS, "interproc", "parameters", "aliases", "ir", "reaching",
+            "dominance", "types", "state", "constraints", "reachability")
+SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "conversions",
+               "identities", "slice")
+FACTS = (*STANDARD, *SPECIALIZED)
+EXTENDED = FACTS[len(DEFAULT_FACTS):]
+FACTS_HELP = ("all (standard bundle), full (also specialized), or comma-separated "
+              + ",".join(FACTS))
 
 
 def select_facts(facts: str | Iterable[str]) -> tuple[str, ...]:
     if facts == "all":
+        return STANDARD
+    if facts == "full":
         return FACTS
     if isinstance(facts, str):
         facts = facts.split(",")
     names = tuple(dict.fromkeys(facts))
     if not names or any(name not in FACTS for name in names):
-        raise ValueError("choose all or comma-separated facts from " + ", ".join(FACTS))
+        raise ValueError("choose all or comma-separated facts from " + ", ".join(FACTS) + ", or use full")
     return names
 
 
@@ -107,6 +116,31 @@ class _Unit:
     def reaching(self):
         from .reaching import Reaching
         return Reaching(self.ir)
+
+    @cached_property
+    def data_slice(self):
+        from .slice import Slice
+        return Slice(self)
+
+    @cached_property
+    def read_obligations(self):
+        from .read_obligations import ReadObligations
+        return ReadObligations(self.reaching)
+
+    @cached_property
+    def relations(self):
+        from .relations import Relations
+        return Relations(self)
+
+    @cached_property
+    def initialization(self):
+        from .initialization import Initialization
+        return Initialization(self)
+
+    @cached_property
+    def identities(self):
+        from .identities import Identities
+        return Identities(self)
 
     def flow(self):
         if self._flow is None:
@@ -206,6 +240,7 @@ class Inspector:
         self._calls = {}
         self._scopes = ScopeIndex()
         self._resolver = self._call_values = self._roles = self._aliases = self._dataflow = None
+        self._dependencies = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
         return Inspector(self.evaluator.updated(sources, languages=languages))
@@ -274,6 +309,16 @@ class Inspector:
             return unit.ir.describe(node)
         if key == "reaching":
             return unit.reaching.describe(node)
+        if key == "slice":
+            return unit.data_slice.describe(node)
+        if key == "obligations":
+            return unit.read_obligations.describe(node)
+        if key == "relations":
+            return unit.relations.describe(node)
+        if key == "initialization":
+            return unit.initialization.describe(node)
+        if key == "identities":
+            return unit.identities.describe(node)
         if key == "dominance":
             from .control_plus import describe
             return describe(unit, node)
@@ -282,11 +327,19 @@ class Inspector:
             self._resolver = TypedCalls(self.evaluator, unit_for=self._unit)
         if key == "types":
             return self._resolver.types.describe(file, node)
-        if key in {"state", "constraints", "reachability"}:
+        if key == "dependencies":
+            if self._dependencies is None:
+                from .dependencies import Dependencies
+                self._dependencies = Dependencies(self.evaluator, self._resolver)
+            return self._dependencies.describe(file, node)
+        if key in {"state", "constraints", "reachability", "conversions"}:
             if self._dataflow is None:
                 from .dataflow import DataFlow
                 self._dataflow = DataFlow(self.evaluator, self._resolver, self._unit, calls=self._call_values)
                 self._call_values = self._dataflow.calls
+            if key == "conversions":
+                from .conversions import describe
+                return describe(self._dataflow, file, node, unit)
             return self._dataflow.describe(key, file, node, unit)
         if key == "interproc":
             if self._call_values is None:

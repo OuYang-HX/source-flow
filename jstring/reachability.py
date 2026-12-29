@@ -9,14 +9,15 @@ def unknown(reasons):
                 mayReach=None, selectedBlocks=[], reachedBlocks=[], excludedBlocks=[], evidence=[])
 
 
-def describe(analysis, node):
+def describe(analysis, node, resolver=None):
     """Only inspect a completed predecessor closure. Empty block records count.
 
     Block reachability says nothing about evaluation of a short-circuit operand
     or whether any concrete caller actually takes the path.
     """
     if analysis.reasons:
-        return unknown(analysis.reasons)
+        from .completion import exclude
+        return exclude(analysis, node, resolver) or unknown(analysis.reasons)
     ir = analysis.ir
     whole = node == ir.node
     selected = list(range(2, len(ir.code))) if whole else sorted(set(ir.selected(node)))
@@ -66,6 +67,10 @@ def describe(analysis, node):
                   scope="unit" if whole else "block", selectedBlocks=selected,
                   reachedBlocks=reached, excludedBlocks=excluded, evidence=evidence)
     if not whole:
+        if reached and analysis.opaque and resolver is not None:
+            from .completion import exclude
+            if proof := exclude(analysis, node, resolver):
+                return proof
         result["mayReach"] = bool(reached)
         result["expressionObserved"] = any(node in analysis.observed[i] for i in reached)
     return result

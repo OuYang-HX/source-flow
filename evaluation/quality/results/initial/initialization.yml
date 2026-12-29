@@ -1,0 +1,69 @@
+id: initialization-c
+language: C
+severity: info
+message: Classroom observation
+rule:
+  kind: identifier
+  inside:
+    stopBy: end
+    kind: return_statement
+---
+id: initialization-cpp
+language: Cpp
+severity: info
+message: Classroom observation
+rule:
+  kind: identifier
+  inside:
+    stopBy: end
+    kind: return_statement
+---
+id: initialization-go
+language: Go
+severity: info
+message: Classroom observation
+rule:
+  kind: identifier
+  inside:
+    stopBy: end
+    kind: return_statement
+---
+id: initialization-java
+language: Java
+severity: info
+message: Classroom observation
+rule:
+  kind: identifier
+  inside:
+    stopBy: end
+    kind: return_statement
+---
+id: initialization-js
+language: JavaScript
+severity: info
+message: Classroom observation
+rule:
+  kind: identifier
+  inside:
+    stopBy: end
+    kind: return_statement
+---
+id: initialization-py
+language: Python
+severity: info
+message: Classroom observation
+rule:
+  kind: identifier
+  inside:
+    stopBy: end
+    kind: return_statement
+---
+id: initialization-rs
+language: Rust
+severity: info
+message: Classroom observation
+rule:
+  kind: identifier
+  inside:
+    stopBy: end
+    kind: return_expression

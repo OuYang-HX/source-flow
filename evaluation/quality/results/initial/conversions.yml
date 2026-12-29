@@ -1,0 +1,38 @@
+id: conversions-c
+language: C
+severity: info
+message: Classroom observation
+rule:
+  kind: cast_expression
+---
+id: conversions-cpp
+language: Cpp
+severity: info
+message: Classroom observation
+rule:
+  kind: cast_expression
+---
+id: conversions-go
+language: Go
+severity: info
+message: Classroom observation
+rule:
+  kind: call_expression
+  has:
+    field: function
+    kind: identifier
+    regex: '^(u?int(8|16|32|64)?|byte|rune)$'
+---
+id: conversions-java
+language: Java
+severity: info
+message: Classroom observation
+rule:
+  kind: cast_expression
+---
+id: conversions-rs
+language: Rust
+severity: info
+message: Classroom observation
+rule:
+  kind: type_cast_expression
