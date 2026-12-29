@@ -42,6 +42,7 @@ class Observation:
     site: Capture
     signal: str
     guarded: bool
+    positive_guard: bool = False
 
 
 def parse_records(stream: bytes, sources: dict[str, bytes]) -> dict[str, list[Capture]]:
@@ -133,8 +134,9 @@ def inspect(sources: dict[str, bytes], captures: dict[str, list[Capture]]):
             else:
                 signal = experiment.disposition(CATEGORIES[s.rule], data)
             active = s.rule not in experiment.RULE_IDS or (s.start, s.end, CATEGORIES[s.rule]) in guarded
+            guard = s.rule == "op-size" and operations.positive_size_guard(node)
             observations.append(Observation(index, enclosing(node).start_byte, node.start_point.row + 1,
-                                            s, signal, active))
+                                            s, signal, active, guard))
     return tuple(roots), observations
 
 
@@ -147,12 +149,17 @@ def decisions(observations: list[Observation], guarded: bool):
     for o in items:
         if not o.signal.startswith(("keep:", "drop:")):
             raise ValueError("invalid disposition")
-        action = "keep:multi-site" if o.signal.startswith("drop:") and counts[group(o)] > 1 else o.signal
+        action = o.signal
+        if o.signal.startswith("drop:") and counts[group(o)] > 1:
+            action = "keep:multi-site"
+        elif o.site.rule == "op-size" and o.signal.startswith("drop:") and not o.positive_guard:
+            action = "keep:length-check"
         yield o, action
 
 
 def fingerprint(observations: list[Observation]) -> str:
     """A stable digest even for sites outside the labeled scenarios."""
-    entries = [[o.file, o.method, o.line, o.site.start, o.site.end, o.site.rule, o.signal, o.guarded]
+    entries = [[o.file, o.method, o.line, o.site.start, o.site.end, o.site.rule, o.signal, o.guarded,
+                o.positive_guard]
                for o in observations]
     return sha256(json.dumps(entries, separators=(",", ":")).encode()).hexdigest()

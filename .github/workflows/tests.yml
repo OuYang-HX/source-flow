@@ -76,6 +76,8 @@ jobs:
         run: uv run --no-sync python -B -m unittest discover -s tests -q
       - name: Measure all cases without compiling or running Java
         run: uv run --no-sync python -B -m evaluation.cwe.full --juliet "$env:JULIET_JAVA_ZIP" --out dist/juliet
+      - name: Measure single-method review on the same fixtures
+        run: uv run --no-sync python -B -m evaluation.cwe.pr_trial --juliet "$env:JULIET_JAVA_ZIP" --ast-grep "$env:AST_GREP" --out dist/juliet
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: juliet-windows

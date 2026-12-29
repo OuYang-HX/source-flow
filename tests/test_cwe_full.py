@@ -95,6 +95,25 @@ class FullTests(unittest.TestCase):
             self.assertEqual(row["modeled"], "0")
             self.assertEqual(row["guarded_combined_fn"], "")
 
+    def test_size_needs_validation_as_well_as_a_positive_value(self):
+        def actions(condition, statement="a=new int[n];", shape="if(TEST){BODY}"):
+            branch = shape.replace("TEST", condition).replace("BODY", statement)
+            raw = ("package ex; class P { void draw(int other) { "
+                   "int n=100; int[] a=null; " + branch + " } }").encode()
+            pos = raw.index(b"[n]") + 1
+            hits = [markers(raw)[0], probe.Capture(pos, pos+1, "op-size")]
+            _, observations = probe.inspect({NAME: raw}, {NAME: hits})
+            (site, action), = probe.decisions(observations, True)
+            return site.signal, action
+        weak = ("drop:positive-length", "keep:length-check")
+        self.assertEqual(actions("n>=0"), weak)
+        for condition in ("n > 0", "0 < n", "1 <= n", "n >= 1"):
+            self.assertEqual(actions(condition), ("drop:positive-length", "drop:positive-length"))
+        for condition in ("n >= 0", "other > 0", "n > 0 || other > 2", "n != 0"):
+            self.assertTrue(actions(condition)[1].startswith("keep:"))
+        self.assertTrue(actions("n>0", "n=2; a=new int[n];")[1].startswith("keep:"))
+        self.assertTrue(actions("other>0", shape="if(TEST){}else{BODY}")[1].startswith("keep:"))
+
     def test_multiple_sites_deferred_only_in_same_method_file_and_category(self):
         o = probe.Observation(0, 5, 7, probe.Capture(12, 13, "juliet-369"), "drop:nonzero", True)
         second = replace(o, site=replace(o.site, start=24, end=25), guarded=False)

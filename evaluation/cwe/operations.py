@@ -149,6 +149,53 @@ def _size(init: Node | None) -> Node | None:
     return args[0] if len(args) == 1 else None
 
 
+def positive_size_guard(node: Node) -> bool:
+    """Require a direct positive-length check distinct from the value proof.
+
+    A positive length at one execution point says nothing about whether the
+    validation admits zero. Limit this proof to a single, direct assignment
+    in the then branch. All complex conditions and intervening writes defer.
+    """
+    if node.type != "identifier" or node.parent is None:
+        return False
+    creation = node.parent.parent
+    if _size(creation) != node:
+        return False
+    assign = creation.parent
+    if assign is None or assign.type != "assignment_expression":
+        return False
+    dest, operator = (assign.child_by_field_name(f) for f in ("left", "operator"))
+    if (assign.child_by_field_name("right") != creation
+            or not dest or dest.type != "identifier" or not operator or operator.type != "="):
+        return False
+    stmt = assign.parent
+    if stmt is None or stmt.type != "expression_statement":
+        return False
+    branch = stmt
+    if stmt.parent and stmt.parent.type == "block":
+        branch = stmt.parent
+        if [n for n in branch.named_children if not n.is_extra] != [stmt]:
+            return False
+    control = branch.parent
+    if (not control or control.type != "if_statement"
+            or control.child_by_field_name("consequence") != branch):
+        return False
+    test = control.child_by_field_name("condition")
+    while test and test.type == "parenthesized_expression":
+        items = [n for n in test.named_children if not n.is_extra]
+        test = items[0] if len(items) == 1 else None
+    if not test or test.type != "binary_expression":
+        return False
+    left, op, right = (test.child_by_field_name(f) for f in ("left", "operator", "right"))
+    if not left or not op or not right:
+        return False
+    if left.type == "identifier" and left.text == node.text:
+        return (op.type, right.text) in {(">", b"0"), (">=", b"1")}
+    if right.type == "identifier" and right.text == node.text:
+        return (op.type, left.text) in {("<", b"0"), ("<=", b"1")}
+    return False
+
+
 def _length(bindings: Bindings, node: Node) -> int | None:
     access = node.parent
     array = access.child_by_field_name("array")

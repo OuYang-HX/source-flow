@@ -35,8 +35,11 @@ def record(case, roots, observations) -> dict:
             probes[owner][1] += fixed
     # A counterfactual only. Never use "all arguments are fixed" to dismiss
     # a scenario in either score below.
-    counts["allFixedPositive"] = int(bool(probes.get("bad", [0])[0])
-                                     and probes["bad"][0] == probes["bad"][1])
+    for key, (arguments, fixed) in probes.items():
+        label = "Positive" if key == "bad" else "Negative"
+        counts["scenarios" + label] += 1
+        counts["withArguments" + label] += int(arguments > 0)
+        counts["allFixed" + label] += int(arguments > 0 and arguments == fixed)
     counts["casesWithArguments"] = int(bool(counts["arguments"]))
     counts["casesWithFixed"] = int(bool(counts["fixedArguments"]))
     projected = {}

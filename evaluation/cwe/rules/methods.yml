@@ -1,0 +1,13 @@
+# One method name per concrete declaration in the pinned Juliet Java PR trial.
+id: pr-method
+language: Java
+severity: info
+message: Review a method in a changed file.
+rule:
+  kind: identifier
+  inside:
+    field: name
+    kind: method_declaration
+    has:
+      field: body
+      kind: block
