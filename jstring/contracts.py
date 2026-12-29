@@ -120,6 +120,24 @@ def _bind(ev, file, node, fact, obj):
         return describe, PathContract(file, node, _maximum(obj))
     if fact == "invocations":
         return None, _maximum(obj)
+    if fact == "extensions":
+        _shape(obj, "required")
+        _require(type(obj["required"]) is str and obj["required"] in ("sign", "zero"),
+                 "expected sign or zero extension")
+        return None, obj["required"]
+    if fact == "argument_origins":
+        from .argument_origins import OriginContract, describe
+
+        def point(anchor):
+            _shape(anchor, "start", "end")
+            return _span(ev, file, anchor)
+
+        _shape(obj, "target", "pairs")
+        pairs = []
+        for pair in _array(obj["pairs"], 32):
+            _shape(pair, "parameter", "source")
+            pairs.append((point(pair["parameter"]), point(pair["source"])))
+        return describe, OriginContract(file, node, point(obj["target"]), tuple(pairs))
     if fact == "boxing":
         from .boxing import BoxingContract, describe
         _shape(obj, "performanceCritical", "maximum")
@@ -180,6 +198,9 @@ def assess(view, file, start, end, fact, obj):
             lo, hi = int(answer["minCount"]), int(answer["maxCount"])
             answer["comparison"] = ("over-limit" if lo > requirement else "within-limit"
                                     if hi <= requirement else "crosses-limit")
+        elif fact == "extensions" and answer["complete"]:
+            from .portable_extensions import compare
+            answer["comparison"] = dict(required=requirement, effect=compare(answer, requirement))
         return result
 
     lang = ev.language_of(file)

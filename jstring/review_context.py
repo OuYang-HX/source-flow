@@ -95,6 +95,10 @@ def _fact_summary(side: dict) -> dict:
             info.update(firstUses=len(fact.get("firstUses", ())), stops=len(fact.get("stops", ())))
         if name == "arguments":
             info["positions"] = len(fact.get("arguments", ()))
+        if name == "argument_origins":
+            rows = fact.get("arguments", ())
+            info.update(positions=len(rows), traced=sum(arg["complete"] for arg in rows),
+                        assumptions=fact.get("assumptions", []))
         if name == "guards" and "domain" in fact:
             info.update(domain=fact["domain"], inputs=fact["inputs"], assumptions=fact["assumptions"])
         if name in {"truth", "declared_truth"} and "domain" in fact:

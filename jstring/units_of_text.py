@@ -216,6 +216,9 @@ def describe(flow, file: str, node: Node, unit, *, requirement: TextRequirement 
     Python's code points coincide with scalars here because encoding is strict.
     A bare constant has no implied measurement or required unit.
     """
+    if getattr(unit, "lang", None) in {"c", "cpp"}:
+        from .portable_text import describe as portable
+        return portable(flow, file, node, unit, requirement=requirement)
     try:
         _require(isinstance(file, str) and isinstance(node, Node) and unit, "expected a text expression")
         ev = flow.ev

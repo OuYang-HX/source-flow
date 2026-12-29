@@ -22,7 +22,8 @@ STANDARD = (*DEFAULT_FACTS, "interproc", "parameters", "aliases", "ir", "reachin
             "dominance", "types", "state", "constraints", "reachability")
 _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "invocations", "path_counts", "serial_fields", "sql_indexes",
-               "number_formats", "array_ownership", "declared_truth", "data_models", "record_comparison")
+               "number_formats", "array_ownership", "declared_truth", "data_models", "record_comparison",
+               "argument_origins")
 SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "conversions",
                "identities", "slice", "shifts", "quotients", "loops", "callers", "guards", "binding", "arity",
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
@@ -366,6 +367,8 @@ class Inspector:
             return self._special[token]
         if key == "conversions":
             from .conversions import describe
+        elif key == "extensions" and unit.lang in {"c", "cpp"}:
+            from .portable_extensions import describe
         elif key == "extensions":
             from .extensions import project
             return project(node, self._local_query("conversions", file, node, unit))
@@ -429,6 +432,8 @@ class Inspector:
             from .declared_truth import describe
         elif key == "record_comparison":
             from .record_comparison import describe
+        elif key == "argument_origins":
+            from .argument_origins import describe
         elif key == "data_models":
             from .data_models import describe
         elif key == "arity":

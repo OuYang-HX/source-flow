@@ -1,0 +1,27 @@
+{
+  "argument_origins": {
+    "lock": "2835152529694972fa7bd626f0198bbca492a090ced58005d5bdf7c3b1c552f7",
+    "projection": "order group only (variable-java reported as transfer only)",
+    "protocol": "ad2508382a5154af5943334adf96cd88dc0bfaed6e6450e8cd7ed8ee87dbc306",
+    "sites": 61
+  },
+  "c_argument_origins": {
+    "lock": "bed121e5a040048694a1d61a44a16b250d06e4bc2a72bed65d37811499599c66",
+    "projection": "order-c and variable-c groups, exclude fixed-c and open-c",
+    "protocol": "54320cb7c7d9e8fcdaf4addb67c23e07902c3277a844dd3032a08a9d104d7927",
+    "sites": 53
+  },
+  "portable_extensions": {
+    "lock": "1b2301bce180a2fa110a251c9153fcc2149883c39a2193b2916269a2e5aed9ad",
+    "projection": "one opposite format per typed conversion, fixed sign for zero and zero for sign, exclude mixed",
+    "protocol": "2344ccf3cf1928002e9485bd3ffe74864b8ef9d122ab0768a91e6c6db56c9c2e",
+    "sites": 370
+  },
+  "portable_text": {
+    "inputs": "1f1e2c2cfaee968e9f824bbe130dd21f3f96d2d28321e652303e2f77a32dc23e",
+    "labels": "d21346b88d39bf7e1dd4a72db0d3f0a38ac78c5c60dbd4294a31c4db3e510e54",
+    "projection": "unique selection with unicode-scalars as the requested unit, measurement only",
+    "protocol": "25bc9e2c0850bfe2bd8ecd740558d660b0e7d647511e2494cbdd57f0c2a7cf80",
+    "sites": 380
+  }
+}
