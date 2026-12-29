@@ -12,8 +12,8 @@ from unicodedata import normalize
 from .guard_values import DYNAMIC, UNDEFINED, expect
 from .predicates import parts
 from .scalar import _JS, _NUMBER
-from .structure import position
-from .truth_values import OPEN, Abrupt, Abstract, Object, combine, literal, truth, unary
+from .structure import FUNCTIONS, position
+from .truth_values import OPEN, Abrupt, Abstract, Big, Object, combine, literal, truth, unary
 
 _MAX_STEPS = 2048
 _MAX_STATES = 128
@@ -33,13 +33,14 @@ def _hashable(x):
 
 
 class _Truth:
-    def __init__(self, file, lang):
-        self.file, self.lang = file, lang
+    def __init__(self, file, unit):
+        self.file, self.lang, self.unit = file, unit.lang, unit
         self.proof = {}
         self.assumptions = []
         self.remaining = _MAX_STEPS
         self.env = {}
         self.literals = {}
+        self.bound = {}
 
     def note(self, node, role):
         if (node, role) not in self.proof:
@@ -55,20 +56,118 @@ class _Truth:
 
     def collection(self, node, depth):
         elements = [n for n in node.named_children if not n.is_extra]
+        values = []
+        if node.type == "array":
+            # Keep sparse literals out of the own-property domain.
+            expect(not any(a.type in {"[", ","} and b.type == ","
+                           for a, b in zip(parts(node), parts(node)[1:])), "sparse literal")
         for child in elements:
             value = child
+            key = None
             if node.type in {"object", "dictionary"}:
                 expect(child.type == "pair" and child.child_count <= 8, "unsupported collection entry")
                 key, value = child.child_by_field_name("key"), child.child_by_field_name("value")
                 if self.lang == "python":
-                    _hashable(self.evaluate(key, depth))
+                    key = self.evaluate(key, depth)
+                    _hashable(key)
                 else:
                     expect(key and key.type in {"property_identifier", "string", "number"},
                            "unsupported property key")
+                    key = (self.property_name(key) if key.type == "property_identifier"
+                           else self.property_key(self.evaluate(key, depth)))
+                    expect(key != "__proto__", "object prototype not modeled")
             result = self.evaluate(value, depth)
             if node.type == "set":
                 _hashable(result)
-        return Object(node.type, bool(elements))
+            values.append((key, result) if node.type in {"object", "dictionary"} else result)
+        return Object(node.type, bool(elements), tuple(values))
+
+    def property_name(self, token):
+        expect(token and token.type == "property_identifier" and token.end_byte - token.start_byte <= 256
+               and b"\\" not in token.text, "unproven property name")
+        return token.text.decode()
+
+    def property_key(self, key):
+        if type(key) is str:
+            return key
+        expect(type(key) is float and key.is_integer() and abs(key) <= 2**31, "unproven property key")
+        return str(int(key))
+
+    def select(self, node, depth):
+        py = self.lang == "python"
+        expect(not node.child_by_field_name("optional_chain"), "optional chain not modeled")
+        receiver = node.child_by_field_name("value" if py else "object")
+        base = self.evaluate(receiver, depth)
+        if node.type == "member_expression":
+            key = self.property_name(node.child_by_field_name("property"))
+        else:
+            expect(len(parts(node)) == 4, "unsupported subscript")
+            key = self.evaluate(node.child_by_field_name("subscript" if py else "index"), depth)
+        if base is None or base is UNDEFINED or base is Abstract.NULLISH:
+            raise Abrupt
+        if not py:
+            key = self.property_key(key)
+        if isinstance(base, Object) and base.kind in {"object", "dictionary"}:
+            if py:
+                expect(type(key) in {str, bytes, int, bool, type(None)}
+                       and all(type(k) in {str, bytes, int, bool, type(None)} for k, _ in base.contents),
+                       "unsupported dictionary key identity")
+            for k, value in reversed(base.contents):
+                if k == key:
+                    return value
+            if py:
+                raise Abrupt
+            raise ValueError("inherited property not modeled")
+        if isinstance(base, Object) and base.kind in {"array", "list", "tuple"}:
+            sequence = base.contents
+        elif type(base) in {bytes, str}:
+            sequence = base
+        else:
+            raise ValueError("unproven subscript receiver")
+        if py:
+            expect(type(key) in {int, bool}, "unproven sequence index")
+            if not -len(sequence) <= key < len(sequence):
+                raise Abrupt
+            return sequence[key]
+        if isinstance(sequence, str):
+            # The selected character would be a UTF-16 code unit. Do not
+            # manufacture Python strings containing surrogate code points.
+            if key == "length":
+                return float(len(sequence.encode("utf-16-le")) // 2)
+            expect(sequence.isascii(), "non-ASCII string index")
+        if key == "length":
+            return float(len(sequence))
+        expect(len(key) <= 9 and key.isascii() and key.isdecimal() and str(int(key)) == key,
+               "unproven sequence property")
+        return sequence[int(key)] if int(key) < len(sequence) else UNDEFINED
+
+    def template(self, node, depth):
+        fixed, dynamic = [], False
+        for part in node.named_children:
+            if part.type == "string_fragment":
+                expect(part.end_byte - part.start_byte <= 1024 and b"\r" not in part.text,
+                       "unproven template literal")
+                fixed.append(part.text.decode())
+            elif part.type == "template_substitution":
+                expressions = [n for n in part.named_children if not n.is_extra]
+                expect(len(expressions) == 1, "ambiguous substitution")
+                value = self.evaluate(expressions[0], depth)
+                if type(value) is str:
+                    fixed.append(value)
+                elif value in OPEN:
+                    self.conditional()
+                    dynamic = True
+                else:
+                    expect(value is None or value is UNDEFINED or type(value) in {float, bool, Big}
+                           or value in (Abstract.TYPE_NAME, Abstract.NONEMPTY_TEXT),
+                           "unproven template conversion")
+                    fixed.append(None)
+            else:
+                raise ValueError("unsupported template syntax")
+        if dynamic or None in fixed:
+            expect(None in fixed or any(fixed), "unknown template length")
+            return Abstract.NONEMPTY_TEXT
+        return "".join(fixed)
 
     def function(self, node, depth):
         self.note(node, "function creation")
@@ -84,11 +183,28 @@ class _Truth:
                            "unsupported default evaluation")
         return Object("function")
 
-    def name(self, node):
-        expect(node.end_byte - node.start_byte <= 256 and b"\\" not in node.text, "unproven name")
-        self.note(node, "open name")
+    def conditional(self):
         if not self.assumptions:
             self.assumptions.append("normal evaluation")
+
+    def parameter(self, node):
+        if node not in self.bound:
+            fn = self.unit.node
+            if (fn.type in FUNCTIONS and fn.descendant_count <= 4096
+                    and self.unit.bindings.unchanged_parameter(node)):
+                self.bound[node] = self.unit.bindings.declaration(node)
+            else:
+                self.bound[node] = None
+        return self.bound[node]
+
+    def name(self, node):
+        expect(node.end_byte - node.start_byte <= 256 and b"\\" not in node.text, "unproven name")
+        parameter = self.parameter(node)
+        if parameter is not None:
+            self.note(parameter, "unchanged parameter")
+        else:
+            self.note(node, "open name")
+            self.conditional()
         key = node.text.decode()
         if self.lang == "python":
             key = normalize("NFKC", key)
@@ -101,7 +217,13 @@ class _Truth:
         left = self.evaluate(items[0], depth)
         for i in range(1, len(items), 2):
             right = self.evaluate(items[i + 1], depth)
-            if not combine(items[i].type, left, right, self.lang):
+            op = items[i].type
+            if (op in {"is", "is not"} and items[i-1].type == items[i+1].type == "identifier"
+                    and self.parameter(items[i-1]) is not None
+                    and self.parameter(items[i-1]) == self.parameter(items[i+1])):
+                if op == "is not":
+                    return False
+            elif not combine(op, left, right, self.lang):
                 return False
             left = right
         return True
@@ -120,6 +242,10 @@ class _Truth:
             return self.evaluate(children[0], depth)
         if kind in {"array", "object", "list", "tuple", "set", "dictionary"}:
             return self.collection(node, depth)
+        if kind in {"subscript", "subscript_expression", "member_expression"}:
+            return self.select(node, depth)
+        if kind == "template_string" and self.lang in _JS:
+            return self.template(node, depth)
         if kind in {"lambda", "arrow_function", "function_expression", "generator_function"}:
             return self.function(node, depth)
         if kind == "sequence_expression" and self.lang in _JS:
@@ -178,12 +304,13 @@ class _Truth:
                 pending.extend({**self.env, name: tag} for tag in OPEN)
             except Abrupt:
                 self.note(node, "abrupt completion on a path")
+                self.conditional()
         expect(directions, "no normal expression result")
         return "always-true" if True in directions else "always-false"
 
 
 def describe(flow, file, node, unit):
-    proof = _Truth(file, unit.lang)
+    proof = _Truth(file, unit)
     result = dict(kind="expression-truth", domain="ordinary-values", **position(node))
     try:
         result.update(verdict=proof.solve(node), complete=True, reasons=[])

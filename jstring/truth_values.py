@@ -7,7 +7,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum, auto
-from fractions import Fraction
 import math
 import operator
 import re
@@ -33,6 +32,7 @@ class Abstract(Enum):
     FALSY = auto()
     NULLISH = auto()
     TYPE_NAME = auto()
+    NONEMPTY_TEXT = auto()
 
 
 OPEN = (Abstract.TRUTHY, Abstract.FALSY, Abstract.NULLISH)
@@ -48,6 +48,7 @@ class Object:
     """Fresh creation, no reference equality or implicit conversion."""
     kind: str
     populated: bool = True
+    contents: tuple = ()
 
 
 def _big(n):
@@ -57,7 +58,7 @@ def _big(n):
 
 def truth(x, lang):
     if isinstance(x, Abstract):
-        return x in (Abstract.TRUTHY, Abstract.TYPE_NAME)
+        return x in (Abstract.TRUTHY, Abstract.TYPE_NAME, Abstract.NONEMPTY_TEXT)
     if isinstance(x, Object):
         return lang in _JS or x.populated
     if isinstance(x, Big):
@@ -74,12 +75,16 @@ def typeof(x):
         return "bigint"
     if isinstance(x, Object):
         return "function" if x.kind == "function" else "object"
-    if x is Abstract.TYPE_NAME:
+    if x in (Abstract.TYPE_NAME, Abstract.NONEMPTY_TEXT):
         return "string"
     return js_type(x)
 
 
 def literal(node, lang):
+    if lang == "python" and node.type == "float" and node.end_byte - node.start_byte <= 80:
+        source = node.text.decode()
+        if _BINARY64 and _DECIMAL.fullmatch(source):
+            return float(source)
     if lang in _JS and node.type == "number" and node.end_byte - node.start_byte <= 80:
         text = node.text
         if re.fullmatch(rb"(?:0|[1-9][0-9]*|0[xX][0-9a-fA-F]+|0[oO][0-7]+|0[bB][01]+)n", text):
@@ -100,7 +105,7 @@ def literal(node, lang):
     if lang in _JS and type(x) in {int, float}:
         expect(_BINARY64, "unsupported numeric host")
         return float(x)
-    return bounded(Fraction(x) if type(x) is float else x, lang)
+    return x if type(x) is float else bounded(x, lang)
 
 
 def _number(x):
@@ -136,7 +141,7 @@ def unary(op, x, lang):
     if lang in _JS:
         v = _number(x)
     else:
-        expect(type(x) in {bool, int, Fraction}, "unproven unary operand")
+        expect(type(x) in {bool, int, float}, "unproven unary operand")
         v = int(x) if type(x) is bool else x
     return v if op == "+" else -v
 
@@ -224,8 +229,19 @@ def _python(op, a, b):
         if op == "+":
             expect(len(a) + len(b) <= 1024, "literal concatenation limit exceeded")
             return a + b
-    if op in {"/", "//", "%"} and type(a) in {int, bool, Fraction} and type(b) in {int, bool, Fraction} and not b:
-        raise Abrupt
+    if type(a) in {int, bool, float} and type(b) in {int, bool, float}:
+        if op in {"/", "//", "%"} and not b:
+            raise Abrupt
+        if op == "/" or float in {type(a), type(b)}:
+            expect(_BINARY64, "unsupported numeric host")
+            if op in _ORDER:
+                return _ORDER[op](a, b)
+            if op == "==" or op == "!=":
+                return (a == b) == (op == "==")
+            if op in _ARITHMETIC:
+                return _ARITHMETIC[op](a, b)
+            if op in {"/", "//", "%"}:
+                return {"/": operator.truediv, "//": operator.floordiv, "%": operator.mod}[op](a, b)
     return operation(op, a, b, "python")
 
 
