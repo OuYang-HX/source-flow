@@ -63,6 +63,19 @@ class Interpreter(Objects):
             return self.frame.env.get(slot, UNKNOWN)
         if kind in _LITERALS:
             return self.flow.owner.constant(node, self.lang)
+        if kind == "cast_expression" and self.lang == "java":
+            target = node.child_by_field_name("type")
+            operand = node.child_by_field_name("value")
+            if target and target.type == "integral_type" and operand:
+                # Observe the read and apply any effects before conversion. Only
+                # propagate a proven int identity; narrower types also affect
+                # later compound updates to inferred locals.
+                value = self.walk(operand)
+                if (target.text == b"int" and value.kind == "integer"
+                        and value.lower is not None and value.upper is not None
+                        and -(1 << 31) <= value.lower <= value.upper < (1 << 31)):
+                    return value
+                return UNKNOWN.via(value.steps)
         if kind in {"parenthesized_expression", "literal_element", "expression_list", "condition_clause",
                     "as_expression", "non_null_expression", "satisfies_expression", "type_assertion"}:
             value = condition_node(node)
