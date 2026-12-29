@@ -73,7 +73,7 @@ def _fact_summary(side: dict) -> dict:
                         "zeroDivisor", "quotientOverflow"):
                 if key in fact:
                     info[key] = fact[key]
-        if name in {"loops", "iterations", "uses", "arguments", "promotions"} and "status" in fact:
+        if name in {"loops", "iterations", "uses", "arguments", "promotions", "use_paths"} and "status" in fact:
             info["status"] = fact["status"]
         if name == "promotions" and fact["complete"]:
             info.update(commonType=fact["commonType"], resultType=fact["resultType"], model=fact["model"])
@@ -86,12 +86,14 @@ def _fact_summary(side: dict) -> dict:
             for key in ("format", "exact", "reasonCode", "radix"):
                 if key in fact:
                     info[key] = fact[key]
-        if name == "uses":
+        if name in {"uses", "use_paths"}:
             info.update(firstUses=len(fact.get("firstUses", ())), stops=len(fact.get("stops", ())))
         if name == "arguments":
             info["positions"] = len(fact.get("arguments", ()))
         if name == "guards" and "domain" in fact:
             info.update(domain=fact["domain"], inputs=fact["inputs"], assumptions=fact["assumptions"])
+        if name == "truth" and "domain" in fact:
+            info.update(domain=fact["domain"], assumptions=fact["assumptions"])
         if name == "sql_logic" and fact["complete"]:
             info.update(rows=fact["rowCount"], filterTruth=fact["filterTruth"])
         if name == "binding" and "status" in fact:

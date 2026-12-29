@@ -22,9 +22,10 @@ STANDARD = (*DEFAULT_FACTS, "interproc", "parameters", "aliases", "ir", "reachin
             "dominance", "types", "state", "constraints", "reachability")
 SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "conversions",
                "identities", "slice", "shifts", "quotients", "loops", "callers", "guards", "binding", "arity",
-               "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions")
+               "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
+               "use_paths", "truth")
 _LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic",
-                  "representation", "iterations", "uses", "arguments", "promotions"}
+                  "representation", "iterations", "uses", "arguments", "promotions", "use_paths", "truth"}
 _OPERATORS = {"shifts": frozenset({"<<", ">>", ">>>"}), "quotients": frozenset({"/", "//", "%"})}
 FACTS = (*STANDARD, *SPECIALIZED)
 EXTENDED = FACTS[len(DEFAULT_FACTS):]
@@ -368,6 +369,8 @@ class Inspector:
             from .loops import describe
         elif key == "guards":
             from .guards import describe
+        elif key == "truth":
+            from .truth import describe
         elif key == "sql_logic":
             from .sql_logic import describe
         elif key == "representation":
@@ -376,6 +379,8 @@ class Inspector:
             from .iterations import describe
         elif key == "uses":
             from .uses import describe
+        elif key == "use_paths":
+            from .use_paths import describe
         elif key == "arguments":
             from .arguments import describe
         elif key == "promotions":

@@ -118,7 +118,7 @@ def _location(file, row):
 
 
 class _Query:
-    def __init__(self, flow, file, unit, node):
+    def __init__(self, flow, file, unit, node, *, refinement=None):
         self.flow, self.file, self.ir = flow, file, unit.ir
         self.reaching = r = unit.reaching
         _require(not r.reasons and self.ir.graph is unit.cfg, "incomplete or exceptional local graph")
@@ -134,6 +134,9 @@ class _Query:
                  and self.slot.parent.parent.type == "local_variable_declaration",
                  "expected an ordinary local binding")
         self.work = _WORK
+        self.refinement = refinement
+        self.partition = None
+        self.correlated = False
 
     def _charge(self, amount=1):
         self.work -= amount
@@ -158,7 +161,7 @@ class _Query:
                  "unproven initialized local read")
         kind = _storage(slot)
         self.seen.append(node)
-        if slot == self.slot:
+        if slot == self.slot and (self.partition is None or self.partition.observing):
             return _Expression(kind, _EMPTY, frozenset((use["id"],)))
         # Refine only another local's unique reaching literal. Do not follow
         # copy chains, hidden conversions, updates or path-dependent values.
@@ -169,6 +172,16 @@ class _Query:
                 literal = self._literal(value) if value else None
                 if literal and literal.kind == kind:
                     return literal
+        if kind == "boolean" and self.refinement is not None:
+            if self.partition is not None:
+                return _Expression(kind, frozenset((self.partition.read(slot),)))
+            # A single, unchanged input used only once does not require
+            # splitting. Copies and redefinitions may hide correlations.
+            if not self.correlated:
+                defs = use["definitions"]
+                first = self.reaching.defs[defs[0]]
+                self.correlated = (len(defs) != 1 or first["kind"] != "parameter"
+                                   or len(first["uses"]) > 1)
         return _Expression(kind, _BOOLEAN if kind == "boolean" else _OTHER)
 
     def _expr(self, node, depth=0):
@@ -264,8 +277,11 @@ class _Query:
                 return []
             if ins.action.kind == "test":
                 truth = effect.unread
+        return self._edges(block, truth)
+
+    def _edges(self, block, truth):
         pending = []
-        for dst, label in ir.succ[block]:
+        for dst, label in self.ir.succ[block]:
             self._charge()
             if label in {"true", "false"}:
                 _require(truth is not None, "unmodeled branch")
@@ -306,6 +322,8 @@ class _Query:
                 stack.extend((dst, 0, False) for dst in self._continuations(b, offset, first, stops))
             _require(len(first) + len(stops) <= _EVIDENCE, "first use evidence limit exceeded")
         _require(first or stops, "missing read or stop evidence")
+        if self.correlated and len(first) + len(stops) > 1 and self.work > 0:
+            first, stops = self.refinement(self, block, start[0], first, stops)
         status = "never" if not first else "must" if not stops else "unknown"
         return dict(kind="local-write-uses", status=status, complete=status != "unknown",
                     reasons=["possible read and unread paths"] if status == "unknown" else [],
@@ -316,13 +334,17 @@ class _Query:
 
 def describe(flow, file, node, unit):
     """Select the destination identifier of one local assignment or update."""
+    return _describe(flow, file, node, unit, refinement=None)
+
+
+def _describe(flow, file, node, unit, *, refinement):
     try:
         _require(unit.lang == "java" and unit.node.type == "method_declaration"
                  and node is not None and node.type == "identifier", "expected a Java local destination")
         _require(flow.ev.exact_node(file, *node.byte_range) == node
                  and flow.ev.exact_node(file, *unit.node.byte_range) == unit.node,
                  "write is outside this snapshot")
-        return _Query(flow, file, unit, node).run(node)
+        return _Query(flow, file, unit, node, refinement=refinement).run(node)
     except _Unknown as exc:
         return dict(kind="local-write-uses", status="unknown", complete=False, reasons=[str(exc)],
                     definition=None, firstUses=[], stops=[])
