@@ -23,6 +23,8 @@ from .state_memory import Frame, Shape
 from .structure import FUNCTIONS, position
 
 _EXCEPTIONAL = {"throw", "exception", "uncaught"}
+_CALLABLE_EXPRESSIONS = {"lambda", "lambda_expression", "closure_expression", "func_literal",
+                         "arrow_function", "function_expression", "generator_function"}
 
 
 class _Budget:
@@ -388,6 +390,11 @@ class DataFlow:
             self.reports.move_to_end(point)
             return self.reports[point][0]
         result = self._evaluate(key, file, node, unit)
+        if node == unit.node and node.type in _CALLABLE_EXPRESSIONS and key in {"state", "constraints"}:
+            # A function expression is also a possible operand. Expose the
+            # distinction between its return summary and the callable itself.
+            # Ordinary declarations keep the existing whole-unit schema.
+            result["point"] = "function-return"
         value = result.get("value")
         values = value if type(value) is list else (value,)
         cost = 1 + len(result["evidence"]) + sum(len(x) // 64 for x in values if type(x) is str)

@@ -39,7 +39,7 @@ def _fact_summary(side: dict) -> dict:
             info.update(point=fact["point"], mustAlias=must, mayAlias=len(fact["pairs"]) - must,
                         mutations=len(fact["mutations"]), effects=fact["effects"])
         if name in {"state", "constraints", "types"}:
-            for field in ("nullness", "basis", "elementKind"):
+            for field in ("nullness", "basis", "elementKind", "point"):
                 if field in fact:
                     info[field] = fact[field]
         if name == "reachability":
@@ -73,8 +73,23 @@ def _fact_summary(side: dict) -> dict:
                         "zeroDivisor", "quotientOverflow"):
                 if key in fact:
                     info[key] = fact[key]
-        if name == "loops" and "status" in fact:
+        if name in {"loops", "iterations", "uses", "arguments", "promotions"} and "status" in fact:
             info["status"] = fact["status"]
+        if name == "promotions" and fact["complete"]:
+            info.update(commonType=fact["commonType"], resultType=fact["resultType"], model=fact["model"])
+            info["operands"] = [{k: row[k] for k in ("sourceType", "convertedType", "signednessChanged",
+                                                      "rangePreserved", "constantPreserved")}
+                                for row in fact["operands"]]
+        if name == "iterations" and fact.get("assumptions"):
+            info["assumptions"] = fact["assumptions"]
+        if name == "representation":
+            for key in ("format", "exact", "reasonCode", "radix"):
+                if key in fact:
+                    info[key] = fact[key]
+        if name == "uses":
+            info.update(firstUses=len(fact.get("firstUses", ())), stops=len(fact.get("stops", ())))
+        if name == "arguments":
+            info["positions"] = len(fact.get("arguments", ()))
         if name == "guards" and "domain" in fact:
             info.update(domain=fact["domain"], inputs=fact["inputs"], assumptions=fact["assumptions"])
         if name == "sql_logic" and fact["complete"]:
@@ -88,6 +103,12 @@ def _fact_summary(side: dict) -> dict:
             info.update(edges=len(fact["edges"]), openParameters=len(fact["openParameters"]),
                         scope=fact["scope"], indexed=fact["indexUsed"])
             info["depth"] = max((e["depth"] for e in fact["edges"]), default=0)
+        if name == "contexts" and "contexts" in fact:
+            rows = fact["contexts"]
+            info.update(scope=fact["scope"], contexts=len(rows),
+                        unresolved=sum(not r["complete"] for r in rows),
+                        excluded=sum(r["mayReach"] is False for r in rows),
+                        depth=max((len(r["calls"]) for r in rows), default=0))
         if name == "identities":
             pairs = fact.get("pairs", ())
             info["identities"] = {key: sum(p["relation"] == key for p in pairs)

@@ -1,0 +1,54 @@
+{
+  "byGroup": {
+    "frontier": {
+      "proved": 6,
+      "unresolved": 2
+    },
+    "guards": {
+      "mixed": 78,
+      "proved": 165
+    },
+    "protected": {
+      "guarded": 14
+    },
+    "timing": {
+      "mixed": 4,
+      "proved": 20
+    }
+  },
+  "cases": 289,
+  "expected": {
+    "must": 146,
+    "never": 47,
+    "unknown": 96
+  },
+  "fact": "uses",
+  "factBytes": 104831,
+  "failures": [],
+  "groups": {
+    "frontier": 8,
+    "guards": 243,
+    "protected": 14,
+    "timing": 24
+  },
+  "inputsSha256": "1a5982ec87330d76b58dff4dc4b4383ba12e69cc7c64a97daa2d9cfa7999f487",
+  "newlyProved": 137,
+  "outcomes": {
+    "guarded": 14,
+    "mixed": 82,
+    "proved": 191,
+    "unresolved": 2
+  },
+  "regressions": [],
+  "schema": 1,
+  "scorerSha256": "b7f6a6a7563e18a1ab3fa1e1dac62cbefd96dfb80bce7e184b6a63fb29c809d1",
+  "statuses": {
+    "must": 145,
+    "never": 46,
+    "unknown": 98
+  },
+  "unresolved": [
+    267,
+    268
+  ]
+}

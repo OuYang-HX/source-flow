@@ -54,8 +54,12 @@ class _Site:
         else:
             data = dict(self.facts)
             if not include_values:
+                if "contexts" in data and "contexts" in data["contexts"]:
+                    data["contexts"] = dict(data["contexts"], contexts=[
+                        {k: v for k, v in row.items() if k != "value"}
+                        for row in data["contexts"]["contexts"]])
                 for key in ("value", "interproc", "state", "constraints", "relations", "conversions",
-                            "shifts", "quotients", "guards", "sql_logic"):
+                            "shifts", "quotients", "guards", "sql_logic", "representation", "iterations"):
                     if key in data:
                         data[key] = {k: v for k, v in data[key].items()
                                      if k not in {"value", "interval", "input", "output", "count",
@@ -346,10 +350,8 @@ def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
         if current.facts is not None:
             reasons.extend(name + "-" + key + "-incomplete"
                            for key, data in current.facts.items() if not data["complete"])
-            if current.facts.get("guards", {}).get("assumptions"):
-                reasons.append(name + "-guards-conditional-domain")
-            if current.facts.get("binding", {}).get("assumptions"):
-                reasons.append(name + "-binding-conditional-domain")
+            reasons.extend(name + "-" + key + "-conditional-domain"
+                           for key, data in current.facts.items() if data.get("assumptions"))
         else:
             if current.value.kind == "unknown":
                 reasons.append(name + "-unknown")

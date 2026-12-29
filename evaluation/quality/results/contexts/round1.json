@@ -1,0 +1,315 @@
+{
+  "implementations": {
+    "head": "acd8be57cf615033b9183322ddacb3f44d8059d5198d5cc659eeeaa6618c88eb",
+    "old": "77388f7216a2c91458996f9c52ffec7571edef3b2445d90ecedc0cec994f71f9"
+  },
+  "medians": {
+    "head": {
+      "first": [
+        968.78,
+        2194.03
+      ],
+      "repeat": [
+        33.21,
+        54.21
+      ]
+    },
+    "old": {
+      "first": [
+        927.93,
+        2043.16
+      ],
+      "repeat": [
+        32.38,
+        52.11
+      ]
+    }
+  },
+  "oracle": "49cd74e07dad0515337b73d978f948d235ef48ceccc9519a6671e37e8727688b",
+  "proofChanges": [
+    3,
+    4,
+    7,
+    8,
+    9,
+    10,
+    19,
+    20,
+    23,
+    24,
+    25,
+    26,
+    31,
+    37,
+    38,
+    41,
+    42,
+    43,
+    44,
+    49,
+    55,
+    56,
+    59,
+    60,
+    61,
+    62,
+    72,
+    73,
+    76,
+    77,
+    78,
+    79,
+    89,
+    90,
+    93,
+    94,
+    95,
+    96,
+    105,
+    106,
+    109,
+    110,
+    111,
+    112,
+    121,
+    122,
+    125,
+    126,
+    127,
+    128,
+    135,
+    136,
+    138,
+    139,
+    140,
+    141,
+    148,
+    149,
+    152,
+    153,
+    154,
+    155
+  ],
+  "results": {
+    "head": [
+      {
+        "first": {
+          "medianUs": 1086.62,
+          "p95Us": 2853.96,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 37.74,
+          "p95Us": 72.49,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 977.15,
+          "p95Us": 2069.18,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 32.42,
+          "p95Us": 53.11,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 944.25,
+          "p95Us": 2152.3,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 33.02,
+          "p95Us": 53.55,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 910.53,
+          "p95Us": 2017.26,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 31.11,
+          "p95Us": 50.09,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 968.78,
+          "p95Us": 2194.03,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 33.31,
+          "p95Us": 58.63,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 973.41,
+          "p95Us": 2376.96,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 34.65,
+          "p95Us": 54.21,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 900.78,
+          "p95Us": 1979.56,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 30.76,
+          "p95Us": 48.47,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 1046.34,
+          "p95Us": 2747.34,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 38.17,
+          "p95Us": 77.71,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 941.88,
+          "p95Us": 2195.8,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 33.21,
+          "p95Us": 55.71,
+          "queries": 159
+        }
+      }
+    ],
+    "old": [
+      {
+        "first": {
+          "medianUs": 891.6,
+          "p95Us": 2036.44,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 31.61,
+          "p95Us": 53.59,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 965.91,
+          "p95Us": 2185.98,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 33.44,
+          "p95Us": 59.91,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 984.81,
+          "p95Us": 2355.82,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 33.14,
+          "p95Us": 51.8,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 901.61,
+          "p95Us": 1991.48,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 32.11,
+          "p95Us": 50.3,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 981.58,
+          "p95Us": 2147.28,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 35.13,
+          "p95Us": 55.69,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 904.17,
+          "p95Us": 2043.16,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 31.74,
+          "p95Us": 51.27,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 893.77,
+          "p95Us": 1959.89,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 30.52,
+          "p95Us": 47.96,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 937.54,
+          "p95Us": 2123.16,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 33.44,
+          "p95Us": 53.44,
+          "queries": 159
+        }
+      },
+      {
+        "first": {
+          "medianUs": 927.93,
+          "p95Us": 2037.68,
+          "queries": 159
+        },
+        "repeat": {
+          "medianUs": 32.38,
+          "p95Us": 52.11,
+          "queries": 159
+        }
+      }
+    ]
+  }
+}

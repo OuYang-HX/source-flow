@@ -1,0 +1,22 @@
+{
+  "changedStatusIndices": [
+    99,
+    100,
+    101,
+    105
+  ],
+  "delta": {
+    "gained": 4,
+    "lost": 0,
+    "newError": 0,
+    "newUnsupported": 0,
+    "newWrong": 0,
+    "retained": 460
+  },
+  "transitions": {
+    "abstained -> abstained": 18,
+    "correct -> correct": 460,
+    "unknown -> correct": 4,
+    "unknown -> unknown": 2
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "initial": {
+    "groups": {
+      "depth_budget": {
+        "assertions": 6,
+        "errors": 0,
+        "exactClosed": 0,
+        "incomplete": 6,
+        "open": 0,
+        "openClaimedComplete": 0,
+        "outside": 0,
+        "partialOutside": 0,
+        "reachable": 12,
+        "reachableCorrect": 6,
+        "reachableMissing": 6,
+        "snapshots": 6,
+        "uncertain": 0,
+        "uncertainClaims": 0,
+        "unknownRows": 0,
+        "unrelated": 0,
+        "unrelatedClaims": 0
+      },
+      "ordinary": {
+        "assertions": 121,
+        "errors": 0,
+        "exactClosed": 49,
+        "excluded": 30,
+        "excludedCorrect": 24,
+        "excludedMissing": 6,
+        "incomplete": 16,
+        "open": 10,
+        "openClaimedComplete": 0,
+        "outside": 0,
+        "partialOutside": 0,
+        "reachable": 97,
+        "reachableCorrect": 97,
+        "snapshots": 65,
+        "uncertain": 5,
+        "uncertainClaims": 0,
+        "unknownRows": 11,
+        "unrelated": 0,
+        "unrelatedClaims": 0
+      },
+      "quarantine": {
+        "assertions": 12,
+        "errors": 0,
+        "exactClosed": 0,
+        "incomplete": 0,
+        "open": 0,
+        "openClaimedComplete": 0,
+        "outside": 0,
+        "partialOutside": 0,
+        "reachable": 12,
+        "reachableCorrect": 6,
+        "reachableWrong": 6,
+        "snapshots": 6,
+        "uncertain": 0,
+        "uncertainClaims": 0,
+        "unknownRows": 0,
+        "unrelated": 0,
+        "unrelatedClaims": 0
+      },
+      "width_budget": {
+        "assertions": 192,
+        "errors": 0,
+        "exactClosed": 0,
+        "incomplete": 6,
+        "open": 0,
+        "openClaimedComplete": 0,
+        "outside": 0,
+        "partialOutside": 0,
+        "reachable": 576,
+        "reachableCorrect": 192,
+        "reachableMissing": 384,
+        "snapshots": 6,
+        "uncertain": 0,
+        "uncertainClaims": 0,
+        "unknownRows": 0,
+        "unrelated": 0,
+        "unrelatedClaims": 0
+      }
+    },
+    "labelMismatches": [
+      {
+        "chain": [
+          [
+            "Grid.java",
+            139,
+            157
+          ],
+          [
+            "Grid.java",
+            205,
+            212
+          ]
+        ],
+        "computed": 94,
+        "extension": "java",
+        "label": 43,
+        "name": "shared_argument"
+      },
+      {
+        "chain": [
+          [
+            "Grid.py",
+            89,
+            107
+          ],
+          [
+            "Grid.py",
+            144,
+            151
+          ]
+        ],
+        "computed": 94,
+        "extension": "py",
+        "label": 43,
+        "name": "shared_argument"
+      },
+      {
+        "chain": [
+          [
+            "Grid.js",
+            117,
+            135
+          ],
+          [
+            "Grid.js",
+            181,
+            188
+          ]
+        ],
+        "computed": 94,
+        "extension": "js",
+        "label": 43,
+        "name": "shared_argument"
+      },
+      {
+        "chain": [
+          [
+            "Grid.ts",
+            157,
+            175
+          ],
+          [
+            "Grid.ts",
+            229,
+            236
+          ]
+        ],
+        "computed": 94,
+        "extension": "ts",
+        "label": 43,
+        "name": "shared_argument"
+      },
+      {
+        "chain": [
+          [
+            "Grid.go",
+            128,
+            146
+          ],
+          [
+            "Grid.go",
+            191,
+            198
+          ]
+        ],
+        "computed": 94,
+        "extension": "go",
+        "label": 43,
+        "name": "shared_argument"
+      },
+      {
+        "chain": [
+          [
+            "Grid.rs",
+            131,
+            149
+          ],
+          [
+            "Grid.rs",
+            196,
+            203
+          ]
+        ],
+        "computed": 94,
+        "extension": "rs",
+        "label": 43,
+        "name": "shared_argument"
+      }
+    ],
+    "raw": {
+      "chains": {
+        "assertions": 331,
+        "excluded": 30,
+        "excludedCorrect": 24,
+        "excludedMissing": 6,
+        "outside": 0,
+        "partialOutside": 0,
+        "reachable": 697,
+        "reachableCorrect": 301,
+        "reachableMissing": 390,
+        "reachableWrong": 6,
+        "uncertain": 5,
+        "uncertainClaims": 0,
+        "unknownRows": 11,
+        "unrelated": 0,
+        "unrelatedClaims": 0
+      },
+      "roots": {
+        "closed": 73,
+        "closedReportedUnknown": 18,
+        "errors": 0,
+        "exactClosed": 49,
+        "exactKnownWithEvidence": 54,
+        "incomplete": 28,
+        "open": 10,
+        "openClaimedComplete": 0,
+        "openWithValues": 5,
+        "total": 83
+      },
+      "values": {
+        "eligible": 73,
+        "errors": 0,
+        "exact": 49,
+        "unknown": 18,
+        "unmatched": 6
+      }
+    },
+    "updateFailures": {
+      "independent": 0,
+      "oneChange": 0,
+      "precise": 0,
+      "stable": 0
+    },
+    "updates": 35
+  },
+  "replay": {
+    "groups": {
+      "depth_budget": {
+        "assertions": 6,
+        "errors": 0,
+        "exactClosed": 0,
+        "incomplete": 6,
+        "open": 0,
+        "openClaimedComplete": 0,
+        "outside": 0,
+        "partialOutside": 0,
+        "reachable": 12,
+        "reachableCorrect": 6,
+        "reachableMissing": 6,
+        "snapshots": 6,
+        "uncertain": 0,
+        "uncertainClaims": 0,
+        "unknownRows": 0,
+        "unrelated": 0,
+        "unrelatedClaims": 0
+      },
+      "ordinary": {
+        "assertions": 127,
+        "errors": 0,
+        "exactClosed": 55,
+        "excluded": 30,
+        "excludedCorrect": 30,
+        "incomplete": 10,
+        "open": 10,
+        "openClaimedComplete": 0,
+        "outside": 0,
+        "partialOutside": 0,
+        "reachable": 97,
+        "reachableCorrect": 97,
+        "snapshots": 65,
+        "uncertain": 5,
+        "uncertainClaims": 0,
+        "unknownRows": 5,
+        "unrelated": 0,
+        "unrelatedClaims": 0
+      },
+      "quarantine": {
+        "assertions": 12,
+        "errors": 0,
+        "exactClosed": 0,
+        "incomplete": 0,
+        "open": 0,
+        "openClaimedComplete": 0,
+        "outside": 0,
+        "partialOutside": 0,
+        "reachable": 12,
+        "reachableCorrect": 6,
+        "reachableWrong": 6,
+        "snapshots": 6,
+        "uncertain": 0,
+        "uncertainClaims": 0,
+        "unknownRows": 0,
+        "unrelated": 0,
+        "unrelatedClaims": 0
+      },
+      "width_budget": {
+        "assertions": 192,
+        "errors": 0,
+        "exactClosed": 0,
+        "incomplete": 6,
+        "open": 0,
+        "openClaimedComplete": 0,
+        "outside": 0,
+        "partialOutside": 0,
+        "reachable": 576,
+        "reachableCorrect": 192,
+        "reachableMissing": 384,
+        "snapshots": 6,
+        "uncertain": 0,
+        "uncertainClaims": 0,
+        "unknownRows": 0,
+        "unrelated": 0,
+        "unrelatedClaims": 0
+      }
+    },
+    "labelMismatches": [
+      {
+        "chain": [
+          [
+            "Grid.java",
+            139,
+            157
+          ],
+          [
+            "Grid.java",
+            205,
+            212
+          ]
+        ],
+        "computed": 94,
+        "extension": "java",
+        "label": 43,
+        "name": "shared_argument"
+      },
+      {
+        "chain": [
+          [
+            "Grid.py",
+            89,
+            107
+          ],
+          [
+            "Grid.py",
+            144,
+            151
+          ]
+        ],
+        "computed": 94,
+        "extension": "py",
+        "label": 43,
+        "name": "shared_argument"
+      },
+      {
+        "chain": [
+          [
+            "Grid.js",
+            117,
+            135
+          ],
+          [
+            "Grid.js",
+            181,
+            188
+          ]
+        ],
+        "computed": 94,
+        "extension": "js",
+        "label": 43,
+        "name": "shared_argument"
+      },
+      {
+        "chain": [
+          [
+            "Grid.ts",
+            157,
+            175
+          ],
+          [
+            "Grid.ts",
+            229,
+            236
+          ]
+        ],
+        "computed": 94,
+        "extension": "ts",
+        "label": 43,
+        "name": "shared_argument"
+      },
+      {
+        "chain": [
+          [
+            "Grid.go",
+            128,
+            146
+          ],
+          [
+            "Grid.go",
+            191,
+            198
+          ]
+        ],
+        "computed": 94,
+        "extension": "go",
+        "label": 43,
+        "name": "shared_argument"
+      },
+      {
+        "chain": [
+          [
+            "Grid.rs",
+            131,
+            149
+          ],
+          [
+            "Grid.rs",
+            196,
+            203
+          ]
+        ],
+        "computed": 94,
+        "extension": "rs",
+        "label": 43,
+        "name": "shared_argument"
+      }
+    ],
+    "raw": {
+      "chains": {
+        "assertions": 337,
+        "excluded": 30,
+        "excludedCorrect": 30,
+        "outside": 0,
+        "partialOutside": 0,
+        "reachable": 697,
+        "reachableCorrect": 301,
+        "reachableMissing": 390,
+        "reachableWrong": 6,
+        "uncertain": 5,
+        "uncertainClaims": 0,
+        "unknownRows": 5,
+        "unrelated": 0,
+        "unrelatedClaims": 0
+      },
+      "roots": {
+        "closed": 73,
+        "closedReportedUnknown": 12,
+        "errors": 0,
+        "exactClosed": 55,
+        "exactKnownWithEvidence": 60,
+        "incomplete": 22,
+        "open": 10,
+        "openClaimedComplete": 0,
+        "openWithValues": 5,
+        "total": 83
+      },
+      "values": {
+        "eligible": 73,
+        "errors": 0,
+        "exact": 55,
+        "unknown": 12,
+        "unmatched": 6
+      }
+    },
+    "updateFailures": {
+      "independent": 0,
+      "oneChange": 0,
+      "precise": 0,
+      "stable": 0
+    },
+    "updates": 35
+  }
+}

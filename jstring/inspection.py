@@ -22,8 +22,9 @@ STANDARD = (*DEFAULT_FACTS, "interproc", "parameters", "aliases", "ir", "reachin
             "dominance", "types", "state", "constraints", "reachability")
 SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "conversions",
                "identities", "slice", "shifts", "quotients", "loops", "callers", "guards", "binding", "arity",
-               "sql_logic")
-_LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic"}
+               "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions")
+_LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic",
+                  "representation", "iterations", "uses", "arguments", "promotions"}
 _OPERATORS = {"shifts": frozenset({"<<", ">>", ">>>"}), "quotients": frozenset({"/", "//", "%"})}
 FACTS = (*STANDARD, *SPECIALIZED)
 EXTENDED = FACTS[len(DEFAULT_FACTS):]
@@ -211,19 +212,57 @@ class _UnitIndex:
 
     def __init__(self):
         self.units = {}
+        self._local = {}
+
+    def reuse(self, previous, snapshot):
+        """Transfer only materialized, file-local graph data for identical trees.
+
+        A call index or specialized answer may depend on a different file.
+        Do not copy it, the old unit, or any reference to its Inspector.
+        Dormant data does not consume the new snapshot's query quota.
+        """
+        if not previous.units:
+            return
+        roots = set(snapshot._roots.values())
+        available = 65_536
+        for i, (node, unit) in enumerate(reversed(previous.units.items())):
+            if i == 128:
+                break
+            if "ir" not in unit.__dict__ or node.descendant_count > available:
+                continue
+            root = node
+            for _ in range(64):
+                parent = root.parent
+                if parent is None:
+                    break
+                root = parent
+            if root not in roots:
+                continue
+            available -= node.descendant_count
+            copy = _Unit(node, unit.lang)
+            copy._bindings, copy._cfg = unit._bindings, unit._cfg
+            for name in ("deep_cfg", "ir", "reaching"):
+                if name in unit.__dict__:
+                    copy.__dict__[name] = unit.__dict__[name]
+            self._local[node] = copy
 
     def __call__(self, anchor: Node, lang: str) -> _Unit:
         if anchor not in self.units:
             if len(self.units) >= 2048:
                 raise ValueError("analysis unit limit exceeded")
-            self.units[anchor] = _Unit(anchor, lang)
+            shared = self._local.pop(anchor, None)
+            self.units[anchor] = shared if shared is not None and shared.lang == lang else _Unit(anchor, lang)
         return self.units[anchor]
 
 
 def _detach(data):
     """Snapshot facts are JSON trees with immutable leaves. Copy their containers."""
     if type(data) is dict:
-        return {key: _detach(value) for key, value in data.items()}
+        result = data.copy()
+        for key, value in data.items():
+            if type(value) is dict or type(value) is list:
+                result[key] = _detach(value)
+        return result
     if type(data) is list:
         return [_detach(value) for value in data]
     return data
@@ -245,10 +284,13 @@ class Inspector:
         self._scopes = ScopeIndex()
         self._resolver = self._call_values = self._roles = self._aliases = self._dataflow = None
         self._dependencies = self._callers = None
+        self._contexts = None
         self._special = self._python = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
-        return Inspector(self.evaluator.updated(sources, languages=languages))
+        view = Inspector(self.evaluator.updated(sources, languages=languages))
+        view._unit.reuse(self._unit, view.evaluator)
+        return view
 
     def _returns(self, file: str, node: Node) -> dict:
         """Summarize written return expressions, not all possible runtime exits."""
@@ -328,11 +370,23 @@ class Inspector:
             from .guards import describe
         elif key == "sql_logic":
             from .sql_logic import describe
+        elif key == "representation":
+            from .representation import describe
+        elif key == "iterations":
+            from .iterations import describe
+        elif key == "uses":
+            from .uses import describe
+        elif key == "arguments":
+            from .arguments import describe
+        elif key == "promotions":
+            from .promotions import describe
         elif key == "arity":
             from .arity import describe
         else:
             raise ValueError("unknown local query")
         result = describe(self._resolver if key == "arity" else self._dataflow, file, node, unit)
+        if key == "iterations" and result.get("proof") == "builtin-range":
+            result["assumptions"] = ["standard Python builtins"]
         # Each supported result has its own hard cap on evidence and ranges.
         self._special[token] = result
         if len(self._special) > 128:
@@ -376,21 +430,27 @@ class Inspector:
             return self._resolver.types.describe(file, node)
         if key == "arity":
             return self._local_query(key, file, node, unit)
-        if key == "callers":
+        if key in {"callers", "contexts"}:
             if self._callers is None:
                 from .callers import Callers
                 self._callers = Callers(self.evaluator, self._resolver, self._unit)
-            return self._callers.describe(file, node, unit)
+            if key == "callers":
+                return self._callers.describe(file, node, unit)
         if key == "dependencies":
             if self._dependencies is None:
                 from .dependencies import Dependencies
                 self._dependencies = Dependencies(self.evaluator, self._resolver)
             return self._dependencies.describe(file, node)
-        if key in {"state", "constraints", "reachability"} or key in _LOCAL_QUERIES:
+        if key in {"state", "constraints", "reachability", "contexts"} or key in _LOCAL_QUERIES:
             if self._dataflow is None:
                 from .dataflow import DataFlow
                 self._dataflow = DataFlow(self.evaluator, self._resolver, self._unit, calls=self._call_values)
                 self._call_values = self._dataflow.calls
+            if key == "contexts":
+                if self._contexts is None:
+                    from .contexts import Contexts
+                    self._contexts = Contexts(self._dataflow, self._callers)
+                return self._contexts.describe(file, node, unit)
             if key in _LOCAL_QUERIES:
                 return self._local_query(key, file, node, unit)
             return self._dataflow.describe(key, file, node, unit)

@@ -1,0 +1,8430 @@
+{
+  "byGroup": {
+    "budget": {
+      "exact": 5,
+      "mixedOpaque": 1,
+      "mixedOpen": 1,
+      "opaque": 7,
+      "provedMust": 2,
+      "provedNever": 2,
+      "unresolvedMust": 3,
+      "unresolvedNever": 3
+    },
+    "entry": {
+      "exact": 2,
+      "mixedOpen": 2,
+      "superset": 14,
+      "unresolvedMust": 7,
+      "unresolvedNever": 7
+    },
+    "expressions": {
+      "exact": 10,
+      "mixedOpen": 9,
+      "provedMust": 5,
+      "provedNever": 2,
+      "superset": 18,
+      "unresolvedMust": 8,
+      "unresolvedNever": 4
+    },
+    "loops": {
+      "exact": 8,
+      "mixedOpen": 6,
+      "provedMust": 1,
+      "provedNever": 8,
+      "superset": 16,
+      "unresolvedMust": 7,
+      "unresolvedNever": 2
+    },
+    "relations": {
+      "exact": 9,
+      "mixedOpen": 27,
+      "superset": 27,
+      "unresolvedMust": 3,
+      "unresolvedNever": 6
+    },
+    "repeat": {
+      "mixedOpen": 24,
+      "superset": 36,
+      "unresolvedMust": 6,
+      "unresolvedNever": 6
+    },
+    "rewrite": {
+      "exact": 18,
+      "mixedOpen": 16,
+      "provedMust": 2,
+      "superset": 6,
+      "unresolvedMust": 6
+    },
+    "scope": {
+      "exact": 6,
+      "mixedOpen": 4,
+      "provedNever": 3,
+      "superset": 2,
+      "unresolvedNever": 1
+    }
+  },
+  "bypass": 64,
+  "cases": 184,
+  "coldMs": 85.240365,
+  "decisions": {
+    "mixedOpaque": 1,
+    "mixedOpen": 89,
+    "provedMust": 10,
+    "provedNever": 15,
+    "unresolvedMust": 40,
+    "unresolvedNever": 29
+  },
+  "engineSha256": "f8dfe8de38f9896024efe3fc5d9f4be8d009e5ba851773f2bc9d3201ea821be6",
+  "evidence": {
+    "exact": 58,
+    "opaque": 7,
+    "superset": 119
+  },
+  "factBytes": 91736,
+  "failures": [],
+  "groups": {
+    "budget": 12,
+    "entry": 16,
+    "expressions": 28,
+    "loops": 24,
+    "relations": 36,
+    "repeat": 36,
+    "rewrite": 24,
+    "scope": 8
+  },
+  "inputsSha256": "91afe1a7b3f99fa627d504cfa58f12b289269143b50d59c311aa1221a33439d1",
+  "labels": {
+    "mixed": 90,
+    "must": 50,
+    "never": 44
+  },
+  "paths": 2088,
+  "review": [
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 0,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            119,
+            120
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            154,
+            155
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "repeat",
+      "index": 1,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            112,
+            113
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            155,
+            156
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 2,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            178,
+            179
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            158,
+            159
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "repeat",
+      "index": 3,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            119,
+            120
+          ],
+          [
+            "read",
+            157,
+            158
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 4,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            112,
+            113
+          ],
+          [
+            "read",
+            158,
+            159
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 5,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            161,
+            162
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            181,
+            182
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 6,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            122,
+            123
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            160,
+            161
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "repeat",
+      "index": 7,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            115,
+            116
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            161,
+            162
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 8,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            184,
+            185
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            164,
+            165
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "repeat",
+      "index": 9,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            122,
+            123
+          ],
+          [
+            "read",
+            163,
+            164
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 10,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            115,
+            116
+          ],
+          [
+            "read",
+            164,
+            165
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 11,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            167,
+            168
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            187,
+            188
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 12,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            126,
+            127
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            168,
+            169
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "repeat",
+      "index": 13,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            119,
+            120
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            169,
+            170
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 14,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            192,
+            193
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            172,
+            173
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "repeat",
+      "index": 15,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            126,
+            127
+          ],
+          [
+            "read",
+            171,
+            172
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 16,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            119,
+            120
+          ],
+          [
+            "read",
+            172,
+            173
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 17,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            175,
+            176
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            195,
+            196
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 18,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            126,
+            127
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            168,
+            169
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "repeat",
+      "index": 19,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            119,
+            120
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            169,
+            170
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 20,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            192,
+            193
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            172,
+            173
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "repeat",
+      "index": 21,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            126,
+            127
+          ],
+          [
+            "read",
+            171,
+            172
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 22,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            119,
+            120
+          ],
+          [
+            "read",
+            172,
+            173
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 23,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            175,
+            176
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            195,
+            196
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 24,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            126,
+            127
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            168,
+            169
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "repeat",
+      "index": 25,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            119,
+            120
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            169,
+            170
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 26,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            192,
+            193
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            172,
+            173
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "repeat",
+      "index": 27,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            126,
+            127
+          ],
+          [
+            "read",
+            171,
+            172
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 28,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            119,
+            120
+          ],
+          [
+            "read",
+            172,
+            173
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 29,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            175,
+            176
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            195,
+            196
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 30,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            126,
+            127
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            168,
+            169
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "repeat",
+      "index": 31,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            119,
+            120
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            169,
+            170
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 32,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            192,
+            193
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            172,
+            173
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "repeat",
+      "index": 33,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            126,
+            127
+          ],
+          [
+            "read",
+            171,
+            172
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 34,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            119,
+            120
+          ],
+          [
+            "read",
+            172,
+            173
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "repeat",
+      "index": 35,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            175,
+            176
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            195,
+            196
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 36,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            126,
+            127
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            168,
+            169
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "relations",
+      "index": 37,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            119,
+            120
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            169,
+            170
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 38,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            192,
+            193
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            172,
+            173
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "relations",
+      "index": 39,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            126,
+            127
+          ],
+          [
+            "read",
+            174,
+            175
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 40,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            119,
+            120
+          ],
+          [
+            "read",
+            175,
+            176
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 41,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            178,
+            179
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            198,
+            199
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "relations",
+      "index": 42,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            126,
+            127
+          ],
+          [
+            "read",
+            174,
+            175
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 43,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            119,
+            120
+          ],
+          [
+            "read",
+            175,
+            176
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 44,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            178,
+            179
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            198,
+            199
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 45,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            126,
+            127
+          ],
+          [
+            "read",
+            161,
+            162
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 46,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            119,
+            120
+          ],
+          [
+            "read",
+            162,
+            163
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 47,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            165,
+            166
+          ],
+          [
+            "read",
+            185,
+            186
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 48,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            119,
+            120
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            161,
+            162
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "relations",
+      "index": 49,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            112,
+            113
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            162,
+            163
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 50,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            185,
+            186
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            165,
+            166
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 51,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            126,
+            127
+          ],
+          [
+            "read",
+            168,
+            169
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 52,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            119,
+            120
+          ],
+          [
+            "read",
+            169,
+            170
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 53,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            172,
+            173
+          ],
+          [
+            "read",
+            192,
+            193
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 54,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            126,
+            127
+          ],
+          [
+            "read",
+            171,
+            172
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 55,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            119,
+            120
+          ],
+          [
+            "read",
+            172,
+            173
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 56,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            175,
+            176
+          ],
+          [
+            "read",
+            195,
+            196
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "relations",
+      "index": 57,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            126,
+            127
+          ],
+          [
+            "read",
+            167,
+            168
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 58,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            119,
+            120
+          ],
+          [
+            "read",
+            168,
+            169
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 59,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            171,
+            172
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            191,
+            192
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 60,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            126,
+            127
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            188,
+            189
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "relations",
+      "index": 61,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            119,
+            120
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            189,
+            190
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 62,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            212,
+            213
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            192,
+            193
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 63,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            136,
+            137
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            181,
+            182
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "relations",
+      "index": 64,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            129,
+            130
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            182,
+            183
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 65,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            205,
+            206
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            185,
+            186
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 66,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            129,
+            130
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            188,
+            189
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "relations",
+      "index": 67,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            122,
+            123
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            189,
+            190
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 68,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            212,
+            213
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            192,
+            193
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 69,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            133,
+            134
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            189,
+            190
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "relations",
+      "index": 70,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            126,
+            127
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            190,
+            191
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "relations",
+      "index": 71,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            213,
+            214
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            193,
+            194
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "rewrite",
+      "index": 72,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            119,
+            120
+          ],
+          [
+            "read",
+            168,
+            169
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "rewrite",
+      "index": 73,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            175,
+            176
+          ]
+        ],
+        "extra": [
+          [
+            "overwrite",
+            147,
+            148
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 74,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            119,
+            120
+          ],
+          [
+            "read",
+            165,
+            166
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 75,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            144,
+            145
+          ],
+          [
+            "read",
+            172,
+            173
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 76,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            119,
+            120
+          ],
+          [
+            "read",
+            171,
+            172
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 77,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            150,
+            151
+          ],
+          [
+            "read",
+            178,
+            179
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 78,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            119,
+            120
+          ],
+          [
+            "read",
+            172,
+            173
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 79,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            151,
+            152
+          ],
+          [
+            "read",
+            179,
+            180
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedMust",
+      "evidence": "exact",
+      "expected": "must",
+      "group": "rewrite",
+      "index": 80,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            119,
+            120
+          ],
+          [
+            "read",
+            168,
+            169
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "must"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 81,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            147,
+            148
+          ],
+          [
+            "read",
+            175,
+            176
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 82,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            119,
+            120
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "rewrite",
+      "index": 83,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            176,
+            177
+          ]
+        ],
+        "extra": [
+          [
+            "overwrite",
+            148,
+            149
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "rewrite",
+      "index": 84,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            144,
+            145
+          ],
+          [
+            "read",
+            202,
+            203
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "rewrite",
+      "index": 85,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            209,
+            210
+          ]
+        ],
+        "extra": [
+          [
+            "overwrite",
+            181,
+            182
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 86,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            144,
+            145
+          ],
+          [
+            "read",
+            196,
+            197
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 87,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            175,
+            176
+          ],
+          [
+            "read",
+            203,
+            204
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 88,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            144,
+            145
+          ],
+          [
+            "read",
+            205,
+            206
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 89,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            184,
+            185
+          ],
+          [
+            "read",
+            212,
+            213
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 90,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            144,
+            145
+          ],
+          [
+            "read",
+            206,
+            207
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 91,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            185,
+            186
+          ],
+          [
+            "read",
+            213,
+            214
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedMust",
+      "evidence": "exact",
+      "expected": "must",
+      "group": "rewrite",
+      "index": 92,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            144,
+            145
+          ],
+          [
+            "read",
+            199,
+            200
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "must"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 93,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            178,
+            179
+          ],
+          [
+            "read",
+            206,
+            207
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "rewrite",
+      "index": 94,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            144,
+            145
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "rewrite",
+      "index": 95,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            207,
+            208
+          ]
+        ],
+        "extra": [
+          [
+            "overwrite",
+            179,
+            180
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "entry",
+      "index": 96,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            157,
+            158
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "entry",
+      "index": 97,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            181,
+            182
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "entry",
+      "index": 98,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            160,
+            161
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "entry",
+      "index": 99,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            184,
+            185
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "entry",
+      "index": 100,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            171,
+            172
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "entry",
+      "index": 101,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            195,
+            196
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "entry",
+      "index": 102,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            164,
+            165
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "entry",
+      "index": 103,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            188,
+            189
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "entry",
+      "index": 104,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            164,
+            165
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "entry",
+      "index": 105,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            188,
+            189
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "entry",
+      "index": 106,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            167,
+            168
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "entry",
+      "index": 107,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            191,
+            192
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "entry",
+      "index": 108,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            170,
+            171
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "entry",
+      "index": 109,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            194,
+            195
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "entry",
+      "index": 110,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            164,
+            165
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "entry",
+      "index": 111,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            188,
+            189
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "exact",
+      "expected": "never",
+      "group": "scope",
+      "index": 112,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "scope",
+      "index": 113,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            131,
+            132
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "exact",
+      "expected": "never",
+      "group": "scope",
+      "index": 114,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            124,
+            125
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "scope",
+      "index": 115,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            179,
+            180
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "scope",
+      "index": 116,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            124,
+            125
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            173,
+            174
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "scope",
+      "index": 117,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            124,
+            125
+          ],
+          [
+            "read",
+            176,
+            177
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "exact",
+      "expected": "never",
+      "group": "scope",
+      "index": 118,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "scope",
+      "index": 119,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            176,
+            177
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "expressions",
+      "index": 120,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            111,
+            112
+          ],
+          [
+            "read",
+            126,
+            127
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "expressions",
+      "index": 121,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            108,
+            109
+          ],
+          [
+            "read",
+            123,
+            124
+          ]
+        ],
+        "extra": [
+          [
+            "overwrite",
+            97,
+            98
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "expressions",
+      "index": 122,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            111,
+            112
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            123,
+            124
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "expressions",
+      "index": 123,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            97,
+            98
+          ],
+          [
+            "read",
+            108,
+            109
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            120,
+            121
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "expressions",
+      "index": 124,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            116,
+            117
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "expressions",
+      "index": 125,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            97,
+            98
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            113,
+            114
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "expressions",
+      "index": 126,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            119,
+            120
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "expressions",
+      "index": 127,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            97,
+            98
+          ],
+          [
+            "read",
+            116,
+            117
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "expressions",
+      "index": 128,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            119,
+            120
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "expressions",
+      "index": 129,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            97,
+            98
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            116,
+            117
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "expressions",
+      "index": 130,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            120,
+            121
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "expressions",
+      "index": 131,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            97,
+            98
+          ],
+          [
+            "read",
+            117,
+            118
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "expressions",
+      "index": 132,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            109,
+            110
+          ],
+          [
+            "read",
+            122,
+            123
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "expressions",
+      "index": 133,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            106,
+            107
+          ],
+          [
+            "read",
+            119,
+            120
+          ]
+        ],
+        "extra": [
+          [
+            "overwrite",
+            97,
+            98
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedMust",
+      "evidence": "exact",
+      "expected": "must",
+      "group": "expressions",
+      "index": 134,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            106,
+            107
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "must"
+    },
+    {
+      "decision": "provedMust",
+      "evidence": "exact",
+      "expected": "must",
+      "group": "expressions",
+      "index": 135,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            103,
+            104
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "must"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "expressions",
+      "index": 136,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            111,
+            112
+          ],
+          [
+            "read",
+            126,
+            127
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "expressions",
+      "index": 137,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            108,
+            109
+          ],
+          [
+            "read",
+            123,
+            124
+          ]
+        ],
+        "extra": [
+          [
+            "overwrite",
+            97,
+            98
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "expressions",
+      "index": 138,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            119,
+            120
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            123,
+            124
+          ]
+        ],
+        "missing": []
+      },
+      "status": "must"
+    },
+    {
+      "decision": "provedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "expressions",
+      "index": 139,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            116,
+            117
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            120,
+            121
+          ]
+        ],
+        "missing": []
+      },
+      "status": "must"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "expressions",
+      "index": 140,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            133,
+            134
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            122,
+            123
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "expressions",
+      "index": 141,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            97,
+            98
+          ],
+          [
+            "read",
+            130,
+            131
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            119,
+            120
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "expressions",
+      "index": 142,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            111,
+            112
+          ],
+          [
+            "read",
+            125,
+            126
+          ]
+        ],
+        "extra": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "expressions",
+      "index": 143,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            108,
+            109
+          ],
+          [
+            "read",
+            122,
+            123
+          ]
+        ],
+        "extra": [
+          [
+            "overwrite",
+            97,
+            98
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "exact",
+      "expected": "never",
+      "group": "expressions",
+      "index": 144,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "provedMust",
+      "evidence": "exact",
+      "expected": "must",
+      "group": "expressions",
+      "index": 145,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            119,
+            120
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "must"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "exact",
+      "expected": "never",
+      "group": "expressions",
+      "index": 146,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            112,
+            113
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "expressions",
+      "index": 147,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            134,
+            135
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "exact",
+      "expected": "never",
+      "group": "loops",
+      "index": 148,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "cycle",
+            103,
+            106
+          ],
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "loops",
+      "index": 149,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "cycle",
+            103,
+            106
+          ],
+          [
+            "read",
+            126,
+            127
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "loops",
+      "index": 150,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "cycle",
+            103,
+            106
+          ]
+        ],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "loops",
+      "index": 151,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            143,
+            144
+          ]
+        ],
+        "extra": [
+          [
+            "cycle",
+            103,
+            106
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "loops",
+      "index": 152,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "cycle",
+            103,
+            106
+          ]
+        ],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "loops",
+      "index": 153,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            164,
+            165
+          ]
+        ],
+        "extra": [
+          [
+            "cycle",
+            103,
+            106
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "exact",
+      "expected": "never",
+      "group": "loops",
+      "index": 154,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "cycle",
+            103,
+            106
+          ],
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "loops",
+      "index": 155,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "cycle",
+            103,
+            106
+          ],
+          [
+            "read",
+            180,
+            181
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "loops",
+      "index": 156,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "cycle",
+            103,
+            106
+          ],
+          [
+            "read",
+            142,
+            143
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "loops",
+      "index": 157,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            187,
+            188
+          ]
+        ],
+        "extra": [
+          [
+            "cycle",
+            103,
+            106
+          ],
+          [
+            "read",
+            142,
+            143
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "loops",
+      "index": 158,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "cycle",
+            103,
+            106
+          ],
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            139,
+            140
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "loops",
+      "index": 159,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "cycle",
+            103,
+            106
+          ],
+          [
+            "read",
+            139,
+            140
+          ],
+          [
+            "read",
+            183,
+            184
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "loops",
+      "index": 160,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "cycle",
+            103,
+            113
+          ]
+        ],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "loops",
+      "index": 161,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            166,
+            167
+          ]
+        ],
+        "extra": [
+          [
+            "cycle",
+            103,
+            113
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "loops",
+      "index": 162,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "cycle",
+            103,
+            113
+          ]
+        ],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "loops",
+      "index": 163,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            163,
+            164
+          ]
+        ],
+        "extra": [
+          [
+            "cycle",
+            103,
+            113
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "loops",
+      "index": 164,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            110,
+            111
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedMust",
+      "evidence": "exact",
+      "expected": "must",
+      "group": "loops",
+      "index": 165,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            110,
+            111
+          ],
+          [
+            "read",
+            150,
+            151
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "must"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "loops",
+      "index": 166,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "overwrite",
+            166,
+            167
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            149,
+            150
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "superset",
+      "expected": "mixed",
+      "group": "loops",
+      "index": 167,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            166,
+            167
+          ],
+          [
+            "read",
+            207,
+            208
+          ]
+        ],
+        "extra": [
+          [
+            "read",
+            149,
+            150
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "loops",
+      "index": 168,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "cycle",
+            103,
+            106
+          ]
+        ],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "loops",
+      "index": 169,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            180,
+            181
+          ]
+        ],
+        "extra": [
+          [
+            "cycle",
+            103,
+            106
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "superset",
+      "expected": "never",
+      "group": "loops",
+      "index": 170,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ]
+        ],
+        "extra": [
+          [
+            "cycle",
+            103,
+            106
+          ]
+        ],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "superset",
+      "expected": "must",
+      "group": "loops",
+      "index": 171,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            155,
+            156
+          ]
+        ],
+        "extra": [
+          [
+            "cycle",
+            103,
+            106
+          ]
+        ],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedMust",
+      "evidence": "exact",
+      "expected": "must",
+      "group": "budget",
+      "index": 172,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            231,
+            232
+          ],
+          [
+            "read",
+            276,
+            277
+          ],
+          [
+            "read",
+            355,
+            356
+          ],
+          [
+            "read",
+            400,
+            401
+          ],
+          [
+            "read",
+            509,
+            510
+          ],
+          [
+            "read",
+            554,
+            555
+          ],
+          [
+            "read",
+            633,
+            634
+          ],
+          [
+            "read",
+            678,
+            679
+          ],
+          [
+            "read",
+            813,
+            814
+          ],
+          [
+            "read",
+            858,
+            859
+          ],
+          [
+            "read",
+            937,
+            938
+          ],
+          [
+            "read",
+            982,
+            983
+          ],
+          [
+            "read",
+            1091,
+            1092
+          ],
+          [
+            "read",
+            1136,
+            1137
+          ],
+          [
+            "read",
+            1215,
+            1216
+          ],
+          [
+            "read",
+            1260,
+            1261
+          ],
+          [
+            "read",
+            1417,
+            1418
+          ],
+          [
+            "read",
+            1462,
+            1463
+          ],
+          [
+            "read",
+            1541,
+            1542
+          ],
+          [
+            "read",
+            1586,
+            1587
+          ],
+          [
+            "read",
+            1695,
+            1696
+          ],
+          [
+            "read",
+            1740,
+            1741
+          ],
+          [
+            "read",
+            1819,
+            1820
+          ],
+          [
+            "read",
+            1864,
+            1865
+          ],
+          [
+            "read",
+            1999,
+            2000
+          ],
+          [
+            "read",
+            2044,
+            2045
+          ],
+          [
+            "read",
+            2123,
+            2124
+          ],
+          [
+            "read",
+            2168,
+            2169
+          ],
+          [
+            "read",
+            2277,
+            2278
+          ],
+          [
+            "read",
+            2322,
+            2323
+          ],
+          [
+            "read",
+            2401,
+            2402
+          ],
+          [
+            "read",
+            2446,
+            2447
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "must"
+    },
+    {
+      "decision": "provedMust",
+      "evidence": "exact",
+      "expected": "must",
+      "group": "budget",
+      "index": 173,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "read",
+            269,
+            270
+          ],
+          [
+            "read",
+            318,
+            319
+          ],
+          [
+            "read",
+            405,
+            406
+          ],
+          [
+            "read",
+            454,
+            455
+          ],
+          [
+            "read",
+            575,
+            576
+          ],
+          [
+            "read",
+            624,
+            625
+          ],
+          [
+            "read",
+            711,
+            712
+          ],
+          [
+            "read",
+            760,
+            761
+          ],
+          [
+            "read",
+            911,
+            912
+          ],
+          [
+            "read",
+            960,
+            961
+          ],
+          [
+            "read",
+            1047,
+            1048
+          ],
+          [
+            "read",
+            1096,
+            1097
+          ],
+          [
+            "read",
+            1217,
+            1218
+          ],
+          [
+            "read",
+            1266,
+            1267
+          ],
+          [
+            "read",
+            1353,
+            1354
+          ],
+          [
+            "read",
+            1402,
+            1403
+          ],
+          [
+            "read",
+            1579,
+            1580
+          ],
+          [
+            "read",
+            1628,
+            1629
+          ],
+          [
+            "read",
+            1715,
+            1716
+          ],
+          [
+            "read",
+            1764,
+            1765
+          ],
+          [
+            "read",
+            1885,
+            1886
+          ],
+          [
+            "read",
+            1934,
+            1935
+          ],
+          [
+            "read",
+            2021,
+            2022
+          ],
+          [
+            "read",
+            2070,
+            2071
+          ],
+          [
+            "read",
+            2221,
+            2222
+          ],
+          [
+            "read",
+            2270,
+            2271
+          ],
+          [
+            "read",
+            2357,
+            2358
+          ],
+          [
+            "read",
+            2406,
+            2407
+          ],
+          [
+            "read",
+            2527,
+            2528
+          ],
+          [
+            "read",
+            2576,
+            2577
+          ],
+          [
+            "read",
+            2663,
+            2664
+          ],
+          [
+            "read",
+            2712,
+            2713
+          ],
+          [
+            "read",
+            2911,
+            2912
+          ],
+          [
+            "read",
+            2960,
+            2961
+          ],
+          [
+            "read",
+            3047,
+            3048
+          ],
+          [
+            "read",
+            3096,
+            3097
+          ],
+          [
+            "read",
+            3217,
+            3218
+          ],
+          [
+            "read",
+            3266,
+            3267
+          ],
+          [
+            "read",
+            3353,
+            3354
+          ],
+          [
+            "read",
+            3402,
+            3403
+          ],
+          [
+            "read",
+            3553,
+            3554
+          ],
+          [
+            "read",
+            3602,
+            3603
+          ],
+          [
+            "read",
+            3689,
+            3690
+          ],
+          [
+            "read",
+            3738,
+            3739
+          ],
+          [
+            "read",
+            3859,
+            3860
+          ],
+          [
+            "read",
+            3908,
+            3909
+          ],
+          [
+            "read",
+            3995,
+            3996
+          ],
+          [
+            "read",
+            4044,
+            4045
+          ],
+          [
+            "read",
+            4221,
+            4222
+          ],
+          [
+            "read",
+            4270,
+            4271
+          ],
+          [
+            "read",
+            4357,
+            4358
+          ],
+          [
+            "read",
+            4406,
+            4407
+          ],
+          [
+            "read",
+            4527,
+            4528
+          ],
+          [
+            "read",
+            4576,
+            4577
+          ],
+          [
+            "read",
+            4663,
+            4664
+          ],
+          [
+            "read",
+            4712,
+            4713
+          ],
+          [
+            "read",
+            4863,
+            4864
+          ],
+          [
+            "read",
+            4912,
+            4913
+          ],
+          [
+            "read",
+            4999,
+            5000
+          ],
+          [
+            "read",
+            5048,
+            5049
+          ],
+          [
+            "read",
+            5169,
+            5170
+          ],
+          [
+            "read",
+            5218,
+            5219
+          ],
+          [
+            "read",
+            5305,
+            5306
+          ],
+          [
+            "read",
+            5354,
+            5355
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "must"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "opaque",
+      "expected": "must",
+      "group": "budget",
+      "index": 174,
+      "reasons": [
+        "first use evidence limit exceeded"
+      ],
+      "sites": {
+        "deferred": [
+          [
+            "read",
+            281,
+            282
+          ],
+          [
+            "read",
+            330,
+            331
+          ],
+          [
+            "read",
+            417,
+            418
+          ],
+          [
+            "read",
+            466,
+            467
+          ],
+          [
+            "read",
+            587,
+            588
+          ],
+          [
+            "read",
+            636,
+            637
+          ],
+          [
+            "read",
+            723,
+            724
+          ],
+          [
+            "read",
+            772,
+            773
+          ],
+          [
+            "read",
+            923,
+            924
+          ],
+          [
+            "read",
+            972,
+            973
+          ],
+          [
+            "read",
+            1059,
+            1060
+          ],
+          [
+            "read",
+            1108,
+            1109
+          ],
+          [
+            "read",
+            1229,
+            1230
+          ],
+          [
+            "read",
+            1278,
+            1279
+          ],
+          [
+            "read",
+            1365,
+            1366
+          ],
+          [
+            "read",
+            1414,
+            1415
+          ],
+          [
+            "read",
+            1591,
+            1592
+          ],
+          [
+            "read",
+            1640,
+            1641
+          ],
+          [
+            "read",
+            1727,
+            1728
+          ],
+          [
+            "read",
+            1776,
+            1777
+          ],
+          [
+            "read",
+            1897,
+            1898
+          ],
+          [
+            "read",
+            1946,
+            1947
+          ],
+          [
+            "read",
+            2033,
+            2034
+          ],
+          [
+            "read",
+            2082,
+            2083
+          ],
+          [
+            "read",
+            2233,
+            2234
+          ],
+          [
+            "read",
+            2282,
+            2283
+          ],
+          [
+            "read",
+            2369,
+            2370
+          ],
+          [
+            "read",
+            2418,
+            2419
+          ],
+          [
+            "read",
+            2539,
+            2540
+          ],
+          [
+            "read",
+            2588,
+            2589
+          ],
+          [
+            "read",
+            2675,
+            2676
+          ],
+          [
+            "read",
+            2724,
+            2725
+          ],
+          [
+            "read",
+            2923,
+            2924
+          ],
+          [
+            "read",
+            2972,
+            2973
+          ],
+          [
+            "read",
+            3059,
+            3060
+          ],
+          [
+            "read",
+            3108,
+            3109
+          ],
+          [
+            "read",
+            3229,
+            3230
+          ],
+          [
+            "read",
+            3278,
+            3279
+          ],
+          [
+            "read",
+            3365,
+            3366
+          ],
+          [
+            "read",
+            3414,
+            3415
+          ],
+          [
+            "read",
+            3565,
+            3566
+          ],
+          [
+            "read",
+            3614,
+            3615
+          ],
+          [
+            "read",
+            3701,
+            3702
+          ],
+          [
+            "read",
+            3750,
+            3751
+          ],
+          [
+            "read",
+            3871,
+            3872
+          ],
+          [
+            "read",
+            3920,
+            3921
+          ],
+          [
+            "read",
+            4007,
+            4008
+          ],
+          [
+            "read",
+            4056,
+            4057
+          ],
+          [
+            "read",
+            4233,
+            4234
+          ],
+          [
+            "read",
+            4282,
+            4283
+          ],
+          [
+            "read",
+            4369,
+            4370
+          ],
+          [
+            "read",
+            4418,
+            4419
+          ],
+          [
+            "read",
+            4539,
+            4540
+          ],
+          [
+            "read",
+            4588,
+            4589
+          ],
+          [
+            "read",
+            4675,
+            4676
+          ],
+          [
+            "read",
+            4724,
+            4725
+          ],
+          [
+            "read",
+            4875,
+            4876
+          ],
+          [
+            "read",
+            4924,
+            4925
+          ],
+          [
+            "read",
+            5011,
+            5012
+          ],
+          [
+            "read",
+            5060,
+            5061
+          ],
+          [
+            "read",
+            5181,
+            5182
+          ],
+          [
+            "read",
+            5230,
+            5231
+          ],
+          [
+            "read",
+            5317,
+            5318
+          ],
+          [
+            "read",
+            5394,
+            5395
+          ],
+          [
+            "read",
+            5447,
+            5448
+          ]
+        ]
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "opaque",
+      "expected": "must",
+      "group": "budget",
+      "index": 175,
+      "reasons": [
+        "incomplete or exceptional local graph"
+      ],
+      "sites": {
+        "deferred": [
+          [
+            "read",
+            309,
+            310
+          ],
+          [
+            "read",
+            362,
+            363
+          ],
+          [
+            "read",
+            457,
+            458
+          ],
+          [
+            "read",
+            510,
+            511
+          ],
+          [
+            "read",
+            643,
+            644
+          ],
+          [
+            "read",
+            696,
+            697
+          ],
+          [
+            "read",
+            791,
+            792
+          ],
+          [
+            "read",
+            844,
+            845
+          ],
+          [
+            "read",
+            1011,
+            1012
+          ],
+          [
+            "read",
+            1064,
+            1065
+          ],
+          [
+            "read",
+            1159,
+            1160
+          ],
+          [
+            "read",
+            1212,
+            1213
+          ],
+          [
+            "read",
+            1345,
+            1346
+          ],
+          [
+            "read",
+            1398,
+            1399
+          ],
+          [
+            "read",
+            1493,
+            1494
+          ],
+          [
+            "read",
+            1546,
+            1547
+          ],
+          [
+            "read",
+            1743,
+            1744
+          ],
+          [
+            "read",
+            1796,
+            1797
+          ],
+          [
+            "read",
+            1891,
+            1892
+          ],
+          [
+            "read",
+            1944,
+            1945
+          ],
+          [
+            "read",
+            2077,
+            2078
+          ],
+          [
+            "read",
+            2130,
+            2131
+          ],
+          [
+            "read",
+            2225,
+            2226
+          ],
+          [
+            "read",
+            2278,
+            2279
+          ],
+          [
+            "read",
+            2445,
+            2446
+          ],
+          [
+            "read",
+            2498,
+            2499
+          ],
+          [
+            "read",
+            2593,
+            2594
+          ],
+          [
+            "read",
+            2646,
+            2647
+          ],
+          [
+            "read",
+            2779,
+            2780
+          ],
+          [
+            "read",
+            2832,
+            2833
+          ],
+          [
+            "read",
+            2927,
+            2928
+          ],
+          [
+            "read",
+            2980,
+            2981
+          ],
+          [
+            "read",
+            3203,
+            3204
+          ],
+          [
+            "read",
+            3256,
+            3257
+          ],
+          [
+            "read",
+            3351,
+            3352
+          ],
+          [
+            "read",
+            3404,
+            3405
+          ],
+          [
+            "read",
+            3537,
+            3538
+          ],
+          [
+            "read",
+            3590,
+            3591
+          ],
+          [
+            "read",
+            3685,
+            3686
+          ],
+          [
+            "read",
+            3738,
+            3739
+          ],
+          [
+            "read",
+            3905,
+            3906
+          ],
+          [
+            "read",
+            3958,
+            3959
+          ],
+          [
+            "read",
+            4053,
+            4054
+          ],
+          [
+            "read",
+            4106,
+            4107
+          ],
+          [
+            "read",
+            4239,
+            4240
+          ],
+          [
+            "read",
+            4292,
+            4293
+          ],
+          [
+            "read",
+            4387,
+            4388
+          ],
+          [
+            "read",
+            4440,
+            4441
+          ],
+          [
+            "read",
+            4637,
+            4638
+          ],
+          [
+            "read",
+            4690,
+            4691
+          ],
+          [
+            "read",
+            4785,
+            4786
+          ],
+          [
+            "read",
+            4838,
+            4839
+          ],
+          [
+            "read",
+            4971,
+            4972
+          ],
+          [
+            "read",
+            5024,
+            5025
+          ],
+          [
+            "read",
+            5119,
+            5120
+          ],
+          [
+            "read",
+            5172,
+            5173
+          ],
+          [
+            "read",
+            5339,
+            5340
+          ],
+          [
+            "read",
+            5392,
+            5393
+          ],
+          [
+            "read",
+            5487,
+            5488
+          ],
+          [
+            "read",
+            5540,
+            5541
+          ],
+          [
+            "read",
+            5673,
+            5674
+          ],
+          [
+            "read",
+            5726,
+            5727
+          ],
+          [
+            "read",
+            5821,
+            5822
+          ],
+          [
+            "read",
+            5874,
+            5875
+          ],
+          [
+            "read",
+            6119,
+            6120
+          ],
+          [
+            "read",
+            6172,
+            6173
+          ],
+          [
+            "read",
+            6267,
+            6268
+          ],
+          [
+            "read",
+            6320,
+            6321
+          ],
+          [
+            "read",
+            6453,
+            6454
+          ],
+          [
+            "read",
+            6506,
+            6507
+          ],
+          [
+            "read",
+            6601,
+            6602
+          ],
+          [
+            "read",
+            6654,
+            6655
+          ],
+          [
+            "read",
+            6821,
+            6822
+          ],
+          [
+            "read",
+            6874,
+            6875
+          ],
+          [
+            "read",
+            6969,
+            6970
+          ],
+          [
+            "read",
+            7022,
+            7023
+          ],
+          [
+            "read",
+            7155,
+            7156
+          ],
+          [
+            "read",
+            7208,
+            7209
+          ],
+          [
+            "read",
+            7303,
+            7304
+          ],
+          [
+            "read",
+            7356,
+            7357
+          ],
+          [
+            "read",
+            7553,
+            7554
+          ],
+          [
+            "read",
+            7606,
+            7607
+          ],
+          [
+            "read",
+            7701,
+            7702
+          ],
+          [
+            "read",
+            7754,
+            7755
+          ],
+          [
+            "read",
+            7887,
+            7888
+          ],
+          [
+            "read",
+            7940,
+            7941
+          ],
+          [
+            "read",
+            8035,
+            8036
+          ],
+          [
+            "read",
+            8088,
+            8089
+          ],
+          [
+            "read",
+            8255,
+            8256
+          ],
+          [
+            "read",
+            8308,
+            8309
+          ],
+          [
+            "read",
+            8403,
+            8404
+          ],
+          [
+            "read",
+            8456,
+            8457
+          ],
+          [
+            "read",
+            8589,
+            8590
+          ],
+          [
+            "read",
+            8642,
+            8643
+          ],
+          [
+            "read",
+            8737,
+            8738
+          ],
+          [
+            "read",
+            8790,
+            8791
+          ],
+          [
+            "read",
+            9013,
+            9014
+          ],
+          [
+            "read",
+            9066,
+            9067
+          ],
+          [
+            "read",
+            9161,
+            9162
+          ],
+          [
+            "read",
+            9214,
+            9215
+          ],
+          [
+            "read",
+            9347,
+            9348
+          ],
+          [
+            "read",
+            9400,
+            9401
+          ],
+          [
+            "read",
+            9495,
+            9496
+          ],
+          [
+            "read",
+            9548,
+            9549
+          ],
+          [
+            "read",
+            9715,
+            9716
+          ],
+          [
+            "read",
+            9768,
+            9769
+          ],
+          [
+            "read",
+            9863,
+            9864
+          ],
+          [
+            "read",
+            9916,
+            9917
+          ],
+          [
+            "read",
+            10049,
+            10050
+          ],
+          [
+            "read",
+            10102,
+            10103
+          ],
+          [
+            "read",
+            10197,
+            10198
+          ],
+          [
+            "read",
+            10250,
+            10251
+          ],
+          [
+            "read",
+            10447,
+            10448
+          ],
+          [
+            "read",
+            10500,
+            10501
+          ],
+          [
+            "read",
+            10595,
+            10596
+          ],
+          [
+            "read",
+            10648,
+            10649
+          ],
+          [
+            "read",
+            10781,
+            10782
+          ],
+          [
+            "read",
+            10834,
+            10835
+          ],
+          [
+            "read",
+            10929,
+            10930
+          ],
+          [
+            "read",
+            10982,
+            10983
+          ],
+          [
+            "read",
+            11149,
+            11150
+          ],
+          [
+            "read",
+            11202,
+            11203
+          ],
+          [
+            "read",
+            11297,
+            11298
+          ],
+          [
+            "read",
+            11350,
+            11351
+          ],
+          [
+            "read",
+            11483,
+            11484
+          ],
+          [
+            "read",
+            11536,
+            11537
+          ],
+          [
+            "read",
+            11631,
+            11632
+          ],
+          [
+            "read",
+            11684,
+            11685
+          ]
+        ]
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedMust",
+      "evidence": "opaque",
+      "expected": "must",
+      "group": "budget",
+      "index": 176,
+      "reasons": [
+        "first use evidence limit exceeded"
+      ],
+      "sites": {
+        "deferred": [
+          [
+            "read",
+            209,
+            210
+          ],
+          [
+            "read",
+            5375,
+            5376
+          ]
+        ]
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "exact",
+      "expected": "never",
+      "group": "budget",
+      "index": 177,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            224,
+            225
+          ],
+          [
+            "overwrite",
+            270,
+            271
+          ],
+          [
+            "overwrite",
+            350,
+            351
+          ],
+          [
+            "overwrite",
+            396,
+            397
+          ],
+          [
+            "overwrite",
+            506,
+            507
+          ],
+          [
+            "overwrite",
+            552,
+            553
+          ],
+          [
+            "overwrite",
+            632,
+            633
+          ],
+          [
+            "overwrite",
+            678,
+            679
+          ],
+          [
+            "overwrite",
+            814,
+            815
+          ],
+          [
+            "overwrite",
+            860,
+            861
+          ],
+          [
+            "overwrite",
+            940,
+            941
+          ],
+          [
+            "overwrite",
+            986,
+            987
+          ],
+          [
+            "overwrite",
+            1096,
+            1097
+          ],
+          [
+            "overwrite",
+            1142,
+            1143
+          ],
+          [
+            "overwrite",
+            1222,
+            1223
+          ],
+          [
+            "overwrite",
+            1268,
+            1269
+          ],
+          [
+            "overwrite",
+            1426,
+            1427
+          ],
+          [
+            "overwrite",
+            1472,
+            1473
+          ],
+          [
+            "overwrite",
+            1552,
+            1553
+          ],
+          [
+            "overwrite",
+            1598,
+            1599
+          ],
+          [
+            "overwrite",
+            1708,
+            1709
+          ],
+          [
+            "overwrite",
+            1754,
+            1755
+          ],
+          [
+            "overwrite",
+            1834,
+            1835
+          ],
+          [
+            "overwrite",
+            1880,
+            1881
+          ],
+          [
+            "overwrite",
+            2016,
+            2017
+          ],
+          [
+            "overwrite",
+            2062,
+            2063
+          ],
+          [
+            "overwrite",
+            2142,
+            2143
+          ],
+          [
+            "overwrite",
+            2188,
+            2189
+          ],
+          [
+            "overwrite",
+            2298,
+            2299
+          ],
+          [
+            "overwrite",
+            2344,
+            2345
+          ],
+          [
+            "overwrite",
+            2424,
+            2425
+          ],
+          [
+            "overwrite",
+            2470,
+            2471
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "provedNever",
+      "evidence": "exact",
+      "expected": "never",
+      "group": "budget",
+      "index": 178,
+      "reasons": [],
+      "sites": {
+        "covered": [
+          [
+            "overwrite",
+            262,
+            263
+          ],
+          [
+            "overwrite",
+            312,
+            313
+          ],
+          [
+            "overwrite",
+            400,
+            401
+          ],
+          [
+            "overwrite",
+            450,
+            451
+          ],
+          [
+            "overwrite",
+            572,
+            573
+          ],
+          [
+            "overwrite",
+            622,
+            623
+          ],
+          [
+            "overwrite",
+            710,
+            711
+          ],
+          [
+            "overwrite",
+            760,
+            761
+          ],
+          [
+            "overwrite",
+            912,
+            913
+          ],
+          [
+            "overwrite",
+            962,
+            963
+          ],
+          [
+            "overwrite",
+            1050,
+            1051
+          ],
+          [
+            "overwrite",
+            1100,
+            1101
+          ],
+          [
+            "overwrite",
+            1222,
+            1223
+          ],
+          [
+            "overwrite",
+            1272,
+            1273
+          ],
+          [
+            "overwrite",
+            1360,
+            1361
+          ],
+          [
+            "overwrite",
+            1410,
+            1411
+          ],
+          [
+            "overwrite",
+            1588,
+            1589
+          ],
+          [
+            "overwrite",
+            1638,
+            1639
+          ],
+          [
+            "overwrite",
+            1726,
+            1727
+          ],
+          [
+            "overwrite",
+            1776,
+            1777
+          ],
+          [
+            "overwrite",
+            1898,
+            1899
+          ],
+          [
+            "overwrite",
+            1948,
+            1949
+          ],
+          [
+            "overwrite",
+            2036,
+            2037
+          ],
+          [
+            "overwrite",
+            2086,
+            2087
+          ],
+          [
+            "overwrite",
+            2238,
+            2239
+          ],
+          [
+            "overwrite",
+            2288,
+            2289
+          ],
+          [
+            "overwrite",
+            2376,
+            2377
+          ],
+          [
+            "overwrite",
+            2426,
+            2427
+          ],
+          [
+            "overwrite",
+            2548,
+            2549
+          ],
+          [
+            "overwrite",
+            2598,
+            2599
+          ],
+          [
+            "overwrite",
+            2686,
+            2687
+          ],
+          [
+            "overwrite",
+            2736,
+            2737
+          ],
+          [
+            "overwrite",
+            2936,
+            2937
+          ],
+          [
+            "overwrite",
+            2986,
+            2987
+          ],
+          [
+            "overwrite",
+            3074,
+            3075
+          ],
+          [
+            "overwrite",
+            3124,
+            3125
+          ],
+          [
+            "overwrite",
+            3246,
+            3247
+          ],
+          [
+            "overwrite",
+            3296,
+            3297
+          ],
+          [
+            "overwrite",
+            3384,
+            3385
+          ],
+          [
+            "overwrite",
+            3434,
+            3435
+          ],
+          [
+            "overwrite",
+            3586,
+            3587
+          ],
+          [
+            "overwrite",
+            3636,
+            3637
+          ],
+          [
+            "overwrite",
+            3724,
+            3725
+          ],
+          [
+            "overwrite",
+            3774,
+            3775
+          ],
+          [
+            "overwrite",
+            3896,
+            3897
+          ],
+          [
+            "overwrite",
+            3946,
+            3947
+          ],
+          [
+            "overwrite",
+            4034,
+            4035
+          ],
+          [
+            "overwrite",
+            4084,
+            4085
+          ],
+          [
+            "overwrite",
+            4262,
+            4263
+          ],
+          [
+            "overwrite",
+            4312,
+            4313
+          ],
+          [
+            "overwrite",
+            4400,
+            4401
+          ],
+          [
+            "overwrite",
+            4450,
+            4451
+          ],
+          [
+            "overwrite",
+            4572,
+            4573
+          ],
+          [
+            "overwrite",
+            4622,
+            4623
+          ],
+          [
+            "overwrite",
+            4710,
+            4711
+          ],
+          [
+            "overwrite",
+            4760,
+            4761
+          ],
+          [
+            "overwrite",
+            4912,
+            4913
+          ],
+          [
+            "overwrite",
+            4962,
+            4963
+          ],
+          [
+            "overwrite",
+            5050,
+            5051
+          ],
+          [
+            "overwrite",
+            5100,
+            5101
+          ],
+          [
+            "overwrite",
+            5222,
+            5223
+          ],
+          [
+            "overwrite",
+            5272,
+            5273
+          ],
+          [
+            "overwrite",
+            5360,
+            5361
+          ],
+          [
+            "overwrite",
+            5410,
+            5411
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "never"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "opaque",
+      "expected": "never",
+      "group": "budget",
+      "index": 179,
+      "reasons": [
+        "first use evidence limit exceeded"
+      ],
+      "sites": {
+        "deferred": [
+          [
+            "overwrite",
+            274,
+            275
+          ],
+          [
+            "overwrite",
+            324,
+            325
+          ],
+          [
+            "overwrite",
+            412,
+            413
+          ],
+          [
+            "overwrite",
+            462,
+            463
+          ],
+          [
+            "overwrite",
+            584,
+            585
+          ],
+          [
+            "overwrite",
+            634,
+            635
+          ],
+          [
+            "overwrite",
+            722,
+            723
+          ],
+          [
+            "overwrite",
+            772,
+            773
+          ],
+          [
+            "overwrite",
+            924,
+            925
+          ],
+          [
+            "overwrite",
+            974,
+            975
+          ],
+          [
+            "overwrite",
+            1062,
+            1063
+          ],
+          [
+            "overwrite",
+            1112,
+            1113
+          ],
+          [
+            "overwrite",
+            1234,
+            1235
+          ],
+          [
+            "overwrite",
+            1284,
+            1285
+          ],
+          [
+            "overwrite",
+            1372,
+            1373
+          ],
+          [
+            "overwrite",
+            1422,
+            1423
+          ],
+          [
+            "overwrite",
+            1600,
+            1601
+          ],
+          [
+            "overwrite",
+            1650,
+            1651
+          ],
+          [
+            "overwrite",
+            1738,
+            1739
+          ],
+          [
+            "overwrite",
+            1788,
+            1789
+          ],
+          [
+            "overwrite",
+            1910,
+            1911
+          ],
+          [
+            "overwrite",
+            1960,
+            1961
+          ],
+          [
+            "overwrite",
+            2048,
+            2049
+          ],
+          [
+            "overwrite",
+            2098,
+            2099
+          ],
+          [
+            "overwrite",
+            2250,
+            2251
+          ],
+          [
+            "overwrite",
+            2300,
+            2301
+          ],
+          [
+            "overwrite",
+            2388,
+            2389
+          ],
+          [
+            "overwrite",
+            2438,
+            2439
+          ],
+          [
+            "overwrite",
+            2560,
+            2561
+          ],
+          [
+            "overwrite",
+            2610,
+            2611
+          ],
+          [
+            "overwrite",
+            2698,
+            2699
+          ],
+          [
+            "overwrite",
+            2748,
+            2749
+          ],
+          [
+            "overwrite",
+            2948,
+            2949
+          ],
+          [
+            "overwrite",
+            2998,
+            2999
+          ],
+          [
+            "overwrite",
+            3086,
+            3087
+          ],
+          [
+            "overwrite",
+            3136,
+            3137
+          ],
+          [
+            "overwrite",
+            3258,
+            3259
+          ],
+          [
+            "overwrite",
+            3308,
+            3309
+          ],
+          [
+            "overwrite",
+            3396,
+            3397
+          ],
+          [
+            "overwrite",
+            3446,
+            3447
+          ],
+          [
+            "overwrite",
+            3598,
+            3599
+          ],
+          [
+            "overwrite",
+            3648,
+            3649
+          ],
+          [
+            "overwrite",
+            3736,
+            3737
+          ],
+          [
+            "overwrite",
+            3786,
+            3787
+          ],
+          [
+            "overwrite",
+            3908,
+            3909
+          ],
+          [
+            "overwrite",
+            3958,
+            3959
+          ],
+          [
+            "overwrite",
+            4046,
+            4047
+          ],
+          [
+            "overwrite",
+            4096,
+            4097
+          ],
+          [
+            "overwrite",
+            4274,
+            4275
+          ],
+          [
+            "overwrite",
+            4324,
+            4325
+          ],
+          [
+            "overwrite",
+            4412,
+            4413
+          ],
+          [
+            "overwrite",
+            4462,
+            4463
+          ],
+          [
+            "overwrite",
+            4584,
+            4585
+          ],
+          [
+            "overwrite",
+            4634,
+            4635
+          ],
+          [
+            "overwrite",
+            4722,
+            4723
+          ],
+          [
+            "overwrite",
+            4772,
+            4773
+          ],
+          [
+            "overwrite",
+            4924,
+            4925
+          ],
+          [
+            "overwrite",
+            4974,
+            4975
+          ],
+          [
+            "overwrite",
+            5062,
+            5063
+          ],
+          [
+            "overwrite",
+            5112,
+            5113
+          ],
+          [
+            "overwrite",
+            5234,
+            5235
+          ],
+          [
+            "overwrite",
+            5284,
+            5285
+          ],
+          [
+            "overwrite",
+            5372,
+            5373
+          ],
+          [
+            "overwrite",
+            5450,
+            5451
+          ],
+          [
+            "overwrite",
+            5504,
+            5505
+          ]
+        ]
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "opaque",
+      "expected": "never",
+      "group": "budget",
+      "index": 180,
+      "reasons": [
+        "incomplete or exceptional local graph"
+      ],
+      "sites": {
+        "deferred": [
+          [
+            "overwrite",
+            302,
+            303
+          ],
+          [
+            "overwrite",
+            356,
+            357
+          ],
+          [
+            "overwrite",
+            452,
+            453
+          ],
+          [
+            "overwrite",
+            506,
+            507
+          ],
+          [
+            "overwrite",
+            640,
+            641
+          ],
+          [
+            "overwrite",
+            694,
+            695
+          ],
+          [
+            "overwrite",
+            790,
+            791
+          ],
+          [
+            "overwrite",
+            844,
+            845
+          ],
+          [
+            "overwrite",
+            1012,
+            1013
+          ],
+          [
+            "overwrite",
+            1066,
+            1067
+          ],
+          [
+            "overwrite",
+            1162,
+            1163
+          ],
+          [
+            "overwrite",
+            1216,
+            1217
+          ],
+          [
+            "overwrite",
+            1350,
+            1351
+          ],
+          [
+            "overwrite",
+            1404,
+            1405
+          ],
+          [
+            "overwrite",
+            1500,
+            1501
+          ],
+          [
+            "overwrite",
+            1554,
+            1555
+          ],
+          [
+            "overwrite",
+            1752,
+            1753
+          ],
+          [
+            "overwrite",
+            1806,
+            1807
+          ],
+          [
+            "overwrite",
+            1902,
+            1903
+          ],
+          [
+            "overwrite",
+            1956,
+            1957
+          ],
+          [
+            "overwrite",
+            2090,
+            2091
+          ],
+          [
+            "overwrite",
+            2144,
+            2145
+          ],
+          [
+            "overwrite",
+            2240,
+            2241
+          ],
+          [
+            "overwrite",
+            2294,
+            2295
+          ],
+          [
+            "overwrite",
+            2462,
+            2463
+          ],
+          [
+            "overwrite",
+            2516,
+            2517
+          ],
+          [
+            "overwrite",
+            2612,
+            2613
+          ],
+          [
+            "overwrite",
+            2666,
+            2667
+          ],
+          [
+            "overwrite",
+            2800,
+            2801
+          ],
+          [
+            "overwrite",
+            2854,
+            2855
+          ],
+          [
+            "overwrite",
+            2950,
+            2951
+          ],
+          [
+            "overwrite",
+            3004,
+            3005
+          ],
+          [
+            "overwrite",
+            3228,
+            3229
+          ],
+          [
+            "overwrite",
+            3282,
+            3283
+          ],
+          [
+            "overwrite",
+            3378,
+            3379
+          ],
+          [
+            "overwrite",
+            3432,
+            3433
+          ],
+          [
+            "overwrite",
+            3566,
+            3567
+          ],
+          [
+            "overwrite",
+            3620,
+            3621
+          ],
+          [
+            "overwrite",
+            3716,
+            3717
+          ],
+          [
+            "overwrite",
+            3770,
+            3771
+          ],
+          [
+            "overwrite",
+            3938,
+            3939
+          ],
+          [
+            "overwrite",
+            3992,
+            3993
+          ],
+          [
+            "overwrite",
+            4088,
+            4089
+          ],
+          [
+            "overwrite",
+            4142,
+            4143
+          ],
+          [
+            "overwrite",
+            4276,
+            4277
+          ],
+          [
+            "overwrite",
+            4330,
+            4331
+          ],
+          [
+            "overwrite",
+            4426,
+            4427
+          ],
+          [
+            "overwrite",
+            4480,
+            4481
+          ],
+          [
+            "overwrite",
+            4678,
+            4679
+          ],
+          [
+            "overwrite",
+            4732,
+            4733
+          ],
+          [
+            "overwrite",
+            4828,
+            4829
+          ],
+          [
+            "overwrite",
+            4882,
+            4883
+          ],
+          [
+            "overwrite",
+            5016,
+            5017
+          ],
+          [
+            "overwrite",
+            5070,
+            5071
+          ],
+          [
+            "overwrite",
+            5166,
+            5167
+          ],
+          [
+            "overwrite",
+            5220,
+            5221
+          ],
+          [
+            "overwrite",
+            5388,
+            5389
+          ],
+          [
+            "overwrite",
+            5442,
+            5443
+          ],
+          [
+            "overwrite",
+            5538,
+            5539
+          ],
+          [
+            "overwrite",
+            5592,
+            5593
+          ],
+          [
+            "overwrite",
+            5726,
+            5727
+          ],
+          [
+            "overwrite",
+            5780,
+            5781
+          ],
+          [
+            "overwrite",
+            5876,
+            5877
+          ],
+          [
+            "overwrite",
+            5930,
+            5931
+          ],
+          [
+            "overwrite",
+            6176,
+            6177
+          ],
+          [
+            "overwrite",
+            6230,
+            6231
+          ],
+          [
+            "overwrite",
+            6326,
+            6327
+          ],
+          [
+            "overwrite",
+            6380,
+            6381
+          ],
+          [
+            "overwrite",
+            6514,
+            6515
+          ],
+          [
+            "overwrite",
+            6568,
+            6569
+          ],
+          [
+            "overwrite",
+            6664,
+            6665
+          ],
+          [
+            "overwrite",
+            6718,
+            6719
+          ],
+          [
+            "overwrite",
+            6886,
+            6887
+          ],
+          [
+            "overwrite",
+            6940,
+            6941
+          ],
+          [
+            "overwrite",
+            7036,
+            7037
+          ],
+          [
+            "overwrite",
+            7090,
+            7091
+          ],
+          [
+            "overwrite",
+            7224,
+            7225
+          ],
+          [
+            "overwrite",
+            7278,
+            7279
+          ],
+          [
+            "overwrite",
+            7374,
+            7375
+          ],
+          [
+            "overwrite",
+            7428,
+            7429
+          ],
+          [
+            "overwrite",
+            7626,
+            7627
+          ],
+          [
+            "overwrite",
+            7680,
+            7681
+          ],
+          [
+            "overwrite",
+            7776,
+            7777
+          ],
+          [
+            "overwrite",
+            7830,
+            7831
+          ],
+          [
+            "overwrite",
+            7964,
+            7965
+          ],
+          [
+            "overwrite",
+            8018,
+            8019
+          ],
+          [
+            "overwrite",
+            8114,
+            8115
+          ],
+          [
+            "overwrite",
+            8168,
+            8169
+          ],
+          [
+            "overwrite",
+            8336,
+            8337
+          ],
+          [
+            "overwrite",
+            8390,
+            8391
+          ],
+          [
+            "overwrite",
+            8486,
+            8487
+          ],
+          [
+            "overwrite",
+            8540,
+            8541
+          ],
+          [
+            "overwrite",
+            8674,
+            8675
+          ],
+          [
+            "overwrite",
+            8728,
+            8729
+          ],
+          [
+            "overwrite",
+            8824,
+            8825
+          ],
+          [
+            "overwrite",
+            8878,
+            8879
+          ],
+          [
+            "overwrite",
+            9102,
+            9103
+          ],
+          [
+            "overwrite",
+            9156,
+            9157
+          ],
+          [
+            "overwrite",
+            9252,
+            9253
+          ],
+          [
+            "overwrite",
+            9306,
+            9307
+          ],
+          [
+            "overwrite",
+            9440,
+            9441
+          ],
+          [
+            "overwrite",
+            9494,
+            9495
+          ],
+          [
+            "overwrite",
+            9590,
+            9591
+          ],
+          [
+            "overwrite",
+            9644,
+            9645
+          ],
+          [
+            "overwrite",
+            9812,
+            9813
+          ],
+          [
+            "overwrite",
+            9866,
+            9867
+          ],
+          [
+            "overwrite",
+            9962,
+            9963
+          ],
+          [
+            "overwrite",
+            10016,
+            10017
+          ],
+          [
+            "overwrite",
+            10150,
+            10151
+          ],
+          [
+            "overwrite",
+            10204,
+            10205
+          ],
+          [
+            "overwrite",
+            10300,
+            10301
+          ],
+          [
+            "overwrite",
+            10354,
+            10355
+          ],
+          [
+            "overwrite",
+            10552,
+            10553
+          ],
+          [
+            "overwrite",
+            10606,
+            10607
+          ],
+          [
+            "overwrite",
+            10702,
+            10703
+          ],
+          [
+            "overwrite",
+            10756,
+            10757
+          ],
+          [
+            "overwrite",
+            10890,
+            10891
+          ],
+          [
+            "overwrite",
+            10944,
+            10945
+          ],
+          [
+            "overwrite",
+            11040,
+            11041
+          ],
+          [
+            "overwrite",
+            11094,
+            11095
+          ],
+          [
+            "overwrite",
+            11262,
+            11263
+          ],
+          [
+            "overwrite",
+            11316,
+            11317
+          ],
+          [
+            "overwrite",
+            11412,
+            11413
+          ],
+          [
+            "overwrite",
+            11466,
+            11467
+          ],
+          [
+            "overwrite",
+            11600,
+            11601
+          ],
+          [
+            "overwrite",
+            11654,
+            11655
+          ],
+          [
+            "overwrite",
+            11750,
+            11751
+          ],
+          [
+            "overwrite",
+            11804,
+            11805
+          ]
+        ]
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "unresolvedNever",
+      "evidence": "opaque",
+      "expected": "never",
+      "group": "budget",
+      "index": 181,
+      "reasons": [
+        "first use evidence limit exceeded"
+      ],
+      "sites": {
+        "deferred": [
+          [
+            "overwrite",
+            202,
+            203
+          ],
+          [
+            "overwrite",
+            5432,
+            5433
+          ]
+        ]
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpen",
+      "evidence": "exact",
+      "expected": "mixed",
+      "group": "budget",
+      "index": 182,
+      "reasons": [
+        "possible read and unread paths"
+      ],
+      "sites": {
+        "covered": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            305,
+            306
+          ]
+        ],
+        "extra": [],
+        "missing": []
+      },
+      "status": "unknown"
+    },
+    {
+      "decision": "mixedOpaque",
+      "evidence": "opaque",
+      "expected": "mixed",
+      "group": "budget",
+      "index": 183,
+      "reasons": [
+        "local expression limit exceeded"
+      ],
+      "sites": {
+        "deferred": [
+          [
+            "exit",
+            null,
+            null
+          ],
+          [
+            "read",
+            529,
+            530
+          ]
+        ]
+      },
+      "status": "unknown"
+    }
+  ],
+  "schema": 1,
+  "scorerSha256": "76ad59871fb10378ebc658d927cec6c40a2bb3afb1967c30b9614bd8f32989db",
+  "sites": {
+    "cycle": {
+      "covered": 6,
+      "extra": 14,
+      "required": 6
+    },
+    "exit": {
+      "covered": 99,
+      "deferred": 1,
+      "extra": 32,
+      "required": 100
+    },
+    "overwrite": {
+      "covered": 140,
+      "deferred": 195,
+      "extra": 8,
+      "required": 335
+    },
+    "read": {
+      "covered": 265,
+      "deferred": 196,
+      "extra": 67,
+      "required": 461
+    }
+  },
+  "warmMs": 19.257724
+}

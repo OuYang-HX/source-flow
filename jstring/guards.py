@@ -10,8 +10,8 @@ from __future__ import annotations
 from fractions import Fraction
 
 from .direct_calls import parameters
-from .guard_values import (DYNAMIC as _DYNAMIC, UNDEFINED, boolean, bounded as _bounded,
-                           expect as _expect, operation as _operation, to_number)
+from .guard_values import (DYNAMIC as _DYNAMIC, Collection, UNDEFINED, boolean, bounded as _bounded,
+                           expect as _expect, js_type, operation as _operation, to_number)
 from .predicates import c_bool_context, declared, parts
 from .scalar import _JS, _NUMBER, scalar
 from .structure import position
@@ -76,6 +76,8 @@ class _Paths:
         self.assumptions = []
         self.c_bool = None
         self.worlds = None
+        self.script = self.lang in _DYNAMIC and unit.node.type in {"program", "module"}
+        self.undeclared = None
 
     def spend(self, amount=1):
         self.remaining -= amount
@@ -102,7 +104,7 @@ class _Paths:
             plain = c_bool_context(root)
             _expect("true" in plain and "false" in plain, "uncertain preprocessor context")
             self.c_bool = plain.__contains__
-        formals = parameters(self.unit.node, lang)
+        formals = () if self.script else parameters(self.unit.node, lang)
         _expect(len(formals) <= _MAX_PARAMS and set(formals) == set(ir.params),
                 "expected at most eight plain parameters")
         self.worlds = 1 << len(formals)
@@ -123,11 +125,56 @@ class _Paths:
                         "expected a Boolean parameter")
             mask = sum(1 << j for j in range(self.worlds) if j & (1 << index))
             env[slot] = _merge(_constant(True, mask), _constant(False, all_rows ^ mask))
-        if lang in _JS:
+        if lang in _JS and not self.script:
             for slot in ir.slots:
                 if slot not in env and _hoisted(slot):
                     env[slot] = _constant(UNDEFINED, all_rows)
         return all_rows, env
+
+    def undefined(self):
+        # ECMAScript permits a binding named undefined. Its grammar can
+        # spell an occurrence as a special node even in a shadowing scope.
+        if self.undeclared is None:
+            root = self.flow.ev.root_of(self.file)
+            _expect(root and root.descendant_count <= 4096 and root.end_byte <= 131072,
+                    "undefined binding check limit exceeded")
+            pending = [root]
+            while pending:
+                n = pending.pop()
+                self.spend()
+                if n.type in {"identifier", "shorthand_property_identifier_pattern", "undefined"}:
+                    _expect(n.end_byte - n.start_byte <= 256 and b"\\" not in n.text,
+                            "uncertain identifier spelling")
+                    if n.text == b"undefined":
+                        _expect(n.type == "undefined" and n.parent.type in _BINARY | _UNARY | _WRAPS,
+                                "possible local undefined binding")
+                _expect(n.type not in {"with_statement", "import_statement", "call_expression"},
+                        "uncertain undefined binding scope")
+                pending.extend(n.named_children)
+            self.undeclared = True
+            # A source snapshot has no authority over a host's global
+            # environment. Keep the conditional answer visible in review.
+            self.assumptions.append("standard ECMAScript global environment")
+        return UNDEFINED
+
+    def collection(self, node, env, active, depth):
+        # Only ordinary direct elements. In particular, a spread may change
+        # the length and a computed key could execute an expression.
+        elements = [c for c in node.named_children if not c.is_extra]
+        for child in elements:
+            value = child
+            if node.type in {"dictionary", "object"}:
+                _expect(child.type == "pair" and child.child_count <= 8, "uncertain collection entry")
+                key = child.child_by_field_name("key")
+                _expect(key and key.type in {"property_identifier", "string", "integer", "number"},
+                        "uncertain collection key")
+                # Python string keys can contain evaluated interpolation.
+                # Syntax alone does not prove a dictionary literal completes.
+                if self.lang == "python":
+                    self.evaluate(key, env, active, depth + 1)
+                value = child.child_by_field_name("value")
+            self.evaluate(value, env, active, depth + 1)
+        return _constant(Collection.NONEMPTY if elements else Collection.EMPTY, active)
 
     def evaluate(self, node, env, active, depth=0):
         if not active:
@@ -137,6 +184,11 @@ class _Paths:
                 "finite condition expression limit exceeded")
         node = _strip(node)
         kind = node.type
+        if self.lang in _DYNAMIC:
+            if kind == "undefined" and self.lang in _JS:
+                return _constant(self.undefined(), active)
+            if kind in {"array", "object", "list", "tuple", "dictionary"}:
+                return self.collection(node, env, active, depth)
         if kind == "identifier":
             if node not in self.slots:
                 self.slots[node] = self.ir.bindings.declaration(node)
@@ -146,11 +198,13 @@ class _Paths:
             selected = {k: rows & active for k, rows in values.items() if rows & active}
             _expect(sum(selected.values()) == active, "incomplete local definition")
             return selected
-        if kind in _NUMBER or kind in {"true", "false", "boolean_literal"}:
+        if (kind in _NUMBER or kind in {"true", "false", "boolean_literal"}
+                or self.lang in _DYNAMIC and kind in {"null", "none", "string"}):
             if node not in self.literals:
                 token = scalar(node, self.lang, c_bool=self.c_bool)
                 numeric = self.lang in _DYNAMIC and token.get("kind") == "float"
-                _expect(token["complete"] and (token["kind"] in {"integer", "boolean"} or numeric),
+                _expect(token["complete"] and (token["kind"] in {"integer", "boolean", "null", "string"}
+                                               or numeric),
                         "unsupported condition literal")
                 value = Fraction(token["value"]) if numeric else token["value"]
                 self.literals[node] = _bounded(value, self.lang)
@@ -160,6 +214,13 @@ class _Paths:
             _expect(len(pieces) == 2, "ambiguous unary expression")
             op, body = pieces
             values = self.evaluate(body, env, active, depth + 1)
+            if self.lang in _JS and op.type == "void":
+                return _constant(UNDEFINED, active)
+            if self.lang in _JS and op.type == "typeof":
+                result = {}
+                for (_, value), bits in values.items():
+                    _merge(result, _constant(js_type(value), bits))
+                return result
             if op.type in {"not", "!"}:
                 t, f = _partition(values, self.lang)
                 return _merge(_constant(True, f), _constant(False, t))
@@ -204,6 +265,9 @@ class _Paths:
         left, token, right = pieces
         op = token.type
         a = self.evaluate(left, env, active, depth + 1)
+        if op == "??" and self.lang in _JS:
+            result = {k: rows for k, rows in a.items() if k[1] is not None and k[1] is not UNDEFINED}
+            return _merge(result, self.evaluate(right, env, active ^ sum(result.values()), depth + 1))
         if op in _AND | _OR:
             t, f = _partition(a, self.lang)
             take, skip = (t, f) if op in _AND else (f, t)
@@ -236,6 +300,17 @@ class _Paths:
         _expect(a.kind in {"bind", "invalidate"} and slot is not None and not ins.conditional,
                 "unsupported effect before condition")
         self.note("local write", ins.region)
+        if (self.lang in _JS and slot.parent.type == "variable_declarator"
+                and slot.parent.parent.type == "lexical_declaration"):
+            token = slot.parent.parent.child_by_field_name("kind")
+            _expect(token and token.type in {"const", "let"}, "unknown lexical binding")
+            if a.target != slot:
+                _expect(token.type != "const" and a.target.start_byte > slot.end_byte,
+                        "write to an immutable or uninitialized binding")
+            elif a.value is None:
+                _expect(token.type == "let", "missing constant initializer")
+                env[slot] = _constant(UNDEFINED, active)
+                return
         if not a.compound and a.value is None:
             if self.lang not in _JS or not _hoisted(slot):
                 env.pop(slot, None)

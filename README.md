@@ -1,4 +1,4 @@
-# source-flow 0.14.0
+# source-flow 0.15.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -38,12 +38,18 @@
 | `identities` | 分支合并后，两个局部引用还指向同一对象吗？ | 追踪各分支中的局部引用关系，独立于原来的对象写入分析 |
 | `dependencies` | 哪些文件通过直接调用形成环？ | 已解析调用图的强连通分量，可另外提供显式分层契约 |
 | [`callers`](evaluation/quality/caller_oracle.md) | 读点依赖的形参来自哪些调用、哪些实参？ | 按快照中的直接调用向上追溯，支持重排、改名和部分跨文件调用。未解析的边界单列 |
+| [`contexts`](evaluation/quality/contextual.md) | 同一读点在各条直接调用链上分别取什么值？ | 分开求解成组实参、调用方的局部计算和短路分支。整数与布尔子集，保留未闭合的边界 |
+| [`uses`](evaluation/quality/uses.md) | Java 局部写入完成后，是否必定在覆盖或退出前被读取？ | 按操作数顺序记录可能的首读、覆盖、退出和循环 |
 | [`guards`](evaluation/quality/guard_oracle.md) | 某个完整分支判断可能为真、假还是不可达？ | 至多八个布尔参数的有限域，保留相同变量各次读取的相关性和提前退出。附加假设保留复核 |
 | [`binding`](evaluation/quality/py_bindings.md) | Python 的读取是否有局部绑定？ | 函数词法作用域、局部删除、分支及部分异常处理 |
 | [`arity`](evaluation/quality/arity.md) | 实参数量与绑定满足本地声明吗？ | 区分书写个数和语言约定。支持 Java、Go、Rust、JavaScript、TypeScript、Python 的普通直接调用 |
+| [`arguments`](evaluation/quality/arguments.md) | 实参类型与各位置声明兼容吗？ | Java、Go、Rust、TypeScript 单文件基本类型。另可给出锚定在声明上的整数区间，包括 Python |
+| [`promotions`](evaluation/quality/promotions.md) | 整数运算前如何提升和共同转换？ | Java、C、C++。分别检查类型的全范围与已知常量能否保值，默认不假定平台位宽 |
+| [`representation`](evaluation/quality/representation.md) | 数字字面量使用什么进制，指定浮点格式能精确表示这个小数吗？ | 数学可表示性与程序要求的容差分别处理。按语言和声明限制格式 |
 | [`shifts`](evaluation/quality/shift_counts.md) | 位移计数在位宽范围内吗？ | 计数集合、位宽、负数与越界时的语言行为，含 ArkTS、TSX |
 | [`quotients`](evaluation/quality/quotients.md) | 整数除法、余数和取整如何影响结果？ | Java、Go、Rust、Python 的有界整数子集，除零和商溢出单列 |
 | [`loops`](evaluation/quality/loop_progress.md) | 假设到达入口，计数循环能退出吗？ | Java 和 Python 的单计数器与固定条件，Java 需排除环绕影响 |
+| [`iterations`](evaluation/quality/iterations.md) | 到达循环后进入多少次循环体？ | Java、Python 的有限单计数器及部分 Python `range`。可额外提供上限 |
 | [`sql_logic`](evaluation/quality/sql_logic.md) | 闭合常量查询返回 NULL 还是零行？ | SQLite 风格的整数、三值逻辑和有限单行过滤 |
 
 支持 Java、JavaScript、TypeScript、TSX、ArkTS、Python、Go、C、C++、Rust 和 SQLite 风格的 SQL。各语言的支持深度不同，SQL 主要支持查询结构、表达式及闭合单行投影。分析不完整时给出 `complete: false` 和原因。工具不判定输入是否外部可控，也不作安全结论。
@@ -370,6 +376,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.13 的独立实验](evaluation/quality/README.md)新增 7 个有局部事实正反例的编号，合计 92 个有练习，另 865 个尚无相应练习。新的 27 个语言组合没有加入原始规则矩阵或 6 类 Java 成绩。写入后读取实验会额外漏掉 4 个正例，因而未启用该过滤策略。
 
 [0.14 的扩展实验](evaluation/quality/advanced.md)另增加 9 个有局部事实正反例的编号，累计 101 个有练习，仍有 856 个未覆盖。54 个[补充组合](evaluation/quality/results/advanced/facts.csv)只计对应的分析事实。目录项、语法候选、局部事实、场景分数分别统计。检查已有 ast-grep 二元表达式时，可用 `annotate --match --facts shifts --check-operator`，获得[逐条适用性标记](evaluation/quality/operator_trial.md)并保留原始记录。
+
+[0.15 跨调用链与契约实测](evaluation/quality/contextual.md)增加 4 个有局部练习的编号，共 105 / 957。新[合并矩阵](evaluation/quality/results/contexts/overview.csv)逐格区分 666 个语法例对、6 个场景评分、75 个局部事实、263 个选定构造的范围限制和 9,517 个空缺。用 `python -B -m evaluation.quality.catalog 686 Java` 可离线查证。保留原始规则状态、正反例分母和额外送审数。
 
 最新的函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

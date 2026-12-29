@@ -1,0 +1,147 @@
+"""Offline index of published exercises. Never infer coverage from taxonomy ancestry."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+import csv
+from hashlib import sha256
+import io
+import json
+from pathlib import Path
+import sys
+
+from evaluation.cwe import example, inventory, matrix
+from jstring.languages import canonical
+from . import evidence
+from .replay import _check, _json
+
+ROOT = evidence.ROOT / "results" / "contexts"
+GRAMMARS = tuple(matrix.GRAMMARS)
+OBSERVED = frozenset({"pair", "juliet", "fact"})
+
+
+def _records(path, text):
+    with path.open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            yield {k: v if k in text else int(v) for k, v in row.items()}
+
+
+def _index(rows, key):
+    data = {}
+    for row in rows:
+        item = key(row)
+        _check(item not in data, "duplicate evidence key")
+        data[item] = row
+    return data
+
+
+def _published(folder=ROOT):
+    rows = list(_records(folder / "facts.csv", {"language", "contract"}))
+    metadata = json.loads((folder / "coverage.json").read_bytes())
+    _check(evidence.coverage(rows) == metadata["coverage"], "inconsistent published evidence")
+    for item in rows:
+        _check(item["contract"] and min(item["positive"], item["negative"]) > 0 and
+               0 <= item["positiveMissed"] <= item["positive"] and
+               0 <= item["negativeRetained"] <= item["negative"] and
+               0 <= item["unknown"] <= item["positive"] + item["negative"], "invalid evidence")
+    return _index(rows, lambda r: (r["cwe"], r["language"]))
+
+
+def assemble(folder=ROOT):
+    facts = _published(folder)
+    with (example.CATALOG / "inventory.csv").open(encoding="utf-8", newline="") as source:
+        detail = _index(csv.DictReader(source), lambda r: int(r["cwe"]))
+    with evidence.MATRIX.open(encoding="utf-8", newline="") as source:
+        original = _index(csv.DictReader(source), lambda r: int(r["cwe"]))
+    _check(detail.keys() == original.keys() and len(detail) == 985, "inconsistent source catalogs")
+    rows = []
+    for code, record in sorted(original.items()):
+        info = detail[code]
+        _check(all(info[k] == record[k] for k in ("coverage", "primaryEvidence", "languageIndependent")),
+               "catalog metadata disagreement")
+        if record["coverage"] == "retired":
+            continue
+        cells = {}
+        for lang in GRAMMARS:
+            status = record[lang]
+            if (code, lang) in facts:
+                _check(status == "open", "a measured cell cannot overwrite an earlier exercise")
+                status = "fact"
+            _check(status in OBSERVED | {"open", "outside"}, "unknown coverage class")
+            cells[lang] = status
+        active = set(cells.values()).intersection(OBSERVED)
+        if not active:
+            kind = "open"
+        elif "juliet" in active:
+            kind = "scored"
+        else:
+            kind = "syntax" if "pair" in active else "fact"
+        rows.append(dict(cwe=code, evidence=record["primaryEvidence"], coverage=kind,
+                         languageIndependent=int(record["languageIndependent"]),
+                         named=info["projectLanguagesNamed"], **cells, definition=info["definition"]))
+    _check(len(rows) == 957 and sum(r["languageIndependent"] for r in rows) == 770, "catalog size changed")
+    return rows, facts
+
+
+def summarize(rows):
+    by_lang = {lang: Counter() for lang in GRAMMARS}
+    by_need, by_named = defaultdict(Counter), Counter()
+    codes, cells = Counter(), Counter()
+    for row in rows:
+        codes[row["coverage"]] += 1
+        by_need[row["evidence"]][row["coverage"]] += 1
+        named = set(row["named"].split("|")) - {""}
+        _check(named <= by_lang.keys(), "unsupported named language")
+        for lang in GRAMMARS:
+            key = row[lang]
+            by_lang[lang][key] += 1
+            cells[key] += 1
+            if lang in named:
+                by_named[key] += 1
+    return dict(version="5.1", codes=codes, cells=cells, perGrammar=by_lang, priorEvidence=by_need,
+                explicitlyNamed=by_named, current=len(rows), anyExercise=len(rows) - codes["open"])
+
+
+def export(rows):
+    text = io.StringIO()
+    writer = csv.DictWriter(text, fieldnames=tuple(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return text.getvalue().encode()
+
+
+def lookup(number, language, folder=ROOT):
+    lang = canonical(language)
+    rows, facts = assemble(folder)
+    result = example.lookup(number, lang)
+    row = next((r for r in rows if r["cwe"] == number), None)
+    result["exerciseStatus"] = row[lang] if row else "retired"
+    result["sourceFacts"] = facts.get((number, lang))
+    if result["sourceFacts"]:
+        result["scope"] = "teaching contract only"
+    return result
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("cwe", nargs="?")
+    cli.add_argument("language", nargs="?")
+    cli.add_argument("--csv", action="store_true", help="export all current rows")
+    args = cli.parse_args()
+    if bool(args.cwe) != bool(args.language) or (args.csv and args.cwe):
+        cli.error("supply a number and a grammar, --csv, or neither")
+    try:
+        if args.cwe:
+            result = _json(lookup(int(args.cwe.upper().removeprefix("CWE-")), args.language))
+        else:
+            rows, _ = assemble()
+            raw = export(rows)
+            result = raw if args.csv else _json(dict(summarize(rows), csvSha256=sha256(raw).hexdigest(),
+                                                     evidenceNames=inventory.EVIDENCE))
+    except (OSError, KeyError, ValueError) as exc:
+        cli.error(str(exc))
+    sys.stdout.buffer.write(result)
+
+
+if __name__ == "__main__":
+    main()

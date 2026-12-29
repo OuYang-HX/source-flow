@@ -1,0 +1,4792 @@
+[
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 51,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 43,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 51,
+            "start": 45
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 51,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 79,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 67,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 77,
+            "start": 70
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 79,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "2",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 51,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 43,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 51,
+            "start": 45
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 51,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "2",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 79,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 67,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 77,
+            "start": 70
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 79,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 52,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 44,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 52,
+            "start": 46
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 52,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 80,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 68,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 78,
+            "start": 71
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 80,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 55,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 44,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 55,
+            "start": 46
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 55,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 83,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 68,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 81,
+            "start": 71
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 83,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "2",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 51,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 43,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 51,
+            "start": 45
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 51,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "2",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 79,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 67,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 77,
+            "start": 70
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 79,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 52,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 44,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 52,
+            "start": 46
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 52,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 80,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 68,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 78,
+            "start": 71
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 80,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "4",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 55,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 44,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 55,
+            "start": 46
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 55,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "4",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 83,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 68,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 81,
+            "start": 71
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 83,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "2",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 52,
+            "start": 33
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 44,
+            "start": 39
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 28,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 52,
+            "start": 46
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 52,
+    "file": "layout.py",
+    "start": 33
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "2",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 80,
+            "start": 55
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 68,
+            "start": 61
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 54,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 78,
+            "start": 71
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 80,
+    "file": "layout.java",
+    "start": 55
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "1",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 52,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 44,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 52,
+            "start": 46
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 52,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "1",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 80,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 68,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 78,
+            "start": 71
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 80,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "1",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 52,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 44,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 52,
+            "start": 46
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 52,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "1",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 80,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 68,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 78,
+            "start": 71
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 80,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 51,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 43,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 51,
+            "start": 45
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "false-guard",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 51,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 79,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 67,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 77,
+            "start": 70
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "false-guard",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 79,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 53,
+            "start": 33
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 45,
+            "start": 39
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 28,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 53,
+            "start": 47
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "false-guard",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 53,
+    "file": "layout.py",
+    "start": 33
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 81,
+            "start": 55
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 69,
+            "start": 61
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 54,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 79,
+            "start": 72
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "false-guard",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 81,
+    "file": "layout.java",
+    "start": 55
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 52,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 44,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 52,
+            "start": 46
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "false-guard",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 52,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 80,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 68,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 78,
+            "start": 71
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "false-guard",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 80,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "1",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 52,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 44,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 52,
+            "start": 46
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "single-transition",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 52,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "1",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 80,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 68,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 78,
+            "start": 71
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "single-transition",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 80,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 52,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 44,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 52,
+            "start": 46
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "false-guard",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 52,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 80,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 68,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 78,
+            "start": 71
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "false-guard",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 80,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 53,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 45,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 53,
+            "start": 47
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "exact-hit",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 53,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 81,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 69,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 79,
+            "start": 72
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "exact-hit",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 81,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 53,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 45,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 53,
+            "start": 47
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "exact-hit",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 53,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 81,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 69,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 79,
+            "start": 72
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "exact-hit",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 81,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": false,
+      "complete": true,
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 52,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 44,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 52,
+            "start": 46
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "fixed-guard",
+      "reasons": [],
+      "status": "persistent"
+    },
+    "end": 52,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": false,
+      "complete": true,
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 80,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 68,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 78,
+            "start": 71
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "fixed-guard",
+      "reasons": [],
+      "status": "persistent"
+    },
+    "end": 80,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": false,
+      "complete": true,
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 51,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 43,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 51,
+            "start": 45
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "fixed-guard",
+      "reasons": [],
+      "status": "persistent"
+    },
+    "end": 51,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": false,
+      "complete": true,
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 79,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 67,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 77,
+            "start": 70
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "fixed-guard",
+      "reasons": [],
+      "status": "persistent"
+    },
+    "end": 79,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 39,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 33,
+            "start": 28
+          },
+          "line": 2,
+          "role": "guard"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "false-guard",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 39,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": false,
+      "complete": true,
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 38,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 32,
+            "start": 28
+          },
+          "line": 2,
+          "role": "guard"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "fixed-guard",
+      "reasons": [],
+      "status": "persistent"
+    },
+    "end": 38,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": false,
+      "complete": true,
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 54,
+            "start": 43
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 46,
+            "start": 43
+          },
+          "line": 1,
+          "role": "guard"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "fixed-guard",
+      "reasons": [],
+      "status": "persistent"
+    },
+    "end": 54,
+    "file": "layout.java",
+    "start": 43
+  },
+  {
+    "answer": {
+      "bounded": false,
+      "complete": true,
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 58,
+            "start": 43
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 55,
+            "start": 49
+          },
+          "line": 1,
+          "role": "guard"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "fixed-guard",
+      "reasons": [],
+      "status": "persistent"
+    },
+    "end": 58,
+    "file": "layout.java",
+    "start": 43
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "5",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 73,
+            "start": 43
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 64,
+            "start": 59
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 58,
+            "start": 48
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 69,
+            "start": 66
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 73,
+    "file": "layout.java",
+    "start": 43
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "4",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 77,
+            "start": 43
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 65,
+            "start": 59
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 58,
+            "start": 48
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 73,
+            "start": 67
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 77,
+    "file": "layout.java",
+    "start": 43
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 75,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 66,
+            "start": 61
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 71,
+            "start": 68
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 75,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 68,
+            "start": 54
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 67,
+            "start": 60
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 53,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "false-guard",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 68,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": false,
+      "complete": true,
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 49,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 43,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "fixed-guard",
+      "reasons": [],
+      "status": "persistent"
+    },
+    "end": 49,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": false,
+      "complete": true,
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 52,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 44,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 52,
+            "start": 46
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "residue-invariant",
+      "reasons": [],
+      "status": "persistent"
+    },
+    "end": 52,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": false,
+      "complete": true,
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 53,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 45,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 53,
+            "start": 47
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "outward-invariant",
+      "reasons": [],
+      "status": "persistent"
+    },
+    "end": 53,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": false,
+      "complete": true,
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 52,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 44,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 52,
+            "start": 46
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "outward-invariant",
+      "reasons": [],
+      "status": "persistent"
+    },
+    "end": 52,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": false,
+      "complete": true,
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 52,
+            "start": 32
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 44,
+            "start": 38
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 52,
+            "start": 46
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "outward-invariant",
+      "reasons": [],
+      "status": "persistent"
+    },
+    "end": 52,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "4294967294",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 91,
+            "start": 64
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 86,
+            "start": 70
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 63,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 91,
+            "start": 87
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 91,
+    "file": "layout.java",
+    "start": 64
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "4294967294",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 91,
+            "start": 63
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 86,
+            "start": 69
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 62,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 91,
+            "start": 87
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 91,
+    "file": "layout.java",
+    "start": 63
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "1",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 93,
+            "start": 63
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 85,
+            "start": 69
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 62,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 93,
+            "start": 86
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 93,
+    "file": "layout.java",
+    "start": 63
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "1",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 93,
+            "start": 64
+          },
+          "line": 1,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 88,
+            "start": 70
+          },
+          "line": 1,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 63,
+            "start": 43
+          },
+          "line": 1,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 93,
+            "start": 89
+          },
+          "line": 1,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 93,
+    "file": "layout.java",
+    "start": 64
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "18014398509481983",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 83,
+            "start": 48
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 75,
+            "start": 54
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 43,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 83,
+            "start": 77
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 83,
+    "file": "layout.py",
+    "start": 48
+  },
+  {
+    "answer": {
+      "bounded": true,
+      "complete": true,
+      "count": "9007199254740991",
+      "evidence": [
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 82,
+            "start": 47
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "block": 2,
+          "byteOffset": {
+            "end": 74,
+            "start": 53
+          },
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "block": 4,
+          "byteOffset": {
+            "end": 42,
+            "start": 22
+          },
+          "line": 2,
+          "role": "initialization"
+        },
+        {
+          "block": 3,
+          "byteOffset": {
+            "end": 82,
+            "start": 76
+          },
+          "line": 3,
+          "role": "update"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "descending-rank",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 82,
+    "file": "layout.py",
+    "start": 47
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 48,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 48,
+            "start": 44
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 48,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 49,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 43,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 49,
+            "start": 45
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 49,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "5",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 48,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 48,
+            "start": 44
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 48,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 51,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 45,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 51,
+            "start": 47
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 51,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 51,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 45,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 51,
+            "start": 47
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 51,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "5",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 46,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 48
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 52,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 54,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 48,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 54,
+            "start": 50
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 54,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "2",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 54,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 48,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 54,
+            "start": 50
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 54,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 55,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 49,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 55,
+            "start": 51
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 55,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "2",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 55,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 49,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 55,
+            "start": 51
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 55,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 54,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 48,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 54,
+            "start": 50
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 54,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 55,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 49,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 55,
+            "start": 51
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 55,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 55,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 49,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 55,
+            "start": 51
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 55,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "4",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 50,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 52
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 56,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "4",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 50,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 52
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 56,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "3",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 57,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 51,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 57,
+            "start": 53
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 57,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "1",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 58,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 58,
+            "start": 54
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 58,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "1",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 50,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 52
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 56,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "1000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 123,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 117,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 123,
+            "start": 119
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 123,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "19999999999999999999999999999999999999999999999999999999999999999999999999998",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 202,
+            "start": 22
+          },
+          "line": 2,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 196,
+            "start": 34
+          },
+          "line": 2,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 26
+          },
+          "line": 2,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 202,
+            "start": 198
+          },
+          "line": 2,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 202,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "6",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 71,
+            "start": 36
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 48
+          },
+          "line": 3,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 44,
+            "start": 40
+          },
+          "line": 3,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 71,
+            "start": 58
+          },
+          "line": 3,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 71,
+    "file": "layout.py",
+    "start": 36
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "0",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 74,
+            "start": 36
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 59,
+            "start": 48
+          },
+          "line": 3,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 44,
+            "start": 40
+          },
+          "line": 3,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 74,
+            "start": 61
+          },
+          "line": 3,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 74,
+    "file": "layout.py",
+    "start": 36
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "6",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 79,
+            "start": 36
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 64,
+            "start": 48
+          },
+          "line": 3,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 44,
+            "start": 40
+          },
+          "line": 3,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 79,
+            "start": 66
+          },
+          "line": 3,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 79,
+    "file": "layout.py",
+    "start": 36
+  },
+  {
+    "answer": {
+      "assumptions": [
+        "standard Python builtins"
+      ],
+      "bounded": true,
+      "complete": true,
+      "count": "4",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 78,
+            "start": 36
+          },
+          "line": 3,
+          "role": "loop"
+        },
+        {
+          "byteOffset": {
+            "end": 63,
+            "start": 48
+          },
+          "line": 3,
+          "role": "range"
+        },
+        {
+          "byteOffset": {
+            "end": 44,
+            "start": 40
+          },
+          "line": 3,
+          "role": "binding"
+        },
+        {
+          "byteOffset": {
+            "end": 78,
+            "start": 65
+          },
+          "line": 3,
+          "role": "body"
+        }
+      ],
+      "kind": "iteration-count",
+      "proof": "builtin-range",
+      "reasons": [],
+      "status": "finite"
+    },
+    "end": 78,
+    "file": "layout.py",
+    "start": 36
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "counter may wrap before exit"
+      ],
+      "status": "unknown"
+    },
+    "end": 93,
+    "file": "layout.java",
+    "start": 63
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "counter may wrap before exit"
+      ],
+      "status": "unknown"
+    },
+    "end": 96,
+    "file": "layout.java",
+    "start": 64
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "counter may wrap before exit"
+      ],
+      "status": "unknown"
+    },
+    "end": 91,
+    "file": "layout.java",
+    "start": 63
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "counter may wrap before exit"
+      ],
+      "status": "unknown"
+    },
+    "end": 76,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "counter may wrap before exit"
+      ],
+      "status": "unknown"
+    },
+    "end": 72,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a translated counter"
+      ],
+      "status": "unknown"
+    },
+    "end": 79,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a constant translation"
+      ],
+      "status": "unknown"
+    },
+    "end": 76,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "loop body requires one normal path"
+      ],
+      "status": "unknown"
+    },
+    "end": 94,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected an unmodified local int declaration"
+      ],
+      "status": "unknown"
+    },
+    "end": 74,
+    "file": "layout.java",
+    "start": 55
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "multiple loop operations"
+      ],
+      "status": "unknown"
+    },
+    "end": 82,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "incomplete or exceptional loop graph"
+      ],
+      "status": "unknown"
+    },
+    "end": 73,
+    "file": "layout.java",
+    "start": 54
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "integer literal outside exact model"
+      ],
+      "status": "unknown"
+    },
+    "end": 66,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a signed decimal integer"
+      ],
+      "status": "unknown"
+    },
+    "end": 54,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a single counter read"
+      ],
+      "status": "unknown"
+    },
+    "end": 55,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a translated counter"
+      ],
+      "status": "unknown"
+    },
+    "end": 55,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a constant translation"
+      ],
+      "status": "unknown"
+    },
+    "end": 52,
+    "file": "layout.py",
+    "start": 32
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "ambiguous loop entry"
+      ],
+      "status": "unknown"
+    },
+    "end": 77,
+    "file": "layout.py",
+    "start": 57
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "unavailable loop header"
+      ],
+      "status": "unknown"
+    },
+    "end": 63,
+    "file": "layout.py",
+    "start": 43
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "loop body requires one normal path"
+      ],
+      "status": "unknown"
+    },
+    "end": 39,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "loop body requires one normal path"
+      ],
+      "status": "unknown"
+    },
+    "end": 40,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "loop body requires one normal path"
+      ],
+      "status": "unknown"
+    },
+    "end": 42,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "unsupported loop form"
+      ],
+      "status": "unknown"
+    },
+    "end": 54,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "zero range step"
+      ],
+      "status": "unknown"
+    },
+    "end": 53,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a bounded decimal range constant"
+      ],
+      "status": "unknown"
+    },
+    "end": 50,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a bounded decimal range constant"
+      ],
+      "status": "unknown"
+    },
+    "end": 49,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a bounded decimal range constant"
+      ],
+      "status": "unknown"
+    },
+    "end": 50,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a bounded decimal range constant"
+      ],
+      "status": "unknown"
+    },
+    "end": 51,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a bounded decimal range constant"
+      ],
+      "status": "unknown"
+    },
+    "end": 51,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "ambiguous range or local binding"
+      ],
+      "status": "unknown"
+    },
+    "end": 49,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected an initialized range sum"
+      ],
+      "status": "unknown"
+    },
+    "end": 48,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected an initialized range sum"
+      ],
+      "status": "unknown"
+    },
+    "end": 51,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected an initialized range sum"
+      ],
+      "status": "unknown"
+    },
+    "end": 51,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected an initialized range sum"
+      ],
+      "status": "unknown"
+    },
+    "end": 66,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a simple range loop"
+      ],
+      "status": "unknown"
+    },
+    "end": 62,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a bounded decimal range constant"
+      ],
+      "status": "unknown"
+    },
+    "end": 123,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a simple range loop"
+      ],
+      "status": "unknown"
+    },
+    "end": 45,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected direct built-in range"
+      ],
+      "status": "unknown"
+    },
+    "end": 56,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected a bounded decimal range constant"
+      ],
+      "status": "unknown"
+    },
+    "end": 72,
+    "file": "layout.py",
+    "start": 39
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected an isolated range loop"
+      ],
+      "status": "unknown"
+    },
+    "end": 64,
+    "file": "layout.py",
+    "start": 39
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "ambiguous range or local binding"
+      ],
+      "status": "unknown"
+    },
+    "end": 48,
+    "file": "layout.py",
+    "start": 23
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected one plain Python function"
+      ],
+      "status": "unknown"
+    },
+    "end": 60,
+    "file": "layout.py",
+    "start": 35
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected an isolated range loop"
+      ],
+      "status": "unknown"
+    },
+    "end": 47,
+    "file": "layout.py",
+    "start": 22
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected one plain Python function"
+      ],
+      "status": "unknown"
+    },
+    "end": 71,
+    "file": "layout.py",
+    "start": 46
+  },
+  {
+    "answer": {
+      "bounded": null,
+      "complete": false,
+      "evidence": [],
+      "kind": "iteration-count",
+      "proof": null,
+      "reasons": [
+        "expected one plain Python function"
+      ],
+      "status": "unknown"
+    },
+    "end": 56,
+    "file": "layout.py",
+    "start": 31
+  }
+]

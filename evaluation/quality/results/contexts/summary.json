@@ -1,0 +1,1657 @@
+{
+  "classroom": {
+    "arguments": {
+      "byGroup": {
+        "literals": {
+          "matched": 23
+        },
+        "matrix": {
+          "matched": 203
+        },
+        "multiple": {
+          "matched": 6
+        },
+        "open": {
+          "guarded": 12
+        },
+        "protected": {
+          "guarded": 26
+        },
+        "ranges": {
+          "matched": 14
+        }
+      },
+      "cases": 284,
+      "expected": {
+        "compatible": 70,
+        "incompatible": 162,
+        "outside": 7,
+        "unknown": 38,
+        "within": 7
+      },
+      "fact": "arguments",
+      "factBytes": 119224,
+      "failures": [],
+      "groups": {
+        "literals": 23,
+        "matrix": 203,
+        "multiple": 6,
+        "open": 12,
+        "protected": 26,
+        "ranges": 14
+      },
+      "inputsSha256": "7af7e57e6ba8b35ee85cb21d466ff2dafbd6474e8c7e0c6b3bb2c1a591a8bd14",
+      "outcomes": {
+        "guarded": 38,
+        "matched": 246
+      },
+      "schema": 1,
+      "scorerSha256": "309461b93c277c87b8dca28a2f806bba095f929deba1bcd1163293870620113a"
+    },
+    "arguments-previous": {
+      "byGroup": {
+        "literals": {
+          "paired-types": 23
+        },
+        "matrix": {
+          "paired-types": 203
+        },
+        "multiple": {
+          "paired-types": 6
+        },
+        "open": {
+          "arity-only": 1,
+          "paired-types": 11
+        },
+        "protected": {
+          "arity-only": 12,
+          "open": 12,
+          "paired-types": 2
+        },
+        "ranges": {
+          "arity-only": 3,
+          "paired-types": 11
+        }
+      },
+      "cases": 284,
+      "expected": {
+        "compatible": 70,
+        "incompatible": 162,
+        "outside": 7,
+        "unknown": 38,
+        "within": 7
+      },
+      "fact": "types+arity",
+      "factBytes": 288495,
+      "failures": [],
+      "groups": {
+        "literals": 23,
+        "matrix": 203,
+        "multiple": 6,
+        "open": 12,
+        "protected": 26,
+        "ranges": 14
+      },
+      "inputsSha256": "7af7e57e6ba8b35ee85cb21d466ff2dafbd6474e8c7e0c6b3bb2c1a591a8bd14",
+      "outcomes": {
+        "arity-only": 16,
+        "open": 12,
+        "paired-types": 256
+      },
+      "schema": 1,
+      "scorerSha256": "309461b93c277c87b8dca28a2f806bba095f929deba1bcd1163293870620113a"
+    },
+    "blindToCurrent": {
+      "outside unknown -> correct": 1
+    },
+    "contexts": {
+      "chains": {
+        "assertions": 278,
+        "excluded": 30,
+        "excludedCorrect": 30,
+        "outside": 0,
+        "partialOutside": 0,
+        "reachable": 248,
+        "reachableCorrect": 248,
+        "uncertain": 27,
+        "uncertainClaims": 0,
+        "unknownRows": 22,
+        "unrelated": 13,
+        "unrelatedClaims": 0
+      },
+      "roots": {
+        "allExcluded": 10,
+        "closed": 122,
+        "closedReportedUnknown": 0,
+        "errors": 0,
+        "exactClosed": 122,
+        "exactKnownWithEvidence": 149,
+        "incomplete": 37,
+        "open": 37,
+        "openClaimedComplete": 0,
+        "openWithValues": 27,
+        "total": 159,
+        "valueWithoutVisit": 0
+      },
+      "values": {
+        "eligible": 112,
+        "errors": 0,
+        "exact": 112,
+        "unknown": 0,
+        "unmatched": 0
+      }
+    },
+    "contexts-previous": {
+      "roots": {
+        "allExcluded": 10,
+        "closed": 122,
+        "errors": 0,
+        "incomplete": 149,
+        "open": 37,
+        "openWithValues": 0,
+        "total": 159,
+        "valueWithoutVisit": 5
+      },
+      "values": {
+        "eligible": 112,
+        "errors": 0,
+        "exact": 5,
+        "unknown": 107,
+        "unmatched": 0
+      }
+    },
+    "controls": {
+      "groups": {
+        "depth_budget": {
+          "assertions": 6,
+          "errors": 0,
+          "exactClosed": 0,
+          "incomplete": 6,
+          "open": 0,
+          "openClaimedComplete": 0,
+          "outside": 0,
+          "partialOutside": 0,
+          "reachable": 12,
+          "reachableCorrect": 6,
+          "reachableMissing": 6,
+          "snapshots": 6,
+          "uncertain": 0,
+          "uncertainClaims": 0,
+          "unknownRows": 0,
+          "unrelated": 0,
+          "unrelatedClaims": 0
+        },
+        "ordinary": {
+          "assertions": 127,
+          "errors": 0,
+          "exactClosed": 55,
+          "excluded": 30,
+          "excludedCorrect": 30,
+          "incomplete": 10,
+          "open": 10,
+          "openClaimedComplete": 0,
+          "outside": 0,
+          "partialOutside": 0,
+          "reachable": 97,
+          "reachableCorrect": 97,
+          "snapshots": 65,
+          "uncertain": 5,
+          "uncertainClaims": 0,
+          "unknownRows": 5,
+          "unrelated": 0,
+          "unrelatedClaims": 0
+        },
+        "quarantine": {
+          "assertions": 12,
+          "errors": 0,
+          "exactClosed": 0,
+          "incomplete": 0,
+          "open": 0,
+          "openClaimedComplete": 0,
+          "outside": 0,
+          "partialOutside": 0,
+          "reachable": 12,
+          "reachableCorrect": 6,
+          "reachableWrong": 6,
+          "snapshots": 6,
+          "uncertain": 0,
+          "uncertainClaims": 0,
+          "unknownRows": 0,
+          "unrelated": 0,
+          "unrelatedClaims": 0
+        },
+        "width_budget": {
+          "assertions": 192,
+          "errors": 0,
+          "exactClosed": 0,
+          "incomplete": 6,
+          "open": 0,
+          "openClaimedComplete": 0,
+          "outside": 0,
+          "partialOutside": 0,
+          "reachable": 576,
+          "reachableCorrect": 192,
+          "reachableMissing": 384,
+          "snapshots": 6,
+          "uncertain": 0,
+          "uncertainClaims": 0,
+          "unknownRows": 0,
+          "unrelated": 0,
+          "unrelatedClaims": 0
+        }
+      },
+      "labelMismatches": [
+        {
+          "chain": [
+            [
+              "Grid.java",
+              139,
+              157
+            ],
+            [
+              "Grid.java",
+              205,
+              212
+            ]
+          ],
+          "computed": 94,
+          "extension": "java",
+          "label": 43,
+          "name": "shared_argument"
+        },
+        {
+          "chain": [
+            [
+              "Grid.py",
+              89,
+              107
+            ],
+            [
+              "Grid.py",
+              144,
+              151
+            ]
+          ],
+          "computed": 94,
+          "extension": "py",
+          "label": 43,
+          "name": "shared_argument"
+        },
+        {
+          "chain": [
+            [
+              "Grid.js",
+              117,
+              135
+            ],
+            [
+              "Grid.js",
+              181,
+              188
+            ]
+          ],
+          "computed": 94,
+          "extension": "js",
+          "label": 43,
+          "name": "shared_argument"
+        },
+        {
+          "chain": [
+            [
+              "Grid.ts",
+              157,
+              175
+            ],
+            [
+              "Grid.ts",
+              229,
+              236
+            ]
+          ],
+          "computed": 94,
+          "extension": "ts",
+          "label": 43,
+          "name": "shared_argument"
+        },
+        {
+          "chain": [
+            [
+              "Grid.go",
+              128,
+              146
+            ],
+            [
+              "Grid.go",
+              191,
+              198
+            ]
+          ],
+          "computed": 94,
+          "extension": "go",
+          "label": 43,
+          "name": "shared_argument"
+        },
+        {
+          "chain": [
+            [
+              "Grid.rs",
+              131,
+              149
+            ],
+            [
+              "Grid.rs",
+              196,
+              203
+            ]
+          ],
+          "computed": 94,
+          "extension": "rs",
+          "label": 43,
+          "name": "shared_argument"
+        }
+      ],
+      "raw": {
+        "chains": {
+          "assertions": 337,
+          "excluded": 30,
+          "excludedCorrect": 30,
+          "outside": 0,
+          "partialOutside": 0,
+          "reachable": 697,
+          "reachableCorrect": 301,
+          "reachableMissing": 390,
+          "reachableWrong": 6,
+          "uncertain": 5,
+          "uncertainClaims": 0,
+          "unknownRows": 5,
+          "unrelated": 0,
+          "unrelatedClaims": 0
+        },
+        "roots": {
+          "closed": 73,
+          "closedReportedUnknown": 12,
+          "errors": 0,
+          "exactClosed": 55,
+          "exactKnownWithEvidence": 60,
+          "incomplete": 22,
+          "open": 10,
+          "openClaimedComplete": 0,
+          "openWithValues": 5,
+          "total": 83
+        },
+        "values": {
+          "eligible": 73,
+          "errors": 0,
+          "exact": 55,
+          "unknown": 12,
+          "unmatched": 6
+        }
+      },
+      "updateFailures": {
+        "independent": 0,
+        "oneChange": 0,
+        "precise": 0,
+        "stable": 0
+      },
+      "updates": 35
+    },
+    "coordinates": {
+      "correct": 330,
+      "exact": 99,
+      "wouldRound": 231
+    },
+    "iterations": {
+      "budgets": {
+        "correct": 301,
+        "exceeded": 75,
+        "unknown": 88,
+        "within": 138
+      },
+      "inputSha256": "403d9b23e215ef4de38af4cb21d9ac7f1685b400970c0be8e20164bf902dc57f",
+      "mode": "iterations",
+      "oracleSha256": "8e01f7ab255cc2f45675528cc59c2ca69eee141b9209163d70c141441e291597",
+      "predictionSha256": "9467521af1cd5caec17b6e6546859d9ba06cda72d4c94462abf0b10a43bed2a4",
+      "schema": 1,
+      "scores": {
+        "control": {
+          "correctFact": 44,
+          "queries": 44
+        },
+        "counter": {
+          "correctFact": 38,
+          "queries": 38
+        },
+        "finite": {
+          "correctFact": 69,
+          "queries": 69
+        },
+        "forms": {
+          "correctFact": 13,
+          "queries": 13
+        },
+        "large": {
+          "correctFact": 6,
+          "queries": 6
+        },
+        "persistent": {
+          "correctFact": 12,
+          "queries": 12
+        },
+        "range": {
+          "correctFact": 20,
+          "queries": 20
+        },
+        "sum": {
+          "correctFact": 4,
+          "queries": 4
+        },
+        "total": {
+          "correctFact": 125,
+          "queries": 125
+        },
+        "unknown": {
+          "correctFact": 44,
+          "queries": 44
+        }
+      }
+    },
+    "iterations-previous": {
+      "budgets": {},
+      "inputSha256": "403d9b23e215ef4de38af4cb21d9ac7f1685b400970c0be8e20164bf902dc57f",
+      "mode": "baseline",
+      "oracleSha256": "8e01f7ab255cc2f45675528cc59c2ca69eee141b9209163d70c141441e291597",
+      "predictionSha256": "706c8ab0956899e3059d4630d2aa4ad11e39cecb49de5bb8e657ea145e298a38",
+      "schema": 1,
+      "scores": {
+        "control": {
+          "queries": 44,
+          "unknown": 44
+        },
+        "counter": {
+          "bounded": 34,
+          "persistent": 4,
+          "queries": 38
+        },
+        "finite": {
+          "bounded": 45,
+          "queries": 69,
+          "unknown": 24
+        },
+        "forms": {
+          "bounded": 5,
+          "persistent": 8,
+          "queries": 13
+        },
+        "large": {
+          "bounded": 6,
+          "queries": 6
+        },
+        "persistent": {
+          "persistent": 12,
+          "queries": 12
+        },
+        "range": {
+          "queries": 20,
+          "unknown": 20
+        },
+        "sum": {
+          "queries": 4,
+          "unknown": 4
+        },
+        "total": {
+          "bounded": 45,
+          "persistent": 12,
+          "queries": 125,
+          "unknown": 68
+        },
+        "unknown": {
+          "queries": 44,
+          "unknown": 44
+        }
+      }
+    },
+    "promotions": {
+      "byGroup": {
+        "explicit": {
+          "matched": 60
+        },
+        "guards": {
+          "guarded": 36
+        },
+        "java": {
+          "matched": 25
+        },
+        "literals": {
+          "matched": 24
+        },
+        "locals": {
+          "matched": 7
+        },
+        "portable": {
+          "guarded": 84,
+          "matched": 116
+        }
+      },
+      "expected": {
+        "converted": 215,
+        "unchanged": 17,
+        "unknown": 120
+      },
+      "fact": "promotions",
+      "factBytes": 272099,
+      "failures": [],
+      "groups": {
+        "explicit": 60,
+        "guards": 36,
+        "java": 25,
+        "literals": 24,
+        "locals": 7,
+        "portable": 200
+      },
+      "inputsSha256": "b89c8547b96b1a19d212fabc5e071bc52510d6a925fa7c9c2f3adf13c4365226",
+      "outcomes": {
+        "guarded": 120,
+        "matched": 232
+      },
+      "queries": 352,
+      "schema": 1,
+      "scorerSha256": "976e5f781cc37392223813763a1faeb1a2c15132a27a20733051946ae90fcd57",
+      "sources": 312
+    },
+    "promotions-previous": {
+      "byGroup": {
+        "explicit": {
+          "open": 60
+        },
+        "guards": {
+          "open": 14,
+          "paired-types": 14,
+          "three-types": 8
+        },
+        "java": {
+          "paired-types": 23,
+          "three-types": 2
+        },
+        "literals": {
+          "open": 18,
+          "paired-types": 3,
+          "three-types": 3
+        },
+        "locals": {
+          "open": 6,
+          "paired-types": 1
+        },
+        "portable": {
+          "open": 198,
+          "three-types": 2
+        }
+      },
+      "expected": {
+        "converted": 215,
+        "unchanged": 17,
+        "unknown": 120
+      },
+      "fact": "types+values",
+      "factBytes": 207202,
+      "failures": [],
+      "groups": {
+        "explicit": 60,
+        "guards": 36,
+        "java": 25,
+        "literals": 24,
+        "locals": 7,
+        "portable": 200
+      },
+      "inputsSha256": "b89c8547b96b1a19d212fabc5e071bc52510d6a925fa7c9c2f3adf13c4365226",
+      "outcomes": {
+        "open": 296,
+        "paired-types": 41,
+        "three-types": 15
+      },
+      "queries": 352,
+      "schema": 1,
+      "scorerSha256": "976e5f781cc37392223813763a1faeb1a2c15132a27a20733051946ae90fcd57",
+      "sources": 312
+    },
+    "representation": {
+      "inputSha256": "2e884759690d5260a6e8e3620e429baae53f52233156406efe4aa905afa92936",
+      "mode": "representation",
+      "oracleSha256": "dc852adc55121c6888c6284150ba06cdd18f872ae2efd0f75d5306c8902b6c10",
+      "predictionSha256": "16ec49d3e2356db10fb4145defc6e728ffb765099ddef1b965f6d03041c8f642",
+      "schema": 1,
+      "scores": {
+        "base10": {
+          "correctFact": 39,
+          "queries": 39
+        },
+        "base16": {
+          "correctFact": 27,
+          "queries": 27
+        },
+        "base2": {
+          "correctFact": 12,
+          "queries": 12
+        },
+        "base8": {
+          "correctFact": 17,
+          "queries": 17
+        },
+        "belowQuantum": {
+          "correctFact": 3,
+          "queries": 3
+        },
+        "binary32": {
+          "correctFact": 41,
+          "queries": 41
+        },
+        "binary64": {
+          "correctFact": 92,
+          "queries": 92
+        },
+        "c": {
+          "correctFact": 7,
+          "queries": 7
+        },
+        "control": {
+          "queries": 39,
+          "unknown": 39
+        },
+        "cpp": {
+          "correctFact": 8,
+          "queries": 8
+        },
+        "decimal": {
+          "correctFact": 133,
+          "queries": 133
+        },
+        "ets": {
+          "correctFact": 14,
+          "queries": 14
+        },
+        "exact": {
+          "correctFact": 78,
+          "queries": 78
+        },
+        "go": {
+          "correctFact": 29,
+          "queries": 29
+        },
+        "integer": {
+          "correctFact": 95,
+          "queries": 95
+        },
+        "java": {
+          "correctFact": 47,
+          "queries": 47
+        },
+        "js": {
+          "correctFact": 32,
+          "queries": 32
+        },
+        "labelled": {
+          "correctFact": 228,
+          "queries": 228
+        },
+        "nonDyadic": {
+          "correctFact": 34,
+          "queries": 34
+        },
+        "overflow": {
+          "correctFact": 3,
+          "queries": 3
+        },
+        "precision": {
+          "correctFact": 15,
+          "queries": 15
+        },
+        "py": {
+          "correctFact": 10,
+          "queries": 10
+        },
+        "rs": {
+          "correctFact": 32,
+          "queries": 32
+        },
+        "sql": {
+          "correctFact": 16,
+          "queries": 16
+        },
+        "ts": {
+          "correctFact": 17,
+          "queries": 17
+        },
+        "tsx": {
+          "correctFact": 16,
+          "queries": 16
+        }
+      }
+    },
+    "representation-previous": {
+      "inputSha256": "2e884759690d5260a6e8e3620e429baae53f52233156406efe4aa905afa92936",
+      "mode": "baseline",
+      "oracleSha256": "dc852adc55121c6888c6284150ba06cdd18f872ae2efd0f75d5306c8902b6c10",
+      "predictionSha256": "6fdfdc38cbfb63b3ebf4970acfafb8987b0f62d414df2500037e1139350786a5",
+      "schema": 1,
+      "scores": {
+        "base10": {
+          "matchingValue": 30,
+          "noScalar": 9,
+          "queries": 39,
+          "scalar": 30
+        },
+        "base16": {
+          "matchingValue": 18,
+          "noScalar": 9,
+          "queries": 27,
+          "scalar": 18
+        },
+        "base2": {
+          "matchingValue": 11,
+          "noScalar": 1,
+          "queries": 12,
+          "scalar": 11
+        },
+        "base8": {
+          "matchingValue": 17,
+          "queries": 17,
+          "scalar": 17
+        },
+        "belowQuantum": {
+          "noScalar": 3,
+          "queries": 3
+        },
+        "binary32": {
+          "noScalar": 35,
+          "queries": 41,
+          "scalar": 6
+        },
+        "binary64": {
+          "noScalar": 62,
+          "queries": 92,
+          "scalar": 30
+        },
+        "c": {
+          "matchingValue": 5,
+          "noScalar": 2,
+          "queries": 7,
+          "scalar": 5
+        },
+        "control": {
+          "noScalar": 22,
+          "queries": 39,
+          "scalar": 17
+        },
+        "cpp": {
+          "matchingValue": 6,
+          "noScalar": 2,
+          "queries": 8,
+          "scalar": 6
+        },
+        "decimal": {
+          "noScalar": 97,
+          "queries": 133,
+          "scalar": 36
+        },
+        "ets": {
+          "matchingValue": 5,
+          "noScalar": 5,
+          "queries": 14,
+          "scalar": 9
+        },
+        "exact": {
+          "noScalar": 43,
+          "queries": 78,
+          "scalar": 35
+        },
+        "go": {
+          "matchingValue": 11,
+          "noScalar": 8,
+          "queries": 29,
+          "scalar": 21
+        },
+        "integer": {
+          "matchingValue": 76,
+          "noScalar": 19,
+          "queries": 95,
+          "scalar": 76
+        },
+        "java": {
+          "matchingValue": 8,
+          "noScalar": 34,
+          "queries": 47,
+          "scalar": 13
+        },
+        "js": {
+          "matchingValue": 8,
+          "noScalar": 19,
+          "queries": 32,
+          "scalar": 13
+        },
+        "labelled": {
+          "matchingValue": 76,
+          "noScalar": 116,
+          "queries": 228,
+          "scalar": 112
+        },
+        "nonDyadic": {
+          "noScalar": 34,
+          "queries": 34
+        },
+        "overflow": {
+          "noScalar": 3,
+          "queries": 3
+        },
+        "precision": {
+          "noScalar": 14,
+          "queries": 15,
+          "scalar": 1
+        },
+        "py": {
+          "matchingValue": 10,
+          "queries": 10,
+          "scalar": 10
+        },
+        "rs": {
+          "matchingValue": 6,
+          "noScalar": 26,
+          "queries": 32,
+          "scalar": 6
+        },
+        "sql": {
+          "matchingValue": 2,
+          "noScalar": 10,
+          "queries": 16,
+          "scalar": 6
+        },
+        "ts": {
+          "matchingValue": 8,
+          "noScalar": 5,
+          "queries": 17,
+          "scalar": 12
+        },
+        "tsx": {
+          "matchingValue": 7,
+          "noScalar": 5,
+          "queries": 16,
+          "scalar": 11
+        }
+      }
+    },
+    "script-blind": {
+      "closed": {
+        "correct": 246,
+        "miss": 2,
+        "queries": 248
+      },
+      "environment": {
+        "conditionalCorrect": 2,
+        "queries": 8,
+        "unknown": 6
+      },
+      "open": {
+        "queries": 53,
+        "unknown": 53
+      },
+      "outside": {
+        "correct": 13,
+        "queries": 17,
+        "unknown": 4
+      }
+    },
+    "script-v14": {
+      "closed": {
+        "miss": 248,
+        "queries": 248
+      },
+      "environment": {
+        "queries": 8,
+        "unknown": 8
+      },
+      "open": {
+        "queries": 53,
+        "unknown": 53
+      },
+      "outside": {
+        "queries": 17,
+        "unknown": 17
+      }
+    },
+    "scripts": {
+      "closed": {
+        "correct": 246,
+        "miss": 2,
+        "queries": 248
+      },
+      "environment": {
+        "conditionalCorrect": 2,
+        "queries": 8,
+        "unknown": 6
+      },
+      "open": {
+        "queries": 53,
+        "unknown": 53
+      },
+      "outside": {
+        "correct": 14,
+        "queries": 17,
+        "unknown": 3
+      }
+    },
+    "uses": {
+      "byGroup": {
+        "frontier": {
+          "proved": 6,
+          "unresolved": 2
+        },
+        "guards": {
+          "mixed": 78,
+          "proved": 165
+        },
+        "protected": {
+          "guarded": 14
+        },
+        "timing": {
+          "mixed": 4,
+          "proved": 20
+        }
+      },
+      "cases": 289,
+      "expected": {
+        "must": 146,
+        "never": 47,
+        "unknown": 96
+      },
+      "fact": "uses",
+      "factBytes": 104831,
+      "failures": [],
+      "groups": {
+        "frontier": 8,
+        "guards": 243,
+        "protected": 14,
+        "timing": 24
+      },
+      "inputsSha256": "1a5982ec87330d76b58dff4dc4b4383ba12e69cc7c64a97daa2d9cfa7999f487",
+      "newlyProved": 137,
+      "outcomes": {
+        "guarded": 14,
+        "mixed": 82,
+        "proved": 191,
+        "unresolved": 2
+      },
+      "regressions": [],
+      "schema": 1,
+      "scorerSha256": "b7f6a6a7563e18a1ab3fa1e1dac62cbefd96dfb80bce7e184b6a63fb29c809d1",
+      "statuses": {
+        "must": 145,
+        "never": 46,
+        "unknown": 98
+      },
+      "unresolved": [
+        267,
+        268
+      ]
+    },
+    "uses-previous": {
+      "byGroup": {
+        "frontier": {
+          "proved": 4,
+          "unresolved": 4
+        },
+        "guards": {
+          "mixed": 12,
+          "proved": 34,
+          "unresolved": 197
+        },
+        "protected": {
+          "guarded": 14
+        },
+        "timing": {
+          "mixed": 1,
+          "proved": 16,
+          "unresolved": 7
+        }
+      },
+      "cases": 289,
+      "expected": {
+        "must": 146,
+        "never": 47,
+        "unknown": 96
+      },
+      "fact": "obligations",
+      "factBytes": 96460,
+      "failures": [],
+      "groups": {
+        "frontier": 8,
+        "guards": 243,
+        "protected": 14,
+        "timing": 24
+      },
+      "inputsSha256": "1a5982ec87330d76b58dff4dc4b4383ba12e69cc7c64a97daa2d9cfa7999f487",
+      "newlyProved": 0,
+      "outcomes": {
+        "guarded": 14,
+        "mixed": 13,
+        "proved": 54,
+        "unresolved": 208
+      },
+      "regressions": [],
+      "schema": 1,
+      "scorerSha256": "b7f6a6a7563e18a1ab3fa1e1dac62cbefd96dfb80bce7e184b6a63fb29c809d1",
+      "statuses": {
+        "may": 24,
+        "must": 27,
+        "never": 27,
+        "unknown": 211
+      },
+      "unresolved": [
+        1,
+        2,
+        3,
+        6,
+        10,
+        11,
+        12,
+        15,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        255,
+        256,
+        257,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270
+      ]
+    }
+  },
+  "controls": {
+    "context-initial": "2f1b287e26816cbbfef21be0ad49f8b110710b0a490f17985b4d1e76a2c49e2a",
+    "eslint-initial": "5471f26d0b5790416585cc256fc0a628e402cc27d03893adb70fdfd60fed2ba3",
+    "eslint-v14": "c732071883923105b8c623b64440df969486a88519efe929be52ba51872ab449",
+    "script-blind": "ca82d518e39981c8d23ba123f1781a6e17b93b62f3af52244f3efa15d2f34b6b",
+    "script-v14": "b8dd89183603e77ffbd6d61b3fe9752c378a453a981ba55561f0b54bc1eb22f3"
+  },
+  "engineSha256": "6418afe993d3f513217e4984cb6dd0ef63d43cfa206309fbb37a3856ba14b9a3",
+  "eslint": {
+    "facts": {
+      "guards": {
+        "initial": {
+          "raw/if": {
+            "always-false": 5,
+            "always-true": 18,
+            "unknown": 199
+          },
+          "raw/if/ambiguous-warning": {
+            "unknown": 2
+          },
+          "raw/if/silent": {
+            "always-false": 1,
+            "unknown": 116
+          },
+          "raw/if/single-warning": {
+            "always-false": 4,
+            "always-true": 18,
+            "unknown": 81
+          },
+          "raw/non-if": {
+            "unknown": 86
+          },
+          "raw/non-if/ambiguous-warning": {
+            "unknown": 10
+          },
+          "raw/non-if/silent": {
+            "unknown": 34
+          },
+          "raw/non-if/single-warning": {
+            "unknown": 42
+          },
+          "wrapped/if": {
+            "always-true": 7
+          },
+          "wrapped/if/single-warning": {
+            "always-true": 7
+          }
+        },
+        "initialToReplay": {
+          "raw if silent always-false -> conditional": 1,
+          "raw if single-warning always-false -> conditional": 1
+        },
+        "replay": {
+          "raw/if": {
+            "always-false": 3,
+            "always-true": 18,
+            "conditional": 2,
+            "unknown": 199
+          },
+          "raw/if/ambiguous-warning": {
+            "unknown": 2
+          },
+          "raw/if/silent": {
+            "conditional": 1,
+            "unknown": 116
+          },
+          "raw/if/single-warning": {
+            "always-false": 3,
+            "always-true": 18,
+            "conditional": 1,
+            "unknown": 81
+          },
+          "raw/non-if": {
+            "unknown": 86
+          },
+          "raw/non-if/ambiguous-warning": {
+            "unknown": 10
+          },
+          "raw/non-if/silent": {
+            "unknown": 34
+          },
+          "raw/non-if/single-warning": {
+            "unknown": 42
+          },
+          "wrapped/if": {
+            "always-true": 7
+          },
+          "wrapped/if/single-warning": {
+            "always-true": 7
+          }
+        },
+        "v14": {
+          "raw/if": {
+            "unknown": 222
+          },
+          "raw/if/ambiguous-warning": {
+            "unknown": 2
+          },
+          "raw/if/silent": {
+            "unknown": 117
+          },
+          "raw/if/single-warning": {
+            "unknown": 103
+          },
+          "raw/non-if": {
+            "unknown": 86
+          },
+          "raw/non-if/ambiguous-warning": {
+            "unknown": 10
+          },
+          "raw/non-if/silent": {
+            "unknown": 34
+          },
+          "raw/non-if/single-warning": {
+            "unknown": 42
+          },
+          "wrapped/if": {
+            "always-true": 7
+          },
+          "wrapped/if/single-warning": {
+            "always-true": 7
+          }
+        }
+      },
+      "relations": {
+        "initial": {
+          "raw/if": {
+            "unknown": 222
+          },
+          "raw/if/ambiguous-warning": {
+            "unknown": 2
+          },
+          "raw/if/silent": {
+            "unknown": 117
+          },
+          "raw/if/single-warning": {
+            "unknown": 103
+          },
+          "raw/non-if": {
+            "unknown": 86
+          },
+          "raw/non-if/ambiguous-warning": {
+            "unknown": 10
+          },
+          "raw/non-if/silent": {
+            "unknown": 34
+          },
+          "raw/non-if/single-warning": {
+            "unknown": 42
+          },
+          "wrapped/if": {
+            "unknown": 7
+          },
+          "wrapped/if/single-warning": {
+            "unknown": 7
+          }
+        },
+        "initialToReplay": {},
+        "replay": {
+          "raw/if": {
+            "unknown": 222
+          },
+          "raw/if/ambiguous-warning": {
+            "unknown": 2
+          },
+          "raw/if/silent": {
+            "unknown": 117
+          },
+          "raw/if/single-warning": {
+            "unknown": 103
+          },
+          "raw/non-if": {
+            "unknown": 86
+          },
+          "raw/non-if/ambiguous-warning": {
+            "unknown": 10
+          },
+          "raw/non-if/silent": {
+            "unknown": 34
+          },
+          "raw/non-if/single-warning": {
+            "unknown": 42
+          },
+          "wrapped/if": {
+            "unknown": 7
+          },
+          "wrapped/if/single-warning": {
+            "unknown": 7
+          }
+        },
+        "v14": {
+          "raw/if": {
+            "unknown": 222
+          },
+          "raw/if/ambiguous-warning": {
+            "unknown": 2
+          },
+          "raw/if/silent": {
+            "unknown": 117
+          },
+          "raw/if/single-warning": {
+            "unknown": 103
+          },
+          "raw/non-if": {
+            "unknown": 86
+          },
+          "raw/non-if/ambiguous-warning": {
+            "unknown": 10
+          },
+          "raw/non-if/silent": {
+            "unknown": 34
+          },
+          "raw/non-if/single-warning": {
+            "unknown": 42
+          },
+          "wrapped/if": {
+            "unknown": 7
+          },
+          "wrapped/if/single-warning": {
+            "unknown": 7
+          }
+        }
+      },
+      "state": {
+        "initial": {
+          "raw/if": {
+            "always-false": 2,
+            "always-true": 7,
+            "unknown": 213
+          },
+          "raw/if/ambiguous-warning": {
+            "unknown": 2
+          },
+          "raw/if/silent": {
+            "unknown": 117
+          },
+          "raw/if/single-warning": {
+            "always-false": 2,
+            "always-true": 7,
+            "unknown": 94
+          },
+          "raw/non-if": {
+            "always-false": 1,
+            "always-true": 16,
+            "unknown": 69
+          },
+          "raw/non-if/ambiguous-warning": {
+            "unknown": 10
+          },
+          "raw/non-if/silent": {
+            "always-true": 8,
+            "unknown": 26
+          },
+          "raw/non-if/single-warning": {
+            "always-false": 1,
+            "always-true": 8,
+            "unknown": 33
+          },
+          "wrapped/if": {
+            "always-true": 6,
+            "unknown": 1
+          },
+          "wrapped/if/single-warning": {
+            "always-true": 6,
+            "unknown": 1
+          }
+        },
+        "initialToReplay": {},
+        "replay": {
+          "raw/if": {
+            "always-false": 2,
+            "always-true": 7,
+            "unknown": 213
+          },
+          "raw/if/ambiguous-warning": {
+            "unknown": 2
+          },
+          "raw/if/silent": {
+            "unknown": 117
+          },
+          "raw/if/single-warning": {
+            "always-false": 2,
+            "always-true": 7,
+            "unknown": 94
+          },
+          "raw/non-if": {
+            "always-false": 1,
+            "always-true": 16,
+            "unknown": 69
+          },
+          "raw/non-if/ambiguous-warning": {
+            "unknown": 10
+          },
+          "raw/non-if/silent": {
+            "always-true": 8,
+            "unknown": 26
+          },
+          "raw/non-if/single-warning": {
+            "always-false": 1,
+            "always-true": 8,
+            "unknown": 33
+          },
+          "wrapped/if": {
+            "always-true": 6,
+            "unknown": 1
+          },
+          "wrapped/if/single-warning": {
+            "always-true": 6,
+            "unknown": 1
+          }
+        },
+        "v14": {
+          "raw/if": {
+            "always-false": 2,
+            "always-true": 7,
+            "unknown": 213
+          },
+          "raw/if/ambiguous-warning": {
+            "unknown": 2
+          },
+          "raw/if/silent": {
+            "unknown": 117
+          },
+          "raw/if/single-warning": {
+            "always-false": 2,
+            "always-true": 7,
+            "unknown": 94
+          },
+          "raw/non-if": {
+            "always-false": 1,
+            "always-true": 16,
+            "unknown": 69
+          },
+          "raw/non-if/ambiguous-warning": {
+            "unknown": 10
+          },
+          "raw/non-if/silent": {
+            "always-true": 8,
+            "unknown": 26
+          },
+          "raw/non-if/single-warning": {
+            "always-false": 1,
+            "always-true": 8,
+            "unknown": 33
+          },
+          "wrapped/if": {
+            "always-true": 6,
+            "unknown": 1
+          },
+          "wrapped/if/single-warning": {
+            "always-true": 6,
+            "unknown": 1
+          }
+        }
+      }
+    },
+    "input": "fe4124335dcfa596246260ad3c59674d541812b1cb857e3b735979fd508eddd8",
+    "inventory": "ef7071b9d82f5219d76d6619401694e338273fc19dd2b799690c45aee2a4e85b",
+    "license": "3b6be04f862a077a4b97929dbf247299360824d9365f8603c263769303ace18c"
+  },
+  "evidence": {
+    "arguments-previous.json": "587d4abc83687902c8ba207255479bb4f123e4492e64d9be9ff0aa2c5d04868e",
+    "arguments-public.json": "a7b3e83237b6ff105503620e735cd0ac7e6eaa6174eb55e9e0a88aa5eb612a11",
+    "arguments.json": "2c99846bd44fd01310f044dc3e58e6c378e93f63c73a3b3875c7eef3a4a65317",
+    "contexts-previous.json": "5b72f87b6a93d76f0b0851f465c2beede1aa0a6d03c6bd6ffc57961b6e4960c8",
+    "contexts.json": "4d8c98e20790d3c39146b37dc87e4817d4e226361fb42fdfda1ff3af7a4b5eeb",
+    "control-audit.json": "66c4bc380b1a3bed066509558c0f1673f8d686cc122e19adff7e84be19fdc0b7",
+    "control-scores.json": "d9a064435ff8cfce9060d85ea14e8b309eaaf962d8c259fdd58e384e2a1366c4",
+    "coordinates.json": "713ca42eb566017b4e82c264cdd4a5454300e76f32dbc6893ed4f74c945a98d0",
+    "eslint.json": "0167029b9108a06a301bfe40e0dc85dd16a0d0930dd2f902133f5ab56a973d81",
+    "iterations-previous.json": "1cd640a52615f4e33adc3f0ac8ff1ba479341183ab64a5378d799c8ffca4caf0",
+    "iterations-public.json": "31bf28d6a7057d5b2261fa2f2da8258273d54dda9a4d630fdeb461fd6f63f224",
+    "iterations.json": "fe7c57fffd7743196297b6d416fab58fc7ddd7c5a7eae06ae665952d08ecde21",
+    "promotions-previous.json": "0a892e2f749cdedbfffc7417fb484f9fdf74c437480ca97219f1ff2c712a32c7",
+    "promotions-public.json": "30acbc584f200befafc72ba4427684d29dae1ce918299173becbe01a32c6cbf9",
+    "promotions.json": "96b9af4be3bbf182e8175114359c8b25513b8118cff30ce99636528101bd09f2",
+    "representation-previous.json": "b6e104c3317142d55cbada2d48ed4354c45a67da054b4997b780558440432a26",
+    "representation-public.json": "ea3c7b6f7fec53cb6b0a5146a7c9f840f513ef83fd8d744a0bdaa6060565605d",
+    "representation.json": "f0903545539cd80307d50a1a1edc655af0f4b22b209586f2b404afe30c4a83ab",
+    "script-audit.json": "7316cbe6814b8b858d040139e1c5153ff06d049492f8ebc752b817da52d6a14b",
+    "script-predictions.json": "9e1020fafb49fac3a4e05461fd113986846cc7bc109e6fad0ffeb987d9a82fd3",
+    "uses-previous.json": "1432d779d749ea2d6641fcda6f60b07492aa8b3fec9e0a491b366f304c282a89",
+    "uses-public.json": "409b9cce8b6fa7403f7ddb966eefcc1de714281713b373cdeea849f9293f64e5",
+    "uses.json": "194d88f1b548fa68acec4fc06b19327c6677dfa289069b44cd4a02c79d14b9fe"
+  },
+  "inputs": {
+    "arguments": "7af7e57e6ba8b35ee85cb21d466ff2dafbd6474e8c7e0c6b3bb2c1a591a8bd14",
+    "contexts": "e33a9d741bb19be936b32201c19d8d2155a5ae345ac15aedfd54616321af56ba",
+    "controls": "2f58fbb690047c6b82655275f411015cb2f7a4a60229f060ff162adbc8ed105e",
+    "coordinateLabels": "169f6b0e84842bceec87a3356e4018703366c8161c9163ad6afa78db6bb8b3d0",
+    "coordinates": "97496c735de32d87c51a947ef1d34a48bd422c1641a83e27279e6e3ef8c8f2e5",
+    "iterations": "8e01f7ab255cc2f45675528cc59c2ca69eee141b9209163d70c141441e291597",
+    "promotions": "b89c8547b96b1a19d212fabc5e071bc52510d6a925fa7c9c2f3adf13c4365226",
+    "representation": "dc852adc55121c6888c6284150ba06cdd18f872ae2efd0f75d5306c8902b6c10",
+    "scriptLabels": "db8efd3f5be471c9ed0345419996f9407a30ec23f7cea75abf19207e00c92921",
+    "scripts": "9bd668d208423b21691381cf4acf6cd317161376a85160775459df697351a9cd",
+    "uses": "1a5982ec87330d76b58dff4dc4b4383ba12e69cc7c64a97daa2d9cfa7999f487"
+  },
+  "schema": 1
+}

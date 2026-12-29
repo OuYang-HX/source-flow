@@ -8,6 +8,7 @@ of objects, untrusted text, NaNs or infinities enter the domain.
 from __future__ import annotations
 
 from fractions import Fraction
+from enum import Enum
 from operator import add, eq, ge, gt, le, lt, mul, ne, sub
 
 from .scalar import _JS
@@ -20,6 +21,12 @@ _ORDER = {"<": lt, "<=": le, ">": gt, ">=": ge}
 _EQUAL = {"==": eq, "===": eq, "!=": ne, "!==": ne}
 
 
+class Collection(Enum):
+    """Only a truth bit. Do not equate distinct object identities."""
+    EMPTY = 0
+    NONEMPTY = 1
+
+
 def expect(ok, message):
     if not ok:
         raise ValueError(message)
@@ -27,6 +34,8 @@ def expect(ok, message):
 
 def bounded(x, lang):
     if type(x) is bool:
+        return x
+    if lang in DYNAMIC and (x is None or isinstance(x, str) and len(x) <= 1024):
         return x
     if isinstance(x, Fraction) and lang in DYNAMIC:
         if x.denominator == 1:
@@ -43,27 +52,50 @@ def bounded(x, lang):
 
 def boolean(value, lang):
     expect(type(value) is bool or lang in _COERCING, "expected a Boolean test")
+    if isinstance(value, Collection):
+        return lang in _JS or value == Collection.NONEMPTY
     return value is not UNDEFINED and bool(value)
 
 
 def to_number(value, lang):
+    if value is None and lang in _JS:
+        return 0
     if type(value) is bool and lang in _COERCING:
         return int(value)
     expect(type(value) in {int, Fraction}, "unsupported numeric conversion")
     return value
 
 
+def js_type(value):
+    if value is UNDEFINED:
+        return "undefined"
+    if value is None or isinstance(value, Collection):
+        return "object"
+    if type(value) is bool:
+        return "boolean"
+    return "string" if isinstance(value, str) else "number"
+
+
 def operation(op, left, right, lang):
+    if lang == "python" and op in {"is", "is not"} and (left is None or right is None):
+        return (left is right) == (op == "is")
+    expect(not isinstance(left, Collection) and not isinstance(right, Collection),
+           "collection identity and conversion not modeled")
     if op in _EQUAL:
-        if left is UNDEFINED or right is UNDEFINED:
-            # ECMAScript abstract equality also equates undefined with null.
-            # Null is outside this finite domain.
-            expect(lang in _JS, "unsupported implicit initial value")
-            return _EQUAL[op](left, right)
+        if left is UNDEFINED or right is UNDEFINED or left is None or right is None:
+            # JavaScript loose equality groups null and undefined. Neither
+            # is equal to a Boolean, numeric zero, or the empty string.
+            same = left is right or lang in _JS and op in {"==", "!="} and (
+                (left is UNDEFINED and right is None) or (right is UNDEFINED and left is None))
+            return same == (op in {"==", "==="})
         if type(left) is type(right):
             return _EQUAL[op](left, right)
+        if str in {type(left), type(right)} and (lang == "python" or op in {"===", "!=="}):
+            return op in {"!=", "!=="}
         if lang in _JS and op in {"===", "!=="} and bool in {type(left), type(right)}:
             return op == "!=="
+    if op == "+" and isinstance(left, str) and isinstance(right, str):
+        return bounded(left + right, lang)
     left, right = to_number(left, lang), to_number(right, lang)
     if op in _EQUAL:
         return _EQUAL[op](left, right)

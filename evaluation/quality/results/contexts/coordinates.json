@@ -1,0 +1,5942 @@
+[
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 1
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 24
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 3
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 24
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 5
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 24
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 7
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 24
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 9
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 24
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 11
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 24
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 13
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 24
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 15
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 1
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 2
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 3
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 4
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 6
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 7
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 8
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 9
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 11
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 12
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 13
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 14
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 16
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 17
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 18
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 19
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 21
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 22
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 23
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 24
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 24
+  },
+  {
+    "end": 51,
+    "expected": {
+      "denominator": 16777216,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 8388609
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 24
+  },
+  {
+    "end": 52,
+    "expected": {
+      "denominator": 33554432,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 16777217
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "precision"
+    },
+    "start": 24
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 25
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 25
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 5
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 25
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 25
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 25
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 25
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 25
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 15
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 2
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 4
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 6
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 8
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 12
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 14
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 16
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 17
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 18
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 19
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 21
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 22
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 23
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 24
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 25
+  },
+  {
+    "end": 80,
+    "expected": {
+      "denominator": 9007199254740992,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 4503599627370497
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 25
+  },
+  {
+    "end": 81,
+    "expected": {
+      "denominator": 18014398509481984,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9007199254740993
+    },
+    "file": "tile.java",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "precision"
+    },
+    "start": 25
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 1
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 3
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 5
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 7
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 9
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 11
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 13
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 15
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 1
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 2
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 3
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 4
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 6
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 7
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 8
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 9
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 11
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 12
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 13
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 14
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 16
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 17
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 18
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 19
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 21
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 22
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 23
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 24
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 57,
+    "expected": {
+      "denominator": 16777216,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 8388609
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 58,
+    "expected": {
+      "denominator": 33554432,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 16777217
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "precision"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 5
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 37,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 15
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 2
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 4
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 6
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 8
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 12
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 14
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 16
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 17
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 18
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 19
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 21
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 22
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 23
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 35,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 24
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 31
+  },
+  {
+    "end": 86,
+    "expected": {
+      "denominator": 9007199254740992,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 4503599627370497
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 31
+  },
+  {
+    "end": 87,
+    "expected": {
+      "denominator": 18014398509481984,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9007199254740993
+    },
+    "file": "tile.go",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "precision"
+    },
+    "start": 31
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 1
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 3
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 5
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 7
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 9
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 11
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 13
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 15
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 1
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 2
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 3
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 4
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 6
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 7
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 8
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 9
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 11
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 12
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 13
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 14
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 16
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 17
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 18
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 19
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 21
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 22
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 23
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 24
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 51,
+    "expected": {
+      "denominator": 16777216,
+      "exact": true,
+      "format": "binary32",
+      "numerator": 8388609
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 52,
+    "expected": {
+      "denominator": 33554432,
+      "exact": false,
+      "format": "binary32",
+      "numerator": 16777217
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary32",
+      "kind": "decimal",
+      "reasonCode": "precision"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 5
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 31,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 15
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 2
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 4
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 6
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 8
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 12
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 14
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 16
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 17
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 18
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 19
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 21
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 22
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 23
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 29,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 24
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 22
+  },
+  {
+    "end": 80,
+    "expected": {
+      "denominator": 9007199254740992,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 4503599627370497
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 22
+  },
+  {
+    "end": 81,
+    "expected": {
+      "denominator": 18014398509481984,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9007199254740993
+    },
+    "file": "tile.rs",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "precision"
+    },
+    "start": 22
+  },
+  {
+    "end": 18,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 12
+  },
+  {
+    "end": 18,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 12
+  },
+  {
+    "end": 18,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 5
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 12
+  },
+  {
+    "end": 18,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 12
+  },
+  {
+    "end": 18,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 12
+  },
+  {
+    "end": 18,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 12
+  },
+  {
+    "end": 18,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 12
+  },
+  {
+    "end": 18,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 15
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 2
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 4
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 6
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 8
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 12
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 14
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 16
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 17
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 18
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 19
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 21
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 22
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 23
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 16,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 24
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 12
+  },
+  {
+    "end": 67,
+    "expected": {
+      "denominator": 9007199254740992,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 4503599627370497
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 12
+  },
+  {
+    "end": 68,
+    "expected": {
+      "denominator": 18014398509481984,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9007199254740993
+    },
+    "file": "tile.js",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "precision"
+    },
+    "start": 12
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 5
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 15
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 2
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 4
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 6
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 8
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 12
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 14
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 16
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 17
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 18
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 19
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 21
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 22
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 23
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 24
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 75,
+    "expected": {
+      "denominator": 9007199254740992,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 4503599627370497
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 76,
+    "expected": {
+      "denominator": 18014398509481984,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9007199254740993
+    },
+    "file": "tile.ts",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "precision"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 5
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 26,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 15
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 2
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 4
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 6
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 8
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 12
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 14
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 16
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 17
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 18
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 19
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 21
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 22
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 23
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 24
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 20
+  },
+  {
+    "end": 75,
+    "expected": {
+      "denominator": 9007199254740992,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 4503599627370497
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 20
+  },
+  {
+    "end": 76,
+    "expected": {
+      "denominator": 18014398509481984,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9007199254740993
+    },
+    "file": "tile.tsx",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "precision"
+    },
+    "start": 20
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 18
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 18
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 5
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 18
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 18
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 18
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 18
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 18
+  },
+  {
+    "end": 24,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 15
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 2
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 4
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 6
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 8
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 12
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 14
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 16
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 17
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 18
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 19
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 21
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 22
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 23
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 22,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 24
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 18
+  },
+  {
+    "end": 73,
+    "expected": {
+      "denominator": 9007199254740992,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 4503599627370497
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 18
+  },
+  {
+    "end": 74,
+    "expected": {
+      "denominator": 18014398509481984,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9007199254740993
+    },
+    "file": "tile.ets",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "precision"
+    },
+    "start": 18
+  },
+  {
+    "end": 13,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 7
+  },
+  {
+    "end": 13,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 7
+  },
+  {
+    "end": 13,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 5
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 7
+  },
+  {
+    "end": 13,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 7
+  },
+  {
+    "end": 13,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 7
+  },
+  {
+    "end": 13,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 7
+  },
+  {
+    "end": 13,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 7
+  },
+  {
+    "end": 13,
+    "expected": {
+      "denominator": 16,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 15
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 1
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 2
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 3
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 4
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 6
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 7
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 8
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 11
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 12
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 13
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 14
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 16
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 17
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 18
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 19
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 21
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 22
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 23
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 11,
+    "expected": {
+      "denominator": 25,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 24
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "nonDyadic"
+    },
+    "start": 7
+  },
+  {
+    "end": 62,
+    "expected": {
+      "denominator": 9007199254740992,
+      "exact": true,
+      "format": "binary64",
+      "numerator": 4503599627370497
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": true,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "exact"
+    },
+    "start": 7
+  },
+  {
+    "end": 63,
+    "expected": {
+      "denominator": 18014398509481984,
+      "exact": false,
+      "format": "binary64",
+      "numerator": 9007199254740993
+    },
+    "file": "tile.sql",
+    "outcome": "correct",
+    "prediction": {
+      "exact": false,
+      "format": "binary64",
+      "kind": "decimal",
+      "reasonCode": "precision"
+    },
+    "start": 7
+  }
+]
