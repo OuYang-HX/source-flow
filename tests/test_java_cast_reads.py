@@ -57,6 +57,32 @@ class JavaCastReadTests(unittest.TestCase):
                 cast, = inspect(before + " IO.writeLine((int)x);", "(int)x")
                 self.unknown(cast)
 
+    def test_var_retains_narrow_type_after_reassignment(self):
+        for before, stored in (
+            ("var x=(byte)1; x=127; x++;", -128),
+            ("var x=(byte)1; x=127; x+=(int)1;", -128),
+            ("var x=((short)1); x=32767; ++x;", -32768),
+            ("var x=(char)1; x=0; x--;", 65535),
+            ("byte seed=1; var x=seed; x=(int)127; x++;", -128),
+            ("byte b=0; var x=true ? (int)127 : b; x++;", -128),
+            ("byte b=0; var x=false ? b : (int)127; x++;", -128),
+        ):
+            with self.subTest(before=before):
+                for item in inspect(before + " IO.writeLine((int)x);", "x", "(int)x"):
+                    if item["state"]["complete"]:
+                        self.exact(item, stored)
+                    else:
+                        self.unknown(item)
+                        self.assertNotIn("interval", item["constraints"])
+
+    def test_inferred_and_explicit_int_updates_stay_exact(self):
+        for before in ("var x=127;", "int x=127;", "var x=true ? (int)127 : 4;",
+                       "int seed=127; var x=(seed);"):
+            with self.subTest(before=before):
+                body = before + " x++; IO.writeLine((int)x);"
+                for item in inspect(body, "x", "(int)x"):
+                    self.exact(item, 128)
+
     def test_unresolved_call_inside_cast_invalidates_heap_contents(self):
         body = "int[] a={3}; int r=(int)adjust(a); IO.writeLine(a[0]);"
         call, cast, after = inspect(body, "adjust(a)", "(int)adjust(a)", "a[0]")

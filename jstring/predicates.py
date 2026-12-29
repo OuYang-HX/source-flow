@@ -71,6 +71,38 @@ def declared(decl, lang, *, result=False):
     return "unknown"
 
 
+def java_var_integer_storage(slot, bindings, storage):
+    """A compound write converts back to the initializer's type, even after reassignment."""
+    pending = [slot]
+    for _ in range(12):
+        if not pending:
+            break
+        node = pending.pop()
+        if node is None:
+            return "unknown"
+        if node.type == "identifier":
+            decl = bindings.declaration(node)
+            kind = storage.get(decl)
+            if kind == "integer":
+                continue
+            if kind != "infer" or (parent := decl.parent).type != "variable_declarator":
+                return "unknown"
+            pending.append(parent.child_by_field_name("value"))
+        elif node.type in {"parenthesized_expression", "unary_expression"} and node.named_child_count == 1:
+            pending.append(node.named_child(0))
+        elif node.type == "ternary_expression":
+            # Even an unchosen arm can change the type. Both share the same work limit.
+            pending.extend(node.child_by_field_name(k) for k in ("consequence", "alternative"))
+        elif node.type == "cast_expression":
+            target = node.child_by_field_name("type")
+            if not target or target.type != "integral_type" or target.text != b"int":
+                return "unknown"
+        elif (not node.type.endswith("_integer_literal") or node.end_byte - node.start_byte > 80
+              or node.text.endswith((b"l", b"L"))):
+            return "unknown"
+    return "unknown" if pending else "integer"
+
+
 def converted(value, storage):
     if storage in {"dynamic", "infer"} or value.kind == storage:
         return value

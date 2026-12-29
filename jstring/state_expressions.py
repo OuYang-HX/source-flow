@@ -4,7 +4,7 @@ from __future__ import annotations
 from . import object_syntax as syntax
 from .direct_calls import Unresolved, arguments
 from .domain import UNKNOWN, Limit, Step, binary, evidence, join, literal
-from .predicates import _BINARY, _NOT, assume, condition_node, converted, parts, truth
+from .predicates import _BINARY, _NOT, assume, condition_node, converted, java_var_integer_storage, parts, truth
 from .scalar import _JS, _NUMBER, scalar
 from .state_objects import Objects
 
@@ -256,6 +256,10 @@ class Interpreter(Objects):
                 location = self.location(a.target, access)
             value = self.store(*location, value)
         elif slot is not None:
-            value = converted(value, self.flow.storage[slot]) if a.value is not None or a.compound else value
+            if a.value is not None or a.compound:
+                storage = self.flow.storage[slot]
+                if a.compound and self.lang == "java" and storage == "infer" and current.kind == "integer":
+                    storage = java_var_integer_storage(slot, self.flow.ir.bindings, self.flow.storage)
+                value = converted(value, storage)
             self.frame.env[slot] = value
         self.record(a.target, value)
