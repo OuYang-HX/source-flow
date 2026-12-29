@@ -262,12 +262,50 @@ class _UnitIndex:
         return self.units[anchor]
 
 
+class _SnapshotScopes(ScopeIndex):
+    """Keep immutable labels in this Inspector only, separate from review pairing."""
+
+    def __init__(self):
+        super().__init__()
+        self._recent = OrderedDict()
+
+    def describe(self, node: Node, lang: str):
+        key = node, lang
+        cached = self._recent.get(key)
+        if cached is not None:
+            self._recent.move_to_end(key)
+            return cached
+        scope = super().describe(node, lang)
+        if len(self._recent) >= 512:
+            self._recent.popitem(last=False)
+        self._recent[key] = scope
+        return scope
+
+
+def _detach_evidence(items):
+    """Copy plain source locations in one pass. Other shapes use the general copier."""
+    result = []
+    for item in items:
+        if (type(item) is dict and len(item) == 4 and type(item.get("file")) is str
+                and type(item.get("role")) is str and type(item.get("line")) is int
+                and type(offset := item.get("byteOffset")) is dict and len(offset) == 2
+                and type(offset.get("start")) is int and type(offset.get("end")) is int):
+            point = item.copy()
+            point["byteOffset"] = offset.copy()
+            result.append(point)
+        else:
+            result.append(_detach(item))
+    return result
+
+
 def _detach(data):
     """Snapshot facts are JSON trees with immutable leaves. Copy their containers."""
     if type(data) is dict:
         result = data.copy()
         for key, value in data.items():
-            if type(value) is dict or type(value) is list:
+            if key == "evidence" and type(value) is list:
+                result[key] = _detach_evidence(value)
+            elif type(value) is dict or type(value) is list:
                 result[key] = _detach(value)
         return result
     if type(data) is list:
@@ -288,7 +326,7 @@ class Inspector:
             self.evaluator = Evaluator(sources, languages=languages, explain=True)
         self._unit = _UnitIndex()
         self._calls = {}
-        self._scopes = ScopeIndex()
+        self._scopes = _SnapshotScopes()
         self._resolver = self._call_values = self._roles = self._aliases = self._dataflow = None
         self._dependencies = self._callers = None
         self._contexts = None

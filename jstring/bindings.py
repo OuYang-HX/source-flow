@@ -252,20 +252,23 @@ class Bindings:
             if depth > 96:
                 self._issues.add("binding depth limit exceeded")
                 return
-            if node != self.unit and node.type in _NESTED:
+            kind = node.type
+            if node != self.unit and kind in _NESTED:
                 self._issues.add("nested declaration omitted")
                 continue
-            if node.is_extra or node.type in {"type", "type_annotation"}:
+            if node.is_extra or kind in {"type", "type_annotation"}:
                 continue
-            if node != self.body and self.lang != "python" and node.type in self._scopes:
+            if node != self.body and self.lang != "python" and kind in self._scopes:
                 self._parent[node] = scope
                 scope = node
-            if node.type in _NAMES:
+            if kind in _NAMES:
                 if node not in self._refs and not self._nonlocal_name(node):
                     uses.append((node, scope))
             else:
                 self._statement(node, scope)
-                pending.extend((c, scope, depth + 1) for c in reversed(node.named_children))
+                if node.named_child_count:
+                    for c in reversed(node.named_children):
+                        pending.append((c, scope, depth + 1))
         # Resolve after collecting declarations, so an inner JS binding cannot
         # accidentally read its outer namesake before its own initialization.
         for node, scope in uses:

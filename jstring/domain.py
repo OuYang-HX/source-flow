@@ -56,7 +56,12 @@ class Datum:
 
     def via(self, *paths):
         steps = evidence(self.steps, *paths)
-        return self if steps == self.steps else replace(self, steps=steps)
+        if steps == self.steps:
+            return self
+        if type(self) is not Datum:
+            return replace(self, steps=steps)
+        # This hot path changes only provenance. Reuse the immutable payload.
+        return Datum(self.kind, self.values, self.lower, self.upper, self.nullness, self.ref, steps)
 
 
 UNKNOWN = Datum()
