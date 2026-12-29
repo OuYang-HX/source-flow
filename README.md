@@ -1,4 +1,4 @@
-# source-flow 0.17.0
+# source-flow 0.18.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -47,8 +47,9 @@
 | [`invocations`、`path_counts`、`boxing`](evaluation/quality/structural.md) | 调用频率、无环路径和隐式转换各有多少？ | 计量和上限分开提供。调用次数可为区间，结构路径不保证可行 |
 | [`number_formats`、`data_models`](evaluation/quality/structural.md) | 改变数字格式或机器表示后结果会变化吗？ | 指定进制、字节序或 C/C++ 数据模型 |
 | [其他局部事实与显式约定](evaluation/quality/structural.md) | 哪些结果被丢弃？声明、字段图和记录比较符合约定吗？ | 用 `Inspector.assess` 或 `inspect --contract` 指定单次要求 |
-| [`text_units`](evaluation/quality/units_of_text.md) | 这个长度是字节数、UTF-16 单元数还是 Unicode 标量数？ | 八种语法的直接长度和短文本，可另给所需单位 |
-| [`extensions`](evaluation/quality/extension_oracle.md) | 显式整数加宽实际填了哪些位？ | Java、Go、Rust 的已知源位宽和目标位宽，区分源最高位、转换方式与新增高位 |
+| [`text_units`](evaluation/quality/units_of_text.md) | 这个长度是字节数、UTF-16 单元数还是 Unicode 标量数？ | 十种语法的有限直接长度和短文本，可另给所需单位。[C23 与 C++23 的限定形式](evaluation/quality/portable_text.md) |
+| [`extensions`](evaluation/quality/extension_oracle.md) | 显式整数加宽实际填了哪些位？ | Java、Go、Rust、[C 和 C++](evaluation/quality/portable_extensions.md) 的已知位宽。可给出要求的补零或符号扩展方式 |
+| [`argument_origins`](evaluation/quality/portable.md) | 每个实参从哪个声明或常量传来？ | Java、C 的单文件直接调用。按目标形参位置提供约定后，区分顺序交换、超额重复和其他替换 |
 | [`shift_operands`](evaluation/quality/go_integers.md) | Go 位移左操作数有什么类型与位宽？ | 补充同包声明、别名、上下文转换和复合赋值，沿用已确认的 `shifts` 答案 |
 | [`guards`](evaluation/quality/guard_oracle.md) | 某个完整分支判断可能为真、假还是不可达？ | 至多八个布尔参数的有限域，保留相同变量各次读取的相关性和提前退出。附加假设保留复核 |
 | [`binding`](evaluation/quality/py_bindings.md) | Python 的读取是否有局部绑定？ | 函数词法作用域、局部删除、分支及部分异常处理 |
@@ -392,6 +393,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.16 局部存储和求值时序](evaluation/quality/lexical.md)将 Java 独立重复条件组的可定向首读判定从 25/94 提到 88/94。新增 135、192、194 三个编号的局部证据。[当期矩阵](evaluation/quality/results/lexical/overview.csv)中 108/957 个现行编号有练习。原始规则、未决、失败版本与上游测试的静默位置单独保留。
 
 [0.17 结构事实和项目约定](evaluation/quality/structural.md)在 2,230 个冻结查询上验证了 13 种专项事实。[覆盖矩阵](evaluation/quality/results/structural/overview.csv)中 125/957 个编号有练习，79 个仅有语法正反例，40 个有局部事实对照，6 个有 Java 场景评分。每个选点与问题只取一份合格约定。其余 832 个编号继续标为空缺。
+
+[0.18 实参来源与跨语言度量](evaluation/quality/portable.md)在 864 个冻结问题中选取 334 个独立位置做双向对照。[合并矩阵](evaluation/quality/results/portable/overview.csv)有 127/957 个编号具备练习，新增 9 个语言组合。性能改动前后重新核对了 [140 份结果](evaluation/quality/results/portable/unchanged18.json)。Linux 同机 PR 检视的中位数从 22.71 降至 21.29 毫秒。
 
 最新的函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

@@ -62,6 +62,28 @@ def _standalone(call, method):
     raise Unresolved("call nesting limit exceeded")
 
 
+def _check_site(unit, call):
+    """A literal argument has no reaching read to establish a live call site."""
+    graph = unit.ir
+    selected = graph.selected(call)
+    _require(not graph.reasons and len(selected) == 1, "incomplete or ambiguous call block")
+    block = selected[0]
+    live = graph.blocks[block]["reachable"]
+    if live is None:
+        # A conditional expression can make statement-level labels unknown
+        # even when lowering handled all choices. Follow the same finite
+        # successor relation as reaching definitions, without guessing values.
+        seen, pending = set(), [0]
+        while pending:
+            here = pending.pop()
+            if here == block:
+                return
+            if here not in seen:
+                seen.add(here)
+                pending.extend(dst for dst, _ in graph.succ[here])
+    _require(live is True, "unreachable call block")
+
+
 class _Call:
     """One unqualified static call in one class. Reuse lexical bindings and reaching writes."""
 
@@ -98,6 +120,7 @@ class _Call:
         self.reaching = unit.reaching
         _require(not self.reaching.reasons and unit.ir.bindings is unit.bindings,
                  "incomplete reaching definitions")
+        _check_site(unit, call)
         self.reads = dict(zip(self.reaching.use_nodes, self.reaching.uses, strict=True))
         _require(len(self.reads) == len(self.reaching.uses), "ambiguous read location")
         self.writes = {name for name, row in zip(self.reaching.def_nodes, self.reaching.defs, strict=True)

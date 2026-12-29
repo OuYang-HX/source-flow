@@ -91,6 +91,24 @@ class PortableAPI(unittest.TestCase):
         self.assertNotIn("verdict", item)
         self.assertTrue(item["reasons"])
 
+    def test_literal_arguments_require_a_live_call_block(self):
+        for file, frame in (
+            ("Plot.c", "int dot(int a,int b){return a+b;} int run(void){%sreturn dot(1,2);}"),
+            ("Plot.java", "class Plot {static int dot(int a,int b){return a+b;}"
+                          "static int run(){%sreturn dot(1,2);}}"),
+        ):
+            for before in ("", "return 3;"):
+                source = frame % before
+                call = _pos(source, "dot(1,2)")
+                view = Inspector({file: source})
+                result = view.at(file, *call.values(), facts="control,argument_origins")["facts"]
+                fact = result["argument_origins"]
+                self.assertIs(result["control"]["reachable"], not before)
+                self.assertIs(fact["complete"], not before)
+                if before:
+                    self.assertEqual(fact["arguments"], [])
+                    self.assertIn("unreachable call block", fact["reasons"])
+
     def test_widening_contract_has_mixed_result_for_an_unconstrained_value(self):
         src = "#include <stdint.h>\nint32_t convert(int8_t shade){return (int32_t)shade;}"
         view = Inspector({"tone.c": src})

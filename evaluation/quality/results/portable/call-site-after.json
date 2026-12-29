@@ -1,0 +1,623 @@
+{
+  "engine": "d1fea9f2ec0d03d371e4334e47861efd8749de62875949b70eeee5071775451c",
+  "items": [
+    {
+      "answer": {
+        "byteOffset": {
+          "end": 63,
+          "start": 55
+        },
+        "facts": {
+          "argument_origins": {
+            "arguments": [
+              {
+                "argument": {
+                  "byteOffset": {
+                    "end": 60,
+                    "start": 59
+                  },
+                  "file": "Plot.c",
+                  "line": 1
+                },
+                "complete": true,
+                "index": 0,
+                "origin": {
+                  "byteOffset": {
+                    "end": 60,
+                    "start": 59
+                  },
+                  "file": "Plot.c",
+                  "line": 1
+                },
+                "parameter": {
+                  "byteOffset": {
+                    "end": 13,
+                    "start": 12
+                  },
+                  "file": "Plot.c",
+                  "line": 1
+                },
+                "path": [
+                  {
+                    "byteOffset": {
+                      "end": 60,
+                      "start": 59
+                    },
+                    "file": "Plot.c",
+                    "line": 1,
+                    "role": "fixed"
+                  }
+                ],
+                "reasons": []
+              },
+              {
+                "argument": {
+                  "byteOffset": {
+                    "end": 62,
+                    "start": 61
+                  },
+                  "file": "Plot.c",
+                  "line": 1
+                },
+                "complete": true,
+                "index": 1,
+                "origin": {
+                  "byteOffset": {
+                    "end": 62,
+                    "start": 61
+                  },
+                  "file": "Plot.c",
+                  "line": 1
+                },
+                "parameter": {
+                  "byteOffset": {
+                    "end": 19,
+                    "start": 18
+                  },
+                  "file": "Plot.c",
+                  "line": 1
+                },
+                "path": [
+                  {
+                    "byteOffset": {
+                      "end": 62,
+                      "start": 61
+                    },
+                    "file": "Plot.c",
+                    "line": 1,
+                    "role": "fixed"
+                  }
+                ],
+                "reasons": []
+              }
+            ],
+            "assumptions": [
+              "valid C11 with no external preprocessing changes",
+              "defined evaluation of the selected call arguments"
+            ],
+            "byteOffset": {
+              "end": 63,
+              "start": 55
+            },
+            "call": {
+              "byteOffset": {
+                "end": 63,
+                "start": 55
+              },
+              "file": "Plot.c",
+              "line": 1
+            },
+            "caller": {
+              "byteOffset": {
+                "end": 41,
+                "start": 38
+              },
+              "file": "Plot.c",
+              "line": 1
+            },
+            "complete": true,
+            "kind": "argument-origins",
+            "line": 1,
+            "reasons": [],
+            "target": {
+              "byteOffset": {
+                "end": 7,
+                "start": 4
+              },
+              "file": "Plot.c",
+              "line": 1
+            }
+          },
+          "control": {
+            "blocks": [
+              {
+                "byteOffset": {
+                  "end": 34,
+                  "start": 34
+                },
+                "id": 0,
+                "kind": "entry",
+                "line": 1,
+                "reachable": true,
+                "syntax": "function_definition"
+              },
+              {
+                "byteOffset": {
+                  "end": 65,
+                  "start": 65
+                },
+                "id": 1,
+                "kind": "exit",
+                "line": 1,
+                "reachable": true,
+                "syntax": "function_definition"
+              },
+              {
+                "byteOffset": {
+                  "end": 64,
+                  "start": 48
+                },
+                "id": 2,
+                "kind": "return",
+                "line": 1,
+                "reachable": true,
+                "syntax": "return_statement"
+              }
+            ],
+            "branches": [],
+            "complete": true,
+            "complexity": 1,
+            "edges": [
+              {
+                "from": 2,
+                "kind": "return",
+                "to": 1
+              },
+              {
+                "from": 0,
+                "kind": "next",
+                "to": 2
+              }
+            ],
+            "reachable": true,
+            "reasons": [],
+            "selectedBlock": 2
+          }
+        },
+        "file": "Plot.c",
+        "language": "c",
+        "line": 1,
+        "scope": [
+          "run"
+        ]
+      },
+      "expected": true,
+      "file": "Plot.c",
+      "source": "int dot(int a,int b){return a+b;} int run(void){return dot(1,2);}"
+    },
+    {
+      "answer": {
+        "byteOffset": {
+          "end": 72,
+          "start": 64
+        },
+        "facts": {
+          "argument_origins": {
+            "arguments": [],
+            "assumptions": [],
+            "byteOffset": {
+              "end": 72,
+              "start": 64
+            },
+            "call": {
+              "byteOffset": {
+                "end": 72,
+                "start": 64
+              },
+              "file": "Plot.c",
+              "line": 1
+            },
+            "caller": null,
+            "complete": false,
+            "kind": "argument-origins",
+            "line": 1,
+            "reasons": [
+              "unreachable call block"
+            ],
+            "target": null
+          },
+          "control": {
+            "blocks": [
+              {
+                "byteOffset": {
+                  "end": 34,
+                  "start": 34
+                },
+                "id": 0,
+                "kind": "entry",
+                "line": 1,
+                "reachable": true,
+                "syntax": "function_definition"
+              },
+              {
+                "byteOffset": {
+                  "end": 74,
+                  "start": 74
+                },
+                "id": 1,
+                "kind": "exit",
+                "line": 1,
+                "reachable": true,
+                "syntax": "function_definition"
+              },
+              {
+                "byteOffset": {
+                  "end": 73,
+                  "start": 57
+                },
+                "id": 2,
+                "kind": "return",
+                "line": 1,
+                "reachable": false,
+                "syntax": "return_statement"
+              },
+              {
+                "byteOffset": {
+                  "end": 57,
+                  "start": 48
+                },
+                "id": 3,
+                "kind": "return",
+                "line": 1,
+                "reachable": true,
+                "syntax": "return_statement"
+              }
+            ],
+            "branches": [],
+            "complete": true,
+            "complexity": 1,
+            "edges": [
+              {
+                "from": 2,
+                "kind": "return",
+                "to": 1
+              },
+              {
+                "from": 3,
+                "kind": "return",
+                "to": 1
+              },
+              {
+                "from": 0,
+                "kind": "next",
+                "to": 3
+              }
+            ],
+            "reachable": false,
+            "reasons": [],
+            "selectedBlock": 2
+          }
+        },
+        "file": "Plot.c",
+        "language": "c",
+        "line": 1,
+        "scope": [
+          "run"
+        ]
+      },
+      "expected": false,
+      "file": "Plot.c",
+      "source": "int dot(int a,int b){return a+b;} int run(void){return 3;return dot(1,2);}"
+    },
+    {
+      "answer": {
+        "byteOffset": {
+          "end": 84,
+          "start": 76
+        },
+        "facts": {
+          "argument_origins": {
+            "arguments": [
+              {
+                "argument": {
+                  "byteOffset": {
+                    "end": 81,
+                    "start": 80
+                  },
+                  "file": "Plot.java",
+                  "line": 1
+                },
+                "complete": true,
+                "index": 0,
+                "origin": {
+                  "byteOffset": {
+                    "end": 81,
+                    "start": 80
+                  },
+                  "file": "Plot.java",
+                  "line": 1
+                },
+                "parameter": {
+                  "byteOffset": {
+                    "end": 32,
+                    "start": 31
+                  },
+                  "file": "Plot.java",
+                  "line": 1
+                },
+                "path": [
+                  {
+                    "byteOffset": {
+                      "end": 81,
+                      "start": 80
+                    },
+                    "file": "Plot.java",
+                    "line": 1,
+                    "role": "fixed"
+                  }
+                ],
+                "reasons": []
+              },
+              {
+                "argument": {
+                  "byteOffset": {
+                    "end": 83,
+                    "start": 82
+                  },
+                  "file": "Plot.java",
+                  "line": 1
+                },
+                "complete": true,
+                "index": 1,
+                "origin": {
+                  "byteOffset": {
+                    "end": 83,
+                    "start": 82
+                  },
+                  "file": "Plot.java",
+                  "line": 1
+                },
+                "parameter": {
+                  "byteOffset": {
+                    "end": 38,
+                    "start": 37
+                  },
+                  "file": "Plot.java",
+                  "line": 1
+                },
+                "path": [
+                  {
+                    "byteOffset": {
+                      "end": 83,
+                      "start": 82
+                    },
+                    "file": "Plot.java",
+                    "line": 1,
+                    "role": "fixed"
+                  }
+                ],
+                "reasons": []
+              }
+            ],
+            "assumptions": [
+              "valid Java",
+              "normal evaluation of the selected call arguments"
+            ],
+            "byteOffset": {
+              "end": 84,
+              "start": 76
+            },
+            "call": {
+              "byteOffset": {
+                "end": 84,
+                "start": 76
+              },
+              "file": "Plot.java",
+              "line": 1
+            },
+            "caller": {
+              "byteOffset": {
+                "end": 66,
+                "start": 63
+              },
+              "file": "Plot.java",
+              "line": 1
+            },
+            "complete": true,
+            "kind": "argument-origins",
+            "line": 1,
+            "reasons": [],
+            "target": {
+              "byteOffset": {
+                "end": 26,
+                "start": 23
+              },
+              "file": "Plot.java",
+              "line": 1
+            }
+          },
+          "control": {
+            "blocks": [
+              {
+                "byteOffset": {
+                  "end": 52,
+                  "start": 52
+                },
+                "id": 0,
+                "kind": "entry",
+                "line": 1,
+                "reachable": true,
+                "syntax": "method_declaration"
+              },
+              {
+                "byteOffset": {
+                  "end": 86,
+                  "start": 86
+                },
+                "id": 1,
+                "kind": "exit",
+                "line": 1,
+                "reachable": true,
+                "syntax": "method_declaration"
+              },
+              {
+                "byteOffset": {
+                  "end": 85,
+                  "start": 69
+                },
+                "id": 2,
+                "kind": "return",
+                "line": 1,
+                "reachable": true,
+                "syntax": "return_statement"
+              }
+            ],
+            "branches": [],
+            "complete": true,
+            "complexity": 1,
+            "edges": [
+              {
+                "from": 2,
+                "kind": "return",
+                "to": 1
+              },
+              {
+                "from": 0,
+                "kind": "next",
+                "to": 2
+              }
+            ],
+            "reachable": true,
+            "reasons": [],
+            "selectedBlock": 2
+          }
+        },
+        "file": "Plot.java",
+        "language": "java",
+        "line": 1,
+        "scope": [
+          "Plot",
+          "run"
+        ]
+      },
+      "expected": true,
+      "file": "Plot.java",
+      "source": "class Plot {static int dot(int a,int b){return a+b;}static int run(){return dot(1,2);}}"
+    },
+    {
+      "answer": {
+        "byteOffset": {
+          "end": 93,
+          "start": 85
+        },
+        "facts": {
+          "argument_origins": {
+            "arguments": [],
+            "assumptions": [],
+            "byteOffset": {
+              "end": 93,
+              "start": 85
+            },
+            "call": {
+              "byteOffset": {
+                "end": 93,
+                "start": 85
+              },
+              "file": "Plot.java",
+              "line": 1
+            },
+            "caller": null,
+            "complete": false,
+            "kind": "argument-origins",
+            "line": 1,
+            "reasons": [
+              "unreachable call block"
+            ],
+            "target": null
+          },
+          "control": {
+            "blocks": [
+              {
+                "byteOffset": {
+                  "end": 52,
+                  "start": 52
+                },
+                "id": 0,
+                "kind": "entry",
+                "line": 1,
+                "reachable": true,
+                "syntax": "method_declaration"
+              },
+              {
+                "byteOffset": {
+                  "end": 95,
+                  "start": 95
+                },
+                "id": 1,
+                "kind": "exit",
+                "line": 1,
+                "reachable": true,
+                "syntax": "method_declaration"
+              },
+              {
+                "byteOffset": {
+                  "end": 94,
+                  "start": 78
+                },
+                "id": 2,
+                "kind": "return",
+                "line": 1,
+                "reachable": false,
+                "syntax": "return_statement"
+              },
+              {
+                "byteOffset": {
+                  "end": 78,
+                  "start": 69
+                },
+                "id": 3,
+                "kind": "return",
+                "line": 1,
+                "reachable": true,
+                "syntax": "return_statement"
+              }
+            ],
+            "branches": [],
+            "complete": true,
+            "complexity": 1,
+            "edges": [
+              {
+                "from": 2,
+                "kind": "return",
+                "to": 1
+              },
+              {
+                "from": 3,
+                "kind": "return",
+                "to": 1
+              },
+              {
+                "from": 0,
+                "kind": "next",
+                "to": 3
+              }
+            ],
+            "reachable": false,
+            "reasons": [],
+            "selectedBlock": 2
+          }
+        },
+        "file": "Plot.java",
+        "language": "java",
+        "line": 1,
+        "scope": [
+          "Plot",
+          "run"
+        ]
+      },
+      "expected": false,
+      "file": "Plot.java",
+      "source": "class Plot {static int dot(int a,int b){return a+b;}static int run(){return 3;return dot(1,2);}}"
+    }
+  ]
+}

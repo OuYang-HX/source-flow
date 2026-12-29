@@ -1,0 +1,230 @@
+{
+  "engineSha256": "d1fea9f2ec0d03d371e4334e47861efd8749de62875949b70eeee5071775451c",
+  "evidence": {
+    "argument_origins.json": "c752dc9e69204e6d2191bb35ee3387580e360971376609910245a2c74e3194f8",
+    "c_argument_origins.json": "37ed29de5bf09ec81581d026c4247c8c021bc77f0edfa9531316456acbf6130d",
+    "portable_extensions-assessed.json": "eac76c6ad95c5845de80ad9cc7302e2db5f96e8d1d71db9e32cbd2dd533f89e5",
+    "portable_extensions.json": "a36fdc5696d555d47806ba3ea49386147cf2ae9a653faf30262de136d91b2aa8",
+    "portable_text-score.json": "24afd922f4bac1f85aa79a040924379bdc9b15ef6c4734309bbde55c59161b91",
+    "portable_text.json": "e21aa1cd9de1de6c320914451a180d8905fdeac030ea076bd33bf50837dff7ce"
+  },
+  "history": "53ab0747af109ad71fbc2b2b1083138d207a8617cbed9a612f51ed3ffa138e8a",
+  "originalEngine": "c3b8027d4eba4f592944e8524e7f317c6a438592771d058a9da98827b7bb4dd1",
+  "panels": {
+    "argument_origins": {
+      "access": {
+        "public": 61
+      },
+      "groups": {
+        "fixed": {
+          "contract": {
+            "matched": 12
+          },
+          "plain": {
+            "matched": 12
+          }
+        },
+        "open": {
+          "contract": {
+            "abstained": 3,
+            "partial": 10
+          },
+          "plain": {
+            "abstained": 3,
+            "partial": 10
+          }
+        },
+        "order": {
+          "contract": {
+            "matched": 20
+          },
+          "plain": {
+            "matched": 20
+          }
+        },
+        "variable-java": {
+          "contract": {
+            "matched": 16
+          },
+          "plain": {
+            "matched": 16
+          }
+        }
+      },
+      "inventory": {
+        "calls": 61,
+        "knownSlots": 112,
+        "labels": {
+          "fixed": {
+            "different": 4,
+            "duplicate": 1,
+            "matched": 5,
+            "permuted": 2
+          },
+          "open": {
+            "unknown": 13
+          },
+          "order": {
+            "matched": 7,
+            "permuted": 13
+          },
+          "variable-java": {
+            "different": 5,
+            "duplicate": 7,
+            "matched": 4
+          }
+        },
+        "sha256": "2eb49eef20ca58385448e0bd06c6324d5ad215c71dc8a1f79e5d622df54860fa",
+        "slots": 129
+      },
+      "outcomes": {
+        "abstained": 3,
+        "matched": 48,
+        "partial": 10
+      },
+      "slots": {
+        "contract": 112,
+        "plain": 112
+      }
+    },
+    "c_argument_origins": {
+      "access": {
+        "public": 53
+      },
+      "groups": {
+        "fixed-c": {
+          "contract": {
+            "matched": 8
+          },
+          "plain": {
+            "matched": 8
+          }
+        },
+        "open-c": {
+          "contract": {
+            "abstained": 5,
+            "partial": 10
+          },
+          "plain": {
+            "abstained": 5,
+            "partial": 10
+          }
+        },
+        "order-c": {
+          "contract": {
+            "matched": 12
+          },
+          "plain": {
+            "matched": 12
+          }
+        },
+        "variable-c": {
+          "contract": {
+            "matched": 18
+          },
+          "plain": {
+            "matched": 18
+          }
+        }
+      },
+      "inventory": {
+        "calls": 53,
+        "knownSlots": 93,
+        "labels": {
+          "fixed-c": {
+            "different": 1,
+            "duplicate": 1,
+            "matched": 4,
+            "permuted": 2
+          },
+          "open-c": {
+            "unknown": 15
+          },
+          "order-c": {
+            "matched": 4,
+            "permuted": 8
+          },
+          "variable-c": {
+            "different": 6,
+            "duplicate": 7,
+            "matched": 5
+          }
+        },
+        "sha256": "1371e29e1ae8db7b0000c302b3e45d23bc0986646a86508a345795afe9ba1982",
+        "slots": 114
+      },
+      "outcomes": {
+        "abstained": 5,
+        "matched": 38,
+        "partial": 10
+      },
+      "slots": {
+        "contract": 93,
+        "plain": 93
+      }
+    },
+    "portable_extensions": {
+      "access": {
+        "public": 370
+      },
+      "conversions": "769df51b21b072c7861d1522e1e370a8db1a3b1f94cf1f0b519b6f8fec38206f",
+      "effects": {
+        "all-different": {
+          "correct": 98
+        },
+        "same-bits": {
+          "correct": 98
+        },
+        "same-mode": {
+          "correct": 244
+        },
+        "some-different": {
+          "correct": 48
+        }
+      },
+      "outcomes": {
+        "abstained": 126,
+        "exact": 244
+      }
+    },
+    "portable_text": {
+      "access": {
+        "direct-only": 10,
+        "public": 370
+      },
+      "groups": {
+        "c/bare/matched": 6,
+        "c/budget/protected": 3,
+        "c/context/protected": 2,
+        "c/contract/protected": 6,
+        "c/different-count/matched": 37,
+        "c/equal-count/matched": 23,
+        "c/fact/matched": 3,
+        "c/profile/protected": 3,
+        "c/same-unit/matched": 30,
+        "c/selection/protected": 1,
+        "c/spelling/protected": 16,
+        "c/unsupported/protected": 16,
+        "cpp/bare/matched": 6,
+        "cpp/budget/protected": 3,
+        "cpp/context/protected": 2,
+        "cpp/contract/protected": 6,
+        "cpp/different-count/matched": 74,
+        "cpp/equal-count/matched": 42,
+        "cpp/fact/matched": 5,
+        "cpp/profile/protected": 5,
+        "cpp/same-unit/matched": 58,
+        "cpp/selection/protected": 1,
+        "cpp/spelling/protected": 16,
+        "cpp/unsupported/protected": 16
+      },
+      "outcomes": {
+        "matched": 284,
+        "protected": 96
+      }
+    }
+  },
+  "protocol": "f2591a3daa1d3782c4fbe0b88f92d7fafb98f45cae5ca3f78dd891c8bf73e258",
+  "schema": 1,
+  "sites": 864
+}

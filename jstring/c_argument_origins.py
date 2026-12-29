@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from .argument_origins import OriginContract, _standalone, _verdict
+from .argument_origins import OriginContract, _check_site, _standalone, _verdict
 from .arguments import _at, _atom
 from .direct_calls import DirectCalls, Unresolved, _c_function, _require, arguments, parameters
 from .model import children
@@ -128,6 +128,7 @@ class _ScalarCall:
         self.target = _c_function(target.unit)
         self.graph = unit.data_slice
         _require(not self.graph.reasons and not unit.bindings.issues, "incomplete local data slice")
+        _check_site(unit, call)
         self.reaching = unit.reaching
         slots = tuple(unit.ir.slots)
         _require(len(slots) <= 64 and all(p in slots for p in self.caller), "scalar binding limit exceeded")
