@@ -1,0 +1,1148 @@
+{
+  "engineSha256": "3d31af67def544395f853486344edc70f1f761a74f22507feecbbbc894139286",
+  "evidence": {
+    "basic-grades.json": "501fa6be4ffa2023fd70422f0feaedb96e4e775ae690e152720699fa716e6490",
+    "basic-use_paths.json": "581f1fa0ed81e7ceec0ab327e570142777ce1fa4d39cffb3c8c0d1917464ae8c",
+    "basic-uses.json": "173ba2ddff9798b4d54c1bd31c5e0256581bf5a4ee61ec68ccfeb785d9b46c7f",
+    "bindings-score.json": "d0391b4448a64b53f77bc752084ede0cd182615845bff6b7e17fe39d79516076",
+    "bindings.json": "76abfc0fe9f202464cee1f133abdeed5ee70e02a8ec2f0e532a3927a4ae9c5e9",
+    "closures-score.json": "bb82fa2250107189c7d3975ed7f7dabdb7f977cd0c7b52efb5bcb1b99e3c97f2",
+    "closures.json": "2967a71a91bad3af09f838c490573783c271ed23b09df19efc6142a9e1ce148f",
+    "expressions-score.json": "2ec7da84ba2453fd59e81bf161a460cf2aed4a24626e4a69431e83edb321f52b",
+    "expressions.json": "78aa60beedf41c1c41cfe202d4721c85555c225f41a564a72252ec969a7c632c",
+    "extensions-score.json": "8e1244b8f625adc1292c90b4c3833ff92aae928c7baac3554a70c61fed03f501",
+    "extensions.json": "a533e048d1b9f259a22bc22c61918c531a69aad2a9d6e96f5df7cfa786dd4075",
+    "go-shifts.json": "dc03657bb25f9f15e5ccb40233b7361eb5121fc60e436b50537b97488af69712",
+    "heap-score.json": "85e61470bb8c38b2b789ef4b9fb144c4faec801d2fa396bb0d33c1438d66940f",
+    "heap.json": "e892c3a01ee1ebe1d83db94e114189c1e2c49e159c5cc9b9306ed08fa7299b64",
+    "independent-grades.json": "6d0a261688e431d5b346c3524443a154b09290944cd77b340ecb7472d0c4a9f5",
+    "independent-use_paths.json": "2621e93daad43587bcd18eb71a3de985e4ecf0628a9ddf0dc8a26df0e12db1f4",
+    "independent-uses.json": "727d7f7756f894f7f73ab19e783cbfe6c4f7fcbd19f7f25aa4864948aaedfde2",
+    "lint-eslint-scores.json": "567d42ce8d2db298b28327fc404682fef24cf0837d5f64a336be441278737143",
+    "lint-eslint.json": "0e39d898d4910b6403fc01eea1480c50530f7c4e14d83da1ff7f5c329bf7b93c",
+    "lint-go-scores.json": "21f80c7bde2167a7349507bb7d883270905a3099b618c068c81cc18603d96aa6",
+    "lint-go.json": "022c221638f94ce7f0cc5693998b7a87b3eeff3bd89ae7eb7579af791e8dd459",
+    "lint-python-scores.json": "4576e9fce9e315efe0ed92694da4afac3af7984d7abfd84629adb3d5c4211b31",
+    "lint-python.json": "773d0a4fdd308347c386c64395afc81e687e96c273bb7c13097b4b9cf717fd1d",
+    "normal-score.json": "0b7f251fb1336afe7aa56e052f696a178f7ba55446d8b3740d275241a1aac55e",
+    "normal.json": "7e70b7f427f9c5011e239eae56a952e8ba9aa77d8d126a64ef86989468012b6e",
+    "transfers-score.json": "48cebcc6b7bab093d788d9bb6ae58b7e1bb7e085091382009960d4c12e563e0f",
+    "transfers.json": "82a527d9add908a6cafdc1b9c4091f3594d2ab14b810e03a0ee750ac62cb7c37",
+    "typescript-score.json": "9c4ae01b45e3c44d351196a8b754d1ec8bc3b815a39157fd4ba11f9e970c9bb2",
+    "typescript.json": "8b564bd928d0ae75c39fbaf81892092739d1657d74f4cd7fde25a2dfbd2054bb",
+    "units.json": "68daf3de18aa0409d176226852d43ec976cb4b181036174ca32905da7d17462d"
+  },
+  "extensions": {
+    "contracts": {
+      "all-different": {
+        "covered": 85,
+        "total": 85
+      },
+      "same-bits": {
+        "covered": 169,
+        "total": 169
+      },
+      "same-mode": {
+        "covered": 331,
+        "total": 331
+      },
+      "some-different": {
+        "covered": 77,
+        "total": 77
+      }
+    },
+    "fieldDifferences": {},
+    "groups": {
+      "category": {
+        "platform": {
+          "abstained": 10
+        },
+        "same-width": {
+          "abstained": 43
+        },
+        "truncate": {
+          "abstained": 73
+        },
+        "untyped": {
+          "abstained": 2
+        },
+        "widen": {
+          "exact": 331
+        }
+      },
+      "extension": {
+        "sign": {
+          "exact": 175
+        },
+        "zero": {
+          "exact": 156
+        }
+      },
+      "form": {
+        "literal": {
+          "abstained": 2,
+          "exact": 23
+        },
+        "local": {
+          "exact": 231
+        },
+        "parameter": {
+          "abstained": 126,
+          "exact": 77
+        }
+      },
+      "highOnes": {
+        "all": {
+          "exact": 46
+        },
+        "none": {
+          "exact": 244
+        },
+        "some": {
+          "exact": 41
+        }
+      },
+      "language": {
+        "go": {
+          "abstained": 48,
+          "exact": 112
+        },
+        "java": {
+          "abstained": 16,
+          "exact": 43
+        },
+        "rs": {
+          "abstained": 64,
+          "exact": 176
+        }
+      }
+    },
+    "positions": 459,
+    "sha256": "26fbc6520eb7e005a5af1fc50bfab34736eb84cb2c8a25a582f05df5b2cfbc73",
+    "totals": {
+      "abstained": 128,
+      "exact": 331
+    }
+  },
+  "go": {
+    "counts": {
+      "shift_operands": {
+        "abstained": 19,
+        "exact": 44
+      },
+      "shifts": {
+        "abstained": 19,
+        "exact": 17,
+        "unknown": 27
+      }
+    },
+    "pairs": {
+      "abstained/abstained": 19,
+      "exact/exact": 17,
+      "unknown/exact": 27
+    },
+    "total": 63
+  },
+  "lint": {
+    "eslint": {
+      "changes": {
+        "answers": [],
+        "projection": []
+      },
+      "counts": {
+        "case/ambiguous-warning": {
+          "proved": 6
+        },
+        "case/silent": {
+          "conditional": 1,
+          "no-slot": 3,
+          "omitted": 3,
+          "proved": 13,
+          "unknown": 136
+        },
+        "case/single-warning": {
+          "conditional": 18,
+          "proved": 68,
+          "unknown": 59
+        },
+        "pair/guards/raw/ambiguous-warning/if": {
+          "additional-always-true": 2
+        },
+        "pair/guards/raw/ambiguous-warning/while": {
+          "additional-always-true": 10
+        },
+        "pair/guards/raw/silent/do": {
+          "additional-always-true": 3,
+          "both-unknown": 2
+        },
+        "pair/guards/raw/silent/for": {
+          "additional-always-true": 3,
+          "both-unknown": 5
+        },
+        "pair/guards/raw/silent/if": {
+          "both-unknown": 116,
+          "conditional-only": 1
+        },
+        "pair/guards/raw/silent/ternary": {
+          "both-unknown": 5
+        },
+        "pair/guards/raw/silent/while": {
+          "additional-always-true": 8,
+          "both-unknown": 8
+        },
+        "pair/guards/raw/single-warning/do": {
+          "additional-always-false": 2,
+          "additional-always-true": 3,
+          "both-unknown": 3
+        },
+        "pair/guards/raw/single-warning/for": {
+          "additional-always-false": 1,
+          "additional-always-true": 6,
+          "both-unknown": 1
+        },
+        "pair/guards/raw/single-warning/if": {
+          "additional-always-false": 8,
+          "additional-always-true": 28,
+          "both-unknown": 50,
+          "conditional-only": 17
+        },
+        "pair/guards/raw/single-warning/ternary": {
+          "additional-always-false": 2,
+          "additional-always-true": 3,
+          "both-unknown": 1,
+          "conditional-only": 1
+        },
+        "pair/guards/raw/single-warning/while": {
+          "additional-always-false": 1,
+          "additional-always-true": 14,
+          "both-unknown": 4
+        },
+        "pair/guards/wrapped/single-warning/if": {
+          "same-direction": 7
+        },
+        "pair/relations/raw/ambiguous-warning/if": {
+          "additional-always-true": 2
+        },
+        "pair/relations/raw/ambiguous-warning/while": {
+          "additional-always-true": 10
+        },
+        "pair/relations/raw/silent/do": {
+          "additional-always-true": 3,
+          "both-unknown": 2
+        },
+        "pair/relations/raw/silent/for": {
+          "additional-always-true": 3,
+          "both-unknown": 5
+        },
+        "pair/relations/raw/silent/if": {
+          "both-unknown": 116,
+          "conditional-only": 1
+        },
+        "pair/relations/raw/silent/ternary": {
+          "both-unknown": 5
+        },
+        "pair/relations/raw/silent/while": {
+          "additional-always-true": 8,
+          "both-unknown": 8
+        },
+        "pair/relations/raw/single-warning/do": {
+          "additional-always-false": 2,
+          "additional-always-true": 3,
+          "both-unknown": 3
+        },
+        "pair/relations/raw/single-warning/for": {
+          "additional-always-false": 1,
+          "additional-always-true": 6,
+          "both-unknown": 1
+        },
+        "pair/relations/raw/single-warning/if": {
+          "additional-always-false": 8,
+          "additional-always-true": 28,
+          "both-unknown": 50,
+          "conditional-only": 17
+        },
+        "pair/relations/raw/single-warning/ternary": {
+          "additional-always-false": 2,
+          "additional-always-true": 3,
+          "both-unknown": 1,
+          "conditional-only": 1
+        },
+        "pair/relations/raw/single-warning/while": {
+          "additional-always-false": 1,
+          "additional-always-true": 14,
+          "both-unknown": 4
+        },
+        "pair/relations/wrapped/single-warning/if": {
+          "additional-always-true": 7
+        },
+        "pair/state/raw/ambiguous-warning/if": {
+          "additional-always-true": 2
+        },
+        "pair/state/raw/ambiguous-warning/while": {
+          "additional-always-true": 10
+        },
+        "pair/state/raw/silent/do": {
+          "additional-always-true": 1,
+          "both-unknown": 2,
+          "same-direction": 2
+        },
+        "pair/state/raw/silent/for": {
+          "additional-always-true": 1,
+          "both-unknown": 5,
+          "same-direction": 2
+        },
+        "pair/state/raw/silent/if": {
+          "both-unknown": 116,
+          "conditional-only": 1
+        },
+        "pair/state/raw/silent/ternary": {
+          "both-unknown": 5
+        },
+        "pair/state/raw/silent/while": {
+          "additional-always-true": 4,
+          "both-unknown": 8,
+          "same-direction": 4
+        },
+        "pair/state/raw/single-warning/do": {
+          "additional-always-false": 1,
+          "additional-always-true": 1,
+          "both-unknown": 3,
+          "same-direction": 3
+        },
+        "pair/state/raw/single-warning/for": {
+          "additional-always-false": 1,
+          "additional-always-true": 4,
+          "both-unknown": 1,
+          "same-direction": 2
+        },
+        "pair/state/raw/single-warning/if": {
+          "additional-always-false": 6,
+          "additional-always-true": 21,
+          "both-unknown": 50,
+          "conditional-only": 17,
+          "same-direction": 9
+        },
+        "pair/state/raw/single-warning/ternary": {
+          "additional-always-false": 2,
+          "additional-always-true": 1,
+          "both-unknown": 1,
+          "conditional-only": 1,
+          "same-direction": 2
+        },
+        "pair/state/raw/single-warning/while": {
+          "additional-always-false": 1,
+          "additional-always-true": 10,
+          "both-unknown": 4,
+          "function-summary": 2,
+          "same-direction": 2
+        },
+        "pair/state/wrapped/single-warning/if": {
+          "additional-always-true": 1,
+          "same-direction": 6
+        },
+        "position/raw/ambiguous-warning/if": {
+          "always-true": 2
+        },
+        "position/raw/ambiguous-warning/while": {
+          "always-true": 10
+        },
+        "position/raw/silent/do": {
+          "always-true": 3,
+          "unknown": 2
+        },
+        "position/raw/silent/for": {
+          "always-true": 3,
+          "unknown": 5
+        },
+        "position/raw/silent/if": {
+          "conditional-normal/always-false": 1,
+          "unknown": 116
+        },
+        "position/raw/silent/ternary": {
+          "unknown": 5
+        },
+        "position/raw/silent/while": {
+          "always-true": 8,
+          "unknown": 8
+        },
+        "position/raw/single-warning/do": {
+          "always-false": 2,
+          "always-true": 3,
+          "unknown": 3
+        },
+        "position/raw/single-warning/for": {
+          "always-false": 1,
+          "always-true": 6,
+          "unknown": 1
+        },
+        "position/raw/single-warning/if": {
+          "always-false": 8,
+          "always-true": 28,
+          "conditional-normal/always-false": 5,
+          "conditional-normal/always-true": 12,
+          "unknown": 50
+        },
+        "position/raw/single-warning/ternary": {
+          "always-false": 2,
+          "always-true": 3,
+          "conditional-normal/always-true": 1,
+          "unknown": 1
+        },
+        "position/raw/single-warning/while": {
+          "always-false": 1,
+          "always-true": 14,
+          "unknown": 4
+        },
+        "position/wrapped/single-warning/if": {
+          "always-true": 7
+        }
+      },
+      "positions": 315
+    },
+    "go": {
+      "changes": {
+        "answers": [],
+        "projection": []
+      },
+      "counts": {
+        "numeric/want-numeric/binary": {
+          "exact": 17
+        },
+        "numeric/want-numeric/compound": {
+          "exact": 16
+        },
+        "pair/shifts/silent/binary": {
+          "additional-below": 8,
+          "both-unknown": 23,
+          "mixed-width": 1
+        },
+        "pair/shifts/silent/compound": {
+          "both-unknown": 7
+        },
+        "pair/shifts/want-numeric/binary": {
+          "additional-wide": 17
+        },
+        "pair/shifts/want-numeric/compound": {
+          "additional-wide": 16
+        },
+        "pair/shifts/want-only/binary": {
+          "both-unknown": 7
+        },
+        "pair/shifts/want-only/compound": {
+          "both-unknown": 8
+        },
+        "position/silent/binary": {
+          "below": 8,
+          "mixed": 1,
+          "unknown": 23
+        },
+        "position/silent/compound": {
+          "unknown": 7
+        },
+        "position/want-numeric/binary": {
+          "wide": 17
+        },
+        "position/want-numeric/compound": {
+          "wide": 16
+        },
+        "position/want-only/binary": {
+          "unknown": 7
+        },
+        "position/want-only/compound": {
+          "unknown": 8
+        }
+      },
+      "positions": 87
+    },
+    "python": {
+      "changes": {
+        "answers": [],
+        "projection": []
+      },
+      "counts": {
+        "pair/guards/comparison-of-constants/expression/if_statement": {
+          "additional-always-true": 1
+        },
+        "pair/guards/silent/if_clause": {
+          "both-unknown": 7
+        },
+        "pair/guards/silent/if_statement": {
+          "additional-always-false": 1,
+          "additional-always-true": 3,
+          "both-unknown": 11
+        },
+        "pair/guards/using-constant-test/expression/conditional_expression": {
+          "additional-always-true": 1
+        },
+        "pair/guards/using-constant-test/expression/if_clause": {
+          "additional-always-true": 2,
+          "both-unknown": 4
+        },
+        "pair/guards/using-constant-test/expression/if_statement": {
+          "additional-always-false": 5,
+          "additional-always-true": 7,
+          "both-unknown": 8
+        },
+        "pair/guards/using-constant-test/owner/if_statement": {
+          "both-unknown": 2
+        },
+        "pair/state/comparison-of-constants/expression/if_statement": {
+          "additional-always-true": 1
+        },
+        "pair/state/silent/if_clause": {
+          "both-unknown": 7
+        },
+        "pair/state/silent/if_statement": {
+          "additional-always-false": 1,
+          "additional-always-true": 3,
+          "both-unknown": 11
+        },
+        "pair/state/using-constant-test/expression/conditional_expression": {
+          "additional-always-true": 1
+        },
+        "pair/state/using-constant-test/expression/if_clause": {
+          "additional-always-true": 2,
+          "both-unknown": 4
+        },
+        "pair/state/using-constant-test/expression/if_statement": {
+          "additional-always-false": 5,
+          "additional-always-true": 6,
+          "both-unknown": 8,
+          "function-summary": 1
+        },
+        "pair/state/using-constant-test/owner/if_statement": {
+          "both-unknown": 2
+        },
+        "position/comparison-of-constants/expression/if_statement": {
+          "always-true": 1
+        },
+        "position/silent/if_clause": {
+          "unknown": 7
+        },
+        "position/silent/if_statement": {
+          "always-false": 1,
+          "always-true": 3,
+          "unknown": 11
+        },
+        "position/using-constant-test/expression/conditional_expression": {
+          "always-true": 1
+        },
+        "position/using-constant-test/expression/if_clause": {
+          "always-true": 2,
+          "unknown": 4
+        },
+        "position/using-constant-test/expression/if_statement": {
+          "always-false": 5,
+          "always-true": 7,
+          "unknown": 8
+        },
+        "position/using-constant-test/owner/if_statement": {
+          "unknown": 2
+        }
+      },
+      "positions": 52
+    }
+  },
+  "lock": {
+    "baselines": {
+      "eslint": "c732071883923105b8c623b64440df969486a88519efe929be52ba51872ab449",
+      "go": "4b76dfae91fc0693b23d22d84d516daeb50bdde9a8a3e58f5ad7b2d274656730",
+      "python": "a3c01485c60b757db517375a4ef7bf71b096daeb148a2c72b763e5bdfddebfee"
+    },
+    "extensions": "26fbc6520eb7e005a5af1fc50bfab34736eb84cb2c8a25a582f05df5b2cfbc73",
+    "go": "70a7ad9bda27fbec3158013b42ca0cc7afba3a46e53f668b85dec86ee492dd7d",
+    "history": "64102babc6901657dfeaa5a946ccc5c09d2000e6d6b64baddf876b6a0f948b3a",
+    "panels": {
+      "eslint": "6a3ae9764b4c67f3062ec58599381c5cf273bce56c4794c9dcf82c306ef9eef4",
+      "go": "e42a4da839d3df312902b7ed6d4ed068cf10b602c55b2527b04ec2c2c05b3ed6",
+      "python": "9ddceaca58fb02b4d70b9c9b3e424588f1265f4ae42ed62e04a0e4d68663a5c9"
+    },
+    "text": "13f4015a1b58f9e535fc1f97b323e83193f9a89ce5e5dbdce23a71ed81f18115",
+    "typescript": "0a42031bb188632a599b12af5cbc5061c91241c816709a73d63513fee6b63ca0",
+    "typescriptLabels": "7cca7a414b77e6a01aaa7d69cf0cc473114670d36a5ff42b7344629d9d49f24b"
+  },
+  "schema": 1,
+  "truth": {
+    "bindings": {
+      "first": "v2",
+      "groups": {
+        "abrupt": {
+          "protected": 116
+        },
+        "closed": {
+          "unconditional": 415
+        },
+        "mixed": {
+          "protected": 69
+        },
+        "normal": {
+          "conditional": 108
+        }
+      },
+      "initialDelta": {
+        "conditional/conditional": 29,
+        "extra-assumptions/unconditional": 74,
+        "false-constant/protected": 13,
+        "protected/protected": 172,
+        "unconditional/unconditional": 164,
+        "unresolved/conditional": 79,
+        "unresolved/unconditional": 177
+      },
+      "lost": [],
+      "outcomes": {
+        "conditional": 108,
+        "protected": 185,
+        "unconditional": 415
+      },
+      "positions": 708,
+      "priorDelta": {
+        "conditional/conditional": 108,
+        "protected/protected": 185,
+        "unconditional/unconditional": 415
+      }
+    },
+    "closures": {
+      "first": "v9",
+      "groups": {
+        "abrupt": {
+          "protected": 25
+        },
+        "closed": {
+          "unconditional": 167
+        },
+        "mixed": {
+          "protected": 26
+        },
+        "normal": {
+          "conditional": 34
+        }
+      },
+      "initialDelta": {
+        "conditional/conditional": 6,
+        "protected/protected": 51,
+        "unconditional/unconditional": 54,
+        "unresolved/conditional": 28,
+        "unresolved/unconditional": 113
+      },
+      "lost": [],
+      "outcomes": {
+        "conditional": 34,
+        "protected": 51,
+        "unconditional": 167
+      },
+      "positions": 252,
+      "priorDelta": {
+        "conditional/conditional": 34,
+        "protected/protected": 51,
+        "unconditional/unconditional": 167
+      }
+    },
+    "expressions": {
+      "first": "v1",
+      "groups": {
+        "abrupt": {
+          "protected": 145
+        },
+        "closed": {
+          "unconditional": 326
+        },
+        "mixed": {
+          "protected": 52
+        },
+        "normal": {
+          "conditional": 76
+        }
+      },
+      "initialDelta": {
+        "conditional/conditional": 44,
+        "protected/protected": 197,
+        "unconditional/unconditional": 302,
+        "unresolved/conditional": 32,
+        "unresolved/unconditional": 24
+      },
+      "lost": [],
+      "outcomes": {
+        "conditional": 76,
+        "protected": 197,
+        "unconditional": 326
+      },
+      "positions": 599,
+      "priorDelta": {
+        "conditional/conditional": 76,
+        "protected/protected": 197,
+        "unconditional/unconditional": 326
+      }
+    },
+    "heap": {
+      "first": "v5",
+      "groups": {
+        "abrupt": {
+          "protected": 14
+        },
+        "closed": {
+          "unconditional": 131
+        },
+        "mixed": {
+          "protected": 44
+        },
+        "normal": {
+          "conditional": 25
+        }
+      },
+      "initialDelta": {
+        "protected/protected": 58,
+        "unresolved/conditional": 25,
+        "unresolved/unconditional": 131
+      },
+      "lost": [],
+      "outcomes": {
+        "conditional": 25,
+        "protected": 58,
+        "unconditional": 131
+      },
+      "positions": 214,
+      "priorDelta": {
+        "conditional/conditional": 25,
+        "protected/protected": 58,
+        "unconditional/unconditional": 131
+      }
+    },
+    "normal": {
+      "first": "v1",
+      "groups": {
+        "family": {
+          "chain": {
+            "abstained": 4,
+            "exact": 5,
+            "unknown": 3
+          },
+          "container": {
+            "abstained": 5,
+            "exact": 31
+          },
+          "ecma": {
+            "abstained": 12,
+            "exact": 18
+          },
+          "logic": {
+            "abstained": 60,
+            "exact": 64,
+            "normal": 24
+          },
+          "number": {
+            "abstained": 3,
+            "exact": 37
+          },
+          "open": {
+            "abstained": 19,
+            "exact": 6,
+            "normal": 3,
+            "unknown": 8
+          }
+        },
+        "label": {
+          "both": {
+            "abstained": 57
+          },
+          "exception": {
+            "abstained": 46
+          },
+          "false": {
+            "exact": 84
+          },
+          "normal-false": {
+            "normal": 14,
+            "unknown": 6
+          },
+          "normal-true": {
+            "normal": 13,
+            "unknown": 5
+          },
+          "true": {
+            "exact": 77
+          }
+        },
+        "language": {
+          "js": {
+            "abstained": 25,
+            "exact": 42,
+            "normal": 6,
+            "unknown": 2
+          },
+          "py": {
+            "abstained": 28,
+            "exact": 35,
+            "normal": 9,
+            "unknown": 5
+          },
+          "ts": {
+            "abstained": 25,
+            "exact": 42,
+            "normal": 6,
+            "unknown": 2
+          },
+          "tsx": {
+            "abstained": 25,
+            "exact": 42,
+            "normal": 6,
+            "unknown": 2
+          }
+        }
+      },
+      "initialDelta": {
+        "abstained/abstained": 103,
+        "exact/exact": 40,
+        "narrowed/exact": 7,
+        "unknown/exact": 114,
+        "unknown/normal": 27,
+        "unknown/unknown": 11
+      },
+      "lost": [],
+      "outcomes": {
+        "abstained": 103,
+        "exact": 161,
+        "normal": 27,
+        "unknown": 11
+      },
+      "positions": 302,
+      "priorDelta": {
+        "abstained/abstained": 103,
+        "exact/exact": 161,
+        "normal/normal": 27,
+        "unknown/unknown": 11
+      }
+    },
+    "transfers": {
+      "first": "v5",
+      "groups": {
+        "abrupt": {
+          "protected": 20
+        },
+        "closed": {
+          "unconditional": 36
+        },
+        "mixed": {
+          "protected": 20
+        },
+        "normal": {
+          "conditional": 28
+        }
+      },
+      "initialDelta": {
+        "conditional/conditional": 17,
+        "protected/protected": 40,
+        "unconditional/unconditional": 14,
+        "unresolved/conditional": 11,
+        "unresolved/unconditional": 22
+      },
+      "lost": [],
+      "outcomes": {
+        "conditional": 28,
+        "protected": 40,
+        "unconditional": 36
+      },
+      "positions": 104,
+      "priorDelta": {
+        "conditional/conditional": 28,
+        "protected/protected": 40,
+        "unconditional/unconditional": 36
+      }
+    }
+  },
+  "typescript": {
+    "evidence": {
+      "range/unknown/-": 12,
+      "silent/plain/always-false": 23,
+      "silent/plain/always-true": 30,
+      "silent/unknown/-": 331,
+      "start/plain/always-false": 9,
+      "start/plain/always-true": 9,
+      "start/unknown/-": 42,
+      "unpaired/plain/always-false": 11,
+      "unpaired/plain/always-true": 27,
+      "unpaired/unknown/-": 230
+    },
+    "inventory": {
+      "anchors": {
+        "invalid": 1,
+        "line": 14,
+        "none": 3,
+        "range": 66,
+        "start": 119
+      },
+      "cases": {
+        "invalid": 136,
+        "valid": 157
+      },
+      "commit": "d520b88990e1b20674dcfa3db3b0461c1d6d9aa2",
+      "directions": {
+        "ambiguous/start/always-false": 1,
+        "ambiguous/start/always-true": 7,
+        "not-comparison/start/always-true": 1,
+        "paired/range/always-false": 4,
+        "paired/range/always-true": 8,
+        "paired/start/always-false": 18,
+        "paired/start/always-true": 42,
+        "unlocated/line/always-false": 5,
+        "unlocated/line/always-true": 6,
+        "unlocated/none/always-false": 2,
+        "unlocated/none/always-true": 1
+      },
+      "inputs": "0a42031bb188632a599b12af5cbc5061c91241c816709a73d63513fee6b63ca0",
+      "labels": "7cca7a414b77e6a01aaa7d69cf0cc473114670d36a5ff42b7344629d9d49f24b",
+      "messages": {
+        "alwaysFalsy": 21,
+        "alwaysFalsyFunc": 2,
+        "alwaysNullish": 4,
+        "alwaysTruthy": 53,
+        "alwaysTruthyFunc": 2,
+        "comparisonBetweenLiteralTypes": 21,
+        "never": 4,
+        "neverNullish": 9,
+        "neverOptionalChain": 51,
+        "noOverlapBooleanExpression": 32,
+        "noStrictNullCheck": 1,
+        "typeGuardAlreadyIsType": 3
+      },
+      "methods": {
+        "literal": 246,
+        "tag-payload": 3,
+        "template-substitution": 44
+      },
+      "noSite": {
+        "valid": 2
+      },
+      "pairing": {
+        "ambiguous/start": 8,
+        "non-truth/invalid": 1,
+        "non-truth/line": 3,
+        "non-truth/range": 54,
+        "non-truth/start": 50,
+        "not-comparison/start": 1,
+        "paired/range": 12,
+        "paired/start": 60,
+        "unlocated/line": 11,
+        "unlocated/none": 3
+      },
+      "parseErrors": 0,
+      "sites": {
+        "invalid": 340,
+        "valid": 384
+      },
+      "uniqueSources": 278
+    },
+    "paired": {
+      "range/unknown/-": 12,
+      "start/plain/agree": 18,
+      "start/unknown/-": 42
+    },
+    "predictions": "8b564bd928d0ae75c39fbaf81892092739d1657d74f4cd7fde25a2dfbd2054bb"
+  },
+  "units": {
+    "outcomes": {
+      "guarded": 46,
+      "matched": 222
+    },
+    "protocol": {
+      "groups": {
+        "bare": 24,
+        "direct": 96,
+        "documents": 72,
+        "escape": 8,
+        "grouped": 8,
+        "invalid": 6,
+        "joined": 14,
+        "open": 40
+      },
+      "inputsSha256": "13f4015a1b58f9e535fc1f97b323e83193f9a89ce5e5dbdce23a71ed81f18115",
+      "labels": {
+        "different-count": 26,
+        "equal-count": 22,
+        "facts-only": 150,
+        "same-unit": 24,
+        "unknown": 46
+      },
+      "queries": 268,
+      "schema": 1,
+      "scorerSha256": "c37e4c27aa071b2780df76db5affc9f8e87f58c15004f802ec3e839b52897430",
+      "sources": 220
+    }
+  },
+  "uses": {
+    "basic": {
+      "delta": {
+        "failures": [],
+        "gained": [
+          267,
+          268
+        ],
+        "losses": []
+      },
+      "protocol": {
+        "cases": 289,
+        "expected": {
+          "must": 146,
+          "never": 47,
+          "unknown": 96
+        },
+        "groups": {
+          "frontier": 8,
+          "guards": 243,
+          "protected": 14,
+          "timing": 24
+        },
+        "inputsSha256": "1a5982ec87330d76b58dff4dc4b4383ba12e69cc7c64a97daa2d9cfa7999f487",
+        "schema": 1,
+        "scorerSha256": "b7f6a6a7563e18a1ab3fa1e1dac62cbefd96dfb80bce7e184b6a63fb29c809d1"
+      },
+      "use_paths": {
+        "bytes": 104916,
+        "decisions": {
+          "guarded": 14,
+          "mixed": 82,
+          "proved": 193
+        },
+        "evidence": {},
+        "sha256": "581f1fa0ed81e7ceec0ab327e570142777ce1fa4d39cffb3c8c0d1917464ae8c"
+      },
+      "uses": {
+        "bytes": 105122,
+        "decisions": {
+          "guarded": 14,
+          "mixed": 82,
+          "proved": 191,
+          "unresolved": 2
+        },
+        "evidence": {},
+        "sha256": "173ba2ddff9798b4d54c1bd31c5e0256581bf5a4ee61ec68ccfeb785d9b46c7f"
+      }
+    },
+    "independent": {
+      "delta": {
+        "failures": [],
+        "gained": [
+          1,
+          3,
+          7,
+          9,
+          13,
+          15,
+          19,
+          21,
+          25,
+          27,
+          31,
+          33,
+          37,
+          39,
+          42,
+          49,
+          57,
+          61,
+          64,
+          67,
+          70,
+          72,
+          73,
+          83,
+          84,
+          85,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          116,
+          120,
+          121,
+          124,
+          125,
+          128,
+          129,
+          132,
+          133,
+          136,
+          137,
+          142,
+          143,
+          151,
+          153,
+          156,
+          157,
+          161,
+          163,
+          166,
+          169,
+          171
+        ],
+        "losses": []
+      },
+      "protocol": {
+        "bypass": 64,
+        "cases": 184,
+        "groups": {
+          "budget": 12,
+          "entry": 16,
+          "expressions": 28,
+          "loops": 24,
+          "relations": 36,
+          "repeat": 36,
+          "rewrite": 24,
+          "scope": 8
+        },
+        "inputsSha256": "91afe1a7b3f99fa627d504cfa58f12b289269143b50d59c311aa1221a33439d1",
+        "labels": {
+          "mixed": 90,
+          "must": 50,
+          "never": 44
+        },
+        "paths": 2088,
+        "schema": 1,
+        "scorerSha256": "76ad59871fb10378ebc658d927cec6c40a2bb3afb1967c30b9614bd8f32989db"
+      },
+      "use_paths": {
+        "bytes": 80960,
+        "decisions": {
+          "mixedOpaque": 1,
+          "mixedOpen": 89,
+          "provedMust": 47,
+          "provedNever": 41,
+          "unresolvedMust": 3,
+          "unresolvedNever": 3
+        },
+        "evidence": {
+          "exact": 177,
+          "opaque": 7
+        },
+        "sha256": "2621e93daad43587bcd18eb71a3de985e4ecf0628a9ddf0dc8a26df0e12db1f4"
+      },
+      "uses": {
+        "bytes": 91922,
+        "decisions": {
+          "mixedOpaque": 1,
+          "mixedOpen": 89,
+          "provedMust": 10,
+          "provedNever": 15,
+          "unresolvedMust": 40,
+          "unresolvedNever": 29
+        },
+        "evidence": {
+          "exact": 58,
+          "opaque": 7,
+          "superset": 119
+        },
+        "sha256": "727d7f7756f894f7f73ab19e783cbfe6c4f7fcbd19f7f25aa4864948aaedfde2"
+      }
+    }
+  }
+}
