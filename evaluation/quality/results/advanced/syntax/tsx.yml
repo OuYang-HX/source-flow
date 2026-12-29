@@ -1,0 +1,6 @@
+id: observe-binary-tsx
+language: Tsx
+severity: info
+message: Source observation for a language exercise.
+rule:
+  kind: binary_expression

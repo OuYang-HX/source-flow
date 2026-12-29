@@ -14,7 +14,7 @@ from .engine import Evaluator
 from .inspection import DEFAULT_FACTS, FACTS_HELP, Inspector, select_facts
 from .languages import LANGUAGES, canonical
 from .model import Value, unknown
-from .records import _bindings, _query, _records
+from .records import _bindings, _query, _records, _span
 
 
 def _render(value: Value, names: dict[str, str] | None) -> dict:
@@ -32,8 +32,9 @@ def _local_paths(obj, names):
         for item in obj:
             _local_paths(item, names)
     elif isinstance(obj, dict):
-        if "file" in obj:
-            obj["file"] = names.get(obj["file"], obj["file"])
+        for key in ("file", "callerFile", "calleeFile"):
+            if key in obj:
+                obj[key] = names.get(obj[key], obj[key])
         for key, item in obj.items():
             if key != "value" or "kind" not in obj:
                 _local_paths(item, names)
@@ -41,8 +42,8 @@ def _local_paths(obj, names):
 
 
 def _annotate(
-    stream: TextIO, captures: str | dict[str, str], sources: dict[str, bytes], evaluator: Evaluator,
-    names: dict[str, str] | None = None, *, inspector=None, facts=None,
+    stream: TextIO, captures: str | dict[str, str] | None, sources: dict[str, bytes], evaluator: Evaluator,
+    names: dict[str, str] | None = None, *, inspector=None, facts=None, check_operator=False,
 ) -> Iterator[dict]:
     field = "analysis" if inspector else "stringValue"
     records = enumerate(_records(stream), 1)
@@ -58,7 +59,13 @@ def _annotate(
                 path = os.path.abspath(file) if isinstance(file, str) else None
                 if path not in sources:
                     raise ValueError("file not provided")
-                _, _, query = _query(row, captures, sources[path])
+                if captures is None:
+                    match = _span(row, sources[path])
+                    if match is None:
+                        raise ValueError("match range or text does not match source")
+                    query = (*match, row["text"])
+                else:
+                    _, _, query = _query(row, captures, sources[path])
                 if "language" in row and evaluator.language_of(path) is not None:
                     if canonical(row["language"]) != evaluator.language_of(path):
                         raise ValueError("record language differs from source language")
@@ -70,7 +77,10 @@ def _annotate(
         for path, items in grouped.items():
             if inspector:
                 spans = [q[:2] for _, q in items]
-                values = inspector.at_many(path, spans, facts=facts)
+                if check_operator:
+                    values = inspector.screen_operators(path, spans, fact=facts[0])
+                else:
+                    values = inspector.at_many(path, spans, facts=facts)
             else:
                 values = evaluator.at_many(path, [query for _, query in items])
             for (row, _), value in zip(items, values, strict=True):
@@ -111,6 +121,9 @@ def main(argv=None) -> int:
 
     annotate.add_argument("files", nargs="+", metavar="FILE")
     capture = annotate.add_mutually_exclusive_group(required=True)
+    capture.add_argument("--match", action="store_true", help="inspect the entire validated match span")
+    annotate.add_argument("--check-operator", action="store_true",
+                          help="mark unrelated binary operators for --facts shifts or quotients, retaining all rows")
     capture.add_argument("--capture", metavar="LABEL", help="single capture name for all records, e.g. TITLE")
     capture.add_argument(
         "--bindings", metavar="MAP.json",
@@ -144,6 +157,8 @@ def main(argv=None) -> int:
         facts = None
         if args.command == "inspect" or getattr(args, "facts", None) is not None:
             facts = select_facts(args.facts if args.facts is not None else DEFAULT_FACTS)
+        if args.command == "annotate" and args.check_operator and facts not in (("shifts",), ("quotients",)):
+            raise ValueError("--check-operator requires --facts shifts or --facts quotients")
         sources = {os.path.abspath(name): Path(name).read_bytes() for name in args.files}
         overrides = {}
         if args.lang:
@@ -178,7 +193,7 @@ def main(argv=None) -> int:
         else:
             captures = args.capture if args.bindings is None else _bindings(args.bindings)
             for row in _annotate(sys.stdin, captures, sources, evaluator, names,
-                                 inspector=inspector, facts=facts):
+                                 inspector=inspector, facts=facts, check_operator=args.check_operator):
                 data = json.dumps(row, ensure_ascii=False, allow_nan=False)
                 # Keep any unpaired surrogates from the input escaped in JSON.
                 print(data.encode("utf-8", "backslashreplace").decode("utf-8"))

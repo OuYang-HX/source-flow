@@ -1,0 +1,6 @@
+id: observe-binary-cpp
+language: Cpp
+severity: info
+message: Source observation for a language exercise.
+rule:
+  kind: binary_expression

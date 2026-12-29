@@ -1,0 +1,20 @@
+id: observe-binary-rs
+language: Rust
+severity: info
+message: Source observation for a language exercise.
+rule:
+  kind: binary_expression
+---
+id: observe-call-rs
+language: Rust
+severity: info
+message: Source observation for a language exercise.
+rule:
+  kind: call_expression
+---
+id: observe-branch-rs
+language: Rust
+severity: info
+message: Source observation for a language exercise.
+rule:
+  kind: if_expression

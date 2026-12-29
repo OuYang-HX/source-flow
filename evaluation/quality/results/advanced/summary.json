@@ -1,0 +1,1355 @@
+{
+  "classroom": {
+    "architecture": {
+      "cases": 38,
+      "expected": {
+        "conforms": 13,
+        "deviation": 13,
+        "unknown": 12
+      },
+      "factBytes": 20987,
+      "failures": [],
+      "groups": {
+        "adapter-placement": 5,
+        "boundary": 8,
+        "dependencies": 5,
+        "layer-count": 5,
+        "manager": 5,
+        "resource-sites": 5,
+        "single-layer": 5
+      },
+      "inputsSha256": "341ffe803d49e33290a0aa8b9c8752f1a33154145caf3bfee1fabe81b826df0d",
+      "matched": {
+        "conforms": 13,
+        "deviation": 13,
+        "unknown": 12
+      },
+      "schema": 1,
+      "scorerSha256": "81114d3bde7bac7769c72f8187d74f8ad458e81a98a9b897e079e809c5ace4ef"
+    },
+    "arity": {
+      "inputSha256": "1506ffd782da3c9c16b007653d36f3c1e165cbe90b11f2d0501a5f4fda17c75b",
+      "mode": "arity",
+      "oracleSha256": "525f6dd5587312fb226e35446ae63f3d0ab05e5863e7f04f2160b85b808d514b",
+      "predictionSha256": "ab11ed064d3253f92e9715baea7c7a46b9355cd2328572bfe053c30cd5bde37e",
+      "public": {
+        "verified": 94
+      },
+      "schema": 1,
+      "scores": {
+        "go": {
+          "compatible": {
+            "correctFact": 2,
+            "queries": 2
+          },
+          "control": {
+            "queries": 5,
+            "unknown": 5
+          },
+          "equal": {
+            "correctFact": 2,
+            "queries": 2
+          },
+          "fewer": {
+            "correctFact": 2,
+            "queries": 2
+          },
+          "incompatible": {
+            "correctFact": 4,
+            "queries": 4
+          },
+          "labelled": {
+            "correctFact": 6,
+            "queries": 6
+          },
+          "more": {
+            "correctFact": 2,
+            "queries": 2
+          }
+        },
+        "java": {
+          "compatible": {
+            "correctFact": 2,
+            "queries": 2
+          },
+          "control": {
+            "queries": 5,
+            "unknown": 5
+          },
+          "equal": {
+            "correctFact": 2,
+            "queries": 2
+          },
+          "fewer": {
+            "correctFact": 2,
+            "queries": 2
+          },
+          "incompatible": {
+            "correctFact": 4,
+            "queries": 4
+          },
+          "labelled": {
+            "correctFact": 6,
+            "queries": 6
+          },
+          "more": {
+            "correctFact": 2,
+            "queries": 2
+          }
+        },
+        "javascript": {
+          "compatible": {
+            "correctFact": 7,
+            "queries": 7
+          },
+          "control": {
+            "queries": 5,
+            "unknown": 5
+          },
+          "equal": {
+            "correctFact": 2,
+            "queries": 2
+          },
+          "fewer": {
+            "correctFact": 3,
+            "queries": 3
+          },
+          "labelled": {
+            "correctFact": 7,
+            "queries": 7
+          },
+          "more": {
+            "correctFact": 2,
+            "queries": 2
+          }
+        },
+        "python": {
+          "compatible": {
+            "correctFact": 10,
+            "queries": 10
+          },
+          "control": {
+            "queries": 7,
+            "unknown": 7
+          },
+          "equal": {
+            "correctFact": 9,
+            "queries": 9
+          },
+          "fewer": {
+            "correctFact": 11,
+            "queries": 11
+          },
+          "incompatible": {
+            "correctFact": 13,
+            "queries": 13
+          },
+          "labelled": {
+            "correctFact": 23,
+            "queries": 23
+          },
+          "more": {
+            "correctFact": 3,
+            "queries": 3
+          }
+        },
+        "rust": {
+          "compatible": {
+            "correctFact": 2,
+            "queries": 2
+          },
+          "control": {
+            "queries": 4,
+            "unknown": 4
+          },
+          "equal": {
+            "correctFact": 2,
+            "queries": 2
+          },
+          "fewer": {
+            "correctFact": 2,
+            "queries": 2
+          },
+          "incompatible": {
+            "correctFact": 4,
+            "queries": 4
+          },
+          "labelled": {
+            "correctFact": 6,
+            "queries": 6
+          },
+          "more": {
+            "correctFact": 2,
+            "queries": 2
+          }
+        },
+        "typescript": {
+          "compatible": {
+            "correctFact": 7,
+            "queries": 7
+          },
+          "control": {
+            "queries": 4,
+            "unknown": 4
+          },
+          "equal": {
+            "correctFact": 5,
+            "queries": 5
+          },
+          "fewer": {
+            "correctFact": 7,
+            "queries": 7
+          },
+          "incompatible": {
+            "correctFact": 9,
+            "queries": 9
+          },
+          "labelled": {
+            "correctFact": 16,
+            "queries": 16
+          },
+          "more": {
+            "correctFact": 4,
+            "queries": 4
+          }
+        }
+      }
+    },
+    "binding": {
+      "byExpected": {
+        "assigned": {
+          "assigned": 85
+        },
+        "missing": {
+          "missing": 58
+        },
+        "mixed": {
+          "mixed": 15
+        },
+        "unknown": {
+          "unknown": 92
+        }
+      },
+      "count": 250,
+      "scores": {
+        "abstained": 92,
+        "correct": 158
+      },
+      "sha256": "d52aadb0b5cc67d9d81f4117cfdbf09e574f0c7c3cb75abab43bb644b39987c4"
+    },
+    "boundaries": {
+      "current-abstained": 5,
+      "current-correct": 15,
+      "initial-abstained": 5,
+      "initial-correct": 8,
+      "initial-unknown": 7
+    },
+    "callers": {
+      "counts": {
+        "roots": {
+          "closed": 109,
+          "closedReportedUnknown": 0,
+          "incomplete": 40,
+          "open": 40,
+          "openClaimedComplete": 0,
+          "total": 149
+        },
+        "upstream": {
+          "exactWithPositive": 134,
+          "fp": 0,
+          "missingKnown": 0,
+          "negative": 208,
+          "outside": 0,
+          "positive": 234,
+          "tp": 234,
+          "uncertain": 20,
+          "uncertainClaims": 0,
+          "withPositive": 134
+        }
+      },
+      "diagnostics": {
+        "['no resolved caller in snapshot', 'unresolved direct caller candidate']": 5,
+        "['no resolved caller in snapshot']": 20,
+        "['recursive caller dependency']": 10,
+        "['unresolved direct caller candidate']": 5
+      }
+    },
+    "direct": {
+      "counts": {
+        "positional": {
+          "exactWithPositive": 129,
+          "fp": 0,
+          "missingKnown": 10,
+          "negative": 14,
+          "outside": 0,
+          "positive": 308,
+          "tp": 298,
+          "uncertain": 20,
+          "uncertainClaims": 0,
+          "withPositive": 134
+        },
+        "roots": {
+          "closed": 109,
+          "open": 40,
+          "otherTargets": 7,
+          "total": 149,
+          "unresolvedSites": 10
+        },
+        "sites": {
+          "exactWithPositive": 129,
+          "fp": 0,
+          "missingKnown": 5,
+          "negative": 7,
+          "outside": 0,
+          "positive": 154,
+          "tp": 149,
+          "uncertain": 10,
+          "uncertainClaims": 0,
+          "withPositive": 134
+        },
+        "upstream": {
+          "exactWithPositive": 69,
+          "fp": 0,
+          "missingKnown": 115,
+          "negative": 208,
+          "outside": 0,
+          "positive": 234,
+          "tp": 119,
+          "uncertain": 20,
+          "uncertainClaims": 0,
+          "withPositive": 134
+        }
+      },
+      "diagnostics": {}
+    },
+    "guard-constraints": {
+      "byTruth": {
+        "always-false": {
+          "total": 132,
+          "unknown": 132
+        },
+        "always-true": {
+          "total": 156,
+          "unknown": 156
+        },
+        "mixed": {
+          "total": 108,
+          "unknown": 108
+        },
+        "unreachable": {
+          "total": 24,
+          "unknown": 24
+        }
+      },
+      "totals": {
+        "total": 420,
+        "unknown": 420
+      }
+    },
+    "guard-guards": {
+      "byTruth": {
+        "always-false": {
+          "correct": 132,
+          "total": 132
+        },
+        "always-true": {
+          "correct": 156,
+          "total": 156
+        },
+        "mixed": {
+          "correct": 108,
+          "total": 108
+        },
+        "unreachable": {
+          "correct": 24,
+          "total": 24
+        }
+      },
+      "totals": {
+        "correct": 420,
+        "total": 420
+      }
+    },
+    "guard-reachability": {
+      "byTruth": {
+        "always-false": {
+          "total": 132,
+          "unknown": 132
+        },
+        "always-true": {
+          "total": 156,
+          "unknown": 156
+        },
+        "mixed": {
+          "total": 108,
+          "unknown": 108
+        },
+        "unreachable": {
+          "correct": 12,
+          "total": 24,
+          "unknown": 12
+        }
+      },
+      "totals": {
+        "correct": 12,
+        "total": 420,
+        "unknown": 408
+      }
+    },
+    "guard-relations": {
+      "byTruth": {
+        "always-false": {
+          "correct": 6,
+          "total": 132,
+          "unknown": 126
+        },
+        "always-true": {
+          "correct": 6,
+          "total": 156,
+          "unknown": 150
+        },
+        "mixed": {
+          "total": 108,
+          "unknown": 108
+        },
+        "unreachable": {
+          "correct": 2,
+          "total": 24,
+          "unknown": 22
+        }
+      },
+      "totals": {
+        "correct": 14,
+        "total": 420,
+        "unknown": 406
+      }
+    },
+    "guard-state": {
+      "byTruth": {
+        "always-false": {
+          "correct": 18,
+          "total": 132,
+          "unknown": 114
+        },
+        "always-true": {
+          "correct": 18,
+          "total": 156,
+          "unknown": 138
+        },
+        "mixed": {
+          "total": 108,
+          "unknown": 108
+        },
+        "unreachable": {
+          "total": 24,
+          "unknown": 24
+        }
+      },
+      "totals": {
+        "correct": 36,
+        "total": 420,
+        "unknown": 384
+      }
+    },
+    "loops": {
+      "byGroup": {
+        "constant": {
+          "proved": 12
+        },
+        "java-for": {
+          "guarded": 32,
+          "proved": 118
+        },
+        "java-while": {
+          "guarded": 32,
+          "proved": 118
+        },
+        "protected": {
+          "guarded": 30
+        },
+        "python-while": {
+          "proved": 150
+        },
+        "width": {
+          "guarded": 5,
+          "proved": 7
+        }
+      },
+      "cases": 504,
+      "counts": {
+        "guarded": 99,
+        "proved": 405
+      },
+      "expected": {
+        "bounded": 321,
+        "persistent": 84,
+        "unknown": 99
+      },
+      "fact": "loops",
+      "factBytes": 226345,
+      "failures": [],
+      "groups": {
+        "constant": 12,
+        "java-for": 150,
+        "java-while": 150,
+        "protected": 30,
+        "python-while": 150,
+        "width": 12
+      },
+      "inputsSha256": "27fcb32df3850d995b5162a9690a7c5cbe2a1ae33599306b26025364556d559c",
+      "schema": 1,
+      "scorerSha256": "343e4bc12776b503ddf5c403b674d9733b46465b26590163189ce68fdd984af0"
+    },
+    "primitives": {
+      "counts": {
+        "abstained": 18,
+        "correct": 460,
+        "total": 484,
+        "unknown": 6
+      },
+      "delta": {
+        "gained": 282,
+        "lost": 0,
+        "newError": 0,
+        "newUnsupported": 0,
+        "newWrong": 0,
+        "retained": 178
+      },
+      "initial": {
+        "abstained": 18,
+        "correct": 178,
+        "total": 484,
+        "unknown": 288
+      }
+    },
+    "quotients": {
+      "inputSha256": "410ac035fab55183ec076858066a2bb187e51893e587c5e8ba59a277f0d50745",
+      "mode": "quotients",
+      "oracleSha256": "098ccbbb317a238c435e1e5ccc05e7a2d5a55b39836427f92debd98b2e4ec8f3",
+      "predictionSha256": "08b443dd543396ca7d4cc65bde8afd713f1a3de53ae3d55750d30406e9af8613",
+      "public": {
+        "verified": 948
+      },
+      "schema": 1,
+      "scores": {
+        "go": {
+          "all": {
+            "correctFact": 160,
+            "queries": 160
+          },
+          "control": {
+            "queries": 3,
+            "unknown": 3
+          },
+          "exception": {
+            "correctFact": 16,
+            "queries": 16
+          },
+          "none": {
+            "correctFact": 136,
+            "queries": 136
+          },
+          "normal": {
+            "correctFact": 296,
+            "queries": 296
+          },
+          "quotient": {
+            "correctFact": 148,
+            "queries": 148
+          },
+          "remainder": {
+            "correctFact": 148,
+            "queries": 148
+          }
+        },
+        "java": {
+          "all": {
+            "correctFact": 68,
+            "queries": 68
+          },
+          "control": {
+            "queries": 3,
+            "unknown": 3
+          },
+          "exception": {
+            "correctFact": 18,
+            "queries": 18
+          },
+          "none": {
+            "correctFact": 54,
+            "queries": 54
+          },
+          "normal": {
+            "correctFact": 152,
+            "queries": 152
+          },
+          "quotient": {
+            "correctFact": 76,
+            "queries": 76
+          },
+          "remainder": {
+            "correctFact": 76,
+            "queries": 76
+          },
+          "some": {
+            "correctFact": 30,
+            "queries": 30
+          }
+        },
+        "python": {
+          "all": {
+            "correctFact": 32,
+            "queries": 32
+          },
+          "control": {
+            "queries": 3,
+            "unknown": 3
+          },
+          "exception": {
+            "correctFact": 2,
+            "queries": 2
+          },
+          "none": {
+            "correctFact": 24,
+            "queries": 24
+          },
+          "normal": {
+            "correctFact": 56,
+            "queries": 56
+          },
+          "quotient": {
+            "correctFact": 28,
+            "queries": 28
+          },
+          "remainder": {
+            "correctFact": 28,
+            "queries": 28
+          }
+        },
+        "rust": {
+          "all": {
+            "correctFact": 202,
+            "queries": 202
+          },
+          "control": {
+            "queries": 3,
+            "unknown": 3
+          },
+          "exception": {
+            "correctFact": 12,
+            "queries": 12
+          },
+          "none": {
+            "correctFact": 160,
+            "queries": 160
+          },
+          "normal": {
+            "correctFact": 384,
+            "queries": 384
+          },
+          "quotient": {
+            "correctFact": 192,
+            "queries": 192
+          },
+          "remainder": {
+            "correctFact": 192,
+            "queries": 192
+          },
+          "some": {
+            "correctFact": 22,
+            "queries": 22
+          }
+        }
+      }
+    },
+    "shifts": {
+      "inputSha256": "51527cb6a4988bb5a6eb62533cabbf2362c9745ada487990fd963b933aea60fe",
+      "mode": "shifts",
+      "oracleSha256": "39c5bea66d542f22c851f6b42f1bc82e2ab29909cd71013248d3fc6b69896dc5",
+      "predictionSha256": "bd39d943b52bfc9f773a24aec7b6b3f0b3b41d89e1ecf6a6da23672ee782d7df",
+      "public": {
+        "verified": 1151
+      },
+      "schema": 1,
+      "scores": {
+        "arkts": {
+          "all": {
+            "correctCount": 36,
+            "correctFact": 36,
+            "queries": 36
+          },
+          "control": {
+            "queries": 3,
+            "unknown": 3
+          },
+          "grid": {
+            "correctCount": 54,
+            "correctFact": 54,
+            "queries": 54
+          },
+          "literal": {
+            "correctCount": 27,
+            "correctFact": 27,
+            "queries": 27
+          },
+          "local": {
+            "correctCount": 27,
+            "correctFact": 27,
+            "queries": 27
+          },
+          "none": {
+            "correctCount": 18,
+            "correctFact": 18,
+            "queries": 18
+          }
+        },
+        "c": {
+          "control": {
+            "queries": 1,
+            "unknown": 1
+          }
+        },
+        "cpp": {
+          "control": {
+            "queries": 1,
+            "unknown": 1
+          }
+        },
+        "go": {
+          "all": {
+            "correctCount": 180,
+            "correctFact": 180,
+            "queries": 180
+          },
+          "control": {
+            "queries": 3,
+            "unknown": 3
+          },
+          "grid": {
+            "correctCount": 340,
+            "correctFact": 340,
+            "queries": 340
+          },
+          "guard": {
+            "correctCount": 120,
+            "correctFact": 120,
+            "queries": 120
+          },
+          "literal": {
+            "correctCount": 100,
+            "correctFact": 100,
+            "queries": 100
+          },
+          "local": {
+            "correctCount": 120,
+            "correctFact": 120,
+            "queries": 120
+          },
+          "none": {
+            "correctCount": 100,
+            "correctFact": 100,
+            "queries": 100
+          },
+          "some": {
+            "correctCount": 60,
+            "correctFact": 60,
+            "queries": 60
+          }
+        },
+        "java": {
+          "all": {
+            "correctCount": 180,
+            "correctFact": 180,
+            "queries": 180
+          },
+          "choice": {
+            "correctCount": 45,
+            "correctFact": 45,
+            "queries": 45
+          },
+          "control": {
+            "queries": 3,
+            "unknown": 3
+          },
+          "grid": {
+            "correctCount": 330,
+            "correctFact": 330,
+            "queries": 330
+          },
+          "guard": {
+            "correctCount": 90,
+            "correctFact": 90,
+            "queries": 90
+          },
+          "literal": {
+            "correctCount": 105,
+            "correctFact": 105,
+            "queries": 105
+          },
+          "local": {
+            "correctCount": 90,
+            "correctFact": 90,
+            "queries": 90
+          },
+          "none": {
+            "correctCount": 90,
+            "correctFact": 90,
+            "queries": 90
+          },
+          "some": {
+            "correctCount": 60,
+            "correctFact": 60,
+            "queries": 60
+          }
+        },
+        "javascript": {
+          "all": {
+            "correctCount": 36,
+            "correctFact": 36,
+            "queries": 36
+          },
+          "control": {
+            "queries": 4,
+            "unknown": 4
+          },
+          "grid": {
+            "correctCount": 54,
+            "correctFact": 54,
+            "queries": 54
+          },
+          "literal": {
+            "correctCount": 27,
+            "correctFact": 27,
+            "queries": 27
+          },
+          "local": {
+            "correctCount": 27,
+            "correctFact": 27,
+            "queries": 27
+          },
+          "none": {
+            "correctCount": 18,
+            "correctFact": 18,
+            "queries": 18
+          }
+        },
+        "python": {
+          "all": {
+            "correctCount": 8,
+            "correctFact": 8,
+            "queries": 8
+          },
+          "control": {
+            "queries": 3,
+            "unknown": 3
+          },
+          "grid": {
+            "correctCount": 36,
+            "correctFact": 36,
+            "queries": 36
+          },
+          "literal": {
+            "correctCount": 18,
+            "correctFact": 18,
+            "queries": 18
+          },
+          "local": {
+            "correctCount": 18,
+            "correctFact": 18,
+            "queries": 18
+          },
+          "none": {
+            "correctCount": 28,
+            "correctFact": 28,
+            "queries": 28
+          }
+        },
+        "rust": {
+          "all": {
+            "correctCount": 40,
+            "correctFact": 40,
+            "queries": 40
+          },
+          "control": {
+            "queries": 3,
+            "unknown": 3
+          },
+          "grid": {
+            "correctCount": 200,
+            "correctFact": 200,
+            "queries": 200
+          },
+          "guard": {
+            "correctCount": 120,
+            "correctFact": 120,
+            "queries": 120
+          },
+          "literal": {
+            "correctCount": 40,
+            "correctFact": 40,
+            "queries": 40
+          },
+          "local": {
+            "correctCount": 40,
+            "correctFact": 40,
+            "queries": 40
+          },
+          "none": {
+            "correctCount": 100,
+            "correctFact": 100,
+            "queries": 100
+          },
+          "some": {
+            "correctCount": 60,
+            "correctFact": 60,
+            "queries": 60
+          }
+        },
+        "tsx": {
+          "all": {
+            "correctCount": 36,
+            "correctFact": 36,
+            "queries": 36
+          },
+          "control": {
+            "queries": 4,
+            "unknown": 4
+          },
+          "grid": {
+            "correctCount": 54,
+            "correctFact": 54,
+            "queries": 54
+          },
+          "literal": {
+            "correctCount": 27,
+            "correctFact": 27,
+            "queries": 27
+          },
+          "local": {
+            "correctCount": 27,
+            "correctFact": 27,
+            "queries": 27
+          },
+          "none": {
+            "correctCount": 18,
+            "correctFact": 18,
+            "queries": 18
+          }
+        },
+        "typescript": {
+          "all": {
+            "correctCount": 36,
+            "correctFact": 36,
+            "queries": 36
+          },
+          "control": {
+            "queries": 4,
+            "unknown": 4
+          },
+          "grid": {
+            "correctCount": 54,
+            "correctFact": 54,
+            "queries": 54
+          },
+          "literal": {
+            "correctCount": 27,
+            "correctFact": 27,
+            "queries": 27
+          },
+          "local": {
+            "correctCount": 27,
+            "correctFact": 27,
+            "queries": 27
+          },
+          "none": {
+            "correctCount": 18,
+            "correctFact": 18,
+            "queries": 18
+          }
+        }
+      }
+    },
+    "sql_logic": {
+      "inputSha256": "31475154cf358a5beea6c101bca1b03f440e477ab9a8f7ee3c08e883d1abd980",
+      "mode": "logic",
+      "oracleSha256": "90424d22e38ceb147edfd3d3858af9a65ef1508ec9072bf9c0b839c8bd74d652",
+      "predictionSha256": "2de2b120d47db8b6ae57966caa7adfe42232cfaa8bbc0c65e1fd5edbfcbf0b91",
+      "public": {
+        "grammar": 3,
+        "verified": 218
+      },
+      "schema": 1,
+      "scores": {
+        "arithmetic": {
+          "correctFact": 28,
+          "queries": 28
+        },
+        "case": {
+          "correctFact": 14,
+          "queries": 14
+        },
+        "comparison": {
+          "correctFact": 59,
+          "queries": 59
+        },
+        "control": {
+          "queries": 24,
+          "unknown": 24
+        },
+        "filter": {
+          "correctFact": 46,
+          "queries": 46
+        },
+        "grammar": {
+          "queries": 3,
+          "unparsed": 3
+        },
+        "identity": {
+          "correctFact": 18,
+          "queries": 18
+        },
+        "integer": {
+          "correctFact": 104,
+          "queries": 104
+        },
+        "labelled": {
+          "correctFact": 194,
+          "queries": 194
+        },
+        "logic": {
+          "correctFact": 29,
+          "queries": 29
+        },
+        "no-row": {
+          "correctFact": 30,
+          "queries": 30
+        },
+        "null": {
+          "correctFact": 60,
+          "queries": 60
+        }
+      }
+    }
+  },
+  "controls": {
+    "independent-boundaries": "d56d6350708e1749aad1e3ce69e989ee0e2548f033197cbaf90cdf02be531675",
+    "independent-observations": "4e5179d288d8f51e777329116c6017d3413d909618aecbae61e80521707e8a71",
+    "primitive-v1": "02b3e2e0ede2a7c006bb6a1fdec0ec39ee545566fd3eb49441d4d949c1d88011"
+  },
+  "engineSha256": "9e7d7fc57f0b64cd2a2b5a244ef3c0ae66cbdaaf0eacf02262bd7b3ccd273f49",
+  "evidence": {
+    "architecture.json": "03fc90dec8ec264a31258f063d3aaea4f8fe318b8f282c70ebcfb84f855218a0",
+    "arity.json": "533598088ace67bad8b9afdb03f00c859d46cd301b8326cc8378707cdddc951f",
+    "binding.json": "29a33f616a7541281832c3124eb5412afedbb8ddd8f4c58de436cee6a09f0f38",
+    "boundaries.json": "a7c8d9ef935fe8f6214f27eea1bd0628589537b3fd91a5de78aef401c56ef38c",
+    "callers.json": "a647876d1b571ba67b2d23e5d6477504ff2d64868ef9f231e3e18126d3dd39ad",
+    "direct.json": "d7f5220308777ba5519b6d970bca53907379f616f3d5ede7eea4054e49ef00c2",
+    "guard-constraints.json": "15c8bc0582efcb808abb5bafd8ffb64fc7337c2f49002e78697372ccd2abe7a3",
+    "guard-guards.json": "9eda7c571cbe077f574ae0880dacbd92dff71403034f32fdabc4c616e2dfbf9d",
+    "guard-reachability.json": "d2af9772b919cf003de419d632a86a167376fd7e065d56c60eaf53a2e30888d8",
+    "guard-relations.json": "594f22d8ec252698d2059bc075ba379c20b8fe81a2c52f8eb4d65f9d19d0dbaf",
+    "guard-state.json": "312b6875afb234729fe14bba5f8c87c31a86fbf08ce50fc6c51b5173cbf53511",
+    "loops.json": "a44950ed7f9d1a1070e49ea96090d2abb533a72787f47e2b8d7b1243f947506c",
+    "operator.json": "7a23eb34f32a13fcb241efd4a20d080c923ade3fcfdc090f8cc6f6baa1ce30e0",
+    "primitives.json": "5870db01d1138da7e62d612aeb961ccccdc2f6354ffa4dac28b1dd72e1e54be7",
+    "pylint.json": "6a7c4d2b5891fcf4c61b10f68cd09595e5291b1650d109d746d20e37ae45a45a",
+    "quotients.json": "77f02600a607e0c0380731fdd0e6d43f9a9392e7a671fc8e18a4db62c24fd259",
+    "ruff.json": "6d3f743396302becdbb2cab131b7c930d359776fda2c426f7fd0f99b5fe90d10",
+    "shifts.json": "b1ccdec5eb14fdb9570d9552dccc3665e0c2799c97a8960bd3daf4bf4b5b078c",
+    "sql_logic.json": "2d605d0dceb11ef912edf0669f33a6785ec9ce04e0709fc766e71357c53f1480",
+    "syntax/c.yml": "fc4db324bb8d903d442e0ec6f5ced877de678d41201860087070e6d3f4b2d132",
+    "syntax/cpp.yml": "3cbd09de2512190bd86c1448d42e0e95994d5ec1758593e213b99e53ffa6775f",
+    "syntax/ets.yml": "a9bf520ddb7c4f955caa088ccfb0427e3dcf4f019e410cb5d274b2000bcb063c",
+    "syntax/go.yml": "0b95686d617219531dde02564cb97d19550869f76bb1f8b371b0826257edbbff",
+    "syntax/java.yml": "5301e8e23d56103055a89eae8ab90e674078a52e77f21b23361db96f1dd14977",
+    "syntax/js.yml": "461a7a5dafa371c12444a114eb55dd7aafb41ac9a8b6a10954c9f11fb3ebfa2d",
+    "syntax/observations.json": "cfab77b8155858cc0c6066df4eeba621ed7e1740e9b9e3275527a11658bae65a",
+    "syntax/observations.jsonl": "c0fedc944b405dbb52041e4d42505fb3f788075fc45d276b79b1986a76c22647",
+    "syntax/py.yml": "7b06ba3d7e5418503ec9dd43b6be580219d7bb0193845434e25e94868b0c9535",
+    "syntax/rs.yml": "8feb53d26e77ba31a2eb3b087b5105fa8fe09a841150a3b301dbf82649e6a740",
+    "syntax/ts.yml": "a2551d819dd8d918f15b6613edbc0e4155436a32c3904274416e0b7e535f301e",
+    "syntax/tsx.yml": "b47002f1fdcc5739487fb419fbc6a4b4c3fe4f74a31e18c8087dc370dc7ffa00"
+  },
+  "inputs": {
+    "architecture": "341ffe803d49e33290a0aa8b9c8752f1a33154145caf3bfee1fabe81b826df0d",
+    "arity": "525f6dd5587312fb226e35446ae63f3d0ab05e5863e7f04f2160b85b808d514b",
+    "binding": "d52aadb0b5cc67d9d81f4117cfdbf09e574f0c7c3cb75abab43bb644b39987c4",
+    "callers": "40f5a5edc015ae9b745d36db9475e73235a9c0d795acf0331c0f34456f55a562",
+    "guards": "54b95319f670aaf33d12bd47a9a6a4bef1e264087738f61619f65988643ed2b9",
+    "loops": "27fcb32df3850d995b5162a9690a7c5cbe2a1ae33599306b26025364556d559c",
+    "primitives": "c882a2ec69ad915f0ee94b1acaf28723957872c0921879db392cdc504cdfe94b",
+    "quotients": "098ccbbb317a238c435e1e5ccc05e7a2d5a55b39836427f92debd98b2e4ec8f3",
+    "shifts": "39c5bea66d542f22c851f6b42f1bc82e2ab29909cd71013248d3fc6b69896dc5",
+    "sql_logic": "90424d22e38ceb147edfd3d3858af9a65ef1508ec9072bf9c0b839c8bd74d652"
+  },
+  "operator": {
+    "counts": {
+      "quotients": {
+        "applicable": 947,
+        "other": 388,
+        "other-operator": 389,
+        "otherAfter": 0,
+        "otherBefore": 388,
+        "positions": 1336,
+        "selected": 948,
+        "selectedAfter": 760,
+        "selectedBefore": 761,
+        "ungradedSkipped": 1
+      },
+      "shifts": {
+        "applicable": 1150,
+        "other": 990,
+        "other-operator": 991,
+        "otherAfter": 0,
+        "otherBefore": 990,
+        "positions": 2141,
+        "selected": 1151,
+        "selectedAfter": 760,
+        "selectedBefore": 761,
+        "ungradedSkipped": 1
+      }
+    },
+    "ledger": "c0fedc944b405dbb52041e4d42505fb3f788075fc45d276b79b1986a76c22647",
+    "operators": {
+      "quotients": {
+        "!=": 4,
+        "*": 1,
+        "<": 128,
+        ">": 128,
+        "||": 128
+      },
+      "shifts": {
+        "+": 1,
+        "<": 330,
+        ">": 330,
+        "||": 330
+      }
+    },
+    "schema": 1
+  },
+  "pylint": {
+    "conflicts": 0,
+    "counts": {
+      "binding": {
+        "E0601": {
+          "hit": 12,
+          "unknown": 70
+        },
+        "E0606": {
+          "hit": 1,
+          "unknown": 7
+        },
+        "silent": {
+          "extra": 2,
+          "quiet": 24,
+          "unknown": 101
+        }
+      },
+      "combined": {
+        "E0601": {
+          "hit": 16,
+          "unknown": 66
+        },
+        "E0606": {
+          "hit": 1,
+          "unknown": 7
+        },
+        "silent": {
+          "extra": 4,
+          "quiet": 31,
+          "unknown": 92
+        }
+      },
+      "initialization": {
+        "E0601": {
+          "hit": 8,
+          "unknown": 74
+        },
+        "E0606": {
+          "hit": 1,
+          "unknown": 7
+        },
+        "silent": {
+          "extra": 4,
+          "quiet": 11,
+          "unknown": 112
+        }
+      },
+      "reaching": {
+        "E0601": {
+          "hit": 32,
+          "miss": 1,
+          "unknown": 34,
+          "unmatched": 15
+        },
+        "E0606": {
+          "hit": 1,
+          "unknown": 4,
+          "unmatched": 3
+        },
+        "silent": {
+          "extra": 17,
+          "quiet": 35,
+          "unknown": 69,
+          "unmatched": 6
+        }
+      }
+    },
+    "inputSha256": "2be5f821b04b118b7c6209c90582d65304bccb08d77e70b646fc90e2deffaeaa",
+    "inventorySha256": "b989eb45b965359be9c998b85fb5b39d283f8da9929166a17a7c684bc65a6d51",
+    "schema": 1,
+    "transitions": {
+      "E0601": {
+        "hit -> hit": 8,
+        "unknown -> hit": 8,
+        "unknown -> unknown": 66
+      },
+      "E0606": {
+        "hit -> hit": 1,
+        "unknown -> unknown": 7
+      },
+      "silent": {
+        "extra -> extra": 4,
+        "quiet -> quiet": 11,
+        "unknown -> quiet": 20,
+        "unknown -> unknown": 92
+      }
+    }
+  },
+  "ruff": {
+    "decisions": {
+      "binding": {
+        "silent": {
+          "assigned": 2,
+          "unknown": 13
+        },
+        "warning": {
+          "review": 5
+        }
+      },
+      "initialization": {
+        "silent": {
+          "assigned": 2,
+          "unknown": 13
+        },
+        "warning": {
+          "review": 3,
+          "unknown": 2
+        }
+      },
+      "reaching": {
+        "silent": {
+          "assigned": 2,
+          "unknown": 13
+        },
+        "warning": {
+          "review": 3,
+          "unknown": 2
+        }
+      }
+    },
+    "input": "fa47a10e4a893831f7fadd5639fd907e3599fa28db86dcd636c9c24cc7a4cc5a"
+  },
+  "schema": 1,
+  "syntax": {
+    "decisionsSha256": "c0fedc944b405dbb52041e4d42505fb3f788075fc45d276b79b1986a76c22647",
+    "packSha256": "aa013b1c59ab69534e2d415aac9172caaf2311329168b2e366ab3357503c1640",
+    "totals": {
+      "arity": {
+        "addedMiss": 0,
+        "assumed": 0,
+        "labelledUnknown": 0,
+        "negative": 30,
+        "negativeReview": 0,
+        "otherPositions": 2,
+        "otherReviews": 0,
+        "positive": 34,
+        "positiveReview": 34,
+        "syntaxHit": 94,
+        "syntaxMiss": 0,
+        "syntaxNegativeReview": 30,
+        "total": 94,
+        "ungraded": 30,
+        "ungradedHit": 30,
+        "ungradedUnknown": 30,
+        "unknown": 30
+      },
+      "guards": {
+        "addedMiss": 0,
+        "assumed": 192,
+        "labelledUnknown": 0,
+        "negative": 108,
+        "negativeReview": 0,
+        "otherPositions": 1386,
+        "otherReviews": 24,
+        "positive": 288,
+        "positiveReview": 288,
+        "syntaxHit": 420,
+        "syntaxMiss": 0,
+        "syntaxNegativeReview": 108,
+        "total": 420,
+        "ungraded": 24,
+        "ungradedHit": 24,
+        "ungradedUnknown": 0,
+        "unknown": 0
+      },
+      "loops": {
+        "addedMiss": 0,
+        "assumed": 0,
+        "labelledUnknown": 0,
+        "negative": 321,
+        "negativeReview": 0,
+        "otherPositions": 1,
+        "otherReviews": 1,
+        "positive": 84,
+        "positiveReview": 84,
+        "syntaxHit": 502,
+        "syntaxMiss": 0,
+        "syntaxNegativeReview": 321,
+        "total": 504,
+        "ungraded": 99,
+        "ungradedHit": 97,
+        "ungradedUnknown": 97,
+        "unknown": 97
+      },
+      "quotients": {
+        "addedMiss": 0,
+        "assumed": 0,
+        "labelledUnknown": 0,
+        "negative": 187,
+        "negativeReview": 0,
+        "otherPositions": 388,
+        "otherReviews": 388,
+        "positive": 257,
+        "positiveReview": 257,
+        "syntaxHit": 948,
+        "syntaxMiss": 0,
+        "syntaxNegativeReview": 187,
+        "total": 948,
+        "ungraded": 504,
+        "ungradedHit": 504,
+        "ungradedUnknown": 60,
+        "unknown": 60
+      },
+      "shifts": {
+        "addedMiss": 0,
+        "assumed": 0,
+        "labelledUnknown": 0,
+        "negative": 390,
+        "negativeReview": 0,
+        "otherPositions": 990,
+        "otherReviews": 990,
+        "positive": 732,
+        "positiveReview": 732,
+        "syntaxHit": 1151,
+        "syntaxMiss": 0,
+        "syntaxNegativeReview": 390,
+        "total": 1151,
+        "ungraded": 29,
+        "ungradedHit": 29,
+        "ungradedUnknown": 29,
+        "unknown": 29
+      }
+    }
+  }
+}

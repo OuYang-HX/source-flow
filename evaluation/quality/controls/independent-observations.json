@@ -1,0 +1,1134 @@
+[
+  {
+    "expected": "always-true",
+    "extension": "js",
+    "label": "block-shadow",
+    "response": {
+      "assumptions": [
+        "all actual arguments are primitive Booleans"
+      ],
+      "byteOffset": {
+        "end": 59,
+        "start": 52
+      },
+      "complete": true,
+      "counts": {
+        "excluded": 0,
+        "false": 0,
+        "true": 2
+      },
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 20,
+            "start": 16
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "Boolean parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 59,
+            "start": 52
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 29,
+            "start": 26
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "local write"
+        },
+        {
+          "byteOffset": {
+            "end": 38,
+            "start": 32
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "condition"
+        },
+        {
+          "byteOffset": {
+            "end": 60,
+            "start": 51
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "condition"
+        },
+        {
+          "byteOffset": {
+            "end": 46,
+            "start": 43
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "local write"
+        }
+      ],
+      "inputs": 2,
+      "kind": "finite-condition",
+      "line": 1,
+      "reasons": [],
+      "steps": 25,
+      "verdict": "always-true"
+    }
+  },
+  {
+    "expected": "always-true",
+    "extension": "go",
+    "label": "block-shadow",
+    "response": {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 81,
+        "start": 75
+      },
+      "complete": false,
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 27,
+            "start": 23
+          },
+          "file": "Page.go",
+          "line": 2,
+          "role": "Boolean parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 81,
+            "start": 75
+          },
+          "file": "Page.go",
+          "line": 2,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 45,
+            "start": 39
+          },
+          "file": "Page.go",
+          "line": 2,
+          "role": "local write"
+        },
+        {
+          "byteOffset": {
+            "end": 54,
+            "start": 50
+          },
+          "file": "Page.go",
+          "line": 2,
+          "role": "condition"
+        },
+        {
+          "byteOffset": {
+            "end": 81,
+            "start": 75
+          },
+          "file": "Page.go",
+          "line": 2,
+          "role": "condition"
+        },
+        {
+          "byteOffset": {
+            "end": 62,
+            "start": 56
+          },
+          "file": "Page.go",
+          "line": 2,
+          "role": "local write"
+        }
+      ],
+      "inputs": 2,
+      "kind": "finite-condition",
+      "line": 2,
+      "reasons": [
+        "unsupported effect before condition"
+      ],
+      "steps": 21,
+      "verdict": "unknown"
+    }
+  },
+  {
+    "expected": "always-true",
+    "extension": "rs",
+    "label": "block-shadow",
+    "response": {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 63,
+        "start": 57
+      },
+      "complete": true,
+      "counts": {
+        "excluded": 0,
+        "false": 0,
+        "true": 2
+      },
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 14,
+            "start": 10
+          },
+          "file": "Page.rs",
+          "line": 1,
+          "role": "Boolean parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 63,
+            "start": 57
+          },
+          "file": "Page.rs",
+          "line": 1,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 27
+          },
+          "file": "Page.rs",
+          "line": 1,
+          "role": "local write"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 38
+          },
+          "file": "Page.rs",
+          "line": 1,
+          "role": "condition"
+        },
+        {
+          "byteOffset": {
+            "end": 63,
+            "start": 57
+          },
+          "file": "Page.rs",
+          "line": 1,
+          "role": "condition"
+        },
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 44
+          },
+          "file": "Page.rs",
+          "line": 1,
+          "role": "local write"
+        }
+      ],
+      "inputs": 2,
+      "kind": "finite-condition",
+      "line": 1,
+      "reasons": [],
+      "steps": 25,
+      "verdict": "always-true"
+    }
+  },
+  {
+    "expected": "always-true",
+    "extension": "py",
+    "label": "negative-floor",
+    "response": {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 44,
+        "start": 32
+      },
+      "complete": true,
+      "counts": {
+        "excluded": 0,
+        "false": 0,
+        "true": 1
+      },
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 44,
+            "start": 32
+          },
+          "file": "Page.py",
+          "line": 3,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 24,
+            "start": 18
+          },
+          "file": "Page.py",
+          "line": 2,
+          "role": "local write"
+        },
+        {
+          "byteOffset": {
+            "end": 44,
+            "start": 32
+          },
+          "file": "Page.py",
+          "line": 3,
+          "role": "condition"
+        }
+      ],
+      "inputs": 1,
+      "kind": "finite-condition",
+      "line": 3,
+      "reasons": [],
+      "steps": 15,
+      "verdict": "always-true"
+    }
+  },
+  {
+    "expected": "always-true",
+    "extension": "java",
+    "label": "negative-truncation",
+    "response": {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 56,
+        "start": 45
+      },
+      "complete": true,
+      "counts": {
+        "excluded": 0,
+        "false": 0,
+        "true": 1
+      },
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 45
+          },
+          "file": "Page.java",
+          "line": 1,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 40,
+            "start": 36
+          },
+          "file": "Page.java",
+          "line": 1,
+          "role": "local write"
+        },
+        {
+          "byteOffset": {
+            "end": 57,
+            "start": 44
+          },
+          "file": "Page.java",
+          "line": 1,
+          "role": "condition"
+        }
+      ],
+      "inputs": 1,
+      "kind": "finite-condition",
+      "line": 1,
+      "reasons": [],
+      "steps": 15,
+      "verdict": "always-true"
+    }
+  },
+  {
+    "expected": "always-true",
+    "extension": "js",
+    "label": "negative-fraction",
+    "response": {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 41,
+        "start": 31
+      },
+      "complete": false,
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 41,
+            "start": 31
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 26,
+            "start": 22
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "local write"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 30
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "condition"
+        }
+      ],
+      "inputs": 1,
+      "kind": "finite-condition",
+      "line": 1,
+      "reasons": [
+        "fractional result not modeled"
+      ],
+      "steps": 12,
+      "verdict": "unknown"
+    }
+  },
+  {
+    "expected": "always-true",
+    "extension": "js",
+    "label": "loose-equality",
+    "response": {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 31,
+        "start": 22
+      },
+      "complete": false,
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 31,
+            "start": 22
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 32,
+            "start": 21
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "condition"
+        }
+      ],
+      "inputs": 1,
+      "kind": "finite-condition",
+      "line": 1,
+      "reasons": [
+        "unsupported Boolean conversion"
+      ],
+      "steps": 6,
+      "verdict": "unknown"
+    }
+  },
+  {
+    "expected": "always-false",
+    "extension": "js",
+    "label": "strict-equality",
+    "response": {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 32,
+        "start": 22
+      },
+      "complete": false,
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 32,
+            "start": 22
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 33,
+            "start": 21
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "condition"
+        }
+      ],
+      "inputs": 1,
+      "kind": "finite-condition",
+      "line": 1,
+      "reasons": [
+        "unsupported Boolean conversion"
+      ],
+      "steps": 6,
+      "verdict": "unknown"
+    }
+  },
+  {
+    "expected": "always-true",
+    "extension": "py",
+    "label": "boolean-number",
+    "response": {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 30,
+        "start": 21
+      },
+      "complete": false,
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 21
+          },
+          "file": "Page.py",
+          "line": 2,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 21
+          },
+          "file": "Page.py",
+          "line": 2,
+          "role": "condition"
+        }
+      ],
+      "inputs": 1,
+      "kind": "finite-condition",
+      "line": 2,
+      "reasons": [
+        "unsupported Boolean conversion"
+      ],
+      "steps": 6,
+      "verdict": "unknown"
+    }
+  },
+  {
+    "expected": "mixed",
+    "extension": "py",
+    "label": "comparison-chain",
+    "response": {
+      "assumptions": [
+        "all actual arguments are primitive Booleans"
+      ],
+      "byteOffset": {
+        "end": 63,
+        "start": 54
+      },
+      "complete": false,
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 15,
+            "start": 11
+          },
+          "file": "Page.py",
+          "line": 1,
+          "role": "Boolean parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 63,
+            "start": 54
+          },
+          "file": "Page.py",
+          "line": 4,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 27,
+            "start": 22
+          },
+          "file": "Page.py",
+          "line": 2,
+          "role": "local write"
+        },
+        {
+          "byteOffset": {
+            "end": 39,
+            "start": 35
+          },
+          "file": "Page.py",
+          "line": 3,
+          "role": "condition"
+        },
+        {
+          "byteOffset": {
+            "end": 63,
+            "start": 54
+          },
+          "file": "Page.py",
+          "line": 4,
+          "role": "condition"
+        }
+      ],
+      "inputs": 2,
+      "kind": "finite-condition",
+      "line": 4,
+      "reasons": [
+        "unsupported chained comparison"
+      ],
+      "steps": 12,
+      "verdict": "unknown"
+    }
+  },
+  {
+    "expected": "mixed",
+    "extension": "js",
+    "label": "hoisted-var",
+    "response": {
+      "assumptions": [
+        "all actual arguments are primitive Booleans"
+      ],
+      "byteOffset": {
+        "end": 51,
+        "start": 44
+      },
+      "complete": false,
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 20,
+            "start": 16
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "Boolean parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 51,
+            "start": 44
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 30,
+            "start": 24
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "condition"
+        },
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 43
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "condition"
+        }
+      ],
+      "inputs": 2,
+      "kind": "finite-condition",
+      "line": 1,
+      "reasons": [
+        "missing local definition"
+      ],
+      "steps": 9,
+      "verdict": "unknown"
+    }
+  },
+  {
+    "expected": "unknown",
+    "extension": "py",
+    "label": "exception-possible",
+    "response": {
+      "assumptions": [
+        "all actual arguments are primitive Booleans"
+      ],
+      "byteOffset": {
+        "end": 50,
+        "start": 44
+      },
+      "complete": false,
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 15,
+            "start": 11
+          },
+          "file": "Page.py",
+          "line": 1,
+          "role": "Boolean parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 50,
+            "start": 44
+          },
+          "file": "Page.py",
+          "line": 3,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 29,
+            "start": 25
+          },
+          "file": "Page.py",
+          "line": 2,
+          "role": "condition"
+        },
+        {
+          "byteOffset": {
+            "end": 50,
+            "start": 44
+          },
+          "file": "Page.py",
+          "line": 3,
+          "role": "condition"
+        }
+      ],
+      "inputs": 2,
+      "kind": "finite-condition",
+      "line": 3,
+      "reasons": [
+        "missing local definition"
+      ],
+      "steps": 9,
+      "verdict": "unknown"
+    }
+  },
+  {
+    "expected": "unknown",
+    "extension": "py",
+    "label": "external-input",
+    "response": {
+      "assumptions": [
+        "all actual arguments are primitive Booleans"
+      ],
+      "byteOffset": {
+        "end": 39,
+        "start": 25
+      },
+      "complete": false,
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 15,
+            "start": 11
+          },
+          "file": "Page.py",
+          "line": 1,
+          "role": "Boolean parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 39,
+            "start": 25
+          },
+          "file": "Page.py",
+          "line": 2,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 39,
+            "start": 25
+          },
+          "file": "Page.py",
+          "line": 2,
+          "role": "condition"
+        }
+      ],
+      "inputs": 2,
+      "kind": "finite-condition",
+      "line": 2,
+      "reasons": [
+        "missing local definition"
+      ],
+      "steps": 7,
+      "verdict": "unknown"
+    }
+  },
+  {
+    "expected": "unknown",
+    "extension": "js",
+    "label": "external-input",
+    "response": {
+      "assumptions": [
+        "all actual arguments are primitive Booleans"
+      ],
+      "byteOffset": {
+        "end": 39,
+        "start": 26
+      },
+      "complete": false,
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 20,
+            "start": 16
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "Boolean parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 39,
+            "start": 26
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 40,
+            "start": 25
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "condition"
+        }
+      ],
+      "inputs": 2,
+      "kind": "finite-condition",
+      "line": 1,
+      "reasons": [
+        "missing local definition"
+      ],
+      "steps": 7,
+      "verdict": "unknown"
+    }
+  },
+  {
+    "expected": "unknown",
+    "extension": "java",
+    "label": "integer-parameter",
+    "response": {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 46,
+        "start": 41
+      },
+      "complete": false,
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 34
+          },
+          "file": "Page.java",
+          "line": 1,
+          "role": "Boolean parameter"
+        }
+      ],
+      "inputs": 2,
+      "kind": "finite-condition",
+      "line": 1,
+      "reasons": [
+        "expected a Boolean parameter"
+      ],
+      "steps": 0,
+      "verdict": "unknown"
+    }
+  },
+  {
+    "expected": "unknown",
+    "extension": "ts",
+    "label": "number-parameter",
+    "response": {
+      "assumptions": [
+        "all actual arguments are primitive Booleans"
+      ],
+      "byteOffset": {
+        "end": 44,
+        "start": 39
+      },
+      "complete": false,
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 17,
+            "start": 16
+          },
+          "file": "Page.ts",
+          "line": 1,
+          "role": "Boolean parameter"
+        }
+      ],
+      "inputs": 2,
+      "kind": "finite-condition",
+      "line": 1,
+      "reasons": [
+        "non-Boolean parameter annotation"
+      ],
+      "steps": 0,
+      "verdict": "unknown"
+    }
+  },
+  {
+    "expected": "always-true",
+    "extension": "py",
+    "label": "skipped-operand",
+    "response": {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 34,
+        "start": 21
+      },
+      "complete": true,
+      "counts": {
+        "excluded": 0,
+        "false": 0,
+        "true": 1
+      },
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 34,
+            "start": 21
+          },
+          "file": "Page.py",
+          "line": 2,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 34,
+            "start": 21
+          },
+          "file": "Page.py",
+          "line": 2,
+          "role": "condition"
+        }
+      ],
+      "inputs": 1,
+      "kind": "finite-condition",
+      "line": 2,
+      "reasons": [],
+      "steps": 4,
+      "verdict": "always-true"
+    }
+  },
+  {
+    "expected": "always-false",
+    "extension": "js",
+    "label": "skipped-operand",
+    "response": {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 36,
+        "start": 22
+      },
+      "complete": true,
+      "counts": {
+        "excluded": 0,
+        "false": 1,
+        "true": 0
+      },
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 36,
+            "start": 22
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 37,
+            "start": 21
+          },
+          "file": "Page.js",
+          "line": 1,
+          "role": "condition"
+        }
+      ],
+      "inputs": 1,
+      "kind": "finite-condition",
+      "line": 1,
+      "reasons": [],
+      "steps": 4,
+      "verdict": "always-false"
+    }
+  },
+  {
+    "expected": "always-false",
+    "extension": "py",
+    "label": "earlier-return",
+    "response": {
+      "assumptions": [
+        "all actual arguments are primitive Booleans"
+      ],
+      "byteOffset": {
+        "end": 51,
+        "start": 47
+      },
+      "complete": true,
+      "counts": {
+        "excluded": 1,
+        "false": 1,
+        "true": 0
+      },
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 15,
+            "start": 11
+          },
+          "file": "Page.py",
+          "line": 1,
+          "role": "Boolean parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 51,
+            "start": 47
+          },
+          "file": "Page.py",
+          "line": 3,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 29,
+            "start": 25
+          },
+          "file": "Page.py",
+          "line": 2,
+          "role": "condition"
+        },
+        {
+          "byteOffset": {
+            "end": 51,
+            "start": 47
+          },
+          "file": "Page.py",
+          "line": 3,
+          "role": "condition"
+        },
+        {
+          "byteOffset": {
+            "end": 39,
+            "start": 31
+          },
+          "file": "Page.py",
+          "line": 2,
+          "role": "earlier exit"
+        }
+      ],
+      "inputs": 2,
+      "kind": "finite-condition",
+      "line": 3,
+      "reasons": [],
+      "steps": 11,
+      "verdict": "always-false"
+    }
+  },
+  {
+    "expected": "always-false",
+    "extension": "go",
+    "label": "earlier-return",
+    "response": {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 66,
+        "start": 62
+      },
+      "complete": true,
+      "counts": {
+        "excluded": 1,
+        "false": 1,
+        "true": 0
+      },
+      "domain": "boolean-parameters",
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 27,
+            "start": 23
+          },
+          "file": "Page.go",
+          "line": 2,
+          "role": "Boolean parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 66,
+            "start": 62
+          },
+          "file": "Page.go",
+          "line": 2,
+          "role": "selected condition"
+        },
+        {
+          "byteOffset": {
+            "end": 46,
+            "start": 42
+          },
+          "file": "Page.go",
+          "line": 2,
+          "role": "condition"
+        },
+        {
+          "byteOffset": {
+            "end": 66,
+            "start": 62
+          },
+          "file": "Page.go",
+          "line": 2,
+          "role": "condition"
+        },
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 48
+          },
+          "file": "Page.go",
+          "line": 2,
+          "role": "earlier exit"
+        }
+      ],
+      "inputs": 2,
+      "kind": "finite-condition",
+      "line": 2,
+      "reasons": [],
+      "steps": 11,
+      "verdict": "always-false"
+    }
+  }
+]

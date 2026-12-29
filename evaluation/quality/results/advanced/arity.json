@@ -1,0 +1,1123 @@
+{
+  "answers": [
+    {
+      "arguments": 0,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 21,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 0,
+      "maxPositional": 0,
+      "minArgs": 0,
+      "mode": "static",
+      "parameters": 0
+    },
+    {
+      "arguments": 1,
+      "comparison": "more",
+      "contract": "incompatible",
+      "declarationOffset": 21,
+      "issues": [
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 0,
+      "maxPositional": 0,
+      "minArgs": 0,
+      "mode": "static",
+      "parameters": 0
+    },
+    {
+      "arguments": 0,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 21,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 21,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 2,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 21,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 3,
+      "comparison": "more",
+      "contract": "incompatible",
+      "declarationOffset": 21,
+      "issues": [
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 0,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 4,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 0,
+      "maxPositional": 0,
+      "minArgs": 0,
+      "mode": "binding",
+      "parameters": 0
+    },
+    {
+      "arguments": 1,
+      "comparison": "more",
+      "contract": "incompatible",
+      "declarationOffset": 4,
+      "issues": [
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 0,
+      "maxPositional": 0,
+      "minArgs": 0,
+      "mode": "binding",
+      "parameters": 0
+    },
+    {
+      "arguments": 0,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 4,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "binding",
+      "parameters": 2
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 4,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "binding",
+      "parameters": 2
+    },
+    {
+      "arguments": 2,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 4,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "binding",
+      "parameters": 2
+    },
+    {
+      "arguments": 3,
+      "comparison": "more",
+      "contract": "incompatible",
+      "declarationOffset": 4,
+      "issues": [
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "binding",
+      "parameters": 2
+    },
+    {
+      "arguments": 0,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 9,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": null,
+      "maxPositional": null,
+      "minArgs": 0,
+      "mode": "permissive",
+      "parameters": 0
+    },
+    {
+      "arguments": 1,
+      "comparison": "more",
+      "contract": "compatible",
+      "declarationOffset": 9,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": null,
+      "maxPositional": null,
+      "minArgs": 0,
+      "mode": "permissive",
+      "parameters": 0
+    },
+    {
+      "arguments": 0,
+      "comparison": "fewer",
+      "contract": "compatible",
+      "declarationOffset": 9,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": null,
+      "maxPositional": null,
+      "minArgs": 0,
+      "mode": "permissive",
+      "parameters": 2
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "compatible",
+      "declarationOffset": 9,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": null,
+      "maxPositional": null,
+      "minArgs": 0,
+      "mode": "permissive",
+      "parameters": 2
+    },
+    {
+      "arguments": 2,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 9,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": null,
+      "maxPositional": null,
+      "minArgs": 0,
+      "mode": "permissive",
+      "parameters": 2
+    },
+    {
+      "arguments": 3,
+      "comparison": "more",
+      "contract": "compatible",
+      "declarationOffset": 9,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": null,
+      "maxPositional": null,
+      "minArgs": 0,
+      "mode": "permissive",
+      "parameters": 2
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "compatible",
+      "declarationOffset": 9,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": null,
+      "maxPositional": null,
+      "minArgs": 0,
+      "mode": "permissive",
+      "parameters": 2
+    },
+    {
+      "arguments": 0,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 9,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 0,
+      "maxPositional": 0,
+      "minArgs": 0,
+      "mode": "static",
+      "parameters": 0
+    },
+    {
+      "arguments": 1,
+      "comparison": "more",
+      "contract": "incompatible",
+      "declarationOffset": 9,
+      "issues": [
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 0,
+      "maxPositional": 0,
+      "minArgs": 0,
+      "mode": "static",
+      "parameters": 0
+    },
+    {
+      "arguments": 0,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 9,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 9,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 2,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 9,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 3,
+      "comparison": "more",
+      "contract": "incompatible",
+      "declarationOffset": 9,
+      "issues": [
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 0,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 15,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 0,
+      "maxPositional": 0,
+      "minArgs": 0,
+      "mode": "static",
+      "parameters": 0
+    },
+    {
+      "arguments": 1,
+      "comparison": "more",
+      "contract": "incompatible",
+      "declarationOffset": 15,
+      "issues": [
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 0,
+      "maxPositional": 0,
+      "minArgs": 0,
+      "mode": "static",
+      "parameters": 0
+    },
+    {
+      "arguments": 0,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 15,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 15,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 2,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 15,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 3,
+      "comparison": "more",
+      "contract": "incompatible",
+      "declarationOffset": 15,
+      "issues": [
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 0,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 3,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 0,
+      "maxPositional": 0,
+      "minArgs": 0,
+      "mode": "static",
+      "parameters": 0
+    },
+    {
+      "arguments": 1,
+      "comparison": "more",
+      "contract": "incompatible",
+      "declarationOffset": 3,
+      "issues": [
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 0,
+      "maxPositional": 0,
+      "minArgs": 0,
+      "mode": "static",
+      "parameters": 0
+    },
+    {
+      "arguments": 0,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 3,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 3,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 2,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 3,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 3,
+      "comparison": "more",
+      "contract": "incompatible",
+      "declarationOffset": 3,
+      "issues": [
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 0,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 9,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "compatible",
+      "declarationOffset": 9,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 2,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 9,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 3,
+      "comparison": "more",
+      "contract": "incompatible",
+      "declarationOffset": 9,
+      "issues": [
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 0,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 9,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "compatible",
+      "declarationOffset": 9,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 2,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 9,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 3,
+      "comparison": "more",
+      "contract": "incompatible",
+      "declarationOffset": 9,
+      "issues": [
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 9,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 2,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 9,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "static",
+      "parameters": 2
+    },
+    {
+      "arguments": 0,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 4,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "binding",
+      "parameters": 2
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "compatible",
+      "declarationOffset": 4,
+      "issues": [],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "binding",
+      "parameters": 2
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "compatible",
+      "declarationOffset": 4,
+      "issues": [],
+      "keywords": 1,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "binding",
+      "parameters": 2
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 4,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 1,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "binding",
+      "parameters": 2
+    },
+    {
+      "arguments": 2,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 4,
+      "issues": [],
+      "keywords": 2,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "binding",
+      "parameters": 2
+    },
+    {
+      "arguments": 2,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 4,
+      "issues": [],
+      "keywords": 1,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "binding",
+      "parameters": 2
+    },
+    {
+      "arguments": 2,
+      "comparison": "equal",
+      "contract": "incompatible",
+      "declarationOffset": 4,
+      "issues": [
+        "duplicateBinding"
+      ],
+      "keywords": 1,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "binding",
+      "parameters": 2
+    },
+    {
+      "arguments": 2,
+      "comparison": "equal",
+      "contract": "incompatible",
+      "declarationOffset": 4,
+      "issues": [
+        "unexpectedKeyword"
+      ],
+      "keywords": 1,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "binding",
+      "parameters": 2
+    },
+    {
+      "arguments": 3,
+      "comparison": "more",
+      "contract": "incompatible",
+      "declarationOffset": 4,
+      "issues": [
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 2,
+      "minArgs": 1,
+      "mode": "binding",
+      "parameters": 2
+    },
+    {
+      "arguments": 2,
+      "comparison": "fewer",
+      "contract": "compatible",
+      "declarationOffset": 4,
+      "issues": [],
+      "keywords": 1,
+      "maxArgs": 3,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "binding",
+      "parameters": 3
+    },
+    {
+      "arguments": 3,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 4,
+      "issues": [],
+      "keywords": 2,
+      "maxArgs": 3,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "binding",
+      "parameters": 3
+    },
+    {
+      "arguments": 3,
+      "comparison": "equal",
+      "contract": "compatible",
+      "declarationOffset": 4,
+      "issues": [],
+      "keywords": 1,
+      "maxArgs": 3,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "binding",
+      "parameters": 3
+    },
+    {
+      "arguments": 2,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 4,
+      "issues": [
+        "missingRequired"
+      ],
+      "keywords": 1,
+      "maxArgs": 3,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "binding",
+      "parameters": 3
+    },
+    {
+      "arguments": 3,
+      "comparison": "equal",
+      "contract": "incompatible",
+      "declarationOffset": 4,
+      "issues": [
+        "missingRequired",
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 3,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "binding",
+      "parameters": 3
+    },
+    {
+      "arguments": 2,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 4,
+      "issues": [
+        "missingRequired",
+        "positionalOnlyKeyword"
+      ],
+      "keywords": 2,
+      "maxArgs": 3,
+      "maxPositional": 2,
+      "minArgs": 2,
+      "mode": "binding",
+      "parameters": 3
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "compatible",
+      "declarationOffset": 4,
+      "issues": [],
+      "keywords": 1,
+      "maxArgs": 2,
+      "maxPositional": 0,
+      "minArgs": 1,
+      "mode": "binding",
+      "parameters": 2
+    },
+    {
+      "arguments": 1,
+      "comparison": "fewer",
+      "contract": "incompatible",
+      "declarationOffset": 4,
+      "issues": [
+        "missingRequired",
+        "tooManyPositional"
+      ],
+      "keywords": 0,
+      "maxArgs": 2,
+      "maxPositional": 0,
+      "minArgs": 1,
+      "mode": "binding",
+      "parameters": 2
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "inputSha256": "1506ffd782da3c9c16b007653d36f3c1e165cbe90b11f2d0501a5f4fda17c75b",
+  "mode": "arity",
+  "oracleSha256": "525f6dd5587312fb226e35446ae63f3d0ab05e5863e7f04f2160b85b808d514b",
+  "predictionSha256": "ab11ed064d3253f92e9715baea7c7a46b9355cd2328572bfe053c30cd5bde37e",
+  "public": {
+    "verified": 94
+  },
+  "schema": 1,
+  "scores": {
+    "go": {
+      "compatible": {
+        "correctFact": 2,
+        "queries": 2
+      },
+      "control": {
+        "queries": 5,
+        "unknown": 5
+      },
+      "equal": {
+        "correctFact": 2,
+        "queries": 2
+      },
+      "fewer": {
+        "correctFact": 2,
+        "queries": 2
+      },
+      "incompatible": {
+        "correctFact": 4,
+        "queries": 4
+      },
+      "labelled": {
+        "correctFact": 6,
+        "queries": 6
+      },
+      "more": {
+        "correctFact": 2,
+        "queries": 2
+      }
+    },
+    "java": {
+      "compatible": {
+        "correctFact": 2,
+        "queries": 2
+      },
+      "control": {
+        "queries": 5,
+        "unknown": 5
+      },
+      "equal": {
+        "correctFact": 2,
+        "queries": 2
+      },
+      "fewer": {
+        "correctFact": 2,
+        "queries": 2
+      },
+      "incompatible": {
+        "correctFact": 4,
+        "queries": 4
+      },
+      "labelled": {
+        "correctFact": 6,
+        "queries": 6
+      },
+      "more": {
+        "correctFact": 2,
+        "queries": 2
+      }
+    },
+    "javascript": {
+      "compatible": {
+        "correctFact": 7,
+        "queries": 7
+      },
+      "control": {
+        "queries": 5,
+        "unknown": 5
+      },
+      "equal": {
+        "correctFact": 2,
+        "queries": 2
+      },
+      "fewer": {
+        "correctFact": 3,
+        "queries": 3
+      },
+      "labelled": {
+        "correctFact": 7,
+        "queries": 7
+      },
+      "more": {
+        "correctFact": 2,
+        "queries": 2
+      }
+    },
+    "python": {
+      "compatible": {
+        "correctFact": 10,
+        "queries": 10
+      },
+      "control": {
+        "queries": 7,
+        "unknown": 7
+      },
+      "equal": {
+        "correctFact": 9,
+        "queries": 9
+      },
+      "fewer": {
+        "correctFact": 11,
+        "queries": 11
+      },
+      "incompatible": {
+        "correctFact": 13,
+        "queries": 13
+      },
+      "labelled": {
+        "correctFact": 23,
+        "queries": 23
+      },
+      "more": {
+        "correctFact": 3,
+        "queries": 3
+      }
+    },
+    "rust": {
+      "compatible": {
+        "correctFact": 2,
+        "queries": 2
+      },
+      "control": {
+        "queries": 4,
+        "unknown": 4
+      },
+      "equal": {
+        "correctFact": 2,
+        "queries": 2
+      },
+      "fewer": {
+        "correctFact": 2,
+        "queries": 2
+      },
+      "incompatible": {
+        "correctFact": 4,
+        "queries": 4
+      },
+      "labelled": {
+        "correctFact": 6,
+        "queries": 6
+      },
+      "more": {
+        "correctFact": 2,
+        "queries": 2
+      }
+    },
+    "typescript": {
+      "compatible": {
+        "correctFact": 7,
+        "queries": 7
+      },
+      "control": {
+        "queries": 4,
+        "unknown": 4
+      },
+      "equal": {
+        "correctFact": 5,
+        "queries": 5
+      },
+      "fewer": {
+        "correctFact": 7,
+        "queries": 7
+      },
+      "incompatible": {
+        "correctFact": 9,
+        "queries": 9
+      },
+      "labelled": {
+        "correctFact": 16,
+        "queries": 16
+      },
+      "more": {
+        "correctFact": 4,
+        "queries": 4
+      }
+    }
+  }
+}

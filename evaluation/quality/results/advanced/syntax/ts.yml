@@ -1,0 +1,20 @@
+id: observe-binary-ts
+language: TypeScript
+severity: info
+message: Source observation for a language exercise.
+rule:
+  kind: binary_expression
+---
+id: observe-call-ts
+language: TypeScript
+severity: info
+message: Source observation for a language exercise.
+rule:
+  kind: call_expression
+---
+id: observe-branch-ts
+language: TypeScript
+severity: info
+message: Source observation for a language exercise.
+rule:
+  kind: if_statement

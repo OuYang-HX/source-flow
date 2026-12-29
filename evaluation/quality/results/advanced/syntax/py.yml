@@ -1,0 +1,29 @@
+id: observe-binary-py
+language: Python
+severity: info
+message: Source observation for a language exercise.
+rule:
+  kind: binary_operator
+---
+id: observe-call-py
+language: Python
+severity: info
+message: Source observation for a language exercise.
+rule:
+  kind: call
+---
+id: observe-branch-py
+language: Python
+severity: info
+message: Source observation for a language exercise.
+rule:
+  kind: if_statement
+---
+id: observe-loop-py
+language: Python
+severity: info
+message: Source observation for a language exercise.
+rule:
+  any:
+    - kind: while_statement
+    - kind: for_statement

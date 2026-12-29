@@ -68,6 +68,26 @@ def _fact_summary(side: dict) -> dict:
             info["proofSteps"] = len(fact.get("evidence", ()))
         if name == "conversions" and "preservation" in fact:
             info["preservation"] = fact["preservation"]
+        if name in {"shifts", "quotients"}:
+            for key in ("operator", "negative", "atLeastWidth", "outside", "rounding", "fractional",
+                        "zeroDivisor", "quotientOverflow"):
+                if key in fact:
+                    info[key] = fact[key]
+        if name == "loops" and "status" in fact:
+            info["status"] = fact["status"]
+        if name == "guards" and "domain" in fact:
+            info.update(domain=fact["domain"], inputs=fact["inputs"], assumptions=fact["assumptions"])
+        if name == "sql_logic" and fact["complete"]:
+            info.update(rows=fact["rowCount"], filterTruth=fact["filterTruth"])
+        if name == "binding" and "status" in fact:
+            info.update(status=fact["status"], scope=fact.get("scope"),
+                        assumptions=fact.get("assumptions", []))
+        if name == "arity" and "contract" in fact:
+            info.update(contract=fact["contract"], comparison=fact["comparison"], issues=fact["issues"])
+        if name == "callers" and "edges" in fact:
+            info.update(edges=len(fact["edges"]), openParameters=len(fact["openParameters"]),
+                        scope=fact["scope"], indexed=fact["indexUsed"])
+            info["depth"] = max((e["depth"] for e in fact["edges"]), default=0)
         if name == "identities":
             pairs = fact.get("pairs", ())
             info["identities"] = {key: sum(p["relation"] == key for p in pairs)

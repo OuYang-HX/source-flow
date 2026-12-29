@@ -1,6 +1,7 @@
 """Independent, on-demand analyses of selected Tree-sitter syntax nodes."""
 from __future__ import annotations
 
+from collections import OrderedDict
 from collections.abc import Iterable, Mapping
 from functools import cached_property, partial
 
@@ -20,7 +21,10 @@ DEFAULT_FACTS = (*STRUCTURAL, "value")
 STANDARD = (*DEFAULT_FACTS, "interproc", "parameters", "aliases", "ir", "reaching",
             "dominance", "types", "state", "constraints", "reachability")
 SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "conversions",
-               "identities", "slice")
+               "identities", "slice", "shifts", "quotients", "loops", "callers", "guards", "binding", "arity",
+               "sql_logic")
+_LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic"}
+_OPERATORS = {"shifts": frozenset({"<<", ">>", ">>>"}), "quotients": frozenset({"/", "//", "%"})}
 FACTS = (*STANDARD, *SPECIALIZED)
 EXTENDED = FACTS[len(DEFAULT_FACTS):]
 FACTS_HELP = ("all (standard bundle), full (also specialized), or comma-separated "
@@ -240,7 +244,8 @@ class Inspector:
         self._calls = {}
         self._scopes = ScopeIndex()
         self._resolver = self._call_values = self._roles = self._aliases = self._dataflow = None
-        self._dependencies = None
+        self._dependencies = self._callers = None
+        self._special = self._python = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
         return Inspector(self.evaluator.updated(sources, languages=languages))
@@ -304,6 +309,36 @@ class Inspector:
             return dict(unknown, reasons=["unresolved return expression"], sites=sites)
         return dict(complete=True, reasons=[], kind="return-sites", value=known, sites=sites)
 
+    def _local_query(self, key, file, node, unit):
+        if self._special is None:
+            self._special = OrderedDict()
+        token = (key, file, node)
+        if token in self._special:
+            self._special.move_to_end(token)
+            return self._special[token]
+        if key == "conversions":
+            from .conversions import describe
+        elif key == "shifts":
+            from .shifts import describe
+        elif key == "quotients":
+            from .quotients import describe
+        elif key == "loops":
+            from .loops import describe
+        elif key == "guards":
+            from .guards import describe
+        elif key == "sql_logic":
+            from .sql_logic import describe
+        elif key == "arity":
+            from .arity import describe
+        else:
+            raise ValueError("unknown local query")
+        result = describe(self._resolver if key == "arity" else self._dataflow, file, node, unit)
+        # Each supported result has its own hard cap on evidence and ranges.
+        self._special[token] = result
+        if len(self._special) > 128:
+            self._special.popitem(last=False)
+        return result
+
     def _extended(self, key: str, file: str, node: Node, unit: _Unit) -> dict:
         if key == "ir":
             return unit.ir.describe(node)
@@ -317,6 +352,18 @@ class Inspector:
             return unit.relations.describe(node)
         if key == "initialization":
             return unit.initialization.describe(node)
+        if key == "binding":
+            if unit.lang != "python":
+                return {"complete": False, "reasons": ["requires Python lexical scope"], "status": "unknown"}
+            if self._python is None:
+                self._python = OrderedDict()
+            if file not in self._python:
+                from .py_bindings import PythonBindings
+                self._python[file] = PythonBindings(file, self.evaluator.root_of(file))
+                if len(self._python) > 16:
+                    self._python.popitem(last=False)
+            self._python.move_to_end(file)
+            return self._python[file].describe(node)
         if key == "identities":
             return unit.identities.describe(node)
         if key == "dominance":
@@ -327,19 +374,25 @@ class Inspector:
             self._resolver = TypedCalls(self.evaluator, unit_for=self._unit)
         if key == "types":
             return self._resolver.types.describe(file, node)
+        if key == "arity":
+            return self._local_query(key, file, node, unit)
+        if key == "callers":
+            if self._callers is None:
+                from .callers import Callers
+                self._callers = Callers(self.evaluator, self._resolver, self._unit)
+            return self._callers.describe(file, node, unit)
         if key == "dependencies":
             if self._dependencies is None:
                 from .dependencies import Dependencies
                 self._dependencies = Dependencies(self.evaluator, self._resolver)
             return self._dependencies.describe(file, node)
-        if key in {"state", "constraints", "reachability", "conversions"}:
+        if key in {"state", "constraints", "reachability"} or key in _LOCAL_QUERIES:
             if self._dataflow is None:
                 from .dataflow import DataFlow
                 self._dataflow = DataFlow(self.evaluator, self._resolver, self._unit, calls=self._call_values)
                 self._call_values = self._dataflow.calls
-            if key == "conversions":
-                from .conversions import describe
-                return describe(self._dataflow, file, node, unit)
+            if key in _LOCAL_QUERIES:
+                return self._local_query(key, file, node, unit)
             return self._dataflow.describe(key, file, node, unit)
         if key == "interproc":
             if self._call_values is None:
@@ -438,6 +491,40 @@ class Inspector:
                 raise ValueError("inspection query limit exceeded")
             nodes.append(self.evaluator.exact_node(file, start, end))
         return self._render(file, nodes, names)
+
+    def screen_operators(self, file: str, ranges: Iterable[tuple[int, int]], *, fact: str) -> list[dict]:
+        """Keep input order and mark proven non-members of a binary operator family.
+
+        Invalid spans, unsupported node shapes and ambiguous syntax never justify
+        skipping analysis. Selection is purely syntactic, independent of values.
+        """
+        if fact not in _OPERATORS:
+            raise ValueError("operator selection requires shifts or quotients")
+        eligible, indexes, rows = [], [], []
+        for start, end in ranges:
+            if len(rows) >= 2048:
+                raise ValueError("inspection query limit exceeded")
+            node = self.evaluator.exact_node(file, start, end)
+            info = {"fact": fact, "status": "unknown"}
+            if (node and node.type in {"binary_expression", "binary_operator"} and not node.has_error
+                    and node.byte_range == (start, end) and node.child_count <= 32):
+                left, op, right = (node.child_by_field_name(k) for k in ("left", "operator", "right"))
+                if (op and left and right and not op.is_named and not op.is_missing
+                        and left.end_byte <= op.start_byte < op.end_byte <= right.start_byte
+                        and op.end_byte - op.start_byte <= 8 and op.text == op.type.encode()):
+                    info.update(operator=op.type, status=("applicable" if op.type in _OPERATORS[fact]
+                                                          else "other-operator"))
+            if info["status"] == "other-operator":
+                rows.append(dict(file=file, language=self.evaluator.language_of(file), **position(node),
+                                 facts={}, applicability=info))
+            else:
+                indexes.append(len(rows))
+                eligible.append(node)
+                rows.append(dict(applicability=info))
+        if eligible:
+            for i, result in zip(indexes, self._render(file, eligible, (fact,)), strict=True):
+                rows[i].update(result)
+        return rows
 
     def _render(self, file, nodes, names):
         output = []

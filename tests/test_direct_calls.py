@@ -57,6 +57,15 @@ class TestDirectCalls(unittest.TestCase):
                 with self.assertRaises(FrozenInstanceError):
                     result.params = ()
 
+    def test_declarations_and_arguments_without_runtime_bindings(self):
+        self.rejected({"a.go": "package ui\nfunc init(){}\nfunc show(){init()}"}, "init()")
+        self.rejected({"a.go": "package ui\nfunc _(n int){}\nfunc show(){_(1)}"}, "_(1)")
+        call = "pair(#[cfg(test)] 4)"
+        self.rejected({"a.rs": "fn pair(x:i32,y:i32)->i32{x+y} fn view()->i32{" + call + "}"}, call)
+        normal = resolve({"a.go": "package ui\nfunc init(){}\nfunc initial(){}\nfunc f(){initial()}"},
+                         "initial()")
+        self.assertEqual(normal.arguments, ())
+
     def test_java_explicit_owner_and_static_import(self):
         for imports, call in [
             ("import ui.Dimensions;", "Dimensions.scale(p)"),

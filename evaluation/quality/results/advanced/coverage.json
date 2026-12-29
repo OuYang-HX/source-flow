@@ -1,0 +1,94 @@
+{
+  "additionalCells": 27,
+  "argumentCounts": {
+    "go": {
+      "broaderNegativeRetained": 0,
+      "negative": 2,
+      "negativeRetained": 0,
+      "positive": 4,
+      "positiveMissed": 0,
+      "unknown": 0
+    },
+    "java": {
+      "broaderNegativeRetained": 0,
+      "negative": 2,
+      "negativeRetained": 0,
+      "positive": 4,
+      "positiveMissed": 0,
+      "unknown": 0
+    },
+    "javascript": {
+      "broaderNegativeRetained": 0,
+      "negative": 7,
+      "negativeRetained": 0,
+      "positive": 0,
+      "positiveMissed": 0,
+      "unknown": 0
+    },
+    "python": {
+      "broaderNegativeRetained": 7,
+      "negative": 17,
+      "negativeRetained": 0,
+      "positive": 6,
+      "positiveMissed": 0,
+      "unknown": 0
+    },
+    "rust": {
+      "broaderNegativeRetained": 0,
+      "negative": 2,
+      "negativeRetained": 0,
+      "positive": 4,
+      "positiveMissed": 0,
+      "unknown": 0
+    },
+    "typescript": {
+      "broaderNegativeRetained": 0,
+      "negative": 7,
+      "negativeRetained": 0,
+      "positive": 9,
+      "positiveMissed": 0,
+      "unknown": 0
+    }
+  },
+  "coverage": {
+    "anyExercise": 101,
+    "current": 957,
+    "factCells": 54,
+    "factOnly": [
+      195,
+      196,
+      456,
+      457,
+      681,
+      685,
+      835,
+      1044,
+      1047,
+      1054,
+      1068,
+      1083,
+      1084,
+      1092,
+      1100,
+      1335
+    ],
+    "open": 856,
+    "originalExercises": 85
+  },
+  "previous": {
+    "anyExercise": 92,
+    "current": 957,
+    "factCells": 27,
+    "factOnly": [
+      195,
+      196,
+      456,
+      457,
+      681,
+      1047,
+      1054
+    ],
+    "open": 865,
+    "originalExercises": 85
+  }
+}

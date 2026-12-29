@@ -54,10 +54,12 @@ class _Site:
         else:
             data = dict(self.facts)
             if not include_values:
-                for key in ("value", "interproc", "state", "constraints", "relations", "conversions"):
+                for key in ("value", "interproc", "state", "constraints", "relations", "conversions",
+                            "shifts", "quotients", "guards", "sql_logic"):
                     if key in data:
                         data[key] = {k: v for k, v in data[key].items()
-                                     if k not in {"value", "interval", "input", "output"}}
+                                     if k not in {"value", "interval", "input", "output", "count",
+                                                  "effectiveCount", "numbers", "counts", "verdict"}}
             result = {"facts": data}
         return dict(result, language=self.language, line=self.line,
                     byteOffset={"start": start, "end": end}, scope=list(self.names),
@@ -265,6 +267,18 @@ class _Maps:
             return a == b
         if a.keys() != b.keys():
             return False
+        if b.get("kind") == "parameter-argument" and "callerFile" in b and "calleeFile" in b:
+            # A positional edge cites two separate units. Map each endpoint
+            # using its own file, including when only the caller moved.
+            fields = {"calleeByteOffset": "calleeFile", "parameterByteOffset": "calleeFile",
+                      "callByteOffset": "callerFile", "argumentByteOffset": "callerFile"}
+            for key, owner in fields.items():
+                if a[owner] != b[owner]:
+                    return False
+                old, new = a[key], b[key]
+                if self.previous(b[owner], (new["start"], new["end"])) != (old["start"], old["end"]):
+                    return False
+            return all(self.equivalent_fact(a[k], v) for k, v in b.items() if k not in fields)
         if "byteOffset" in b and "file" in b:
             old, new = a["byteOffset"], b["byteOffset"]
             if self.previous(b["file"], (new["start"], new["end"])) != (old["start"], old["end"]):
@@ -332,6 +346,10 @@ def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
         if current.facts is not None:
             reasons.extend(name + "-" + key + "-incomplete"
                            for key, data in current.facts.items() if not data["complete"])
+            if current.facts.get("guards", {}).get("assumptions"):
+                reasons.append(name + "-guards-conditional-domain")
+            if current.facts.get("binding", {}).get("assumptions"):
+                reasons.append(name + "-binding-conditional-domain")
         else:
             if current.value.kind == "unknown":
                 reasons.append(name + "-unknown")

@@ -1,0 +1,22 @@
+[
+ ["js","block-shadow","function layout(flag){let w=1;if(flag){let w=2;}if (§w === 1§) return 1;return 2;}","always-true"],
+ ["go","block-shadow","package ui\nfunc layout(flag bool) int {w := 1; if flag {w := 2; _ = w}; if §w == 1§ {return 1}; return 2}","always-true"],
+ ["rs","block-shadow","fn layout(flag:bool)->i32 {let w=1;if flag {let w=2;} if §w == 1§ {return 1;} return 2;}","always-true"],
+ ["py","negative-floor","def layout():\n    x = -3\n    if §x // 2 == -2§: return 1\n    return 2\n","always-true"],
+ ["java","negative-truncation","class Page {static int layout(){int x=-3;if (§x / 2 == -1§) return 1;return 2;}}","always-true"],
+ ["js","negative-fraction","function layout(){let x=-3;if (§x / 2 < -1§) return 1;return 2;}","always-true"],
+ ["js","loose-equality","function layout(){if (§true == 1§) return 1;return 2;}","always-true"],
+ ["js","strict-equality","function layout(){if (§true === 1§) return 1;return 2;}","always-false"],
+ ["py","boolean-number","def layout():\n    if §True == 1§: return 1\n    return 2\n","always-true"],
+ ["py","comparison-chain","def layout(flag):\n    x = 1\n    if flag: x = 2\n    if §1 < x < 3§: return 1\n    return 2\n","mixed"],
+ ["js","hoisted-var","function layout(flag){if(flag){var w=1;}if (§w === 1§) return 1;return 2;}","mixed"],
+ ["py","exception-possible","def layout(flag):\n    if flag: w = 1\n    if §w == 1§: return 1\n    return 2\n","unknown"],
+ ["py","external-input","def layout(flag):\n    if §flag and other§: return 1\n    return 2\n","unknown"],
+ ["js","external-input","function layout(flag){if (§flag && other§) return 1;return 2;}","unknown"],
+ ["java","integer-parameter","class Page {static int layout(int w){if (§w > 0§) return 1;return 2;}}","unknown"],
+ ["ts","number-parameter","function layout(w:number): number {if (§w > 0§) return 1;return 2;}","unknown"],
+ ["py","skipped-operand","def layout():\n    if §True or other§: return 1\n    return 2\n","always-true"],
+ ["js","skipped-operand","function layout(){if (§false && other§) return 1;return 2;}","always-false"],
+ ["py","earlier-return","def layout(flag):\n    if flag: return 0\n    if §flag§: return 1\n    return 2\n","always-false"],
+ ["go","earlier-return","package ui\nfunc layout(flag bool) int {if flag {return 0}; if §flag§ {return 1}; return 2}","always-false"]
+]

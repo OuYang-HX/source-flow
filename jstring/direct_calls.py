@@ -140,6 +140,11 @@ def arguments(node: Node, lang: str) -> tuple[Node, ...]:
     _require(args.child_count <= 3 * _POSITIONAL_LIMIT, "argument limit exceeded")
     parts = children(args)
     _require(len(parts) <= _POSITIONAL_LIMIT, "argument limit exceeded")
+    if lang == "rust":
+        # Outer attributes are siblings of the arguments they configure.
+        # Neither their arity nor the associated expressions are unconditional.
+        _require(not any(n.type in {"attribute_item", "inner_attribute_item"} for n in parts),
+                 "conditional Rust argument list")
     _require(not any(n.type in {"keyword_argument", "list_splat", "dictionary_splat",
                                 "spread_element", "variadic_argument", "pack_expansion",
                                 "parameter_pack_expansion", "generator_expression"} for n in parts),
@@ -456,6 +461,10 @@ class _Native:
                 ident = _c_function(n) if lang in _C else n.child_by_field_name("name")
                 if ident and ident.type == "identifier":
                     key = _name(ident, lang)
+                    if lang == "go" and key in {"_", "init"}:
+                        # Neither a blank declaration nor a package initializer
+                        # introduces an ordinary package-level callable name.
+                        continue
                     table[key] = None if key in table else (file, n)
 
     def lookup(self, file, fn):

@@ -1,0 +1,27 @@
+{
+  "cases": 38,
+  "expected": {
+    "conforms": 13,
+    "deviation": 13,
+    "unknown": 12
+  },
+  "factBytes": 20987,
+  "failures": [],
+  "groups": {
+    "adapter-placement": 5,
+    "boundary": 8,
+    "dependencies": 5,
+    "layer-count": 5,
+    "manager": 5,
+    "resource-sites": 5,
+    "single-layer": 5
+  },
+  "inputsSha256": "341ffe803d49e33290a0aa8b9c8752f1a33154145caf3bfee1fabe81b826df0d",
+  "matched": {
+    "conforms": 13,
+    "deviation": 13,
+    "unknown": 12
+  },
+  "schema": 1,
+  "scorerSha256": "81114d3bde7bac7769c72f8187d74f8ad458e81a98a9b897e079e809c5ace4ef"
+}
