@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import math
 
+from . import declared_scope
 from .guard_values import UNDEFINED, expect
 from .predicates import parts
 from .structure import enclosing, position
@@ -64,7 +65,7 @@ def _one(node):
 
 def _key(node):
     expect(node and node.type == "identifier" and node.end_byte - node.start_byte <= 128
-           and b"\\" not in node.text, "unsupported local name")
+           and node.text != b"undefined" and b"\\" not in node.text, "unsupported local name")
     return node.text
 
 
@@ -100,6 +101,9 @@ class _Analysis:
         self.proof = {}
         self.states = 0
         self.inputs = {}
+        self.aliases = None
+        self.resolving = set()
+        self.expanded = {}
         self.literals = {}
         self.fixed = set()
         self.mark(point, "expression")
@@ -131,6 +135,27 @@ class _Analysis:
         expect(name == "symbol", "unsupported declaration type")
         return (_Other(name, key),)
 
+    def named(self, name, key, depth):
+        """Expand non-generic local aliases in a closed, unmerged type namespace."""
+        if self.aliases is None:
+            self.aliases = declared_scope.aliases(self.frames)
+        level, alias = self.aliases.get(name, (None, None))
+        expect(alias and level <= self.level and not alias.child_by_field_name("type_parameters"), "unresolved or generic type")
+        expect(alias not in self.resolving and len(self.resolving) < 16, "cyclic or deep alias chain")
+        # Include depth in memo keys so a short path cannot hide an overlong
+        # expansion of the same declaration through a second route.
+        token = alias, key, depth, len(self.resolving)
+        if token not in self.expanded:
+            self.mark(alias, "type alias")
+            self.resolving.add(alias)
+            previous, self.level = self.level, level
+            try:
+                self.expanded[token] = self.domain(alias.child_by_field_name("value"), key, depth + 1)
+            finally:
+                self.level = previous
+                self.resolving.remove(alias)
+        return self.expanded[token]
+
     def domain(self, node, key, depth=0):
         self.charge(depth)
         expect(node, "missing primitive declaration")
@@ -157,8 +182,10 @@ class _Analysis:
                     # Source initializers, by contrast, retain their actual sign.
                     return 0.0, -0.0
             return (value,)
-        expect(kind == "predefined_type" or kind == "type_identifier" and node.text == b"bigint",
-               "unsupported named type")
+        if kind == "type_identifier" and node.text != b"bigint":
+            expect(node.end_byte - node.start_byte <= 128, _BUDGET)
+            return self.named(node.text, key, depth)
+        expect(kind in {"predefined_type", "type_identifier"}, "unsupported named type")
         return self.group(node.text.decode(), key)
 
     def input(self, param, optional=False):
@@ -180,20 +207,13 @@ class _Analysis:
         expect(owner.descendant_count <= 2048 and owner.end_byte - owner.start_byte <= 32768
                and root.child_count <= 256, _BUDGET)
         expect(owner.type in _FUNCTIONS or owner == root, "unsupported expression owner")
+        self.root = root
         self.body = owner if owner == root else owner.child_by_field_name("body")
         expect(self.body, "missing source body")
+        self.frames = declared_scope.frames(root, owner)
+        self.level = len(self.frames) - 1
+        self.undefined_ok = None
         if owner != root:
-            parent = owner.parent
-            if owner.type == "arrow_function" and parent.type == "variable_declarator":
-                _key(parent.child_by_field_name("name"))
-                parent = parent.parent
-                expect(parent.type == "lexical_declaration" and _one(parent), "unsupported outer declaration")
-                parent = parent.parent
-            if parent.type == "export_statement":
-                parent = parent.parent
-            expect(parent == root and not owner.child_by_field_name("type_parameters")
-                   and not any(c.type in {"async", "*"} for c in owner.children),
-                   "expected a plain top-level function")
             params = owner.child_by_field_name("parameters")
             expect(params, "expected typed parameters")
             for param in _children(params):
@@ -202,10 +222,19 @@ class _Analysis:
         # No declaration may shadow a local in a different block. Check the
         # whole frame even when a var or hoisted declaration follows the point.
         names = set(self.inputs)
+        local_types = set()
         work = [self.body]
         while work:
             child = work.pop()
             kind = child.type
+            if kind == "type_alias_declaration":
+                if owner != root:
+                    name = child.child_by_field_name("name")
+                    expect(child.parent == self.body and name and len(local_types) < 64
+                           and name.text not in local_types and name.text not in (self.aliases or {}),
+                           "ambiguous local type declaration")
+                    local_types.add(name.text)
+                continue
             if kind == "variable_declarator":
                 binding = _key(child.child_by_field_name("name"))
                 expect(child.parent.type == "lexical_declaration" and binding not in names,
@@ -217,7 +246,6 @@ class _Analysis:
                           "catch_clause", "import_statement", "enum_declaration", "internal_module"}:
                 raise ValueError("unsupported lexical frame")
             work.extend(_children(child))
-        self.root = root
 
     def read(self, node):
         key = _key(node)
@@ -241,8 +269,11 @@ class _Analysis:
     def binary(self, op, a, b):
         if op in {"==", "!="}:
             expect(_nullish(a) or _nullish(b), "unsupported loose comparison")
-            expect("exotic" not in (_family(a), _family(b)), "unsupported exotic equality")
-            return (_nullish(a) and _nullish(b)) == (op == "==")
+            # Annex B.3.6 extends loose nullish equality to HTMLDDA.
+            # It does not extend the ?? operator.
+            left = _nullish(a) or _family(a) == "exotic"
+            right = _nullish(b) or _family(b) == "exotic"
+            return (left and right) == (op == "==")
         if op in {"===", "!=="}:
             if _family(a) != _family(b):
                 return op == "!=="
@@ -265,10 +296,9 @@ class _Analysis:
             # 'undefined' is a value binding, not a keyword in an expression.
             # Restrict the enclosing file when it might be shadowed.
             if self.owner != self.root:
-                expect(len(_children(self.root)) == 1
-                       and (not self.owner.child_by_field_name("name")
-                            or self.owner.child_by_field_name("name").text != b"undefined"),
-                       "unproven global undefined")
+                if self.undefined_ok is None:
+                    self.undefined_ok = declared_scope.ordinary_undefined(self.frames)
+                expect(self.undefined_ok, "unproven global undefined")
             value = UNDEFINED
         elif kind in _LITERALS:
             value = self.token(node)
@@ -332,6 +362,8 @@ class _Analysis:
             if _children(node):
                 self.expr(_one(node))
             raise _Stop
+        elif kind == "type_alias_declaration":
+            return
         elif kind == "ambient_declaration":
             declaration = _one(node)
             expect(self.owner == self.root and declaration.type == "lexical_declaration"
@@ -349,7 +381,16 @@ class _Analysis:
                 name = _key(item.child_by_field_name("name"))
                 init = item.child_by_field_name("value")
                 expect(init or mutable, "missing initializer")
-                self.env[name] = self.expr(init) if init else UNDEFINED
+                if init:
+                    self.env[name] = self.expr(init)
+                elif any(t.type == "!" for t in item.children):
+                    # A definite assignment assertion is erased. It never
+                    # manufactures an instance of the annotated type at runtime.
+                    self.env[name] = UNDEFINED
+                else:
+                    # Do not accept a read before definite assignment under
+                    # strict checking. A later store may establish the value.
+                    self.env[name] = _MISSING
                 if not mutable:
                     self.fixed.add(name)
         elif kind == "expression_statement":
