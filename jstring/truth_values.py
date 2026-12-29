@@ -22,6 +22,14 @@ _NULLS = (None, UNDEFINED)
 _DECIMAL = re.compile(r"[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]{1,3})?")
 _BINARY64 = (sys.float_info.radix, sys.float_info.mant_dig, sys.float_info.max_exp) == (2, 53, 1024)
 
+# Standard ordinary Object.prototype, including Annex B accessors. Access to
+# these members may observe inherited data. We do not model such a lookup.
+_INHERITED = frozenset({
+    "constructor", "hasOwnProperty", "isPrototypeOf", "propertyIsEnumerable", "toLocaleString",
+    "toString", "valueOf", "__proto__", "__defineGetter__", "__defineSetter__",
+    "__lookupGetter__", "__lookupSetter__",
+})
+
 
 class Abrupt(Exception):
     """No normal result for the current valuation."""
@@ -49,6 +57,7 @@ class Object:
     kind: str
     populated: bool = True
     contents: tuple = ()
+    origin: object = None
 
 
 def _big(n):
@@ -147,9 +156,9 @@ def unary(op, x, lang):
 
 
 def _equality(op, a, b):
-    # Both object operands originate from distinct literal creation sites.
     if isinstance(a, Object) and isinstance(b, Object):
-        same = False
+        expect(a.origin is not None and b.origin is not None, "unproven object identity")
+        same = a.origin == b.origin
     elif typeof(a) == typeof(b):
         same = a == b
     elif op in {"===", "!=="}:
@@ -215,6 +224,23 @@ def _javascript(op, a, b):
 
 
 def _python(op, a, b):
+    if op in {"in", "not in"}:
+        if type(a) is type(b) and type(a) in {bytes, str}:
+            present = a in b
+        else:
+            expect(isinstance(b, Object) and b.kind in {"list", "tuple", "dictionary", "set"},
+                   "unsupported membership test")
+            if b.kind in {"dictionary", "set"}:
+                expect(type(a) in {bytes, str, bool, float, int, type(None)}, "unproven hashability")
+            elements = (k for k, _ in b.contents) if b.kind == "dictionary" else iter(b.contents)
+            present = False
+            for x in elements:
+                expect(not isinstance(x, (Object, Abstract)) and not isinstance(a, Object),
+                       "unproven membership equality")
+                if x == a:
+                    present = True
+                    break
+        return present == (op == "in")
     if op in {"==", "!="} and (isinstance(a, Object) or isinstance(b, Object)):
         if not (isinstance(a, Object) and isinstance(b, Object)) or a.kind != b.kind or a.kind == "function":
             return op == "!="
@@ -246,5 +272,27 @@ def _python(op, a, b):
 
 
 def combine(op, a, b, lang):
+    if lang == "python" and op in {"in", "not in"} and isinstance(b, Object):
+        if b.kind in {"list", "tuple"} and not b.contents:
+            return op == "not in"
     expect(not isinstance(a, Abstract) and not isinstance(b, Abstract), "unproven operand type")
     return _python(op, a, b) if lang == "python" else _javascript(op, a, b)
+
+
+def own_property(base, key):
+    """Return existence and value separately. An own value may itself be undefined."""
+    expect(isinstance(base, Object) and base.kind in {"array", "object"},
+           "unproven object receiver")
+    if base.kind == "object":
+        for k, v in reversed(base.contents):
+            if k == key:
+                return True, v
+        expect(key not in _INHERITED, "inherited property not modeled")
+    elif key == "length":
+        return True, float(len(base.contents))
+    else:
+        expect(len(key) <= 9 and key.isascii() and key.isdecimal() and str(int(key)) == key,
+               "unproven sequence property")
+        if int(key) < len(base.contents):
+            return True, base.contents[int(key)]
+    return False, UNDEFINED

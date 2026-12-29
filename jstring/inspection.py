@@ -23,10 +23,10 @@ STANDARD = (*DEFAULT_FACTS, "interproc", "parameters", "aliases", "ir", "reachin
 SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "conversions",
                "identities", "slice", "shifts", "quotients", "loops", "callers", "guards", "binding", "arity",
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
-               "use_paths", "truth", "shift_operands", "text_units")
+               "use_paths", "truth", "shift_operands", "text_units", "extensions")
 _LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic",
                   "representation", "iterations", "uses", "arguments", "promotions", "use_paths", "truth",
-                  "shift_operands", "text_units"}
+                  "shift_operands", "text_units", "extensions"}
 _OPERATORS = {"shifts": frozenset({"<<", ">>", ">>>"}), "quotients": frozenset({"/", "//", "%"}),
               "shift_operands": frozenset({"<<", ">>", ">>>", "<<=", ">>="})}
 FACTS = (*STANDARD, *SPECIALIZED)
@@ -363,6 +363,9 @@ class Inspector:
             return self._special[token]
         if key == "conversions":
             from .conversions import describe
+        elif key == "extensions":
+            from .extensions import project
+            return project(node, self._local_query("conversions", file, node, unit))
         elif key == "shifts":
             from .shifts import describe
         elif key == "shift_operands":

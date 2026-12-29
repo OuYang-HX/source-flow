@@ -68,6 +68,9 @@ def _fact_summary(side: dict) -> dict:
             info["proofSteps"] = len(fact.get("evidence", ()))
         if name == "conversions" and "preservation" in fact:
             info["preservation"] = fact["preservation"]
+        if name == "extensions" and fact["complete"]:
+            for field in ("fromBits", "toBits", "sourceSigned", "targetSigned", "extension", "preservation"):
+                info[field] = fact[field]
         if name == "text_units" and fact["complete"]:
             info.update(operation=fact["operation"], unit=fact["unit"], basis=fact["basis"])
         if name in {"shifts", "shift_operands", "quotients"}:

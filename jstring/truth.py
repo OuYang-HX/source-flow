@@ -1,6 +1,6 @@
 """Local expression truth, independent of reachability or function returns.
 
-Names are free, stable ordinary values within this expression. Split a name
+Free names denote stable ordinary values within this expression. Split a name
 on first demand into truthy, non-null falsy and nullish, and reuse that tag.
 These classes support control decisions, never numeric or string coercion.
 Only a proved abrupt completion can remove a path from the normal join.
@@ -13,7 +13,8 @@ from .guard_values import DYNAMIC, UNDEFINED, expect
 from .predicates import parts
 from .scalar import _JS, _NUMBER
 from .structure import FUNCTIONS, position
-from .truth_values import OPEN, Abrupt, Abstract, Big, Object, combine, literal, truth, unary
+from .truth_scope import Lexical
+from .truth_values import OPEN, Abrupt, Abstract, Big, Object, combine, literal, own_property, truth, unary
 
 _MAX_STEPS = 2048
 _MAX_STATES = 128
@@ -41,6 +42,7 @@ class _Truth:
         self.env = {}
         self.literals = {}
         self.bound = {}
+        self.scope = Lexical(unit)
 
     def note(self, node, role):
         if (node, role) not in self.proof:
@@ -80,7 +82,7 @@ class _Truth:
             if node.type == "set":
                 _hashable(result)
             values.append((key, result) if node.type in {"object", "dictionary"} else result)
-        return Object(node.type, bool(elements), tuple(values))
+        return Object(node.type, bool(elements), tuple(values), node)
 
     def property_name(self, token):
         expect(token and token.type == "property_identifier" and token.end_byte - token.start_byte <= 256
@@ -107,17 +109,16 @@ class _Truth:
             raise Abrupt
         if not py:
             key = self.property_key(key)
-        if isinstance(base, Object) and base.kind in {"object", "dictionary"}:
-            if py:
-                expect(type(key) in {str, bytes, int, bool, type(None)}
-                       and all(type(k) in {str, bytes, int, bool, type(None)} for k, _ in base.contents),
-                       "unsupported dictionary key identity")
+            if isinstance(base, Object):
+                return own_property(base, key)[1]
+        if isinstance(base, Object) and base.kind == "dictionary":
+            expect(type(key) in {str, bytes, int, bool, type(None)}
+                   and all(type(k) in {str, bytes, int, bool, type(None)} for k, _ in base.contents),
+                   "unsupported dictionary key identity")
             for k, value in reversed(base.contents):
                 if k == key:
                     return value
-            if py:
-                raise Abrupt
-            raise ValueError("inherited property not modeled")
+            raise Abrupt
         if isinstance(base, Object) and base.kind in {"array", "list", "tuple"}:
             sequence = base.contents
         elif type(base) in {bytes, str}:
@@ -181,7 +182,7 @@ class _Truth:
                     expect(p.is_extra or p.type in {"identifier", "list_splat_pattern",
                            "dictionary_splat_pattern", "keyword_separator", "positional_separator"},
                            "unsupported default evaluation")
-        return Object("function")
+        return Object("function", origin=node)
 
     def conditional(self):
         if not self.assumptions:
@@ -197,17 +198,50 @@ class _Truth:
                 self.bound[node] = None
         return self.bound[node]
 
-    def name(self, node):
-        expect(node.end_byte - node.start_byte <= 256 and b"\\" not in node.text, "unproven name")
-        parameter = self.parameter(node)
-        if parameter is not None:
-            self.note(parameter, "unchanged parameter")
+    def name(self, node, depth):
+        plan = self.scope.lookup(node)
+        for write in reversed(plan.writes):
+            if not all(truth(self.evaluate(test, depth), self.lang) == positive
+                       for test, positive in write.guards):
+                continue
+            self.note(write.target, write.action)
+            if write.action == "delete":
+                raise Abrupt
+            if write.action == "undefined":
+                return UNDEFINED
+            x = self.evaluate(write.value, depth)
+            if isinstance(x, Object) and not plan.fresh:
+                changes = self.scope.object_writes(node, plan, write.value)
+                fields = dict(x.contents)
+                for field, member, value, conditions in changes:
+                    if all(truth(self.evaluate(condition, depth), self.lang) == positive
+                           for condition, positive in conditions):
+                        if value is None:
+                            self.note(member, "deleted field")
+                            fields.pop(field, None)
+                        else:
+                            self.note(member, "updated field")
+                            fields[field] = self.evaluate(value, depth)
+                return Object("object", bool(fields), tuple(fields.items()), x.origin)
+            return x
+        if plan.entry == "missing":
+            self.note(plan.declaration, "binding unavailable")
+            raise Abrupt
+        if plan.entry == "undefined":
+            self.note(plan.declaration, "hoisted binding")
+            return UNDEFINED
+        if plan.entry == "rest":
+            self.note(plan.declaration, "rest array")
+            return Object("rest", origin=plan.declaration)
+        if plan.entry == "parameter":
+            self.note(plan.declaration, "entry parameter")
+            key = plan.declaration
         else:
             self.note(node, "open name")
             self.conditional()
-        key = node.text.decode()
-        if self.lang == "python":
-            key = normalize("NFKC", key)
+            key = node.text.decode()
+            if self.lang == "python":
+                key = normalize("NFKC", key)
         if key not in self.env:
             raise _Split(key)
         return self.env[key]
@@ -235,7 +269,7 @@ class _Truth:
                 self.literals[node] = literal(node, self.lang)
             return self.literals[node]
         if kind == "identifier" or self.lang in _JS and kind == "undefined":
-            return self.name(node)
+            return self.name(node, depth)
         if kind in {"parenthesized_expression", "non_null_expression"}:
             children = [n for n in node.named_children if not n.is_extra]
             expect(len(children) == 1, "ambiguous expression")
@@ -283,7 +317,12 @@ class _Truth:
                 return self.evaluate(right, depth)
             self.note(right, "short-circuited on a path")
             return a
-        return combine(op, a, self.evaluate(right, depth), self.lang)
+        b = self.evaluate(right, depth)
+        if op == "in" and self.lang in _JS:
+            if b is None or b is UNDEFINED:
+                raise Abrupt
+            return own_property(b, self.property_key(a))[0]
+        return combine(op, a, b, self.lang)
 
     def solve(self, node):
         self.note(node, "selected expression")
