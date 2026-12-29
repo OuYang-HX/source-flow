@@ -112,6 +112,7 @@ def main(argv=None) -> int:
     )
     inspect = commands.add_parser("inspect", help="inspect syntax, flow, values, parameters and aliases")
     inspect.add_argument("--unit", action="store_true", help="inspect the enclosing function at a position")
+    inspect.add_argument("--contract", metavar="JSON", help="explicit project requirement for one exact fact")
     inspect.add_argument("--text-unit", choices=("unicode-scalars", "utf8-bytes", "utf16-units"),
                          help="compare a selected length expression with this explicit counting unit")
     for item in (at, inspect):
@@ -165,6 +166,11 @@ def main(argv=None) -> int:
         if (args.command == "inspect" and args.text_unit
                 and (facts != ("text_units",) or args.start is None)):
             raise ValueError("--text-unit requires --start, --end and --facts text_units")
+        if args.command == "inspect" and args.contract is not None:
+            if args.text_unit or args.start is None or len(facts) != 1:
+                raise ValueError("--contract requires --start, --end and one fact without --text-unit")
+            from .contracts import parse
+            requirement = parse(args.contract)
         sources = {os.path.abspath(name): Path(name).read_bytes() for name in args.files}
         overrides = {}
         if args.lang:
@@ -184,7 +190,9 @@ def main(argv=None) -> int:
                                else f"@{index}/{p.name}")
         if args.command == "inspect":
             path = os.path.abspath(args.file)
-            if args.text_unit:
+            if args.contract is not None:
+                result = inspector.assess(path, args.start, args.end, fact=facts[0], contract=requirement)
+            elif args.text_unit:
                 result = inspector.measure_text(path, args.start, args.end, required_unit=args.text_unit)
             elif args.start is not None:
                 result = inspector.at(path, args.start, args.end, facts=facts)

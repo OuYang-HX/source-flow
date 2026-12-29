@@ -1,0 +1,76 @@
+{
+  "design": "cac93f890d18af144174b2f064f76d2e7fd88299cf6817e9e170eb197c5e34c6",
+  "suites": {
+    "api_contracts": {
+      "protocol": "967e340788930e3133b078cbba76dd5b4bdf7f3abe4c3dc15fc6cec3ecec509b",
+      "sha256": "b68b0af30b7fc5a97ea73ad29ca0236edbc5aa31eded26460cac783901e59267",
+      "sites": 50
+    },
+    "array_ownership": {
+      "protocol": "87d1abf2b716355f83eaf8ed1003473eecf4532d1fe7d536b20cc813d250dd71",
+      "sha256": "db653697c4362ed8fd917bfe46e548b2ce193a70fd94395c93b8c52f0a70c9c2",
+      "sites": 59
+    },
+    "boxing": {
+      "protocol": "7434bc4c6e00f014bee9ba426725c7f66eea828d51f5c7abdac6ed491a92aa2c",
+      "sha256": "d8e27a409c702a1a182b55830490148448270392a333d892f4019129c9bd8705",
+      "sites": 126
+    },
+    "comparison_methods": {
+      "inputs": "5f8ae2f5550db15a012aa4d1f36728f5b7d51460d0d25bc148d0f371c4d057b8",
+      "labels": "291581ef448b66b0199a5fd30fe4c6f464d545963c60d1dad474eca271505d5f",
+      "protocol": "25bd02b969b8badc47308b723e1f4f592bc36d2f95035467f975248cae3e73e8",
+      "sites": 90
+    },
+    "data_models": {
+      "protocol": "29c1f18ababb1c8465d2845ea6ff9e28f9559f2166a8b02fd30ed0cf3d776bd9",
+      "sha256": "2116f6abf003c78626094a7c1bcdac62fb5ede47dfa4aca4202e84eb33169d8a",
+      "sites": 130
+    },
+    "declared_truth": {
+      "inputs": "4d9a3c315e667d7bb311ea4a6c517f2f914ea88a5ced956958ac7f52aaf47421",
+      "labels": "135135deb52271cbdaced7b2a5794ddd2dcd470a43a63bfde8230c94a8adaddf",
+      "protocol": "c551b0071109b29efbd50e272dbc27cead47a8f86c4bf08557ce97f3401790f0",
+      "sites": 241
+    },
+    "discarded": {
+      "inputs": "8e3255a5fa07bb326b1c2d709a663c4c99e1f166ce35d578bbe255225bba9258",
+      "labels": "a0a084ea0362701d1872ea60851263bbb0480a2a1a5f13d6f7d412f008636430",
+      "protocol": "8faad47d664dd49a5a1f34fb9f01a7a66324fe16fe37b0a7db911518eb50da97",
+      "sites": 495
+    },
+    "invocations": {
+      "protocol": "f1685b33972584b7e315ea4e908369a2c444d6cd0dab2c80eebd3747ab312f80",
+      "sha256": "0c70a0f33c4a80a6f51335a7a1dcf70a61ef80da19ea403b15908b998d0a9231",
+      "sites": 76
+    },
+    "number_formats": {
+      "protocol": "110cd185346bbfcd710fbc8138baf7d791502416e7ad8bd89dbe850ea1feae40",
+      "sha256": "8a136099ef813ffbf0135ce61fc2ad958c80a90343896115f1e09399f8915bb8",
+      "sites": 145
+    },
+    "path_counts": {
+      "protocol": "6551120919cca121832e4d69e053b04d38a2f56ff1c27340317cc45bd8289839",
+      "sha256": "993e04066e4465abab4280115596c76eb58587421f3656d288a37f3173531afe",
+      "sites": 172
+    },
+    "record_comparison": {
+      "inputs": "e2c1c06fdb8a3f18c7b7dbf111357419efd5ad70db70762d1b8662c407bb9c79",
+      "labels": "4b9a1577fa3945e113a0a1906bb8b97beaf758dcf925895b93bbd22d9cbde048",
+      "protocol": "e078b9fdcf5a9c52cafb61dcf9d0a6dd0df39367ffb7780ac9bf0d524b3b68f3",
+      "sites": 342
+    },
+    "serial_fields": {
+      "inputs": "d44f1252a4c26cd08e0f37ac5d1e1eb1ba5be512dac40d5f56cf9921934761e8",
+      "labels": "ecc767e5de131bbe71cb6e5493d18cd1dccee7d63e6de0d9d40fe521e2e0a70e",
+      "protocol": "a36b42087456337fda4d517846fa854e16cc86f91d266089639d453e85d04236",
+      "sites": 174
+    },
+    "sql_indexes": {
+      "inputs": "4f77a0b461242c29857367ceb31e984e3e7690ce5dc0a967da8bce6c5e92e967",
+      "labels": "0701bf45608a356cf9ce80d49d80efe8f28ab86c424609dd000665eb0bf380d4",
+      "protocol": "223e7daac0115f21607b9851bd59dfccc75f8fe1bde5df25ae04e811c83ea5df",
+      "sites": 130
+    }
+  }
+}

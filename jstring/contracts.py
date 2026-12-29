@@ -1,0 +1,193 @@
+"""Bind explicit project assumptions to exact nodes of the current snapshot.
+
+Requirements are data. They never name a file to open, supply a predicate to
+execute or change an Inspector's ordinary, cached source facts.
+"""
+from __future__ import annotations
+
+import json
+import os
+
+from .structure import enclosing, position
+
+_LIMIT = 65536
+_SAFE = 2 ** 53 - 1
+
+
+def _require(test, reason="invalid contract"):
+    if not test:
+        raise ValueError(reason)
+
+
+def _pairs(items):
+    result = dict(items)
+    _require(len(result) == len(items), "duplicate contract key")
+    return result
+
+
+def _invalid_number(token):
+    raise ValueError("expected finite integers in contract")
+
+
+def parse(text: str) -> dict:
+    """CLI-only decoding. Resolve paths in precisely the same way as --with-source."""
+    _require(type(text) is str and len(text) <= _LIMIT and len(text.encode()) <= _LIMIT,
+             "contract exceeds 64 KiB")
+    try:
+        data = json.loads(text, object_pairs_hook=_pairs, parse_constant=_invalid_number,
+                          parse_float=_invalid_number)
+    except (json.JSONDecodeError, RecursionError):
+        raise ValueError("invalid contract JSON") from None
+    _require(type(data) is dict, "expected a JSON contract object")
+    for name in ("blocked", "rows"):
+        if type(data.get(name)) is list:
+            for entry in data[name]:
+                if type(entry) is dict and type(entry.get("file")) is str:
+                    _file(entry["file"])
+                    entry["file"] = os.path.abspath(entry["file"])
+    return data
+
+
+def _shape(obj, *keys):
+    _require(type(obj) is dict and len(obj) == len(keys) and obj.keys() == set(keys),
+             "expected contract fields " + ", ".join(keys))
+
+
+def _file(file):
+    _require(type(file) is str and 0 < len(file) <= 1024 and "\0" not in file,
+             "invalid declaration file")
+    return file
+
+
+def _int(value, low=0, high=_SAFE):
+    _require(type(value) is int and low <= value <= high, "integer outside contract bounds")
+    return value
+
+
+def _flag(value):
+    _require(type(value) is bool, "expected a boolean in contract")
+    return value
+
+
+def _array(value, limit):
+    _require(type(value) is list and len(value) <= limit, "invalid or excessive contract list")
+    return value
+
+
+def _maximum(obj):
+    _shape(obj, "maximum")
+    limit = obj["maximum"]
+    if type(limit) is str:
+        _require(0 < len(limit) <= 78 and limit.isascii() and limit.isdigit()
+                 and (len(limit) == 1 or limit[0] != "0"), "expected unsigned decimal maximum")
+        return int(limit)
+    return _int(limit, high=10 ** 78 - 1)
+
+
+def _span(ev, file, row):
+    start = _int(row["start"])
+    end = _int(row["end"], low=start + 1)
+    return ev.exact_node(file, start, end)
+
+
+def _api(ev, obj):
+    from .api_contracts import Declaration, Platform, Prohibition
+
+    def ref(row):
+        file = _file(row["file"])
+        return Declaration(file, _span(ev, file, row))
+
+    if "blocked" in obj:
+        _shape(obj, "blocked", "complete")
+        blocked = []
+        for row in _array(obj["blocked"], 64):
+            _shape(row, "file", "start", "end")
+            blocked.append(ref(row))
+        return Prohibition(tuple(blocked), _flag(obj["complete"]))
+    _shape(obj, "targets", "rows", "complete")
+    targets = tuple(_int(v) for v in _array(obj["targets"], 32))
+    rows = []
+    for row in _array(obj["rows"], 256):
+        _shape(row, "file", "start", "end", "version", "present")
+        rows.append((ref(row), _int(row["version"]), _flag(row["present"])))
+    return Platform(targets, tuple(rows), _flag(obj["complete"]))
+
+
+def _bind(ev, file, node, fact, obj):
+    _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "path_counts":
+        from .path_counts import PathContract, describe
+        return describe, PathContract(file, node, _maximum(obj))
+    if fact == "invocations":
+        return None, _maximum(obj)
+    if fact == "boxing":
+        from .boxing import BoxingContract, describe
+        _shape(obj, "performanceCritical", "maximum")
+        _require(obj["performanceCritical"] is True, "expected a performance-critical region")
+        return describe, BoxingContract(file, node, _int(obj["maximum"]))
+    if fact == "sql_indexes":
+        from .sql_indexes import IndexContract, describe
+        _shape(obj, "rows", "largeAt", "maxExplicit")
+        return describe, IndexContract(file, node, _int(obj["rows"]), _int(obj["largeAt"], 1),
+                                       _int(obj["maxExplicit"]))
+    if fact == "comparison_methods":
+        from .comparison_methods import ComparisonContract, describe
+        _shape(obj, "persistent")
+        return describe, ComparisonContract(file, node, _flag(obj["persistent"]))
+    if fact == "api_contracts":
+        from .api_contracts import describe
+        return describe, _api(ev, obj)
+    if fact == "number_formats":
+        from .number_formats import NumberFormatContract, describe
+        _shape(obj, "expected")
+        value = obj["expected"]
+        if type(value) is str:
+            _require(value in ("little", "big"), "expected a byte order or integer base")
+        else:
+            _int(value, 2, 36)
+        return describe, NumberFormatContract(file, node, value)
+    if fact == "array_ownership":
+        from .array_ownership import IndependentCopy, describe
+        _shape(obj, "source")
+        _shape(obj["source"], "start", "end")
+        return describe, IndependentCopy(file, node, _span(ev, file, obj["source"]))
+    if fact == "data_models":
+        from .data_models import DataModelContract, describe
+        _shape(obj, "models")
+        profiles = _array(obj["models"], 3)
+        _require(all(type(name) is str and name in ("ILP32", "LP64", "LLP64") for name in profiles),
+                 "unrecognized data model")
+        return describe, DataModelContract(file, node, tuple(profiles))
+    if fact == "record_comparison":
+        from .record_comparison import RecordContract, describe
+        _shape(obj, "record", "allComponents", "nonNull")
+        _shape(obj["record"], "start", "end")
+        return describe, RecordContract(file, node, _span(ev, file, obj["record"]),
+                                        _flag(obj["allComponents"]), _flag(obj["nonNull"]))
+    raise ValueError("this fact does not take a contract")
+
+
+def assess(view, file, start, end, fact, obj):
+    """Validate a closed shape before doing analysis, including for inexact spans."""
+    from .inspection import _detach
+    ev = view.evaluator
+    node = ev.exact_node(file, start, end)
+    describe, requirement = _bind(ev, file, node, fact, obj)
+    if node is None or describe is None:
+        result = view.at(file, start, end, facts=fact)
+        answer = result["facts"][fact]
+        if fact == "invocations" and answer["complete"]:
+            lo, hi = int(answer["minCount"]), int(answer["maxCount"])
+            answer["comparison"] = ("over-limit" if lo > requirement else "within-limit"
+                                    if hi <= requirement else "crosses-limit")
+        return result
+
+    lang = ev.language_of(file)
+    try:
+        unit = view._unit(enclosing(node), lang)
+        answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
+    except (ValueError, RecursionError) as ex:
+        reason = str(ex) if isinstance(ex, ValueError) else "nesting limit exceeded"
+        answer = dict(complete=False, reasons=[reason])
+    return dict(file=file, language=lang, scope=list(view._scopes.describe(node, lang).names),
+                facts={fact: _detach(answer)}, **position(node))

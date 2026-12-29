@@ -60,11 +60,15 @@ class _Site:
                         for row in data["contexts"]["contexts"]])
                 for key in ("value", "interproc", "state", "constraints", "relations", "conversions",
                             "shifts", "shift_operands", "quotients", "guards", "truth", "text_units",
-                            "sql_logic", "representation", "iterations"):
+                            "sql_logic", "representation", "iterations", "declared_truth", "boxing",
+                            "path_counts", "invocations", "api_contracts", "sql_indexes", "number_formats",
+                            "array_ownership", "data_models", "record_comparison"):
                     if key in data:
                         data[key] = {k: v for k, v in data[key].items()
                                      if k not in {"value", "interval", "input", "output", "count",
-                                                  "effectiveCount", "numbers", "counts", "verdict"}}
+                                                  "effectiveCount", "numbers", "counts", "verdict",
+                                                  "minCount", "maxCount", "returns", "fallthrough",
+                                                  "boxing", "unboxing", "expectedValue", "values"}}
             result = {"facts": data}
         return dict(result, language=self.language, line=self.line,
                     byteOffset={"start": start, "end": end}, scope=list(self.names),

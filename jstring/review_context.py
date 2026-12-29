@@ -97,8 +97,15 @@ def _fact_summary(side: dict) -> dict:
             info["positions"] = len(fact.get("arguments", ()))
         if name == "guards" and "domain" in fact:
             info.update(domain=fact["domain"], inputs=fact["inputs"], assumptions=fact["assumptions"])
-        if name == "truth" and "domain" in fact:
+        if name in {"truth", "declared_truth"} and "domain" in fact:
             info.update(domain=fact["domain"], assumptions=fact["assumptions"])
+        if name in {"api_contracts", "boxing", "comparison_methods", "discarded", "invocations",
+                    "path_counts", "serial_fields", "sql_indexes", "number_formats", "array_ownership",
+                    "data_models", "record_comparison"}:
+            for key in ("domain", "assumptions", "status", "question"):
+                if key in fact:
+                    info[key] = fact[key]
+            info["evidenceCount"] = len(fact.get("evidence", ()))
         if name == "sql_logic" and fact["complete"]:
             info.update(rows=fact["rowCount"], filterTruth=fact["filterTruth"])
         if name == "binding" and "status" in fact:

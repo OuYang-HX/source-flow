@@ -20,13 +20,16 @@ DEFAULT_FACTS = (*STRUCTURAL, "value")
 # incomplete requested fact intentionally retains the whole item for review.
 STANDARD = (*DEFAULT_FACTS, "interproc", "parameters", "aliases", "ir", "reaching",
             "dominance", "types", "state", "constraints", "reachability")
+_ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
+               "invocations", "path_counts", "serial_fields", "sql_indexes",
+               "number_formats", "array_ownership", "declared_truth", "data_models", "record_comparison")
 SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "conversions",
                "identities", "slice", "shifts", "quotients", "loops", "callers", "guards", "binding", "arity",
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
-               "use_paths", "truth", "shift_operands", "text_units", "extensions")
+               "use_paths", "truth", "shift_operands", "text_units", "extensions", *_ADDITIONAL)
 _LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic",
                   "representation", "iterations", "uses", "arguments", "promotions", "use_paths", "truth",
-                  "shift_operands", "text_units", "extensions"}
+                  "shift_operands", "text_units", "extensions", *_ADDITIONAL}
 _OPERATORS = {"shifts": frozenset({"<<", ">>", ">>>"}), "quotients": frozenset({"/", "//", "%"}),
               "shift_operands": frozenset({"<<", ">>", ">>>", "<<=", ">>="})}
 FACTS = (*STANDARD, *SPECIALIZED)
@@ -402,6 +405,32 @@ class Inspector:
             from .arguments import describe
         elif key == "promotions":
             from .promotions import describe
+        elif key == "api_contracts":
+            from .api_contracts import describe
+        elif key == "boxing":
+            from .boxing import describe
+        elif key == "comparison_methods":
+            from .comparison_methods import describe
+        elif key == "discarded":
+            from .discarded import describe
+        elif key == "invocations":
+            from .invocations import describe
+        elif key == "path_counts":
+            from .path_counts import describe
+        elif key == "serial_fields":
+            from .serial_fields import describe
+        elif key == "sql_indexes":
+            from .sql_indexes import describe
+        elif key == "number_formats":
+            from .number_formats import describe
+        elif key == "array_ownership":
+            from .array_ownership import describe
+        elif key == "declared_truth":
+            from .declared_truth import describe
+        elif key == "record_comparison":
+            from .record_comparison import describe
+        elif key == "data_models":
+            from .data_models import describe
         elif key == "arity":
             from .arity import describe
         else:
@@ -414,6 +443,19 @@ class Inspector:
         if len(self._special) > 128:
             self._special.popitem(last=False)
         return result
+
+    def _ensure_resolver(self):
+        if self._resolver is None:
+            from .typed_calls import TypedCalls
+            self._resolver = TypedCalls(self.evaluator, unit_for=self._unit)
+
+    def _ensure_flow(self):
+        if self._dataflow is None:
+            from .dataflow import DataFlow
+            self._ensure_resolver()
+            self._dataflow = DataFlow(self.evaluator, self._resolver, self._unit, calls=self._call_values)
+            self._call_values = self._dataflow.calls
+        return self._dataflow
 
     def _extended(self, key: str, file: str, node: Node, unit: _Unit) -> dict:
         if key == "ir":
@@ -445,9 +487,7 @@ class Inspector:
         if key == "dominance":
             from .control_plus import describe
             return describe(unit, node)
-        if self._resolver is None:
-            from .typed_calls import TypedCalls
-            self._resolver = TypedCalls(self.evaluator, unit_for=self._unit)
+        self._ensure_resolver()
         if key == "types":
             return self._resolver.types.describe(file, node)
         if key == "arity":
@@ -464,10 +504,7 @@ class Inspector:
                 self._dependencies = Dependencies(self.evaluator, self._resolver)
             return self._dependencies.describe(file, node)
         if key in {"state", "constraints", "reachability", "contexts"} or key in _LOCAL_QUERIES:
-            if self._dataflow is None:
-                from .dataflow import DataFlow
-                self._dataflow = DataFlow(self.evaluator, self._resolver, self._unit, calls=self._call_values)
-                self._call_values = self._dataflow.calls
+            self._ensure_flow()
             if key == "contexts":
                 if self._contexts is None:
                     from .contexts import Contexts
@@ -621,6 +658,11 @@ class Inspector:
 
     def at(self, file: str, start: int, end: int, *, facts=DEFAULT_FACTS) -> dict:
         return self.at_many(file, [(start, end)], facts=facts)[0]
+
+    def assess(self, file: str, start: int, end: int, *, fact: str, contract: dict) -> dict:
+        """Evaluate one explicit contract over exact byte ranges in this snapshot."""
+        from .contracts import assess
+        return assess(self, file, start, end, fact, contract)
 
     def measure_text(self, file: str, start: int, end: int, *, required_unit: str) -> dict:
         """Compare the native length at these exact bytes with a specified unit."""

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "policy": {
+    "path_counts": {
+      "maximum": 4
+    },
+    "boxing": {
+      "performanceCritical": true,
+      "maximum": 0
+    },
+    "invocations": "frozen per-site maximum, exclude ordinary and crossing",
+    "sql_indexes": "frozen per-table population and maximum, exclude small tables and no comparison",
+    "number_formats": "first frozen alternate only, both values defined, observed decimal and requested nondecimal for radix",
+    "array_ownership": "only shared vs confirmed full copy, separate return and store",
+    "api_contracts": "frozen issue per declaration",
+    "serial_fields": "frozen status",
+    "discarded": "frozen status",
+    "comparison_methods": "frozen persistent class designation",
+    "declared_truth": "no catalog projection",
+    "data_models": "three primary models as one question, exclude unsupported expressions",
+    "record_comparison": "missing and wrong pairing isolated, all-components controls shared and disclosed"
+  },
+  "eligibility": "At least one verified positive and one verified negative at different source positions for this question and syntax. Controls and inexact spans stay in the inventory."
+}
