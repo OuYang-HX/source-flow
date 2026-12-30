@@ -1,0 +1,308 @@
+{
+  "linux-a": {
+    "cases": [
+      {
+        "consistent": true,
+        "items": 32,
+        "join": {
+          "median_cpu_ns": 137652.5,
+          "median_wall_ns": 136690.5,
+          "peak_bytes": 15143
+        },
+        "memory": {
+          "median_cpu_ns": 137196.5,
+          "median_wall_ns": 135688.5,
+          "peak_bytes": 15143
+        },
+        "output": {
+          "bytes": 3753,
+          "pages": 1,
+          "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+        },
+        "spool": {
+          "median_cpu_ns": 141044.0,
+          "median_wall_ns": 141885.5,
+          "peak_bytes": 15023
+        }
+      },
+      {
+        "consistent": true,
+        "items": 512,
+        "join": {
+          "median_cpu_ns": 1614139.5,
+          "median_wall_ns": 1617355.5,
+          "peak_bytes": 197129
+        },
+        "memory": {
+          "median_cpu_ns": 1603640.0,
+          "median_wall_ns": 1606821.0,
+          "peak_bytes": 197129
+        },
+        "output": {
+          "bytes": 57994,
+          "pages": 1,
+          "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+        },
+        "spool": {
+          "median_cpu_ns": 1608825.0,
+          "median_wall_ns": 1613187.5,
+          "peak_bytes": 197009
+        }
+      },
+      {
+        "consistent": true,
+        "items": 2048,
+        "join": {
+          "median_cpu_ns": 6434485.0,
+          "median_wall_ns": 6451168.5,
+          "peak_bytes": 466267
+        },
+        "memory": {
+          "median_cpu_ns": 6404153.0,
+          "median_wall_ns": 6420676.5,
+          "peak_bytes": 353495
+        },
+        "output": {
+          "bytes": 231995,
+          "pages": 4,
+          "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+        },
+        "spool": {
+          "median_cpu_ns": 6483976.0,
+          "median_wall_ns": 6499684.5,
+          "peak_bytes": 401339
+        }
+      },
+      {
+        "consistent": true,
+        "items": 8192,
+        "join": {
+          "median_cpu_ns": 24333634.0,
+          "median_wall_ns": 24446504.5,
+          "peak_bytes": 1859628
+        },
+        "memory": {
+          "median_cpu_ns": 24395026.0,
+          "median_wall_ns": 24464408.0,
+          "peak_bytes": 1073939
+        },
+        "output": {
+          "bytes": 927862,
+          "pages": 15,
+          "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+        },
+        "spool": {
+          "median_cpu_ns": 25370684.5,
+          "median_wall_ns": 25450473.0,
+          "peak_bytes": 550404
+        }
+      }
+    ],
+    "python": "3.13.18",
+    "system": "linux"
+  },
+  "linux-b": {
+    "cases": [
+      {
+        "consistent": true,
+        "items": 32,
+        "join": {
+          "median_cpu_ns": 265970.0,
+          "median_wall_ns": 259772.0,
+          "peak_bytes": 15143
+        },
+        "memory": {
+          "median_cpu_ns": 263825.5,
+          "median_wall_ns": 258992.0,
+          "peak_bytes": 15143
+        },
+        "output": {
+          "bytes": 3753,
+          "pages": 1,
+          "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+        },
+        "spool": {
+          "median_cpu_ns": 263390.0,
+          "median_wall_ns": 257617.0,
+          "peak_bytes": 15023
+        }
+      },
+      {
+        "consistent": true,
+        "items": 512,
+        "join": {
+          "median_cpu_ns": 2694186.0,
+          "median_wall_ns": 2687751.0,
+          "peak_bytes": 197129
+        },
+        "memory": {
+          "median_cpu_ns": 2687701.0,
+          "median_wall_ns": 2681075.0,
+          "peak_bytes": 197129
+        },
+        "output": {
+          "bytes": 57994,
+          "pages": 1,
+          "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+        },
+        "spool": {
+          "median_cpu_ns": 2697916.0,
+          "median_wall_ns": 2689991.0,
+          "peak_bytes": 197009
+        }
+      },
+      {
+        "consistent": true,
+        "items": 2048,
+        "join": {
+          "median_cpu_ns": 10528240.0,
+          "median_wall_ns": 10521785.5,
+          "peak_bytes": 466267
+        },
+        "memory": {
+          "median_cpu_ns": 10535860.0,
+          "median_wall_ns": 10528385.5,
+          "peak_bytes": 353495
+        },
+        "output": {
+          "bytes": 231995,
+          "pages": 4,
+          "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+        },
+        "spool": {
+          "median_cpu_ns": 10572430.0,
+          "median_wall_ns": 10565705.5,
+          "peak_bytes": 401339
+        }
+      },
+      {
+        "consistent": true,
+        "items": 8192,
+        "join": {
+          "median_cpu_ns": 41114594.5,
+          "median_wall_ns": 41107788.5,
+          "peak_bytes": 1859628
+        },
+        "memory": {
+          "median_cpu_ns": 40882604.0,
+          "median_wall_ns": 40875661.5,
+          "peak_bytes": 1073939
+        },
+        "output": {
+          "bytes": 927862,
+          "pages": 15,
+          "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+        },
+        "spool": {
+          "median_cpu_ns": 43047430.5,
+          "median_wall_ns": 43053043.0,
+          "peak_bytes": 550404
+        }
+      }
+    ],
+    "python": "3.13.5",
+    "system": "linux"
+  },
+  "windows": {
+    "cases": [
+      {
+        "consistent": true,
+        "items": 32,
+        "join": {
+          "median_cpu_ns": 0.0,
+          "median_wall_ns": 189600.0,
+          "peak_bytes": 15143
+        },
+        "memory": {
+          "median_cpu_ns": 0.0,
+          "median_wall_ns": 185550.0,
+          "peak_bytes": 15143
+        },
+        "output": {
+          "bytes": 3753,
+          "pages": 1,
+          "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+        },
+        "spool": {
+          "median_cpu_ns": 0.0,
+          "median_wall_ns": 190100.0,
+          "peak_bytes": 15023
+        }
+      },
+      {
+        "consistent": true,
+        "items": 512,
+        "join": {
+          "median_cpu_ns": 0.0,
+          "median_wall_ns": 2179350.0,
+          "peak_bytes": 197129
+        },
+        "memory": {
+          "median_cpu_ns": 0.0,
+          "median_wall_ns": 2182900.0,
+          "peak_bytes": 197129
+        },
+        "output": {
+          "bytes": 57994,
+          "pages": 1,
+          "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+        },
+        "spool": {
+          "median_cpu_ns": 0.0,
+          "median_wall_ns": 2189250.0,
+          "peak_bytes": 197009
+        }
+      },
+      {
+        "consistent": true,
+        "items": 2048,
+        "join": {
+          "median_cpu_ns": 7812500.0,
+          "median_wall_ns": 8585300.0,
+          "peak_bytes": 466267
+        },
+        "memory": {
+          "median_cpu_ns": 15625000.0,
+          "median_wall_ns": 8618050.0,
+          "peak_bytes": 353495
+        },
+        "output": {
+          "bytes": 231995,
+          "pages": 4,
+          "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+        },
+        "spool": {
+          "median_cpu_ns": 7812500.0,
+          "median_wall_ns": 8680850.0,
+          "peak_bytes": 401339
+        }
+      },
+      {
+        "consistent": true,
+        "items": 8192,
+        "join": {
+          "median_cpu_ns": 31250000.0,
+          "median_wall_ns": 34557550.0,
+          "peak_bytes": 1859628
+        },
+        "memory": {
+          "median_cpu_ns": 31250000.0,
+          "median_wall_ns": 34249400.0,
+          "peak_bytes": 1073939
+        },
+        "output": {
+          "bytes": 927862,
+          "pages": 15,
+          "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+        },
+        "spool": {
+          "median_cpu_ns": 31250000.0,
+          "median_wall_ns": 37196600.0,
+          "peak_bytes": 550404
+        }
+      }
+    ],
+    "python": "3.13.5",
+    "system": "win32"
+  }
+}

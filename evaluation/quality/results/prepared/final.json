@@ -1,0 +1,248 @@
+{
+  "linux-a": {
+    "cases": [
+      {
+        "consistent": true,
+        "items": 32,
+        "join": {
+          "median_cpu_ns": 129823.0,
+          "median_wall_ns": 128190.5,
+          "peak_bytes": 15143
+        },
+        "output": {
+          "bytes": 3753,
+          "pages": 1,
+          "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+        },
+        "spool": {
+          "median_cpu_ns": 130448.5,
+          "median_wall_ns": 130925.5,
+          "peak_bytes": 15023
+        }
+      },
+      {
+        "consistent": true,
+        "items": 512,
+        "join": {
+          "median_cpu_ns": 1510176.0,
+          "median_wall_ns": 1514298.0,
+          "peak_bytes": 197129
+        },
+        "output": {
+          "bytes": 57994,
+          "pages": 1,
+          "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+        },
+        "spool": {
+          "median_cpu_ns": 1511944.0,
+          "median_wall_ns": 1517714.0,
+          "peak_bytes": 197009
+        }
+      },
+      {
+        "consistent": true,
+        "items": 2048,
+        "join": {
+          "median_cpu_ns": 5957672.0,
+          "median_wall_ns": 5974971.0,
+          "peak_bytes": 466267
+        },
+        "output": {
+          "bytes": 231995,
+          "pages": 4,
+          "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+        },
+        "spool": {
+          "median_cpu_ns": 6006002.0,
+          "median_wall_ns": 6022731.0,
+          "peak_bytes": 401339
+        }
+      },
+      {
+        "consistent": true,
+        "items": 8192,
+        "join": {
+          "median_cpu_ns": 25388229.5,
+          "median_wall_ns": 25473124.0,
+          "peak_bytes": 1859628
+        },
+        "output": {
+          "bytes": 927862,
+          "pages": 15,
+          "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+        },
+        "spool": {
+          "median_cpu_ns": 28083737.5,
+          "median_wall_ns": 28267125.5,
+          "peak_bytes": 550404
+        }
+      }
+    ],
+    "python": "3.13.18",
+    "system": "linux"
+  },
+  "linux-b": {
+    "cases": [
+      {
+        "consistent": true,
+        "items": 32,
+        "join": {
+          "median_cpu_ns": 265795.0,
+          "median_wall_ns": 259882.0,
+          "peak_bytes": 15143
+        },
+        "output": {
+          "bytes": 3753,
+          "pages": 1,
+          "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+        },
+        "spool": {
+          "median_cpu_ns": 263565.0,
+          "median_wall_ns": 257727.0,
+          "peak_bytes": 15023
+        }
+      },
+      {
+        "consistent": true,
+        "items": 512,
+        "join": {
+          "median_cpu_ns": 2754421.5,
+          "median_wall_ns": 2748331.0,
+          "peak_bytes": 197129
+        },
+        "output": {
+          "bytes": 57994,
+          "pages": 1,
+          "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+        },
+        "spool": {
+          "median_cpu_ns": 2705626.5,
+          "median_wall_ns": 2699296.0,
+          "peak_bytes": 197009
+        }
+      },
+      {
+        "consistent": true,
+        "items": 2048,
+        "join": {
+          "median_cpu_ns": 10446310.0,
+          "median_wall_ns": 10447071.0,
+          "peak_bytes": 466267
+        },
+        "output": {
+          "bytes": 231995,
+          "pages": 4,
+          "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+        },
+        "spool": {
+          "median_cpu_ns": 10502445.0,
+          "median_wall_ns": 10496586.5,
+          "peak_bytes": 401339
+        }
+      },
+      {
+        "consistent": true,
+        "items": 8192,
+        "join": {
+          "median_cpu_ns": 41725835.0,
+          "median_wall_ns": 41718877.0,
+          "peak_bytes": 1859628
+        },
+        "output": {
+          "bytes": 927862,
+          "pages": 15,
+          "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+        },
+        "spool": {
+          "median_cpu_ns": 43330691.0,
+          "median_wall_ns": 43330494.0,
+          "peak_bytes": 550404
+        }
+      }
+    ],
+    "python": "3.13.5",
+    "system": "linux"
+  },
+  "windows": {
+    "cases": [
+      {
+        "consistent": true,
+        "items": 32,
+        "join": {
+          "median_cpu_ns": 0.0,
+          "median_wall_ns": 185850.0,
+          "peak_bytes": 15143
+        },
+        "output": {
+          "bytes": 3753,
+          "pages": 1,
+          "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+        },
+        "spool": {
+          "median_cpu_ns": 0.0,
+          "median_wall_ns": 186650.0,
+          "peak_bytes": 15023
+        }
+      },
+      {
+        "consistent": true,
+        "items": 512,
+        "join": {
+          "median_cpu_ns": 0.0,
+          "median_wall_ns": 2211550.0,
+          "peak_bytes": 197129
+        },
+        "output": {
+          "bytes": 57994,
+          "pages": 1,
+          "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+        },
+        "spool": {
+          "median_cpu_ns": 0.0,
+          "median_wall_ns": 2210300.0,
+          "peak_bytes": 197009
+        }
+      },
+      {
+        "consistent": true,
+        "items": 2048,
+        "join": {
+          "median_cpu_ns": 15625000.0,
+          "median_wall_ns": 8585600.0,
+          "peak_bytes": 466267
+        },
+        "output": {
+          "bytes": 231995,
+          "pages": 4,
+          "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+        },
+        "spool": {
+          "median_cpu_ns": 0.0,
+          "median_wall_ns": 8679150.0,
+          "peak_bytes": 401339
+        }
+      },
+      {
+        "consistent": true,
+        "items": 8192,
+        "join": {
+          "median_cpu_ns": 39062500.0,
+          "median_wall_ns": 34536600.0,
+          "peak_bytes": 1859628
+        },
+        "output": {
+          "bytes": 927862,
+          "pages": 15,
+          "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+        },
+        "spool": {
+          "median_cpu_ns": 31250000.0,
+          "median_wall_ns": 36650650.0,
+          "peak_bytes": 550404
+        }
+      }
+    ],
+    "python": "3.13.5",
+    "system": "win32"
+  }
+}

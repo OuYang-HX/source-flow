@@ -1,0 +1,55 @@
+{
+  "capture": {
+    "engine": "3af1a27cd080c3a0c8d79b9cd3c3dfcc7d2511612c9258bf85fe9f37bb0ccefc",
+    "positions": "4b3305b678e4862c8bec1537621c6c611253eea645f64c2da532cf58cfbfe62f",
+    "replies": "6a5a2639b40a6f25c99a275274012d533af44bf1661a90c27ad883fe0be24c46",
+    "rules": "dfbb21ea839d928117438ec3cbf73ddf64b37744cac2589d10eb3cf93224213e",
+    "source": "6ff231ee3a208a0f5c80d4507e9f021016f04af6b747d1be2846035243406349",
+    "tree": "2f569db382f1c93b34dae24a7825aa00c8095d75"
+  },
+  "experiments": {
+    "evaluation/quality/lesson_cost.md": "c07dc06ab1406d5fa54d37fa6fdd627ab9d3465565c47e5498e1986d060e5dc6",
+    "evaluation/quality/lesson_plan.md": "81986ea86988913ad84a19f4c5de8d682df9f18408a5312d606b078d5fcfcb3c",
+    "evaluation/quality/lesson_runtime.py": "a6f9400fe236693de0af8d5d3c1f480b3db6e4a5ce6b4047a7d56737b8013479",
+    "evaluation/quality/lesson_scores.py": "215da07eb3385d332a68339843304f541a9646f69e1a95c348a209a99e6e56be",
+    "evaluation/quality/lesson_study.py": "9b411955d23a76130091640078d4f7a21d601c065d450633b26d10a9faff4e53",
+    "evaluation/quality/lesson_syntax.py": "ab3952aa5d8242c69349070a1b2b0fea5fc830f0a1d360a6b6371c7a7404f5c9",
+    "evaluation/quality/results/syntax_lessons/linux-a.json": "835900b042092a7ff0d70977730fd093f9af0ee928fd195acf0700b5e3e57fd8",
+    "evaluation/quality/results/syntax_lessons/linux-b.json": "c0f6e28bd6cf6b982209101dc69ad0984de8a6016b1d3ea6e8f6f5362679c664",
+    "evaluation/quality/results/syntax_lessons/positions.json.gz": "038913bafc0c83a65b3fa49638d3ae55f2717969fa0fc69ac8d7e082be267687",
+    "evaluation/quality/results/syntax_lessons/registration.json": "4bf00a22a2778f059ce76263b7d76561c1805fbad5b7d4a24705188f71c13585",
+    "evaluation/quality/results/syntax_lessons/replies.json.gz": "7de194a41703c51ae9f5d0e1ed286c5b908c6490374df3809b21e522bec2ed0e",
+    "evaluation/quality/results/syntax_lessons/scores.json.gz": "5bc00b528ae515c87d1984b62a4c013976a059e6959e914de27771860025e64b",
+    "evaluation/quality/results/syntax_lessons/summary.json": "5afa32de1b4dffb78f831786cab49347f5855cbcfc78d8f394b899d35eff6d2b",
+    "evaluation/quality/results/syntax_lessons/windows.json": "3011c26b942d6e6bebd741fa35b2aac881cbf4c9fe7fd309c79b1aba1b588e21",
+    "evaluation/quality/syntax_lessons.md": "656b3926a3ce67539833183d67cf9fb1f507176a37aad19abdb858547821bea8",
+    "evaluation/quality/syntax_lessons.py": "18c6581dc88e9f58f6745f75ab25a72cd9b7ac82a8bf0261bdea79670c1f5f61",
+    "tests/test_lesson_runtime.py": "1bc970ef960cfa926d642262f535f352b15ac7d4a51e832b76bc90ec241032fd",
+    "tests/test_lesson_scores.py": "dd17c4a217cec82ebe66783b945c0d13c117f771c427d694c19f2544088fb7c4",
+    "tests/test_lesson_syntax.py": "f6ef976fc9f77fba0e4a2aedcfcf727ef136b221587386017f93d57e79507fcd",
+    "tests/test_syntax_lessons.py": "cc99a68b9d3a4f15bdf05fc9f6f477edc72daabc0a7f93247c8b611121d4858b"
+  },
+  "hosts": 3,
+  "scores": {
+    "scores": "3df5ea633f98a9e83fecc838dc0dc1f0fe88f40a829f85b4b1ca434ea3fe5bdb",
+    "summary": "5afa32de1b4dffb78f831786cab49347f5855cbcfc78d8f394b899d35eff6d2b"
+  },
+  "times": {
+    "linux-a": {
+      "medianNs": 27769626.0,
+      "p95Ns": 33322909,
+      "samples": 64
+    },
+    "linux-b": {
+      "medianNs": 47460053.5,
+      "p95Ns": 49063643,
+      "samples": 64
+    },
+    "windows": {
+      "medianNs": 46585850.0,
+      "p95Ns": 52242400,
+      "samples": 64
+    }
+  },
+  "timingTree": "435365a3301a618ca5301627e97f4fe9f97c05df"
+}

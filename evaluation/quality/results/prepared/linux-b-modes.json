@@ -1,0 +1,1687 @@
+{
+  "budget": 65536,
+  "cases": [
+    {
+      "items": 32,
+      "pairs": [
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 268950,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 263902
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 279000,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 273142
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 281170,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 275782
+          }
+        ],
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 278530,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 273382
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 256950,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 251162
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 280631,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 275142
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 279870,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 276552
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 284970,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 280582
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 263870,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 258302
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 260621,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 255302
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 262460,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 256622
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 266350,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 259792
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 262930,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 257412
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 265590,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 259752
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 263971,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 260022
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 265390,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 260192
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 299120,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 292792
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 263020,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 259142
+          }
+        ],
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 265141,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 259142
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 263680,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 257962
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 263850,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 257822
+          }
+        ],
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 289250,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 284493
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 265491,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 258492
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 257821,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 252902
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 258770,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 253122
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 268240,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 264092
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 260230,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 255422
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 256780,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 253602
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 258810,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 254602
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 262510,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 257512
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 262640,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 256702
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 264781,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 257222
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 258091,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 253452
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 266330,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 262292
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 277460,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 272972
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 261170,
+            "output": {
+              "bytes": 3753,
+              "pages": 1,
+              "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+            },
+            "wall_ns": 256902
+          }
+        ]
+      ],
+      "peaks": [
+        {
+          "arm": "join",
+          "output": {
+            "bytes": 3753,
+            "pages": 1,
+            "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+          },
+          "peak_bytes": 15143
+        },
+        {
+          "arm": "memory",
+          "output": {
+            "bytes": 3753,
+            "pages": 1,
+            "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+          },
+          "peak_bytes": 15143
+        },
+        {
+          "arm": "spool",
+          "output": {
+            "bytes": 3753,
+            "pages": 1,
+            "sha256": "19b29291da138cb5b8fb4aa70ae06cccb308eb66410ac283f48f7524b76a956f"
+          },
+          "peak_bytes": 15023
+        }
+      ]
+    },
+    {
+      "items": 512,
+      "pairs": [
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 2729001,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2722711
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 2652991,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2649060
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 2662321,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2657330
+          }
+        ],
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 2685561,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2679431
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 2699741,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2693611
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 2683291,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2677120
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 2679181,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2672860
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 2706301,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2701131
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 2747151,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2759251
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 2695482,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2691840
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 2690102,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2683381
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 2715581,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2708881
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 2692111,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2686371
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 2702811,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2696071
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 2698511,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2692160
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 2696091,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2686270
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 2685311,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2678330
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 2635381,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2629681
+          }
+        ],
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 2632371,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2626319
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 2808221,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2820572
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 2711601,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2706021
+          }
+        ],
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 2726631,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2718321
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 2687832,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2682330
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 2620292,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2616239
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 2621261,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2615300
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 2848752,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2842312
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 2806351,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2800711
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 2708341,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2700210
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 2750511,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2742921
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 2641831,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2637760
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 2657001,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2651940
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 2648742,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2643580
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 2821551,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2814612
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 2734671,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2726541
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 2690091,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2683820
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 2609861,
+            "output": {
+              "bytes": 57994,
+              "pages": 1,
+              "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+            },
+            "wall_ns": 2605640
+          }
+        ]
+      ],
+      "peaks": [
+        {
+          "arm": "join",
+          "output": {
+            "bytes": 57994,
+            "pages": 1,
+            "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+          },
+          "peak_bytes": 197129
+        },
+        {
+          "arm": "memory",
+          "output": {
+            "bytes": 57994,
+            "pages": 1,
+            "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+          },
+          "peak_bytes": 197129
+        },
+        {
+          "arm": "spool",
+          "output": {
+            "bytes": 57994,
+            "pages": 1,
+            "sha256": "af5ea659ea123f3cf2cd953225b11fd8bf84115a9dfa081bb1cab8fb178a3957"
+          },
+          "peak_bytes": 197009
+        }
+      ]
+    },
+    {
+      "items": 2048,
+      "pairs": [
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 10385334,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10379350
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 10777775,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10770742
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 10523045,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10516480
+          }
+        ],
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 10455855,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10450420
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 10681075,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10674171
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 10586265,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10588261
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 10576375,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10570081
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 10906835,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10900673
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 10550985,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10542150
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 10583594,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10590111
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 10647945,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10642331
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 10398975,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10392839
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 10640135,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10633591
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 10924765,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10917993
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 10430245,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10424190
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 10490325,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10484039
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 10299045,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10291589
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 10527825,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10521490
+          }
+        ],
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 10528655,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10522081
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 10510985,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10503960
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 10483375,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10478950
+          }
+        ],
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 10574795,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10566761
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 10764516,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10757772
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 10427175,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10417989
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 10869445,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10862323
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 10507195,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10500800
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 10570165,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10563721
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 10541425,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10535410
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 10580485,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10573120
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 10606075,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10598271
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 10574695,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10567690
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 10472355,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10464730
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 10530295,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10521361
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 10391045,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10411219
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 10317835,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10312109
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 10537455,
+            "output": {
+              "bytes": 231995,
+              "pages": 4,
+              "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+            },
+            "wall_ns": 10542680
+          }
+        ]
+      ],
+      "peaks": [
+        {
+          "arm": "join",
+          "output": {
+            "bytes": 231995,
+            "pages": 4,
+            "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+          },
+          "peak_bytes": 466267
+        },
+        {
+          "arm": "memory",
+          "output": {
+            "bytes": 231995,
+            "pages": 4,
+            "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+          },
+          "peak_bytes": 353495
+        },
+        {
+          "arm": "spool",
+          "output": {
+            "bytes": 231995,
+            "pages": 4,
+            "sha256": "95c64f66ae79bc0cf5db4eec6bc9e2f8a3f8fb6c217d6852ea17e084290c6b6c"
+          },
+          "peak_bytes": 401339
+        }
+      ]
+    },
+    {
+      "items": 8192,
+      "pairs": [
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 41405279,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41399315
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 41021149,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41014352
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 43231761,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 43226289
+          }
+        ],
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 41930750,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41932590
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 43334381,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 43350920
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 41718300,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41710848
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 41539030,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41549006
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 43115310,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 43137808
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 44347291,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 44341948
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 40589500,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 40601449
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 43002980,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 43010208
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 41005939,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41010402
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 42878131,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 42885597
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 40935019,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 40929641
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 41132879,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41125653
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 42976551,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 42982238
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 40593529,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 40598599
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 40852699,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 40844211
+          }
+        ],
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 41516290,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41509506
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 40677770,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 40670310
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 42827800,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 42820916
+          }
+        ],
+        [
+          {
+            "arm": "join",
+            "cpu_ns": 41121550,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41113854
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 43091881,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 43095878
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 41510710,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41504276
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 40744059,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 40736971
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 41107639,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41101723
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 43356951,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 43358550
+          }
+        ],
+        [
+          {
+            "arm": "memory",
+            "cpu_ns": 41063090,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41055663
+          },
+          {
+            "arm": "spool",
+            "cpu_ns": 42689560,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 42684515
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 41042050,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41036133
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 42671381,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 42675345
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 41100099,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41092313
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 40448839,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 40442448
+          }
+        ],
+        [
+          {
+            "arm": "spool",
+            "cpu_ns": 43360310,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 43353410
+          },
+          {
+            "arm": "memory",
+            "cpu_ns": 40667919,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 40671120
+          },
+          {
+            "arm": "join",
+            "cpu_ns": 41521869,
+            "output": {
+              "bytes": 927862,
+              "pages": 15,
+              "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+            },
+            "wall_ns": 41516156
+          }
+        ]
+      ],
+      "peaks": [
+        {
+          "arm": "join",
+          "output": {
+            "bytes": 927862,
+            "pages": 15,
+            "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+          },
+          "peak_bytes": 1859628
+        },
+        {
+          "arm": "memory",
+          "output": {
+            "bytes": 927862,
+            "pages": 15,
+            "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+          },
+          "peak_bytes": 1073939
+        },
+        {
+          "arm": "spool",
+          "output": {
+            "bytes": 927862,
+            "pages": 15,
+            "sha256": "d732e4daefd519b493a77c77d7d70fba1aa516bf9cf880d3e8279775b7eabced"
+          },
+          "peak_bytes": 550404
+        }
+      ]
+    }
+  ],
+  "hashes": {
+    "context": "36fdd36b0c707f262682c7b3e96d7e9cad1a50ab1eabbfad58b10081f887a7c8",
+    "driver": "84ff8feb5e2b7fe4d2584936e387d97e1fa7eb09aa382020e90c48c6c915cc0a",
+    "join": "d01f255f5f537b5ceed34e01dcbf255a599510f554be4051f62d92e039dd8a30",
+    "modes": "7190e78aad2abda823cad7e22343e85743e92a08885b5b7bbc5f0f5fbb7d0c87",
+    "spool": "f8135830b9a5d804de7fb832b88bf92a97ca4f483d6211c4a3daa0eb8344298e"
+  },
+  "python": "3.13.5",
+  "system": "linux",
+  "version": 1
+}

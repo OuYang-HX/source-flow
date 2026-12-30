@@ -1,4 +1,4 @@
-# source-flow 0.43.0
+# source-flow 0.44.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -167,7 +167,7 @@ uv run --no-sync python -m jstring inspect examples/interproc/Panel.java \
 
 ## PR 增量检视
 
-`review --units` 会尝试复用未变函数。`--stats` 将实际求解、复用和缓存命中次数作为一行 JSON 写到标准错误。需要在多次运行之间保留部分无值事实时，可显式指定 `--cache-dir`。见[复用条件与缓存边界](evaluation/dataflow.md#增量复用)。
+`review --units` 会尝试复用未变函数。`--stats` 将实际求解、复用和缓存命中次数作为一行 JSON 写到标准错误。需要在多次运行之间保留部分无值事实时，可显式指定 `--cache-dir`。见[复用条件与缓存边界](evaluation/dataflow.md#增量复用)。在同一进程重复比较相同基线时，可显式传入 [`PreparedBase`](evaluation/review.md#多次比较同一个基线)。
 
 直接使用两个本地提交和显式文件清单，默认比较结构、符号、控制流、变量活跃性和调用候选。无需生成任何匹配记录。
 
@@ -193,6 +193,8 @@ uv run --no-sync python -m jstring review --base HEAD --head HEAD \
   --after examples/linked/matches.ndjson --capture TITLE \
   --format context-pages examples/linked/*/*
 ```
+
+默认先验证各页，再逐页写出。`--format context-pages --spool-pages` 允许较大输出暂存到系统临时目录，适合能接受本地临时文件的环境。
 
 安装命令行入口后可用 `source-flow` 或 `jstring`。详见 [PR 接入、输出格式与性能](evaluation/review.md)。检视范围由命中记录和显式文件清单共同决定。工具不会自动查找所有受影响的调用方。
 
@@ -503,6 +505,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.42 稳定整数复制](evaluation/quality/stable.md)对 88 道独立 Java 算术题按需追踪局部复制和整数回绕，取值集合完全吻合的题数从 7 变为 37。双方均可回答的请求首次增加约 21% 至 23% 耗时，默认 PR 路径没有启用这一步。
 
 [0.43 有限循环与断言](evaluation/quality/branches.md)在同一公开 Java 617 教学组保留全部 34 个正例，误报从 0.41 的 54 降至 46，另有 70 个位置未决。128 道独立题中首次抵达结果逐行正确的从 24 增至 120。增强查询额外计算了可能的后续失败。
+
+[0.44 重复比较与分页](evaluation/quality/prepared.md)在 300 份短文件上用同一基线连续比较四个版本，含准备共节省约 16% 至 19% 的时间。单次比较没有稳定收益。8,192 条报告的默认分页输出分配峰值降低约 42%。[15 个 Java 教学组的独立对照](evaluation/quality/lesson_results.md)只有 38/310 个正例方法获得同号位置，追加可达性判断没有改变队列。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

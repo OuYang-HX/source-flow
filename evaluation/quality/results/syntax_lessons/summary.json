@@ -1,0 +1,3171 @@
+{
+  "by_cwe": {
+    "193": {
+      "all": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 108,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 51,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 51,
+            "fp": 0,
+            "tn": 90,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 51,
+            "fp": 0,
+            "tn": 90,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 90,
+            "tn": 0,
+            "tp": 51
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 90,
+            "tn": 0,
+            "tp": 51
+          }
+        },
+        "methods": 141,
+        "negatives": 90,
+        "positives": 51,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 141
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 30,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 15,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 15,
+            "fp": 0,
+            "tn": 27,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 15,
+            "fp": 0,
+            "tn": 27,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 27,
+            "tn": 0,
+            "tp": 15
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 27,
+            "tn": 0,
+            "tp": 15
+          }
+        },
+        "methods": 42,
+        "negatives": 27,
+        "positives": 15,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "03",
+          "06",
+          "09",
+          "12",
+          "15"
+        ],
+        "zero_hit_methods": 42
+      },
+      "held": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 78,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 36,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 36,
+            "fp": 0,
+            "tn": 63,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 36,
+            "fp": 0,
+            "tn": 63,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 63,
+            "tn": 0,
+            "tp": 36
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 63,
+            "tn": 0,
+            "tp": 36
+          }
+        },
+        "methods": 99,
+        "negatives": 63,
+        "positives": 36,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "04",
+          "05",
+          "07",
+          "08",
+          "10",
+          "11",
+          "13",
+          "14",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 99
+      }
+    },
+    "252": {
+      "all": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 36,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 17,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 30,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 30,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          }
+        },
+        "methods": 47,
+        "negatives": 30,
+        "positives": 17,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 47
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 10,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 5,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          }
+        },
+        "methods": 14,
+        "negatives": 9,
+        "positives": 5,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "03",
+          "06",
+          "09",
+          "12",
+          "15"
+        ],
+        "zero_hit_methods": 14
+      },
+      "held": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 26,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 12,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 21,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 21,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          }
+        },
+        "methods": 33,
+        "negatives": 21,
+        "positives": 12,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "04",
+          "05",
+          "07",
+          "08",
+          "10",
+          "11",
+          "13",
+          "14",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 33
+      }
+    },
+    "390": {
+      "all": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 72,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 34,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 34,
+            "fp": 0,
+            "tn": 60,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 34,
+            "fp": 0,
+            "tn": 60,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 60,
+            "tn": 0,
+            "tp": 34
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 60,
+            "tn": 0,
+            "tp": 34
+          }
+        },
+        "methods": 94,
+        "negatives": 60,
+        "positives": 34,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 94
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 20,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 10,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 10,
+            "fp": 0,
+            "tn": 18,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 10,
+            "fp": 0,
+            "tn": 18,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 18,
+            "tn": 0,
+            "tp": 10
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 18,
+            "tn": 0,
+            "tp": 10
+          }
+        },
+        "methods": 28,
+        "negatives": 18,
+        "positives": 10,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "03",
+          "06",
+          "09",
+          "12",
+          "15"
+        ],
+        "zero_hit_methods": 28
+      },
+      "held": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 52,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 24,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 24,
+            "fp": 0,
+            "tn": 42,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 24,
+            "fp": 0,
+            "tn": 42,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 42,
+            "tn": 0,
+            "tp": 24
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 42,
+            "tn": 0,
+            "tp": 24
+          }
+        },
+        "methods": 66,
+        "negatives": 42,
+        "positives": 24,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "04",
+          "05",
+          "07",
+          "08",
+          "10",
+          "11",
+          "13",
+          "14",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 66
+      }
+    },
+    "395": {
+      "all": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 36,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 17,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 30,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 30,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          }
+        },
+        "methods": 47,
+        "negatives": 30,
+        "positives": 17,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 47
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 10,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 5,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          }
+        },
+        "methods": 14,
+        "negatives": 9,
+        "positives": 5,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "03",
+          "06",
+          "09",
+          "12",
+          "15"
+        ],
+        "zero_hit_methods": 14
+      },
+      "held": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 26,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 12,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 21,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 21,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          }
+        },
+        "methods": 33,
+        "negatives": 21,
+        "positives": 12,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "04",
+          "05",
+          "07",
+          "08",
+          "10",
+          "11",
+          "13",
+          "14",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 33
+      }
+    },
+    "396": {
+      "all": {
+        "audit": {
+          "total_sites": 17,
+          "unlabeled_methods": 72,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 34,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 60,
+            "tp": 17
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 60,
+            "tp": 17
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 60,
+            "tn": 0,
+            "tp": 34
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 60,
+            "tn": 0,
+            "tp": 34
+          }
+        },
+        "methods": 94,
+        "negatives": 60,
+        "positives": 34,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 77
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 5,
+          "unlabeled_methods": 20,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 10,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 18,
+            "tp": 5
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 18,
+            "tp": 5
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 18,
+            "tn": 0,
+            "tp": 10
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 18,
+            "tn": 0,
+            "tp": 10
+          }
+        },
+        "methods": 28,
+        "negatives": 18,
+        "positives": 10,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "03",
+          "06",
+          "09",
+          "12",
+          "15"
+        ],
+        "zero_hit_methods": 23
+      },
+      "held": {
+        "audit": {
+          "total_sites": 12,
+          "unlabeled_methods": 52,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 24,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 42,
+            "tp": 12
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 42,
+            "tp": 12
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 42,
+            "tn": 0,
+            "tp": 24
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 42,
+            "tn": 0,
+            "tp": 24
+          }
+        },
+        "methods": 66,
+        "negatives": 42,
+        "positives": 24,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "04",
+          "05",
+          "07",
+          "08",
+          "10",
+          "11",
+          "13",
+          "14",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 54
+      }
+    },
+    "397": {
+      "all": {
+        "audit": {
+          "total_sites": 2,
+          "unlabeled_methods": 8,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 4,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 2,
+            "fp": 0,
+            "tn": 4,
+            "tp": 2
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 2,
+            "fp": 0,
+            "tn": 4,
+            "tp": 2
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 4,
+            "tn": 0,
+            "tp": 4
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 4,
+            "tn": 0,
+            "tp": 4
+          }
+        },
+        "methods": 8,
+        "negatives": 4,
+        "positives": 4,
+        "unknown_methods": 2,
+        "unknown_sites": 2,
+        "variants": [
+          "01"
+        ],
+        "zero_hit_methods": 6
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 0,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 0,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 0
+          }
+        },
+        "empty": true,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 0
+          }
+        },
+        "methods": 0,
+        "negatives": 0,
+        "positives": 0,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [],
+        "zero_hit_methods": 0
+      },
+      "held": {
+        "audit": {
+          "total_sites": 2,
+          "unlabeled_methods": 8,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 4,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 2,
+            "fp": 0,
+            "tn": 4,
+            "tp": 2
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 2,
+            "fp": 0,
+            "tn": 4,
+            "tp": 2
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 4,
+            "tn": 0,
+            "tp": 4
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 4,
+            "tn": 0,
+            "tp": 4
+          }
+        },
+        "methods": 8,
+        "negatives": 4,
+        "positives": 4,
+        "unknown_methods": 2,
+        "unknown_sites": 2,
+        "variants": [
+          "01"
+        ],
+        "zero_hit_methods": 6
+      }
+    },
+    "478": {
+      "all": {
+        "audit": {
+          "total_sites": 17,
+          "unlabeled_methods": 36,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 17,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 30,
+            "tp": 17
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 30,
+            "tp": 17
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          }
+        },
+        "methods": 47,
+        "negatives": 30,
+        "positives": 17,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 30
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 5,
+          "unlabeled_methods": 10,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 5,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 9,
+            "tp": 5
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 9,
+            "tp": 5
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          }
+        },
+        "methods": 14,
+        "negatives": 9,
+        "positives": 5,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "03",
+          "06",
+          "09",
+          "12",
+          "15"
+        ],
+        "zero_hit_methods": 9
+      },
+      "held": {
+        "audit": {
+          "total_sites": 12,
+          "unlabeled_methods": 26,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 12,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 21,
+            "tp": 12
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 21,
+            "tp": 12
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          }
+        },
+        "methods": 33,
+        "negatives": 21,
+        "positives": 12,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "04",
+          "05",
+          "07",
+          "08",
+          "10",
+          "11",
+          "13",
+          "14",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 21
+      }
+    },
+    "481": {
+      "all": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 36,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 17,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 30,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 30,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          }
+        },
+        "methods": 47,
+        "negatives": 30,
+        "positives": 17,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 47
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 10,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 5,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          }
+        },
+        "methods": 14,
+        "negatives": 9,
+        "positives": 5,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "03",
+          "06",
+          "09",
+          "12",
+          "15"
+        ],
+        "zero_hit_methods": 14
+      },
+      "held": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 26,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 12,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 21,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 21,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          }
+        },
+        "methods": 33,
+        "negatives": 21,
+        "positives": 12,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "04",
+          "05",
+          "07",
+          "08",
+          "10",
+          "11",
+          "13",
+          "14",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 33
+      }
+    },
+    "483": {
+      "all": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 40,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 19,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 19,
+            "fp": 0,
+            "tn": 32,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 19,
+            "fp": 0,
+            "tn": 32,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 32,
+            "tn": 0,
+            "tp": 19
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 32,
+            "tn": 0,
+            "tp": 19
+          }
+        },
+        "methods": 51,
+        "negatives": 32,
+        "positives": 19,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 51
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 10,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 5,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          }
+        },
+        "methods": 14,
+        "negatives": 9,
+        "positives": 5,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "03",
+          "06",
+          "09",
+          "12",
+          "15"
+        ],
+        "zero_hit_methods": 14
+      },
+      "held": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 30,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 14,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 14,
+            "fp": 0,
+            "tn": 23,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 14,
+            "fp": 0,
+            "tn": 23,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 23,
+            "tn": 0,
+            "tp": 14
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 23,
+            "tn": 0,
+            "tp": 14
+          }
+        },
+        "methods": 37,
+        "negatives": 23,
+        "positives": 14,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "04",
+          "05",
+          "07",
+          "08",
+          "10",
+          "11",
+          "13",
+          "14",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 37
+      }
+    },
+    "484": {
+      "all": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 36,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 17,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 30,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 30,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          }
+        },
+        "methods": 47,
+        "negatives": 30,
+        "positives": 17,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 47
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 10,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 5,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          }
+        },
+        "methods": 14,
+        "negatives": 9,
+        "positives": 5,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "03",
+          "06",
+          "09",
+          "12",
+          "15"
+        ],
+        "zero_hit_methods": 14
+      },
+      "held": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 26,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 12,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 21,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 21,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          }
+        },
+        "methods": 33,
+        "negatives": 21,
+        "positives": 12,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "04",
+          "05",
+          "07",
+          "08",
+          "10",
+          "11",
+          "13",
+          "14",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 33
+      }
+    },
+    "486": {
+      "all": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 36,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 17,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 30,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 30,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          }
+        },
+        "methods": 47,
+        "negatives": 30,
+        "positives": 17,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 47
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 10,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 5,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          }
+        },
+        "methods": 14,
+        "negatives": 9,
+        "positives": 5,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "03",
+          "06",
+          "09",
+          "12",
+          "15"
+        ],
+        "zero_hit_methods": 14
+      },
+      "held": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 26,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 12,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 21,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 21,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          }
+        },
+        "methods": 33,
+        "negatives": 21,
+        "positives": 12,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "04",
+          "05",
+          "07",
+          "08",
+          "10",
+          "11",
+          "13",
+          "14",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 33
+      }
+    },
+    "570": {
+      "all": {
+        "audit": {
+          "total_sites": 1,
+          "unlabeled_methods": 33,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 16,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 15,
+            "fp": 0,
+            "tn": 16,
+            "tp": 1
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 15,
+            "fp": 0,
+            "tn": 16,
+            "tp": 1
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 16,
+            "tn": 0,
+            "tp": 16
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 16,
+            "tn": 0,
+            "tp": 16
+          }
+        },
+        "methods": 32,
+        "negatives": 16,
+        "positives": 16,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01"
+        ],
+        "zero_hit_methods": 31
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 0,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 0,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 0
+          }
+        },
+        "empty": true,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 0
+          }
+        },
+        "methods": 0,
+        "negatives": 0,
+        "positives": 0,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [],
+        "zero_hit_methods": 0
+      },
+      "held": {
+        "audit": {
+          "total_sites": 1,
+          "unlabeled_methods": 33,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 16,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 15,
+            "fp": 0,
+            "tn": 16,
+            "tp": 1
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 15,
+            "fp": 0,
+            "tn": 16,
+            "tp": 1
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 16,
+            "tn": 0,
+            "tp": 16
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 16,
+            "tn": 0,
+            "tp": 16
+          }
+        },
+        "methods": 32,
+        "negatives": 16,
+        "positives": 16,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01"
+        ],
+        "zero_hit_methods": 31
+      }
+    },
+    "571": {
+      "all": {
+        "audit": {
+          "total_sites": 1,
+          "unlabeled_methods": 33,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 16,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 15,
+            "fp": 0,
+            "tn": 16,
+            "tp": 1
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 15,
+            "fp": 0,
+            "tn": 16,
+            "tp": 1
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 16,
+            "tn": 0,
+            "tp": 16
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 16,
+            "tn": 0,
+            "tp": 16
+          }
+        },
+        "methods": 32,
+        "negatives": 16,
+        "positives": 16,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01"
+        ],
+        "zero_hit_methods": 31
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 0,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 0,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 0
+          }
+        },
+        "empty": true,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 0
+          }
+        },
+        "methods": 0,
+        "negatives": 0,
+        "positives": 0,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [],
+        "zero_hit_methods": 0
+      },
+      "held": {
+        "audit": {
+          "total_sites": 1,
+          "unlabeled_methods": 33,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 16,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 15,
+            "fp": 0,
+            "tn": 16,
+            "tp": 1
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 15,
+            "fp": 0,
+            "tn": 16,
+            "tp": 1
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 16,
+            "tn": 0,
+            "tp": 16
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 16,
+            "tn": 0,
+            "tp": 16
+          }
+        },
+        "methods": 32,
+        "negatives": 16,
+        "positives": 16,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01"
+        ],
+        "zero_hit_methods": 31
+      }
+    },
+    "584": {
+      "all": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 36,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 17,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 30,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 30,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          }
+        },
+        "methods": 47,
+        "negatives": 30,
+        "positives": 17,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 47
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 10,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 5,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          }
+        },
+        "methods": 14,
+        "negatives": 9,
+        "positives": 5,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "03",
+          "06",
+          "09",
+          "12",
+          "15"
+        ],
+        "zero_hit_methods": 14
+      },
+      "held": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 26,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 12,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 21,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 21,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          }
+        },
+        "methods": 33,
+        "negatives": 21,
+        "positives": 12,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "04",
+          "05",
+          "07",
+          "08",
+          "10",
+          "11",
+          "13",
+          "14",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 33
+      }
+    },
+    "597": {
+      "all": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 36,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 17,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 30,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 17,
+            "fp": 0,
+            "tn": 30,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 30,
+            "tn": 0,
+            "tp": 17
+          }
+        },
+        "methods": 47,
+        "negatives": 30,
+        "positives": 17,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 47
+      },
+      "calibration": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 10,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 5,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 5,
+            "fp": 0,
+            "tn": 9,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 9,
+            "tn": 0,
+            "tp": 5
+          }
+        },
+        "methods": 14,
+        "negatives": 9,
+        "positives": 5,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "03",
+          "06",
+          "09",
+          "12",
+          "15"
+        ],
+        "zero_hit_methods": 14
+      },
+      "held": {
+        "audit": {
+          "total_sites": 0,
+          "unlabeled_methods": 26,
+          "unlabeled_sites": 0,
+          "unlabeled_unknown": 0,
+          "unowned_sites": 0,
+          "unowned_unknown": 0
+        },
+        "cases": 12,
+        "direct": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 21,
+            "tp": 0
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 12,
+            "fp": 0,
+            "tn": 21,
+            "tp": 0
+          }
+        },
+        "empty": false,
+        "fallback": {
+          "added_fn": 0,
+          "combined": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          },
+          "fn_delta": 0,
+          "recovered_fn": 0,
+          "syntax": {
+            "fn": 0,
+            "fp": 21,
+            "tn": 0,
+            "tp": 12
+          }
+        },
+        "methods": 33,
+        "negatives": 21,
+        "positives": 12,
+        "unknown_methods": 0,
+        "unknown_sites": 0,
+        "variants": [
+          "01",
+          "02",
+          "04",
+          "05",
+          "07",
+          "08",
+          "10",
+          "11",
+          "13",
+          "14",
+          "16",
+          "17"
+        ],
+        "zero_hit_methods": 33
+      }
+    }
+  },
+  "ineligible": {
+    "398": {
+      "counts": {
+        "cases": 137,
+        "families": 9,
+        "multiple_files": 0,
+        "negative": 241,
+        "positive": 137,
+        "single_file": 137,
+        "unlabeled": 292,
+        "variants": 17
+      },
+      "reasons": {
+        "annotation_unconfirmed": 1
+      }
+    },
+    "561": {
+      "counts": {
+        "cases": 1,
+        "families": 1,
+        "multiple_files": 1,
+        "negative": 0,
+        "positive": 0,
+        "single_file": 0,
+        "unlabeled": 7,
+        "variants": 1
+      },
+      "reasons": {
+        "ambiguous_entry": 1,
+        "annotation_unconfirmed": 1,
+        "missing_numbered_negative": 1,
+        "multiple_files": 1,
+        "positive_not_unique": 1
+      }
+    },
+    "563": {
+      "counts": {
+        "cases": 218,
+        "families": 18,
+        "multiple_files": 12,
+        "negative": 2,
+        "positive": 206,
+        "single_file": 206,
+        "unlabeled": 1004,
+        "variants": 18
+      },
+      "reasons": {
+        "ambiguous_declaration": 8,
+        "ambiguous_entry": 12,
+        "annotation_unconfirmed": 14,
+        "missing_numbered_negative": 216,
+        "multiple_files": 12,
+        "non_numbered_entry": 212,
+        "positive_not_unique": 12
+      }
+    }
+  },
+  "no_direct_rule": {
+    "253": {
+      "counts": {
+        "cases": 17,
+        "families": 1,
+        "multiple_files": 0,
+        "negative": 30,
+        "positive": 17,
+        "single_file": 17,
+        "unlabeled": 36,
+        "variants": 17
+      },
+      "reason": "no_direct_rule"
+    },
+    "482": {
+      "counts": {
+        "cases": 17,
+        "families": 1,
+        "multiple_files": 0,
+        "negative": 30,
+        "positive": 17,
+        "single_file": 17,
+        "unlabeled": 36,
+        "variants": 17
+      },
+      "reason": "no_direct_rule"
+    },
+    "681": {
+      "counts": {
+        "cases": 51,
+        "families": 3,
+        "multiple_files": 0,
+        "negative": 90,
+        "positive": 51,
+        "single_file": 51,
+        "unlabeled": 108,
+        "variants": 17
+      },
+      "reason": "no_direct_rule"
+    }
+  },
+  "overall": {
+    "all": {
+      "audit": {
+        "total_sites": 38,
+        "unlabeled_methods": 654,
+        "unlabeled_sites": 0,
+        "unlabeled_unknown": 0,
+        "unowned_sites": 0,
+        "unowned_unknown": 0
+      },
+      "cases": 310,
+      "direct": {
+        "added_fn": 0,
+        "combined": {
+          "fn": 272,
+          "fp": 0,
+          "tn": 518,
+          "tp": 38
+        },
+        "fn_delta": 0,
+        "recovered_fn": 0,
+        "syntax": {
+          "fn": 272,
+          "fp": 0,
+          "tn": 518,
+          "tp": 38
+        }
+      },
+      "empty": false,
+      "fallback": {
+        "added_fn": 0,
+        "combined": {
+          "fn": 0,
+          "fp": 518,
+          "tn": 0,
+          "tp": 310
+        },
+        "fn_delta": 0,
+        "recovered_fn": 0,
+        "syntax": {
+          "fn": 0,
+          "fp": 518,
+          "tn": 0,
+          "tp": 310
+        }
+      },
+      "methods": 828,
+      "negatives": 518,
+      "positives": 310,
+      "unknown_methods": 2,
+      "unknown_sites": 2,
+      "variants": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17"
+      ],
+      "zero_hit_methods": 790
+    },
+    "calibration": {
+      "audit": {
+        "total_sites": 10,
+        "unlabeled_methods": 160,
+        "unlabeled_sites": 0,
+        "unlabeled_unknown": 0,
+        "unowned_sites": 0,
+        "unowned_unknown": 0
+      },
+      "cases": 80,
+      "direct": {
+        "added_fn": 0,
+        "combined": {
+          "fn": 70,
+          "fp": 0,
+          "tn": 144,
+          "tp": 10
+        },
+        "fn_delta": 0,
+        "recovered_fn": 0,
+        "syntax": {
+          "fn": 70,
+          "fp": 0,
+          "tn": 144,
+          "tp": 10
+        }
+      },
+      "empty": false,
+      "fallback": {
+        "added_fn": 0,
+        "combined": {
+          "fn": 0,
+          "fp": 144,
+          "tn": 0,
+          "tp": 80
+        },
+        "fn_delta": 0,
+        "recovered_fn": 0,
+        "syntax": {
+          "fn": 0,
+          "fp": 144,
+          "tn": 0,
+          "tp": 80
+        }
+      },
+      "methods": 224,
+      "negatives": 144,
+      "positives": 80,
+      "unknown_methods": 0,
+      "unknown_sites": 0,
+      "variants": [
+        "03",
+        "06",
+        "09",
+        "12",
+        "15"
+      ],
+      "zero_hit_methods": 214
+    },
+    "held": {
+      "audit": {
+        "total_sites": 28,
+        "unlabeled_methods": 494,
+        "unlabeled_sites": 0,
+        "unlabeled_unknown": 0,
+        "unowned_sites": 0,
+        "unowned_unknown": 0
+      },
+      "cases": 230,
+      "direct": {
+        "added_fn": 0,
+        "combined": {
+          "fn": 202,
+          "fp": 0,
+          "tn": 374,
+          "tp": 28
+        },
+        "fn_delta": 0,
+        "recovered_fn": 0,
+        "syntax": {
+          "fn": 202,
+          "fp": 0,
+          "tn": 374,
+          "tp": 28
+        }
+      },
+      "empty": false,
+      "fallback": {
+        "added_fn": 0,
+        "combined": {
+          "fn": 0,
+          "fp": 374,
+          "tn": 0,
+          "tp": 230
+        },
+        "fn_delta": 0,
+        "recovered_fn": 0,
+        "syntax": {
+          "fn": 0,
+          "fp": 374,
+          "tn": 0,
+          "tp": 230
+        }
+      },
+      "methods": 604,
+      "negatives": 374,
+      "positives": 230,
+      "unknown_methods": 2,
+      "unknown_sites": 2,
+      "variants": [
+        "01",
+        "02",
+        "04",
+        "05",
+        "07",
+        "08",
+        "10",
+        "11",
+        "13",
+        "14",
+        "16",
+        "17"
+      ],
+      "zero_hit_methods": 576
+    }
+  }
+}

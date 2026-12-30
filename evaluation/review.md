@@ -59,6 +59,23 @@ source-flow review --repo "$repo" --base "$base" --head "$head" \
 - 每侧列出至多四个不同的证据位置，按距求值结果由近到远排列为 `[文件, 行号, 操作]`。`moreEvidence` 表示还有未列出的证据位置或求值过程已截断。可按提交和位置在本地取上下文。
 - 两种精简格式均不复制命中原文、消息或候选值。路径、规则名、作用域与原因仍可能包含项目标识符。工具不会上传任何内容，也不会调用模型。
 
+默认情况下命令行在内存中保留已编码的各页，确认最后一项也能放入一页后，逐页写出。没有整份字节串的第二次拼接。使用 `--format context-pages --spool-pages` 时，多页结果累计超过 256 KiB 可转入系统临时目录。文件可能包含路径、标识符、行号和原因。单页直接输出。需要可用的临时空间，结束时关闭文件。两种模式均在首次写出前完成序列化与页限制校验。写出过程中标准输出设备出错仍可能产生不完整的流。单页上限不限制完整分析报告的大小。
+
+## 多次比较同一个基线
+
+```python
+from jstring.review import PreparedBase, review
+
+before = {"layout.py": b"def width(x): return x + 1\n"}
+baseline = PreparedBase(before)
+for number in (2, 3, 4):
+    head = {"layout.py": f"def width(x): return x + {number}\n".encode()}
+    report = review(before, head, facts="parameters", prepared_base=baseline)
+    assert report == review(before, head, facts="parameters")
+```
+
+同进程顺序调用时复用基线语法树和已完整登记的函数清单。调用者仍传入完整的 `before`，可换用内容相同的字典。文件集、任一文件字节或 `java_index`、`incremental_syntax` 不一致时按普通调用处理，不覆盖原基线。支持显式记录与函数比较。每次建立自己的求解状态，未保存任何后续版本或报告。释放对象即可释放基线引用。基线需要普通 str 路径和 bytes 内容，最多 512 份文件，连同 UTF-8 路径合计不超过 4 MiB。最多登记 4,096 个函数或类似单元，未完整登记的文件仍按原路径遍历。输入限额无法直接换算为语法树常驻内存。单个版本或经常更换基线时，直接调用更省事。[计时和回退开销](quality/prepared.md)包括对象的准备时间。
+
 ## 成本与限制
 
 默认最多 256 条不同源码路径，双版本合计 8 MiB 源码、8 MiB JSON 输入、2,048 条输入记录。Git 读取阶段总计限时 10 秒，不含解析与求值。可用 `--max-files`、`--max-bytes`、`--input-bytes`、`--max-records`、`--git-timeout` 调整。单页默认 65,536 字节，`--context-bytes` 包含结尾换行。完整报告不受单页上限约束。
