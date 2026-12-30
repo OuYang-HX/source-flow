@@ -1,4 +1,4 @@
-# source-flow 0.53.0
+# source-flow 0.54.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -91,7 +91,7 @@
 | [`transfer_graph`](evaluation/quality/graphs.md) | 调用链反复汇合时，能否保留所有来源关系而不逐一列出路线？ | 和 `input_transfer` 相同的选择与契约，按有向无环图返回步骤与精确的结构路线计数。 |
 | [`local_assertions`](evaluation/quality/assertions.md) | 完整断言在启用、禁用两种模式下，哪些输入失败、通过、提前返回或未抵达？ | Java 和 Python，至多 8 个布尔形参。Java 支持部分局部字符串和整数表达式。 |
 | [`stable_constraints`](evaluation/quality/stable.md) | 局部整数复制、偏移和有符号回绕后，这个表达式有哪些可能取值？ | Java，无环路径，至多四次稳定复制和一次常量偏移。 |
-| [`finite_assertions`](evaluation/quality/branches.md) | 一条断言首次通过后，在循环后续访问中还会失败吗？ | Java，区分两种断言模式，支持有界循环、传统 switch、局部写入、部分私有常量和静态助手。可另选[本类常量、结构化循环和 32 位整数](evaluation/quality/brush.md)，可[显式提供其他类](evaluation/quality/chalk.md)。 |
+| [`finite_assertions`](evaluation/quality/branches.md) | 一条断言首次通过后，在循环后续访问中还会失败吗？ | Java，区分两种断言模式，支持有界循环、传统 switch、局部写入、部分私有常量和静态助手。可另选[本类常量、结构化循环和 32 位整数](evaluation/quality/brush.md)，可[显式提供其他类](evaluation/quality/chalk.md)或[只读指定类的常量](evaluation/quality/swatch.md)。 |
 | [`loop_work`](evaluation/quality/nests.md) | 输入规模改变时，最内层执行多少次？所有层合计的多项式次数是多少？ | 十种过程语法中由单个整数参数界定的 1 至 6 层规则循环。可选具体规模与上限或最高次数约定。保留循环和边界的字节证据 |
 | [`sequence_state`](evaluation/quality/palettes.md) | 这次下标读取对应哪个存储、哪些写入与别名？复制以后值还会变吗？ | 十种过程语法的有界局部整数数组和固定下标，支持元素间复制。SQL 只回答单条整数投影。可加长度、标记数量或[行宽与列关系](evaluation/quality/tiles.md)约定 |
 | [`scoped_symbols`、`allocation_contexts`](evaluation/quality/numeric.md) | 标识符属于哪次声明？新建的具体对象能否确定调用目标？ | Java 传统 switch、异常参数与普通对象分配，区分完整、部分和未决的调用链 |
@@ -535,6 +535,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.52 显式 Java 类绑定](evaluation/quality/chalk.md)让有限断言在给定其他类源码时读取公开常量和简单静态助手。96 道独立多文件题从全部未决变为全部精确，8 道保护题均保留未决。原先快速拒答的场景，首查开销增加至约 2.28–2.64 倍。默认 PR 路径和 0.51 的目录不变。
 
 [0.53 直接返回形参](evaluation/quality/picks.md)在六种语法中保留分支里的对象身份。216 个普通题从未决变为精确，按可能共享的条件从 216 个送审点中排除 72 个，24 个保护题仍未决。新选项的首查开销为原查询的 1.35 至 1.39 倍。
+
+[0.54 Java 跨文件常量](evaluation/quality/swatch.md)允许只选择其他类中需要的不可变字段。SARD 111 的 94 个带标签方法里，原规则送审 94 个，上一档送审 80 个，显式提供声明后送审 76 个。34 个正例都保留，仍有 42 个误报。公开组首次查询耗时增加 36% 至 38%，归档读入另计。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
