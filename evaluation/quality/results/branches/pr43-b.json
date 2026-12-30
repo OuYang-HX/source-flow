@@ -1,0 +1,884 @@
+{
+  "samples": {
+    "base": [
+      {
+        "state,constraints": [
+          137.61496,
+          6.235391,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          126.273287,
+          2.6743159999999997,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.257479999999997,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          138.06738199999998,
+          7.323500999999999,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          123.536086,
+          2.6608709999999998,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.38985,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          140.224646,
+          6.562138999999999,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          121.189903,
+          2.4473759999999998,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          23.139187,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          141.94175099999998,
+          7.022469999999999,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          125.634788,
+          2.656711,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          22.861376999999997,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          138.09008599999999,
+          6.2807059999999995,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          123.92775499999999,
+          2.507189,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.043730999999998,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          127.20284799999999,
+          6.2314609999999995,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          115.73623699999999,
+          2.4342099999999998,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          19.58976,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          156.165171,
+          9.358283,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          148.007913,
+          2.839889,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.602677999999997,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          137.087515,
+          6.402214,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          125.61600999999999,
+          2.722757,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.973568999999998,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          135.327161,
+          9.338645,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          122.551206,
+          2.4794359999999998,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.37212,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          142.25453299999998,
+          6.437488999999999,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          128.39582,
+          2.894682,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.492464,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          137.428384,
+          6.504938,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          125.195911,
+          2.6412519999999997,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.397305,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          139.04102699999999,
+          7.205143,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          123.733436,
+          2.503841,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.27892,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          129.795675,
+          5.992507,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          118.265772,
+          2.5946029999999998,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          19.5614,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          128.247977,
+          5.985964999999999,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          119.598119,
+          2.776719,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          26.289579999999997,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          166.11261399999998,
+          9.989155,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          136.373574,
+          2.532104,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.849448,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          141.748334,
+          6.448048,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          129.66136,
+          2.7012739999999997,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.737713,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          138.393122,
+          9.520745,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          126.69219799999999,
+          2.614861,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.524109,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          142.521503,
+          6.6062579999999995,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          124.991793,
+          2.4589849999999998,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          24.103744,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          138.682403,
+          6.215567999999999,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          125.6215,
+          2.5186479999999998,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          19.62282,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          128.250226,
+          6.075012,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          115.231909,
+          2.438477,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          19.62265,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          125.84230699999999,
+          6.136247,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          112.919732,
+          2.3411619999999997,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          19.516299,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          161.75607,
+          9.834066,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          142.434273,
+          2.739896,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.53794,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          138.260582,
+          7.388387,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          125.155895,
+          2.649034,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.176084,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          138.457509,
+          6.667370999999999,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          122.330039,
+          2.488712,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          23.823968999999998,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      }
+    ],
+    "head": [
+      {
+        "state,constraints": [
+          139.263579,
+          6.373212,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          125.40455999999999,
+          2.832214,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          19.752872,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          128.225002,
+          6.020142,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          115.53881399999999,
+          2.463466,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          19.565789,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          126.494193,
+          6.358582999999999,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          113.025672,
+          2.315956,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          19.683159,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          143.44489099999998,
+          6.720299,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          124.629927,
+          2.7187189999999997,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          23.066688,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          137.000021,
+          6.403568,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          123.601112,
+          2.6294399999999998,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.754528,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          135.21593,
+          6.576746,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          125.37498199999999,
+          2.539589,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.67666,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          140.401915,
+          6.284009999999999,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          128.9196,
+          2.777911,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.563022,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          139.023834,
+          6.4864239999999995,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          124.10739799999999,
+          3.122794,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.468612,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          139.833709,
+          6.78574,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          117.894967,
+          2.307269,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          19.639191,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          131.28088499999998,
+          6.2414499999999995,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          119.117251,
+          2.6227869999999998,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          23.317646999999997,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          160.880823,
+          7.335992,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          141.684721,
+          2.750698,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.72206,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          136.085748,
+          9.539003,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          126.45997999999999,
+          2.4995629999999998,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.317463999999998,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          139.544622,
+          6.282716,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          126.97354899999999,
+          2.5973479999999998,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          21.178781,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          142.398495,
+          6.981599,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          124.819941,
+          2.544548,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.39118,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          139.831512,
+          6.408173,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          123.097364,
+          2.421154,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          23.617898,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          130.892142,
+          5.982658,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          118.274529,
+          2.47146,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          19.666546,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          129.210462,
+          6.278357,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          115.03929099999999,
+          2.4271249999999998,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          19.449555,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          127.15136299999999,
+          6.093677,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          130.77641699999998,
+          2.9165419999999997,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          23.988469,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          139.133985,
+          6.303494,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          126.53149599999999,
+          2.525331,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          21.435792,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          137.693307,
+          6.2363669999999995,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          124.42688199999999,
+          2.708868,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.663239,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          138.995377,
+          7.438933,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          123.44619999999999,
+          2.406686,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.570943,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          140.731382,
+          6.189827999999999,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          128.852749,
+          2.9125129999999997,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          20.597863,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          137.315089,
+          6.248889,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          120.23750899999999,
+          2.498249,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          19.371261,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      },
+      {
+        "state,constraints": [
+          126.865718,
+          5.987404,
+          "de722412597041ea789864db39cd3963ae74cc99ef7d0b58a2bab95e3b7f059a"
+        ],
+        "reachability": [
+          114.64827899999999,
+          2.281829,
+          "622e584ed58726652a5dac53b86453e7a33e133bfadbbd8969037c97001c5edd"
+        ],
+        "pr": [
+          19.383374999999997,
+          null,
+          "8e296a51d516506e185809a2b93e7ce022b8bba95060e7d4872ee39ad05651e7"
+        ]
+      }
+    ]
+  },
+  "stats": {
+    "state,constraints": {
+      "base": [
+        {
+          "median": 138.327,
+          "p95": 161.756
+        },
+        {
+          "median": 6.534,
+          "p95": 9.834
+        }
+      ],
+      "head": [
+        {
+          "median": 138.344,
+          "p95": 143.445
+        },
+        {
+          "median": 6.331,
+          "p95": 7.439
+        }
+      ]
+    },
+    "reachability": {
+      "base": [
+        {
+          "median": 125.074,
+          "p95": 142.434
+        },
+        {
+          "median": 2.605,
+          "p95": 2.84
+        }
+      ],
+      "head": [
+        {
+          "median": 124.267,
+          "p95": 130.776
+        },
+        {
+          "median": 2.542,
+          "p95": 2.917
+        }
+      ]
+    },
+    "pr": {
+      "base": [
+        {
+          "median": 20.445,
+          "p95": 24.104
+        }
+      ],
+      "head": [
+        {
+          "median": 20.567,
+          "p95": 23.618
+        }
+      ]
+    }
+  }
+}

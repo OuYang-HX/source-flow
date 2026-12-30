@@ -1,4 +1,4 @@
-# source-flow 0.42.0
+# source-flow 0.43.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -91,6 +91,7 @@
 | [`transfer_graph`](evaluation/quality/graphs.md) | 调用链反复汇合时，能否保留所有来源关系而不逐一列出路线？ | 和 `input_transfer` 相同的选择与契约，按有向无环图返回步骤与精确的结构路线计数。 |
 | [`local_assertions`](evaluation/quality/assertions.md) | 完整断言在启用、禁用两种模式下，哪些输入失败、通过、提前返回或未抵达？ | Java 和 Python，至多 8 个布尔形参。Java 支持部分局部字符串和整数表达式。 |
 | [`stable_constraints`](evaluation/quality/stable.md) | 局部整数复制、偏移和有符号回绕后，这个表达式有哪些可能取值？ | Java，无环路径，至多四次稳定复制和一次常量偏移。 |
+| [`finite_assertions`](evaluation/quality/branches.md) | 一条断言首次通过后，在循环后续访问中还会失败吗？ | Java，区分两种断言模式，支持有界循环、传统 switch、局部写入、部分私有常量和静态助手。 |
 | [`scoped_symbols`、`allocation_contexts`](evaluation/quality/numeric.md) | 标识符属于哪次声明？新建的具体对象能否确定调用目标？ | Java 传统 switch、异常参数与普通对象分配，区分完整、部分和未决的调用链 |
 | [`inferred_constraints`、`finite_influence`](evaluation/quality/numeric.md) | 结果比静态类型的范围更小吗？只改变一个形参会改变结果吗？ | Java 整数表达式的额外限制，含[调用适用性和返回位置](evaluation/quality/calls.md)、[接收者与实现定位](evaluation/quality/projections.md)。形参影响需要明确给出有限输入区间 |
 | [`native_updates`、`go_updates`、`number_bits`](evaluation/quality/numeric.md) | 一次赋值或位操作保留了数学整数结果吗？ | C、C++ 的数据模型和输入区间，Go 的计数器更新，JavaScript、TypeScript、TSX 的 Number 位操作 |
@@ -500,6 +501,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.41 局部断言](evaluation/quality/assertions.md)在 Java 617 单独计分的 94 个带标签教学方法中，34 个正例全部保留，误报从 60 降至 54。98 个断言位置中 86 个未决。[累计矩阵](evaluation/quality/results/assertions/overview.csv)涉及 192/957 个编号，其中 7 个有公开教学计分，106 个有条件事实，79 个仅有语法样例。
 
 [0.42 稳定整数复制](evaluation/quality/stable.md)对 88 道独立 Java 算术题按需追踪局部复制和整数回绕，取值集合完全吻合的题数从 7 变为 37。双方均可回答的请求首次增加约 21% 至 23% 耗时，默认 PR 路径没有启用这一步。
+
+[0.43 有限循环与断言](evaluation/quality/branches.md)在同一公开 Java 617 教学组保留全部 34 个正例，误报从 0.41 的 54 降至 46，另有 70 个位置未决。128 道独立题中首次抵达结果逐行正确的从 24 增至 120。增强查询额外计算了可能的后续失败。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

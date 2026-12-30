@@ -1,0 +1,152 @@
+{
+  "engineSha256": "39915540bf87c3518185008fe259e59edb36150f1ea1154a9a57ab894c8e6014",
+  "evidence": {
+    "observations.json": "c602ad7c73dc86a671bd387fd2070ccc8916f7fe49c1a2c91f79e79fe3b8c7a5"
+  },
+  "panels": {
+    "primary": {
+      "finite_assertions": {
+        "control-retain": 4,
+        "control-unknown": 4,
+        "correctModes": 1392,
+        "exact": 120,
+        "inputs": 728,
+        "modes": 1456,
+        "questions": 136,
+        "unknown": 8
+      },
+      "local_assertions": {
+        "control-unknown": 8,
+        "correctModes": 320,
+        "exact": 24,
+        "inputs": 728,
+        "modes": 1456,
+        "questions": 136,
+        "unknown": 104
+      }
+    },
+    "public": {
+      "combined": {
+        "baseline": {
+          "f1": 0.53125,
+          "fn": 0,
+          "fp": 60,
+          "fpr": 1.0,
+          "precision": 0.3617021276595745,
+          "recall": 1.0,
+          "reviews": 94,
+          "sites": 98,
+          "tn": 0,
+          "tp": 34
+        },
+        "combined": {
+          "f1": 0.5964912280701754,
+          "fn": 0,
+          "fp": 46,
+          "fpr": 0.7666666666666667,
+          "precision": 0.425,
+          "recall": 1.0,
+          "reviews": 80,
+          "sites": 84,
+          "tn": 14,
+          "tp": 34
+        },
+        "delta": {
+          "falsePositiveReduction": 0.23333333333333334,
+          "falsePositivesRemoved": 14,
+          "lostPositives": 0,
+          "precisionGain": 0.0632978723404255,
+          "recallGain": 0.0,
+          "reviewReduction": 0.14893617021276595,
+          "reviewsRemoved": 14,
+          "siteReduction": 0.14285714285714285,
+          "sitesRemoved": 14
+        },
+        "methods": 94,
+        "negatives": 60,
+        "positives": 34
+      },
+      "finite_assertions": {
+        "baseline": {
+          "f1": 0.53125,
+          "fn": 0,
+          "fp": 60,
+          "fpr": 1.0,
+          "precision": 0.3617021276595745,
+          "recall": 1.0,
+          "reviews": 94,
+          "sites": 98,
+          "tn": 0,
+          "tp": 34
+        },
+        "combined": {
+          "f1": 0.5964912280701754,
+          "fn": 0,
+          "fp": 46,
+          "fpr": 0.7666666666666667,
+          "precision": 0.425,
+          "recall": 1.0,
+          "reviews": 80,
+          "sites": 84,
+          "tn": 14,
+          "tp": 34
+        },
+        "delta": {
+          "falsePositiveReduction": 0.23333333333333334,
+          "falsePositivesRemoved": 14,
+          "lostPositives": 0,
+          "precisionGain": 0.0632978723404255,
+          "recallGain": 0.0,
+          "reviewReduction": 0.14893617021276595,
+          "reviewsRemoved": 14,
+          "siteReduction": 0.14285714285714285,
+          "sitesRemoved": 14
+        },
+        "methods": 94,
+        "negatives": 60,
+        "positives": 34
+      },
+      "local_assertions": {
+        "baseline": {
+          "f1": 0.53125,
+          "fn": 0,
+          "fp": 60,
+          "fpr": 1.0,
+          "precision": 0.3617021276595745,
+          "recall": 1.0,
+          "reviews": 94,
+          "sites": 98,
+          "tn": 0,
+          "tp": 34
+        },
+        "combined": {
+          "f1": 0.5573770491803278,
+          "fn": 0,
+          "fp": 54,
+          "fpr": 0.9,
+          "precision": 0.38636363636363635,
+          "recall": 1.0,
+          "reviews": 88,
+          "sites": 92,
+          "tn": 6,
+          "tp": 34
+        },
+        "delta": {
+          "falsePositiveReduction": 0.1,
+          "falsePositivesRemoved": 6,
+          "lostPositives": 0,
+          "precisionGain": 0.024661508704061863,
+          "recallGain": 0.0,
+          "reviewReduction": 0.06382978723404255,
+          "reviewsRemoved": 6,
+          "siteReduction": 0.061224489795918366,
+          "sitesRemoved": 6
+        },
+        "methods": 94,
+        "negatives": 60,
+        "positives": 34
+      }
+    }
+  },
+  "schema": 1
+}
