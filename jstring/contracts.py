@@ -256,6 +256,19 @@ def _bind(ev, file, node, fact, obj):
         return describe, (members == "declared", loops == "structured")
     if fact == "sequence_state":
         from .sequence_state import describe
+        if "width" in obj:
+            _shape(obj, "require", "width", "rows", "equal")
+            _require(type(obj["require"]) is str and obj["require"] == "row-layout",
+                     "expected a row-layout requirement")
+            width = _int(obj["width"], 1, 64)
+            rows = _int(obj["rows"], 1, 64)
+            columns = set()
+            for pair in _array(obj["equal"], 32):
+                _require(len(_array(pair, 2)) == 2, "expected two column indices")
+                a, b = sorted(_int(i, high=width - 1) for i in pair)
+                _require(a != b and (a, b) not in columns, "expected distinct column pairs")
+                columns.add((a, b))
+            return describe, ("row-layout", (width, rows, tuple(sorted(columns))))
         if "marker" in obj:
             _shape(obj, "marker", "require")
             mode = obj["require"]

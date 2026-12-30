@@ -79,12 +79,28 @@ def _positions(coordinates):
             for line, start, end in coordinates]
 
 
+def _layout(values, shape):
+    """Check complete records only, including any extra complete records."""
+    width, rows, equal = shape
+    complete, trailing = divmod(len(values), width)
+    extra = len(values) - width * rows
+    misses = []
+    for row in range(complete):
+        offset = row * width
+        for left, right in equal:
+            if values[offset + left] != values[offset + right]:
+                misses.append([row, left, right])
+    return dict(width=width, rows=rows, equal=[list(p) for p in equal],
+                shortfall=max(0, -extra), surplus=max(0, extra), completeRows=complete,
+                trailing=trailing, misses=misses)
+
+
 def _render(file, lang, node, solution, requirement, spans=None):
     result = dict(kind="sequence-state", complete=True, status="solved", reasons=[],
                   assumptions=_assumptions(lang), comparison="unrequested")
     if lang == "sql":
         values = solution
-        _require(not requirement or requirement[0] == "length-prefix",
+        _require(not requirement or requirement[0] in {"length-prefix", "row-layout"},
                  "marker changes require mutable storage")
         result.update(storage="projection", final=list(values),
                       projection=dict(file=file, **position(node)))
@@ -105,13 +121,16 @@ def _render(file, lang, node, solution, requirement, spans=None):
                       writes=writes)
     result["length"] = len(values)
     if requirement:
-        metric, marker = requirement
+        metric, parameter = requirement
         result["metric"] = metric
         if metric == "length-prefix":
             matches = values[0] == len(values)-1
+        elif metric == "row-layout":
+            layout = result["layout"] = _layout(values, parameter)
+            matches = not (layout["shortfall"] or layout["surplus"] or layout["misses"])
         else:
-            before = solution.initial.count(marker)
-            after = values.count(marker)
+            before = solution.initial.count(parameter)
+            after = values.count(parameter)
             result.update(initialCount=before, finalCount=after)
             matches = {"no-loss": after >= before, "no-gain": after <= before,
                        "preserve": after == before}[metric]
