@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from . import object_syntax as syntax
 from .direct_calls import Unresolved, arguments
-from .domain import UNKNOWN, Limit, Step, binary, evidence, join, literal
+from .domain import UNKNOWN, Step, WorkLimit, binary, evidence, join, literal
 from .predicates import JAVA_STORAGE, _BINARY, _NOT, assume, condition_node, converted, java_var_integer_storage, parts, truth
 from .scalar import _JS, _NUMBER, scalar
 from .state_objects import Objects
@@ -53,7 +53,7 @@ class Interpreter(Objects):
         self.flow.budget.spend()
         self.depth += 1
         if self.depth > 32 or node.child_count > 256 or node.end_byte - node.start_byte > 16384:
-            raise Limit("data-flow expression limit exceeded")
+            raise WorkLimit("data-flow expression limit exceeded")
         try:
             return self.record(node, self._eval(node))
         finally:

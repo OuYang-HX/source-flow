@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 
-from .domain import UNKNOWN, Address, Datum, Limit, evidence, join, literal
+from .domain import UNKNOWN, Address, Datum, WorkLimit, evidence, join, literal
 from .field_types import FieldSlot
 
 MAX_KEYS = 64
@@ -33,7 +33,7 @@ class Shape:
 
     def write(self, key, value, *, length=None):
         if key not in self.fields and len(self.fields) >= MAX_KEYS:
-            raise Limit("tracked field limit exceeded")
+            raise WorkLimit("tracked field limit exceeded")
         data = dict(self.fields)
         data[key] = value
         if length is None:
@@ -70,7 +70,7 @@ class Frame:
 
     def allocate(self, ref, shape):
         if len(self.heap) >= MAX_OBJECTS:
-            raise Limit("tracked object limit exceeded")
+            raise WorkLimit("tracked object limit exceeded")
         self.heap[ref] = shape
 
     def forget(self, lang, steps=()):

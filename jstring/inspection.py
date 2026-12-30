@@ -44,7 +44,8 @@ SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "co
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
                "use_paths", "truth", "shift_operands", "text_units", "extensions", *_ADDITIONAL, *_INTEGER_FACTS,
                *_PARTITION_FACTS, "allocation_contexts", "inferred_constraints", "receiver_constraints", "scoped_symbols",
-               "argument_sources", "correlated_constraints", "input_transfer", "transfer_graph")
+               "argument_sources", "correlated_constraints", "input_transfer", "transfer_graph",
+               "stable_constraints")
 _LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic",
                   "representation", "iterations", "uses", "arguments", "promotions", "use_paths", "truth",
                   "shift_operands", "text_units", "extensions", *_ADDITIONAL}
@@ -365,7 +366,7 @@ def _detach_flow(report):
 
 
 _FLOW_FACTS = frozenset({"state", "constraints", "reachability", *_INTEGER_FACTS, *_PARTITION_FACTS,
-                         "inferred_constraints", "receiver_constraints", "correlated_constraints"})
+                         "inferred_constraints", "receiver_constraints", "correlated_constraints", "stable_constraints"})
 
 
 def _detach_facts(data):
@@ -449,7 +450,7 @@ class Inspector:
         self._contexts = self._allocation_contexts = self._argument_sources = None
         self._special = self._python = self._packed_relations = None
         self._projections = self._integer_flow = self._partition_flow = self._inferred_flow = None
-        self._receiver_flow = self._correlated_flow = None
+        self._receiver_flow = self._correlated_flow = self._stable_flow = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
         view = Inspector(self.evaluator.updated(sources, languages=languages),
@@ -819,6 +820,15 @@ class Inspector:
                 resolver = CorrelatedCalls(self.evaluator, unit_for=self._unit)
                 self._correlated_flow = CorrelatedFlow(self.evaluator, resolver, self._unit)
             return self._correlated_flow.describe("inferred", file, node, unit)
+        if key == "stable_constraints":
+            if unit.lang != "java":
+                return dict(complete=False, status="unsupported", reasons=["requires Java integral storage"])
+            if self._stable_flow is None:
+                from .receiver_calls import ReceiverCalls
+                from .stable_constraints import StableFlow
+                resolver = ReceiverCalls(self.evaluator, unit_for=self._unit)
+                self._stable_flow = StableFlow(self.evaluator, resolver, self._unit)
+            return self._stable_flow.describe("inferred", file, node, unit)
         if key == "inferred_constraints":
             if unit.lang != "java":
                 return dict(complete=False, reasons=["requires Java integral storage"])

@@ -21,6 +21,10 @@ class Limit(ValueError):
     """A stable, source-free reason to return an incomplete fact."""
 
 
+class WorkLimit(Limit):
+    """An actual resource stop, distinct from an unsupported operation."""
+
+
 class Step(NamedTuple):
     file: str
     node: Node
@@ -36,7 +40,7 @@ class Address(NamedTuple):
 def evidence(*paths):
     path = frozenset().union(*paths)
     if len(path) > MAX_EVIDENCE:
-        raise Limit("data-flow evidence limit exceeded")
+        raise WorkLimit("data-flow evidence limit exceeded")
     return path
 
 

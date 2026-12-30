@@ -14,6 +14,7 @@ import re
 from tree_sitter import Node
 
 from .domain import MAX_ALTERNATIVES, MAX_EVIDENCE
+from .predicates import parts
 from .structure import position
 from .type_facts import _parts
 
@@ -154,6 +155,23 @@ def _literal(lang, node, negative):
         if value > typ.upper:
             value -= 1 << typ.bits
     return _points(typ, [-value if negative else value], constant=lang == "go")
+
+
+def java_offset(node):
+    """One signed Java integral token including its promoted operation width."""
+    negative = False
+    if node.type == "unary_expression" and node.child_count <= 6:
+        pair = parts(node)
+        if len(pair) != 2 or pair[0].type not in {"+", "-"}:
+            return None
+        negative, node = pair[0].type == "-", pair[1]
+    if not node.type.endswith("_integer_literal"):
+        return None
+    try:
+        item = _literal("java", node, negative)
+    except ValueError:
+        return None
+    return item.spans[0][0], item.typ.bits
 
 
 class _Observation:

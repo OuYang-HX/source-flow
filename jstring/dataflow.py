@@ -6,14 +6,14 @@ instantiate another unit. Nested frames share work and expansion limits.
 from __future__ import annotations
 
 from collections import OrderedDict, deque
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from functools import cached_property, partial
 
 from .builtin_names import BuiltinNames
 from .call_values import CallValues
 from .cycles import cyclic
 from .direct_calls import IndexLimit, Unresolved
-from .domain import UNKNOWN, Address, Datum, Limit, Step, evidence, join, literal
+from .domain import UNKNOWN, Address, Datum, Limit, Step, WorkLimit, evidence, join, literal
 from .field_types import JavaFields
 from .predicates import converted, declared, truth
 from .review_scope import _CONTAINERS
@@ -34,12 +34,12 @@ class _Budget:
     def spend(self, amount=1):
         self.remaining -= amount
         if self.remaining < 0:
-            raise Limit("data-flow work limit exceeded")
+            raise WorkLimit("data-flow work limit exceeded")
 
     def expand(self):
         self.calls -= 1
         if self.calls < 0:
-            raise Limit("data-flow call limit exceeded")
+            raise WorkLimit("data-flow call limit exceeded")
 
 
 def _tag_shape(shape, path):
@@ -136,7 +136,7 @@ class _Analysis:
             self.budget.spend(cost)
             self.budget.calls -= calls
             if self.budget.calls < 0:
-                raise Limit("data-flow call limit exceeded")
+                raise WorkLimit("data-flow call limit exceeded")
         self.owner = owner
         try:
             self._solve(required - self.done)
@@ -352,10 +352,24 @@ def _render(key, value, reasons):
     return dict(item, complete=not reasons, reasons=reasons)
 
 
+@dataclass(frozen=True, slots=True)
+class _Stopped:
+    """Cache the category without retaining any exception or traceback."""
+    reason: str
+    exhausted: bool
+
+    def result(self, key, typed):
+        report = _render(key, UNKNOWN, [self.reason])
+        if typed and self.exhausted:
+            report["status"] = "exhausted"
+        return report
+
+
 class DataFlow:
     """Bounded to one Inspector. No query data is shared with an updated snapshot."""
 
     interpreter = Interpreter
+    typed_stops = False
     storage_type = staticmethod(declared)
     plain_field_roots = True
     java_elements = {b"int": "integer", b"boolean": "boolean", b"String": "string", b"double": "float"}
@@ -448,12 +462,12 @@ class DataFlow:
             return _render(key, value or self.constant(node, unit.lang), [])
         cache_key = file, unit.node
         if (file, node) in self.failed:
-            return _render(key, UNKNOWN, [self.failed[file, node]])
+            return self.failed[file, node].result(key, self.typed_stops)
         if cache_key not in self.cache:
             try:
                 report = _Analysis(self, file, unit, _Budget())
             except Limit as exc:
-                report = str(exc)
+                report = _Stopped(str(exc), isinstance(exc, WorkLimit))
             self.unit_weight += min(unit.node.descendant_count, 32_768)
             while self.cache and (len(self.cache) >= 128 or self.unit_weight > 32_768):
                 old, _ = self.cache.popitem(last=False)
@@ -461,8 +475,8 @@ class DataFlow:
             self.cache[cache_key] = report
         analysis = self.cache[cache_key]
         self.cache.move_to_end(cache_key)
-        if isinstance(analysis, str):
-            return _render(key, UNKNOWN, [analysis])
+        if isinstance(analysis, _Stopped):
+            return analysis.result(key, self.typed_stops)
         try:
             analysis.request(self, node)
         except Limit as exc:
@@ -471,8 +485,8 @@ class DataFlow:
             self.unit_weight -= min(unit.node.descendant_count, 32_768)
             if len(self.failed) >= 512:
                 self.failed.popitem(last=False)
-            self.failed[file, node] = str(exc)
-            return _render(key, UNKNOWN, [str(exc)])
+            stop = self.failed[file, node] = _Stopped(str(exc), isinstance(exc, WorkLimit))
+            return stop.result(key, self.typed_stops)
         if key == "reachability":
             from .reachability import describe
             return describe(analysis, node, self.resolver)
