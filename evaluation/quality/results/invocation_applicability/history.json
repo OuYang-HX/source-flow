@@ -1,0 +1,880 @@
+{
+  "baseline": "ab35c7b7e50c314df2f9615d58861b728e7332d64bb8757a2ccf87ee14562af8",
+  "baselineTotals": {
+    "all-evaluated": 30,
+    "closed": 41,
+    "decision-call-hit": 1,
+    "decision-call-total": 1,
+    "decision-callee-hit": 1,
+    "decision-callee-total": 1,
+    "decision-return-hit": 1,
+    "decision-return-total": 1,
+    "extra-callee": 32,
+    "extra-return": 32,
+    "including-decisions": 31,
+    "inner-call-hit": 12,
+    "inner-call-total": 12,
+    "inner-callee-hit": 10,
+    "inner-callee-total": 10,
+    "inner-return-hit": 10,
+    "inner-return-total": 10,
+    "invalid": 31,
+    "invalid-withheld": 4,
+    "issue-false-completion": 32,
+    "issue-missing-storage": 10,
+    "issue-outside-callee": 32,
+    "issue-outside-return": 32,
+    "numeric-exact": 41,
+    "optional-call-hit": 38,
+    "optional-call-total": 52,
+    "optional-callee-hit": 6,
+    "optional-callee-total": 10,
+    "optional-return-hit": 6,
+    "optional-return-total": 10,
+    "overclaim": 32,
+    "protect": 41,
+    "queries": 82,
+    "required-call-hit": 41,
+    "required-call-total": 41,
+    "required-callee-hit": 41,
+    "required-callee-total": 41,
+    "required-return-hit": 43,
+    "required-return-total": 43,
+    "returned-type-hint": 5,
+    "storage-hit": 31,
+    "strict": 31,
+    "unknown": 8,
+    "unknown-withheld": 3,
+    "unrestricted": 2,
+    "unrestricted-withheld": 2,
+    "withheld": 9
+  },
+  "candidate": "eff5323ce1374a6bbd4fdb0c0ef62e255d0716246407a3d45c63f5216492e38a",
+  "candidateTotals": {
+    "all-evaluated": 36,
+    "closed": 41,
+    "decision-call-hit": 1,
+    "decision-call-total": 1,
+    "decision-callee-hit": 1,
+    "decision-callee-total": 1,
+    "decision-return-hit": 1,
+    "decision-return-total": 1,
+    "including-decisions": 37,
+    "inner-call-hit": 12,
+    "inner-call-total": 12,
+    "inner-callee-hit": 10,
+    "inner-callee-total": 10,
+    "inner-return-hit": 10,
+    "inner-return-total": 10,
+    "invalid": 31,
+    "invalid-withheld": 31,
+    "issue-missing-required-call": 4,
+    "issue-missing-required-callee": 4,
+    "issue-missing-required-return": 4,
+    "issue-missing-storage": 4,
+    "issue-unknown": 4,
+    "issue-unresolved-call": 4,
+    "numeric-exact": 37,
+    "numeric-unknown": 4,
+    "optional-call-hit": 3,
+    "optional-call-total": 52,
+    "optional-callee-hit": 3,
+    "optional-callee-total": 10,
+    "optional-return-hit": 3,
+    "optional-return-total": 10,
+    "protect": 41,
+    "queries": 82,
+    "required-call-hit": 37,
+    "required-call-total": 41,
+    "required-callee-hit": 37,
+    "required-callee-total": 41,
+    "required-return-hit": 39,
+    "required-return-total": 43,
+    "returned-type-hint": 3,
+    "storage-hit": 37,
+    "strict": 37,
+    "unknown": 8,
+    "unknown-withheld": 8,
+    "unrestricted": 2,
+    "unrestricted-withheld": 2,
+    "withheld": 41
+  },
+  "differences": {
+    "item001": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "cast-after-sum"
+    },
+    "item002": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "parenthesized-local"
+    },
+    "item003": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "character-token"
+    },
+    "item004": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "shift-and-subtract"
+    },
+    "item005": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "wide-shift"
+    },
+    "item006": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "floating-suffix"
+    },
+    "item007": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "fractional-sum"
+    },
+    "item008": {
+      "baseline": [
+        "missing-storage"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "short-circuit-not"
+    },
+    "item009": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "local-byte-to-short"
+    },
+    "item010": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "short-to-int"
+    },
+    "item011": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "char-to-long"
+    },
+    "item012": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "promotion-to-long"
+    },
+    "item013": {
+      "baseline": [
+        "missing-storage"
+      ],
+      "candidate": [
+        "missing-required-call",
+        "missing-required-callee",
+        "missing-required-return",
+        "missing-storage",
+        "unknown",
+        "unresolved-call"
+      ],
+      "change": "unchangedFail",
+      "family": "int-to-float"
+    },
+    "item014": {
+      "baseline": [
+        "missing-storage"
+      ],
+      "candidate": [
+        "missing-required-call",
+        "missing-required-callee",
+        "missing-required-return",
+        "missing-storage",
+        "unknown",
+        "unresolved-call"
+      ],
+      "change": "unchangedFail",
+      "family": "character-to-double"
+    },
+    "item015": {
+      "baseline": [
+        "missing-storage"
+      ],
+      "candidate": [
+        "missing-required-call",
+        "missing-required-callee",
+        "missing-required-return",
+        "missing-storage",
+        "unknown",
+        "unresolved-call"
+      ],
+      "change": "unchangedFail",
+      "family": "long-to-float"
+    },
+    "item016": {
+      "baseline": [
+        "missing-storage"
+      ],
+      "candidate": [
+        "missing-required-call",
+        "missing-required-callee",
+        "missing-required-return",
+        "missing-storage",
+        "unknown",
+        "unresolved-call"
+      ],
+      "change": "unchangedFail",
+      "family": "float-to-double"
+    },
+    "item017": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "three-arguments"
+    },
+    "item018": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "unary-promotes-small"
+    },
+    "item019": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "complement-and-mask"
+    },
+    "item020": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "distance-type"
+    },
+    "item021": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "small-conditional-flag"
+    },
+    "item022": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "constant-multiplication"
+    },
+    "item023": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "final-int-name"
+    },
+    "item024": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "long-expression"
+    },
+    "item025": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "floating-narrow"
+    },
+    "item026": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "float-to-integer"
+    },
+    "item027": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "short-to-character"
+    },
+    "item028": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "byte-to-character"
+    },
+    "item029": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "character-to-short"
+    },
+    "item030": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "short-to-byte"
+    },
+    "item031": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "boolean-to-count"
+    },
+    "item032": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "count-to-boolean"
+    },
+    "item033": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "promotion-after-negation"
+    },
+    "item034": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "bad-second-argument"
+    },
+    "item035": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "bad-first-argument"
+    },
+    "item036": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "bad-middle-argument"
+    },
+    "item037": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "missing-slot"
+    },
+    "item038": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "excess-slot"
+    },
+    "item039": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "fits-byte"
+    },
+    "item040": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "exceeds-byte"
+    },
+    "item041": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "final-byte-choice"
+    },
+    "item042": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "nonconstant-int-choice"
+    },
+    "item043": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "nested-small-choice"
+    },
+    "item044": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "byte-short-join"
+    },
+    "item045": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "character-and-short"
+    },
+    "item046": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "character-negative"
+    },
+    "item047": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "character-fits"
+    },
+    "item048": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "wide-alternative"
+    },
+    "item049": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "target-independent"
+    },
+    "item050": {
+      "baseline": [
+        "missing-storage"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "nested-logical"
+    },
+    "item051": {
+      "baseline": [
+        "missing-storage"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "same-boolean"
+    },
+    "item052": {
+      "baseline": [
+        "missing-storage"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "two-boolean-arguments"
+    },
+    "item053": {
+      "baseline": [
+        "missing-storage"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "bitwise-boolean"
+    },
+    "item054": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "returned-small"
+    },
+    "item055": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "returned-small-promoted"
+    },
+    "item056": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "nested-narrowing"
+    },
+    "item057": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "small-method-not-constant"
+    },
+    "item058": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "typed-return-with-constant"
+    },
+    "item059": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "numeric-actual-from-call"
+    },
+    "item060": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "nested-wide-literal"
+    },
+    "item061": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "explicit-call-narrowing"
+    },
+    "item062": {
+      "baseline": [
+        "missing-storage"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "boolean-return-argument"
+    },
+    "item063": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "comparison-of-return"
+    },
+    "item064": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "guard-call-only"
+    },
+    "item065": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "boolean-return-to-int"
+    },
+    "item066": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "argument-not-read"
+    },
+    "item067": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "two-uses-one-declaration"
+    },
+    "item068": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "repeated-nesting"
+    },
+    "item069": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "short-then-long"
+    },
+    "item070": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "character-return"
+    },
+    "item071": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "nested-invalid"
+    },
+    "item072": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "invalid-even-when-unchosen"
+    },
+    "item073": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "unresolved-operand"
+    },
+    "item074": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "unresolved-name"
+    },
+    "item075": {
+      "baseline": [
+        "false-completion",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "unresolved-conditional"
+    },
+    "item076": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "missing-owner"
+    },
+    "item077": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "missing-method"
+    },
+    "item078": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "not-visible"
+    },
+    "item079": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "wrong-context"
+    },
+    "item080": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "hidden-dependency"
+    },
+    "item081": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "type-only"
+    },
+    "item082": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "unbounded-identity"
+    }
+  },
+  "lostExactValues": [
+    "item013",
+    "item014",
+    "item015",
+    "item016"
+  ],
+  "manifest": "1950344acfdc11c3dc4482fc9150c80962def25ecd1261508a9f1e441cbc6e2d",
+  "measurements": {
+    "baseline-forward.json.gz": {
+      "answerDigest": "fb4794931b765d4617c790be6f41aa00c5af7685567399027c0b47403341332f",
+      "bytes": 103406,
+      "compressedSha256": "eb33795f48365821fe40acf9e8d201f9f0396ff51a1405ae146ec9e9d1f32b6d",
+      "engine": "ab35c7b7e50c314df2f9615d58861b728e7332d64bb8757a2ccf87ee14562af8",
+      "initialNs": {
+        "n": 82,
+        "p50": 586321,
+        "p95": 1032909,
+        "total": 118489920
+      },
+      "observations": 82,
+      "rawSha256": "02a5a49fd5a612d8415aead3a237740aba7370cc2c09a55006bebf18b849fd3d",
+      "repeatNs": {
+        "n": 82,
+        "p50": 17833,
+        "p95": 31970,
+        "total": 1646663
+      },
+      "reverse": false,
+      "unstable": 0
+    },
+    "baseline-reverse.json.gz": {
+      "answerDigest": "fb4794931b765d4617c790be6f41aa00c5af7685567399027c0b47403341332f",
+      "bytes": 103404,
+      "compressedSha256": "5126914ff31953c319bdfdbab108649901fa7ceef88a5c3200fbbd5e8c33865e",
+      "engine": "ab35c7b7e50c314df2f9615d58861b728e7332d64bb8757a2ccf87ee14562af8",
+      "initialNs": {
+        "n": 82,
+        "p50": 512663,
+        "p95": 1014755,
+        "total": 117372078
+      },
+      "observations": 82,
+      "rawSha256": "5df4c95b6c0010cf3d290a545524218d29cb73d3e12ae18372a25374b9318523",
+      "repeatNs": {
+        "n": 82,
+        "p50": 16431,
+        "p95": 30297,
+        "total": 1688847
+      },
+      "reverse": true,
+      "unstable": 0
+    },
+    "candidate-forward.json.gz": {
+      "answerDigest": "0b46b204655072fdf1b5361000b0634a6bb7849541da8df0c0a2d18e3b6d2015",
+      "bytes": 90866,
+      "compressedSha256": "365d9bc82e8fb61f0b3ba19fc4b0dcf280ff65e57c70a6c2cc09985b01dbc393",
+      "engine": "eff5323ce1374a6bbd4fdb0c0ef62e255d0716246407a3d45c63f5216492e38a",
+      "initialNs": {
+        "n": 82,
+        "p50": 536497,
+        "p95": 1002072,
+        "total": 112731377
+      },
+      "observations": 82,
+      "rawSha256": "e1369247cdf57234d8f007e9a00b2d1d0f7a76fe96b74f2b8b40f50f036e6bc2",
+      "repeatNs": {
+        "n": 82,
+        "p50": 16211,
+        "p95": 22963,
+        "total": 1391602
+      },
+      "reverse": false,
+      "unstable": 0
+    },
+    "candidate-reverse.json.gz": {
+      "answerDigest": "0b46b204655072fdf1b5361000b0634a6bb7849541da8df0c0a2d18e3b6d2015",
+      "bytes": 90866,
+      "compressedSha256": "0f7cde5cd9da7c554c5dda4456317655822079bb316435f8ded8ff35fb5481f4",
+      "engine": "eff5323ce1374a6bbd4fdb0c0ef62e255d0716246407a3d45c63f5216492e38a",
+      "initialNs": {
+        "n": 82,
+        "p50": 474902,
+        "p95": 1013212,
+        "total": 111983719
+      },
+      "observations": 82,
+      "rawSha256": "18bc3f7ebc1db0d64b243ca17dcdbc565ece456737053342cd4ba3b5ed8e0e73",
+      "repeatNs": {
+        "n": 82,
+        "p50": 15860,
+        "p95": 26310,
+        "total": 1404171
+      },
+      "reverse": true,
+      "unstable": 0
+    }
+  },
+  "paired": {
+    "improved": 38,
+    "regressed": 0,
+    "unchangedFail": 4,
+    "unchangedPass": 40
+  },
+  "queries": 82,
+  "registration": "80e407606600902caf15e19d7c060139853b8b1a91e43e5728428bfb2fa21cb6",
+  "scenes": 82,
+  "schema": 1,
+  "scoreSha256": "6397c0c1d1b82e64527d47b77382f587f6eaadb8d2f761cfe6fd73447d9b2c4c"
+}

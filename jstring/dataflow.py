@@ -243,7 +243,7 @@ class _Analysis:
             return run.opaque(node, "unresolved-call")
         if target.unit in self.stack or len(self.stack) >= 8 or len(args) != len(target.params):
             return run.opaque(node, "recursive-or-deep-call")
-        if (value := self._numeric(node, args)) is not None:
+        if (value := self.owner.immediate(self, run, node, target, args)) is not None:
             return value
         lang = self.owner.ev.language_of(target.file)
         unit = self.owner.unit_for(target.unit, lang)
@@ -353,6 +353,10 @@ class DataFlow:
     interpreter = Interpreter
     storage_type = staticmethod(declared)
     java_elements = {b"int": "integer", b"boolean": "boolean", b"String": "string", b"double": "float"}
+
+    def immediate(self, caller, run, node, target, args):
+        """Apply a shortcut only if it can preserve this query's evidence contract."""
+        return caller._numeric(node, args)
 
     @staticmethod
     def instructions(unit):

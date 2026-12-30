@@ -1,0 +1,1127 @@
+{
+  "baseline": "b93c403522713bf1df3c4416c27c50ba79807edf4ca8316bc7d29eefe8c98e90",
+  "baselineTotals": {
+    "all-evaluated": 9,
+    "allowed-call-available": 17,
+    "allowed-call-hit": 8,
+    "allowed-callee-available": 5,
+    "allowed-callee-hit": 5,
+    "allowed-return-available": 5,
+    "allowed-return-hit": 5,
+    "answerable": 97,
+    "decision-call-available": 4,
+    "decision-call-hit": 4,
+    "decision-callee-available": 4,
+    "decision-callee-hit": 4,
+    "decision-return-available": 4,
+    "decision-return-hit": 0,
+    "eager-call-available": 5,
+    "eager-call-hit": 3,
+    "eager-callee-available": 3,
+    "eager-callee-hit": 2,
+    "eager-return-available": 4,
+    "eager-return-hit": 0,
+    "exact-call": 95,
+    "exact-callee": 97,
+    "exact-return": 10,
+    "extra-call": 2,
+    "extra-callee": 3,
+    "extra-return": 2,
+    "inner-call-expected": 51,
+    "inner-call-hit": 51,
+    "inner-callee-expected": 38,
+    "inner-callee-hit": 38,
+    "inner-return-expected": 43,
+    "inner-return-hit": 0,
+    "issue-false-confirmation": 3,
+    "issue-missing-inner-return": 31,
+    "issue-missing-primary-return": 83,
+    "issue-missing-type": 1,
+    "issue-outside-call": 2,
+    "issue-outside-callee": 3,
+    "issue-outside-return": 2,
+    "overclaim": 3,
+    "primary-call-expected": 97,
+    "primary-call-hit": 97,
+    "primary-callee-expected": 97,
+    "primary-callee-hit": 97,
+    "primary-return-expected": 106,
+    "primary-return-hit": 15,
+    "protected": 13,
+    "queries": 110,
+    "strict": 10,
+    "type-hint": 4,
+    "value-exact": 97,
+    "with-decisions": 10,
+    "withheld": 10
+  },
+  "candidate": "ab35c7b7e50c314df2f9615d58861b728e7332d64bb8757a2ccf87ee14562af8",
+  "candidateTotals": {
+    "all-evaluated": 91,
+    "allowed-call-available": 17,
+    "allowed-call-hit": 8,
+    "allowed-callee-available": 5,
+    "allowed-callee-hit": 5,
+    "allowed-return-available": 5,
+    "allowed-return-hit": 5,
+    "answerable": 97,
+    "decision-call-available": 4,
+    "decision-call-hit": 4,
+    "decision-callee-available": 4,
+    "decision-callee-hit": 4,
+    "decision-return-available": 4,
+    "decision-return-hit": 4,
+    "eager-call-available": 5,
+    "eager-call-hit": 0,
+    "eager-callee-available": 3,
+    "eager-callee-hit": 0,
+    "eager-return-available": 4,
+    "eager-return-hit": 0,
+    "exact-call": 97,
+    "exact-callee": 97,
+    "exact-return": 97,
+    "extra-callee": 3,
+    "extra-return": 3,
+    "inner-call-expected": 51,
+    "inner-call-hit": 51,
+    "inner-callee-expected": 38,
+    "inner-callee-hit": 38,
+    "inner-return-expected": 43,
+    "inner-return-hit": 43,
+    "issue-false-confirmation": 3,
+    "issue-missing-type": 1,
+    "issue-outside-callee": 3,
+    "issue-outside-return": 3,
+    "overclaim": 3,
+    "primary-call-expected": 97,
+    "primary-call-hit": 97,
+    "primary-callee-expected": 97,
+    "primary-callee-hit": 97,
+    "primary-return-expected": 106,
+    "primary-return-hit": 106,
+    "protected": 13,
+    "queries": 110,
+    "strict": 96,
+    "type-hint": 4,
+    "value-exact": 97,
+    "with-decisions": 96,
+    "withheld": 10
+  },
+  "differences": {
+    "scene001/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "affine"
+    },
+    "scene001/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "affine"
+    },
+    "scene001/site3": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "affine"
+    },
+    "scene002/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "displaced-header"
+    },
+    "scene002/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "displaced-header"
+    },
+    "scene003/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "grouped-expression"
+    },
+    "scene003/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "grouped-expression"
+    },
+    "scene004/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "constant-branches"
+    },
+    "scene004/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "constant-branches"
+    },
+    "scene004/site3": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "constant-branches"
+    },
+    "scene005/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "same-value-distinct-return"
+    },
+    "scene005/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "same-value-distinct-return"
+    },
+    "scene005/site3": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "same-value-distinct-return"
+    },
+    "scene006/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "boolean-routes"
+    },
+    "scene006/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "boolean-routes"
+    },
+    "scene006/site3": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "boolean-routes"
+    },
+    "scene006/site4": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "boolean-routes"
+    },
+    "scene007/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "parameter-correlation"
+    },
+    "scene007/site2": {
+      "baseline": [
+        "missing-primary-return",
+        "missing-type"
+      ],
+      "candidate": [
+        "missing-type"
+      ],
+      "change": "unchangedFail",
+      "family": "parameter-correlation"
+    },
+    "scene007/site3": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "parameter-correlation"
+    },
+    "scene008/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "finite-arguments"
+    },
+    "scene008/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "finite-arguments"
+    },
+    "scene008/site3": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "finite-arguments"
+    },
+    "scene009/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "one-return-two-arms"
+    },
+    "scene009/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "one-return-two-arms"
+    },
+    "scene009/site3": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "one-return-two-arms"
+    },
+    "scene010/site1": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "wide-copy"
+    },
+    "scene010/site2": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "wide-copy"
+    },
+    "scene011/site1": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "different-storages"
+    },
+    "scene011/site2": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "different-storages"
+    },
+    "scene011/site3": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "different-storages"
+    },
+    "scene012/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "same-value-overloads"
+    },
+    "scene012/site2": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "same-value-overloads"
+    },
+    "scene012/site3": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "same-value-overloads"
+    },
+    "scene013/site1": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "static-conditional-type"
+    },
+    "scene013/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "static-conditional-type"
+    },
+    "scene014/site1": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "single-argument-inner"
+    },
+    "scene014/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "single-argument-inner"
+    },
+    "scene014/site3": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "single-argument-inner"
+    },
+    "scene014/site4": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "single-argument-inner"
+    },
+    "scene015/site1": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "shared-inner-method"
+    },
+    "scene015/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "shared-inner-method"
+    },
+    "scene015/site3": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "shared-inner-method"
+    },
+    "scene015/site4": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "shared-inner-method"
+    },
+    "scene015/site5": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "shared-inner-method"
+    },
+    "scene015/site6": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "shared-inner-method"
+    },
+    "scene016/site1": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "callee-in-callee"
+    },
+    "scene016/site2": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "callee-in-callee"
+    },
+    "scene016/site3": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "callee-in-callee"
+    },
+    "scene016/site4": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "callee-in-callee"
+    },
+    "scene017/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "repeat-nesting"
+    },
+    "scene017/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "repeat-nesting"
+    },
+    "scene017/site3": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "repeat-nesting"
+    },
+    "scene017/site4": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "repeat-nesting"
+    },
+    "scene018/site1": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "returns-call-expression"
+    },
+    "scene018/site2": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "returns-call-expression"
+    },
+    "scene019/site1": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "helper-expression-pair"
+    },
+    "scene019/site2": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "helper-expression-pair"
+    },
+    "scene019/site3": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "helper-expression-pair"
+    },
+    "scene020/site1": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "cross-layer-trace"
+    },
+    "scene020/site2": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "cross-layer-trace"
+    },
+    "scene021/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "same-offset-different-file"
+    },
+    "scene021/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "same-offset-different-file"
+    },
+    "scene022/site1": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "nested-overloads"
+    },
+    "scene022/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "nested-overloads"
+    },
+    "scene022/site3": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "nested-overloads"
+    },
+    "scene022/site4": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "nested-overloads"
+    },
+    "scene023/site1": {
+      "baseline": [
+        "missing-inner-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "overwritten-local"
+    },
+    "scene023/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "overwritten-local"
+    },
+    "scene024/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "ignored-expression"
+    },
+    "scene024/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "ignored-expression"
+    },
+    "scene024/site3": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "ignored-expression"
+    },
+    "scene024/site4": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "ignored-expression"
+    },
+    "scene025/site1": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "partially-ignored"
+    },
+    "scene025/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "partially-ignored"
+    },
+    "scene025/site3": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "partially-ignored"
+    },
+    "scene026/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "guard-only"
+    },
+    "scene026/site2": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "guard-only"
+    },
+    "scene027/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "guard-with-data"
+    },
+    "scene027/site2": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "guard-with-data"
+    },
+    "scene028/site1": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return",
+        "outside-call"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "unselected-arm"
+    },
+    "scene028/site2": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return",
+        "outside-call"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "unselected-arm"
+    },
+    "scene028/site3": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "unselected-arm"
+    },
+    "scene029/site1": {
+      "baseline": [
+        "missing-inner-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "two-path-local"
+    },
+    "scene029/site2": {
+      "baseline": [
+        "missing-inner-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "two-path-local"
+    },
+    "scene029/site3": {
+      "baseline": [
+        "missing-inner-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "two-path-local"
+    },
+    "scene030/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "nested-early"
+    },
+    "scene030/site2": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "nested-early"
+    },
+    "scene030/site3": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "nested-early"
+    },
+    "scene031/site1": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "zero-argument-expressions"
+    },
+    "scene031/site2": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "zero-argument-expressions"
+    },
+    "scene031/site3": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "zero-argument-expressions"
+    },
+    "scene031/site4": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "zero-argument-expressions"
+    },
+    "scene032/site1": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "same-inner-site-different-actuals"
+    },
+    "scene032/site2": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "same-inner-site-different-actuals"
+    },
+    "scene032/site3": {
+      "baseline": [
+        "missing-inner-return",
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "same-inner-site-different-actuals"
+    },
+    "scene033/site1": {
+      "baseline": [
+        "false-confirmation",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [
+        "false-confirmation",
+        "outside-callee",
+        "outside-return"
+      ],
+      "change": "unchangedFail",
+      "family": "narrowing-invocation"
+    },
+    "scene034/site1": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "wrong-arity"
+    },
+    "scene035/site1": {
+      "baseline": [
+        "false-confirmation",
+        "outside-callee",
+        "outside-return"
+      ],
+      "candidate": [
+        "false-confirmation",
+        "outside-callee",
+        "outside-return"
+      ],
+      "change": "unchangedFail",
+      "family": "wrong-primitive"
+    },
+    "scene036/site1": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "ambiguous"
+    },
+    "scene037/site1": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "missing-method"
+    },
+    "scene038/site1": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "missing-class"
+    },
+    "scene039/site1": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "privacy"
+    },
+    "scene040/site1": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "instance-context"
+    },
+    "scene041/site1": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "unbounded"
+    },
+    "scene042/site1": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "self-cycle"
+    },
+    "scene043/site1": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "mutual-cycle"
+    },
+    "scene044/site1": {
+      "baseline": [],
+      "candidate": [],
+      "change": "unchangedPass",
+      "family": "missing-inside"
+    },
+    "scene045/site1": {
+      "baseline": [
+        "missing-primary-return"
+      ],
+      "candidate": [],
+      "change": "improved",
+      "family": "isolated-invalid-overload"
+    },
+    "scene045/site2": {
+      "baseline": [
+        "false-confirmation",
+        "outside-callee"
+      ],
+      "candidate": [
+        "false-confirmation",
+        "outside-callee",
+        "outside-return"
+      ],
+      "change": "unchangedFail",
+      "family": "isolated-invalid-overload"
+    }
+  },
+  "manifest": "8ab1ca067abd118cc24646a91149f980eab6a01a56fa5238215c78d3a0c6f802",
+  "measurements": {
+    "baseline-forward.json.gz": {
+      "answerDigest": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722",
+      "bytes": 137626,
+      "compressedSha256": "50ee105ec39dd8e53bf4773f095acbf36a6afce92b41379fe7b91d4120dc5471",
+      "engine": "b93c403522713bf1df3c4416c27c50ba79807edf4ca8316bc7d29eefe8c98e90",
+      "initial": {
+        "n": 45,
+        "p50": 1236864,
+        "p95": 3282156,
+        "total": 146744118
+      },
+      "observations": 110,
+      "rawSha256": "988f2991f8266516ec413c149417b97918d32b9319d11d4b1e3e53cbb116f816",
+      "repeat": {
+        "n": 110,
+        "p50": 28393,
+        "p95": 38392,
+        "total": 3285810
+      },
+      "reverse": false,
+      "sibling": {
+        "n": 65,
+        "p50": 192201,
+        "p95": 335019,
+        "total": 14096268
+      },
+      "unstable": 0
+    },
+    "baseline-reverse.json.gz": {
+      "answerDigest": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722",
+      "bytes": 137600,
+      "compressedSha256": "478b0bf60065013b195d46514657fec39720fec2b596fc5a6a578a8c694a7e7a",
+      "engine": "b93c403522713bf1df3c4416c27c50ba79807edf4ca8316bc7d29eefe8c98e90",
+      "initial": {
+        "n": 45,
+        "p50": 769656,
+        "p95": 2071051,
+        "total": 98755834
+      },
+      "observations": 110,
+      "rawSha256": "93fc00baccecd2af83f4a3cbe972b8253a8ad76952df49733f054a6d56136bc8",
+      "repeat": {
+        "n": 110,
+        "p50": 16381,
+        "p95": 25047,
+        "total": 2067949
+      },
+      "reverse": true,
+      "sibling": {
+        "n": 65,
+        "p50": 112752,
+        "p95": 477127,
+        "total": 10398860
+      },
+      "unstable": 0
+    },
+    "candidate-forward.json.gz": {
+      "answerDigest": "cf6c786c80da9f79ade110cbcd1c0b84f462b33d03c7763fe0711134e7cfd657",
+      "bytes": 162502,
+      "compressedSha256": "3d94d8dccfba493face24cb423b0fa302518c92579af48a2195bd4ecbc89b7d9",
+      "engine": "ab35c7b7e50c314df2f9615d58861b728e7332d64bb8757a2ccf87ee14562af8",
+      "initial": {
+        "n": 45,
+        "p50": 1765688,
+        "p95": 5059555,
+        "total": 176223542
+      },
+      "observations": 110,
+      "rawSha256": "7ef215032812fce47d0e0f20827c1f59f8a5e04e11f69857601e7fa22ee12ede",
+      "repeat": {
+        "n": 110,
+        "p50": 36398,
+        "p95": 68278,
+        "total": 4978150
+      },
+      "reverse": false,
+      "sibling": {
+        "n": 65,
+        "p50": 228399,
+        "p95": 422674,
+        "total": 18036837
+      },
+      "unstable": 0
+    },
+    "candidate-reverse.json.gz": {
+      "answerDigest": "cf6c786c80da9f79ade110cbcd1c0b84f462b33d03c7763fe0711134e7cfd657",
+      "bytes": 162491,
+      "compressedSha256": "0348f956a1de15440664d4484b84ac3ab346a78c4a2deb989fddfe91b4f9ddd1",
+      "engine": "ab35c7b7e50c314df2f9615d58861b728e7332d64bb8757a2ccf87ee14562af8",
+      "initial": {
+        "n": 45,
+        "p50": 1085118,
+        "p95": 3765805,
+        "total": 172236324
+      },
+      "observations": 110,
+      "rawSha256": "902a79466b3eccf9f69db30191a497e636fe1cef96ed507f6290b5e521ccd078",
+      "repeat": {
+        "n": 110,
+        "p50": 19717,
+        "p95": 36779,
+        "total": 2650723
+      },
+      "reverse": true,
+      "sibling": {
+        "n": 65,
+        "p50": 129463,
+        "p95": 554572,
+        "total": 12064865
+      },
+      "unstable": 0
+    }
+  },
+  "paired": {
+    "improved": 86,
+    "regressed": 0,
+    "unchangedFail": 4,
+    "unchangedPass": 20
+  },
+  "queries": 110,
+  "registration": "783c11dc0f4a83b8a445ac82ccbdb90fc1b08322280b8cdd32f4f3f70cffa73a",
+  "scenes": 45,
+  "schema": 1,
+  "scoreSha256": "25687d4b754e1d2b8ec7d91f969220e2dd3ee2211298701338182a14b407d534"
+}

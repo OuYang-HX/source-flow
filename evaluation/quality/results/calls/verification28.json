@@ -1,0 +1,837 @@
+{
+  "evidenceTree": "a93b851498642e92ab1072f3dd3d42f9bf85d65b",
+  "files": {
+    "calls-final28.json": "29ac14b462de10e2fe366d47e35962e5276c467ec281b9e71cb8934e9ee4592a",
+    "cost-paired28.json": "82a7ba9776e745196096dea6987cd1e6ce0c110fbc55fd1db8014782afccf314",
+    "leaf-paired28.json": "74af57f73194e2ccba02349852c0492fdda89e06b862656e8a129e0ff972e610",
+    "observations.json.gz": "66dc3a1f156e00e1875a703ef292bfb451a44f9678d109eda285379cbc235889",
+    "pr28final-a.json": "2cc3332fe93b41c81a2b2eb00bc211446f26ec6f902252433667f009cb4350c8",
+    "pr28final-b.json": "d2544d23794af96848a0552d0a16b88fc3650e063f23f094f254b6ea565c0cdc",
+    "pr28final-c.json": "a80a49a06bba6215819faa9ddf129ac7296c5a92569edbd9848b338ca95a2801",
+    "pr28final-d.json": "2712aa9c6c7108d64bdc89ff0304ce86c6f926c54288302f6c0bbad33779684e",
+    "pr28final-e.json": "5afb9c4a7e18143092674c309ac9d790fb4fc784bdd69ebbefc2c8c2adb6939a",
+    "pr28final-f.json": "d0aec38afa5f9e0997e7a1de12bcfb356d284258f0d440c41e95d13c4d7d49bc",
+    "pr28final-g.json": "d098d395982c951ee9ba50c4c010cc46dffcb43db3d1d711d93f8ce8055a4fb2",
+    "pr28final-h.json": "6ce26229313ac0986e61c1ffbcb965e2ad20b6986aabcfd97bbf5b37be5541a7",
+    "pr28quiet-a.json": "7769b95224199abe16b62c27c38ea62d8ea659cc360b6377e344cdb5e7509714",
+    "pr28quiet-b.json": "c23d3540437802f3bfd1e4fb97cd9d7c771078d27e19266465e41157864cc08b",
+    "pr28quiet-c.json": "499403ca5c3387f6012c49338aa244a4a331a3299c6c5436e0b36161e2a460af",
+    "pr28quiet-d.json": "91b7009920075a37cc6a9c58fea662e10eebb78bcb3d8819be1958d6f1a678a3",
+    "pr28quiet-e.json": "427f7fa6d8a15816564d76565249c2a1bd4898854ba3c51b9b59086449ca3e7d",
+    "pr28quiet-f.json": "38e74bca363722d3085952154a5ba3c975a96cfd036aa9b1b22716654649233b",
+    "pr28quiet-g.json": "7946804507c95e97982f5364b271b38db74d159d84827fd8775258c66a80819b",
+    "pr28quiet-h.json": "30791bf71c035a386a4bee18b9011e5308b6ffa32fb21acef14e0b1046a40bdc",
+    "projection-final28.json": "3e3dce1e35bc3fdbdc364dd690fa0cebf48e2a1e39ee42b3613f6d53be0e5758",
+    "projection-leaf28.json": "2ad6319d93f935bb9f448525f05c35805d0ca5493404215e8087c46d39ece665",
+    "projection-paired28.json": "d187122ff9fe19ae9f620aff9e9bf83d99740554b404d00f7864ef6c605f32a6",
+    "summary.json": "02f7714f7be96650e904eab6b58e4bf93a49a64ff9a6b9cd3f2f55297eeb5fbf"
+  },
+  "matchingHashes": {
+    "call-evidence-quality28/summary": "02f7714f7be96650e904eab6b58e4bf93a49a64ff9a6b9cd3f2f55297eeb5fbf",
+    "compare28-invoke28": "3ea1d1fc896effe4f65b17fb0a99da617fe9629a5685bdcc45655155435aac52",
+    "equivalent-invoke28": "e986cb28f457e196a112beb0356fabb2a4155cb2c71a764a393e274457f4736d",
+    "hash-invoke28": "b1ff9e3c796daa4431a4f0a4177569febfba0332ebe0659bec0deaebbf045fb9"
+  },
+  "records": {
+    "compare28.json": [
+      344748,
+      "3ea1d1fc896effe4f65b17fb0a99da617fe9629a5685bdcc45655155435aac52"
+    ],
+    "dispatch.json": [
+      752541,
+      "376a4f02ff998e8fcc63bb3e5cff7d56cdc0aadb449465a3065f559546194750"
+    ],
+    "endpoint-default.json": [
+      5059311,
+      "ce616a26667144bb5dfa7680fa6c71fd94f36cb1a88a74fafe460bbaf5b1812f"
+    ],
+    "endpoint-literal.json": [
+      5989311,
+      "9c58bc10a805ab9ffae6cdc2095f110ab351020c1966dbba65df46bca583b35f"
+    ],
+    "engine28-adapted-holdout-score.json": [
+      29722,
+      "8957c516f4a1665db36427f36ee11d2c26141acff530b8fb4fc4dd1209eec02c"
+    ],
+    "engine28-adapted-holdout.json": [
+      364404,
+      "57f5573d118b6a5112093004434fd3f197f52efd8fd4938f0a85e0d532c5834e"
+    ],
+    "invocation_applicability.json": [
+      86739,
+      "820eed82071ffbe7b1d86416ca6ce895f7166d5acc7f5e8a40762079595a7af9"
+    ],
+    "invoke28-adapted-holdout-score.json": [
+      29715,
+      "1fa24e4b4a7daf7bc5285628fecbd24f404726f67c74841b374b4c98a3a52141"
+    ],
+    "invoke28-adapted-holdout.json": [
+      369328,
+      "d674fecbd061c181a4a15a713418e93d1f59599d839ba620830c9fe2a33a48fa"
+    ],
+    "legacy-default.json": [
+      247293,
+      "25af903a1f711de3cfc6c0d082cbed749a705da5d7a6e36d17fcd67543952fb7"
+    ],
+    "legacy-literal.json": [
+      252317,
+      "8d921e0d0a11ce947dc11f340499f36b2761ed639986cd7c3055448cf962842d"
+    ],
+    "overload.json": [
+      329790,
+      "59a25f9e2b93e449688e04056c9766c83ce5015545e840f59b40c9979983446d"
+    ],
+    "return_evidence.json": [
+      153365,
+      "dfb15ac6426b96f0cc100e52f9afc4951f8459b3b61de37797a4c1ce0952f84e"
+    ]
+  },
+  "stages": {
+    "engine28": {
+      "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+      "astGrep": "ast-grep 0.51.4",
+      "currentEngineSha256": "6c1da9c4356174dddbe36411aac7c960a9b7fa9d06f50917a3ad474bef0ad6fe",
+      "example": "pass",
+      "julietCCSha256": "ada9d7e1c323d283446df3f55bdee0d00bda1fed786785fe98764d58688f38eb",
+      "manifests": {
+        "evaluation/manifest.json": {
+          "constant": 23,
+          "exact": 37,
+          "exact_rate": 1.0,
+          "finite": 5,
+          "kind_matches": 37,
+          "missing": 0,
+          "total": 37,
+          "unexpected": 0,
+          "unknown": 9,
+          "unknown_rate": 0.24324324324324326,
+          "wrong_constant": 0
+        },
+        "evaluation/paired/manifest.json": {
+          "constant": 0,
+          "exact": 25,
+          "exact_rate": 1.0,
+          "finite": 25,
+          "kind_matches": 25,
+          "missing": 0,
+          "total": 25,
+          "unexpected": 0,
+          "unknown": 0,
+          "unknown_rate": 0.0,
+          "wrong_constant": 0
+        }
+      },
+      "platforms": [
+        {
+          "arch": "x86_64",
+          "git": "git version 2.54.0",
+          "os": "Linux",
+          "packages": {
+            "tree-sitter": "0.25.2",
+            "tree-sitter-java": "0.23.5"
+          },
+          "python": "3.13.18"
+        },
+        {
+          "arch": "x86_64",
+          "git": "git version 2.47.3",
+          "os": "Linux",
+          "packages": {
+            "tree-sitter": "0.25.2",
+            "tree-sitter-java": "0.23.5"
+          },
+          "python": "3.13.5"
+        },
+        {
+          "arch": "AMD64",
+          "git": "git version 2.56.1.windows.2",
+          "os": "Windows",
+          "packages": {
+            "tree-sitter": "0.25.2",
+            "tree-sitter-java": "0.23.5"
+          },
+          "python": "3.13.5"
+        }
+      ],
+      "skipped": 0,
+      "sortedSourceSha256": "da5f75ddaff1a6c21df6a3fb28c4a70a88744aea9527e81437227f3c0563ce3d",
+      "success": true,
+      "taxonomySha256": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+      "testsRun": 2290,
+      "trackedFiles": 1631,
+      "tree": "43880e2f5b93bdae6e8b42b2d8076623a0e89ce3",
+      "verificationTests": [
+        "unittest discover -s tests"
+      ]
+    },
+    "invoke28": {
+      "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+      "astGrep": "ast-grep 0.51.4",
+      "currentEngineSha256": "6ea81e7b2060e99837f56458365dc22a4f537bd6ed3f9e8c7070631f68d7508a",
+      "example": "pass",
+      "julietCCSha256": "ada9d7e1c323d283446df3f55bdee0d00bda1fed786785fe98764d58688f38eb",
+      "manifests": {
+        "evaluation/manifest.json": {
+          "constant": 23,
+          "exact": 37,
+          "exact_rate": 1.0,
+          "finite": 5,
+          "kind_matches": 37,
+          "missing": 0,
+          "total": 37,
+          "unexpected": 0,
+          "unknown": 9,
+          "unknown_rate": 0.24324324324324326,
+          "wrong_constant": 0
+        },
+        "evaluation/paired/manifest.json": {
+          "constant": 0,
+          "exact": 25,
+          "exact_rate": 1.0,
+          "finite": 25,
+          "kind_matches": 25,
+          "missing": 0,
+          "total": 25,
+          "unexpected": 0,
+          "unknown": 0,
+          "unknown_rate": 0.0,
+          "wrong_constant": 0
+        }
+      },
+      "platforms": [
+        {
+          "arch": "x86_64",
+          "git": "git version 2.54.0",
+          "os": "Linux",
+          "packages": {
+            "tree-sitter": "0.25.2",
+            "tree-sitter-java": "0.23.5"
+          },
+          "python": "3.13.18"
+        },
+        {
+          "arch": "x86_64",
+          "git": "git version 2.47.3",
+          "os": "Linux",
+          "packages": {
+            "tree-sitter": "0.25.2",
+            "tree-sitter-java": "0.23.5"
+          },
+          "python": "3.13.5"
+        },
+        {
+          "arch": "AMD64",
+          "git": "git version 2.56.1.windows.2",
+          "os": "Windows",
+          "packages": {
+            "tree-sitter": "0.25.2",
+            "tree-sitter-java": "0.23.5"
+          },
+          "python": "3.13.5"
+        }
+      ],
+      "skipped": 0,
+      "sortedSourceSha256": "3d7fe71ef55165dd1399b0b8fbb97b5a7ed7479b2c4c15641065cb7b96324ca4",
+      "success": true,
+      "taxonomySha256": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+      "testsRun": 2303,
+      "trackedFiles": 1655,
+      "tree": "b7cb3f5e8d34623c3625054cd35fa17c394a9429",
+      "verificationTests": [
+        "unittest discover -s tests"
+      ]
+    },
+    "leaf28": {
+      "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+      "astGrep": "ast-grep 0.51.4",
+      "currentEngineSha256": "a81868c323db4680dd6182be4730fa988e7ef166658225540261415f7b7e310c",
+      "example": "pass",
+      "julietCCSha256": "ada9d7e1c323d283446df3f55bdee0d00bda1fed786785fe98764d58688f38eb",
+      "manifests": {
+        "evaluation/manifest.json": {
+          "constant": 23,
+          "exact": 37,
+          "exact_rate": 1.0,
+          "finite": 5,
+          "kind_matches": 37,
+          "missing": 0,
+          "total": 37,
+          "unexpected": 0,
+          "unknown": 9,
+          "unknown_rate": 0.24324324324324326,
+          "wrong_constant": 0
+        },
+        "evaluation/paired/manifest.json": {
+          "constant": 0,
+          "exact": 25,
+          "exact_rate": 1.0,
+          "finite": 25,
+          "kind_matches": 25,
+          "missing": 0,
+          "total": 25,
+          "unexpected": 0,
+          "unknown": 0,
+          "unknown_rate": 0.0,
+          "wrong_constant": 0
+        }
+      },
+      "platforms": [
+        {
+          "arch": "x86_64",
+          "git": "git version 2.54.0",
+          "os": "Linux",
+          "packages": {
+            "tree-sitter": "0.25.2",
+            "tree-sitter-java": "0.23.5"
+          },
+          "python": "3.13.18"
+        },
+        {
+          "arch": "x86_64",
+          "git": "git version 2.47.3",
+          "os": "Linux",
+          "packages": {
+            "tree-sitter": "0.25.2",
+            "tree-sitter-java": "0.23.5"
+          },
+          "python": "3.13.5"
+        },
+        {
+          "arch": "AMD64",
+          "git": "git version 2.56.1.windows.2",
+          "os": "Windows",
+          "packages": {
+            "tree-sitter": "0.25.2",
+            "tree-sitter-java": "0.23.5"
+          },
+          "python": "3.13.5"
+        }
+      ],
+      "skipped": 0,
+      "sortedSourceSha256": "99ca9ae6471c649a57be9db8f1ea9706024b3e47400a45a0c5d5aa4308405d55",
+      "success": true,
+      "taxonomySha256": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+      "testsRun": 2293,
+      "trackedFiles": 1639,
+      "tree": "8358f7c9523b6399e67f8764dcc44bc40295b523",
+      "verificationTests": [
+        "unittest discover -s tests"
+      ]
+    },
+    "split28": {
+      "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+      "astGrep": "ast-grep 0.51.4",
+      "currentEngineSha256": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+      "example": "pass",
+      "julietCCSha256": "ada9d7e1c323d283446df3f55bdee0d00bda1fed786785fe98764d58688f38eb",
+      "manifests": {
+        "evaluation/manifest.json": {
+          "constant": 23,
+          "exact": 37,
+          "exact_rate": 1.0,
+          "finite": 5,
+          "kind_matches": 37,
+          "missing": 0,
+          "total": 37,
+          "unexpected": 0,
+          "unknown": 9,
+          "unknown_rate": 0.24324324324324326,
+          "wrong_constant": 0
+        },
+        "evaluation/paired/manifest.json": {
+          "constant": 0,
+          "exact": 25,
+          "exact_rate": 1.0,
+          "finite": 25,
+          "kind_matches": 25,
+          "missing": 0,
+          "total": 25,
+          "unexpected": 0,
+          "unknown": 0,
+          "unknown_rate": 0.0,
+          "wrong_constant": 0
+        }
+      },
+      "platforms": [
+        {
+          "arch": "x86_64",
+          "git": "git version 2.54.0",
+          "os": "Linux",
+          "packages": {
+            "tree-sitter": "0.25.2",
+            "tree-sitter-java": "0.23.5"
+          },
+          "python": "3.13.18"
+        },
+        {
+          "arch": "x86_64",
+          "git": "git version 2.47.3",
+          "os": "Linux",
+          "packages": {
+            "tree-sitter": "0.25.2",
+            "tree-sitter-java": "0.23.5"
+          },
+          "python": "3.13.5"
+        },
+        {
+          "arch": "AMD64",
+          "git": "git version 2.56.1.windows.2",
+          "os": "Windows",
+          "packages": {
+            "tree-sitter": "0.25.2",
+            "tree-sitter-java": "0.23.5"
+          },
+          "python": "3.13.5"
+        }
+      ],
+      "skipped": 0,
+      "sortedSourceSha256": "f162fb9502c23a299089798420a8fc8966d3c9effe7b482551b60f5d661e7cbe",
+      "success": true,
+      "taxonomySha256": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+      "testsRun": 2291,
+      "trackedFiles": 1635,
+      "tree": "488b3d843b68023611de04cd91d44d8ea8799e62",
+      "verificationTests": [
+        "unittest discover -s tests"
+      ]
+    }
+  },
+  "timing": {
+    "calls-final28": {
+      "applicable": {
+        "first-p95": {
+          "baseMs": 1.1038,
+          "headMs": 1.0711,
+          "pairedPercent": -4.34
+        },
+        "first-total": {
+          "baseMs": 54.5382,
+          "headMs": 52.0493,
+          "pairedPercent": -2.74
+        },
+        "repeat-p95": {
+          "baseMs": 0.0283,
+          "headMs": 0.0291,
+          "pairedPercent": 1.58
+        },
+        "repeat-total": {
+          "baseMs": 1.699,
+          "headMs": 1.6849,
+          "pairedPercent": -1.0
+        }
+      },
+      "returns": {
+        "first-p95": {
+          "baseMs": 1.5392,
+          "headMs": 1.7541,
+          "pairedPercent": 15.59
+        },
+        "first-total": {
+          "baseMs": 53.4299,
+          "headMs": 54.9306,
+          "pairedPercent": 1.18
+        },
+        "repeat-p95": {
+          "baseMs": 0.0288,
+          "headMs": 0.029,
+          "pairedPercent": 3.9
+        },
+        "repeat-total": {
+          "baseMs": 2.2255,
+          "headMs": 2.2373,
+          "pairedPercent": 1.87
+        }
+      }
+    },
+    "cost-paired28": {
+      "applicable": {
+        "first-p95": {
+          "baseMs": 0.9578,
+          "headMs": 1.1477,
+          "pairedPercent": 9.25
+        },
+        "first-total": {
+          "baseMs": 48.88,
+          "headMs": 51.8148,
+          "pairedPercent": 1.75
+        },
+        "repeat-p95": {
+          "baseMs": 0.0243,
+          "headMs": 0.0281,
+          "pairedPercent": 9.67
+        },
+        "repeat-total": {
+          "baseMs": 1.5334,
+          "headMs": 1.5661,
+          "pairedPercent": 5.32
+        }
+      },
+      "returns": {
+        "first-p95": {
+          "baseMs": 1.3151,
+          "headMs": 2.0795,
+          "pairedPercent": 58.91
+        },
+        "first-total": {
+          "baseMs": 47.2235,
+          "headMs": 62.7219,
+          "pairedPercent": 29.55
+        },
+        "repeat-p95": {
+          "baseMs": 0.0234,
+          "headMs": 0.0277,
+          "pairedPercent": 18.32
+        },
+        "repeat-total": {
+          "baseMs": 1.8798,
+          "headMs": 2.1292,
+          "pairedPercent": 13.1
+        }
+      }
+    },
+    "leaf-paired28": {
+      "applicable": {
+        "first-p95": {
+          "baseMs": 1.1057,
+          "headMs": 1.0506,
+          "pairedPercent": -1.93
+        },
+        "first-total": {
+          "baseMs": 54.7804,
+          "headMs": 50.8481,
+          "pairedPercent": -3.96
+        },
+        "repeat-p95": {
+          "baseMs": 0.0297,
+          "headMs": 0.0294,
+          "pairedPercent": 4.86
+        },
+        "repeat-total": {
+          "baseMs": 1.715,
+          "headMs": 1.6786,
+          "pairedPercent": 0.09
+        }
+      },
+      "returns": {
+        "first-p95": {
+          "baseMs": 1.4703,
+          "headMs": 1.708,
+          "pairedPercent": 16.81
+        },
+        "first-total": {
+          "baseMs": 52.5819,
+          "headMs": 54.2873,
+          "pairedPercent": 1.89
+        },
+        "repeat-p95": {
+          "baseMs": 0.0279,
+          "headMs": 0.0297,
+          "pairedPercent": 4.92
+        },
+        "repeat-total": {
+          "baseMs": 2.1745,
+          "headMs": 2.2078,
+          "pairedPercent": 2.24
+        }
+      }
+    },
+    "prfinal": {
+      "pr": {
+        "first": {
+          "base": {
+            "medianMs": 22.763,
+            "p95Ms": 36.204,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 22.766,
+            "p95Ms": 38.882,
+            "samples": 192
+          }
+        }
+      },
+      "reachability": {
+        "first": {
+          "base": {
+            "medianMs": 133.633,
+            "p95Ms": 208.001,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 135.032,
+            "p95Ms": 213.326,
+            "samples": 192
+          }
+        },
+        "repeat": {
+          "base": {
+            "medianMs": 4.68,
+            "p95Ms": 7.79,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 4.746,
+            "p95Ms": 8.264,
+            "samples": 192
+          }
+        }
+      },
+      "state,constraints": {
+        "first": {
+          "base": {
+            "medianMs": 147.871,
+            "p95Ms": 230.691,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 147.848,
+            "p95Ms": 229.457,
+            "samples": 192
+          }
+        },
+        "repeat": {
+          "base": {
+            "medianMs": 7.424,
+            "p95Ms": 11.813,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 7.509,
+            "p95Ms": 12.096,
+            "samples": 192
+          }
+        }
+      }
+    },
+    "projection-final28": {
+      "allocation": {
+        "first": {
+          "baseMs": 365.448,
+          "headMs": 351.914,
+          "pairedPercent": -5.36
+        },
+        "n": 540,
+        "repeat": {
+          "baseMs": 20.106,
+          "headMs": 19.646,
+          "pairedPercent": -2.68
+        }
+      },
+      "dev": {
+        "first": {
+          "baseMs": 41.028,
+          "headMs": 44.851,
+          "pairedPercent": 12.14
+        },
+        "n": 52,
+        "repeat": {
+          "baseMs": 1.006,
+          "headMs": 1.03,
+          "pairedPercent": 6.28
+        }
+      },
+      "scope": {
+        "first": {
+          "baseMs": 12.856,
+          "headMs": 12.561,
+          "pairedPercent": -1.82
+        },
+        "n": 271,
+        "repeat": {
+          "baseMs": 5.85,
+          "headMs": 5.839,
+          "pairedPercent": 0.17
+        }
+      },
+      "sealed": {
+        "first": {
+          "baseMs": 35.854,
+          "headMs": 36.354,
+          "pairedPercent": 4.28
+        },
+        "n": 51,
+        "repeat": {
+          "baseMs": 1.027,
+          "headMs": 1.04,
+          "pairedPercent": 3.05
+        }
+      }
+    },
+    "projection-leaf28": {
+      "allocation": {
+        "first": {
+          "baseMs": 354.307,
+          "headMs": 363.109,
+          "pairedPercent": 1.81
+        },
+        "n": 540,
+        "repeat": {
+          "baseMs": 18.94,
+          "headMs": 21.018,
+          "pairedPercent": 12.06
+        }
+      },
+      "dev": {
+        "first": {
+          "baseMs": 41.406,
+          "headMs": 43.987,
+          "pairedPercent": 5.2
+        },
+        "n": 52,
+        "repeat": {
+          "baseMs": 1.004,
+          "headMs": 1.103,
+          "pairedPercent": 8.96
+        }
+      },
+      "scope": {
+        "first": {
+          "baseMs": 12.568,
+          "headMs": 12.766,
+          "pairedPercent": 2.75
+        },
+        "n": 271,
+        "repeat": {
+          "baseMs": 5.899,
+          "headMs": 5.787,
+          "pairedPercent": 3.25
+        }
+      },
+      "sealed": {
+        "first": {
+          "baseMs": 35.314,
+          "headMs": 36.552,
+          "pairedPercent": 6.06
+        },
+        "n": 51,
+        "repeat": {
+          "baseMs": 1.008,
+          "headMs": 1.119,
+          "pairedPercent": 11.54
+        }
+      }
+    },
+    "projection-paired28": {
+      "allocation": {
+        "first": {
+          "baseMs": 354.93,
+          "headMs": 351.429,
+          "pairedPercent": -2.11
+        },
+        "n": 540,
+        "repeat": {
+          "baseMs": 20.261,
+          "headMs": 19.648,
+          "pairedPercent": 1.08
+        }
+      },
+      "dev": {
+        "first": {
+          "baseMs": 41.535,
+          "headMs": 42.098,
+          "pairedPercent": -0.46
+        },
+        "n": 52,
+        "repeat": {
+          "baseMs": 1.015,
+          "headMs": 1.013,
+          "pairedPercent": -4.01
+        }
+      },
+      "scope": {
+        "first": {
+          "baseMs": 13.229,
+          "headMs": 12.791,
+          "pairedPercent": -4.1
+        },
+        "n": 271,
+        "repeat": {
+          "baseMs": 5.928,
+          "headMs": 5.784,
+          "pairedPercent": -3.54
+        }
+      },
+      "sealed": {
+        "first": {
+          "baseMs": 35.266,
+          "headMs": 37.008,
+          "pairedPercent": 0.96
+        },
+        "n": 51,
+        "repeat": {
+          "baseMs": 1.013,
+          "headMs": 1.031,
+          "pairedPercent": 2.43
+        }
+      }
+    },
+    "prquiet": {
+      "pr": {
+        "first": {
+          "base": {
+            "medianMs": 20.669,
+            "p95Ms": 25.034,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 20.643,
+            "p95Ms": 25.317,
+            "samples": 192
+          }
+        }
+      },
+      "reachability": {
+        "first": {
+          "base": {
+            "medianMs": 126.175,
+            "p95Ms": 142.785,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 126.727,
+            "p95Ms": 145.477,
+            "samples": 192
+          }
+        },
+        "repeat": {
+          "base": {
+            "medianMs": 3.938,
+            "p95Ms": 6.125,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 4.08,
+            "p95Ms": 6.166,
+            "samples": 192
+          }
+        }
+      },
+      "state,constraints": {
+        "first": {
+          "base": {
+            "medianMs": 139.094,
+            "p95Ms": 157.686,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 139.13,
+            "p95Ms": 162.666,
+            "samples": 192
+          }
+        },
+        "repeat": {
+          "base": {
+            "medianMs": 6.477,
+            "p95Ms": 8.897,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 6.513,
+            "p95Ms": 9.35,
+            "samples": 192
+          }
+        }
+      }
+    }
+  }
+}

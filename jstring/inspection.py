@@ -376,7 +376,10 @@ class Inspector:
     """One source snapshot. Reuse syntax, function indexes and CFGs across queries."""
 
     def __init__(self, sources: Mapping[str, str | bytes] | Evaluator, *,
-                 languages: Mapping[str, str] | None = None):
+                 languages: Mapping[str, str] | None = None, literal_endpoints: bool = False):
+        if type(literal_endpoints) is not bool:
+            raise ValueError("expected a boolean literal endpoint policy")
+        self._literal_endpoints = literal_endpoints
         if isinstance(sources, Evaluator):
             if languages is not None:
                 raise ValueError("languages already set on evaluator")
@@ -393,7 +396,8 @@ class Inspector:
         self._projections = self._integer_flow = self._partition_flow = self._inferred_flow = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
-        view = Inspector(self.evaluator.updated(sources, languages=languages))
+        view = Inspector(self.evaluator.updated(sources, languages=languages),
+                         literal_endpoints=self._literal_endpoints)
         view._unit.reuse(self._unit, view.evaluator)
         return view
 
@@ -681,8 +685,8 @@ class Inspector:
             if unit.lang != "java":
                 return dict(complete=False, reasons=["requires Java integral storage"])
             if self._inferred_flow is None:
-                from .inferred_constraints import DeclaredCalls, InferredFlow
-                resolver = DeclaredCalls(self.evaluator, unit_for=self._unit)
+                from .inferred_constraints import ApplicationCalls, InferredFlow
+                resolver = ApplicationCalls(self.evaluator, unit_for=self._unit)
                 self._inferred_flow = InferredFlow(self.evaluator, resolver, self._unit)
             return self._inferred_flow.describe("inferred", file, node, unit)
         if key in _INTEGER_FACTS:
@@ -716,7 +720,7 @@ class Inspector:
             if key == "argument_sources":
                 if self._argument_sources is None:
                     from .argument_sources import ArgumentSources
-                    self._argument_sources = ArgumentSources(self._callers)
+                    self._argument_sources = ArgumentSources(self._callers, literal_endpoints=self._literal_endpoints)
                 return self._argument_sources._snapshot(file, node, unit)
         if key == "dependencies":
             if self._dependencies is None:

@@ -1,0 +1,1610 @@
+{
+  "pairs": [
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 882160,
+              "total": 43936070
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 23925,
+              "total": 1428848
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1288254,
+              "total": 45971194
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 20228,
+              "total": 1745545
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 984943,
+              "total": 48408553
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 25908,
+              "total": 1533704
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2698948,
+              "total": 75729584
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 54683,
+              "total": 2890344
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "base",
+        "head"
+      ],
+      "reverse": false
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 964074,
+              "total": 47391098
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 23825,
+              "total": 1531362
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1364518,
+              "total": 47811188
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 27371,
+              "total": 1885713
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 995323,
+              "total": 46315654
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 23274,
+              "total": 1450950
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 1961632,
+              "total": 60121836
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 22462,
+              "total": 1992503
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "head",
+        "base"
+      ],
+      "reverse": false
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1114898,
+              "total": 50840492
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 23735,
+              "total": 1535377
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1304525,
+              "total": 48972016
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 22302,
+              "total": 2101512
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1061096,
+              "total": 52759405
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 30096,
+              "total": 1695258
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2086526,
+              "total": 61968401
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 24596,
+              "total": 2129576
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "base",
+        "head"
+      ],
+      "reverse": true
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 946090,
+              "total": 47990164
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 22352,
+              "total": 1426526
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1249361,
+              "total": 44487142
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 19497,
+              "total": 1757592
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 984623,
+              "total": 50415226
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 24396,
+              "total": 1517155
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 1986918,
+              "total": 62971623
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 24306,
+              "total": 2115755
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "head",
+        "base"
+      ],
+      "reverse": true
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 857794,
+              "total": 44101234
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 25679,
+              "total": 1419253
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1278226,
+              "total": 46078066
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 19977,
+              "total": 1747691
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1245633,
+              "total": 53572257
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 37080,
+              "total": 1724368
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2334804,
+              "total": 73769927
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 44003,
+              "total": 2747684
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "base",
+        "head"
+      ],
+      "reverse": false
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 951450,
+              "total": 49707420
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 25147,
+              "total": 1556128
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1435931,
+              "total": 50205370
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 25729,
+              "total": 2057258
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1072418,
+              "total": 49824767
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 27581,
+              "total": 1603139
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2097265,
+              "total": 64003044
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 28523,
+              "total": 2108308
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "head",
+        "base"
+      ],
+      "reverse": false
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1162738,
+              "total": 55077385
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 28393,
+              "total": 1672578
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1356643,
+              "total": 48854537
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 27652,
+              "total": 1942585
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1176935,
+              "total": 53931636
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 25027,
+              "total": 1552630
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2008590,
+              "total": 62472179
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 33844,
+              "total": 2341636
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "base",
+        "head"
+      ],
+      "reverse": true
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 945259,
+              "total": 47728496
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 22262,
+              "total": 1464262
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1241205,
+              "total": 44293103
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 20989,
+              "total": 1787923
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1237348,
+              "total": 52562822
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 25368,
+              "total": 1529716
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2080975,
+              "total": 61856609
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 32311,
+              "total": 2091062
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "head",
+        "base"
+      ],
+      "reverse": true
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 889664,
+              "total": 44257543
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 23234,
+              "total": 1442167
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1280639,
+              "total": 45523581
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 21881,
+              "total": 1781449
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1223682,
+              "total": 55264273
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 37320,
+              "total": 1782518
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2046791,
+              "total": 63738893
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 30708,
+              "total": 2143845
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "base",
+        "head"
+      ],
+      "reverse": false
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 935420,
+              "total": 49184860
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 25919,
+              "total": 1543327
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1340503,
+              "total": 50284712
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 24416,
+              "total": 2032562
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1098416,
+              "total": 47900002
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 25238,
+              "total": 1654741
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2128595,
+              "total": 62043860
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 27923,
+              "total": 2168368
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "head",
+        "base"
+      ],
+      "reverse": false
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1103707,
+              "total": 51817500
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 25728,
+              "total": 1671046
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1274398,
+              "total": 45852468
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 22171,
+              "total": 1870305
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1138271,
+              "total": 50625175
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 35226,
+              "total": 1682642
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 1949568,
+              "total": 58996366
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 23814,
+              "total": 2026566
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "base",
+        "head"
+      ],
+      "reverse": true
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1026191,
+              "total": 48834425
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 22272,
+              "total": 1445606
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1257176,
+              "total": 44461339
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 20328,
+              "total": 1777011
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1053292,
+              "total": 51354974
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 28885,
+              "total": 1597927
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2030761,
+              "total": 60751474
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 21972,
+              "total": 2000392
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "head",
+        "base"
+      ],
+      "reverse": true
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 894103,
+              "total": 45937477
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 22432,
+              "total": 1461367
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1330153,
+              "total": 45681613
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 20058,
+              "total": 1710100
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 976397,
+              "total": 45977878
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 31900,
+              "total": 1492912
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 1954909,
+              "total": 58470025
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 24526,
+              "total": 1943079
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "base",
+        "head"
+      ],
+      "reverse": false
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 933958,
+              "total": 46420742
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 23214,
+              "total": 1476410
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1349969,
+              "total": 49674988
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 27281,
+              "total": 2118605
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1165834,
+              "total": 48827701
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 25458,
+              "total": 1488452
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2226869,
+              "total": 70375065
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 39455,
+              "total": 2529833
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "head",
+        "base"
+      ],
+      "reverse": false
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 989142,
+              "total": 48925495
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 23835,
+              "total": 1545204
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1310355,
+              "total": 47244732
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 21631,
+              "total": 1912952
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 963143,
+              "total": 49526682
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 24366,
+              "total": 1495487
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 1946532,
+              "total": 60405235
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 24265,
+              "total": 2066193
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "base",
+        "head"
+      ],
+      "reverse": true
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1025189,
+              "total": 52810906
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 30958,
+              "total": 1612533
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1300657,
+              "total": 46161349
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 27322,
+              "total": 1873956
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1170763,
+              "total": 52274696
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 25288,
+              "total": 1868132
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2094050,
+              "total": 63097805
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 29215,
+              "total": 2136550
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "head",
+        "base"
+      ],
+      "reverse": true
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 876450,
+              "total": 46027594
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 22403,
+              "total": 1436076
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1319903,
+              "total": 46331317
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 22523,
+              "total": 1784659
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 953154,
+              "total": 44916301
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 28593,
+              "total": 1440766
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 1958474,
+              "total": 57761402
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 24175,
+              "total": 1935142
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "base",
+        "head"
+      ],
+      "reverse": false
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1096584,
+              "total": 50323940
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 26890,
+              "total": 1543402
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1383712,
+              "total": 52545729
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 37691,
+              "total": 2106754
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1198545,
+              "total": 54782906
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 32061,
+              "total": 1711698
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2641689,
+              "total": 81963272
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 61015,
+              "total": 3119304
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "head",
+        "base"
+      ],
+      "reverse": false
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1103015,
+              "total": 53617286
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 28423,
+              "total": 1605179
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1361412,
+              "total": 50659830
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 26910,
+              "total": 2020211
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1180581,
+              "total": 53053881
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 28543,
+              "total": 1735485
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2136641,
+              "total": 64016000
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 27472,
+              "total": 2183794
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "base",
+        "head"
+      ],
+      "reverse": true
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1111702,
+              "total": 54303973
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 29335,
+              "total": 1619390
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1368576,
+              "total": 50021100
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 25157,
+              "total": 1977111
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1206701,
+              "total": 53287057
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 27231,
+              "total": 1516705
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 1878684,
+              "total": 62018473
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 35827,
+              "total": 2507371
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "head",
+        "base"
+      ],
+      "reverse": true
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 886688,
+              "total": 45272845
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 22282,
+              "total": 1405550
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1301508,
+              "total": 47202218
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 24886,
+              "total": 1868477
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1052070,
+              "total": 47080041
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 29406,
+              "total": 1492186
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 1961491,
+              "total": 59323791
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 22272,
+              "total": 1920890
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "base",
+        "head"
+      ],
+      "reverse": false
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 926473,
+              "total": 47501762
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 24736,
+              "total": 1518191
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1385486,
+              "total": 51613692
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 24355,
+              "total": 1855459
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1459827,
+              "total": 62567387
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 44133,
+              "total": 2016223
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2861544,
+              "total": 79102044
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 47629,
+              "total": 2788953
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "head",
+        "base"
+      ],
+      "reverse": false
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1102805,
+              "total": 53143783
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 26981,
+              "total": 1727111
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1284597,
+              "total": 47053018
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 21951,
+              "total": 1912447
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1157197,
+              "total": 52956879
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 24857,
+              "total": 1543246
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2078119,
+              "total": 63483530
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 26910,
+              "total": 2128886
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "base",
+        "head"
+      ],
+      "reverse": true
+    },
+    {
+      "base": {
+        "engine": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1096453,
+              "total": 52887740
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 31689,
+              "total": 1716213
+            },
+            "responses": "67ec1d7e0adf337de0d342c1ba2488f84c6a63577bdda177b36948feefa8c907"
+          },
+          "returns": {
+            "first": {
+              "p95": 1500974,
+              "total": 49179384
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 32922,
+              "total": 2340456
+            },
+            "responses": "6a515b42a3bcf1d6807d02f1ea4e7c59c0a945305a991e3f3779ba326f687722"
+          }
+        }
+      },
+      "head": {
+        "engine": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af",
+        "results": {
+          "applicable": {
+            "first": {
+              "p95": 1217711,
+              "total": 54092351
+            },
+            "n": 82,
+            "repeat": {
+              "p95": 29606,
+              "total": 1579533
+            },
+            "responses": "5e231184a01a8a5b92358a71343349e14a6398b38c371792f9964e2ef14c427b"
+          },
+          "returns": {
+            "first": {
+              "p95": 2213094,
+              "total": 64142895
+            },
+            "n": 110,
+            "repeat": {
+              "p95": 25418,
+              "total": 2125511
+            },
+            "responses": "c9ed85636293302a312f14ee16efd94f259973860b1c67d79b2d5cf66d26c284"
+          }
+        }
+      },
+      "order": [
+        "head",
+        "base"
+      ],
+      "reverse": true
+    }
+  ],
+  "stats": {
+    "applicable": {
+      "first-p95": {
+        "baseMs": 0.9578,
+        "headMs": 1.1477,
+        "pairedPercent": 9.25
+      },
+      "first-total": {
+        "baseMs": 48.88,
+        "headMs": 51.8148,
+        "pairedPercent": 1.75
+      },
+      "repeat-p95": {
+        "baseMs": 0.0243,
+        "headMs": 0.0281,
+        "pairedPercent": 9.67
+      },
+      "repeat-total": {
+        "baseMs": 1.5334,
+        "headMs": 1.5661,
+        "pairedPercent": 5.32
+      }
+    },
+    "returns": {
+      "first-p95": {
+        "baseMs": 1.3151,
+        "headMs": 2.0795,
+        "pairedPercent": 58.91
+      },
+      "first-total": {
+        "baseMs": 47.2235,
+        "headMs": 62.7219,
+        "pairedPercent": 29.55
+      },
+      "repeat-p95": {
+        "baseMs": 0.0234,
+        "headMs": 0.0277,
+        "pairedPercent": 18.32
+      },
+      "repeat-total": {
+        "baseMs": 1.8798,
+        "headMs": 2.1292,
+        "pairedPercent": 13.1
+      }
+    }
+  }
+}

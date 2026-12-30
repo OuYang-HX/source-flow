@@ -1,0 +1,2175 @@
+{
+  "details": {
+    "bad-arity": [
+      "withheld",
+      "withheld",
+      "withheld"
+    ],
+    "bad-array": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "bad-assign-bool": [
+      "bad",
+      "bad",
+      "bad"
+    ],
+    "bad-assign-final": [
+      "bad",
+      "bad",
+      "bad"
+    ],
+    "bad-assign-narrow": [
+      "bad",
+      "bad",
+      "bad"
+    ],
+    "bad-assign-nested": [
+      "bad",
+      "bad",
+      "bad"
+    ],
+    "bad-assign-unknown": [
+      "bad",
+      "bad",
+      "bad"
+    ],
+    "bad-assignment-unread": [
+      "bad",
+      "bad",
+      "bad"
+    ],
+    "bad-binary": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "bad-boolcond": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "bad-cast": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "bad-compound-bool": [
+      "bad",
+      "bad",
+      "bad"
+    ],
+    "bad-float-over": [
+      "bad",
+      "bad",
+      "bad"
+    ],
+    "bad-increment": [
+      "bad",
+      "bad",
+      "bad"
+    ],
+    "bad-java-string": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "bad-literal-char": [
+      "bad",
+      "bad",
+      "bad"
+    ],
+    "bad-long": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "bad-null": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "bad-range": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "bad-ternary": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "bad-ternary-collect": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "bad-ternary-double": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "bad-unbound": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "count-1": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "count-16": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "count-24": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "count-40": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "count-48": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "count-60": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "count-64": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "count-65": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "count-8": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-mixed-10": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-mixed-11": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-mixed-12": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-mixed-13": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-mixed-14": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-mixed-16": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-mixed-20": [
+      "exact",
+      "miss",
+      "miss"
+    ],
+    "depth-mixed-23": [
+      "exact",
+      "miss",
+      "miss"
+    ],
+    "depth-mixed-24": [
+      "exact",
+      "miss",
+      "miss"
+    ],
+    "depth-mixed-25": [
+      "exact",
+      "miss",
+      "miss"
+    ],
+    "depth-mixed-31": [
+      "exact",
+      "miss",
+      "miss"
+    ],
+    "depth-mixed-32": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-mixed-33": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-mixed-40": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-mixed-48": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-mixed-49": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-mixed-5": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-mixed-64": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-mixed-8": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-over-10": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-over-11": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-over-12": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-over-13": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-over-14": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-over-16": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-over-20": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-over-23": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-over-24": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-over-25": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-over-31": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-over-32": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-over-33": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-over-40": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-over-48": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-over-49": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-over-5": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-over-64": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-over-8": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-solo-10": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-solo-11": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-solo-12": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-solo-13": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-solo-14": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-solo-16": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-solo-20": [
+      "exact",
+      "miss",
+      "miss"
+    ],
+    "depth-solo-23": [
+      "exact",
+      "miss",
+      "miss"
+    ],
+    "depth-solo-24": [
+      "exact",
+      "miss",
+      "miss"
+    ],
+    "depth-solo-25": [
+      "exact",
+      "miss",
+      "miss"
+    ],
+    "depth-solo-31": [
+      "exact",
+      "miss",
+      "miss"
+    ],
+    "depth-solo-32": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-solo-33": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-solo-40": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-solo-48": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-solo-49": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-solo-5": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "depth-solo-64": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "depth-solo-8": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "eager-mixed-return": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "eager-precise-call": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "eager-same-return": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "eager-skip-division": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "eager-unused-operand": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "eager-zero-division": [
+      "withheld",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-boolean-boolean": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-boolean-byte": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-boolean-char": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-boolean-double": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-boolean-float": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-boolean-int": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-boolean-long": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-boolean-short": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-byte-boolean": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-byte-byte": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-byte-char": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-byte-double": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-byte-float": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-byte-int": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-byte-long": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-byte-short": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-char-boolean": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-char-byte": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-char-char": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-char-double": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-char-float": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-char-int": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-char-long": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-char-short": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-double-boolean": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-double-byte": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-double-char": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-double-double": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-double-float": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-double-int": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-double-long": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-double-short": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-float-boolean": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-float-byte": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-float-char": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-float-double": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-float-float": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-float-int": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-float-long": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-float-short": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-int-boolean": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-int-byte": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-int-char": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-int-double": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-int-float": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-int-int": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-int-long": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-int-short": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-long-boolean": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-long-byte": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-long-char": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-long-double": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-long-float": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-long-int": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-long-long": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-long-short": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-short-boolean": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-short-byte": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-short-char": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "matrix-short-double": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-short-float": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-short-int": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-short-long": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "matrix-short-short": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "nested-bool-return": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "nested-both-long": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "nested-byte-int": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "nested-either-double": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "nested-float-target": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "nested-invalid-inner": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "nested-invalid-outer": [
+      "bad",
+      "withheld",
+      "withheld"
+    ],
+    "nested-short-int": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "nonprimitive-Integer": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "nonprimitive-Object": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "nonprimitive-String": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "nonprimitive-exact-Integer": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "nonprimitive-exact-Object": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "nonprimitive-exact-String": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "numeric-check-boolean-192": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "numeric-check-boolean-193": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "numeric-check-double-185": [
+      "broad",
+      "broad",
+      "broad"
+    ],
+    "numeric-check-double-186": [
+      "broad",
+      "broad",
+      "broad"
+    ],
+    "numeric-check-double-189": [
+      "broad",
+      "broad",
+      "broad"
+    ],
+    "numeric-check-float-181": [
+      "broad",
+      "broad",
+      "broad"
+    ],
+    "numeric-check-float-182": [
+      "broad",
+      "broad",
+      "broad"
+    ],
+    "numeric-check-float-183": [
+      "broad",
+      "broad",
+      "broad"
+    ],
+    "numeric-check-float-184": [
+      "broad",
+      "broad",
+      "broad"
+    ],
+    "numeric-check-float-187": [
+      "broad",
+      "broad",
+      "broad"
+    ],
+    "numeric-check-float-188": [
+      "broad",
+      "broad",
+      "broad"
+    ],
+    "numeric-check-int-190": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "numeric-check-long-191": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-arith": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-assignment": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-bool-bit": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-bool-boolexpr": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-bool-cast": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-bool-cond": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-bool-eq": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-bool-method": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-bool-not": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-byte-alt": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-byte-call": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-byte-final": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-byte-float": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-byte-localcalc": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-byte-unfinal": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-cast-double": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-char-negative": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-char-short": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-char-zero": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-compound": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-constant-negzero": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "overloaded-double-long": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-float-assignment": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "overloaded-float-call": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-flt-add": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-flt-cast": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-flt-compare": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-flt-decimal": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-flt-negative": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "overloaded-flt-raw": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-long-cond": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-long-float": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-long-shift": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-mint": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-mlong": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-post-increment": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-post-increment-float": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "overloaded-pre-increment": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-short-constant": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-short-join": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-short-narrow": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-short-shift": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "overloaded-ternary-not-small": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "overloaded-ternary-small": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "overloaded-typed-var": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-typed-var-call": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "overloaded-typed-var-float": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "parenthesized-0": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "parenthesized-1": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "parenthesized-12": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "parenthesized-16": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "parenthesized-17": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "parenthesized-2": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "parenthesized-24": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "parenthesized-32": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "parenthesized-4": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "parenthesized-40": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "parenthesized-8": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "ranking-float-double-byte": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "ranking-float-double-char": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "ranking-float-double-int": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "ranking-float-double-long": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "ranking-int-long-float-byte": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "ranking-int-long-float-char": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "ranking-int-long-float-int": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "ranking-int-long-float-long": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "ranking-long-double-byte": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "ranking-long-double-char": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "ranking-long-double-int": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "ranking-long-double-long": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "ranking-short-float-double-byte": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "ranking-short-float-double-char": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "ranking-short-float-double-int": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "ranking-short-float-double-long": [
+      "miss",
+      "exact",
+      "exact"
+    ],
+    "ranking-short-int-byte": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "ranking-short-int-char": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "ranking-short-int-int": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "ranking-short-int-long": [
+      "withheld",
+      "withheld",
+      "withheld"
+    ],
+    "shadow-extinct": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "shadow-field": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "shadow-i-field": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "shadow-i-local": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "shadow-i-local-var": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "shadow-i-parameter": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "shadow-i-plain": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "shadow-local": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "shadow-local-alias": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "shadow-local-var": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "shadow-parameter": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "shadow-parameter-other": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "shadow-plain": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-arith": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-assignment": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-bool-bit": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-bool-boolexpr": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-bool-cast": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-bool-cond": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-bool-eq": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-bool-method": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-bool-not": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-byte-alt": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-byte-call": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-byte-final": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-byte-float": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-byte-localcalc": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-byte-unfinal": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-cast-double": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-char-negative": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-char-short": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-char-zero": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-compound": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-constant-negzero": [
+      "exact",
+      "miss",
+      "miss"
+    ],
+    "solo-double-long": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-float-assignment": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "solo-float-call": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-flt-add": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-flt-cast": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-flt-compare": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-flt-decimal": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-flt-negative": [
+      "exact",
+      "miss",
+      "miss"
+    ],
+    "solo-flt-raw": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-long-cond": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-long-float": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-long-shift": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-mint": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-mlong": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-post-increment": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-post-increment-float": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "solo-pre-increment": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-short-constant": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-short-join": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-short-narrow": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-short-shift": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-ternary-not-small": [
+      "exact",
+      "miss",
+      "miss"
+    ],
+    "solo-ternary-small": [
+      "exact",
+      "miss",
+      "miss"
+    ],
+    "solo-typed-var": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-typed-var-call": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "solo-typed-var-float": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "stack-over-11": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "stack-over-15": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "stack-over-3": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "stack-over-5": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "stack-over-6": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "stack-over-7": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "stack-over-8": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "stack-over-9": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "stack-solo-11": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "stack-solo-15": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "stack-solo-3": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "stack-solo-5": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "stack-solo-6": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "stack-solo-7": [
+      "exact",
+      "exact",
+      "exact"
+    ],
+    "stack-solo-8": [
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "stack-solo-9": [
+      "miss",
+      "miss",
+      "miss"
+    ]
+  },
+  "engines": {
+    "leaf28": "a81868c323db4680dd6182be4730fa988e7ef166658225540261415f7b7e310c",
+    "pathsrelease": "e66ac9693f1e31cba5302d606ca8cebceb41a69279a987ce58c43d8bd43d7e98",
+    "split28": "632cc380849a197b2b32c48c5b53531a82bd96e33837e5ae445eb2806091d8af"
+  },
+  "manifest": "c7a4b7085ad193288703156c78752a5053636172a5bf29216cb5f7bbbfe6af55",
+  "measurements": {
+    "leaf28-forward.json.gz": {
+      "answerDigest": "e7cd98a5dc60f73f304233efa84b9e0c83d75a2ada8b00d2eeb9e63b87b617f7",
+      "changes": {},
+      "checkedReturnSpans": 11,
+      "compressedSha256": "12e09f1e8d4a45a1a5e0abf061d90d26bee5fd1a1fe6d08bb89ac90bab1accbe",
+      "counts": {
+        "bad": 10,
+        "broad": 9,
+        "exact": 191,
+        "miss": 76,
+        "withheld": 54
+      },
+      "exactReturnSpans": 11,
+      "firstNs": {
+        "all": {
+          "maximum": 77918967,
+          "n": 527,
+          "p50": 375085,
+          "p95": 3401118,
+          "total": 546847516
+        },
+        "count": {
+          "maximum": 4069004,
+          "n": 17,
+          "p50": 622230,
+          "p95": 4069004,
+          "total": 14961873
+        },
+        "depth": {
+          "maximum": 15943831,
+          "n": 228,
+          "p50": 324631,
+          "p95": 6966905,
+          "total": 333542678
+        },
+        "ordinary": {
+          "maximum": 77918967,
+          "n": 266,
+          "p50": 363764,
+          "p95": 545696,
+          "total": 176088492
+        },
+        "stack": {
+          "maximum": 3537234,
+          "n": 16,
+          "p50": 1308762,
+          "p95": 3537234,
+          "total": 22254473
+        }
+      },
+      "missingStaticTypes": [
+        "count-24"
+      ],
+      "rawSha256": "b6490187a7d8fec2f105ebc39289a3112aee631a6e059120f1c100f6f138ced0",
+      "repeatNs": {
+        "maximum": 273956,
+        "n": 527,
+        "p50": 16030,
+        "p95": 68459,
+        "total": 13000809
+      }
+    },
+    "leaf28-reverse.json.gz": {
+      "answerDigest": "e7cd98a5dc60f73f304233efa84b9e0c83d75a2ada8b00d2eeb9e63b87b617f7",
+      "changes": {},
+      "checkedReturnSpans": 11,
+      "compressedSha256": "93cef052f7d47442a258794dee74d6f0dd12f5300fd57621360850bcc86e6bef",
+      "counts": {
+        "bad": 10,
+        "broad": 9,
+        "exact": 191,
+        "miss": 76,
+        "withheld": 54
+      },
+      "exactReturnSpans": 11,
+      "firstNs": {
+        "all": {
+          "maximum": 14276144,
+          "n": 527,
+          "p50": 249209,
+          "p95": 3174441,
+          "total": 399872840
+        },
+        "count": {
+          "maximum": 5948630,
+          "n": 17,
+          "p50": 243278,
+          "p95": 5948630,
+          "total": 13318070
+        },
+        "depth": {
+          "maximum": 14276144,
+          "n": 228,
+          "p50": 225414,
+          "p95": 6014733,
+          "total": 300675743
+        },
+        "ordinary": {
+          "maximum": 1893272,
+          "n": 266,
+          "p50": 246133,
+          "p95": 417986,
+          "total": 70663446
+        },
+        "stack": {
+          "maximum": 1261492,
+          "n": 16,
+          "p50": 973782,
+          "p95": 1261492,
+          "total": 15215581
+        }
+      },
+      "missingStaticTypes": [
+        "count-24"
+      ],
+      "rawSha256": "baba3ae39359ea692669695c01d45c679e3648746173caf81879c6a2398ddfc5",
+      "repeatNs": {
+        "maximum": 1374305,
+        "n": 527,
+        "p50": 12143,
+        "p95": 68198,
+        "total": 12347032
+      }
+    },
+    "pathsrelease-forward.json.gz": {
+      "answerDigest": "742c6edea8507dbeffdede315bccd1d77ad047224d47b4a2df3504b8944bdc00",
+      "changes": {},
+      "checkedReturnSpans": 11,
+      "compressedSha256": "248234c76646cbe4a11adc11107c42f9f90b36671b86ef6e7177b4eb1695a192",
+      "counts": {
+        "bad": 61,
+        "broad": 9,
+        "exact": 170,
+        "miss": 97,
+        "withheld": 3
+      },
+      "exactReturnSpans": 0,
+      "firstNs": {
+        "all": {
+          "maximum": 58113592,
+          "n": 527,
+          "p50": 347023,
+          "p95": 2089461,
+          "total": 355755572
+        },
+        "count": {
+          "maximum": 9426443,
+          "n": 17,
+          "p50": 455507,
+          "p95": 9426443,
+          "total": 23316875
+        },
+        "depth": {
+          "maximum": 5416941,
+          "n": 228,
+          "p50": 280979,
+          "p95": 3047683,
+          "total": 154793506
+        },
+        "ordinary": {
+          "maximum": 58113592,
+          "n": 266,
+          "p50": 346922,
+          "p95": 577296,
+          "total": 157301190
+        },
+        "stack": {
+          "maximum": 2903362,
+          "n": 16,
+          "p50": 913138,
+          "p95": 2903362,
+          "total": 20344001
+        }
+      },
+      "missingStaticTypes": [
+        "matrix-byte-float",
+        "matrix-short-float",
+        "matrix-char-float",
+        "matrix-int-float",
+        "matrix-long-float",
+        "matrix-byte-double",
+        "matrix-short-double",
+        "matrix-char-double",
+        "matrix-int-double",
+        "matrix-long-double",
+        "matrix-float-double",
+        "solo-byte-float",
+        "solo-long-float",
+        "solo-double-long",
+        "solo-bool-eq",
+        "solo-bool-bit",
+        "solo-bool-not",
+        "solo-bool-cond",
+        "solo-bool-cast",
+        "solo-flt-negative",
+        "solo-flt-add",
+        "solo-flt-decimal",
+        "solo-flt-compare",
+        "solo-flt-cast",
+        "solo-bool-boolexpr",
+        "solo-ternary-small",
+        "solo-ternary-not-small",
+        "solo-constant-negzero",
+        "numeric-check-float-181",
+        "numeric-check-float-182",
+        "numeric-check-float-183",
+        "numeric-check-float-184",
+        "numeric-check-double-185",
+        "numeric-check-double-186",
+        "numeric-check-float-188",
+        "numeric-check-double-189",
+        "numeric-check-boolean-192",
+        "numeric-check-boolean-193",
+        "nested-float-target",
+        "nested-either-double",
+        "count-24"
+      ],
+      "rawSha256": "9d6f6b4fc68277f6c67d5241e1608e049f10a55e5a133fda9310e8f23b563a63",
+      "repeatNs": {
+        "maximum": 191250,
+        "n": 527,
+        "p50": 12994,
+        "p95": 61225,
+        "total": 10780582
+      }
+    },
+    "pathsrelease-reverse.json.gz": {
+      "answerDigest": "742c6edea8507dbeffdede315bccd1d77ad047224d47b4a2df3504b8944bdc00",
+      "changes": {},
+      "checkedReturnSpans": 11,
+      "compressedSha256": "332a656ace64f7773b5db8c84094d38327e39d2ed8f42ca60a6c975fd05b2d24",
+      "counts": {
+        "bad": 61,
+        "broad": 9,
+        "exact": 170,
+        "miss": 97,
+        "withheld": 3
+      },
+      "exactReturnSpans": 0,
+      "firstNs": {
+        "all": {
+          "maximum": 9409291,
+          "n": 527,
+          "p50": 266472,
+          "p95": 1887771,
+          "total": 279956576
+        },
+        "count": {
+          "maximum": 9409291,
+          "n": 17,
+          "p50": 316385,
+          "p95": 9409291,
+          "total": 20370332
+        },
+        "depth": {
+          "maximum": 6756620,
+          "n": 228,
+          "p50": 303701,
+          "p95": 3418311,
+          "total": 168174206
+        },
+        "ordinary": {
+          "maximum": 1168267,
+          "n": 266,
+          "p50": 248458,
+          "p95": 455788,
+          "total": 73595172
+        },
+        "stack": {
+          "maximum": 2292523,
+          "n": 16,
+          "p50": 940619,
+          "p95": 2292523,
+          "total": 17816866
+        }
+      },
+      "missingStaticTypes": [
+        "matrix-byte-float",
+        "matrix-short-float",
+        "matrix-char-float",
+        "matrix-int-float",
+        "matrix-long-float",
+        "matrix-byte-double",
+        "matrix-short-double",
+        "matrix-char-double",
+        "matrix-int-double",
+        "matrix-long-double",
+        "matrix-float-double",
+        "solo-byte-float",
+        "solo-long-float",
+        "solo-double-long",
+        "solo-bool-eq",
+        "solo-bool-bit",
+        "solo-bool-not",
+        "solo-bool-cond",
+        "solo-bool-cast",
+        "solo-flt-negative",
+        "solo-flt-add",
+        "solo-flt-decimal",
+        "solo-flt-compare",
+        "solo-flt-cast",
+        "solo-bool-boolexpr",
+        "solo-ternary-small",
+        "solo-ternary-not-small",
+        "solo-constant-negzero",
+        "numeric-check-float-181",
+        "numeric-check-float-182",
+        "numeric-check-float-183",
+        "numeric-check-float-184",
+        "numeric-check-double-185",
+        "numeric-check-double-186",
+        "numeric-check-float-188",
+        "numeric-check-double-189",
+        "numeric-check-boolean-192",
+        "numeric-check-boolean-193",
+        "nested-float-target",
+        "nested-either-double",
+        "count-24"
+      ],
+      "rawSha256": "0c5860995d878e73696f39487e904ef538861c494cc702f03c203df84e295a2e",
+      "repeatNs": {
+        "maximum": 1436773,
+        "n": 527,
+        "p50": 11933,
+        "p95": 64822,
+        "total": 12010173
+      }
+    },
+    "split28-forward.json.gz": {
+      "answerDigest": "e7cd98a5dc60f73f304233efa84b9e0c83d75a2ada8b00d2eeb9e63b87b617f7",
+      "changes": {},
+      "checkedReturnSpans": 11,
+      "compressedSha256": "5cfc194fb534f58884dd71104118dd34c03c4e8a6217b9e75244ff6f50c5fd90",
+      "counts": {
+        "bad": 10,
+        "broad": 9,
+        "exact": 191,
+        "miss": 76,
+        "withheld": 54
+      },
+      "exactReturnSpans": 11,
+      "firstNs": {
+        "all": {
+          "maximum": 59575752,
+          "n": 527,
+          "p50": 433646,
+          "p95": 3266264,
+          "total": 473119056
+        },
+        "count": {
+          "maximum": 10784447,
+          "n": 17,
+          "p50": 476086,
+          "p95": 10784447,
+          "total": 26597697
+        },
+        "depth": {
+          "maximum": 6930337,
+          "n": 228,
+          "p50": 415612,
+          "p95": 4816711,
+          "total": 253671275
+        },
+        "ordinary": {
+          "maximum": 59575752,
+          "n": 266,
+          "p50": 410242,
+          "p95": 649532,
+          "total": 173181704
+        },
+        "stack": {
+          "maximum": 1643301,
+          "n": 16,
+          "p50": 1289416,
+          "p95": 1643301,
+          "total": 19668380
+        }
+      },
+      "missingStaticTypes": [
+        "count-24"
+      ],
+      "rawSha256": "1a3b0cdec2a8004913841f4b554b141bfaaaafd17fd23634e5c4a25065791702",
+      "repeatNs": {
+        "maximum": 2097696,
+        "n": 527,
+        "p50": 14247,
+        "p95": 63429,
+        "total": 13434827
+      }
+    },
+    "split28-reverse.json.gz": {
+      "answerDigest": "e7cd98a5dc60f73f304233efa84b9e0c83d75a2ada8b00d2eeb9e63b87b617f7",
+      "changes": {},
+      "checkedReturnSpans": 11,
+      "compressedSha256": "63ceca5cdc3fe032f33eec07fbf8ba00517a1387acb560508b0e3354fa1082b4",
+      "counts": {
+        "bad": 10,
+        "broad": 9,
+        "exact": 191,
+        "miss": 76,
+        "withheld": 54
+      },
+      "exactReturnSpans": 11,
+      "firstNs": {
+        "all": {
+          "maximum": 13110843,
+          "n": 527,
+          "p50": 307338,
+          "p95": 3138434,
+          "total": 349179190
+        },
+        "count": {
+          "maximum": 13110843,
+          "n": 17,
+          "p50": 334970,
+          "p95": 13110843,
+          "total": 25399278
+        },
+        "depth": {
+          "maximum": 6871085,
+          "n": 228,
+          "p50": 299413,
+          "p95": 4418512,
+          "total": 224747087
+        },
+        "ordinary": {
+          "maximum": 1603005,
+          "n": 266,
+          "p50": 302910,
+          "p95": 538173,
+          "total": 84299531
+        },
+        "stack": {
+          "maximum": 1198194,
+          "n": 16,
+          "p50": 934958,
+          "p95": 1198194,
+          "total": 14733294
+        }
+      },
+      "missingStaticTypes": [
+        "count-24"
+      ],
+      "rawSha256": "9728cd9fda06271e7697a586b0191496a982ca5a5c94ae30ede51491461c9ce7",
+      "repeatNs": {
+        "maximum": 1225966,
+        "n": 527,
+        "p50": 11832,
+        "p95": 64251,
+        "total": 11816319
+      }
+    }
+  },
+  "paired": {
+    "bad -> bad": 10,
+    "bad -> withheld": 51,
+    "broad -> broad": 9,
+    "exact -> exact": 156,
+    "exact -> miss": 14,
+    "miss -> exact": 35,
+    "miss -> miss": 62,
+    "withheld -> withheld": 3
+  },
+  "registration": "d62fca909342c5897af42e09ffb00d3aa5e8d494bac9be3dcddde93741adeeac"
+}

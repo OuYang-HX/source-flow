@@ -12,15 +12,20 @@ class _DispatchLimit(Exception):
     """Do not memoize a nested failure caused by a parent query's budget."""
 
 
+NESTING_LIMIT = "type dispatch nesting limit exceeded"
+
+
 class TypedCalls(DirectCalls):
     """Keep ordinary direct lookups cheap. Require proof on every new path."""
 
+    require_applicability = False
     _java_receivers = DirectCalls._java_receivers | {"object_creation_expression"}
 
     def __init__(self, evaluator, *, max_nodes: int = 200_000, unit_for=None):
         super().__init__(evaluator, max_nodes=max_nodes, unit_for=unit_for)
         self._type_cache = None
         self._levels = []
+        self._searches = 0
         self._heights = {}
 
     @property
@@ -31,15 +36,24 @@ class TypedCalls(DirectCalls):
             self._type_cache = TypeCache()
         return TypeFacts(self.ev, self, unit_for=self._unit_for, _cache=self._type_cache)
 
+    def _reserve(self, depth, searches):
+        # Every proof has a type depth. Only a receiver search or an
+        # overload set also consumes the smaller dispatch budget.
+        if len(self._levels) + depth > _Inference.max_depth or self._searches + searches > 12:
+            raise _DispatchLimit()
+
+    def _include(self, depth, searches):
+        add, previous_depth, previous_searches = self._levels[-1]
+        self._levels[-1] = add, max(previous_depth, depth + 1), max(previous_searches, searches + add)
+
     def resolve(self, file, node):
         if self._levels:
             # Reuse of an inner call must not turn an over-deep derivation
             # into a valid outer one. Ordinary direct targets have height 0.
             key = file, node
-            if key in self._results and (height := self._heights.get(key, 0)):
-                if len(self._levels) + height > 12:
-                    raise _DispatchLimit()
-                self._levels[-1] = max(self._levels[-1], height + 1)
+            if key in self._results and (height := self._heights.get(key)):
+                self._reserve(*height)
+                self._include(*height)
         return super().resolve(file, node)
 
     def _java_method(self, file, node, index, owner, receiver, name):
@@ -48,13 +62,14 @@ class TypedCalls(DirectCalls):
         instance = isinstance(group, str)
         if not instance:
             target, choices = group
-            if len(choices) == 1:
+            if len(choices) == 1 and not self.require_applicability:
                 return index.check_direct(owner, qualifier, target, choices[0])
         elif not receiver or receiver.type not in {"identifier", "object_creation_expression"}:
             raise Unresolved(group)
-        if len(self._levels) >= 12:
-            raise _DispatchLimit()
-        self._levels.append(1)
+        cost = int(instance or len(choices) != 1)
+        self._reserve(1, cost)
+        self._levels.append((cost, 1, cost))
+        self._searches += cost
         try:
             types = self.types
             types._java_index()
@@ -73,16 +88,17 @@ class TypedCalls(DirectCalls):
             method = self._select(file, node, query, source, choices)
             selected = index.check_direct(owner, qualifier, target, method, instance=instance)
             if not isinstance(selected, str) and len(self._results) < _CACHE_LIMIT:
-                self._heights[file, node] = self._levels[-1]
+                self._heights[file, node] = self._levels[-1][1:]
             return selected
         except _DispatchLimit:
             if len(self._levels) == 1:
-                raise Unresolved("type dispatch nesting limit exceeded") from None
+                raise Unresolved(NESTING_LIMIT) from None
             raise
         finally:
-            height = self._levels.pop()
+            cost, depth, searches = self._levels.pop()
+            self._searches -= cost
             if self._levels:
-                self._levels[-1] = max(self._levels[-1], height + 1)
+                self._include(depth, searches)
 
     def _check_receiver(self, receiver):
         if receiver.type == "object_creation_expression":

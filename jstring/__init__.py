@@ -3,6 +3,6 @@ from .engine import Evaluator
 from .inspection import Inspector
 from .model import Value
 
-__version__ = "0.27.0"
+__version__ = "0.28.0"
 
 __all__ = ["Evaluator", "Inspector", "Value", "__version__"]

@@ -6,21 +6,22 @@ justify a useful bound on a wider expression without closing its inputs.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .conversions import _JAVA
-from .direct_calls import Unresolved, arguments, parameters
+from .direct_calls import Unresolved, _require, arguments, parameters
 from .difference_bounds import GuardFrame, difference, refine
 from .domain import MAX_ALTERNATIVES, Datum, Limit, Step, alternatives, evidence, interval
-from .integer_calls import _argument
-from .integer_constants import integral
+from .integer_calls import IntegerCalls, _PRIMITIVES, _argument, _assigned_read
+from .integer_constants import conditional_type, integral
 from .integer_storage import _Interpreter, _apply, _operation, _refine, store
 from .model import children, text
 from .modular_forms import arithmetic, seed
 from .partition import PartitionCalls, PartitionFlow
-from .predicates import declared, truth
+from .predicates import converted, declared, truth
 from .symbols import _modifiers
 from .type_facts import _Inference, _Type
+from .typed_calls import NESTING_LIMIT
 
 _SHIFTS = {"<<", ">>", ">>>"}
 _EXTRA = _SHIFTS | {"/", "%", "^", "&", "|"}
@@ -221,6 +222,12 @@ def _unwrap(node):
 
 
 class DeclaredCalls(PartitionCalls):
+    # Unique name lookup alone cannot prove invocation conversion.
+    require_applicability = True
+    # JLS 5.1.2/5.3: applicability alone says nothing about exact values.
+    declaration_kinds = IntegerCalls.declaration_kinds | {"floating_point_type"}
+    conversions = _PRIMITIVES
+
     def _select(self, file, node, query, source, choices):
         # Overload choice uses the source type of the whole conditional.
         # A reachable constant in either arm is not the argument's type.
@@ -239,9 +246,98 @@ class DeclaredCalls(PartitionCalls):
         return super()._signature(source, unit)
 
 
+class _LinearSteps(DeclaredCalls):
+    """Private, query-local type proofs for a chain of ordinary invocations."""
+
+    certified = None
+
+    def resolve(self, file, node):
+        if self.certified and self.certified[0]==(file,node):
+            return self.certified[1]
+        return super().resolve(file,node)
+
+    def _select(self, file, node, query, source, choices):
+        winner = super()._select(file,node,query,source,choices)
+        self.single = len(choices)==1
+        return winner
+
+
+class ApplicationCalls(DeclaredCalls):
+    """Handle a straight spine iteratively when recursive type dispatch stops.
+
+    An already checked monomorphic application establishes a new input type.
+    Consecutive overloads keep the original dispatch depth. No values, bodies
+    or effects are evaluated here. The interpreter still pays for every call.
+    """
+
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        self._checked = {}
+
+    def resolve(self, file, node):
+        try:
+            return super().resolve(file,node)
+        except Unresolved as exc:
+            if self._levels or str(exc)!=NESTING_LIMIT:
+                raise
+        return self._linear(file,node)
+
+    def _linear(self, file, node):
+        _require(node.descendant_count<=4096 and node.end_byte-node.start_byte<=4096,NESTING_LIMIT)
+        if (file,node) in self._checked:
+            return self._checked[file,node][0]
+        spine = []
+        base = None
+        depth = 0
+        # Match the interpreter's maximum expression depth. Only direct
+        # argument edges are eligible. Unknown receivers are never elided.
+        while node.type=="method_invocation":
+            _require(len(spine)<32 and not node.child_by_field_name("object"), NESTING_LIMIT)
+            if (file,node) in self._checked:
+                saved,unique,cost = self._checked[file,node]
+                if unique:
+                    _require(len(spine)+cost<=32,NESTING_LIMIT)
+                    base,depth = ((file,node),saved),cost
+                    break
+            actual = arguments(node,"java")
+            _require(len(actual)<=16,NESTING_LIMIT)
+            spine.append(node)
+            if len(actual)!=1 or actual[0].type!="method_invocation":
+                break
+            node = actual[0]
+        _require(spine and (base or len(spine)>1),NESTING_LIMIT)
+        # Keep the snapshot indexes, isolate the results and active heights.
+        steps = _LinearSteps(self.ev,max_nodes=self._max_nodes,unit_for=self._unit_for)
+        steps._groups,steps._locations = self._groups,self._locations
+        steps._signatures,steps._type_cache = self._signatures,self._type_cache
+        steps.certified = base
+        for site in reversed(spine):
+            target = steps.resolve(file,site)
+            hint = target.unit.child_by_field_name("type")
+            _require(hint and hint.type in self.declaration_kinds and
+                     not target.unit.child_by_field_name("dimensions"), NESTING_LIMIT)
+            steps.certified = ((file,site),target) if steps.single else None
+            depth += 1
+            if len(self._checked)<512:
+                self._checked[file,site] = target,steps.single,depth
+        return target
+
+
 def _return_type(resolver, file, node):
     # JLS 8.4.5 does not allow changing the primitive return type
     # on an override. We need an exact declaration, not a body.
+    try:
+        # A successfully bound method already passed invocation checks.
+        # Asking the resolver again reuses its per-snapshot declaration.
+        bound = resolver.resolve(file, node)
+    except Unresolved:
+        # An abstract signature can still supply a declared return type.
+        pass
+    else:
+        token = declared(bound.unit, "java", result=True, storage=True)
+        if token in _JAVA:
+            return _JAVA[token], Step(bound.file, bound.unit.child_by_field_name("type"), "return type")
+        return None
     index = resolver._index("java")
     owner = index.owner(file, node)
     obj = node.child_by_field_name("object")
@@ -272,6 +368,8 @@ def _return_type(resolver, file, node):
 class _StorageInference(_Inference):
     """Keep overload selection independent of conditional value analysis."""
 
+    primitive_operands = True
+
     def expr(self, file, node, depth=0):
         if node.type == "method_invocation":
             self._step(depth)
@@ -279,28 +377,26 @@ class _StorageInference(_Inference):
                 return _Type(found[0].name, (found[1],))
         if node.type == "ternary_expression":
             self._step(depth)
+            condition = node.child_by_field_name("condition")
             left = node.child_by_field_name("consequence")
             right = node.child_by_field_name("alternative")
-            if not left or not right:
+            if not condition or not left or not right:
                 raise Unresolved("incomplete conditional")
+            if _argument(self, file, condition, depth+1, updates=True) != "boolean":
+                raise Unresolved("expected a boolean condition")
             a, b = (_argument(self, file, n, depth+1, updates=True) for n in (left, right))
+            if a == b == "boolean":
+                return _Type("boolean", ((file, node, "conditional type"),))
+            if a in _PRIMITIVES and b in _PRIMITIVES and "boolean" not in (a,b):
+                for token in ("double","float"):
+                    if token in (a,b):
+                        return _Type(token, ((file, node, "conditional type"),))
             if a not in _JAVA or b not in _JAVA:
                 raise Unresolved("nonintegral conditional")
-            if a == b:
-                name = a
-            elif "long" in (a, b):
-                name = "long"
-            elif "int" in (a, b):
-                # JLS 15.25 uses compile-time constants. A singleton
-                # reached along one execution cannot justify narrowing.
-                other, expr = (b, left) if a == "int" else (a, right)
-                known = integral(self, expr, depth+1)
-                if known is not None and known[0] != "int":
-                    raise Unresolved("inconsistent constant type")
-                typ = _JAVA[other]
-                name = other if known and typ.lower <= known[1] <= typ.upper else "int"
-            else:
-                name = "short" if {a, b} == {"byte", "short"} else "int"
+            known = None
+            if a!=b and "int" in (a,b) and "long" not in (a,b):
+                known = integral(self,left if a=="int" else right,depth+1)
+            name = conditional_type(a,b,known)
             return _Type(name, ((file, node, "conditional type"),))
         return super().expr(file, node, depth)
 
@@ -312,6 +408,20 @@ class _ActualInference(_StorageInference):
         if node.type == "method_invocation":
             return _Inference.expr(self,file,node,depth)
         return super().expr(file,node,depth)
+
+    def binding(self, file, node, depth=0):
+        from .structure import enclosing
+        owner = enclosing(node)
+        slot = self.owner._locals(owner,"java").declaration(node)
+        if slot and slot.parent.type=="variable_declarator":
+            parent = node.parent
+            store_only = (parent.type=="assignment_expression" and
+                          parent.child_by_field_name("left")==node and
+                          (op:=parent.child_by_field_name("operator")) and op.type=="=")
+            value = slot.parent.child_by_field_name("value")
+            if not store_only and not (value and value.end_byte<=node.start_byte):
+                _assigned_read(self,owner,node)
+        return super().binding(file,node,depth)
 
 
 class _NoConditionOutcome(Limit):
@@ -330,6 +440,15 @@ class _Bounds(_Interpreter):
         super().__init__(flow, block, frame)
 
     def transfer(self, ins):
+        if ins.action.kind == "return":
+            # The IR normalizes parentheses for evaluation. Retain the
+            # written operand's full range in source evidence.
+            operand = ins.region
+            while (parent := operand.parent) is not None and parent.type == "parenthesized_expression":
+                self.flow.budget.spend()
+                operand = parent
+            if operand is not ins.region:
+                ins = replace(ins, region=operand)
         try:
             return super().transfer(ins)
         except _NoConditionOutcome:
@@ -503,6 +622,50 @@ class InferredFlow(PartitionFlow):
     """Separate per-snapshot worklists. The original range API stays type-inclusive."""
 
     interpreter = _Bounds
+
+    def immediate(self, caller, run, node, target, args):
+        """A literal or a formal in a sole return needs no callee graph.
+
+        All argument effects and invocation checks have run. The older
+        scalar cache records calls it inspected, including unused inputs.
+        It cannot distinguish their sites from actual value dependencies.
+        """
+        method = target.unit
+        if (method.type != "method_declaration" or method.has_error or method.descendant_count > 256
+                or method.end_byte - method.start_byte > 16384):
+            return None
+        body = method.child_by_field_name("body")
+        statements = children(body) if body else ()
+        if len(statements) != 1 or statements[0].type != "return_statement":
+            return None
+        operands = children(statements[0])
+        if len(operands) != 1:
+            return None
+        written = operands[0]
+        result = _unwrap(written)
+        sites = {Step(caller.file, node, "call"), Step(target.file, method, "callee"),
+                 Step(target.file, written, "return")}
+        if result.type == "identifier":
+            matched = [i for i,p in enumerate(target.params) if p.text == result.text]
+            if len(matched) != 1:
+                return None
+            index, = matched
+            param = target.params[index]
+            token = self.storage_type(param, "java")
+            if token not in _JAVA and token != "boolean":
+                return None
+            value = converted(args[index], token)
+            sites.add(Step(target.file, param, "parameter"))
+        elif result.type in {"true","false","character_literal"} or result.type.endswith("_integer_literal"):
+            value = self.constant(result, "java")
+        else:
+            return None
+        dest = self.storage_type(method, "java", result=True)
+        if dest not in _JAVA and dest != "boolean":
+            return None
+        # Debit entry, return, two edges, operand and written grouping.
+        caller.budget.spend(4 + written.descendant_count + 2*(len(args)//8 + len(run.frame.heap)))
+        return converted(value, dest).via(sites)
 
     def _evaluate(self, key, file, node, unit):
         if key != "inferred":

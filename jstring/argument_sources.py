@@ -47,17 +47,20 @@ class ArgumentSources:
 
     Budgets may be lowered. Charge units on first entry in *each query*
     regardless of whether their local graph has already been materialized.
+    With literal_endpoints=True a validated direct literal does not enter
+    the caller's local flow. Source, work, depth and output caps still apply.
     """
 
     def __init__(self, callers: Callers, *, max_depth=6, max_functions=32, max_paths=64,
-                 max_sites=256, max_work=8192):
+                 max_sites=256, max_work=8192, literal_endpoints=False):
         limits = max_depth, max_functions, max_paths, max_sites, max_work
-        if not isinstance(callers, Callers) or any(
+        if type(literal_endpoints) is not bool or not isinstance(callers, Callers) or any(
                 type(n) is not int or not 0 <= n <= top
                 for n, top in zip(limits, (6, 32, 64, 256, 8192), strict=True)):
             raise ValueError("invalid argument source index or limits")
         self.callers = callers
         self.depth, self.functions, self.paths, self.sites, self.work = limits
+        self.literal_endpoints = literal_endpoints
         self._cache = OrderedDict()
         self._weight = 0
 
@@ -102,6 +105,7 @@ class _Query:
         self.paths = []
         self.reasons = set()
         self.signatures = {}
+        self.expanded = set() if limits.literal_endpoints else None
         self.exclusions = {}
         self.index = None
         self.indexed = False
@@ -134,7 +138,8 @@ class _Query:
     def run(self, file, node, unit):
         truncated = False
         try:
-            if not self.enter(file, unit):
+            accepted, _ = self.enter(file, unit)
+            if not accepted:
                 if unit.node in self.exclusions:
                     return _result([], [self.exclusions[unit.node]])
                 self.end((), file, node, "unknown", "unsupported function signature")
@@ -160,13 +165,24 @@ class _Query:
         return _result(self.paths, self.reasons, indexed=self.indexed,
                        unresolved=unresolved, truncated=truncated)
 
-    def enter(self, file, unit):
+    def enter(self, file, unit, actual=None):
         owner = unit.node
         if owner not in self.signatures:
-            if len(self.signatures) >= self.limits.functions:
+            if self.expanded is None and len(self.signatures) >= self.limits.functions:
                 raise _Limit("argument source function limit exceeded")
             if owner.descendant_count > 4096 or owner.end_byte - owner.start_byte > 262144:
                 raise _Limit("argument source unit limit exceeded")
+        # Signature eligibility is independent of whether the edge needs
+        # local reaching definitions. A later read in the same caller must
+        # still reserve an expansion, even if we already checked a literal.
+        if self.expanded is not None and owner not in self.expanded:
+            if actual is not None and actual.type == "parenthesized_expression":
+                actual = self.ungroup(actual)
+            if not (actual is not None and actual.type in _LITERAL and self.literal(actual, unit.lang)):
+                if len(self.expanded) >= self.limits.functions:
+                    raise _Limit("argument source function limit exceeded")
+                self.expanded.add(owner)
+        if owner not in self.signatures:
             self.spend(1 + owner.descendant_count)
             try:
                 if unit.lang in _NATIVE:
@@ -179,7 +195,7 @@ class _Query:
                         raise _Limit("native argument inspection limit exceeded") from None
                     self.exclusions[owner] = str(exc) or "expected a direct native scalar scope"
                 self.signatures[owner] = None
-        return self.signatures[owner] is not None
+        return self.signatures[owner] is not None, actual
 
     def formal(self, file, unit, param, trail, active, depth):
         self.spend()
@@ -220,11 +236,12 @@ class _Query:
                 self.end(route, edge.file, actual, "unknown", "unsupported caller scope")
                 continue
             parent = self.callers.unit_for(edge.owner, lang)
-            if not self.enter(edge.file, parent):
+            accepted, expression = self.enter(edge.file, parent, actual)
+            if not accepted:
                 self.end(route, edge.file, actual, "unknown",
                          self.exclusions.get(parent.node, "unsupported caller signature"))
                 continue
-            self.expr(edge.file, parent, actual, route, active | {param}, depth + 1)
+            self.expr(edge.file, parent, expression, route, active | {param}, depth + 1)
 
     def read(self, file, unit, node, trail, active, depth):
         self.spend()
@@ -289,16 +306,25 @@ class _Query:
             self.text[node] = known
         return self.text[node]
 
+    def ungroup(self, node):
+        # Preserve the written argument on the edge. Charge each pair
+        # exactly once, regardless of how the owner budget is counted.
+        while node.type == "parenthesized_expression":
+            parts = _parts(node)
+            if len(parts) != 3:
+                break
+            self.spend()
+            node = parts[1]
+        return node
+
     def expr(self, file, unit, node, trail, active, depth):
         self.spend()
         if len(trail) > _STEPS:
             raise _Limit("argument source step limit exceeded")
-        while node.type == "parenthesized_expression":
-            parts = _parts(node)
-            if len(parts) != 3:
+        if node.type == "parenthesized_expression":
+            node = self.ungroup(node)
+            if node.type == "parenthesized_expression":
                 return self.end(trail, file, node, "unknown", "unsupported parentheses")
-            self.spend()
-            node = parts[1]
         if node.type == "identifier":
             return self.read(file, unit, node, trail, active, depth)
         if literal := self.literal(node, unit.lang):

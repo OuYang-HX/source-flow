@@ -242,6 +242,8 @@ class TypeFacts:
 class _Inference:
     """A bounded type derivation shared by reports and exact Java dispatch."""
 
+    max_depth = 16
+
     def __init__(self, owner: TypeFacts):
         self.owner = owner
         self.ev = owner.ev
@@ -249,7 +251,7 @@ class _Inference:
 
     def _step(self, depth):
         self.work -= 1
-        _require(self.work >= 0 and depth <= 16, "type inference limit exceeded")
+        _require(self.work >= 0 and depth <= self.max_depth, "type inference limit exceeded")
 
     def declared(self, file, hint, depth=0):
         self._step(depth)
