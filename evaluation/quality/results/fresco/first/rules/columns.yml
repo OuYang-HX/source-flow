@@ -1,0 +1,6 @@
+id: binary-sql
+language: sql
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression

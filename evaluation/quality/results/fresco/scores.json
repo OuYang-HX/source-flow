@@ -1,0 +1,2248 @@
+{
+  "columns_again": {
+    "languages": {
+      "sql": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 8,
+          "TP": 8,
+          "exact": 16,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 8,
+          "refused": 8,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "before": {
+          "FN": 0,
+          "FP": 8,
+          "TN": 0,
+          "TP": 8,
+          "exact": 0,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 16,
+          "refused": 8,
+          "unknown": 16,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "protection": 8,
+        "queue": {
+          "after": 32,
+          "before": 32
+        },
+        "regressions": 0,
+        "regular": 16
+      }
+    },
+    "positions": 96,
+    "splits": {
+      "calibration": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 4,
+          "TP": 4,
+          "exact": 8,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 4,
+          "refused": 4,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "before": {
+          "FN": 0,
+          "FP": 4,
+          "TN": 0,
+          "TP": 4,
+          "exact": 0,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 8,
+          "refused": 4,
+          "unknown": 8,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "protection": 4,
+        "queue": {
+          "after": 16,
+          "before": 16
+        },
+        "regressions": 0,
+        "regular": 8
+      },
+      "heldout": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 4,
+          "TP": 4,
+          "exact": 8,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 4,
+          "refused": 4,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "before": {
+          "FN": 0,
+          "FP": 4,
+          "TN": 0,
+          "TP": 4,
+          "exact": 0,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 8,
+          "refused": 4,
+          "unknown": 8,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "protection": 4,
+        "queue": {
+          "after": 16,
+          "before": 16
+        },
+        "regressions": 0,
+        "regular": 8
+      }
+    },
+    "targets": 24,
+    "total": {
+      "after": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 8,
+        "TP": 8,
+        "exact": 16,
+        "guardFailures": 0,
+        "missed": 0,
+        "pending": 8,
+        "refused": 8,
+        "unknown": 0,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "before": {
+        "FN": 0,
+        "FP": 8,
+        "TN": 0,
+        "TP": 8,
+        "exact": 0,
+        "guardFailures": 0,
+        "missed": 0,
+        "pending": 16,
+        "refused": 8,
+        "unknown": 16,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "protection": 8,
+      "queue": {
+        "after": 32,
+        "before": 32
+      },
+      "regressions": 0,
+      "regular": 16
+    }
+  },
+  "paint_columns": {
+    "languages": {
+      "sql": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 24,
+          "TP": 24,
+          "exact": 48,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 16,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "before": {
+          "FN": 0,
+          "FP": 21,
+          "TN": 3,
+          "TP": 24,
+          "exact": 6,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 45,
+          "refused": 16,
+          "unknown": 42,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "protection": 16,
+        "queue": {
+          "after": 64,
+          "before": 64
+        },
+        "regressions": 0,
+        "regular": 48
+      }
+    },
+    "positions": 142,
+    "splits": {
+      "calibration": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 12,
+          "exact": 24,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 12,
+          "refused": 8,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "before": {
+          "FN": 0,
+          "FP": 9,
+          "TN": 3,
+          "TP": 12,
+          "exact": 6,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 21,
+          "refused": 8,
+          "unknown": 18,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "protection": 8,
+        "queue": {
+          "after": 32,
+          "before": 32
+        },
+        "regressions": 0,
+        "regular": 24
+      },
+      "heldout": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 12,
+          "exact": 24,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 12,
+          "refused": 8,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "before": {
+          "FN": 0,
+          "FP": 12,
+          "TN": 0,
+          "TP": 12,
+          "exact": 0,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 8,
+          "unknown": 24,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "protection": 8,
+        "queue": {
+          "after": 32,
+          "before": 32
+        },
+        "regressions": 0,
+        "regular": 24
+      }
+    },
+    "targets": 64,
+    "total": {
+      "after": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 24,
+        "TP": 24,
+        "exact": 48,
+        "guardFailures": 0,
+        "missed": 0,
+        "pending": 24,
+        "refused": 16,
+        "unknown": 0,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "before": {
+        "FN": 0,
+        "FP": 21,
+        "TN": 3,
+        "TP": 24,
+        "exact": 6,
+        "guardFailures": 0,
+        "missed": 0,
+        "pending": 45,
+        "refused": 16,
+        "unknown": 42,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "protection": 16,
+      "queue": {
+        "after": 64,
+        "before": 64
+      },
+      "regressions": 0,
+      "regular": 48
+    }
+  },
+  "stencil": {
+    "languages": {
+      "cpp": {
+        "after": {
+          "FN": 0,
+          "FP": 7,
+          "TN": 5,
+          "TP": 12,
+          "exact": 8,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 19,
+          "refused": 12,
+          "unknown": 16,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "before": {
+          "FN": 0,
+          "FP": 12,
+          "TN": 0,
+          "TP": 12,
+          "exact": 0,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 12,
+          "unknown": 24,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "issues": {
+          "after": {
+            "unsupported": 28
+          },
+          "before": {
+            "unsupported": 36
+          }
+        },
+        "protection": 12,
+        "regressions": 0,
+        "regular": 24
+      }
+    },
+    "positions": 548,
+    "splits": {
+      "calibration": {
+        "after": {
+          "FN": 0,
+          "FP": 1,
+          "TN": 5,
+          "TP": 6,
+          "exact": 8,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 7,
+          "refused": 6,
+          "unknown": 4,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "before": {
+          "FN": 0,
+          "FP": 6,
+          "TN": 0,
+          "TP": 6,
+          "exact": 0,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 12,
+          "refused": 6,
+          "unknown": 12,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "issues": {
+          "after": {
+            "unsupported": 10
+          },
+          "before": {
+            "unsupported": 18
+          }
+        },
+        "protection": 6,
+        "regressions": 0,
+        "regular": 12
+      },
+      "heldout": {
+        "after": {
+          "FN": 0,
+          "FP": 6,
+          "TN": 0,
+          "TP": 6,
+          "exact": 0,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 12,
+          "refused": 6,
+          "unknown": 12,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "before": {
+          "FN": 0,
+          "FP": 6,
+          "TN": 0,
+          "TP": 6,
+          "exact": 0,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 12,
+          "refused": 6,
+          "unknown": 12,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "issues": {
+          "after": {
+            "unsupported": 18
+          },
+          "before": {
+            "unsupported": 18
+          }
+        },
+        "protection": 6,
+        "regressions": 0,
+        "regular": 12
+      }
+    },
+    "targets": 36,
+    "total": {
+      "after": {
+        "FN": 0,
+        "FP": 7,
+        "TN": 5,
+        "TP": 12,
+        "exact": 8,
+        "guardFailures": 0,
+        "missed": 0,
+        "pending": 19,
+        "refused": 12,
+        "unknown": 16,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "before": {
+        "FN": 0,
+        "FP": 12,
+        "TN": 0,
+        "TP": 12,
+        "exact": 0,
+        "guardFailures": 0,
+        "missed": 0,
+        "pending": 24,
+        "refused": 12,
+        "unknown": 24,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "issues": {
+        "after": {
+          "unsupported": 28
+        },
+        "before": {
+          "unsupported": 36
+        }
+      },
+      "protection": 12,
+      "regressions": 0,
+      "regular": 24
+    }
+  },
+  "stencil_again": {
+    "languages": {
+      "cpp": {
+        "after": {
+          "FN": 0,
+          "FP": 6,
+          "TN": 0,
+          "TP": 12,
+          "exact": 0,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 18,
+          "refused": 6,
+          "unknown": 18,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "before": {
+          "FN": 0,
+          "FP": 6,
+          "TN": 0,
+          "TP": 12,
+          "exact": 0,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 18,
+          "refused": 6,
+          "unknown": 18,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "issues": {
+          "after": {
+            "unsupported": 24
+          },
+          "before": {
+            "unsupported": 24
+          }
+        },
+        "protection": 6,
+        "regressions": 0,
+        "regular": 18
+      }
+    },
+    "positions": 866,
+    "splits": {
+      "calibration": {
+        "after": {
+          "FN": 0,
+          "FP": 3,
+          "TN": 0,
+          "TP": 6,
+          "exact": 0,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 9,
+          "refused": 3,
+          "unknown": 9,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "before": {
+          "FN": 0,
+          "FP": 3,
+          "TN": 0,
+          "TP": 6,
+          "exact": 0,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 9,
+          "refused": 3,
+          "unknown": 9,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "issues": {
+          "after": {
+            "unsupported": 12
+          },
+          "before": {
+            "unsupported": 12
+          }
+        },
+        "protection": 3,
+        "regressions": 0,
+        "regular": 9
+      },
+      "heldout": {
+        "after": {
+          "FN": 0,
+          "FP": 3,
+          "TN": 0,
+          "TP": 6,
+          "exact": 0,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 9,
+          "refused": 3,
+          "unknown": 9,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "before": {
+          "FN": 0,
+          "FP": 3,
+          "TN": 0,
+          "TP": 6,
+          "exact": 0,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 9,
+          "refused": 3,
+          "unknown": 9,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "issues": {
+          "after": {
+            "unsupported": 12
+          },
+          "before": {
+            "unsupported": 12
+          }
+        },
+        "protection": 3,
+        "regressions": 0,
+        "regular": 9
+      }
+    },
+    "targets": 24,
+    "total": {
+      "after": {
+        "FN": 0,
+        "FP": 6,
+        "TN": 0,
+        "TP": 12,
+        "exact": 0,
+        "guardFailures": 0,
+        "missed": 0,
+        "pending": 18,
+        "refused": 6,
+        "unknown": 18,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "before": {
+        "FN": 0,
+        "FP": 6,
+        "TN": 0,
+        "TP": 12,
+        "exact": 0,
+        "guardFailures": 0,
+        "missed": 0,
+        "pending": 18,
+        "refused": 6,
+        "unknown": 18,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "issues": {
+        "after": {
+          "unsupported": 24
+        },
+        "before": {
+          "unsupported": 24
+        }
+      },
+      "protection": 6,
+      "regressions": 0,
+      "regular": 18
+    }
+  },
+  "toggle": {
+    "languages": {
+      "arkts": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "audit": {
+          "confirmed": 36,
+          "guard": 6
+        },
+        "before": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "byPredicate": {
+          "570": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          },
+          "571": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          }
+        },
+        "issues": {
+          "after": {
+            "unsupported": 6
+          },
+          "before": {
+            "unsupported": 6
+          }
+        },
+        "protection": 6,
+        "regressions": 0,
+        "regular": 36
+      },
+      "c": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "audit": {
+          "confirmed": 36,
+          "guard": 6
+        },
+        "before": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "byPredicate": {
+          "570": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          },
+          "571": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          }
+        },
+        "issues": {
+          "after": {
+            "unsupported": 6
+          },
+          "before": {
+            "unsupported": 6
+          }
+        },
+        "protection": 6,
+        "regressions": 0,
+        "regular": 36
+      },
+      "cpp": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "audit": {
+          "confirmed": 36,
+          "guard": 6
+        },
+        "before": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "byPredicate": {
+          "570": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          },
+          "571": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          }
+        },
+        "issues": {
+          "after": {
+            "unsupported": 6
+          },
+          "before": {
+            "unsupported": 6
+          }
+        },
+        "protection": 6,
+        "regressions": 0,
+        "regular": 36
+      },
+      "go": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "audit": {
+          "confirmed": 36,
+          "guard": 6
+        },
+        "before": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "byPredicate": {
+          "570": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          },
+          "571": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          }
+        },
+        "issues": {
+          "after": {
+            "unsupported": 6
+          },
+          "before": {
+            "unsupported": 6
+          }
+        },
+        "protection": 6,
+        "regressions": 0,
+        "regular": 36
+      },
+      "java": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "audit": {
+          "confirmed": 36,
+          "guard": 6
+        },
+        "before": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "byPredicate": {
+          "570": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          },
+          "571": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          }
+        },
+        "issues": {
+          "after": {
+            "unsupported": 6
+          },
+          "before": {
+            "unsupported": 6
+          }
+        },
+        "protection": 6,
+        "regressions": 0,
+        "regular": 36
+      },
+      "javascript": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "audit": {
+          "confirmed": 36,
+          "guard": 6
+        },
+        "before": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "byPredicate": {
+          "570": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          },
+          "571": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          }
+        },
+        "issues": {
+          "after": {
+            "unsupported": 6
+          },
+          "before": {
+            "unsupported": 6
+          }
+        },
+        "protection": 6,
+        "regressions": 0,
+        "regular": 36
+      },
+      "python": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "audit": {
+          "confirmed": 36,
+          "guard": 6
+        },
+        "before": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "byPredicate": {
+          "570": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          },
+          "571": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          }
+        },
+        "issues": {
+          "after": {
+            "unsupported": 6
+          },
+          "before": {
+            "unsupported": 6
+          }
+        },
+        "protection": 6,
+        "regressions": 0,
+        "regular": 36
+      },
+      "rust": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "audit": {
+          "confirmed": 36,
+          "guard": 6
+        },
+        "before": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "byPredicate": {
+          "570": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          },
+          "571": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          }
+        },
+        "issues": {
+          "after": {
+            "unsupported": 6
+          },
+          "before": {
+            "unsupported": 6
+          }
+        },
+        "protection": 6,
+        "regressions": 0,
+        "regular": 36
+      },
+      "sql": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "audit": {
+          "confirmed": 36,
+          "guard": 6
+        },
+        "before": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "byPredicate": {
+          "570": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          },
+          "571": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          }
+        },
+        "issues": {
+          "after": {
+            "unsupported": 6
+          },
+          "before": {
+            "unsupported": 6
+          }
+        },
+        "protection": 6,
+        "regressions": 0,
+        "regular": 36
+      },
+      "tsx": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "audit": {
+          "confirmed": 36,
+          "guard": 6
+        },
+        "before": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "byPredicate": {
+          "570": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          },
+          "571": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          }
+        },
+        "issues": {
+          "after": {
+            "unsupported": 6
+          },
+          "before": {
+            "unsupported": 6
+          }
+        },
+        "protection": 6,
+        "regressions": 0,
+        "regular": 36
+      },
+      "typescript": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "audit": {
+          "confirmed": 36,
+          "guard": 6
+        },
+        "before": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 12,
+          "TP": 24,
+          "exact": 36,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 24,
+          "refused": 6,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "byPredicate": {
+          "570": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          },
+          "571": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 24,
+              "TP": 12,
+              "exact": 36,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 12,
+              "refused": 6,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 6,
+            "regressions": 0,
+            "regular": 36
+          }
+        },
+        "issues": {
+          "after": {
+            "unsupported": 6
+          },
+          "before": {
+            "unsupported": 6
+          }
+        },
+        "protection": 6,
+        "regressions": 0,
+        "regular": 36
+      }
+    },
+    "positions": 462,
+    "splits": {
+      "calibration": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 66,
+          "TP": 132,
+          "exact": 198,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 132,
+          "refused": 33,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "audit": {
+          "confirmed": 198,
+          "guard": 33
+        },
+        "before": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 66,
+          "TP": 132,
+          "exact": 198,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 132,
+          "refused": 33,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "byPredicate": {
+          "570": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 132,
+              "TP": 66,
+              "exact": 198,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 66,
+              "refused": 33,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 132,
+              "TP": 66,
+              "exact": 198,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 66,
+              "refused": 33,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 33,
+            "regressions": 0,
+            "regular": 198
+          },
+          "571": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 132,
+              "TP": 66,
+              "exact": 198,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 66,
+              "refused": 33,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 132,
+              "TP": 66,
+              "exact": 198,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 66,
+              "refused": 33,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 33,
+            "regressions": 0,
+            "regular": 198
+          }
+        },
+        "issues": {
+          "after": {
+            "unsupported": 33
+          },
+          "before": {
+            "unsupported": 33
+          }
+        },
+        "protection": 33,
+        "regressions": 0,
+        "regular": 198
+      },
+      "heldout": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 66,
+          "TP": 132,
+          "exact": 198,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 132,
+          "refused": 33,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "audit": {
+          "confirmed": 198,
+          "guard": 33
+        },
+        "before": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 66,
+          "TP": 132,
+          "exact": 198,
+          "guardFailures": 0,
+          "missed": 0,
+          "pending": 132,
+          "refused": 33,
+          "unknown": 0,
+          "unpaired": 0,
+          "wrong": 0
+        },
+        "byPredicate": {
+          "570": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 132,
+              "TP": 66,
+              "exact": 198,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 66,
+              "refused": 33,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 132,
+              "TP": 66,
+              "exact": 198,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 66,
+              "refused": 33,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 33,
+            "regressions": 0,
+            "regular": 198
+          },
+          "571": {
+            "after": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 132,
+              "TP": 66,
+              "exact": 198,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 66,
+              "refused": 33,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "before": {
+              "FN": 0,
+              "FP": 0,
+              "TN": 132,
+              "TP": 66,
+              "exact": 198,
+              "guardFailures": 0,
+              "missed": 0,
+              "pending": 66,
+              "refused": 33,
+              "unknown": 0,
+              "unpaired": 0,
+              "wrong": 0
+            },
+            "protection": 33,
+            "regressions": 0,
+            "regular": 198
+          }
+        },
+        "issues": {
+          "after": {
+            "unsupported": 33
+          },
+          "before": {
+            "unsupported": 33
+          }
+        },
+        "protection": 33,
+        "regressions": 0,
+        "regular": 198
+      }
+    },
+    "targets": 462,
+    "total": {
+      "after": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 132,
+        "TP": 264,
+        "exact": 396,
+        "guardFailures": 0,
+        "missed": 0,
+        "pending": 264,
+        "refused": 66,
+        "unknown": 0,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "audit": {
+        "confirmed": 396,
+        "guard": 66
+      },
+      "before": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 132,
+        "TP": 264,
+        "exact": 396,
+        "guardFailures": 0,
+        "missed": 0,
+        "pending": 264,
+        "refused": 66,
+        "unknown": 0,
+        "unpaired": 0,
+        "wrong": 0
+      },
+      "byPredicate": {
+        "570": {
+          "after": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 264,
+            "TP": 132,
+            "exact": 396,
+            "guardFailures": 0,
+            "missed": 0,
+            "pending": 132,
+            "refused": 66,
+            "unknown": 0,
+            "unpaired": 0,
+            "wrong": 0
+          },
+          "before": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 264,
+            "TP": 132,
+            "exact": 396,
+            "guardFailures": 0,
+            "missed": 0,
+            "pending": 132,
+            "refused": 66,
+            "unknown": 0,
+            "unpaired": 0,
+            "wrong": 0
+          },
+          "protection": 66,
+          "regressions": 0,
+          "regular": 396
+        },
+        "571": {
+          "after": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 264,
+            "TP": 132,
+            "exact": 396,
+            "guardFailures": 0,
+            "missed": 0,
+            "pending": 132,
+            "refused": 66,
+            "unknown": 0,
+            "unpaired": 0,
+            "wrong": 0
+          },
+          "before": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 264,
+            "TP": 132,
+            "exact": 396,
+            "guardFailures": 0,
+            "missed": 0,
+            "pending": 132,
+            "refused": 66,
+            "unknown": 0,
+            "unpaired": 0,
+            "wrong": 0
+          },
+          "protection": 66,
+          "regressions": 0,
+          "regular": 396
+        }
+      },
+      "issues": {
+        "after": {
+          "unsupported": 66
+        },
+        "before": {
+          "unsupported": 66
+        }
+      },
+      "protection": 66,
+      "regressions": 0,
+      "regular": 396
+    }
+  }
+}

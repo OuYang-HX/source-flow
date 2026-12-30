@@ -1,0 +1,7 @@
+id: drawing-boolean-rust
+language: rust
+rule:
+  any:
+    - kind: if_expression
+    - kind: return_expression
+    - kind: function_item

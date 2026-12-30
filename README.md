@@ -588,6 +588,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
 
+[0.74 集中验证](evaluation/quality/fresco.md)中，11 种语法的 396 道布尔普通题都与独立求值器一致，另有 66 道保护题保留未决。C++ 标量组只解出 8 / 24 道，12 道留出题仍全部未决。保留首次 SQLite 答卷中的两处退步和修复结果。模拟排队与实际待审分开统计。
+
 [0.73 合并测量](evaluation/quality/easel.md)中，明确名称绑定前提后，180 个来源问题的模拟待审从 180 个降到 126 个。18 个 C++ 问题仍未决。上一轮 176 对 PR 的实际待审从 192 条合为 176 条。另一组新题暴露了 SQL 别名下定位范围过宽，初次漏掉 8 个正例，保留原始结果和[单独复查](evaluation/quality/easel_diagnostic.md)。
 
 [0.72 合并测量](evaluation/quality/trellis.md)中，十种过程语言的 420 道普通来源题按“有开放形参或未决就复核”计，待审从 420 降到 240。16 对 SQL 变更未能配对，保留双侧记录。另测单文件 100 个函数改 1 个的 `state` 比较，Linux A 上 192 对中位耗时 19.209 毫秒，不含 Git、扫描器和进程启动。

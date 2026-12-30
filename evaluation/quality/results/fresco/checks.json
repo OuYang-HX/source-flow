@@ -1,0 +1,56 @@
+{
+  "audit": "b9e27b8b8bd6f063e2aa88ea74dec3acf5f014a2de5f73c41315ff980b0a5ff6",
+  "controls": "15c93c9c582da9c7869c9a379be5af0820410b757fb2b16820c017d380156817",
+  "earlier": "74cf489b66f41236d03d624abb734ad30236b91c1056743e8c800ba8c0a344d9",
+  "earlierScores": "eaa5fb8aef2a6dfe8c0f9a434aeb457e00a6517daad8a5cdb374f33102833c31",
+  "engine": "e0fa1170ddfd0412668eb672d1ad3db9710a2306ad3eb1f276b5f61556f6c33d",
+  "history": {
+    "border": {
+      "raw": "a31a1d27214f6bd97dfde1e5028c2201efbff0ca15aa1f614f37f843c181a3fa",
+      "scores": "5d5f53dc2e41ad2f3db37ecb04efe68653700f3f659be184a4ac6f084d655f23"
+    },
+    "canvas": {
+      "raw": "5b540b5c4d14fb91a68fe46392f03c877929121a71ac8d69e29d41cb0a2131f7",
+      "scores": "365ac34eba548faeb77942f522c199cae7b88738e3bd79520ec0311c520071df"
+    },
+    "surround": {
+      "raw": "bb1594824fc603624604cd3d996a82f1d041415df125ce8a11f72568bfea0719",
+      "scores": "c40e79c1b500f19b75dfa20e625a552d92ce9c2d099f97fef7bd0e25408f2e5d"
+    }
+  },
+  "predicates": "54b7a6ac7c3b0bddfcef1a6c7e1549a11cb70d025b1e9fb07246fb1566fb1896",
+  "registration": "f2f377f78e4aef8f3194959fabbcaabf1653a97d558d9ea5144714267232e1a7",
+  "studies": {
+    "paint_columns": {
+      "raw": "cb14b5acf39be420ca19c0efb673641901328276d36157792350c4404ef4e1c8",
+      "rules": {
+        "columns.yml": "54a96f5e0be15c8b25a8c4ff8bd7a79dfa9ab7b47e05ec8f51cb89ef12b2d8f8"
+      },
+      "scores": "bfcf5e1a5324cb721abffe9d38ae387a951ff14eccf042b63b93af57219c4854"
+    },
+    "stencil": {
+      "raw": "9e97e794514a4c844661bdcdfdd75e0b3e38996ac958533f7c708b1ce678defa",
+      "rules": {
+        "stencil.yml": "19ea9968ebd2691776015d2c3f07c63022ee8702e07c782d355cf5effb97a9c8"
+      },
+      "scores": "456c3c09f4512ea21210dd7832b33cce5b181859134c073945fdcf951130d5bd"
+    },
+    "toggle": {
+      "raw": "c1eaa175a58d5c50af248029749fda7b241167869ff00ae855ee50318a33e44a",
+      "rules": {
+        "arkts.yml": "9601c81daf7c403582e9ce5eee154b53f6acd1b966297df2381016ea176b410d",
+        "c.yml": "b11c55e7834634a66e91afd25501152ac91639e291706f1edbfad456ef9fb977",
+        "cpp.yml": "779d334286d1db80015038876b71413857f90750ff07fe7b50ded7f1886682b1",
+        "go.yml": "3d51b83b6c4f4ea22366cb4bc84bad5d7a0e51ceefe1cbec421a5c7e9b4cae53",
+        "java.yml": "ec702ce6fea8ff50296d79a10938b1159596f5cb5e40e42f2ea2faef908f8f16",
+        "javascript.yml": "c7a1ba12b6421266827f78b0fa7c34a683297f4bb942fa363f8757917a616207",
+        "python.yml": "d8b8a214d5b15b94c488454da5292cd2b3e91d77828c21228283ce05dbba0596",
+        "rust.yml": "25319c3e000d4635b74141a6033b48310cb74591757da179457f0bdf36c6f7da",
+        "sql.yml": "9565622f2451e7eef4f5c5eda2d5835793db9bf84b0fdc1d244fe2d9beab96f5",
+        "tsx.yml": "32f7ac3cabc89a66f4f5da46e6e6f4ce09501854c8037a4413aa4ffeeef7109d",
+        "typescript.yml": "e12be7b16679aeeca892966780f9323f39d22645042e047488d916bd0eaeea19"
+      },
+      "scores": "da4dd21dc84a056df1746f3d5ff84eedf63e212f1e1b0f06ace37ddabd14bbf5"
+    }
+  }
+}

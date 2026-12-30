@@ -1,0 +1,34 @@
+id: binary-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: call-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: group-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: parenthesized_expression
+---
+id: number-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: number_literal
+---
+id: read-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
