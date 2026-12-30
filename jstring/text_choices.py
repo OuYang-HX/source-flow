@@ -3,6 +3,8 @@
 A bit is one assignment to the parameters, in declaration order. Only a
 partition of row numbers is released. Intermediate strings stay in the solver.
 """
+from unicodedata import normalize
+
 from .decision_errors import Exhausted
 from .direct_calls import IndexLimit, Unresolved, parameters
 from .guard_values import UnmodeledCondition, expect
@@ -53,6 +55,8 @@ def _target(ins, node, ir):
     if ir.lang != "java":
         label = name.text.decode()
         if ir.lang == "python":
+            if ir.bindings.declaration(name) is not None:
+                return False  # includes a local written through a class-private spelling
             label = normalize("NFKC", label)
         if any(bound == label for _, bound, _, _ in ir.bindings.locals_in_order()):
             return False

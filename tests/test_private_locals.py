@@ -40,6 +40,12 @@ class PrivateLocals(unittest.TestCase):
         self.assertTrue(index.exhausted)
         self.assertIn("private binding length limit exceeded", index.issues)
 
+    def test_private_local_must_not_look_like_a_global_receiver(self):
+        from tests.test_text_choices import ask
+        src = ("class Pen:\n    @staticmethod\n    def paint(day):\n"
+               "        _Pen__draw = day\n        tone = 'blue'\n        __draw(tone)\n")
+        self.assertEqual(ask(src).reason, Reason.UNSUPPORTED)
+
     def test_parameter_replaces_prior_literal(self):
         text = ("class Line:\n    @staticmethod\n    def paint(tint):\n"
                 "        _Line__tone = 1\n        __tone = tint\n        return _Line__tone\n")

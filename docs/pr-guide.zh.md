@@ -16,7 +16,7 @@ def line(x):
 取新版扫描结果 `after.ndjson` 中的一行。每行一个 JSON 对象，保留整条匹配和单个捕获的原文与位置。
 
 ```json
-{"file":"draw.py","language":"Python","ruleId":"paint","text":"return mark","range":{"byteOffset":{"start":36,"end":47}},"metaVariables":{"single":{"X":{"text":"mark","range":{"byteOffset":{"start":43,"end":47}}}}}
+{"file":"draw.py","language":"Python","ruleId":"paint","text":"return mark","range":{"byteOffset":{"start":36,"end":47}},"metaVariables":{"single":{"X":{"text":"mark","range":{"byteOffset":{"start":43,"end":47}}}}}}
 ```
 
 `range.byteOffset` 从文件头的 0 开始，按 UTF-8 字节计数，左闭右开。`蓝` 占 3 字节，最后一次读取 `mark` 占用 `[43,47)`。换行或源码改变后应重新扫描。
