@@ -6,12 +6,13 @@ outside this view. An unrelated method, mutable slot or object initializer
 is not evaluated and cannot become a constant because of its current value.
 """
 from pathlib import PurePosixPath
+from weakref import ref
 
 from .assertion_paths import _ordinary
 from .constant_members import _name
 from .decision_errors import Exhausted
 from .guard_values import expect
-from .java_constant_hosts import validate
+from .java_constant_hosts import _validate
 from .java_providers import Provider
 from .model import children
 
@@ -29,7 +30,18 @@ def verify(ev, consumer, providers, parents, spend):
             result.append((ev.root_of(source), name))
         return result
 
-    validate(consumer, units(providers), units(parents), spend)
+    providers, parents = units(providers), units(parents)
+    # updated() can share roots and a shallow copy can inherit attributes.
+    # Publish immutable entries only after the whole binding graph succeeds.
+    saved = getattr(ev, "_java_constant_hosts", None)
+    entries = saved[1] if saved is not None and saved[0]() is ev else ()
+    memo = list(entries)
+    _validate(consumer, providers, parents, spend, memo)
+    # Providers and parents came from root_of. Only publish for a consumer
+    # confirmed by this snapshot's existing reverse index (no file scan).
+    roots = getattr(ev, "_trace_files", None)
+    if len(memo) != len(entries) and roots is not None and ev.root_of(roots.get(consumer)) is consumer:
+        ev._java_constant_hosts = ref(ev), tuple(memo)
 
 
 def projected(name):

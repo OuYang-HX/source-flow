@@ -392,7 +392,14 @@ class _Maps:
         if type(a) is not type(b):
             return False
         if isinstance(b, list):
-            return len(a) == len(b) and all(self.equivalent_fact(x, y) for x, y in zip(a, b))
+            if len(a) != len(b):
+                return False
+            if type(b) is list and not b:
+                return True
+            for x, y in zip(a, b):
+                if not self.equivalent_fact(x, y):
+                    return False
+            return True
         if not isinstance(b, dict):
             return a == b
         if a.keys() != b.keys():
@@ -414,8 +421,18 @@ class _Maps:
             if self.previous(b["file"], (new["start"], new["end"])) != (old["start"], old["end"]):
                 return False
         # A literal dictionary may itself have keys named file or byteOffset.
-        return all((a[k] == v if k == "value" else self.equivalent_fact(a[k], v))
-                   for k, v in b.items() if k not in {"line", "byteOffset"})
+        for key, value in b.items():
+            if key in {"line", "byteOffset"}:
+                continue
+            old = a[key]
+            if key == "value":
+                if not old == value:
+                    return False
+            elif old is value and (value is None or type(value) is bool or type(value) is str):
+                continue
+            elif not self.equivalent_fact(old, value):
+                return False
+        return True
 
     def equivalent_steps(self, old: Sequence, new: Sequence) -> bool:
         if len(old) != len(new):

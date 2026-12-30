@@ -4,7 +4,9 @@ Assumes valid Java semantics and no competing types outside the supplied
 bindings (including implicit imports). Does not search a classpath, resolve
 members, or check use-site value shadowing and file names.
 """
+from collections.abc import Mapping
 from dataclasses import dataclass
+from types import MappingProxyType
 
 from tree_sitter import Node
 
@@ -24,8 +26,8 @@ _NESTED = {"class_body", "class_declaration", "interface_declaration",
 class _Host:
     name: bytes
     package: bytes
-    imports: dict[bytes, bytes]
-    stars: set[bytes]
+    imports: Mapping[bytes, bytes]
+    stars: frozenset[bytes]
     public: bool
     extends: bytes | None
 
@@ -55,7 +57,7 @@ def _header(items, owner):
     return package or b"", imports, stars
 
 
-def _host(root, name, role, spend):
+def _host(root, name, role, spend, memo):
     expect(isinstance(root, Node) and root.type == "program" and root.parent is None, _SHAPE)
     if root.end_byte > 65536 or root.descendant_count > 4096:
         raise Exhausted("Java constant host source limit")
@@ -67,6 +69,12 @@ def _host(root, name, role, spend):
     owner = cls.child_by_field_name("name")
     expect(owner and (role == "consumer" or owner == name), _BIND)
     expect(owner.text.isascii() and owner.text.decode().isidentifier(), _SHAPE)
+    # A fresh Node wrapper may denote the same name. Recheck its binding
+    # above and require the exact snapshot root even for identical sources.
+    if memo is not None:
+        for saved, kind, anchor, host in memo:
+            if saved is root and kind == role and anchor == owner:
+                return host
     package, imports, stars = _header(items, owner.text)
     expected = ["identifier"]
     base = cls.child_by_field_name("superclass")
@@ -89,7 +97,10 @@ def _host(root, name, role, spend):
         node = pending.pop()
         expect(node.type not in _NESTED and node.type != "type_parameters", _SHAPE)
         pending.extend(children(node))
-    return _Host(owner.text, package, imports, stars, public, extends)
+    host = _Host(owner.text, package, MappingProxyType(imports), frozenset(stars), public, extends)
+    if memo is not None and len(memo) < 9:
+        memo.append((root, role, owner, host))
+    return host
 
 
 def _visible(source, target):
@@ -102,17 +113,21 @@ def _visible(source, target):
 
 
 def validate(consumer_root, providers, parents, spend) -> None:
+    _validate(consumer_root, providers, parents, spend, None)
+
+
+def _validate(consumer_root, providers, parents, spend, memo) -> None:
     """Validate consumer-to-provider edges and the nearest-first parent chain."""
     expect(all(isinstance(group, (tuple, list)) for group in (providers, parents)), _SHAPE)
     expect(1 <= len(providers) <= 4 and len(parents) <= 4, _SHAPE)
-    consumer = _host(consumer_root, None, "consumer", spend)
+    consumer = _host(consumer_root, None, "consumer", spend, memo)
     names = {consumer.name}
     child = consumer
     for role, bindings in (("provider", providers), ("parent", parents)):
         for pair in bindings:
             expect(isinstance(pair, (tuple, list)) and len(pair) == 2, _SHAPE)
             root, name = pair
-            host = _host(root, name, role, spend)
+            host = _host(root, name, role, spend, memo)
             expect(host.name not in names, _BIND)
             names.add(host.name)
             if role == "provider":

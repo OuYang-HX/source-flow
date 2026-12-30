@@ -351,13 +351,18 @@ def _detach(data):
             return result
         result = data.copy()
         for key, value in data.items():
-            if key == "evidence" and type(value) is list:
-                result[key] = _detach_evidence(value)
-            elif type(value) is dict or type(value) is list:
+            if type(value) is list:
+                if not value:
+                    result[key] = []
+                elif key == "evidence":
+                    result[key] = _detach_evidence(value)
+                else:
+                    result[key] = _detach(value)
+            elif type(value) is dict:
                 result[key] = _detach(value)
         return result
     if type(data) is list:
-        return [_detach(value) for value in data]
+        return [_detach(v) if type(v) is dict or type(v) is list else v for v in data]
     return data
 
 
