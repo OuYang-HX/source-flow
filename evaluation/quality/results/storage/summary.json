@@ -1,0 +1,229 @@
+{
+  "engineSha256": "1b7f630421b380c75adb90bf5479c019b67be405299dbe5751c729703144f8a9",
+  "evidence": {
+    "completion_order.json": "bf170533eca2d731a3d873d3048910d4c4df8e680d799334a8312934bb8972bc",
+    "cross.json": "bc6558434e0e62f92c1d8254a11495ae4f364bbe83fcab415865e6f1829b33f2",
+    "development-score.json": "baf6b4dabe686c627f66135ab1da995a71705001ea0547de3e1ca07b90ccc4dc",
+    "development.json": "bffc3d06508ada88a11bfc9a2087e0f647b53e68b2e1447c252a6a044150b2b3",
+    "examples.json": "872d677155f1c986e9d6d76c0f64f86dbe39140be5936e29afd52cd1ec7af80a",
+    "holdout-score.json": "40175cf07301b3e948f15f647251113f0e5b8d545e6c1941d9c7b42c1c8be168",
+    "holdout.json": "fd79c0eb9252ac2346e11a4212b386dd325158da0ea1cb9be1e71e783d87c70d",
+    "int_summaries-access.json": "a6cc678f622b1f47ba0b72653bbd379825cedb89467427680577289d6b1fb66e",
+    "int_summaries.json": "28404c0c056e6c77291510dcad66fb04d5e35bc8d2e28fc946bb1e4a85ce3dc0",
+    "positions.json": "b07dd6a04332ae2b9eeeff343a195ec475e6f412e79251ba197750b5df988c63",
+    "positions.yml": "ca6087293baa30b09b2311c4a2da8bf1cbde5e15f4463e039c2c89c9bb560c65",
+    "rust_events.json": "70053ef2651c2f6e64bb7ee0be965697023f933fd964f99142d90a878b747819"
+  },
+  "lock": "cfee2faf2e6c816cc17d53ff956ed357467b7d93a4417356ca6c561f1c3b227e",
+  "panels": {
+    "completion_order": {
+      "counts": {
+        "java": {
+          "grades": {
+            "exact": 38,
+            "protected": 5
+          },
+          "status": {
+            "all": 17,
+            "mixed": 13,
+            "none": 6,
+            "unknown": 5,
+            "unreachable": 2
+          }
+        },
+        "python": {
+          "grades": {
+            "exact": 41,
+            "protected": 8
+          },
+          "status": {
+            "all": 19,
+            "mixed": 14,
+            "none": 6,
+            "unknown": 8,
+            "unreachable": 2
+          }
+        }
+      },
+      "equivalent": 6,
+      "historyGrades": {
+        "exact": 6,
+        "protected": 2
+      },
+      "responseSha256": "46f4f46fa63c642282b7de145820914257aab96c5f52a25d22812f0ff72e7b9b",
+      "unchanged": 8
+    },
+    "cross": {
+      "gradesSha256": "5a0280cf4406396734338a8ccd8cbe53704b49de2ede36a8be584dd2705cad43",
+      "groups": {
+        "binary/exact": 825,
+        "field/exact": 825,
+        "index/exact": 825,
+        "local/exact": 825
+      },
+      "total": {
+        "exact": 3300
+      }
+    },
+    "development": {
+      "constraints": {
+        "empty-withheld": 15,
+        "exact": 197,
+        "json-one-sided": 3,
+        "nullness-only": 4
+      },
+      "denominator": 219,
+      "gradesSha256": "06ed996141c06d3d11f54b5aa5bd92d4799676da4d462291a002301cd231314a",
+      "observationsSha256": "322975551746cf365d7ddd46f87f615391437d2b1fd1eef952c34e52dfc45c51",
+      "state": {
+        "empty-withheld": 15,
+        "exact": 184,
+        "json-withheld": 7,
+        "range-withheld": 13
+      }
+    },
+    "examples": {
+      "grades": {
+        "conditional": 128
+      },
+      "positions": {
+        "anchors": 381,
+        "astGrep": "ast-grep 0.51.4",
+        "files": 128,
+        "inputs": "7ce88853dd188ff48288cd835d52a70177bbc5a4009f05e963f1d6569fa3e9af",
+        "perExtension": {
+          "java": {
+            "candidates": 348,
+            "complete": 56,
+            "inputs": 56,
+            "reached": 144,
+            "required": 144,
+            "unlabelled": 204
+          },
+          "py": {
+            "candidates": 80,
+            "complete": 32,
+            "inputs": 32,
+            "reached": 80,
+            "required": 80,
+            "unlabelled": 0
+          },
+          "rs": {
+            "candidates": 440,
+            "complete": 40,
+            "inputs": 40,
+            "reached": 157,
+            "required": 157,
+            "unlabelled": 283
+          }
+        },
+        "selectors": "ca6087293baa30b09b2311c4a2da8bf1cbde5e15f4463e039c2c89c9bb560c65",
+        "totals": {
+          "candidates": 868,
+          "complete": 128,
+          "inputs": 128,
+          "reached": 381,
+          "required": 381,
+          "unlabelled": 487
+        }
+      }
+    },
+    "holdout": {
+      "constraints": {
+        "empty-withheld": 5,
+        "exact": 55,
+        "json-one-sided": 1,
+        "nullness-only": 2,
+        "unknown": 5,
+        "wider": 5
+      },
+      "denominator": 73,
+      "gradesSha256": "5b4a90cb9d177f84c353c37225288f212ceab7e11b69d7872c5ddd3ab70f5a4f",
+      "observationsSha256": "162dbe4f93cf19caa28bff846d0a96e33cd80417d2e4d3e73e366abcac85bdd9",
+      "state": {
+        "empty-withheld": 5,
+        "exact": 51,
+        "json-withheld": 3,
+        "range-withheld": 4,
+        "superset": 5,
+        "unknown": 5
+      }
+    },
+    "int_summaries": {
+      "access": {
+        "public": 155,
+        "rejected/expected a closed interval": 2,
+        "rejected/integer outside contract bounds": 4,
+        "rejected/invalid or excessive contract list": 1,
+        "typed-only": 7
+      },
+      "score": {
+        "comparison": {
+          "correct": 116
+        },
+        "groups": {
+          "bounds/correct": 9,
+          "branch-limit/correct": 1,
+          "call-site-limit/correct": 1,
+          "changed/correct": 45,
+          "choice/correct": 1,
+          "contract/correct": 7,
+          "depth-limit/correct": 1,
+          "division/correct": 1,
+          "field/correct": 1,
+          "file-limit/correct": 1,
+          "floating/correct": 1,
+          "instance/correct": 1,
+          "long/correct": 1,
+          "loop/correct": 1,
+          "mutual-recursion/correct": 1,
+          "nested-unknown/correct": 1,
+          "open-exit/correct": 1,
+          "other-cast/correct": 1,
+          "other-parameter/correct": 1,
+          "overload/correct": 1,
+          "oversize-literal/correct": 1,
+          "parameter-limit/correct": 1,
+          "partial-site/correct": 1,
+          "product/correct": 2,
+          "qualified/correct": 1,
+          "recursive/correct": 1,
+          "same/correct": 71,
+          "self-reference/correct": 1,
+          "shadow-call/correct": 1,
+          "shadow/correct": 1,
+          "shift/correct": 1,
+          "state-limit/correct": 1,
+          "trace-limit/correct": 1,
+          "unassigned/correct": 1,
+          "unknown-call/correct": 1,
+          "unvisited-call/correct": 1,
+          "update/correct": 1,
+          "visit-limit/correct": 1,
+          "write/correct": 1,
+          "wrong-arity/correct": 1
+        },
+        "misses": [],
+        "outcomes": {
+          "correct": 169
+        },
+        "tuples": {}
+      }
+    },
+    "rust_events": {
+      "rowsSha256": "edb42e2832004175d14e495b0bffcb83ebff65c2809fabf74c8c00d1b2f21c73",
+      "totals": {
+        "event_order": {
+          "conditional": 28,
+          "protected": 38
+        },
+        "event_protocol": {
+          "conditional": 84,
+          "protected": 38
+        }
+      }
+    }
+  },
+  "reference": false,
+  "schema": 1
+}

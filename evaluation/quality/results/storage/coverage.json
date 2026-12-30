@@ -1,0 +1,377 @@
+{
+  "additionalCells": 16,
+  "coverage": {
+    "anyExercise": 143,
+    "current": 957,
+    "factCells": 205,
+    "factOnly": [
+      128,
+      135,
+      187,
+      192,
+      194,
+      195,
+      196,
+      198,
+      248,
+      253,
+      404,
+      456,
+      457,
+      459,
+      460,
+      467,
+      477,
+      495,
+      496,
+      589,
+      666,
+      672,
+      675,
+      681,
+      683,
+      685,
+      686,
+      687,
+      688,
+      696,
+      755,
+      772,
+      834,
+      835,
+      839,
+      1023,
+      1025,
+      1044,
+      1047,
+      1050,
+      1054,
+      1068,
+      1070,
+      1083,
+      1084,
+      1089,
+      1092,
+      1097,
+      1100,
+      1102,
+      1120,
+      1164,
+      1177,
+      1235,
+      1335,
+      1339,
+      1341,
+      1389
+    ],
+    "open": 814,
+    "originalExercises": 85
+  },
+  "distinctSelections": 128,
+  "outcomes": {
+    "conditional": 128
+  },
+  "previous": {
+    "anyExercise": 136,
+    "current": 957,
+    "factCells": 189,
+    "factOnly": [
+      135,
+      187,
+      192,
+      194,
+      195,
+      196,
+      198,
+      248,
+      456,
+      457,
+      467,
+      477,
+      495,
+      496,
+      589,
+      666,
+      672,
+      675,
+      681,
+      683,
+      685,
+      686,
+      687,
+      688,
+      696,
+      772,
+      834,
+      835,
+      1023,
+      1025,
+      1044,
+      1047,
+      1050,
+      1054,
+      1068,
+      1070,
+      1083,
+      1084,
+      1089,
+      1092,
+      1097,
+      1100,
+      1102,
+      1120,
+      1164,
+      1177,
+      1235,
+      1335,
+      1339,
+      1341,
+      1389
+    ],
+    "open": 821,
+    "originalExercises": 85
+  },
+  "stats": {
+    "128": {
+      "java": {
+        "conditional": 8,
+        "correctNegative": 5,
+        "correctPositive": 3,
+        "negative": 5,
+        "negativeRetained": 5,
+        "positive": 3,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "1341": {
+      "rust": {
+        "conditional": 8,
+        "correctNegative": 4,
+        "correctPositive": 4,
+        "negative": 4,
+        "negativeRetained": 4,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "253": {
+      "java": {
+        "conditional": 8,
+        "correctNegative": 2,
+        "correctPositive": 6,
+        "negative": 2,
+        "negativeRetained": 2,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "404": {
+      "java": {
+        "conditional": 8,
+        "correctNegative": 3,
+        "correctPositive": 5,
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 5,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "python": {
+        "conditional": 8,
+        "correctNegative": 3,
+        "correctPositive": 5,
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 5,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "459": {
+      "java": {
+        "conditional": 8,
+        "correctNegative": 3,
+        "correctPositive": 5,
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 5,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "python": {
+        "conditional": 8,
+        "correctNegative": 3,
+        "correctPositive": 5,
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 5,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "460": {
+      "java": {
+        "conditional": 8,
+        "correctNegative": 3,
+        "correctPositive": 5,
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 5,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "python": {
+        "conditional": 8,
+        "correctNegative": 3,
+        "correctPositive": 5,
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 5,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "666": {
+      "rust": {
+        "conditional": 8,
+        "correctNegative": 5,
+        "correctPositive": 3,
+        "negative": 5,
+        "negativeRetained": 5,
+        "positive": 3,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "672": {
+      "rust": {
+        "conditional": 8,
+        "correctNegative": 5,
+        "correctPositive": 3,
+        "negative": 5,
+        "negativeRetained": 5,
+        "positive": 3,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "675": {
+      "rust": {
+        "conditional": 8,
+        "correctNegative": 4,
+        "correctPositive": 4,
+        "negative": 4,
+        "negativeRetained": 4,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "755": {
+      "java": {
+        "conditional": 8,
+        "correctNegative": 3,
+        "correctPositive": 5,
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 5,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "python": {
+        "conditional": 8,
+        "correctNegative": 3,
+        "correctPositive": 5,
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 5,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "772": {
+      "rust": {
+        "conditional": 8,
+        "correctNegative": 3,
+        "correctPositive": 5,
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 5,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "839": {
+      "java": {
+        "conditional": 8,
+        "correctNegative": 4,
+        "correctPositive": 4,
+        "negative": 4,
+        "negativeRetained": 4,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "transport": {
+    "anchors": 381,
+    "astGrep": "ast-grep 0.51.4",
+    "files": 128,
+    "inputs": "7ce88853dd188ff48288cd835d52a70177bbc5a4009f05e963f1d6569fa3e9af",
+    "perExtension": {
+      "java": {
+        "candidates": 348,
+        "complete": 56,
+        "inputs": 56,
+        "reached": 144,
+        "required": 144,
+        "unlabelled": 204
+      },
+      "py": {
+        "candidates": 80,
+        "complete": 32,
+        "inputs": 32,
+        "reached": 80,
+        "required": 80,
+        "unlabelled": 0
+      },
+      "rs": {
+        "candidates": 440,
+        "complete": 40,
+        "inputs": 40,
+        "reached": 157,
+        "required": 157,
+        "unlabelled": 283
+      }
+    },
+    "selectors": "ca6087293baa30b09b2311c4a2da8bf1cbde5e15f4463e039c2c89c9bb560c65",
+    "totals": {
+      "candidates": 868,
+      "complete": 128,
+      "inputs": 128,
+      "reached": 381,
+      "required": 381,
+      "unlabelled": 487
+    }
+  }
+}

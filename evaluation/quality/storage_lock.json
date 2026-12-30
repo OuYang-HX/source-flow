@@ -1,0 +1,110 @@
+{
+  "candidate": {
+    "comparison": "a51880453156d741d4373f638510ba521f94eedca3baef08a105396be43f5b53",
+    "cross": {
+      "count": 3300,
+      "labels": "ddeb1f9f8225896eea853a1d09a1754dc729d17b73f00d60ab82bc270ee11171",
+      "protocol": "f9ca2053d644cd52b32275f1f7f589f2995dbe132b95c0ea47d3df6cda60483e",
+      "queries": "f564495a15e2b62b3780016107c41eb73ff66aaa70487cca03d81cc3900c12f8"
+    },
+    "draw": "93007612a5bf9fb6bb0454a13f20ec22e5534f938e03a3b13ef4e6b0a9859484",
+    "engine": "1b7f630421b380c75adb90bf5479c019b67be405299dbe5751c729703144f8a9",
+    "examples": {
+      "count": 128,
+      "groups": {
+        "128/False": 5,
+        "128/True": 3,
+        "1341/False": 4,
+        "1341/True": 4,
+        "253/False": 2,
+        "253/True": 6,
+        "404/False": 6,
+        "404/True": 10,
+        "459/False": 6,
+        "459/True": 10,
+        "460/False": 6,
+        "460/True": 10,
+        "666/False": 5,
+        "666/True": 3,
+        "672/False": 5,
+        "672/True": 3,
+        "675/False": 4,
+        "675/True": 4,
+        "755/False": 6,
+        "755/True": 10,
+        "772/False": 3,
+        "772/True": 5,
+        "839/False": 4,
+        "839/True": 4
+      },
+      "labels": "255cd63ec1b0bf7f2b68457ffe716c415f358f003eb7c276b34d9953a874b1dd",
+      "positions": {
+        "anchors": 381,
+        "files": 128,
+        "inputs": "7ce88853dd188ff48288cd835d52a70177bbc5a4009f05e963f1d6569fa3e9af",
+        "selectors": "ca6087293baa30b09b2311c4a2da8bf1cbde5e15f4463e039c2c89c9bb560c65"
+      },
+      "queries": "2a7b1da0c8efeb321306e4917a60bf1eb1ef15deb61717b799abb22563bb4a78"
+    },
+    "inputs": {
+      "classroom_positions": "a0341d3582de27384941db3b4f6c8128123fc51c99209f60bb1ab18a58fde54c",
+      "completion_order": "0bbaaa66054f915fb7eda81b13e33cb1fc5c94ee204424695356d9c6855acaf7",
+      "int_summaries": "b3fd5982d5f09776f57efbb93fc3d66f14e8cbece89c23726712af6a1aa12aa1",
+      "integer_crosscheck": "f9ca2053d644cd52b32275f1f7f589f2995dbe132b95c0ea47d3df6cda60483e",
+      "integer_observations": "1518bd1f8224b1e107556e2b17f1571339507018d6055527556080027d2cc612",
+      "integer_replay": "ecf999aa389b8d8b4ce8e10924516621e09369c7ba4fb900f5ba395f1e7fd013",
+      "rust_events": "1793a6f372e24123f207ecf065fe90dfa33e3bed42e82f8abb8a0d84da286674",
+      "storage_examples": "fe6593d072fd7da34c17ffc3d6f8ab147735ff350184aedcb93c686bb56fdb2d",
+      "storage_oracle": "bdb7d06f9fafe1b3150721944f7c93f221df292f0b9aca8ce2b09abb7adad760"
+    },
+    "plan": "b26425c002759219b0a3d7fb002d18c611f0500badb36f872f05a49cacf86269",
+    "protocol": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21",
+    "sets": {
+      "development": [
+        "17389de1fa45f30940e07ea4ac4d01f4e32d26ccdbc11e22f15bc464f84732d1",
+        "0961560d4e7af81cc17a325ea3ca1dcf9fc6405f7edb976173f8a3858bce7383"
+      ],
+      "holdout": [
+        "1bece1df58d158ab598cc13447c64bcfcf96efbb5c273b8c7829d470966c9f40",
+        "c34c3c6a9c763f02f0f04efad8d43537faffdee903c5abaf87f5e6772b4d63ff"
+      ]
+    },
+    "tree": "14e1323176116e29ab86c9c374b9e4444ac9f73a"
+  },
+  "commit": "3b8669ed26e298e2df1b1cc844c9d0ada8325c9d",
+  "drawHex": "e8b6bad0018867dc76c29f5ff6bb9c0fcf89cca8fedeed2e28b2debce73ea9b1",
+  "initial": {
+    "development": "dcae7534ff848411896c7d1c862925dce8d48c67ac68098e84bfca107082991d",
+    "holdout": "d570b8ad7b7c9fd6ddb0499b9c0a79eea8d3b94102e6ec45047b85c0bb7517cd"
+  },
+  "plan": {
+    "base": "a51880453156d741d4373f638510ba521f94eedca3baef08a105396be43f5b53",
+    "controls": {
+      "benchmark": "same six groups; mark changed decisions and recall cost; full #111 and simulator same frozen inputs",
+      "development": 219,
+      "first": "preserve outputs and errors; no revision to rules, labels or policy",
+      "held": 73,
+      "roles": "independent masked classroom oracle; compare directions and all protected unknowns; no labels enter engine"
+    },
+    "development": "17389de1fa45f30940e07ea4ac4d01f4e32d26ccdbc11e22f15bc464f84732d1",
+    "developmentLabels": "0961560d4e7af81cc17a325ea3ca1dcf9fc6405f7edb976173f8a3858bce7383",
+    "held": "1bece1df58d158ab598cc13447c64bcfcf96efbb5c273b8c7829d470966c9f40",
+    "heldLabels": "c34c3c6a9c763f02f0f04efad8d43537faffdee903c5abaf87f5e6772b4d63ff",
+    "latency": {
+      "baseline": "routesengine",
+      "changedFileWorkload": "10 x 24 pairs on CPU6",
+      "extra": "10 x 24 identical pairs for dominance only if requested by registration or ambiguity",
+      "standard": "48 paired trials; if P95 shift >5% or median >2% extend both arms symmetrically. Publish all batches."
+    },
+    "profile": "state,constraints, existing default",
+    "protocol": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21",
+    "stages": [
+      "declared Java primitive storage conversion and bounded literals",
+      "typed write contexts and explicit narrowing",
+      "conservative counterexample audit",
+      "one holdout after engine freeze"
+    ],
+    "version": "0.21"
+  },
+  "registrationSha256": "e267148d2529b43a5f1dc23f3888fbdf5bcb88dff9231c434b89fcb4df19a8d4"
+}

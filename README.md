@@ -1,4 +1,4 @@
-# source-flow 0.21.0
+# source-flow 0.22.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -51,7 +51,7 @@
 | [`extensions`](evaluation/quality/extension_oracle.md) | 显式整数加宽实际填了哪些位？ | Java、Go、Rust、[C 和 C++](evaluation/quality/portable_extensions.md) 的已知位宽。可给出要求的补零或符号扩展方式 |
 | [`argument_origins`](evaluation/quality/portable.md) | 每个实参从哪个声明或常量传来？ | Java、C、[Go 和 Rust](evaluation/quality/positional_origins.md) 的直接调用。Go 支持同一包内已提供的多个文件。按目标形参位置提供约定后，区分顺序交换、超额重复和其他替换 |
 | [`binding_paths`](evaluation/quality/binding_paths.md) | 到达这个 Python 读取位置的执行分支里，哪些给局部名赋过值？ | 单函数，区分已赋值、缺失、两者都有和未知 |
-| [`event_order`](evaluation/quality/event_order.md) | 到达一个语句时，另一个语句是否已经执行？ | 九种语法的普通语句路径。指定前序位置，区分首次与再次到达 |
+| [`event_order`](evaluation/quality/event_order.md) | 到达一个语句时，另一个语句是否已经执行？ | 十种过程语法的普通语句路径，含 [Rust 的限定子集](evaluation/quality/rust_events.md)。指定前序位置，区分首次与再次到达 |
 | [`comparands`](jstring/comparands.py) | 比较两侧的语法结构是否相同？ | 十一种语法，保留操作数位置，不推导值、纯度或真假 |
 | [`sql_projection`](evaluation/quality/sql_projection.md) | 这个排序或分组引用对应哪一个投影项？ | PostgreSQL 直接序号或独立名称。需要数据库元数据才能判定时保留未知 |
 | [`copy_members`](evaluation/quality/copy_members.md) | 这个类的复制构造与赋值如何声明？ | C++23 顶层无继承类的有限成员，分别给出形式、删除条件和位置 |
@@ -60,6 +60,9 @@
 | [`call_binding`](evaluation/quality/call_binding.md) | Python 的每个实参如何绑定到形参？ | 显式声明、默认值、限定位置或关键字、可变形参、可确定的展开，区分语法、展开与绑定阶段 |
 | [`object_paths`](evaluation/quality/object_paths.md) | Java 两个引用在选中语句后一定、可能还是从不指向同一个对象？ | 在受限布尔输入域内追踪分配、字段更新、别名与调用上下文，按到达情况给出见证 |
 | [`event_protocol`](evaluation/quality/event_protocol.md) | 每条到达路径上的事件顺序都符合给定约定吗？ | 指定事件的字节区间和有限状态转移，查询语句前、后或函数正常出口，单列未达和未知 |
+| [`completion_order`](evaluation/quality/completion_order.md) | 选中的语句之后，还会依次执行哪些语句？ | Java 和 Python 的有限布尔输入，分别查询正常结束、返回、抛出及清理后的出口 |
+| [`integer_state`、`integer_constraints`](evaluation/quality/storage.md) | 整数存入窄类型、经运算或调用后还可能取什么值？ | Java 声明位宽、局部副作用、字段和数组单元。对外数值受 JSON 可精确表示范围限制 |
+| [`int_summaries`](evaluation/quality/int_summaries.md) | 哪些输入组合会使方法的整数运算改变数学结果？ | Java 静态方法，明确给出各参数闭区间。最多 128 组输入，提供运算与调用位置 |
 | [`exception_routes`](evaluation/quality/exception_routes.md) | 抛出的异常如何越过处理和清理代码？ | Java 和 Python 的显式异常，分别报告原异常和最终退出方式 |
 | [`assertion_paths`](evaluation/quality/assertion_paths.md) | 启用或禁用断言时哪些输入抵达、通过或中止？ | Java 和 Python 的有限布尔域，可显式限制输入 |
 | [`module_bindings`](evaluation/quality/module_bindings.md) | 读到的是模块名称还是内建名称？ | Python 模块路径分别计算模块字典与最终名称查找 |
@@ -416,6 +419,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.20 调用来源与度量](evaluation/quality/origins.md)统一了 Java 声明访问校验，新增静态调用返回来源和 Python 参数绑定。C、C++ 中 98 个不同的数组位置在明确要求度量整个数组的前提下，为 467 提供正反练习。[当期矩阵](evaluation/quality/results/origins/overview.csv)计有 130/957 个编号具备练习。192 次配对的 PR 中位耗时 21.71 → 20.66 毫秒，P95 为 26.36 → 27.30 毫秒。
 
 [0.21 路径、对象与绑定](evaluation/quality/routes.md)在 PointerBench 74 对可比引用上，将新旧查询的合并答案从 22 对增加到 47 对，保留 27 对未知。在 mypy 78 个目标警告中，绑定复核提示从 32 个增加到 53 个。新增 47 个有明确前提的双向练习，[累计矩阵](evaluation/quality/results/routes/overview.csv)涉及 136/957 个编号。默认 PR 检视中位耗时 20.17 → 20.19 毫秒，64 个跨文件 Java 观察点的改动检视为 35.01 → 29.87 毫秒。
+
+[0.22 整数存储与退出顺序](evaluation/quality/storage.md)在同一批 Java 语法候选中把位宽推导作为可选项。6 类的负场景入队数从 34,077（ast-grep）到 28,793（默认数据流）再到 27,007（位宽数据流）。新减少的 1,786 项全部来自同一方法。13,592 个正场景仍入队，逐点筛选仍会漏 25 个。[累计矩阵](evaluation/quality/results/storage/overview.csv)涉及 143/957 个编号。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

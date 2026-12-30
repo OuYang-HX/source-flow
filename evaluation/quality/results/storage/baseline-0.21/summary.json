@@ -1,0 +1,81 @@
+{
+  "engineSha256": "a51880453156d741d4373f638510ba521f94eedca3baef08a105396be43f5b53",
+  "evidence": {
+    "cross.json": "230efb982d8b0643d23fd623fc4bbc24903740d9717037e75c1e6e1ebf0381aa",
+    "development-score.json": "465a0c11356a970916c69ad6742fdfb45af648e4eceb2ae2512cc696f974a8f4",
+    "development.json": "e07a35d429466a73cfe19e49c019d3023ed25181e2662a18f0ac874a92d46696",
+    "holdout-score.json": "c81b00319163079d42a2a90f2438a0592e61c7dc2570b77ddc31c1de7f6b947f",
+    "holdout.json": "cec114ec4b14c6b18e73b327df941dff612fa0b51d9e72267ecad88fd2e421d3",
+    "rust_events.json": "abbdf200e054a2d6a4b64bab125d42a0d123b8637cb6e7bf3b4ee77960640b68"
+  },
+  "lock": "cfee2faf2e6c816cc17d53ff956ed357467b7d93a4417356ca6c561f1c3b227e",
+  "panels": {
+    "cross": {
+      "gradesSha256": "a463bcd0b51a05f654071a5f22138b09650e4b0c4c058a9b6ac90d9109efad95",
+      "groups": {
+        "binary/incomplete": 825,
+        "field/incomplete": 825,
+        "index/incomplete": 825,
+        "local/incomplete": 825
+      },
+      "total": {
+        "incomplete": 3300
+      }
+    },
+    "development": {
+      "constraints": {
+        "empty-withheld": 13,
+        "exact": 14,
+        "nullness-only": 14,
+        "one-sided": 1,
+        "unknown": 177
+      },
+      "denominator": 219,
+      "gradesSha256": "7aa60d3371001ba7760cca37743c5eaf1590beba1be1367bbe704e242b6e2e6b",
+      "observationsSha256": "cb4acbc1acd7556a1fe4e7430bf98a87d92ecbb0e581cf9afaa98a0a0a45993d",
+      "state": {
+        "empty-withheld": 15,
+        "exact": 13,
+        "json-withheld": 7,
+        "range-withheld": 13,
+        "unknown": 171
+      }
+    },
+    "holdout": {
+      "constraints": {
+        "empty-withheld": 5,
+        "exact": 3,
+        "nullness-only": 3,
+        "one-sided": 1,
+        "unknown": 60,
+        "wider": 1
+      },
+      "denominator": 73,
+      "gradesSha256": "0190deaa85fc595a53c7938addaa7c54082c4837c361984c670b7eddedd4c3d5",
+      "observationsSha256": "fd37933ea0130bd91002c1cc1e25497f23445d3d8ebbd3f23db5690e351e29cf",
+      "state": {
+        "empty-withheld": 5,
+        "exact": 3,
+        "json-withheld": 3,
+        "range-withheld": 4,
+        "superset": 1,
+        "unknown": 57
+      }
+    },
+    "rust_events": {
+      "rowsSha256": "3bbfd50a1204ff4cd8bdafa7ea3f4e814634534a754f5100a1ee5b3d3e641003",
+      "totals": {
+        "event_order": {
+          "missed": 28,
+          "protected": 38
+        },
+        "event_protocol": {
+          "missed": 84,
+          "protected": 38
+        }
+      }
+    }
+  },
+  "reference": true,
+  "schema": 1
+}

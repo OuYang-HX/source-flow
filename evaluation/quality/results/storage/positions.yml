@@ -1,0 +1,62 @@
+id: call-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: method_invocation
+---
+id: math-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: raise-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: throw_statement
+---
+id: raise-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: raise_statement
+---
+id: scope-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: method_declaration
+---
+id: scope-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_item
+---
+id: step-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: expression_statement
+---
+id: step-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: expression_statement
+---
+id: step-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: expression_statement
