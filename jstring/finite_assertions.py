@@ -68,15 +68,19 @@ def _write(local, node):
 
 def _plan(local, target):
     writes = {}
+    assertions = {}
 
     def validate(role, node):
         local.spend()
         if role == "statement":
             writes[node] = _write(local, node)
             return
-        expr = children(node)[0] if role == "assert" else node
-        if role == "assert" and len(children(node)) == 2:
-            expect(local.operands(children(node)[1]) in (str, int, bool), "unsupported Java assertion detail")
+        expr = node
+        if role == "assert":
+            operands = assertions[node] = children(node)
+            expr = operands[0]
+            if len(operands) == 2:
+                expect(local.operands(operands[1]) in (str, int, bool), "unsupported Java assertion detail")
         expected = int if role in {"case", "selector"} else bool
         expect(local.operands(expr) is expected, "wrong Java control expression type")
         if role == "case":
@@ -91,10 +95,10 @@ def _plan(local, target):
             return _value(local, expr, {})
 
     plan = prepare(local.unit.node.child_by_field_name("body"), target, validate)
-    return plan, writes
+    return plan, writes, assertions
 
 
-def _mode(local, formals, plan, writes, target, enabled):
+def _mode(local, formals, plan, writes, assertions, target, enabled):
     rows = {key: [] for key in paths._OUTCOMES}
     examples = {}
     repeated = False
@@ -105,9 +109,14 @@ def _mode(local, formals, plan, writes, target, enabled):
     counts_by_row, failures = [], []
     later = None
 
+    def render(steps):
+        # Only publish one witness per outcome. Render separate location
+        # records even for repeated visits to the same syntax node.
+        return [dict(kind=k, file=local.file, **position(n), value=v) for k, n, v in steps]
+
     def jump(kind, node):
         local.spend()
-        trail.append(dict(kind=kind, file=local.file, **position(node), value=None))
+        trail.append((kind, node, None))
 
     def visit(role, node):
         local.spend()
@@ -128,7 +137,7 @@ def _mode(local, formals, plan, writes, target, enabled):
                 env[slot] = _constant(value, 1)
             role = "write"
         elif role == "assert":
-            parts_ = children(node)
+            parts_ = assertions[node]
             value = _value(local, parts_[0], env) if enabled else None
             # JLS 14.10 evaluates the optional detail only on failure.
             if value is False and len(parts_) == 2:
@@ -136,8 +145,7 @@ def _mode(local, formals, plan, writes, target, enabled):
         else:
             value = _value(local, node, env)
         # Keep only Boolean observations, never the contents of a scalar.
-        trail.append(dict(kind=role, file=local.file, **position(node),
-                          value=value if role != "write" and type(value) is bool else None))
+        trail.append((role, node, value if role != "write" and type(value) is bool else None))
         if role == "assert" and not enabled:
             return True
         return None if role == "write" else value
@@ -148,11 +156,12 @@ def _mode(local, formals, plan, writes, target, enabled):
         passed = visit("assert", target)
         expect(type(passed) is bool, "expected Boolean assertion")
         if first is None:
-            first = ("skipped" if not enabled else "passed" if passed else "stopped", list(trail))
+            outcome = "skipped" if not enabled else "passed" if passed else "stopped"
+            first = outcome, len(trail)
         if enabled and not passed:
             failures.append(row)
             if visits > 1 and later is None:
-                later = dict(arguments=arguments, path=list(trail), visit=visits)
+                later = dict(arguments=arguments, path=render(trail), visit=visits)
         return passed
 
     for row in range(local.worlds):
@@ -165,12 +174,13 @@ def _mode(local, formals, plan, writes, target, enabled):
             observe()
         counts_by_row.append(visits)
         if first is not None:
-            outcome, trail = first
+            outcome, size = first
         else:
             outcome = _EXITS[exit_kind]
+            size = len(trail)
         rows[outcome].append(row)
         if outcome not in examples:
-            examples[outcome] = dict(outcome=outcome, arguments=arguments, path=trail)
+            examples[outcome] = dict(outcome=outcome, arguments=arguments, path=render(trail[:size]))
 
     counts = {key: len(group) for key, group in rows.items()}
     checked = counts["passed"] + counts["stopped"]
@@ -208,8 +218,8 @@ def describe(flow, file, node, unit):
         local = MemberScalars(file, scope, flow, budget=32768)
         # The bounded plan replaces the ordinary acyclic CFG signature.
         local.worlds = 1 << len(formals)
-        plan, writes = _plan(local, node)
-        enabled, disabled = (_mode(local, formals, plan, writes, node, mode) for mode in (True, False))
+        plan, writes, assertions = _plan(local, node)
+        enabled, disabled = (_mode(local, formals, plan, writes, assertions, node, mode) for mode in (True, False))
     except (Exhausted, RecursionError) as exc:
         result.update(status="exhausted", reasons=[str(exc) if isinstance(exc, Exhausted)
                                                    else "nesting limit exceeded"])

@@ -80,6 +80,7 @@ class MemberScalars(_Scalars):
         self.members = {}
         self.reads = {}
         self.calls = {}
+        self.binary = {}
         self.branches = {}
         self.concatenations = {}
         self.constants = {}
@@ -194,6 +195,8 @@ class MemberScalars(_Scalars):
         if kind == "binary_expression":
             left, op, right = parts(expr)
             a, b = check(left), check(right)
+            if op.type != "+" or str not in (a, b):
+                self.binary[expr] = left, op.type, right
             if op.type in {"==", "!="}:
                 expect(a is b and a in (bool, int) or {a, b} == {str, type(None)}, _SHAPE)
                 return bool
@@ -238,6 +241,7 @@ class MemberScalars(_Scalars):
             if not stack and name not in self.names:
                 slot = self.ir.bindings.declaration(expr)
                 expect(slot and declared(slot, "java") in _LOCAL, "missing local declaration")
+                self.slots[expr] = slot
                 return _LOCAL[declared(slot, "java")]
         field = self._resolve(name)
         expect(field.parameters is None and field not in stack, "invalid or cyclic Java field")
@@ -257,6 +261,34 @@ class MemberScalars(_Scalars):
             return {}
         _bound(depth <= self.max_depth, "member evaluation depth limit")
         atom = _strip(node)
+        # Reuse syntax and lexical bindings only. The single-bit path
+        # charges each visited node, read and combine in traversal order.
+        # Wider masks use the ordinary correlated evaluator.
+        if active == 1 and node.child_count <= 16:
+            if atom in self.slots:
+                self.spend()
+                values = env.get(self.slots[atom])
+                expect(values, "missing local definition")
+                self.spend(len(values))
+                selected = {key: 1 for key, rows in values.items() if rows & 1}
+                expect(len(selected) == 1, "incomplete local definition")
+                return selected
+            if atom in self.literals:
+                self.spend()
+                return _constant(self.literals[atom], 1)
+            binary = self.binary.get(atom)
+            if binary is not None:
+                self.spend()
+                left, op, right = binary
+                a = self.evaluate(left, env, 1, depth + 1)
+                if op in {"&&", "||"}:
+                    yes, no = _partition(a, "java")
+                    if (no if op == "&&" else yes):
+                        return _constant(op == "||", 1)
+                    b = self.evaluate(right, env, 1, depth + 1)
+                    yes, no = _partition(b, "java")
+                    return _merge(_constant(True, yes), _constant(False, no))
+                return self.combine(a, op, self.evaluate(right, env, 1, depth + 1))
         if atom in self.concatenations:
             # Use declared operand types to identify string concatenation.
             # A String variable can hold null on a particular input row.
