@@ -1,0 +1,275 @@
+{
+  "linux-a": {
+    "answers": {
+      "distinct/512": "1dd1c3f09beb418eacf9b87113066be3b7e79233eb0e5fb3e45441b9bc8b8cd8",
+      "repeated/512": "832bb63b25d0f8a75ba8b5a7713d1b464ab3502ba49f926bf107c62f3f9ffad4"
+    },
+    "engines": {
+      "new": "9e4ed5800ae1ded99c212a1b16681e72691be984398c8febc91f90db412fb44d",
+      "old": "f3d74c5a07103fbd5a60dd32b0bb96b444bfc8903cbe5a35707f22a8d5596809"
+    },
+    "groups": {
+      "distinct/512": {
+        "drop": {
+          "new": {
+            "medianLiveBytes": [
+              365281.0,
+              366122.0,
+              366214.0
+            ],
+            "medianPeakBytes": 6831770.0
+          },
+          "old": {
+            "medianLiveBytes": [
+              394650.0,
+              395382.0,
+              395474.0
+            ],
+            "medianPeakBytes": 5905472.0
+          }
+        },
+        "hold": {
+          "new": {
+            "medianLiveBytes": [
+              5153650.0,
+              9949378.0,
+              14744986.0
+            ],
+            "medianPeakBytes": 16419226.0
+          },
+          "old": {
+            "medianLiveBytes": [
+              3529094.0,
+              6666589.0,
+              9804071.0
+            ],
+            "medianPeakBytes": 12176679.0
+          }
+        }
+      },
+      "repeated/512": {
+        "drop": {
+          "new": {
+            "medianLiveBytes": [
+              346778.5,
+              347566.5,
+              347658.5
+            ],
+            "medianPeakBytes": 6428062.5
+          },
+          "old": {
+            "medianLiveBytes": [
+              394595.0,
+              395360.5,
+              395452.5
+            ],
+            "medianPeakBytes": 3931518.5
+          }
+        },
+        "hold": {
+          "new": {
+            "medianLiveBytes": [
+              4884472.0,
+              9429392.0,
+              13974248.0
+            ],
+            "medianPeakBytes": 15514088.0
+          },
+          "old": {
+            "medianLiveBytes": [
+              2019859.5,
+              3648207.5,
+              5276485.5
+            ],
+            "medianPeakBytes": 7184365.5
+          }
+        }
+      }
+    },
+    "pairs": 4,
+    "version": 1,
+    "work": "f926fd4aee610266da4462be25adc0e3130712436bd6c4e9b11aa5957250ef4d"
+  },
+  "linux-b": {
+    "answers": {
+      "distinct/512": "1dd1c3f09beb418eacf9b87113066be3b7e79233eb0e5fb3e45441b9bc8b8cd8",
+      "repeated/512": "832bb63b25d0f8a75ba8b5a7713d1b464ab3502ba49f926bf107c62f3f9ffad4"
+    },
+    "engines": {
+      "new": "9e4ed5800ae1ded99c212a1b16681e72691be984398c8febc91f90db412fb44d",
+      "old": "f3d74c5a07103fbd5a60dd32b0bb96b444bfc8903cbe5a35707f22a8d5596809"
+    },
+    "groups": {
+      "distinct/512": {
+        "drop": {
+          "new": {
+            "medianLiveBytes": [
+              365389.5,
+              366188.5,
+              366280.5
+            ],
+            "medianPeakBytes": 6831836.5
+          },
+          "old": {
+            "medianLiveBytes": [
+              394987.0,
+              395716.0,
+              395808.0
+            ],
+            "medianPeakBytes": 5905806.0
+          }
+        },
+        "hold": {
+          "new": {
+            "medianLiveBytes": [
+              5154062.5,
+              9949790.5,
+              14745398.5
+            ],
+            "medianPeakBytes": 16419638.5
+          },
+          "old": {
+            "medianLiveBytes": [
+              3529622.0,
+              6667168.0,
+              9804650.0
+            ],
+            "medianPeakBytes": 12177258.0
+          }
+        }
+      },
+      "repeated/512": {
+        "drop": {
+          "new": {
+            "medianLiveBytes": [
+              346929.0,
+              347717.0,
+              347809.0
+            ],
+            "medianPeakBytes": 6428213.0
+          },
+          "old": {
+            "medianLiveBytes": [
+              394953.5,
+              395718.0,
+              395810.0
+            ],
+            "medianPeakBytes": 3931876.0
+          }
+        },
+        "hold": {
+          "new": {
+            "medianLiveBytes": [
+              4884830.5,
+              9429750.5,
+              13974606.5
+            ],
+            "medianPeakBytes": 15514446.5
+          },
+          "old": {
+            "medianLiveBytes": [
+              2020365.0,
+              3648763.0,
+              5277041.0
+            ],
+            "medianPeakBytes": 7184921.0
+          }
+        }
+      }
+    },
+    "pairs": 4,
+    "version": 1,
+    "work": "f926fd4aee610266da4462be25adc0e3130712436bd6c4e9b11aa5957250ef4d"
+  },
+  "windows": {
+    "answers": {
+      "distinct/512": "1dd1c3f09beb418eacf9b87113066be3b7e79233eb0e5fb3e45441b9bc8b8cd8",
+      "repeated/512": "832bb63b25d0f8a75ba8b5a7713d1b464ab3502ba49f926bf107c62f3f9ffad4"
+    },
+    "engines": {
+      "new": "9e4ed5800ae1ded99c212a1b16681e72691be984398c8febc91f90db412fb44d",
+      "old": "f3d74c5a07103fbd5a60dd32b0bb96b444bfc8903cbe5a35707f22a8d5596809"
+    },
+    "groups": {
+      "distinct/512": {
+        "drop": {
+          "new": {
+            "medianLiveBytes": [
+              356066.5,
+              361547.5,
+              361687.5
+            ],
+            "medianPeakBytes": 6827187.5
+          },
+          "old": {
+            "medianLiveBytes": [
+              390053.0,
+              390777.0,
+              390861.0
+            ],
+            "medianPeakBytes": 5900851.0
+          }
+        },
+        "hold": {
+          "new": {
+            "medianLiveBytes": [
+              5144373.5,
+              9944741.5,
+              14740397.5
+            ],
+            "medianPeakBytes": 16414581.5
+          },
+          "old": {
+            "medianLiveBytes": [
+              3524412.5,
+              6661950.5,
+              9799424.5
+            ],
+            "medianPeakBytes": 12172024.5
+          }
+        }
+      },
+      "repeated/512": {
+        "drop": {
+          "new": {
+            "medianLiveBytes": [
+              327039.5,
+              338235.5,
+              343135.5
+            ],
+            "medianPeakBytes": 6418723.5
+          },
+          "old": {
+            "medianLiveBytes": [
+              385438.5,
+              390676.0,
+              390816.0
+            ],
+            "medianPeakBytes": 3926826.0
+          }
+        },
+        "hold": {
+          "new": {
+            "medianLiveBytes": [
+              4864544.5,
+              9419872.5,
+              13969536.5
+            ],
+            "medianPeakBytes": 15504560.5
+          },
+          "old": {
+            "medianLiveBytes": [
+              2010639.0,
+              3643509.0,
+              5271835.0
+            ],
+            "medianPeakBytes": 7179659.0
+          }
+        }
+      }
+    },
+    "pairs": 4,
+    "version": 1,
+    "work": "f926fd4aee610266da4462be25adc0e3130712436bd6c4e9b11aa5957250ef4d"
+  }
+}

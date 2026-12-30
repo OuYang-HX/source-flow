@@ -1,0 +1,142 @@
+{
+  "answers": {
+    "new": "e7de7b015e088e9d0be493f65e5c78da0ca426063c019c84eec13172421ca060",
+    "old": "fd64f0e948c31252eb07e502753b753abf18fdc11a9771660bb1418ab0360c57"
+  },
+  "new": {
+    "changes": [
+      [
+        "python",
+        false,
+        "syntax,calls",
+        "prior"
+      ],
+      [
+        "python",
+        false,
+        "syntax,calls",
+        "head"
+      ],
+      [
+        "python",
+        false,
+        "syntax,calls",
+        "both"
+      ],
+      [
+        "python",
+        true,
+        "syntax,calls",
+        "prior"
+      ],
+      [
+        "python",
+        true,
+        "syntax,calls",
+        "head"
+      ],
+      [
+        "python",
+        true,
+        "syntax,calls",
+        "both"
+      ]
+    ],
+    "dropped": [],
+    "groups": {
+      "state": {
+        "cases": 66,
+        "changed": 33,
+        "extra": 33,
+        "held": 33,
+        "queued": 33,
+        "same": 33
+      },
+      "syntax": {
+        "cases": 66,
+        "changed": 33,
+        "extra": 0,
+        "held": 33,
+        "queued": 0,
+        "same": 33
+      },
+      "syntax,calls": {
+        "cases": 66,
+        "changed": 33,
+        "extra": 33,
+        "held": 33,
+        "queued": 33,
+        "same": 33
+      }
+    },
+    "isolated": 11
+  },
+  "old": {
+    "changes": [
+      [
+        "python",
+        false,
+        "syntax,calls",
+        "prior"
+      ],
+      [
+        "python",
+        false,
+        "syntax,calls",
+        "head"
+      ],
+      [
+        "python",
+        false,
+        "syntax,calls",
+        "both"
+      ],
+      [
+        "python",
+        true,
+        "syntax,calls",
+        "prior"
+      ],
+      [
+        "python",
+        true,
+        "syntax,calls",
+        "head"
+      ],
+      [
+        "python",
+        true,
+        "syntax,calls",
+        "both"
+      ]
+    ],
+    "dropped": [],
+    "groups": {
+      "state": {
+        "cases": 66,
+        "changed": 33,
+        "extra": 33,
+        "held": 33,
+        "queued": 33,
+        "same": 33
+      },
+      "syntax": {
+        "cases": 66,
+        "changed": 33,
+        "extra": 33,
+        "held": 33,
+        "queued": 33,
+        "same": 33
+      },
+      "syntax,calls": {
+        "cases": 66,
+        "changed": 33,
+        "extra": 33,
+        "held": 33,
+        "queued": 33,
+        "same": 33
+      }
+    },
+    "isolated": 0
+  }
+}

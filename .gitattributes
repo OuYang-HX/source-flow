@@ -4,6 +4,7 @@ examples/** text eol=lf
 evaluation/paired/** text eol=lf
 evaluation/quality/results/** text eol=lf
 evaluation/quality/results/**/*.gz binary
+evaluation/quality/results/**/*.xz binary
 evaluation/quality/controls/** text eol=lf
 evaluation/quality/*.py text eol=lf
 # Reproduction receipts cover protocols and their independent unit tests.

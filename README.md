@@ -1,4 +1,4 @@
-# source-flow 0.47.0
+# source-flow 0.48.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -515,6 +515,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.46 多语言循环计数](evaluation/quality/nests.md)用十种语法各两套独立课堂题，核对最内层次数及全部层次的总次数。在明确预算下，两个送审队列分别从 1,140 行降至 180 行、从 240 题降至 120 题，未漏掉超预算项。50 道范围外题都拒答。[累计目录](evaluation/quality/results/nest/overview.csv)记录有练习的 193/957 个编号，7 个有公开教学计分，107 个有条件事实，79 个仅有语法例对。
 
 [0.47 序列与别名](evaluation/quality/palettes.md)对相同的 330 个课堂数组读点，原 `state` 精确确定 210 个整数，新 `sequence_state` 确定 330 个。另有 36 个 SQL 投影和 41 个保护位置。首次查询更快，重复查询开销上升。三个显式约定为[累计目录](evaluation/quality/results/palette/overview.csv)补充了 15 个条件事实格。有练习的编号为 196/957，其中 7 个有公开教学计分、110 个有条件事实、79 个仅有语法例对。
+
+[0.48 重复查询与 PR 结果隔离](evaluation/quality/isolation.md)在 11 种语法的课堂对照中，单查 `syntax` 时，未改目标因另一文件出错而送审的报告从 33 份降至 0 份，33 份改动全部保留。512 个不同位置的三份报告合计快约 10% 到 17%，但第三份本身慢约 1% 到 20%，独立可变结果也增加内存。不改变 0.47 的目录或规则。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
