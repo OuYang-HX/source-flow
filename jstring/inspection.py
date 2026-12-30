@@ -8,7 +8,7 @@ from functools import cached_property, partial
 from tree_sitter import Node
 
 from .engine import Evaluator
-from .decision_errors import Exhausted, is_strict, legacy_failure
+from .decision_errors import Exhausted, RetryIndividually, is_strict, legacy_failure, probe_strings
 from .decisions import Decision, Request, decide_many
 from .languages import analysis_group
 from .liveness import liveness
@@ -909,7 +909,8 @@ class Inspector:
         except (ValueError, RecursionError) as exc:
             return _incomplete(names, legacy_failure(exc))
 
-    def facts_for(self, file: str, nodes: list[Node | None], names: tuple[str, ...]) -> list[dict]:
+    def facts_for(self, file: str, nodes: list[Node | None], names: tuple[str, ...], *,
+                  probe: bool = False) -> list[dict]:
         """Internal batch. All nodes must belong to the given source file."""
         answers = {}
         for node in nodes:
@@ -934,7 +935,17 @@ class Inspector:
             pending = [node for node, data in answers.items()
                        if node and node.type not in FUNCTIONS and not data["value"]["complete"]]
             if pending:
-                strings = self.evaluator.at_many(file, [(*n.byte_range, None) for n in pending])
+                queries = [(*n.byte_range, None) for n in pending]
+                if probe and len(queries) > 1:
+                    try:
+                        with probe_strings():
+                            strings = self.evaluator.at_many(file, queries)
+                    except RetryIndividually:
+                        # Keep the scalar work and preserve the original order
+                        # for adapters that need a per-query declaration budget.
+                        strings = [self.evaluator.at_many(file, [q])[0] for q in queries]
+                else:
+                    strings = self.evaluator.at_many(file, queries)
                 for n, answer in zip(pending, strings, strict=True):
                     if answer.reason is not None:
                         continue
@@ -1041,10 +1052,10 @@ class Inspector:
                 rows[i].update(result)
         return rows
 
-    def _render(self, file, nodes, names):
+    def _render(self, file, nodes, names, *, probe=False):
         output = []
         lang = self.evaluator.language_of(file)
-        for n, data in zip(nodes, self.facts_for(file, nodes, names), strict=True):
+        for n, data in zip(nodes, self.facts_for(file, nodes, names, probe=probe), strict=True):
             location = position(n) if n else {}
             scope = list(self._scopes.describe(n, lang).names) if n else []
             output.append(dict(file=file, language=lang, scope=scope, facts=_detach_facts(data), **location))

@@ -9,6 +9,7 @@ from functools import cached_property
 from tree_sitter import Node, Parser, Tree
 
 from . import languages as registry
+from .decision_errors import require_individual
 from .java import Java
 from .symbols import Symbols
 from .model import Value, unknown
@@ -280,6 +281,7 @@ class Evaluator:
                 with collecting(self._trace_files):
                     answers = adapter.evaluate(file, list(targets))
         except RecursionError:
+            require_individual()
             answers = {n: unknown("structure nesting limit exceeded") for n in targets}
         for node, indices in targets.items():
             if node in answers:

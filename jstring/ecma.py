@@ -7,6 +7,7 @@ from __future__ import annotations
 from bisect import bisect_left
 from tree_sitter import Node
 
+from .decision_errors import require_individual
 from .ecma_links import WRITES, Modules, Reference, signature
 from .model import MAX_LENGTH, Value, cache_arg, children, concat, join, literal, step, text, traced, unknown
 from .snapshot import Memo
@@ -512,6 +513,7 @@ class Index:
                 root = self.files[file]
                 _Flow(root, targets, results, mod.functions).run(root, env, set(env))
             except RecursionError:
+                require_individual()
                 return dict.fromkeys(targets, unknown("structure nesting limit exceeded"))
         return results
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
+from .decision_errors import require_individual
 from .model import MAX_LENGTH, Value, cache_arg, children, concat, join, literal, step, text, traced, unknown
 from .symbols import Owner, Symbols
 
@@ -71,6 +72,7 @@ class Expressions:
         self._remaining = 0
 
     def _binding(self, owner: Owner, expr: Node, env: dict[str, Value], depth: int) -> Value:
+        require_individual()
         if expr in self._active:
             return unknown("cyclic definition")
         # Index a call result by the declaration AND the full argument values.

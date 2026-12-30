@@ -5,6 +5,7 @@ import os.path
 from collections import defaultdict
 from collections.abc import Callable, Hashable, Iterable
 
+from .decision_errors import require_individual
 from .model import Value, unknown
 
 
@@ -50,6 +51,7 @@ class Memo:
 
     def resolve(self, key: Hashable, compute: Callable[[], Value], *,
                 cache_key: Hashable | None = None) -> Value:
+        require_individual()
         # Recursion depends on semantic values, but cached explanations must
         # also distinguish two call sites passing equal values.
         stored = key if cache_key is None else cache_key

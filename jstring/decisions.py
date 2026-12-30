@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from itertools import islice
+from itertools import groupby, islice
 
 from .decision_errors import (Exhausted, ExpectedIssue, InvalidInput, InvalidSource,
                               Reason, Unsupported, strict_decisions)
@@ -78,6 +78,48 @@ def _answer(row, fact):
     return Decision(Reason.INDETERMINATE, row, tuple(part.get("reasons", ())))
 
 
+def _value_file(item):
+    if (type(item) is Request and item.contract is None and type(item.fact) is str
+            and item.fact == "value" and type(item.file) is str and item.file):
+        return item.file
+    return None
+
+
+def _prepare(view, items, nodes, answers, valid):
+    """Try each adjacent value run once. Leave failures to the ordinary item path."""
+    from .structure import FUNCTIONS
+
+    if len(items) < 2:
+        for item in items:
+            yield item, {}
+        return
+    for file, run in groupby(items, _value_file):
+        group = list(run)
+        ready = {}
+        if file and len(group) > 1:
+            try:
+                pending = {}
+                for item in group:
+                    _validate(item, valid)
+                    key = file, item.start, item.end
+                    if (key, "value") in answers or key in pending:
+                        continue
+                    if key not in nodes:
+                        nodes[key] = _resolve(view.evaluator, item)
+                    if nodes[key].type in FUNCTIONS:
+                        # Return-site summaries can issue nested string queries.
+                        break
+                    pending[key] = nodes[key]
+                else:
+                    if len(pending) > 1:
+                        rows = view._render(file, list(pending.values()), ("value",), probe=True)
+                        ready = dict(zip(pending, rows, strict=True))
+            except (ExpectedIssue, RecursionError):
+                pass
+        for item in group:
+            yield item, ready
+
+
 def decide_many(view, requests: Iterable[Request]) -> list[Decision]:
     """Preserve order, validate each contract separately and share only within this call.
 
@@ -95,7 +137,7 @@ def decide_many(view, requests: Iterable[Request]) -> list[Decision]:
     answers = {}
     decisions = []
     with strict_decisions():
-        for item in items:
+        for item, ready in _prepare(view, items, nodes, answers, FACTS):
             try:
                 _validate(item, FACTS)
                 name, key = item.fact, (item.file, item.start, item.end)
@@ -118,7 +160,7 @@ def decide_many(view, requests: Iterable[Request]) -> list[Decision]:
                         row = assess_node(view, item.file, node, name, item.contract)
                         decision = _answer(row, name)
                     else:
-                        row = view._render(item.file, [node], (name,))[0]
+                        row = ready[key] if key in ready else view._render(item.file, [node], (name,))[0]
                         answers[memo] = decision = _answer(row, name)
             except ExpectedIssue as problem:
                 decision = Decision(problem.reason, diagnostics=(str(problem),))

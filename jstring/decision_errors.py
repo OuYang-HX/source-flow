@@ -61,3 +61,25 @@ def legacy_failure(exc: ValueError | RecursionError) -> str:
     if is_strict():
         raise exc
     return str(exc)
+
+
+class RetryIndividually(Exception):
+    """A speculative string traversal must not affect sibling queries."""
+
+
+_probing = ContextVar("probing_string_batch", default=False)
+
+
+@contextmanager
+def probe_strings() -> Iterator[None]:
+    token = _probing.set(True)
+    try:
+        yield
+    finally:
+        _probing.reset(token)
+
+
+def require_individual() -> None:
+    """Stop before touching budget-sensitive caches or masking a group overflow."""
+    if _probing.get():
+        raise RetryIndividually

@@ -5,6 +5,7 @@ from bisect import bisect_left
 
 from tree_sitter import Node
 
+from .decision_errors import require_individual
 from .model import MAX_LENGTH, Value, cache_arg, children, concat, join, literal, step, text, traced, unknown
 from .native_links import Links, name
 from .snapshot import Memo
@@ -383,6 +384,7 @@ class Index:
         try:
             return _Flow(targets, language, self, file).run(self.links.nodes[file])
         except RecursionError:
+            require_individual()
             return {t: unknown("nesting limit exceeded") for t in targets}
 
 

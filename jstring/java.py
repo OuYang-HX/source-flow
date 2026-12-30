@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import defaultdict
 from tree_sitter import Node
 
+from .decision_errors import require_individual
 from .expressions import Expressions
 from .flow import evaluate_locals
 from .model import Value, unknown
@@ -76,5 +77,6 @@ class Java:
                 else:
                     results.update((n, evaluate(n, {})) for n in nodes)
             except RecursionError:
+                require_individual()
                 results.update((n, unknown("structure nesting limit exceeded")) for n in nodes)
         return results
