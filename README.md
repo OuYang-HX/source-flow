@@ -1,4 +1,4 @@
-# source-flow 0.50.0
+# source-flow 0.51.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -93,7 +93,7 @@
 | [`stable_constraints`](evaluation/quality/stable.md) | 局部整数复制、偏移和有符号回绕后，这个表达式有哪些可能取值？ | Java，无环路径，至多四次稳定复制和一次常量偏移。 |
 | [`finite_assertions`](evaluation/quality/branches.md) | 一条断言首次通过后，在循环后续访问中还会失败吗？ | Java，区分两种断言模式，支持有界循环、传统 switch、局部写入、部分私有常量和静态助手。可另选[本类常量、结构化循环和 32 位整数](evaluation/quality/brush.md)。 |
 | [`loop_work`](evaluation/quality/nests.md) | 输入规模改变时，最内层执行多少次？所有层合计的多项式次数是多少？ | 十种过程语法中由单个整数参数界定的 1 至 6 层规则循环。可选具体规模与上限或最高次数约定。保留循环和边界的字节证据 |
-| [`sequence_state`](evaluation/quality/palettes.md) | 这次下标读取对应哪个存储、哪些写入与别名？复制以后值还会变吗？ | 十种过程语法的有界局部整数数组和固定下标，支持元素间复制。SQL 只回答单条整数投影。可加长度或标记数量约定 |
+| [`sequence_state`](evaluation/quality/palettes.md) | 这次下标读取对应哪个存储、哪些写入与别名？复制以后值还会变吗？ | 十种过程语法的有界局部整数数组和固定下标，支持元素间复制。SQL 只回答单条整数投影。可加长度、标记数量或[行宽与列关系](evaluation/quality/tiles.md)约定 |
 | [`scoped_symbols`、`allocation_contexts`](evaluation/quality/numeric.md) | 标识符属于哪次声明？新建的具体对象能否确定调用目标？ | Java 传统 switch、异常参数与普通对象分配，区分完整、部分和未决的调用链 |
 | [`inferred_constraints`、`finite_influence`](evaluation/quality/numeric.md) | 结果比静态类型的范围更小吗？只改变一个形参会改变结果吗？ | Java 整数表达式的额外限制，含[调用适用性和返回位置](evaluation/quality/calls.md)、[接收者与实现定位](evaluation/quality/projections.md)。形参影响需要明确给出有限输入区间 |
 | [`native_updates`、`go_updates`、`number_bits`](evaluation/quality/numeric.md) | 一次赋值或位操作保留了数学整数结果吗？ | C、C++ 的数据模型和输入区间，Go 的计数器更新，JavaScript、TypeScript、TSX 的 Number 位操作 |
@@ -523,6 +523,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.49 Java 断言与整数](evaluation/quality/brush.md)为 `finite_assertions` 增加本类常量、结构化循环和 Java 32 位整数选项。独立课堂题送审从 192 降至 106，首次查询耗时增至约 3.2–3.8 倍。SARD 111 仍有 70/98 个断言未决，送审方法数未变。默认检视不启用这些选项。
 
 [0.50 只生成待审明细](evaluation/quality/pending.md)让 `review` 的两种上下文输出跳过已确认不变的明细构造。512 条命中中只有 1 条待审时，三台设备的成对耗时中位比下降约 2% 到 3%。128 处各命中 4 次、合计 4 条待审时下降约 16% 到 19%。完整报告仍是默认 API 输出。
+
+[0.51 行宽与列关系](evaluation/quality/tiles.md)在 11 种语法上用相同的序列定位规则核对 288 道课堂题和 36 道保护题。显式约定四项检查时，待审从 288 减到 230，未漏掉违反任一条件的题。首查的成对中位耗时比为 0.99 到 1.06，复查为 1.18 到 1.27。[累计目录](evaluation/quality/results/tiles/overview.csv)有练习的编号为 199/957，其中 7 个有公开教学计分、113 个有条件事实、79 个仅有语法例对。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
