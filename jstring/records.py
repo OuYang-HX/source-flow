@@ -87,3 +87,67 @@ def _query(
     if not match[0] <= span[0] < span[1] <= match[1]:
         raise ValueError("capture outside match")
     return label.removeprefix("$"), match, (*span, capture["text"])
+
+
+def _verified(row, captures, source, language):
+    """Apply the same byte and language checks to CLI and in-process records."""
+    if captures is None:
+        match = _span(row, source)
+        if match is None:
+            raise ValueError("match range or text does not match source")
+        query = (*match, row["text"])
+    else:
+        _, _, query = _query(row, captures, source)
+    if "language" in row and language is not None:
+        from .languages import canonical
+        if canonical(row["language"]) != language:
+            raise ValueError("record language differs from source language")
+    return query
+
+
+def _annotations(view, records, captures, facts):
+    from collections import defaultdict
+    from itertools import islice
+
+    if isinstance(captures, dict):
+        _check_bindings(captures)
+        captures = dict(captures)
+    elif captures is not None and (not isinstance(captures, str) or not captures.removeprefix("$").strip()):
+        raise ValueError("expected a capture name or bindings by rule")
+    if isinstance(records, (str,bytes,dict)):
+        raise ValueError("expected an iterable of matches or a text stream")
+    ev = view.evaluator
+    source = ev._data
+    rows = _records(records) if hasattr(records,"read") else records
+    incoming = enumerate(rows,1)
+    while batch := list(islice(incoming,32)):
+        grouped = defaultdict(list)
+        output = []
+        for number,row in batch:
+            if not isinstance(row,dict):
+                raise ValueError(f"record {number} must be an object")
+            if "analysis" in row:
+                raise ValueError(f"record {number} already has a field named analysis")
+            report = row.copy()
+            output.append(report)
+            try:
+                key = row.get("file")
+                if not isinstance(key,str):
+                    raise ValueError("file not provided")
+                # Only explicit in-memory names. No filesystem resolution, suffix
+                # search, case folding or dependency discovery from a record.
+                if key not in source and key not in ev._errors:
+                    key = key.replace("\\","/").removeprefix("./")
+                if key in ev._errors:
+                    raise ValueError(ev.source_error(key))
+                if key not in source:
+                    raise ValueError("file not provided")
+                query = _verified(row,captures,source[key],ev.language_of(key))
+                grouped[key].append((report,query[:2]))
+            except ValueError as exc:
+                report["analysis"] = {"error":str(exc)}
+        for key,items in grouped.items():
+            results = view.at_many(key,(q for _,q in items),facts=facts)
+            for (report,_),answer in zip(items,results,strict=True):
+                report["analysis"] = answer
+        yield from output

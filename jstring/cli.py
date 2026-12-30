@@ -14,7 +14,7 @@ from .engine import Evaluator
 from .inspection import DEFAULT_FACTS, FACTS_HELP, Inspector, select_facts
 from .languages import LANGUAGES, canonical
 from .model import Value, unknown
-from .records import _bindings, _query, _records, _span
+from .records import _bindings, _records, _verified
 
 
 def _render(value: Value, names: dict[str, str] | None) -> dict:
@@ -59,16 +59,7 @@ def _annotate(
                 path = os.path.abspath(file) if isinstance(file, str) else None
                 if path not in sources:
                     raise ValueError("file not provided")
-                if captures is None:
-                    match = _span(row, sources[path])
-                    if match is None:
-                        raise ValueError("match range or text does not match source")
-                    query = (*match, row["text"])
-                else:
-                    _, _, query = _query(row, captures, sources[path])
-                if "language" in row and evaluator.language_of(path) is not None:
-                    if canonical(row["language"]) != evaluator.language_of(path):
-                        raise ValueError("record language differs from source language")
+                query = _verified(row, captures, sources[path], evaluator.language_of(path))
             except ValueError as exc:
                 row[field] = ({"error": str(exc)} if inspector
                               else _render(unknown(str(exc)), names))

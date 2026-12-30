@@ -229,6 +229,10 @@ def _fact_summary(side: dict) -> dict:
                         depth=max((len(r["calls"]) for r in rows), default=0))
         if name == "query_outline" and "counts" in fact:
             info.update(scope=fact["scope"], counts=fact["counts"])
+        if name == "field_mapping" and "fields" in fact:
+            info.update(comparison=fact["comparison"], shape=fact["shape"],
+                        assumptions=fact["assumptions"], fields=len(fact["fields"]),
+                        missing=len(fact["missing"]))
         if name == "guard_effects" and "basis" in fact:
             info.update({k:fact[k] for k in ("basis", "storageType", "inputs", "normal", "abrupt",
                                             "unreached", "failures", "assumptions")})

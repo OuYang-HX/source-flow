@@ -259,6 +259,18 @@ def _bind(ev, file, node, fact, obj):
         _require(type(order) is str and order in ("little", "big"), "expected a byte order")
         channels = tuple(_anchor(ev, file, ch) for ch in _array(obj["channels"], 4))
         return describe, ByteOrderContract(file, node, channels, order, numbers)
+    if fact == "field_mapping":
+        from .field_mapping import FieldMappingContract, describe, validate_fields
+        _shape(obj, "fields")
+        fields = []
+        for row in _array(obj["fields"], 8):
+            _shape(row, "source", "target", "range")
+            bounds = _array(row["range"], 2)
+            _require(len(bounds)==2, "expected two endpoints per input field")
+            fields.append((row["source"], row["target"], *bounds))
+        roles = tuple(fields)
+        validate_fields(roles)
+        return describe, FieldMappingContract(file, node, roles)
     if fact == "type_partitions":
         from .type_partitions import TypePartitionContract, describe
         accepted = _predicate(obj, "axes")

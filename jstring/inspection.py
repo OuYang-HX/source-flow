@@ -33,7 +33,7 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "copy_policy", "destructor_dispatch", "serialization_methods", "doc_bindings",
                "projection_names", "local_slots", "predicate_table", "sql_predicate",
                "interleavings", "alias_events", "byte_order",
-               "query_outline", "object_relations", "guard_effects", "type_partitions")
+               "query_outline", "object_relations", "guard_effects", "type_partitions", "field_mapping")
 _INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
 _PARTITION_FACTS = {"partition_state": "state", "partition_constraints": "constraints"}
 _RESOLVER_ONLY = frozenset({"arity", "call_binding", "declaration_binding"})
@@ -374,6 +374,36 @@ def _detach_contexts(report):
     return result
 
 
+class _PackedRelations:
+    """Keep larger JSON histories out of the 128-entry Python object cache."""
+
+    limit = 64 * 1024
+    entries = 4
+
+    def __init__(self):
+        self.items = OrderedDict()
+        self.size = 0
+
+    def get(self, token):
+        import json
+        raw = self.items.get(token)
+        if raw is None:
+            return None
+        self.items.move_to_end(token)
+        return json.loads(raw)
+
+    def put(self, token, result):
+        import json
+        raw = json.dumps(result, separators=(",", ":"), allow_nan=False).encode()
+        if len(raw)>self.limit:
+            return
+        self.size -= len(self.items.pop(token, b""))
+        while self.size+len(raw)>self.limit or len(self.items)>=self.entries:
+            self.size -= len(self.items.popitem(last=False)[1])
+        self.items[token] = raw
+        self.size += len(raw)
+
+
 class Inspector:
     """One source snapshot. Reuse syntax, function indexes and CFGs across queries."""
 
@@ -394,7 +424,7 @@ class Inspector:
         self._resolver = self._call_values = self._roles = self._aliases = self._dataflow = None
         self._dependencies = self._callers = None
         self._contexts = self._allocation_contexts = self._argument_sources = None
-        self._special = self._python = None
+        self._special = self._python = self._packed_relations = None
         self._projections = self._integer_flow = self._partition_flow = self._inferred_flow = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
@@ -574,6 +604,8 @@ class Inspector:
             from .predicate_table import describe
         elif key == "type_partitions":
             from .type_partitions import describe
+        elif key == "field_mapping":
+            from .field_mapping import describe
         elif key == "sql_predicate":
             from .sql_predicate import describe
         elif key == "interleavings":
@@ -624,6 +656,10 @@ class Inspector:
             from .guarded_events import describe
         elif key == "object_relations":
             from .object_relations import describe
+            if self._packed_relations is not None:
+                cached = self._packed_relations.get(token)
+                if cached is not None:
+                    return cached
         elif key == "guard_effects":
             from .guard_effects import describe
         elif key == "event_balance":
@@ -648,6 +684,9 @@ class Inspector:
             weight = (sum(len(result[k]) for k in ("pairs", "fields", "allocations", "calls"))
                       + len(result["groups"]) * (1 + len(result["variables"])))
             if weight > 96:
+                if self._packed_relations is None:
+                    self._packed_relations = _PackedRelations()
+                self._packed_relations.put(token,result)
                 return result
         # Each supported result has its own hard cap on evidence and ranges.
         self._special[token] = result
@@ -856,6 +895,17 @@ class Inspector:
                                                value=answer.values[0] if len(answer.values) == 1 else list(answer.values),
                                                explanation=proof)
         return [answers[n] for n in nodes]
+
+    def annotate(self, records, *, captures=None, facts="state"):
+        """Stream original ast-grep records with an additional analysis field.
+
+        Accept an iterable of mappings or a text stream. Use the whole match,
+        one capture, or a rule-to-capture mapping. This view already owns all
+        source text. A record cannot add files. Original metadata is shared
+        read-only. Analysis results are detached from this snapshot.
+        """
+        from .records import _annotations
+        return _annotations(self, records, captures, select_facts(facts))
 
     def at_many(self, file: str, ranges: Iterable[tuple[int, int]], *,
                 facts: str | Iterable[str] = DEFAULT_FACTS) -> list[dict]:
