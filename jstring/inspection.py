@@ -21,7 +21,7 @@ DEFAULT_FACTS = (*STRUCTURAL, "value")
 STANDARD = (*DEFAULT_FACTS, "interproc", "parameters", "aliases", "ir", "reaching",
             "dominance", "types", "state", "constraints", "reachability")
 _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
-               "invocations", "path_counts", "serial_fields", "sql_indexes",
+               "invocations", "call_totals", "path_counts", "serial_fields", "sql_indexes",
                "number_formats", "array_ownership", "declared_truth", "data_models", "record_comparison",
                "argument_origins", "sql_projection", "comparands", "binding_paths", "event_order",
                "copy_members", "text_comparison", "return_origins", "call_binding", "size_measure",
@@ -72,6 +72,8 @@ def _incomplete(facts, reason):
     if "boolean_outcomes" in result:
         from .boolean_outcomes import unknown
         result["boolean_outcomes"] = unknown(reason)
+    if "call_totals" in result:
+        result["call_totals"].update(status="unknown", comparison="unknown", evidence=[], assumptions=[])
     return result
 
 
@@ -507,6 +509,9 @@ class Inspector:
         return dict(complete=True, reasons=[], kind="return-sites", value=known, sites=sites)
 
     def _local_query(self, key, file, node, unit):
+        if key == "call_totals":
+            from .call_totals import unknown
+            return unknown(file, node, "expected explicit call sites and maximum")
         if key == "boolean_outcomes":
             from .boolean_outcomes import unknown
             return unknown("expected explicit Boolean inputs")

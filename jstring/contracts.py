@@ -221,6 +221,16 @@ def _bind(ev, file, node, fact, obj):
         return describe, PathContract(file, node, _maximum(obj))
     if fact == "invocations":
         return None, _maximum(obj)
+    if fact == "call_totals":
+        from .call_totals import describe
+        _shape(obj, "sites", "maximum")
+        rows = _array(obj["sites"], 16)
+        _require(rows, "expected at least one call site")
+        maximum = _maximum({"maximum": obj["maximum"]})
+        sites = tuple(_anchor(ev, file, row) for row in rows)
+        _require(len({(row["start"], row["end"]) for row in rows}) == len(rows),
+                 "expected distinct call sites")
+        return describe, (sites, maximum)
     if fact == "extensions":
         _shape(obj, "required")
         _require(type(obj["required"]) is str and obj["required"] in ("sign", "zero"),

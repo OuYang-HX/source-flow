@@ -112,7 +112,7 @@ class _Site:
                             "relations", "conversions",
                             "shifts", "shift_operands", "quotients", "guards", "truth", "text_units",
                             "sql_logic", "representation", "iterations", "declared_truth", "boxing",
-                            "path_counts", "invocations", "api_contracts", "sql_indexes", "number_formats",
+                            "path_counts", "invocations", "call_totals", "api_contracts", "sql_indexes", "number_formats",
                             "array_ownership", "data_models", "record_comparison", "size_measure"):
                     if key in data:
                         data[key] = {k: v for k, v in data[key].items()

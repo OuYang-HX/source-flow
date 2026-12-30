@@ -149,6 +149,11 @@ class _Plan:
             _require(root.descendant_count <= 2048 and root.end_byte <= 65536 and children(root) == [fn]
                      and [s.type for s in parts(fn)] == ["def", "identifier", "parameters", ":", "block"],
                      "expected an isolated plain function")
+            # A bare CR can terminate a Python comment before Tree-sitter sees
+            # the next line. An alternate decoder can introduce lines too.
+            from .units_of_text import _header
+            _require(b"\r" not in root.text.replace(b"\r\n", b"") and _header(root),
+                     "unsupported Python line ending or encoding")
         for arg in children(fn.child_by_field_name("parameters")):
             if self.python:
                 name, boolean = self.name(arg), True
