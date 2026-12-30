@@ -1,10 +1,13 @@
 """Assess sets of declared drawing components. Roles come from the exercise, never from names."""
 from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
 from time import perf_counter_ns
 
 from jstring import Inspector
 from jstring.architecture import Architecture
-from . import chapter_probe as base, fact_cost as cost, paired_questions as paired
+from . import brush_cost, chapter_probe as base, fact_cost as cost, paired_questions as paired
 from .advanced_evidence import EXTENSIONS
 from .replay import _check, _json
 
@@ -193,6 +196,47 @@ def workload(packet):
 class _Timer(base._Timer):
     def header(self, jobs, engine):
         return dict(super().header(jobs, engine), protocol="multiple-terminals-v1")
+
+    def summarize(self, path, jobs, expected, engine, groups):
+        """Check arrays of single-target answers against the original, unwrapped trial digests."""
+        header = self.header(jobs, engine)
+        ids = [j["id"] for j in jobs]
+        indexes = {key: i for i, key in enumerate(ids)}
+        _check(type(expected) is dict and set(expected) == {"before", "after"}, "wrong arms")
+        decisions = {}
+        for arm, values in expected.items():
+            _check(type(values) is dict and values.keys() == indexes.keys(), "different jobs")
+            for job in jobs:
+                seq = values[job["id"]]
+                count = len(job["targets"]) if arm == "before" else 1
+                _check(type(seq) is list and len(seq) == count and all(type(r) is dict and r for r in seq),
+                       "incomplete target answers")
+            decisions[arm] = [[k, values[k]] for k in ids]
+            header["answersSha256"][arm] = cost._digest(decisions[arm])
+        raw = Path(path).read_bytes()
+        packet = json.loads(raw)
+        _check(type(packet) is dict and raw == cost._compact(packet), "noncanonical trial")
+        _check(packet.pop("checksum", None) == cost._digest(packet), "bad checksum")
+        rows = packet.pop("rows", None)
+        _check(cost._compact(packet) == cost._compact(header), "changed timing header")
+        schedule = list(cost._schedule(len(jobs)))
+        _check(type(rows) is list and len(rows) == len(schedule), "wrong trial count")
+        for row, step in zip(rows, schedule, strict=True):
+            _check(type(row) is dict and cost._compact({k: row.get(k) for k in step}) == cost._compact(step),
+                   "wrong rotation")
+            sample = {k: v for k, v in row.items() if k not in step}
+            ordered = cost._rotate(decisions[step["arm"]], step["offset"])
+            _check(cost._samples(sample, len(ids)) == (engine, cost._digest(ordered)), "wrong batch or engine")
+            for mode in ("cold", "repeat"):
+                row[mode] = cost._rotate(row[mode], -step["offset"])
+        _check(type(groups) is dict and "all" not in groups, "invalid subsets")
+        results = dict(all=brush_cost._group(rows, range(len(ids))))
+        for key, subset in groups.items():
+            _check(type(key) is str and key and type(subset) is list and subset and
+                   all(type(k) is str and k in indexes for k in subset) and len(set(subset)) == len(subset),
+                   "invalid subset")
+            results[key] = brush_cost._group(rows, [indexes[k] for k in subset])
+        return dict(header, jobs=len(ids), rawSha256=sha256(raw).hexdigest(), groups=results)
 
     def trial(self, jobs, arm, engine):
         cold, repeat, decisions = [], [], []

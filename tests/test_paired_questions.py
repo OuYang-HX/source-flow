@@ -66,6 +66,34 @@ class PairedQuestions(unittest.TestCase):
         rules = collect.call_args.args[1]
         self.assertEqual(rules, {k: axis_probe.RULES[k] for k in ("read-go", "read-java")})
 
+    def test_timing_preserves_every_single_target_answer(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        job = dict(id="one", sources={"a.py": "def go(): pass"}, caller=["a.py", 0, 14],
+                   targets=[["a.py", 1, 2], ["a.py", 3, 4]])
+        timer = ports_probe.TIMER
+        cost = ports_probe.cost
+        engine = "a" * 64
+        values = {"before": {"one": [{"answer": 1}, {"answer": 2}]}, "after": {"one": [{"answer": 3}]}}
+        data = timer.header([job], engine)
+        sums = {k: cost._digest([["one", v["one"]]]) for k, v in values.items()}
+        data.update(answersSha256=sums, rows=[
+            dict(s, cold=[7], repeat=[2], answersSha256=sums[s["arm"]], engineSha256=engine)
+            for s in cost._schedule(1)])
+        data["checksum"] = cost._digest(data)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.json"
+            path.write_bytes(cost._compact(data))
+            result = timer.summarize(path, [job], values, engine, {"sub": ["one"]})
+            self.assertEqual(result["groups"]["sub"]["cold"]["medianAfterNs"], 7)
+            values["before"]["one"].reverse()
+            with self.assertRaisesRegex(ValueError, "header"):
+                timer.summarize(path, [job], values, engine, {})
+            values["before"]["one"].pop()
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                timer.summarize(path, [job], values, engine, {})
+
     def test_explicit_studies_only(self):
         self.assertTrue(set(study.STUDIES).isdisjoint(paired_cost.SHARED))
         for key in study.STUDIES:
