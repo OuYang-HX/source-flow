@@ -282,6 +282,10 @@ def _bind(ev, file, node, fact, obj):
         else:
             _shape(obj, "members", "loops")
         members, loops = obj["members"], obj["loops"]
+        if type(members) is str and members == "nonvirtual":
+            _require(type(loops) is str and loops == "structured" and "integers" in obj
+                     and "providers" not in obj, "nonvirtual requires structured java32 without providers")
+            return describe, (True, True, "nonvirtual")
         _require(type(members) is str and members in ("private", "declared"),
                  "expected private or declared members")
         _require(type(loops) is str and loops in ("basic", "structured"),

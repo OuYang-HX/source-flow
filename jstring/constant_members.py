@@ -5,7 +5,7 @@ Use after local_assertions._scope. Pass operands(expr) every target expression
 signature and mode traversal. The caller supplies one shared work allowance.
 Assumes java.lang.String and normal completion of class initialization.
 With declared_members enabled, instance reads assume a fully initialized
-receiver. Only the selected instance method may use explicit this.
+receiver. Nonvirtual mode also permits this in instance helpers.
 """
 from dataclasses import dataclass
 
@@ -50,6 +50,7 @@ class _Member:
 
 class MemberScalars(_Scalars):
     java_int = False
+    nonvirtual = False
 
     def __init__(self, file, unit, flow, *, budget=32768, max_depth=24, declared_members=False):
         super().__init__(file, unit, flow)
@@ -78,7 +79,19 @@ class MemberScalars(_Scalars):
         # ever resolved through a superclass, interface, package or import.
         shape = ["identifier"]
         shape.extend(t.type for t in children(cls) if t.type in {"superclass", "super_interfaces"})
-        _ordinary(cls, [*shape, "class_body"], {"public", "final"})
+        owner_mods = _ordinary(cls, [*shape, "class_body"], {"public", "final"})
+        self.final_owner = "final" in owner_mods
+        self.plain_owner = len(shape) == 1
+        if self.nonvirtual:
+            # The root traversal was charged above. Exclude other receiver
+            # scopes even in declarations outside the selected method.
+            expect(declared_members, _SHAPE)
+            pending = children(fn.parent)
+            while pending:
+                item = pending.pop()
+                expect(item.type not in {"class_body", "interface_body", "enum_body",
+                                         "annotation_type_body"}, _SHAPE)
+                pending.extend(children(item))
         self.owner = _name(cls.child_by_field_name("name"))
         expect(self.owner != b"String", _SHAPE)
         signature = ["void_type", "identifier", "formal_parameters"]
@@ -150,7 +163,15 @@ class MemberScalars(_Scalars):
         expect(item.type == "method_declaration" and result in (bool, int), _SHAPE)
         required = {"private", "static"}
         shape = [kind.type, "identifier", "formal_parameters", "block"]
-        expect("static" in self._modifiers(item, shape, required), _SHAPE)
+        mods = self._modifiers(item, shape, required)
+        instance = "static" not in mods
+        if instance:
+            expect(self.nonvirtual and self.plain_owner and
+                   (self.final_owner or mods & {"private", "final"}), _SHAPE)
+            # Even a plain class inherits overload candidates from Object.
+            expect(_name(item.child_by_field_name("name")) not in {
+                b"clone", b"equals", b"finalize", b"getClass", b"hashCode",
+                b"notify", b"notifyAll", b"toString", b"wait"}, _SHAPE)
         body = children(item.child_by_field_name("body"))
         expect(len(body) == 1 and body[0].type == "return_statement" and len(children(body[0])) == 1, _SHAPE)
         params = []
@@ -160,7 +181,7 @@ class MemberScalars(_Scalars):
             _ordinary(param, [typ.type, "identifier"], {"final"})
             params.append((param.child_by_field_name("name"), _TYPES[typ.text]))
         _bound(len(params) <= 8, "helper parameter limit")
-        return _Member(item, result, children(body[0])[0], tuple(params))
+        return _Member(item, result, children(body[0])[0], tuple(params), instance)
 
     def operands(self, expr):
         # Check node identity too: independent parses can have equal byte ranges.
@@ -235,16 +256,25 @@ class MemberScalars(_Scalars):
         if self.declared_members and obj:
             # Qualified super can share the owner token with a class access.
             expect(len(children(expr)) == (3 if kind == "method_invocation" else 2), _SHAPE)
+        receiver = stack[-1].instance if stack else self.instance_method
+        # Field initializers retain the constant-name restriction.
+        via_this = (receiver and obj and obj.type == "this" and
+                    (not stack or self.nonvirtual and stack[-1].parameters is not None))
         if kind == "method_invocation":
             name = _name(expr.child_by_field_name("name"))
             args = children(expr.child_by_field_name("arguments"))
             expect(not stack or stack[-1].parameters is not None, "call in constant initializer")
             expect(not expr.child_by_field_name("type_arguments"), _SHAPE)
-            if obj and (obj.type != "identifier" or obj.text != self.owner):
+            owner_call = obj and obj.type == "identifier" and obj.text == self.owner
+            if obj and not owner_call and not (self.nonvirtual and via_this):
                 expect(not args and check(obj) is str and name in (b"length", b"isEmpty"), _SHAPE)
                 return int if name == b"length" else bool
             helper = self._resolve(name)
             expect(helper and helper.parameters is not None and helper not in stack, "unknown or cyclic helper")
+            if helper.instance:
+                expect(receiver and (not obj or via_this), "invalid Java instance call")
+            else:
+                expect(not via_this, _SHAPE)
             expect(len(args) == len(helper.parameters), "wrong helper arity")
             for arg, (_, typ) in zip(args, helper.parameters):
                 expect(check(arg) is typ, "wrong helper argument type")
@@ -254,7 +284,6 @@ class MemberScalars(_Scalars):
             self.calls[expr] = (helper, args)
             return result
 
-        via_this = self.instance_method and not stack and obj and obj.type == "this"
         if kind == "field_access":
             expect(via_this or _name(obj) == self.owner, "foreign Java field")
             name = _name(expr.child_by_field_name("field"))
@@ -271,10 +300,9 @@ class MemberScalars(_Scalars):
         field = self._resolve(name)
         expect(field.parameters is None and field not in stack, "invalid or cyclic Java field")
         # Check each read in its lexical context, even for cached values.
-        # Helpers are static. An instance initializer may use simple names
+        # An instance initializer may use simple names
         # of earlier constant variables, but this.x is not a constant name.
         if field.instance:
-            receiver = stack[-1].instance if stack else self.instance_method
             expect(receiver and (kind == "identifier" or via_this), "invalid Java instance read")
         else:
             expect(not via_this, _SHAPE)
@@ -367,7 +395,7 @@ class MemberScalars(_Scalars):
         if atom in self.calls:
             self.spend()
             helper, args = self.calls[atom]
-            self.note("static helper", helper.declaration)
+            self.note("instance helper" if helper.instance else "static helper", helper.declaration)
             bindings = {}
             for arg, (slot, typ) in zip(args, helper.parameters, strict=True):
                 values = self.evaluate(arg, env, active, depth + 1)

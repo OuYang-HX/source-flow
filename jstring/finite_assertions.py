@@ -230,8 +230,8 @@ def describe(flow, file, node, unit, *, contract=None):
         else:
             scalars = MemberScalars
             if contract is not None and len(contract) == 3 and contract[2]:
-                from .finite_integers import IntScalars
-                scalars = IntScalars
+                from .finite_integers import IntScalars, NonvirtualScalars
+                scalars = NonvirtualScalars if contract[2] == "nonvirtual" else IntScalars
             local = scalars(file, scope, flow, budget=32768, declared_members=declared_members)
         # The bounded plan replaces the ordinary acyclic CFG signature.
         local.worlds = 1 << len(formals)
@@ -248,6 +248,8 @@ def describe(flow, file, node, unit, *, contract=None):
                             "rows and verdict describe first arrival, failureRows covers every visit"])
         if declared_members:
             assumptions.append("fully initialized receiver and same-class constant declarations")
+        if local.nonvirtual:
+            assumptions.append("complete unambiguous same-class bindings and initialized receiver")
         if providers:
             assumptions.append("explicit public class bindings in this snapshot, normal class initialization")
         if parents is not None:

@@ -91,3 +91,9 @@ class IntScalars(MemberScalars):
             return binary(operation[0], value, 1)
         expect(previous and len(previous) == 1, "missing compound assignment value")
         return binary(operation[:-1], next(iter(previous))[1], value)
+
+
+class NonvirtualScalars(IntScalars):
+    """Allow only statically bound calls on the initialized current receiver."""
+
+    nonvirtual = True
