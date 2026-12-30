@@ -1,0 +1,123 @@
+{
+  "adapters": {
+    "go": {
+      "baseline": "a86d2f9f17b174fd4193d2b5966f2e53fdb3fd042c355daa56c1d16fbda4d5a7",
+      "earliest": "74def1ca6a7103ef0778ce663cc2710db3101cdc3c5473e4eff77e9e4b6fc160",
+      "earliestEngine": "63f68d0f94dfd883f64a21e2d8f4a02eee28d379c39793a0365ddaf6117c8fea",
+      "first": "8b74d17c9cc1c4282c632fd220d49c17b4257c5c26c7cdb578498379d8f51f4c",
+      "headers": {
+        "engine": "6df039febfad5309a93278f3d3244456324e3ba4fdf487748cbf3f98d322f861"
+      },
+      "originalReasons": {
+        "220": [
+          "incomplete or oversized Go package"
+        ]
+      }
+    },
+    "go-score": {
+      "baseline": "855977244542be10531b790a4fc77cc5229ecb021295ad97b4c4313e9cb98e43",
+      "first": "468f06a31605177f5eead71691dee65a754b1e7854da90f85c31839fc716554e"
+    },
+    "influence": {
+      "baseline": "19db895cdda613a17fb96cf2eda37012f6b02f51b89d656d54494b8861415a0b",
+      "first": "3d669d48d317242c86c324854f799f24b89d8f4ae22697c6957d0c00d155be7e"
+    },
+    "native": {
+      "baseline": "ad32ec47e79db57fba64da531f06362290e27eacf14871ed086c1003d6845144",
+      "first": "5b073c8bc68c8d7c735e4f2e98a94e5a38eb9ef1d8d229cf908ec0f928b7208e"
+    },
+    "numbers": {
+      "baseline": "e9c2382bce7371211206f1abd8bbd460370b55eaa23cf87032e6a898847589b6",
+      "first": "84755387825ca788237312cc3ef6d0559302a180c6861f504437b5ca3035631c",
+      "headers": {
+        "engineSha256": "ddf75f7e5ec713013e845210a94b5b30b80a7d2baeca397568ca2b470bee2f66",
+        "timesMs": {
+          "edit": 1.605,
+          "edit-contract": 0.362,
+          "edit-repeat": 0.322,
+          "fresh-edit": 2.209,
+          "fresh-edit-contract": 0.529,
+          "fresh-edit-repeat": 0.519,
+          "new": 79.36,
+          "new-contract": 7.476,
+          "new-repeat": 7.354
+        }
+      }
+    }
+  },
+  "bounds": {
+    "blind": {
+      "candidate": {
+        "forward": {
+          "coldNs": 122511828,
+          "repeatNs": 1382192
+        },
+        "reverse": {
+          "coldNs": 121033561,
+          "repeatNs": 1395443
+        }
+      },
+      "old": {
+        "forward": {
+          "coldNs": 116165934,
+          "repeatNs": 1400765
+        },
+        "reverse": {
+          "coldNs": 110237961,
+          "repeatNs": 1337278
+        }
+      }
+    },
+    "dev": {
+      "candidate": {
+        "forward": {
+          "coldNs": 133493508,
+          "repeatNs": 2116309
+        },
+        "reverse": {
+          "coldNs": 121321263,
+          "repeatNs": 1773639
+        }
+      },
+      "old": {
+        "forward": {
+          "coldNs": 114515659,
+          "repeatNs": 1849790
+        },
+        "reverse": {
+          "coldNs": 124218748,
+          "repeatNs": 2006529
+        }
+      }
+    }
+  },
+  "images": {
+    "java": "1e095aa164e26771842f467e2ba1d32fc5022dac693d26fa58d4a0da164d906c",
+    "toy": "cd669b37bf49e7c47940abb53c55d8daae417cff25647d11763989fb6c0f0881"
+  },
+  "initialAssembly": {
+    "alreadyEqual": [
+      "adapted-development-score.json",
+      "adapted-development.json",
+      "adapted-holdout-score.json",
+      "adapted-holdout.json",
+      "allocation-development-score.json",
+      "allocation-development.json",
+      "allocation-holdout-score.json",
+      "allocation-holdout.json",
+      "bounds-blind-score.json",
+      "bounds-blind.json",
+      "bounds-dev-score.json",
+      "bounds-dev.json",
+      "influence.json",
+      "invocation.json",
+      "native.json",
+      "scope-development-score.json",
+      "scope-development.json",
+      "scope-holdout-score.json",
+      "scope-holdout.json"
+    ],
+    "error": "ValueError: expected a canonical decimal string"
+  },
+  "registration": "94e54e6c23bbd52bbd7a0431bfa5e136066e6b0b31991287238d33850edfb4a2"
+}

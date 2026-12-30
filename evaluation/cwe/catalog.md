@@ -4,10 +4,12 @@
 
 对 6 类 Java 教学场景，已有 ast-grep 规则选出 47,669 个待复核场景。加入 Source Flow 和原有保守策略后剩下 42,385 个，减少 11.08%。其中**本次常量字段能力净减少 112 个**。其余收益在原版本里已经存在。语法例对、手工设计的能力测试和独立语料上的成绩分别记录。
 
+[后续的可选实验](../quality/numeric.md)沿用本页的候选和评分方式。加入位宽推导后送审 40,599 个，进一步替换局部声明表后送审 39,891 个。下文保留最初固定的语法例对、默认基线和分母。
+
 ## 先按编号查证据
 
 查询累计的专项事实和语法样例可用 `python -m evaluation.quality.catalog 696 go`。
-单独运行 `python -m evaluation.quality.catalog` 可查看当前统计，[0.23 说明](../quality/partitions.md)列出各分母与保留项。下面的命令仅查询原始语法清单。
+单独运行 `python -m evaluation.quality.catalog` 可查看当前统计，[0.24 说明](../quality/numeric.md)列出各分母与保留项。下面的命令仅查询原始语法清单。
 
 在仓库根目录、已安装项目依赖的 Python 环境运行。离线查询无需安装 ast-grep 或下载语料。
 

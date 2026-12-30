@@ -1,0 +1,34 @@
+id: operation-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: operation-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: operation-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: store-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: assignment_expression
+---
+id: store-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: assignment_expression
