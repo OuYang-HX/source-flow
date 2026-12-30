@@ -1,0 +1,16 @@
+{"end":14,"id":"test/e_expr.test@5705","sha256":"cab5999eaed0b8b0240836f1abac2dbb933bfe5c2bf544c6fa24772d0f329da9","source_start":5733,"split":"train","sql":" SELECT -   10   ","start":8}
+{"end":14,"id":"test/e_expr.test@5758","sha256":"c522685d004a4adb5d9bd9260203845bdaa37311eddaa0e222ad4fbba491bf3c","source_start":5786,"split":"train","sql":" SELECT +   10   ","start":8}
+{"end":14,"id":"test/e_expr.test@5810","sha256":"da6f14ff653fb4cfaea931d3fc2417148cd13b828a94fb6f3f4b4e46781c6df7","source_start":5838,"split":"holdout","sql":" SELECT ~   10   ","start":8}
+{"end":14,"id":"test/e_expr.test@5863","sha256":"f080e853bb32bd09fe85ea8bf80b56665f01fb7d8ba96cad39477d9ced8077f9","source_start":5891,"split":"train","sql":" SELECT NOT 10   ","start":8}
+{"end":12,"id":"test/e_expr.test@8218","sha256":"1e9daa9658b825d4a2ed46c7d2f1c7593b294bc825df29d5af96f8584b8f2e89","source_start":8246,"split":"train","sql":"SELECT  72%5","start":8}
+{"end":13,"id":"test/e_expr.test@8265","sha256":"8df4bc407342e49d0c66a51733d5e43a7585580c104c901613d7f9cb337e023f","source_start":8293,"split":"train","sql":"SELECT  72%-5","start":8}
+{"end":13,"id":"test/e_expr.test@8312","sha256":"0170ecdaccacea79c4d2851bfd617dd2088df35a3bc4156b42f9babeee070222","source_start":8340,"split":"train","sql":"SELECT -72%-5","start":7}
+{"end":12,"id":"test/e_expr.test@8360","sha256":"2af72426ae814318c2d471d119fbe12da89ed5d986f3f76ab6729f3c4e1b2ce8","source_start":8388,"split":"train","sql":"SELECT -72%5","start":7}
+{"end":24,"id":"test/e_expr.test@10007","sha256":"1b90585800bbffa15c0d18d04d5d0476bd544e2afe05eb5695eb1c13b3207288","source_start":10038,"split":"train","sql":" SELECT NULL IS     NULL ","start":8}
+{"end":24,"id":"test/e_expr.test@10255","sha256":"65b52d6a03e966c0c63edbbd5bb89fa8c16d23c0011e7bc7f41b65c084a6e1a7","source_start":10286,"split":"train","sql":" SELECT NULL ==     NULL ","start":8}
+{"end":24,"id":"test/e_expr.test@10506","sha256":"a3446c2d0b9c87c3522d7a2a9bed415b4241bb727ae6e87a528ddd9cb6d395db","source_start":10537,"split":"train","sql":" SELECT NULL IS NOT NULL ","start":8}
+{"end":24,"id":"test/e_expr.test@10754","sha256":"b734d445f5afef4870a34dde44983a486b7d8914f3f1ea05da1c5a04c078712a","source_start":10785,"split":"holdout","sql":" SELECT NULL !=     NULL ","start":8}
+{"end":12,"id":"test/e_expr.test@16860","sha256":"348f643869f7d4802515e9c3525ee3c649b4e1cc09591fea16a6c2642bbc80c0","source_start":16891,"split":"train","sql":" SELECT NULL         ","start":8}
+{"end":10,"id":"test/e_expr.test@24461","sha256":"3ff859629cfe2246b93f3765d9b423bad124460d23aa22ff8d00d5b9da681061","source_start":24492,"split":"holdout","sql":"SELECT 123","start":7}
+{"end":11,"id":"test/e_expr.test@24722","sha256":"03cc447bed15767a4cc741363149c3c5b354c775b5da3b011ed880fde12252b4","source_start":24753,"split":"holdout","sql":"SELECT NULL","start":7}
+{"end":28,"id":"test/in.test@20385","sha256":"1b0ea134ab7969944462d31980fa57cd3461e0e2ed8a8a824b696033e2102ba2","source_start":20410,"split":"train","sql":"\n  SELECT (1 IN (2 IS TRUE));\n","start":10}
