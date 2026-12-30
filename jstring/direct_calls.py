@@ -20,6 +20,13 @@ class Unresolved(ValueError):
     """A stable diagnostic, without input names or source fragments."""
 
 
+class IndexLimit(Unresolved):
+    """A bounded index is unavailable. A retry in the same snapshot cannot repair it."""
+
+    def __init__(self):
+        super().__init__("direct call index limit exceeded")
+
+
 @dataclass(frozen=True, slots=True)
 class Target:
     file: str
@@ -176,12 +183,22 @@ class DirectCalls:
             # Bound a cold pass, including punctuation. Other language families
             # do not consume this budget. Do not retry a partial index.
             self._groups[group] = None
+            if lang == "java" and self.ev.java_index == "declarations":
+                # Use all names in the snapshot, never just the files containing
+                # queries. Unrelated method bodies do not compete for this quota.
+                index = self.ev.java_symbols
+                if index.declaration_cost > self._max_nodes:
+                    raise IndexLimit()
+                self._groups[group] = index
+                self._locations = index.locations
+                return index
             langs = {file: language for file in self.ev.files()
                      if (language := self.ev.language_of(file)) and analysis_group(language) == group}
-            _require(len(langs) <= 4096, "direct call index limit exceeded")
+            if len(langs) > 4096:
+                raise IndexLimit()
             roots = {file: root for file in langs if (root := self.ev.root_of(file)) is not None}
-            _require(sum(r.descendant_count for r in roots.values()) <= self._max_nodes,
-                     "direct call index limit exceeded")
+            if sum(r.descendant_count for r in roots.values()) > self._max_nodes:
+                raise IndexLimit()
             if lang == "java":
                 self._locations = {root: file for file, root in roots.items()}
                 index = self.ev.java_symbols
@@ -196,7 +213,8 @@ class DirectCalls:
                 raise Unresolved("unsupported direct call language")
             self._groups[group] = index
         index = self._groups[group]
-        _require(index is not None, "direct call index limit exceeded")
+        if index is None:
+            raise IndexLimit()
         return index
 
     def _local_names(self, unit, lang):
@@ -289,6 +307,9 @@ class DirectCalls:
             formal = self._signature(source, unit)
             _require(len(actual) == len(formal), "argument count mismatch")
             result = Target(source, unit, formal, actual)
+        except IndexLimit:
+            # The negative group entry keeps the typed reason on repeated queries.
+            raise
         except Unresolved as exc:
             if len(self._results) < _CACHE_LIMIT:
                 self._results[key] = str(exc)

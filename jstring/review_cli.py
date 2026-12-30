@@ -6,6 +6,7 @@ import json
 import sys
 from pathlib import Path
 
+from .engine import JAVA_INDEXES
 from .inspection import FACTS_HELP
 from .records import _bindings, _records
 
@@ -24,6 +25,8 @@ def add_review(commands):
     mapping = cmd.add_mutually_exclusive_group(required=True)
     mapping.add_argument("--units", action="store_true", help="compare functions without ast-grep input")
     cmd.add_argument("--facts", help=FACTS_HELP)
+    cmd.add_argument("--java-index", choices=JAVA_INDEXES, default="syntax",
+                     help="budget Java direct calls by syntax nodes or stored declarations")
     cmd.add_argument("--cache-dir", type=Path, help="private persistent cache for supported --units facts")
     cmd.add_argument("--stats", action="store_true", help="write evaluation counts as JSON on stderr")
     mapping.add_argument("--capture", help="single capture name, e.g. TITLE")
@@ -116,7 +119,7 @@ def _run(args) -> int:
                     None if args.units else records(args.after), facts=args.facts,
                     before_records=records(args.before) if args.before is not None else None,
                     captures=captures, include_values=args.include_values, max_records=args.max_records,
-                    cache_dir=args.cache_dir, stats=stats)
+                    cache_dir=args.cache_dir, stats=stats, java_index=args.java_index)
     report.update(base=pair.base_id, head=pair.head_id)
     if args.format == "context":
         output = context_json(report, max_bytes=args.context_bytes)

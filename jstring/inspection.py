@@ -408,16 +408,20 @@ class Inspector:
     """One source snapshot. Reuse syntax, function indexes and CFGs across queries."""
 
     def __init__(self, sources: Mapping[str, str | bytes] | Evaluator, *,
-                 languages: Mapping[str, str] | None = None, literal_endpoints: bool = False):
+                 languages: Mapping[str, str] | None = None, literal_endpoints: bool = False,
+                 java_index: str | None = None):
         if type(literal_endpoints) is not bool:
             raise ValueError("expected a boolean literal endpoint policy")
         self._literal_endpoints = literal_endpoints
         if isinstance(sources, Evaluator):
             if languages is not None:
                 raise ValueError("languages already set on evaluator")
+            if java_index is not None and java_index != sources.java_index:
+                raise ValueError("java_index already set on evaluator")
             self.evaluator = sources
         else:
-            self.evaluator = Evaluator(sources, languages=languages, explain=True)
+            self.evaluator = Evaluator(sources, languages=languages, explain=True,
+                                       java_index="syntax" if java_index is None else java_index)
         self._unit = _UnitIndex()
         self._calls = {}
         self._scopes = _SnapshotScopes()
@@ -896,16 +900,20 @@ class Inspector:
                                                explanation=proof)
         return [answers[n] for n in nodes]
 
-    def annotate(self, records, *, captures=None, facts="state"):
+    def annotate(self, records, *, captures=None, facts="state", window: int | None = None):
         """Stream original ast-grep records with an additional analysis field.
 
         Accept an iterable of mappings or a text stream. Use the whole match,
         one capture, or a rule-to-capture mapping. This view already owns all
         source text. A record cannot add files. Original metadata is shared
         read-only. Analysis results are detached from this snapshot.
+
+        An optional window of 1 to 2048 records uses a fresh query cache
+        for each window. Trees, declarations and individual limits are shared
+        or unchanged. The source map must include all required support files.
         """
         from .records import _annotations
-        return _annotations(self, records, captures, select_facts(facts))
+        return _annotations(self, records, captures, select_facts(facts), window)
 
     def at_many(self, file: str, ranges: Iterable[tuple[int, int]], *,
                 facts: str | Iterable[str] = DEFAULT_FACTS) -> list[dict]:

@@ -155,8 +155,7 @@ class TypeFacts:
     def _java_index(self):
         index = self.resolver._index("java")
         if self._cache.java_ok is None:
-            self._cache.java_ok = all(self.ev.root_of(f) is not None for f in self.ev.files()
-                                if self.ev.language_of(f) == "java")
+            self._cache.java_ok = not index._incomplete
         _require(self._cache.java_ok, "incomplete Java type context")
         return index
 

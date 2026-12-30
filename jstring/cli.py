@@ -6,15 +6,14 @@ import os
 import sys
 from collections import defaultdict
 from collections.abc import Iterator
-from itertools import islice
 from pathlib import Path
 from typing import TextIO
 
-from .engine import Evaluator
+from .engine import JAVA_INDEXES, Evaluator
 from .inspection import DEFAULT_FACTS, FACTS_HELP, Inspector, select_facts
 from .languages import LANGUAGES, canonical
 from .model import Value, unknown
-from .records import _bindings, _records, _verified
+from .records import _batches, _bindings, _records, _verified
 
 
 def _render(value: Value, names: dict[str, str] | None) -> dict:
@@ -43,11 +42,11 @@ def _local_paths(obj, names):
 
 def _annotate(
     stream: TextIO, captures: str | dict[str, str] | None, sources: dict[str, bytes], evaluator: Evaluator,
-    names: dict[str, str] | None = None, *, inspector=None, facts=None, check_operator=False,
+    names: dict[str, str] | None = None, *, inspector=None, facts=None, check_operator=False, window=None,
 ) -> Iterator[dict]:
     field = "analysis" if inspector else "stringValue"
     records = enumerate(_records(stream), 1)
-    while batch := list(islice(records, 32 if inspector else 1024)):
+    for inspector, batch in _batches(records, inspector, window):
         grouped = defaultdict(list)
         for number, row in batch:
             if not isinstance(row, dict):
@@ -125,6 +124,9 @@ def main(argv=None) -> int:
     )
     for command in (inspect, annotate):
         command.add_argument("--facts", help=FACTS_HELP)
+        command.add_argument("--java-index", choices=JAVA_INDEXES, default="syntax",
+                             help="budget Java direct calls by syntax nodes or stored declarations")
+    annotate.add_argument("--window", type=int, help="start a fresh analysis cache every N records (1-2048)")
     for command in (at, annotate):
         command.add_argument("--explain", action="store_true",
                              help="include the operations and source positions used to infer each value")
@@ -168,7 +170,10 @@ def main(argv=None) -> int:
             files = [args.file] if args.command in {"at", "inspect"} else args.files
             overrides = {os.path.abspath(name): args.lang for name in files}
         explain = bool(facts) or getattr(args, "explain", False)
-        evaluator = Evaluator(sources, languages=overrides, explain=explain)
+        java_index = getattr(args, "java_index", "syntax")
+        if java_index != "syntax" and not facts:
+            raise ValueError("--java-index declarations requires analysis facts")
+        evaluator = Evaluator(sources, languages=overrides, explain=explain, java_index=java_index)
         if facts:
             inspector = Inspector(evaluator)
         names = None
@@ -200,7 +205,8 @@ def main(argv=None) -> int:
         else:
             captures = args.capture if args.bindings is None else _bindings(args.bindings)
             for row in _annotate(sys.stdin, captures, sources, evaluator, names,
-                                 inspector=inspector, facts=facts, check_operator=args.check_operator):
+                                 inspector=inspector, facts=facts, check_operator=args.check_operator,
+                                 window=args.window):
                 data = json.dumps(row, ensure_ascii=False, allow_nan=False)
                 # Keep any unpaired surrogates from the input escaped in JSON.
                 print(data.encode("utf-8", "backslashreplace").decode("utf-8"))

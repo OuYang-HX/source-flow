@@ -60,7 +60,7 @@ def _snapshot(ev, sources, options):
         parsers.append((lang, _version(package), parser.abi_version, parser.semantic_version))
     # Length framing keeps boundaries unambiguous even for unusual paths.
     key = sha256(json.dumps([_SCHEMA, __version__, _version("tree-sitter"),
-                             parsers, options]).encode())
+                             parsers, options, ev.java_index]).encode())
     if "c" in languages:
         key.update(b"c-enumerator-bindings-v2")
     for file, data in sources.items():

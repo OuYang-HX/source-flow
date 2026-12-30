@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass, field
+from functools import cached_property
 
 from tree_sitter import Node
 
@@ -99,6 +100,21 @@ class Symbols:
                     self._paths[decl] = path
                     if decl.type in _TYPES:
                         self._index_members(decl)
+
+    @cached_property
+    def declaration_cost(self) -> int:
+        """Count the stored names, including every competitor for a lookup.
+
+        No method bodies, resolution results or query-specific locals. Repeated
+        windows reuse this scalar and the same complete declaration tables.
+        """
+        entries = sum(map(len, self._fields.values())) + sum(map(len, self._methods.values()))
+        imports = sum(map(len, self._imports.values())) + sum(map(len, self._static.values()))
+        return len(self._roots) + len(self._paths) + len(self._nested) + len(self._inherited) + entries + imports
+
+    @cached_property
+    def locations(self) -> dict[Node, str]:
+        return {root: filename for filename, root in self._roots.items()}
 
     def _index_import(self, root: Node, decl: Node) -> None:
         path = _path(decl)

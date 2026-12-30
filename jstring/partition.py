@@ -97,7 +97,7 @@ class PartitionFlow(IntegerFlow):
         report, count, fallback = self._projection(key, file, node, unit)
         # An interval can remain true by type alone across a call whose
         # body was not resolved. Do not conflate it with a closed derivation.
-        unresolved = {"unresolved-call", "recursive-or-deep-call", "unsupported-callee",
+        unresolved = {"unresolved-call", "call-index-limit", "recursive-or-deep-call", "unsupported-callee",
                       "unsupported-parameter", "unresolved-exit"}
         report.update(partitionCount=count, partitionFallback=fallback,
                       unresolvedCall=any(step["role"] in unresolved for step in report["evidence"]))

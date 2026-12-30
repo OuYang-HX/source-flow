@@ -12,7 +12,7 @@ from functools import cached_property, partial
 from .builtin_names import BuiltinNames
 from .call_values import CallValues
 from .cycles import cyclic
-from .direct_calls import Unresolved
+from .direct_calls import IndexLimit, Unresolved
 from .domain import UNKNOWN, Address, Datum, Limit, Step, evidence, join, literal
 from .field_types import JavaFields
 from .predicates import converted, declared, truth
@@ -239,6 +239,8 @@ class _Analysis:
         self.budget.expand()
         try:
             target = self.owner.resolver.resolve(self.file, node)
+        except IndexLimit:
+            return run.opaque(node, "call-index-limit")
         except Unresolved:
             return run.opaque(node, "unresolved-call")
         if target.unit in self.stack or len(self.stack) >= 8 or len(args) != len(target.params):
@@ -332,7 +334,9 @@ def _render(key, value, reasons):
         if value.kind == "integer" and (value.lower is not None or value.upper is not None):
             item["interval"] = {"lower": value.lower, "upper": value.upper}
         if not reasons and value.nullness == "maybe" and "interval" not in item:
-            reasons = ["no proven constraint"]
+            reason = ("direct call index limit exceeded" if any(s.role == "call-index-limit" for s in value.steps)
+                      else "no proven constraint")
+            reasons = [reason]
     elif value.values:
         if value.exact:
             item["value"] = value.values[0]
@@ -340,6 +344,7 @@ def _render(key, value, reasons):
             item.update(kind="finite", elementKind=value.kind, value=list(value.values))
     elif not reasons:
         diagnoses = {"unresolved-call": "unresolved direct call", "unknown-effect": "unknown side effect",
+                     "call-index-limit": "direct call index limit exceeded",
                      "recursive-or-deep-call": "recursive or deep call", "unsupported-callee": "unsupported callee",
                      "unresolved-exit": "unresolved call exit", "unsupported-parameter": "unsupported parameter",
                      "in-place-update": "unmodeled in-place update", "unmodeled-allocation": "unmodeled allocation"}

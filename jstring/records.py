@@ -105,9 +105,26 @@ def _verified(row, captures, source, language):
     return query
 
 
-def _annotations(view, records, captures, facts):
-    from collections import defaultdict
+def _batches(incoming, view, window):
+    """Group records without changing the source universe at a boundary."""
     from itertools import islice
+
+    if window is not None and (type(window) is not int or not 1 <= window <= 2048 or view is None):
+        raise ValueError("window requires analysis facts and an integer from 1 to 2048")
+    size = 32 if view is not None else 1024
+    left = 0
+    while batch := list(islice(incoming, min(size, left or window or size))):
+        if window is not None:
+            if left == 0:
+                from .inspection import Inspector
+                view = Inspector(view.evaluator, literal_endpoints=view._literal_endpoints)
+                left = window
+            left -= len(batch)
+        yield view, batch
+
+
+def _annotations(view, records, captures, facts, window=None):
+    from collections import defaultdict
 
     if isinstance(captures, dict):
         _check_bindings(captures)
@@ -120,7 +137,7 @@ def _annotations(view, records, captures, facts):
     source = ev._data
     rows = _records(records) if hasattr(records,"read") else records
     incoming = enumerate(rows,1)
-    while batch := list(islice(incoming,32)):
+    for view, batch in _batches(incoming, view, window):
         grouped = defaultdict(list)
         output = []
         for number,row in batch:

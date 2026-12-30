@@ -475,7 +475,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
            captures: Captures | None = None, before_records: Iterable[dict] | None = None,
            include_values: bool = False, max_records: int = 2048,
            facts: str | Iterable[str] | None = None, cache_dir: Path | None = None,
-           stats: dict | None = None) -> dict:
+           stats: dict | None = None, java_index: str = "syntax") -> dict:
     """Compare explicit records or, when omitted, functions from the supplied files.
 
     None as the base selects a full snapshot. With only head records, project
@@ -505,7 +505,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         raise ValueError("review sources must be bytes")
     maps = _Maps(before, after)
     changed = [f for f in files if before.get(f) != after.get(f)]
-    base = Evaluator(before, explain=True)
+    base = Evaluator(before, explain=True, java_index=java_index)
     head = base.updated(after) if changed else base
     indexed = {} if mode == "units" and len(changed) < len(files) else None
     new = (_units(head, after, max_records, indexed=indexed) if mode == "units"

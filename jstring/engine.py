@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
-from pathlib import PurePath
+from functools import cached_property
 
 from tree_sitter import Node, Parser
 
@@ -17,6 +17,7 @@ from .proof import Evidence, collecting
 _UNICODE_ESCAPE = re.compile(rb"\\u+[0-9a-fA-F]{4}")
 _JAVA_CR = re.compile(rb"\r(?!\n)")
 _UNRESOLVED = unknown("unresolved expression")
+JAVA_INDEXES = ("syntax", "declarations")
 _STRINGS = {
     "string_literal", "string", "template_string", "raw_string_literal",
     "interpreted_string_literal", "concatenated_string", "literal",
@@ -41,7 +42,10 @@ class Evaluator:
     """Parse each file once per snapshot. Optional overrides are keyed by filename."""
 
     def __init__(self, sources: Mapping[str, str | bytes], *, languages: Mapping[str, str] | None = None,
-                 explain: bool = False):
+                 explain: bool = False, java_index: str = "syntax"):
+        if not isinstance(java_index, str) or java_index not in JAVA_INDEXES:
+            raise ValueError("expected java_index to be syntax or declarations")
+        self._java_index = java_index
         self._init_snapshot(sources, languages, explain, None)
 
     def updated(self, sources: Mapping[str, str | bytes], *,
@@ -53,6 +57,7 @@ class Evaluator:
         inference, symbol indexes and query caches belong to the new snapshot.
         """
         snapshot = object.__new__(Evaluator)
+        snapshot._java_index = self._java_index
         snapshot._init_snapshot(sources, languages, self.explain, self)
         return snapshot
 
@@ -109,13 +114,13 @@ class Evaluator:
 
         headers = []
         for file in sources:
-            if file not in overrides and PurePath(file).suffix.lower() == ".h":
-                headers.append(file)
-                continue
             try:
-                lang = registry.canonical(overrides[file]) if file in overrides else registry.detect(file)
+                lang = registry.canonical(overrides[file]) if file in overrides else registry._detect_file(file)
             except ValueError as exc:
                 self._errors[file] = str(exc)
+                continue
+            if lang is None:
+                headers.append(file)
                 continue
             load(file, lang)
         if headers:
@@ -126,12 +131,20 @@ class Evaluator:
                     self._roots.pop(file, None)
                     self._languages.pop(file, None)
                     self._errors[file] = "ambiguous .h file: specify c or cpp"
-        # Keep the Java symbol table isolated from all other languages.
-        missing_java = any(self._languages.get(f) == "java" for f in self._errors)
-        self._java = Java({f: root for f, root in self._roots.items() if self._languages[f] == "java"},
-                          incomplete=missing_java)
         self._project = registry.Project(self._roots, self._languages)
         self._trace_files = {root: file for file, root in self._roots.items()} if explain else None
+
+    @property
+    def java_index(self) -> str:
+        """Budget for Java direct calls. Other language groups keep their own limits."""
+        return self._java_index
+
+    @cached_property
+    def _java(self):
+        # Never transfer symbol indexes across versions, including unchanged files.
+        missing = any(self._languages.get(f) == "java" for f in self._errors)
+        roots = {f: root for f, root in self._roots.items() if self._languages[f] == "java"}
+        return Java(roots, incomplete=missing)
 
     @property
     def explain(self) -> bool:

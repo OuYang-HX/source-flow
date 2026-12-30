@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from time import monotonic
 
+_CONTROL = re.compile(r"[\x00-\x1f\x7f]")
+
 
 @dataclass(frozen=True)
 class GitPair:
@@ -22,7 +24,7 @@ class GitPair:
 def validate_path(path: str) -> str:
     """Use one canonical spelling in Git, match records and evaluator keys."""
     if (not isinstance(path, str) or not path or "\\" in path or ":" in path
-            or any(ord(ch) < 32 or ord(ch) == 127 for ch in path)
+            or _CONTROL.search(path)
             or any(part.lower() in {"", ".", "..", ".git"} for part in path.split("/"))):
         raise ValueError("expected a repository-relative path with '/' separators")
     path.encode("utf-8")

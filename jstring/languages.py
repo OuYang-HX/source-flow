@@ -41,17 +41,36 @@ def canonical(label: str) -> str:
     return name
 
 
-def detect(file: str) -> str:
-    suffix = PurePath(file).suffix
+def _suffix(file: str) -> str:
+    # Ordinary repository names need no path object. Delegate special names,
+    # hidden files, native separators, drive-relative paths and trailing dots.
+    if type(file) is str:
+        i = file.rfind(".")
+        if (i > 0 and file[i-1] not in "/\\:" and file.find("\\") < 0 and ":" not in file
+                and i+1 < len(file) and file.find("/", i) < 0):
+            return file[i:]
+    return PurePath(file).suffix
+
+
+def _detect_file(file: str) -> str | None:
+    """Resolve a suffix once. Headers still require the whole include graph."""
+    suffix = _suffix(file)
     if not suffix:  # Preserve v0.1 API calls using symbolic in-memory Java names.
         return "java"
     if suffix == ".C":
         return "cpp"
     if suffix.lower() == ".h":
-        raise ValueError("ambiguous .h file: specify c or cpp")
+        return None
     if lang := _SUFFIX.get(suffix[1:].lower()):
         return lang
     raise ValueError("unsupported file extension")
+
+
+def detect(file: str) -> str:
+    name = _detect_file(file)
+    if name is None:
+        raise ValueError("ambiguous .h file: specify c or cpp")
+    return name
 
 
 @lru_cache(maxsize=len(LANGUAGES))
