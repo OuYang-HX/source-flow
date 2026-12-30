@@ -31,9 +31,11 @@ def _version(language, expression, value, alternate):
         column=9 if alternate else 3,
     )
     prefix = left.format(**context)
+    # Only the SQL suffix is a template. Other suffixes include literal braces.
+    suffix = right.format(**context) if language == "sql" else right
     start = len(prefix.encode("utf-8"))
     return {
-        "source": prefix + expression + right.format(**context),
+        "source": prefix + expression + suffix,
         "start": start,
         "end": start + len(expression.encode("utf-8")),
         "value": value,
