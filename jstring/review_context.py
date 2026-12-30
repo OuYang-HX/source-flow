@@ -293,11 +293,14 @@ def _fact_summary(side: dict) -> dict:
                 info["currentStatus"] = fact["currentStatus"]
             else:
                 info.update(inputCount=fact["inputCount"], reachedInputs=fact["reachedInputs"])
-        if name in {"assertion_paths", "local_assertions"} and "domain" in fact:
+        if name in {"assertion_paths", "local_assertions", "finite_assertions"} and "domain" in fact:
             info.update(domain=fact["domain"], inputs=fact["inputs"], universe=fact["universe"],
                         assumptions=fact["assumptions"])
             for mode in ("enabled", "disabled"):
                 info[mode] = {k: fact[mode][k] for k in ("verdict", "reached", "checked", "counts")}
+                if name == "finite_assertions" and fact["complete"]:
+                    info[mode].update({k: fact[mode][k] for k in (
+                        "verdictScope", "totalVisits", "failingInputs", "mayRepeat", "anyVisitFails")})
         if name == "exception_routes" and "completion" in fact:
             info.update(scope=fact["scope"], completion=fact["completion"],
                         selectedEscapes=fact["selectedEscapes"], exitsExceptionally=fact["exitsExceptionally"],

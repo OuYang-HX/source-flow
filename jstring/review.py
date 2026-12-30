@@ -94,13 +94,15 @@ class _Site:
                         data[name] = {k: v for k, v in data[name].items()
                                       if k not in {"events", "before", "after", "states", "balances",
                                                    "witnesses", "parameters", "target"}}
-                for name in ("assertion_paths", "local_assertions"):
+                for name in ("assertion_paths", "local_assertions", "finite_assertions"):
                     if name not in data:
                         continue
                     fact = data[name] = dict(data[name])
                     for mode in ("enabled", "disabled"):
                         if mode in fact:
-                            fact[mode] = {k: v for k, v in fact[mode].items() if k not in {"rows", "witnesses"}}
+                            fact[mode] = {k: v for k, v in fact[mode].items()
+                                          if k not in {"rows", "witnesses", "visitCounts", "failureRows",
+                                                       "laterFailureWitness"}}
                 if "object_paths" in data:
                     data["object_paths"] = {k: v for k, v in data["object_paths"].items() if k != "paths"}
                 for name in ("contexts", "allocation_contexts"):

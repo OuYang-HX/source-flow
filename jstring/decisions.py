@@ -72,7 +72,8 @@ def _answer(row, fact):
     part = row["facts"][fact]
     if type(part["complete"]) is not bool:
         raise TypeError("fact must declare completeness")
-    if fact in _TRANSFERS or (fact in {"local_assertions", "stable_constraints"} and "status" in part):
+    if fact in _TRANSFERS or (fact in {"local_assertions", "finite_assertions", "stable_constraints"}
+                              and "status" in part):
         status = Reason(part["status"])
         if (status not in {Reason.SOLVED, Reason.UNSUPPORTED, Reason.EXHAUSTED}
                 or part["complete"] != (status == Reason.SOLVED)):
