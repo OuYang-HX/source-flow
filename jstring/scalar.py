@@ -113,6 +113,10 @@ def _exact_float(n: Fraction, lang: str) -> float:
 def _number(text: str, lang: str):
     if len(text) > 80:
         raise _Unknown("numeric literal length limit exceeded")
+    # Plain decimal tokens need neither normalization nor a radix search.
+    # Leading zeroes and separators depend on the language.
+    if text.isascii() and text.isdecimal() and (len(text) == 1 or text[0] != "0"):
+        return _integer(int(text), lang)
     # The lexer has checked the separators. Reject suffixes and legacy
     # octal where parsing depends on strict mode or dialect.
     tok = text.lower()
@@ -435,7 +439,12 @@ def scalar(node: Node, lang: str, *, bindings: dict[str, dict] | None = None, c_
         if node is None or node.end_byte - node.start_byte > 16384:
             raise _Unknown("invalid or oversized expression")
         value = _Evaluation(lang, bindings if bindings is not None else {}, c_bool=c_bool).visit(node, 0)
-        if len(json.dumps(value, ensure_ascii=False, allow_nan=False).encode()) > _MAX_BYTES:
+        # A 53-bit integer fits in 16 decimal digits plus its sign. Each
+        # ASCII character needs at most six bytes with JSON escaping.
+        bounded = ((_MAX_BYTES >= 17 and (value is None or type(value) is bool
+                                          or type(value) is int and value.bit_length() <= 53))
+                   or (type(value) is str and value.isascii() and 6 * len(value) + 2 <= _MAX_BYTES))
+        if not bounded and len(json.dumps(value, ensure_ascii=False, allow_nan=False).encode()) > _MAX_BYTES:
             raise _Unknown("scalar result size limit exceeded")
         return {"complete": True, "reasons": [], "kind": _KINDS[type(value)], "value": value}
     except _Unknown as exc:

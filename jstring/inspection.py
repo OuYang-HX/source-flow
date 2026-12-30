@@ -207,8 +207,10 @@ class _Unit:
                 return computed[expr]
             if depth > 16 or work <= 0:
                 raise (Exhausted if is_strict() else ValueError)("local value budget exceeded")
-            result = scalar(expr, self.lang, c_bool=c_bool)
-            if not result["complete"]:
+            # An identifier alone always needs a binding. Resolve it before
+            # asking the scalar evaluator, including the unresolved case.
+            result = None if expr.type == "identifier" else scalar(expr, self.lang, c_bool=c_bool)
+            if result is None or not result["complete"]:
                 stack = [expr]
                 values = {}
                 while stack:
@@ -228,7 +230,7 @@ class _Unit:
                     if value["complete"] and _compatible(initial, self.lang, value, c_bool):
                         values[name.text.decode()] = value
                         evidence.append(position(initial))
-                if values:
+                if values or result is None:
                     result = scalar(expr, self.lang, bindings=values, c_bool=c_bool)
             computed[expr] = result
             return result

@@ -243,7 +243,7 @@ def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex, facts: tupl
     for site in sites:
         groups[site.file].append(site)
     evaluated = 0
-    for file, group in groups.items():
+    for index, (file, group) in enumerate(groups.items(), 1):
         nodes = [s.node or ev.exact_node(file, *s.span) for s in group]
         if inspector:
             pending = [(s, n) for s, n in zip(group, nodes) if s.facts is None]
@@ -252,6 +252,13 @@ def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex, facts: tupl
                 results = inspector.facts_for(file, [n for _, n in pending], facts)
                 for (site, _), result in zip(pending, results, strict=True):
                     site.facts = result
+                del results
+            del pending
+            # No more queries on this side. Release the private index before
+            # building the last file's scope table. Borrowers keep their own
+            # reference if the next revision can reuse its graphs.
+            if index == len(groups):
+                inspector = None
         else:
             evaluated += len(group)
             results = ev.at_many(file, [(*s.span, None) for s in group])
@@ -426,7 +433,11 @@ def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None]):
         if prior is not None and locations[key] == 1:
             pairs[site] = prior, "mapped"
             used.add(prior)
+    # Avoid keeping the two position tables alive while yielding the
+    # (potentially much larger) independent reports.
+    del by_position, locations
     if len(pairs) == len(new) == len(old):
+        del used
         for site in new:
             yield pairs[site][0], site, "mapped"
         return
@@ -445,6 +456,7 @@ def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None]):
                 and candidates[0].language == site.language):
             pairs[site] = candidates[0], "scope"
             used.add(candidates[0])
+    del old_scopes, scopes
     old_keys = {s.key() for s in old if s not in used}
     new_keys = {s.key() for s in new if s not in pairs}
     for site in new:
