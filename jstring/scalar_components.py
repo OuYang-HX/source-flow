@@ -2,11 +2,16 @@
 from .argument_sources import _at
 from .decision_errors import Exhausted, Unsupported
 from .direct_calls import parameters
-from .scalar_aliases import trace
+from .scalar_aliases import literal_kind, trace
 from .snapshot_components import _Snapshot
 
 
 class ScalarSnapshot(_Snapshot):
+    def literal(self, node, lang):
+        # trace validates every operand. Structural provenance needs neither
+        # a portable int width nor a conversion to the destination type.
+        return literal_kind(node) if lang == "cpp" else None
+
     def prepare_roots(self, roots, argument):
         if not argument or len(self.file) > 1024 or self.unit.lang != "cpp":
             raise Unsupported("expected a complete C++ scalar argument")

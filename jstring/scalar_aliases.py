@@ -28,6 +28,15 @@ _BINARY = {"+", "-", "*", "/", "%", "<<", ">>", "&", "|", "^",
 _INTEGER = re.compile(rb"[+-]?(?:0[xX][a-fA-F0-9]+|0[bB][01]+|0[0-7]*|[1-9][0-9]*)")
 
 
+def literal_kind(node):
+    """Identify a written leaf without inferring its type width or value."""
+    if node.type in {"true", "false"} and node.text in {b"true", b"false"}:
+        return "boolean"
+    if node.type == "number_literal" and node.end_byte - node.start_byte <= 128 and _INTEGER.fullmatch(node.text):
+        return "integer"
+    return None
+
+
 def _check(ok, reason="unsupported scalar alias syntax"):
     if not ok:
         raise Unsupported(reason)
@@ -152,7 +161,7 @@ class _State:
                               tuple(("aliases", n) for n in binding.links))
         if node.type in {"true", "false", "number_literal"}:
             _limit(node.end_byte - node.start_byte <= 128)
-            _check(node.text in {b"true", b"false"} or _INTEGER.fullmatch(node.text))
+            _check(literal_kind(node))
             return frozenset({("leaves", node)})
         fields = parts(node)
         if node.type == "parenthesized_expression":
