@@ -1,4 +1,4 @@
-# source-flow 0.52.0
+# source-flow 0.53.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -39,7 +39,7 @@
 | `obligations` | 这次写入后，在覆盖或离开前能确定会读吗？ | 语句图上所有路径、部分路径、没有路径与不确定 |
 | `relations` | 前面的条件能证明两个整数之间的次序吗？ | Java 局部整数的差分约束，分开报告条件值和不可达 |
 | `conversions` | 显式整数转换会改变哪些可能的值？ | Java、Go、Rust 已知位宽的整数，含有符号和无符号转换 |
-| `identities` | 分支合并后，两个局部引用还指向同一对象吗？ | 追踪各分支中的局部引用关系，独立于原来的对象写入分析 |
+| [`identities`](evaluation/quality/picks.md) | 分支合并后，两个局部引用还指向同一对象吗？ | 追踪分支中的局部引用关系，可选沿简单形参返回追到实参。仅适用于 Java、Python 和 JS 系四种语法 |
 | `dependencies` | 哪些文件通过直接调用形成环？ | 已解析调用图的强连通分量，可另外提供显式分层契约 |
 | [`callers`](evaluation/quality/caller_oracle.md) | 读点依赖的形参来自哪些调用、哪些实参？ | 按快照中的直接调用向上追溯，支持重排、改名和部分跨文件调用。未解析的边界单列 |
 | [`contexts`](evaluation/quality/contextual.md) | 同一读点在各条直接调用链上分别取什么值？ | 分开求解成组实参、调用方的局部计算和短路分支。整数与布尔子集，保留未闭合的边界 |
@@ -442,7 +442,13 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-[跨语言目录与对照实验](evaluation/cwe/catalog.md)按 11 种语法列出 957 个现行 CWE 的评估范围。85 个编号有课堂样例，涉及 672 个编号与语言组合，其中 6 个 Java 编号有固定的送审评分。可以用 `python -m evaluation.cwe.example 484 C++` 查看一对示例和对应规则。目录中 `open` 表示还没有相应证据。
+[当前证据表](evaluation/quality/results/tiles/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。199 个编号至少有一项练习，其中 7 个有公开教学组专项评分，113 个有条件事实，79 个仅有语法例对。其余 758 个保留证据缺口。用 `python -m evaluation.quality.catalog` 查看统计，或 `python -m evaluation.quality.catalog 238 python` 核对一项的前提与规则。条件事实依赖显式约定，不能按真实项目的检出率解读。
+
+[固定 6 类 Java 场景的同口径对照](evaluation/quality/numeric.md)中，ast-grep 初筛后送审 47,669 项，接入默认数据流后送审 42,385 项，可选位宽与作用域分析进一步减到 39,891 项。后一组依靠场景回退保留 13,592 个原正例。取消回退、只看精确命中会漏掉 25 个，仍有 26,299 个反例进入队列。这是教学样例中的实验配置。不同编号的评分分母和单位各自独立。
+
+### 历次对照
+
+[初版跨语言目录与对照实验](evaluation/cwe/catalog.md)按 11 种语法列出 957 个现行 CWE 的评估范围。85 个编号有课堂样例，涉及 672 个编号与语言组合，其中 6 个 Java 编号有固定的送审评分。可以用 `python -m evaluation.cwe.example 484 C++` 查看一对示例和对应规则。目录中 `open` 表示还没有相应证据。
 
 [NIST Juliet Java 1.3](evaluation/cwe/catalog.md#固定规则下的引擎对照) 的 112 类、28,881 例均参与运行。对其中 6 类，带条件的 ast-grep 基线送审 47,669 个场景，接入 Source Flow 和保守策略后送审 42,385 个。入队反例从 34,077 个减至 28,793 个，减少 15.51%。固定全部规则，只比较是否读取同类常量字段时，少送审 124 个反例，另有 12 个回到队列，净减少 112 个。13,592 个原本命中的正例场景都保留，命中官方标注行的仍有 4,740 个。单独的模拟 PR 实验减少 56.84% 的方法复核，所有编辑目标均保留。结果限于合成样例。
 
@@ -527,6 +533,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.51 行宽与列关系](evaluation/quality/tiles.md)在 11 种语法上用相同的序列定位规则核对 288 道课堂题和 36 道保护题。显式约定四项检查时，待审从 288 减到 230，未漏掉违反任一条件的题。首查的成对中位耗时比为 0.99 到 1.06，复查为 1.18 到 1.27。[累计目录](evaluation/quality/results/tiles/overview.csv)有练习的编号为 199/957，其中 7 个有公开教学计分、113 个有条件事实、79 个仅有语法例对。
 
 [0.52 显式 Java 类绑定](evaluation/quality/chalk.md)让有限断言在给定其他类源码时读取公开常量和简单静态助手。96 道独立多文件题从全部未决变为全部精确，8 道保护题均保留未决。原先快速拒答的场景，首查开销增加至约 2.28–2.64 倍。默认 PR 路径和 0.51 的目录不变。
+
+[0.53 直接返回形参](evaluation/quality/picks.md)在六种语法中保留分支里的对象身份。216 个普通题从未决变为精确，按可能共享的条件从 216 个送审点中排除 72 个，24 个保护题仍未决。新选项的首查开销为原查询的 1.35 至 1.39 倍。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
