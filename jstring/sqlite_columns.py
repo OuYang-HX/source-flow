@@ -73,7 +73,9 @@ def _statement(root, source):
     while stack:
         item = stack.pop()
         _check(not item.is_missing and item.type not in {"comment", "marginalia"})
-        if item.child_count:
+        # Signed integer literals may expose just the sign as a child.
+        # _expr validates the full token, including the hidden digits.
+        if item.child_count and item.type != "literal":
             stack.extend(reversed(item.children))
         else:
             _gap(source, end, item.start_byte)
