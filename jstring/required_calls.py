@@ -204,10 +204,10 @@ class _Summary:
         return common, required, reached
 
 
-def _analyze(scope, caller, targets, check, terminal_assumption):
+def _analyze(scope, caller, targets, check, terminal_assumption, *, analysis=_Summary):
     _require(targets and caller not in targets, "expected a separate component declaration")
     try:
-        query = _Summary(scope, targets)
+        query = analysis(scope, targets)
         return query.result(caller, check, terminal_assumption)
     except (UnmodeledCondition, Unresolved) as exc:
         raise _Unknown(str(exc)) from None

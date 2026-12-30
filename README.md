@@ -1,4 +1,4 @@
-# source-flow 0.72.0
+# source-flow 0.73.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -9,6 +9,8 @@
 **已有 ast-grep 规则时**，可以[直接读命中记录并比较 PR](docs/pr-guide.zh.md)。用 `source-flow capabilities --fact argument_sources` 查看[支持的选项](evaluation/quality/capabilities.md)。单版用 `decide --ast-grep`，对比 Git 提交用 `review --capture` 或 `review --match`。显式契约在两侧分别绑定。依赖外部假设、未求解或无法确认的结果仍需复核。
 
 **从调用的某个实参倒查时**，可以选中[整个实参并追到调用方](docs/caller-components.zh.md)，同时保留同一次调用的参数组合。用 `--explain-differences` 给待审的前后版本标出一处差异。只看来源类别无法判断实际值或外部可控性。
+
+**两边选区本身都改了**，可用 [`--pair-by-context`](docs/paired-positions.zh.md) 试着合并原本无法配对的记录。只有外围字节相同且语法位置能唯一对应时才配对，仍需复核。碰到无关的未解析调用，可在确认名称绑定假设后使用 [`resolution="direct-names"`](docs/paired-positions.zh.md)。Java、Python 小型布尔流程也可查看每个指定组件的第一条调用路径。
 
 **两版都能证明文本固定时**，内容仍可能变了。对布尔输入、局部字段别名和简单同文件辅助函数，可用 [`choices="composed-text"` 和 `--align-text-parameters`](docs/paired-text.zh.md) 按形参位置核对。结果区分文本变化与到达条件变化，只把行号或计数写入报告。
 

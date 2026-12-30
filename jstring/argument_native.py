@@ -33,7 +33,27 @@ def _pass_by_value(resolver, file, node):
              "possible reference argument")
 
 
-def check(callers, file, unit, *, components=False, direct=False):
+def _at_entry(owner, operand):
+    """A sole operand read before a C++ call in the outer statement list.
+
+    A later reference write by this call cannot reach its own input in
+    straight-line code. Reject nested control constructs and any jumps.
+    All other calls, even in the selected operand, retain the old check.
+    """
+    if operand is None:
+        return None
+    args = operand.parent
+    call = args.parent if args and args.type == "argument_list" and args.named_child_count == 1 else None
+    if not call or call.type != "call_expression":
+        return None
+    stmt = call.parent
+    if (stmt and stmt.type in {"expression_statement", "return_statement"}
+            and stmt.parent == owner.child_by_field_name("body")):
+        return call
+    return None
+
+
+def check(callers, file, unit, *, components=False, direct=False, read_before=None):
     """Admit ordinary top-level routines and local integral or boolean slots.
 
     A structural route records written components, not a retained run-time
@@ -48,6 +68,7 @@ def check(callers, file, unit, *, components=False, direct=False):
         _require(not any(n.type.startswith("preproc_") or n.type in {"attribute_item","inner_attribute_item"}
                          for n in root.named_children), "conditional native declarations")
     calls = 0
+    entry = _at_entry(owner, read_before) if unit.lang == "cpp" else None
     for node, scope in _walk(owner,4096):
         kind = node.type
         _require(scope == owner and kind not in _INDIRECT and not kind.startswith("preproc_"),
@@ -59,10 +80,13 @@ def check(callers, file, unit, *, components=False, direct=False):
             _require(node.text==b"const" or node.parent==owner, "nonlocal or observable storage")
         if components and not direct and kind == "call_expression":
             raise Unresolved("expected an isolated native routine")
+        if entry is not None:
+            _require(kind not in {"goto_statement", "labeled_statement"}, "possible repeated call-entry read")
         if kind == "call_expression" and unit.lang == "cpp":
             calls += 1
             _require(calls <= 32, "native call limit exceeded")
-            _pass_by_value(callers.resolver,file,node)
+            if node != entry:
+                _pass_by_value(callers.resolver,file,node)
     types = getattr(callers.resolver, "types", None)
     if types is None:
         types = TypeFacts(callers.ev, callers.resolver, unit_for=callers.unit_for)

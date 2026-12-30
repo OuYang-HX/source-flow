@@ -94,6 +94,52 @@ class _Git:
                     raise ValueError(f"expected an explicitly selected regular file: {path}")
                 yield path, oid, int(size)
 
+    def stream_blobs(self, sizes: dict[bytes, int]) -> dict[bytes, bytes]:
+        """Read large snapshots one framed object at a time from one Git.
+
+        Only one buffered group of short requests can be outstanding. The
+        timer also covers blocked pipe reads on both POSIX and Windows.
+        """
+        from threading import Event, TIMEOUT_MAX, Timer
+        if self.deadline <= monotonic():
+            raise ValueError("Git snapshot timed out")
+        expired = Event()
+        try:
+            with subprocess.Popen(["git", "-C", self.repo, "--literal-pathspecs", "cat-file", "--batch"],
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                  stderr=subprocess.DEVNULL, env=self.env) as child:
+                def stop():
+                    expired.set()
+                    if child.poll() is None:
+                        child.kill()
+
+                timer = Timer(min(TIMEOUT_MAX, max(0, self.deadline - monotonic())), stop)
+                try:
+                    timer.start()
+                    result = _frames(child.stdin, child.stdout, sizes)
+                    left = self.deadline - monotonic()
+                    if left <= 0:
+                        raise ValueError("Git snapshot timed out")
+                    if child.wait(timeout=min(TIMEOUT_MAX, left)):
+                        raise ValueError("git cat-file failed; check the repository and local revisions")
+                finally:
+                    timer.cancel()
+                    if timer.ident is not None:
+                        timer.join()
+                    if child.poll() is None:
+                        child.kill()
+        except subprocess.TimeoutExpired as exc:
+            raise ValueError("Git snapshot timed out") from exc
+        except (OSError, ValueError) as exc:
+            if expired.is_set():
+                raise ValueError("Git snapshot timed out") from exc
+            if isinstance(exc, OSError):
+                raise ValueError(f"cannot run Git: {exc}") from exc
+            raise
+        if expired.is_set() or self.deadline < monotonic():
+            raise ValueError("Git snapshot timed out")
+        return result
+
     def blobs(self, sizes: dict[bytes, int]) -> dict[bytes, bytes]:
         result = {}
         batch, total = [], 0
@@ -125,6 +171,31 @@ class _Git:
             pos = end + 1
         if pos != len(payload):
             raise ValueError("incomplete Git blob")
+
+
+def _frames(input_pipe, output_pipe, sizes):
+    """Bound request writes to less than the 512-byte minimum PIPE_BUF."""
+    from itertools import islice
+    result = {}
+    pending = iter(sizes.items())
+    while group := list(islice(pending, 7)):
+        for oid, size in group:
+            if size < 0 or not re.fullmatch(rb"[0-9a-f]{40}(?:[0-9a-f]{24})?", oid):
+                raise ValueError("incomplete Git blob")
+        input_pipe.write(b"".join(oid + b"\n" for oid, _ in group))
+        input_pipe.flush()
+        for oid, size in group:
+            header = oid + b" blob " + str(size).encode("ascii") + b"\n"
+            if output_pipe.read(len(header)) != header:
+                raise ValueError("incomplete Git blob")
+            body = output_pipe.read(size)
+            if len(body) != size or output_pipe.read(1) != b"\n":
+                raise ValueError("incomplete Git blob")
+            result[oid] = body
+    input_pipe.close()
+    if output_pipe.read(1):
+        raise ValueError("incomplete Git blob")
+    return result
 
 
 def read_pair(repo: Path, base: str | None, head: str, paths: Iterable[str], *,
@@ -165,6 +236,8 @@ def read_pair(repo: Path, base: str | None, head: str, paths: Iterable[str], *,
     if missing:
         raise ValueError(f"file absent from both snapshots: {min(missing)}")
     # Check the complete logical size first, then fetch each distinct blob once.
-    blobs = git.blobs(sizes)
+    # Keep the small-input path free of reader threads and large temporary
+    # buffers. At the batch boundary frame headers would need another run.
+    blobs = git.stream_blobs(sizes) if sum(sizes.values()) >= _BLOB_BATCH_BYTES else git.blobs(sizes)
     return GitPair(base_id, head_id, {k: blobs[v] for k, v in before.items()},
                    {k: blobs[v] for k, v in after.items()})

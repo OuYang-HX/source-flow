@@ -19,6 +19,8 @@ _EXAMPLES = {
         {"boundary": "function", "returns": "expressions", "selection": "argument"},
         {"boundary": "snapshot", "returns": "expressions"},
         {"boundary": "snapshot", "returns": "expressions", "selection": "argument"},
+        {"boundary": "snapshot", "returns": "expressions", "resolution": "direct-names"},
+        {"boundary": "snapshot", "returns": "expressions", "selection": "argument", "resolution": "direct-names"},
     ],
     "stable_constraints": [{"copies": "composed"}, {"copies": "piecewise"}],
     "invocations": [{"maximum": 2}],

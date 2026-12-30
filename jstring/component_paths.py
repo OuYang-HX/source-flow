@@ -5,6 +5,10 @@ from .required_calls import _analyze
 def describe(scope, caller, targets):
     assumption = "normal evaluation and return, designated targets are side-effect-free terminals"
     result, rows, reached = _analyze(scope, caller, targets, "component-paths", assumption)
+    return report(scope, targets, result, rows, reached)
+
+
+def report(scope, targets, result, rows, reached):
     by_target = {target: set() for target in sorted(targets)}
     sites = []
     for target, site in reached:

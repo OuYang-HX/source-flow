@@ -13,10 +13,10 @@ from .decision_errors import Exhausted, Unsupported
 from .direct_calls import IndexLimit, Unresolved
 from .event_order import _Unknown
 from .local_components import _CLASS, _LINKS, _LITERAL, _PARAM
-from .structure import FUNCTIONS, SyntaxIndexExhausted
+from .structure import FUNCTIONS, SyntaxIndexExhausted, function_name
 
 
-def describe(callers, file, node, unit, *, argument=False):
+def describe(callers, file, node, unit, *, argument=False, direct_names=False):
     """Build a fresh answer. Neither unresolved nor truncated routes certify closure."""
     query = _Snapshot(ArgumentSources(callers), file, unit)
     result = dict(kind="argument-sources", scope="snapshot-return-components",
@@ -25,6 +25,13 @@ def describe(callers, file, node, unit, *, argument=False):
                                "a parameter without such callers remains open",
                                "same-file helpers, ordinary scalar operations, no indirect writes",
                                "structural data only, no path, value or external control inference"])
+    query.direct_names = direct_names
+    if direct_names:
+        result["resolution"] = "direct-names"
+        result["assumptions"].append(
+            "direct calls preserve declaration names, no indirect calls, aliases or dynamic dispatch")
+        if argument:
+            query.selected_operand = node
     try:
         if argument:
             result["selection"] = "argument"
@@ -130,8 +137,10 @@ class _Snapshot(_Expressions):
             self.index = self.callers.index(unit.lang)
             if self.index.limited:
                 raise Exhausted("snapshot component binding limit exceeded")
-            if self.index.unresolved:
+            if self.index.unresolved and not self.direct_names:
                 raise Unsupported("unresolved calls in snapshot language group")
+        if self.direct_names and self.index.possible_unresolved(function_name(unit.node, unit.lang), unit.lang):
+            raise Unsupported("unresolved direct caller candidate")
         return self.index.calls.get((file, unit.node), ())
 
     def combine(self, roots, local, formals, bindings):

@@ -223,6 +223,8 @@ def _fact_summary(side: dict) -> dict:
             if fact.get("scope") == "snapshot-return-components":
                 info.update(scope="snapshot-return-components", indexUsed=fact["indexUsed"],
                             unresolvedSites=fact["unresolvedSites"])
+                if fact.get("resolution") == "direct-names":
+                    info["resolution"] = "direct-names"
                 if fact["complete"]:
                     info.update(invocations=fact["invocations"], openParameters=fact["openParameters"])
             if fact.get("assumptions"):
@@ -448,6 +450,12 @@ def context_pages(report: dict, *, max_bytes: int = 65536) -> Iterator[bytes]:
         header["contractApplied"] = True
     if report.get("explainDifferences") is True:
         header["explainDifferences"] = True
+    if "contextPairing" in report:
+        pair = report["contextPairing"]
+        if (type(pair) is not dict or type(pair.get("limited")) is not bool
+                or type(pair.get("paired")) is not int or not 0 <= pair["paired"] <= 1024):
+            raise ValueError("invalid context pairing summary")
+        header["contextPairing"] = dict(paired=pair["paired"], limited=pair["limited"])
     if report.get("textAlignment") == "position":
         header["textAlignment"] = "position"
     header.update(sourceErrorCount=len(report["sourceErrors"]),

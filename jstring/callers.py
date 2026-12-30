@@ -37,6 +37,21 @@ class _Index:
     unresolved: Counter
     count: int
     limited: bool = False
+    _opaque: bool | None = None
+
+    def possible_unresolved(self, name: str | None, lang: str) -> bool:
+        """Caller assumes direct name resolution, excluding aliases and dynamic dispatch.
+
+        A missing or escaped spelling cannot exclude *any* symbol. Index keys
+        already use the same language normalization as the declaration.
+        """
+        if not self.unresolved:
+            return False
+        if self._opaque is None:
+            self._opaque = any(not name or "\\" in name for name in self.unresolved)
+        if self._opaque or not name or "\\" in name:
+            return True
+        return bool(self.unresolved.get(_key(name, lang)))
 
 
 def _key(name: str | None, lang: str):

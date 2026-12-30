@@ -6,7 +6,7 @@ from .decisions import Request
 # Only scalar options that do not refer to an anchor in either revision.
 # _bind validates the exact keys, types and alternatives for each fact.
 _FIELDS = {
-    "argument_sources": {"boundary", "returns", "choices", "selection"},
+    "argument_sources": {"boundary", "returns", "choices", "selection", "resolution"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
     "truth": {"model"},

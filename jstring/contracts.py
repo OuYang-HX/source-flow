@@ -206,6 +206,10 @@ def _bind(ev, file, node, fact, obj):
                 extra = ("selection",)
             if type(obj["boundary"]) is str and obj["boundary"] == "snapshot":
                 from .snapshot_components import describe
+                if "resolution" in obj:
+                    _require(type(obj["resolution"]) is str and obj["resolution"] == "direct-names",
+                             "expected direct names without aliases")
+                    extra += ("resolution",)
                 _shape(obj, "boundary", "returns", *extra)
                 _require(type(obj["returns"]) is str and obj["returns"] == "expressions",
                          "expected expression returns")
@@ -758,7 +762,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 service = view._ensure_flow() if "choices" in obj else view._ensure_callers()
-                if "selection" in obj:
+                if "resolution" in obj:
+                    answer = describe(service, file, node, unit, argument="selection" in obj, direct_names=True)
+                elif "selection" in obj:
                     answer = describe(service, file, node, unit, argument=True)
                 else:
                     answer = describe(service, file, node, unit)

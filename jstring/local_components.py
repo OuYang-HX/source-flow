@@ -60,6 +60,8 @@ class _Local(_Transfer):
 
     expand = False
 
+    selected_operand = None
+
     def __init__(self, limits, file, unit):
         super().__init__(limits)
         self.work = min(self.work, self.callers.max_work)
@@ -85,7 +87,8 @@ class _Local(_Transfer):
         if lang in _NATIVE:
             from .argument_native import check
             self.spend(1 + owner.descendant_count)
-            check(self.callers, self.file, self.unit, components=True, direct=self.expand or argument)
+            check(self.callers, self.file, self.unit, components=True, direct=self.expand or argument,
+                  read_before=self.selected_operand)
             self.formals = parameters(owner, lang)
         else:
             self.formals = self.signature(self.file, self.unit, aliased=aliased)
