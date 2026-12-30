@@ -12,7 +12,7 @@ class VisitCostTest(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        root = Path(tmp.name)
+        root = Path(tmp.name).resolve()  # TEMP can use a Windows 8.3 alias.
         self.out = root / "raw"
         self.base, self.head = root / "base", root / "head"
         for folder in (self.base, self.head):

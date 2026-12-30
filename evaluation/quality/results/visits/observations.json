@@ -1,0 +1,3478 @@
+{
+  "controls": [
+    {
+      "diagnostics": [],
+      "group": "control",
+      "id": "Gallery0",
+      "passed": false,
+      "reason": "solved"
+    },
+    {
+      "diagnostics": [],
+      "group": "control",
+      "id": "Gallery1",
+      "passed": false,
+      "reason": "solved"
+    },
+    {
+      "diagnostics": [
+        "unsupported Java control flow"
+      ],
+      "group": "control",
+      "id": "Gallery2",
+      "passed": true,
+      "reason": "unsupported"
+    },
+    {
+      "diagnostics": [
+        "unsupported Java control flow"
+      ],
+      "group": "control",
+      "id": "Gallery3",
+      "passed": true,
+      "reason": "unsupported"
+    }
+  ],
+  "errors": [],
+  "groups": {
+    "brush": {
+      "cases": {
+        "correct": 20,
+        "total": 20,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "modes": {
+        "disabled": {
+          "correct": 124,
+          "total": 124,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 124,
+          "total": 124,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "rows": {
+        "correct": 124,
+        "total": 124,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "frame": {
+      "cases": {
+        "correct": 20,
+        "total": 20,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "modes": {
+        "disabled": {
+          "correct": 124,
+          "total": 124,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 124,
+          "total": 124,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "rows": {
+        "correct": 124,
+        "total": 124,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "palette": {
+      "cases": {
+        "correct": 20,
+        "total": 20,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "modes": {
+        "disabled": {
+          "correct": 124,
+          "total": 124,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 124,
+          "total": 124,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "rows": {
+        "correct": 124,
+        "total": 124,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "sketch": {
+      "cases": {
+        "correct": 20,
+        "total": 20,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "modes": {
+        "disabled": {
+          "correct": 124,
+          "total": 124,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 124,
+          "total": 124,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "rows": {
+        "correct": 124,
+        "total": 124,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "tile": {
+      "cases": {
+        "correct": 20,
+        "total": 20,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "modes": {
+        "disabled": {
+          "correct": 124,
+          "total": 124,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 124,
+          "total": 124,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "rows": {
+        "correct": 124,
+        "total": 124,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "wash": {
+      "cases": {
+        "correct": 20,
+        "total": 20,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "modes": {
+        "disabled": {
+          "correct": 124,
+          "total": 124,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 124,
+          "total": 124,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "rows": {
+        "correct": 124,
+        "total": 124,
+        "unknown": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "overall": {
+    "cases": {
+      "correct": 120,
+      "total": 120,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "modes": {
+      "disabled": {
+        "correct": 744,
+        "total": 744,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "enabled": {
+        "correct": 744,
+        "total": 744,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "rows": {
+      "correct": 744,
+      "total": 744,
+      "unknown": 0,
+      "wrong": 0
+    }
+  },
+  "records": [
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier000",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier001",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier002",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier003",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier004",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier005",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier006",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier007",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier008",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier009",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier010",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier011",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier012",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier013",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier014",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier015",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier016",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier017",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier018",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "brush",
+      "id": "Atelier019",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier100",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier101",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier102",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier103",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier104",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier105",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier106",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier107",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier108",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier109",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier110",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier111",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier112",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier113",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier114",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier115",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier116",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier117",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier118",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "wash",
+      "id": "Atelier119",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier200",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier201",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier202",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier203",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier204",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier205",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier206",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier207",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier208",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier209",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier210",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier211",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier212",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier213",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier214",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier215",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier216",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier217",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier218",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "tile",
+      "id": "Atelier219",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier300",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier301",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier302",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier303",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier304",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier305",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier306",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier307",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier308",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier309",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier310",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier311",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier312",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier313",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier314",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier315",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier316",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier317",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier318",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "palette",
+      "id": "Atelier319",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier400",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier401",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier402",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier403",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier404",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier405",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier406",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier407",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier408",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier409",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier410",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier411",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier412",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier413",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier414",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier415",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier416",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier417",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier418",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "sketch",
+      "id": "Atelier419",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier500",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier501",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier502",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier503",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier504",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier505",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier506",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier507",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier508",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier509",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier510",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier511",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier512",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier513",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier514",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier515",
+      "modes": {
+        "disabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 1,
+          "total": 1,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 1,
+        "total": 1,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier516",
+      "modes": {
+        "disabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 2,
+          "total": 2,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 2,
+        "total": 2,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier517",
+      "modes": {
+        "disabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 4,
+          "total": 4,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 4,
+        "total": 4,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier518",
+      "modes": {
+        "disabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 8,
+          "total": 8,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 8,
+        "total": 8,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    },
+    {
+      "diagnostics": [],
+      "group": "frame",
+      "id": "Atelier519",
+      "modes": {
+        "disabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "enabled": {
+          "correct": 16,
+          "total": 16,
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "reason": "solved",
+      "rows": {
+        "correct": 16,
+        "total": 16,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "status": "correct"
+    }
+  ],
+  "unknowns": []
+}

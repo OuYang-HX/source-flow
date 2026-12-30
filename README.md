@@ -1,4 +1,4 @@
-# source-flow 0.44.0
+# source-flow 0.45.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -507,6 +507,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.43 有限循环与断言](evaluation/quality/branches.md)在同一公开 Java 617 教学组保留全部 34 个正例，误报从 0.41 的 54 降至 46，另有 70 个位置未决。128 道独立题中首次抵达结果逐行正确的从 24 增至 120。增强查询额外计算了可能的后续失败。
 
 [0.44 重复比较与分页](evaluation/quality/prepared.md)在 300 份短文件上用同一基线连续比较四个版本，含准备共节省约 16% 至 19% 的时间。单次比较没有稳定收益。8,192 条报告的默认分页输出分配峰值降低约 42%。[15 个 Java 教学组的独立对照](evaluation/quality/lesson_results.md)只有 38/310 个正例方法获得同号位置，追加可达性判断没有改变队列。
+
+[0.45 有限断言的逐次访问与性能](evaluation/quality/visits.md)用 120 道新题核对 744 行输入，24 道题中有 75 行首次通过、后续失败。新旧答案相同。四个拒答对照按登记通过两个。358 个请求轮换顺序后，三端首次查询累计耗时下降约 23% 至 27%。固定顺序仍有分组变慢。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
