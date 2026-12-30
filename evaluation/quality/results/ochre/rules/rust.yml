@@ -1,0 +1,6 @@
+id: read-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier

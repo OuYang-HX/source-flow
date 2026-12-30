@@ -1,0 +1,90 @@
+{
+  "engineSha256": "a1f4c8a37a23ba067a6dce67076da51478292371a9eb12e8d7cbde07fac4d655",
+  "evidence": {
+    "observations.json": "54bf0dfb81de940f03354fa0203241939a49b91c5cd8c7ee4a1971a5ffa47588",
+    "projection.json": "1faac24c9d21f2cc7b31137f2b234313b4161a87f591d4694a89fe35e5a5d5a4",
+    "rules/arkts.yml": "55f27e960c2e9984c387bbe9755de78acc1e326486ebdb19bbcda330de764fa5",
+    "rules/c.yml": "ff32ecea0e4858d52ada8e4c904cb8f76205cac138050ed3368035ed24147165",
+    "rules/cpp.yml": "8267eac64412a3661dddfe3c543a1c93f4c84fc34b0360973bc51f58e99f1703",
+    "rules/go.yml": "c961f14b1a821171da55e1986063439ecc5885cbc6a7e4ca5372e3bd00ef8c27",
+    "rules/java.yml": "c912bc9813280e680ac87cc9b541cb86331f1df653e78ded63040ab5ca3f5cea",
+    "rules/javascript.yml": "6f235d509a227885e04e2dc84be837bd6e60f4c7c8085dae18838a3c8c1fe22e",
+    "rules/python.yml": "ec75b58bb74267e306f01aa46e3733a9db466f8ae108bf8ffcea6bf0241b6481",
+    "rules/rust.yml": "45f701510e239ab11e7f8e1f1e23bbd2cacf0673473656a1767d5e2c3b33fc74",
+    "rules/tsx.yml": "00b69ec72e4f7bfe237997a051b1bb9ba33efa98a096aed94c8cf62a696385d4",
+    "rules/typescript.yml": "a762b190122d40f25ad5358dd5cb84b9edda98bc1ee2e48c175b8c4fd3784d2e"
+  },
+  "panels": {
+    "answers": "a4aa9e9b942ecc31fdc615498837ce81eb92c62ee3dad7cc234c30b9fdde1445",
+    "legacy": "2f3dc6c7fa05eb0dc8fef04ee59b1eebc9c7282d043cfd55b6ea740fac306308",
+    "observations": "54bf0dfb81de940f03354fa0203241939a49b91c5cd8c7ee4a1971a5ffa47588",
+    "projection": "1faac24c9d21f2cc7b31137f2b234313b4161a87f591d4694a89fe35e5a5d5a4",
+    "registration": "2771810313bcddd66950ba29ddb7c3625cb3bef50d3ffed07a4cb8582aa7f423",
+    "selectors": {
+      "rules/arkts.yml": "55f27e960c2e9984c387bbe9755de78acc1e326486ebdb19bbcda330de764fa5",
+      "rules/c.yml": "ff32ecea0e4858d52ada8e4c904cb8f76205cac138050ed3368035ed24147165",
+      "rules/cpp.yml": "8267eac64412a3661dddfe3c543a1c93f4c84fc34b0360973bc51f58e99f1703",
+      "rules/go.yml": "c961f14b1a821171da55e1986063439ecc5885cbc6a7e4ca5372e3bd00ef8c27",
+      "rules/java.yml": "c912bc9813280e680ac87cc9b541cb86331f1df653e78ded63040ab5ca3f5cea",
+      "rules/javascript.yml": "6f235d509a227885e04e2dc84be837bd6e60f4c7c8085dae18838a3c8c1fe22e",
+      "rules/python.yml": "ec75b58bb74267e306f01aa46e3733a9db466f8ae108bf8ffcea6bf0241b6481",
+      "rules/rust.yml": "45f701510e239ab11e7f8e1f1e23bbd2cacf0673473656a1767d5e2c3b33fc74",
+      "rules/tsx.yml": "00b69ec72e4f7bfe237997a051b1bb9ba33efa98a096aed94c8cf62a696385d4",
+      "rules/typescript.yml": "a762b190122d40f25ad5358dd5cb84b9edda98bc1ee2e48c175b8c4fd3784d2e"
+    },
+    "summary": {
+      "after": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 192,
+        "TP": 192,
+        "exact": 384,
+        "guardFailures": 0,
+        "missed": 0,
+        "refused": 64,
+        "unknown": 0,
+        "visible": 384,
+        "wrong": 0
+      },
+      "before": {
+        "FN": 0,
+        "FP": 192,
+        "TN": 0,
+        "TP": 192,
+        "exact": 9,
+        "guardFailures": 0,
+        "missed": 0,
+        "refused": 64,
+        "unknown": 375,
+        "visible": 346,
+        "wrong": 0
+      },
+      "protection": 64,
+      "regressions": 0,
+      "regular": 384
+    },
+    "supplemental": [
+      {
+        "contract": "nested-innermost-entry-budget",
+        "cwe": 834,
+        "language": "java",
+        "negative": 96,
+        "negativeRetained": 0,
+        "positive": 18,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "nested-innermost-entry-budget",
+        "cwe": 834,
+        "language": "python",
+        "negative": 96,
+        "negativeRetained": 0,
+        "positive": 18,
+        "positiveMissed": 0,
+        "unknown": 0
+      }
+    ]
+  },
+  "schema": 1
+}

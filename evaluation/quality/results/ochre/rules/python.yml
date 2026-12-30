@@ -1,0 +1,6 @@
+id: read-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
