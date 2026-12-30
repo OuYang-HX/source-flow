@@ -1,0 +1,132 @@
+{
+  "engineSha256": "b33b11742aa967c56fcc7575f2c3776cf9a8bda2ce3d90de521dde24c01d77f1",
+  "evidence": {
+    "dev-score.json": "97a50ff47e85ae47d67a296c449c921c11f325c5ad5bd31ea359c9a4c7117256",
+    "dev.json": "35258cfab923c133f2fbf25791865485878c235980ce4ef8ab8954a884feecd6",
+    "sealed-score.json": "23447883f5a8c20b1f0467d705dcb350e9c8cf784c8c0569ae985d6ec9ee6175",
+    "sealed.json": "33aa313e702b9f470b59243d51ef555c06884dc198e0af9a7eb355c673280a9f"
+  },
+  "lock": "7e2184c2e64ceba36a6c8838cd0850488dee9663b34eeee54cd59fd2c4f32f1d",
+  "panels": {
+    "dev": {
+      "baseline": "0a20c45413951ea272c240216e92802ba9a15937c8b589597aed7cc8d0b9f96a",
+      "changes": {
+        "equal": 26,
+        "new": 6,
+        "new-protection": 1,
+        "other": 14,
+        "stronger": 5
+      },
+      "counts": {
+        "interval": 37,
+        "interval-extra": 23,
+        "interval-missing": 0,
+        "typeMismatch": 0,
+        "useful": 37,
+        "values": 21,
+        "values-extra": 0,
+        "values-missing": 0
+      },
+      "extras": [],
+      "grades": {
+        "empty-withheld": 4,
+        "exact-interval": 6,
+        "exact-set": 21,
+        "hull-only": 3,
+        "set-missed": 1,
+        "wider-interval": 5,
+        "wire-hull": 2,
+        "wire-withheld": 2,
+        "withheld": 8
+      },
+      "labels": "e00d9f2118812e46798edcf66aa168a1f96fa50b47a897e93f1ce255d4ac0e13",
+      "modes": {
+        "bound": {
+          "exact-interval": 6,
+          "exact-set": 20,
+          "hull-only": 3,
+          "wider-interval": 5,
+          "wire-hull": 2
+        },
+        "empty": {
+          "empty-withheld": 4
+        },
+        "full": {
+          "withheld": 8
+        },
+        "off-wire": {
+          "wire-withheld": 2
+        },
+        "set-only": {
+          "exact-set": 1,
+          "set-missed": 1
+        }
+      },
+      "questions": "568f4b6ce16857a434f25e407c7bf427a702108531fabe8d4c98a51e59bc7bd3",
+      "responses": "c4b60d1050666459a75e227c3d54128a8335218221d19213c38660ff82f1a0fa",
+      "size": 52
+    },
+    "sealed": {
+      "baseline": "77181e2f518457c7fc3f54218818901e0aec58e76d557999df98c79b04655d2c",
+      "changes": {
+        "equal": 25,
+        "new": 3,
+        "other": 22,
+        "stronger": 1
+      },
+      "counts": {
+        "interval": 29,
+        "interval-extra": 17,
+        "interval-missing": 0,
+        "typeMismatch": 0,
+        "useful": 29,
+        "values": 14,
+        "values-extra": 3,
+        "values-missing": 0
+      },
+      "extras": [],
+      "grades": {
+        "empty-withheld": 5,
+        "exact-interval": 5,
+        "exact-set": 11,
+        "hull-only": 3,
+        "missed": 8,
+        "set-missed": 1,
+        "wider-interval": 5,
+        "wider-set": 3,
+        "wire-hull": 2,
+        "wire-withheld": 2,
+        "withheld": 6
+      },
+      "labels": "8901879a7fb2e3f8a8d7a898c0f614bf80599b3f0dd645d3380f6b3d62b3f17a",
+      "modes": {
+        "bound": {
+          "exact-interval": 5,
+          "exact-set": 10,
+          "hull-only": 3,
+          "missed": 8,
+          "wider-interval": 5,
+          "wider-set": 3,
+          "wire-hull": 2
+        },
+        "empty": {
+          "empty-withheld": 5
+        },
+        "full": {
+          "withheld": 6
+        },
+        "off-wire": {
+          "wire-withheld": 2
+        },
+        "set-only": {
+          "exact-set": 1,
+          "set-missed": 1
+        }
+      },
+      "questions": "e3aa1331a13771a8985db274746ae93f3da78e80817728ded88ec6028793bb53",
+      "responses": "a68eb9048f0981131dbeee5f24b53582d4a3e25e100cf66c3add8a8ccd7ede2d",
+      "size": 51
+    }
+  },
+  "schema": 1
+}

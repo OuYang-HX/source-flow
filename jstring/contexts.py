@@ -198,18 +198,22 @@ class _Query:
             parent = self.flow.unit_for(edge.owner, self.flow.ev.language_of(edge.file))
             self.visit(edge.file, parent, trail + (edge,), active | {current})
 
-    def at(self, file, unit, node, bindings, *, call=False):
-        self.charge(1 + unit.node.descendant_count)
-        _require(unit.node.descendant_count <= 4096 and len(unit.ir.code) <= 128, "context unit limit exceeded")
-        _require(set(unit.ir.params) == bindings.keys(), "open caller parameters")
-        self.note(file, "function", unit.node)
-        self.note(file, "call" if call else "selection", node)
+    def _view(self, file, unit, node, bindings, call):
         view = _AtCall(self.flow, file, unit, _Budget(), args=bindings)
         _require(not view.reasons, "incomplete parameterized data flow")
         _require(not view.cycles, "cyclic local context")
         if call:
             view.stop = node
         view.request(self.flow, node)
+        return view
+
+    def at(self, file, unit, node, bindings, *, call=False):
+        self.charge(1 + unit.node.descendant_count)
+        _require(unit.node.descendant_count <= 4096 and len(unit.ir.code) <= 128, "context unit limit exceeded")
+        _require(set(unit.ir.params) == bindings.keys(), "open caller parameters")
+        self.note(file, "function", unit.node)
+        self.note(file, "call" if call else "selection", node)
+        view = self._view(file, unit, node, bindings, call)
         self.expansions -= 1
         for cost, calls in view.costs.values():
             self.charge(cost)

@@ -1,4 +1,4 @@
-# source-flow 0.24.0
+# source-flow 0.25.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -430,6 +430,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.23 分支相关性与事件计数](evaluation/quality/partitions.md)在独立留出组把 156 个整数位置的联合精确结果从 24 个提高到 144 个。12 个保护位置中的过度断言也从 4 个增加到 8 个，单列为退步。Java 教学语料的送审结果与 0.22 位宽分析相同，默认 PR 检视的 96 对中位耗时为 20.44 → 20.42 毫秒。[累计矩阵](evaluation/quality/results/partitions/overview.csv)涉及 155/957 个编号，其中 6 个有独立场景计分。
 
 [0.24 声明与数值推导](evaluation/quality/numeric.md)另做了只换声明表的对照。相同规则下，位宽实验的负场景送审数由 27,007 降到 26,299，正场景均保留，直接逐点筛选仍漏 25 个。默认检视未切换。增加 5 个有条件的语言组合，[矩阵](evaluation/quality/results/numeric/overview.csv)含 330 个专项事实组合。
+
+[0.25 小型整数关系](evaluation/quality/relations.md)在单独封存的 51 题中，对 38 个有额外信息的位置给出有效约束的数量从 26 个增至 29 个，仍有 9 个未解。对象查询首次耗时下降、重复耗时上升，未增加独立计分类别。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

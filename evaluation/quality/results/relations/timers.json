@@ -1,0 +1,80 @@
+{
+  "initial": {
+    "dev": {
+      "candidate": {
+        "forward": {
+          "coldNs": 94828658,
+          "repeatNs": 974580
+        },
+        "reverse": {
+          "coldNs": 95900940,
+          "repeatNs": 968333
+        }
+      },
+      "old": {
+        "forward": {
+          "coldNs": 79884102,
+          "repeatNs": 957055
+        },
+        "reverse": {
+          "coldNs": 96543516,
+          "repeatNs": 1101440
+        }
+      }
+    },
+    "sealed": {
+      "candidate": {
+        "forward": {
+          "coldNs": 103531379,
+          "repeatNs": 921077
+        },
+        "reverse": {
+          "coldNs": 100070964,
+          "repeatNs": 1073477
+        }
+      },
+      "old": {
+        "forward": {
+          "coldNs": 88904531,
+          "repeatNs": 954619
+        },
+        "reverse": {
+          "coldNs": 95119676,
+          "repeatNs": 897991
+        }
+      }
+    }
+  },
+  "pilots": {
+    "v1": {
+      "first": {
+        "coldNs": 106275222,
+        "repeatNs": 1084003
+      },
+      "reverse": {
+        "coldNs": 95406217,
+        "repeatNs": 949246
+      }
+    },
+    "v2": {
+      "first": {
+        "coldNs": 93907144,
+        "repeatNs": 947651
+      },
+      "reverse": {
+        "coldNs": 96848678,
+        "repeatNs": 967514
+      }
+    },
+    "v3": {
+      "first": {
+        "coldNs": 93702533,
+        "repeatNs": 894053
+      },
+      "reverse": {
+        "coldNs": 92063274,
+        "repeatNs": 920276
+      }
+    }
+  }
+}

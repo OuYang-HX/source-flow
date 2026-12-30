@@ -1,0 +1,829 @@
+{
+  "after": "b33b11742aa967c56fcc7575f2c3776cf9a8bda2ce3d90de521dde24c01d77f1",
+  "before": "de993b1ec5f046837862b3aa646e25d1dedf6e8df427a013103db44d2aaeb55a",
+  "changes": {
+    "bounds-blind-score.json": {
+      "after": "2019b23c11bd3a73821b0bc8c077ddadfe9f38d2d6925d998195b36fccd1df06",
+      "before": "7936ce3f7ac248d57c647b78317f76a0aa318e44dee813d30ba1581b7b037c8f"
+    },
+    "bounds-blind.json": {
+      "after": "013c81bda5d0e51fcfc946ccf497f7e85354e15465299d1e03b444378e0d0c64",
+      "before": "5ee0bd24be19f07c9ef937b838fac71990a1ce1a6caae69944ef219e8fcb6086"
+    }
+  },
+  "headers": {
+    "adapted-development-score.json": [
+      "engine"
+    ],
+    "adapted-holdout-score.json": [
+      "engine"
+    ],
+    "allocation-development-score.json": [
+      "engine"
+    ],
+    "allocation-development.json": [
+      "engine"
+    ],
+    "allocation-holdout-score.json": [
+      "engine"
+    ],
+    "allocation-holdout.json": [
+      "engine"
+    ],
+    "bounds-dev-score.json": [
+      "engine"
+    ],
+    "bounds-dev.json": [
+      "engine"
+    ],
+    "go.json": [
+      "engine"
+    ],
+    "numbers.json": [
+      "engineSha256"
+    ]
+  },
+  "selections": [
+    {
+      "after": {
+        "response": {
+          "byteOffset": {
+            "end": 94,
+            "start": 81
+          },
+          "facts": {
+            "inferred_constraints": {
+              "basis": "type-only",
+              "complete": false,
+              "evidence": [
+                {
+                  "byteOffset": {
+                    "end": 51,
+                    "start": 50
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "input"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 86,
+                    "start": 81
+                  },
+                  "file": "Panel.java",
+                  "line": 4,
+                  "role": "guard"
+                }
+              ],
+              "kind": "integer",
+              "nullness": "non-null",
+              "partitionCount": 2,
+              "partitionFallback": false,
+              "reasons": [
+                "no demonstrated restriction beyond the integer type"
+              ],
+              "storageType": "byte",
+              "unresolvedCall": false
+            }
+          },
+          "file": "Panel.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Panel",
+            "draw"
+          ]
+        }
+      },
+      "before": {
+        "response": {
+          "byteOffset": {
+            "end": 94,
+            "start": 81
+          },
+          "facts": {
+            "inferred_constraints": {
+              "basis": "unknown",
+              "complete": false,
+              "evidence": [
+                {
+                  "byteOffset": {
+                    "end": 51,
+                    "start": 50
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "input"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 86,
+                    "start": 81
+                  },
+                  "file": "Panel.java",
+                  "line": 4,
+                  "role": "guard"
+                }
+              ],
+              "kind": "integer",
+              "nullness": "non-null",
+              "partitionCount": 2,
+              "partitionFallback": false,
+              "reasons": [
+                "no demonstrated restriction beyond the integer type"
+              ],
+              "storageType": null,
+              "unresolvedCall": false
+            }
+          },
+          "file": "Panel.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Panel",
+            "draw"
+          ]
+        }
+      },
+      "id": "af9dc2bc13cc6080f09354236e4ba94275912cb06fb818cab91f30acf8723590",
+      "transition": "withheld -> withheld"
+    },
+    {
+      "after": {
+        "response": {
+          "byteOffset": {
+            "end": 96,
+            "start": 81
+          },
+          "facts": {
+            "inferred_constraints": {
+              "basis": "narrower",
+              "complete": true,
+              "evidence": [
+                {
+                  "byteOffset": {
+                    "end": 51,
+                    "start": 50
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "input"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 86,
+                    "start": 81
+                  },
+                  "file": "Panel.java",
+                  "line": 4,
+                  "role": "guard"
+                }
+              ],
+              "interval": {
+                "lower": -128,
+                "upper": 300
+              },
+              "kind": "integer",
+              "nullness": "non-null",
+              "partitionCount": 2,
+              "partitionFallback": false,
+              "reasons": [],
+              "storageType": "int",
+              "unresolvedCall": false
+            }
+          },
+          "file": "Panel.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Panel",
+            "draw"
+          ]
+        }
+      },
+      "before": {
+        "response": {
+          "byteOffset": {
+            "end": 96,
+            "start": 81
+          },
+          "facts": {
+            "inferred_constraints": {
+              "basis": "unknown",
+              "complete": false,
+              "evidence": [
+                {
+                  "byteOffset": {
+                    "end": 51,
+                    "start": 50
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "input"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 86,
+                    "start": 81
+                  },
+                  "file": "Panel.java",
+                  "line": 4,
+                  "role": "guard"
+                }
+              ],
+              "kind": "integer",
+              "nullness": "non-null",
+              "partitionCount": 2,
+              "partitionFallback": false,
+              "reasons": [
+                "no demonstrated restriction beyond the integer type"
+              ],
+              "storageType": null,
+              "unresolvedCall": false
+            }
+          },
+          "file": "Panel.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Panel",
+            "draw"
+          ]
+        }
+      },
+      "id": "ce37b784091ac3cec5761cc44b9670bb7406667e808d841ba2174f5e82c41c6f",
+      "transition": "missed -> tight"
+    },
+    {
+      "after": {
+        "response": {
+          "byteOffset": {
+            "end": 95,
+            "start": 81
+          },
+          "facts": {
+            "inferred_constraints": {
+              "basis": "type-only",
+              "complete": false,
+              "evidence": [
+                {
+                  "byteOffset": {
+                    "end": 51,
+                    "start": 50
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "input"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 86,
+                    "start": 81
+                  },
+                  "file": "Panel.java",
+                  "line": 4,
+                  "role": "guard"
+                }
+              ],
+              "kind": "integer",
+              "nullness": "non-null",
+              "partitionCount": 2,
+              "partitionFallback": false,
+              "reasons": [
+                "no demonstrated restriction beyond the integer type"
+              ],
+              "storageType": "char",
+              "unresolvedCall": false
+            }
+          },
+          "file": "Panel.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Panel",
+            "draw"
+          ]
+        }
+      },
+      "before": {
+        "response": {
+          "byteOffset": {
+            "end": 95,
+            "start": 81
+          },
+          "facts": {
+            "inferred_constraints": {
+              "basis": "unknown",
+              "complete": false,
+              "evidence": [
+                {
+                  "byteOffset": {
+                    "end": 51,
+                    "start": 50
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "input"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 86,
+                    "start": 81
+                  },
+                  "file": "Panel.java",
+                  "line": 4,
+                  "role": "guard"
+                }
+              ],
+              "kind": "integer",
+              "nullness": "non-null",
+              "partitionCount": 2,
+              "partitionFallback": false,
+              "reasons": [
+                "no demonstrated restriction beyond the integer type"
+              ],
+              "storageType": null,
+              "unresolvedCall": false
+            }
+          },
+          "file": "Panel.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Panel",
+            "draw"
+          ]
+        }
+      },
+      "id": "e424d8301ce2b2fb22401a155faab4929b1948829302335644e0976adaf4bb8f",
+      "transition": "withheld -> withheld"
+    },
+    {
+      "after": {
+        "response": {
+          "byteOffset": {
+            "end": 95,
+            "start": 81
+          },
+          "facts": {
+            "inferred_constraints": {
+              "basis": "narrower",
+              "complete": true,
+              "evidence": [
+                {
+                  "byteOffset": {
+                    "end": 51,
+                    "start": 50
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "input"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 86,
+                    "start": 81
+                  },
+                  "file": "Panel.java",
+                  "line": 4,
+                  "role": "guard"
+                }
+              ],
+              "interval": {
+                "lower": -1,
+                "upper": 65535
+              },
+              "kind": "integer",
+              "nullness": "non-null",
+              "partitionCount": 2,
+              "partitionFallback": false,
+              "reasons": [],
+              "storageType": "int",
+              "unresolvedCall": false
+            }
+          },
+          "file": "Panel.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Panel",
+            "draw"
+          ]
+        }
+      },
+      "before": {
+        "response": {
+          "byteOffset": {
+            "end": 95,
+            "start": 81
+          },
+          "facts": {
+            "inferred_constraints": {
+              "basis": "unknown",
+              "complete": false,
+              "evidence": [
+                {
+                  "byteOffset": {
+                    "end": 51,
+                    "start": 50
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "input"
+                },
+                {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 86,
+                    "start": 81
+                  },
+                  "file": "Panel.java",
+                  "line": 4,
+                  "role": "guard"
+                }
+              ],
+              "kind": "integer",
+              "nullness": "non-null",
+              "partitionCount": 2,
+              "partitionFallback": false,
+              "reasons": [
+                "no demonstrated restriction beyond the integer type"
+              ],
+              "storageType": null,
+              "unresolvedCall": false
+            }
+          },
+          "file": "Panel.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Panel",
+            "draw"
+          ]
+        }
+      },
+      "id": "5abebce99a518c87c6645d1328aa939f8f830ec8694abe754073f9988f75b202",
+      "transition": "missed -> tight"
+    },
+    {
+      "after": {
+        "response": {
+          "byteOffset": {
+            "end": 74,
+            "start": 66
+          },
+          "facts": {
+            "inferred_constraints": {
+              "basis": "finite",
+              "complete": true,
+              "evidence": [
+                {
+                  "byteOffset": {
+                    "end": 51,
+                    "start": 50
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                }
+              ],
+              "interval": {
+                "lower": 0,
+                "upper": 7
+              },
+              "kind": "integer",
+              "nullness": "non-null",
+              "partitionCount": 1,
+              "partitionFallback": false,
+              "reasons": [],
+              "storageType": "int",
+              "unresolvedCall": false,
+              "values": [
+                0,
+                7
+              ]
+            }
+          },
+          "file": "Panel.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Panel",
+            "draw"
+          ]
+        }
+      },
+      "before": {
+        "response": {
+          "byteOffset": {
+            "end": 74,
+            "start": 66
+          },
+          "facts": {
+            "inferred_constraints": {
+              "basis": "finite",
+              "complete": true,
+              "evidence": [
+                {
+                  "byteOffset": {
+                    "end": 51,
+                    "start": 50
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                }
+              ],
+              "interval": {
+                "lower": 0,
+                "upper": 7
+              },
+              "kind": "integer",
+              "nullness": "non-null",
+              "partitionCount": 1,
+              "partitionFallback": false,
+              "reasons": [],
+              "storageType": "int",
+              "unresolvedCall": false,
+              "values": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          },
+          "file": "Panel.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Panel",
+            "draw"
+          ]
+        }
+      },
+      "id": "e8525c0b156da97658e0286ac71ca2bda24b68c1ec02f2bf3a73793a6b5ce23c",
+      "transition": "wider-set -> exact-set"
+    },
+    {
+      "after": {
+        "response": {
+          "byteOffset": {
+            "end": 102,
+            "start": 101
+          },
+          "facts": {
+            "inferred_constraints": {
+              "basis": "unknown",
+              "complete": false,
+              "evidence": [],
+              "kind": "unknown",
+              "nullness": "maybe",
+              "partitionCount": 1,
+              "partitionFallback": false,
+              "reasons": [
+                "unreachable or unmodeled expression"
+              ],
+              "storageType": "short",
+              "unresolvedCall": false
+            }
+          },
+          "file": "Panel.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Panel",
+            "draw"
+          ]
+        }
+      },
+      "before": {
+        "response": {
+          "byteOffset": {
+            "end": 102,
+            "start": 101
+          },
+          "facts": {
+            "inferred_constraints": {
+              "basis": "finite",
+              "complete": true,
+              "evidence": [
+                {
+                  "byteOffset": {
+                    "end": 52,
+                    "start": 51
+                  },
+                  "file": "Panel.java",
+                  "line": 3,
+                  "role": "parameter"
+                },
+                {
+                  "byteOffset": {
+                    "end": 71,
+                    "start": 63
+                  },
+                  "file": "Panel.java",
+                  "line": 4,
+                  "role": "guard"
+                },
+                {
+                  "byteOffset": {
+                    "end": 93,
+                    "start": 85
+                  },
+                  "file": "Panel.java",
+                  "line": 4,
+                  "role": "guard"
+                }
+              ],
+              "interval": {
+                "lower": 7,
+                "upper": 7
+              },
+              "kind": "integer",
+              "nullness": "non-null",
+              "partitionCount": 1,
+              "partitionFallback": false,
+              "reasons": [],
+              "storageType": "short",
+              "unresolvedCall": false,
+              "values": [
+                7
+              ]
+            }
+          },
+          "file": "Panel.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Panel",
+            "draw"
+          ]
+        }
+      },
+      "id": "1540aca7a8b8b2d83f7b514406c1451789711980c7a08b3e3fc7f9ccaacb87ea",
+      "transition": "unreachable-claim -> unreachable-withheld"
+    }
+  ],
+  "transitions": {
+    "exact-set -> exact-set": 14,
+    "json-withheld -> json-withheld": 2,
+    "missed -> missed": 3,
+    "missed -> tight": 2,
+    "no-enumeration -> no-enumeration": 1,
+    "tight -> tight": 18,
+    "unreachable-claim -> unreachable-withheld": 1,
+    "unreachable-withheld -> unreachable-withheld": 3,
+    "wider-set -> exact-set": 1,
+    "wire-tight -> wire-tight": 2,
+    "withheld -> withheld": 15
+  },
+  "unchanged": 25
+}

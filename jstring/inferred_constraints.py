@@ -6,14 +6,19 @@ justify a useful bound on a wider expression without closing its inputs.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from .conversions import _JAVA
 from .direct_calls import Unresolved, arguments, parameters
-from .domain import MAX_ALTERNATIVES, Limit, Step, alternatives, evidence, interval
+from .difference_bounds import GuardFrame, difference, refine
+from .domain import MAX_ALTERNATIVES, Datum, Limit, Step, alternatives, evidence, interval
 from .integer_calls import _argument
-from .integer_storage import _Interpreter, _apply, _operation
+from .integer_constants import integral
+from .integer_storage import _Interpreter, _apply, _operation, _refine, store
 from .model import children, text
+from .modular_forms import arithmetic, seed
 from .partition import PartitionCalls, PartitionFlow
-from .predicates import declared
+from .predicates import declared, truth
 from .symbols import _modifiers
 from .type_facts import _Inference, _Type
 
@@ -78,6 +83,82 @@ def _shift(op, a, b, s, bits):
     if (a+half)//mod != (b+half)//mod:
         return -half << s, (half-1) << s
     return ((a+half) % mod-half) << s, ((b+half) % mod-half) << s
+
+
+@dataclass(frozen=True, slots=True)
+class _Words(Datum):
+    """An intermediate word image. The public alternative limit stays eight."""
+    words: tuple = ()
+
+
+def _word_image(op, a, b, bits, budget, steps):
+    if op in _SHIFTS and a.exact:
+        # All possible counts repeat once per word. A subsequent mask
+        # can collapse a large, sparse set to just a few results.
+        left = a.values
+        right = b.values or range(b.lower,min(b.lower+bits,b.upper+1))
+    elif op in {"&","|","^"} and (isinstance(a,_Words) or isinstance(b,_Words)):
+        left, right = getattr(a,"words",a.values), getattr(b,"words",b.values)
+        if not left or not right or len(left)*len(right)>64:
+            return None
+    else:
+        return None
+    budget.spend(len(left)*len(right))
+    values = {_operation(op,x,y,bits) for x in left for y in right}
+    if len(values)<=MAX_ALTERNATIVES:
+        return alternatives("integer",values,steps)
+    return _Words(kind="integer",lower=min(values),upper=max(values),nullness="non-null",
+                  steps=steps,words=tuple(sorted(values)))
+
+
+def _shift_values(op, a, b, bits, budget):
+    """Return a small image even when the signed hull crosses zero."""
+    if a.lower < -(1 << (bits-1)) or a.upper >= 1 << (bits-1):
+        return None
+    distances = (b.values or range(b.lower, min(b.upper+1, b.lower+bits)))
+    values = set()
+    for raw in distances:
+        s = raw & (bits-1)
+        budget.spend()
+        if a.values or op == "<<":
+            period = 1 << (bits-s)
+            if not a.values and min(period, a.upper-a.lower+1) > MAX_ALTERNATIVES:
+                return None
+            inputs = a.values or range(a.lower, min(a.upper+1, a.lower+period))
+            budget.spend(len(inputs))
+            values.update(_operation(op,x,s,bits) for x in inputs)
+        else:
+            pieces = (((a.lower,-1),(0,a.upper)) if op == ">>>" and a.lower < 0 <= a.upper
+                      else ((a.lower,a.upper),))
+            for low, high in pieces:
+                lo, hi = _shift(op,low,high,s,bits)
+                if hi-lo >= MAX_ALTERNATIVES:
+                    return None
+                budget.spend(hi-lo+1)
+                values.update(range(lo,hi+1))
+        if len(values) > MAX_ALTERNATIVES:
+            return None
+    return values
+
+
+def _masked_values(op, mask, lo, hi, bits):
+    # A constant leaves only k bits free. Materialize at most the
+    # domain limit, including sparse images with a very large hull.
+    word = (1 << bits)-1
+    free = (mask if op == "&" else ~mask) & word
+    if 1 << free.bit_count() > MAX_ALTERNATIVES:
+        return None
+    half = 1 << (bits-1)
+    values = set()
+    sub = free
+    while True:
+        raw = sub if op == "&" else sub | mask
+        result = (raw+half) % (half*2)-half
+        if lo <= result <= hi:
+            values.add(result)
+        if not sub:
+            return values
+        sub = (sub-1) & free
 
 
 def _modulo(a, b, m):
@@ -200,15 +281,65 @@ class _StorageInference(_Inference):
             elif "long" in (a, b):
                 name = "long"
             elif "int" in (a, b):
-                # JLS 15.25: a representable int constant may narrow.
-                raise Unresolved("conditional may narrow")
+                # JLS 15.25 uses compile-time constants. A singleton
+                # reached along one execution cannot justify narrowing.
+                other, expr = (b, left) if a == "int" else (a, right)
+                known = integral(self, expr, depth+1)
+                if known is not None and known[0] != "int":
+                    raise Unresolved("inconsistent constant type")
+                typ = _JAVA[other]
+                name = other if known and typ.lower <= known[1] <= typ.upper else "int"
             else:
                 name = "short" if {a, b} == {"byte", "short"} else "int"
             return _Type(name, ((file, node, "conditional type"),))
         return super().expr(file, node, depth)
 
 
+class _NoConditionOutcome(Limit):
+    """A proven arithmetic exception on an evaluated part of a test."""
+
+
 class _Bounds(_Interpreter):
+    _blocked = False
+    _conditional = 0
+
+    def __init__(self, flow, block, frame):
+        if not flow.cycles and not isinstance(frame, GuardFrame):
+            frame = GuardFrame.wrap(frame)
+        if block == 0 and not flow.cycles:
+            seed(flow,frame)
+        super().__init__(flow, block, frame)
+
+    def transfer(self, ins):
+        try:
+            return super().transfer(ins)
+        except _NoConditionOutcome:
+            outgoing = self.flow.ir.succ[self.block]
+            if (ins.action.kind != "test" or self.flow.cycles or not outgoing
+                    or not all(tag in {"true","false"} for _,tag in outgoing)):
+                raise
+            self._blocked = True
+
+    def choice(self, node):
+        # An exception in only one arm cannot rule out the whole test.
+        self._conditional += 1
+        try:
+            return super().choice(node)
+        finally:
+            self._conditional -= 1
+
+    def logical(self, left, value, op, right):
+        optional = truth(value, self.lang) is None
+        self._conditional += optional
+        try:
+            return super().logical(left, value, op, right)
+        finally:
+            self._conditional -= optional
+
+    def assume(self, node, yes, frame, ir, **options):
+        return (not self._blocked and super().assume(node, yes, frame, ir, **options)
+                and refine(self.flow, frame, node, yes))
+
     def _width(self, node, depth=0):
         if node and node.type in {"method_invocation", "ternary_expression"} and depth <= 8:
             self.flow.budget.spend(16)
@@ -249,6 +380,19 @@ class _Bounds(_Interpreter):
         # Two plain reads of the same primitive slot have a diagonal
         # relation. Fields, arrays and calls may change between reads.
         left, right = _unwrap(left), _unwrap(right)
+        if (op in {"/","%"} and width in {32,64} and b.values == (0,)
+                and b.kind == a.kind == "integer" and not self._conditional and self.flow.capture):
+            raise _NoConditionOutcome("integral division or remainder by zero")
+        if (op in {"/","%"} and width in {32,64} and a.kind == b.kind == "integer"
+                and right.type == "identifier" and self.flow.ir.bindings.unchanged_parameter(right)):
+            # On the normal successor the divisor cannot be zero.
+            slot = self.flow.ir.bindings.declaration(right)
+            restricted = _refine(b,"!=",0,"java")
+            if (not b.values and b.lower is not None and b.upper is not None
+                    and b.lower < 0 < b.upper and b.upper-b.lower <= MAX_ALTERNATIVES):
+                restricted = alternatives("integer",(n for n in range(b.lower,b.upper+1) if n),b.steps)
+            if restricted is not None and restricted != b:
+                self.frame.env[slot] = restricted.via({Step(self.file,right,"normal divisor")})
         if (op in {"-", "*", "^", "/", "%", "&", "|"} and width in {32, 64}
                 and left.type == right.type == "identifier" and a.kind == b.kind == "integer"):
             names = self.flow.ir.bindings
@@ -270,9 +414,18 @@ class _Bounds(_Interpreter):
                 lo, hi = a.lower, a.upper
                 if lo is not None and hi is not None and max(lo*lo, hi*hi) < 1 << (width-1):
                     return interval(0 if lo <= 0 <= hi else min(lo*lo, hi*hi), max(lo*lo, hi*hi), steps)
+            if op == "-" and (bounds := difference(self.flow, self.frame, left, right)):
+                lo, hi = bounds
+                if (a.lower is not None and b.upper is not None and a.upper is not None
+                        and b.lower is not None and (lo > a.lower-b.upper or hi < a.upper-b.lower)
+                        and not (a.values and b.values)):
+                    value = interval(lo,hi,evidence(a.steps,b.steps))
+                    return store(value, "long" if width==64 else "int", wrap=True)
         return self.apply(op, a, b, width)
 
     def apply(self, op, a, b, bits):
+        if op in {"+","-","*"}:
+            return arithmetic(op,a,b,bits,_apply(op,a,b,bits),self.flow.budget)
         if (op not in _EXTRA or bits not in {32, 64} or a.kind != b.kind or a.kind != "integer"
                 or None in (a.lower, a.upper, b.lower, b.upper)):
             return _apply(op, a, b, bits)
@@ -286,8 +439,18 @@ class _Bounds(_Interpreter):
         if op not in _SHIFTS and not -(1 << (bits-1)) <= b.lower <= b.upper < 1 << (bits-1):
             # A narrower compound store can have a wider right operand.
             return _apply(op, a, b, bits)
-        lo, hi = _image(op, a.lower, a.upper, b.lower, b.upper, bits, self.flow.budget)
         steps = evidence(a.steps, b.steps)
+        if points := _word_image(op,a,b,bits,self.flow.budget,steps):
+            return points
+        if op in _SHIFTS:
+            if points := _shift_values(op,a,b,bits,self.flow.budget):
+                return alternatives("integer",points,steps)
+        lo, hi = _image(op, a.lower, a.upper, b.lower, b.upper, bits, self.flow.budget)
+        if op in {"&","|"} and hi-lo >= MAX_ALTERNATIVES:
+            for side in (a,b):
+                if side.exact and (points := _masked_values(op,side.lower,lo,hi,bits)):
+                    self.flow.budget.spend(len(points))
+                    return alternatives("integer",points,steps)
         if hi-lo < MAX_ALTERNATIVES:
             # Preserve impossible bits in the operand as exclusions when
             # materializing a small MAY set. E.g. x & 6 cannot be odd.

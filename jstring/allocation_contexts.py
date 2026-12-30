@@ -290,6 +290,25 @@ class _AllocationQuery(_Query):
             cursor = parent
         return None
 
+    def _view(self, file, unit, node, bindings, call):
+        # Across selections, only share the analysis of a single predecessor
+        # closure for the same inputs and stop point. All budgets and evidence
+        # are still evaluated in the enclosing query, including on hits.
+        ir = unit.ir
+        if (ir.reasons or unit.node.descendant_count > 128 or len(ir.code) > 8
+                or len(bindings) > 8 or node == unit.node):
+            return super()._view(file, unit, node, bindings, call)
+        stop = node if call else tuple(ir.selected(node))
+        cache = self.limits._views
+        key = file, ir, stop, tuple(bindings.items())
+        if key in cache:
+            return cache[key]
+        view = super()._view(file, unit, node, bindings, call)
+        if (len(cache) < 32 and view.ir is ir and not view.opaque and
+                not any(calls for _, calls in view.costs.values())):
+            cache[key] = view
+        return view
+
     def at(self, file, unit, node, bindings, *, call=False):
         view = super().at(file, unit, node, bindings, call=call)
         if view is not None:
@@ -340,6 +359,7 @@ class _AllocationQuery(_Query):
 
 class AllocationContexts(Contexts):
     def __init__(self, evaluator, unit_for, *, closed=False, **options):
+        self._views = {}
         resolver = AllocationCalls(evaluator, unit_for=unit_for, closed=closed)
         flow = _Flow(evaluator, resolver, unit_for)
         super().__init__(flow, Callers(evaluator, resolver, unit_for), **options)
