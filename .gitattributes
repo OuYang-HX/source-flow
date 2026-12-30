@@ -109,3 +109,5 @@ evaluation/quality/local_predicate_cases.py whitespace=-blank-at-eof
 evaluation/quality/local_predicates.md whitespace=-blank-at-eof
 evaluation/quality/local_predicates.py whitespace=-blank-at-eof
 tests/test_local_predicates.py whitespace=-blank-at-eof
+# Keep the registered visit generator byte-for-byte identical.
+evaluation/quality/visit_cases.py text eol=lf whitespace=-blank-at-eof
