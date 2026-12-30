@@ -1,4 +1,4 @@
-"""Exact Number bit operations and local writes in a straight-line source prefix.
+"""Number bit operations in a straight-line prefix or an isolated literal expression.
 
 Track a separate optional mathematical integer through the same dependencies.
 The source fact never infers an intention to preserve that integer.
@@ -14,6 +14,7 @@ import re
 from tree_sitter import Node
 
 from .arguments import _at
+from .decision_errors import Exhausted, InvalidSource, Unsupported, is_strict
 from .direct_calls import Unresolved, _require, parameters
 from .model import children
 from .predicates import parts
@@ -26,9 +27,11 @@ class NumberBitsContract:
     file: str
     node: Node
     required: str = "mathematical-integer"
+    scope: str | None = None
 
 
 _SAFE = (1 << 53) - 1
+_VISITS = 384
 _MASK = (1 << 32) - 1
 _SIGN = 1 << 31
 _SHIFTS = {"<<", ">>", ">>>"}
@@ -56,9 +59,18 @@ class _Value:
     domain: str = "safe-integer"
 
 
+class _Budget(Unresolved):
+    """Preserve legacy diagnostics while distinguishing a resource limit."""
+
+
+def _budget(condition, reason):
+    if not condition:
+        raise _Budget(reason)
+
+
 def _literal(node, lang):
     """A finite safe integer or a small exactly representable dyadic literal."""
-    _require(node.end_byte - node.start_byte <= 80, "numeric literal limit exceeded")
+    _budget(node.end_byte - node.start_byte <= 80, "numeric literal limit exceeded")
     raw = node.text.decode("ascii")
     _require(not raw.endswith("n"), "BigInt outside the Number model")
     if raw[:2].lower() in {"0x", "0o", "0b"} or not any(c in raw for c in ".eE"):
@@ -168,7 +180,7 @@ class _Prefix:
         self.ark = unit.lang == "arkts"
         self.records, self.values = [], {}
         self.mutable, self.env = set(), {}
-        self.remaining = 384
+        self.remaining = _VISITS
         fn = unit.node
         _require(not fn.has_error and fn.descendant_count <= 2048 and not unit.bindings.issues,
                  "incomplete or excessive local bindings")
@@ -188,7 +200,7 @@ class _Prefix:
                 _require(_hint(result), "expected explicit number result")
 
     def note(self, role, site, operation=None):
-        _require(len(self.records) < 384, "Number evidence budget exceeded")
+        _budget(len(self.records) < _VISITS, "Number evidence budget exceeded")
         tag = 1 << len(self.records)
         self.records.append((dict(role=role, **_at(self.file, site)), operation))
         return tag
@@ -237,8 +249,8 @@ class _Prefix:
 
     def read(self, node, depth=0, *, writes=False):
         self.remaining -= 1
-        _require(node and self.remaining >= 0 and depth <= 24 and node.child_count <= 24,
-                 "Number expression or depth limit exceeded")
+        _budget(node and self.remaining >= 0 and depth <= 24 and node.child_count <= 24,
+                "Number expression or depth limit exceeded")
         kind = node.type
         stored = None
         if kind == "number":
@@ -370,19 +382,51 @@ class _Cache:
         values, records, reason, _ = self.entries[key]
         _require(node in values, reason)
         x, stored = values[node]
-        _require(type(x.actual) is int and x.trace.bit_count() <= 96, "expected a bounded integer result and trace")
-        evidence, steps = [], []
-        trace = x.trace
-        while trace:
-            tag = trace & -trace
-            site, step = records[tag.bit_length() - 1]
-            evidence.append(site)
-            if step:
-                steps.append(step)
-            trace ^= tag
-        _require(steps, "expected a contributing Number bit operation")
-        _require(len(steps) <= 16, "bit operation evidence limit exceeded")
-        return x, stored, deepcopy(evidence), deepcopy(steps)
+        return _result(x, stored, records)
+
+
+class _Expression(_Prefix):
+    """Use only the numeric reader. Never enter a prefix or resolve bindings."""
+
+    def __init__(self, file, unit):
+        _require(unit.lang != "arkts", "expression scope requires ECMAScript Number semantics")
+        self.file, self.unit = file, unit
+        self.ark = False
+        self.records, self.pending = [], {}
+        self.remaining = _VISITS
+
+    def load(self, node):
+        raise Unresolved("names outside literal Number expression")
+
+    def check(self, actual):
+        _require(type(actual) is int, "expected integer operands")
+        super().check(actual)
+
+    def select(self, node):
+        _budget(node.descendant_count <= 2048, "excessive Number expression")
+        return _result(self.read(node, writes=False), None, self.records)
+
+
+def _result(x, stored, records):
+    if type(x.actual) is not int or x.trace.bit_count() > 96:
+        error = _Budget if type(x.actual) is int else Unresolved
+        raise error("expected a bounded integer result and trace")
+    evidence, steps = [], []
+    trace = x.trace
+    while trace:
+        tag = trace & -trace
+        site, step = records[tag.bit_length() - 1]
+        evidence.append(site)
+        if step:
+            steps.append(step)
+        trace ^= tag
+    _require(steps, "expected a contributing Number bit operation")
+    _budget(len(steps) <= 16, "bit operation evidence limit exceeded")
+    return x, stored, deepcopy(evidence), deepcopy(steps)
+
+
+def _strict_expression(contract):
+    return type(contract) is NumberBitsContract and contract.scope == "expression" and is_strict()
 
 
 def describe(flow, file, node, unit, *, contract=None):
@@ -393,16 +437,26 @@ def describe(flow, file, node, unit, *, contract=None):
         root = ev.root_of(file)
         _require(lang in _LANGS and unit and lang == unit.lang and isinstance(node, Node),
                  "expected a Number expression in a supported language")
-        _require(root and not root.has_error and root.descendant_count <= 8192 and root.end_byte <= 262144,
-                 "invalid or excessive Number source")
+        if not root or root.has_error:
+            if _strict_expression(contract):
+                raise InvalidSource("invalid Number source")
+            raise Unresolved("invalid or excessive Number source")
+        _budget(root.descendant_count <= 8192 and root.end_byte <= 262144,
+                "invalid or excessive Number source")
         _require(ev.exact_node(file, *node.byte_range) == node and enclosing(node) == unit.node,
                  "Number expression outside this snapshot")
         _require(contract is None or type(contract) is NumberBitsContract and contract.file == file
                  and contract.node == node and contract.required == _MODEL, "unexpected Number contract")
-        if not hasattr(flow, "_number_bits_cache"):
-            flow._number_bits_cache = _Cache()
-        x, stored, evidence, operations = flow._number_bits_cache.select(file, node, unit)
-        assumptions = ["valid program and normal entry into the straight-line prefix"]
+        if contract is not None and contract.scope is not None:
+            _require(type(contract.scope) is str and contract.scope == "expression", "unexpected Number scope")
+            x, stored, evidence, operations = _Expression(file, unit).select(node)
+            assumptions = ["valid program, conditional on evaluation of the selected expression",
+                           "no assumption of entry into the enclosing code or reachability"]
+        else:
+            if not hasattr(flow, "_number_bits_cache"):
+                flow._number_bits_cache = _Cache()
+            x, stored, evidence, operations = flow._number_bits_cache.select(file, node, unit)
+            assumptions = ["valid program and normal entry into the straight-line prefix"]
         if lang == "arkts":
             assumptions.append("explicit ArkTS number with common signed 32-bit bit operations")
         else:
@@ -416,9 +470,16 @@ def describe(flow, file, node, unit, *, contract=None):
                     value=x.actual, storedValue=stored, mathValue=None if x.model is None else str(x.model),
                     domain=dict(type="number", kind=x.domain, lower=lo, upper=hi),
                     evidence=evidence, operations=operations, comparison=comparison)
-    except Unresolved as exc:
+    except (Unresolved, _UnsupportedLiteral) as exc:
+        if _strict_expression(contract):
+            error = Exhausted if isinstance(exc, _Budget) else Unsupported
+            raise error(str(exc)) from exc
         reason = str(exc)
-    except (ValueError, ArithmeticError, RecursionError):
+    except (ValueError, ArithmeticError, RecursionError) as exc:
+        if _strict_expression(contract):
+            if isinstance(exc, RecursionError):
+                raise Exhausted("nesting limit exceeded") from exc
+            raise
         reason = "unsupported Number expression or scope"
     return dict(**base, complete=False, reasons=[reason], assumptions=[], value=None, storedValue=None,
                 mathValue=None, domain=None, operations=[], evidence=[], comparison=None)

@@ -382,10 +382,15 @@ def _bind(ev, file, node, fact, obj):
         return describe, GoUpdateContract(file, node, _input_bounds(ev, file, obj["inputs"]))
     if fact == "number_bits":
         from .number_bits import NumberBitsContract, describe
-        _shape(obj, "required")
+        if "scope" in obj:
+            _shape(obj, "required", "scope")
+            _require(type(obj["scope"]) is str and obj["scope"] == "expression",
+                     "expected expression scope")
+        else:
+            _shape(obj, "required")
         _require(type(obj["required"]) is str and obj["required"] == "mathematical-integer",
                  "expected a mathematical-integer requirement")
-        return describe, NumberBitsContract(file, node, obj["required"])
+        return describe, NumberBitsContract(file, node, obj["required"], obj.get("scope"))
     if fact == "byte_order":
         from .byte_order import ByteOrderContract, describe
         numbers = "numberInputs" in obj
