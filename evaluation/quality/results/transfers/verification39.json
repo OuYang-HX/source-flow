@@ -1,0 +1,216 @@
+{
+  "costTree": "79ef256fc3ca71896f05fef6eefab45163813d18",
+  "engineTree": "5372c67a114646b2df5ab6b4581a1c23c90f0a85",
+  "experiments": {
+    "evaluation/quality/formal_locator.md": "468fd7884af806a1f254e4ef109001cf37c28dd31d7035c7e10a421c8e9e63e9",
+    "evaluation/quality/formal_locator.py": "b4be281f0974cde17babff8261be9f729a99b6efac1801d37f7d7e0afdce3f8b",
+    "evaluation/quality/results/transfer_cases/registration.json": "139473636d1f3d658040f4dc4bba105d4f04b1b17e44f361cd3648497dcb6405",
+    "evaluation/quality/results/transfers/anchors.json": "46168672f50bd4feb5c83d16269a93a34a34f8e284fa699ddb5fd606ac0e7542",
+    "evaluation/quality/results/transfers/census.json": "ff0be4b908ab083ea54a5700e59af27db917219f50ed73009481b4b2b2e04b1a",
+    "evaluation/quality/results/transfers/coverage.json": "3b4969164baacf9d8c20b9af5309ec1d835293e9500ee614cb85fdf93a4f3154",
+    "evaluation/quality/results/transfers/facts.csv": "445d88aecf836dea1665e8a8e1c4b605e82dd519aea4257429275497c9a18efe",
+    "evaluation/quality/results/transfers/linux-a.jsonl": "e6d20c2f60a34cd9ce21dcaa55a9ae34a22e99b37cefcd657b9b0d801c42709c",
+    "evaluation/quality/results/transfers/linux-b.jsonl": "c7b409c0bee26baa6b9ea03755f48fb351d954744770ef31df016b9b93b0fe96",
+    "evaluation/quality/results/transfers/observations.json": "f67d6c06d21339d5eed7d715ba00c083f4f9d72d82f5d7028dc015c3373513c6",
+    "evaluation/quality/results/transfers/overview.csv": "c4a4cfc8de890fd32776c9ee5800410b795c8ca1249c5d1f87c79f94004a94b6",
+    "evaluation/quality/results/transfers/pr39-a.json": "24ba28359d1878c44a514aef7355b04826c06d82eb8247cffc0175b2aeee4e60",
+    "evaluation/quality/results/transfers/pr39-b.json": "7b91912a779727583db50c2ac2f845399592b721518645340136644506912eb0",
+    "evaluation/quality/results/transfers/pr39-c.json": "8219e205d36366daa516647dc0bd4c94735271fbfc91d38aafd579f0654fdf86",
+    "evaluation/quality/results/transfers/pr39-d.json": "513b5a1cea7ab72f0b5580dcac058bc3c85ad0ddbf254b749f5acbe86bd928e6",
+    "evaluation/quality/results/transfers/pr39-e.json": "3b309a80e1d2baa3adcccb15f0fb14f3bae83d151fa70f73b5a2bb26cc28968a",
+    "evaluation/quality/results/transfers/pr39-f.json": "c7d37bcf00f4b9b46d33d2f6ba7d94f27afafc2241a67df76b2ff91bb19b8b9f",
+    "evaluation/quality/results/transfers/pr39-g.json": "ffb21882408ac422a1c2872f0936c02dc5c14c6f810a5c678479ea4218d89fb9",
+    "evaluation/quality/results/transfers/pr39-h.json": "c83ec7b88f9012c3a5291a66c2d4b7b492ede1c6ec8bae0b223e92e5bf4287b9",
+    "evaluation/quality/results/transfers/previous.json": "508d0fabdb54ea5ee672f1b37c8db9c0b73616f6b3ffe8ed79001f495a784bf6",
+    "evaluation/quality/results/transfers/prior39.json": "e2efe479edd0149b5754f4eec4ebaaa559d6183dbce10fc17c20bf825a87ec9a",
+    "evaluation/quality/results/transfers/raw.json": "35a3e0abd380529a343df68317cce880fea5a183d764a1a6aed1bdf5e281650c",
+    "evaluation/quality/results/transfers/replay.json": "00da40af6077f575c76d9e2aa03d7e6a31f2152bd994a3aaad58ae2da353809d",
+    "evaluation/quality/results/transfers/score.json": "c105a87a93b877641359468c6dbf13e4a0189e8f462ccbf5ebb09524d6cf43c8",
+    "evaluation/quality/results/transfers/summary.json": "b0805a249eafe0f39e767b1d28131ec5e101297770b1359e4259fa34895d2f29",
+    "evaluation/quality/results/transfers/timings.json": "4348912264a1bd7b055630f51be2422abefaeff791813034b3c777d046b535b6",
+    "evaluation/quality/results/transfers/windows.jsonl": "c1eb795219b611092b4b5a465843f0901360322d451300201b338dd617765e52",
+    "evaluation/quality/transfer_cases.md": "f598b7c030bf20b2157a35484557761abb2a32ceb54b5b16c5c3e5c6480fa1b1",
+    "evaluation/quality/transfer_cases.py": "4eb202a8b0357cf21a1f1965f430aecb9cd2ed928d0b6696d86064da56e52a76",
+    "evaluation/quality/transfer_cost.md": "c9f809efdc968d04c5f522a26afdfa90e0a55ec9020fc30700fc9f07ed8f2ca0",
+    "evaluation/quality/transfer_cost.py": "a442b2f718c194820800a444549be5cf6d5e9247587bfab8f40073f1b5d58f57",
+    "evaluation/quality/transfer_plan.md": "cd896c2e84fa4fbc262e47c4907577bdbc74734888b0a562b6bdcdd8464a0056",
+    "evaluation/quality/transfer_study.py": "e8bd9ebd2d1e1190c2be1f18a1131b3ddaa2a7a627416a1c15371393a3965d16",
+    "tests/test_formal_locator.py": "904db0c19e14bc6beac3d082a16f4748d6920c22e598013e18819f322bbbe2c1",
+    "tests/test_transfer_cases.py": "a982be37cb8db12337bcfe6282a939a9f88fb75937f0fa39ff69b06409faaf45",
+    "tests/test_transfer_cost.py": "dc121f2fc547b479ada73161d9217287ab1c5bd3797abf2263450eea57de46ea"
+  },
+  "freezeTree": "5cb21b10e9242dbcabd51d035232d57a73fb2978",
+  "locatorTree": "030d718f6de465fd488c5fea315952cf0ee2886c",
+  "matchingHashes": {
+    "anchors-transferloc39": "46168672f50bd4feb5c83d16269a93a34a34f8e284fa699ddb5fd606ac0e7542",
+    "hash33-transferengine": "b57ab85b043dbb702e0e1bac246ed9e2c6ed7fa9298788e0913d4af24ca69a7e",
+    "hash37-transferengine": "d79b8d12a43994bb14830bc78d9d0a359f1f14f7ff3cec7697f5b0d50d2a5595",
+    "hash39-transferstudy39": "b9af6bffacd513d9f2860462da42e1a26afe71841ce2f959d1b4bb4affb3279d",
+    "prior39-transferengine": "e2efe479edd0149b5754f4eec4ebaaa559d6183dbce10fc17c20bf825a87ec9a",
+    "sql-transfer-transferengine": "818622cb08ee6b3d926d74212ef56a0d2ab27d42ab12246ffeb7874362297446",
+    "transfer-first-transfertrial39": "74328ffc9fcf85e148215e780b659522a1a30419d4db148c41a0b3b72862315b",
+    "updates-transferengine": "cb05636238c1d8e68839a03ed607dd18d9d9596c8c815091f722714717fb016b"
+  },
+  "pr": {
+    "pr": {
+      "first": {
+        "base": {
+          "medianMs": 20.59,
+          "p95Ms": 25.279,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 20.591,
+          "p95Ms": 24.837,
+          "samples": 192
+        }
+      }
+    },
+    "reachability": {
+      "first": {
+        "base": {
+          "medianMs": 125.283,
+          "p95Ms": 141.819,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 124.802,
+          "p95Ms": 143.376,
+          "samples": 192
+        }
+      },
+      "repeat": {
+        "base": {
+          "medianMs": 2.564,
+          "p95Ms": 3.032,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 2.569,
+          "p95Ms": 3.123,
+          "samples": 192
+        }
+      }
+    },
+    "state,constraints": {
+      "first": {
+        "base": {
+          "medianMs": 138.258,
+          "p95Ms": 157.582,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 138.315,
+          "p95Ms": 158.47,
+          "samples": 192
+        }
+      },
+      "repeat": {
+        "base": {
+          "medianMs": 6.436,
+          "p95Ms": 9.477,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 6.444,
+          "p95Ms": 9.489,
+          "samples": 192
+        }
+      }
+    }
+  },
+  "protected": {
+    "census.json": "0361b7c2f18aaaa36ea410ba3f8e122eedde49eaf19a3dfcf72bf59ad83cb406",
+    "coverage.json": "bd514fd7d095e71bdb31157db179d3d7c52e718f8d8b462cb0cdfa6176c86cc8",
+    "facts.csv": "2a481d3e0e2b4e230f30f7e96e2f857a77777e3b5b89b1445f1cc5e8aa8dca8e",
+    "observations.json": "ad2db9779e145bb77c45d2bc942973abdb4c5c204a9212538f97b72eab57ae80",
+    "overview.csv": "12d59fb6fd796eff00e56624dd2363222d70c3350d027df2b10be4ef9c168c80",
+    "summary.json": "55f26a51ba29e58331498a0b369f4d232899e71606cae87e016b352af0a3df08"
+  },
+  "stage": {
+    "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+    "astGrep": "ast-grep 0.51.4",
+    "currentEngineSha256": "423fb4c676c00763edc7547c21640b48288f0e002015fbc5243277ff7a4d6932",
+    "example": "pass",
+    "julietCCSha256": "ada9d7e1c323d283446df3f55bdee0d00bda1fed786785fe98764d58688f38eb",
+    "manifests": {
+      "evaluation/manifest.json": {
+        "constant": 23,
+        "exact": 37,
+        "exact_rate": 1.0,
+        "finite": 5,
+        "kind_matches": 37,
+        "missing": 0,
+        "total": 37,
+        "unexpected": 0,
+        "unknown": 9,
+        "unknown_rate": 0.24324324324324326,
+        "wrong_constant": 0
+      },
+      "evaluation/paired/manifest.json": {
+        "constant": 0,
+        "exact": 25,
+        "exact_rate": 1.0,
+        "finite": 25,
+        "kind_matches": 25,
+        "missing": 0,
+        "total": 25,
+        "unexpected": 0,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "wrong_constant": 0
+      }
+    },
+    "platforms": [
+      {
+        "arch": "x86_64",
+        "git": "git version 2.54.0",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.18"
+      },
+      {
+        "arch": "x86_64",
+        "git": "git version 2.47.3",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      },
+      {
+        "arch": "AMD64",
+        "git": "git version 2.56.1.windows.2",
+        "os": "Windows",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      }
+    ],
+    "skipped": 0,
+    "sortedSourceSha256": "ddc3679cda3b248396d1c3ba895da0d2b30f6cd146c7288bc6832e7fa124a192",
+    "success": true,
+    "taxonomySha256": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+    "testsRun": 2848,
+    "trace": {
+      "captures": 590494,
+      "engineSha256": "e7ffb1e1fc939ba5c91661d858df21f3d8acfe4255449dbf439983c558a18756",
+      "files": 46177,
+      "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+      "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21"
+    },
+    "trackedFiles": 2521,
+    "tree": "c21aafb47692b8d154b2c83061147a8314306159",
+    "verificationTests": [
+      "unittest discover -s tests"
+    ]
+  },
+  "studyTree": "c33d53b690fe092907f3498263d56422d2c9ec6e",
+  "trialTree": "ed1a5476e3a0d26bf1a29d4ebf19a375e75a18f5"
+}

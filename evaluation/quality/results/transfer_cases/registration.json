@@ -1,0 +1,8712 @@
+[
+  {
+    "id": "Java/brush",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void lesson(int sheet, int paint) {\n    dab(paint);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 5,
+      "byteOffset": {
+        "start": 97,
+        "end": 102
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 6,
+            "byteOffset": {
+              "start": 110,
+              "end": 120
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 5,
+          "byteOffset": {
+            "start": 97,
+            "end": 102
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Java/paper",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void lesson(int sheet, int paint) {\n    dab(sheet);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 5,
+      "byteOffset": {
+        "start": 97,
+        "end": 102
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 6,
+            "byteOffset": {
+              "start": 110,
+              "end": 120
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 5,
+          "byteOffset": {
+            "start": 86,
+            "end": 91
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Java/chalk",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void lesson(int sheet, int paint) {\n    dab(17);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 5,
+      "byteOffset": {
+        "start": 97,
+        "end": 102
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 6,
+            "byteOffset": {
+              "start": 110,
+              "end": 117
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 6,
+          "byteOffset": {
+            "start": 114,
+            "end": 116
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Java/wash",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void lesson(int paint, int sheet) {\n    int cup = (paint);\n    int well = cup;\n    dab((well));\n}\n}\n",
+    "file": "Palette.java",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 5,
+      "byteOffset": {
+        "start": 86,
+        "end": 91
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 8,
+            "byteOffset": {
+              "start": 153,
+              "end": 164
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 5,
+          "byteOffset": {
+            "start": 86,
+            "end": 91
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Java/tray",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void pour(int left, int right) {\n    dab(right);\n}\nstatic void lesson(int paint, int sheet) {\n    pour(sheet, paint);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 8,
+      "byteOffset": {
+        "start": 144,
+        "end": 149
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 6,
+            "byteOffset": {
+              "start": 107,
+              "end": 117
+            }
+          },
+          {
+            "file": "Palette.java",
+            "line": 9,
+            "byteOffset": {
+              "start": 168,
+              "end": 186
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 8,
+          "byteOffset": {
+            "start": 144,
+            "end": 149
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Java/frame",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void rim(int ink, int border) {\n    int cup = ink;\n    dab(cup);\n}\nstatic void lesson(int sheet, int paint) {\n    rim(sheet, paint);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 9,
+      "byteOffset": {
+        "start": 171,
+        "end": 176
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 7,
+            "byteOffset": {
+              "start": 125,
+              "end": 133
+            }
+          },
+          {
+            "file": "Palette.java",
+            "line": 10,
+            "byteOffset": {
+              "start": 184,
+              "end": 201
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 9,
+          "byteOffset": {
+            "start": 160,
+            "end": 165
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Java/mural",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void coat(int edge, int shade) {\n    dab(shade);\n}\nstatic void mix(int tone, int base) {\n    int jar = tone;\n    coat(base, jar);\n}\nstatic void lesson(int sheet, int paint) {\n    mix(paint, sheet);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 12,
+      "byteOffset": {
+        "start": 236,
+        "end": 241
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 6,
+            "byteOffset": {
+              "start": 107,
+              "end": 117
+            }
+          },
+          {
+            "file": "Palette.java",
+            "line": 10,
+            "byteOffset": {
+              "start": 183,
+              "end": 198
+            }
+          },
+          {
+            "file": "Palette.java",
+            "line": 13,
+            "byteOffset": {
+              "start": 249,
+              "end": 266
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 12,
+          "byteOffset": {
+            "start": 236,
+            "end": 241
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Java/stamp",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void press(int hue) {\n    dab(23);\n}\nstatic void lesson(int sheet, int paint) {\n    press(paint);\n    press(sheet);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 8,
+      "byteOffset": {
+        "start": 141,
+        "end": 146
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 6,
+            "byteOffset": {
+              "start": 96,
+              "end": 103
+            }
+          },
+          {
+            "file": "Palette.java",
+            "line": 9,
+            "byteOffset": {
+              "start": 154,
+              "end": 166
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 6,
+          "byteOffset": {
+            "start": 100,
+            "end": 102
+          }
+        },
+        "relation": "literal"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 6,
+            "byteOffset": {
+              "start": 96,
+              "end": 103
+            }
+          },
+          {
+            "file": "Palette.java",
+            "line": 10,
+            "byteOffset": {
+              "start": 172,
+              "end": 184
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 6,
+          "byteOffset": {
+            "start": 100,
+            "end": 102
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Java/sky",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void lesson(int sheet, int paint) {\n    int pot = paint;\n    dab(pot);\n    dab(paint);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 5,
+      "byteOffset": {
+        "start": 97,
+        "end": 102
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 7,
+            "byteOffset": {
+              "start": 131,
+              "end": 139
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 5,
+          "byteOffset": {
+            "start": 97,
+            "end": 102
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 8,
+            "byteOffset": {
+              "start": 145,
+              "end": 155
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 5,
+          "byteOffset": {
+            "start": 97,
+            "end": 102
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Java/wall",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void lesson(int paint, int sheet) {\n    dab(sheet);\n    dab(31);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 5,
+      "byteOffset": {
+        "start": 86,
+        "end": 91
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 6,
+            "byteOffset": {
+              "start": 110,
+              "end": 120
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 5,
+          "byteOffset": {
+            "start": 97,
+            "end": 102
+          }
+        },
+        "relation": "other"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 7,
+            "byteOffset": {
+              "start": 126,
+              "end": 133
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 7,
+          "byteOffset": {
+            "start": 130,
+            "end": 132
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Java/leaf",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void draw(int tone) {\n    dab(tone);\n}\nstatic void lesson(int paint, int sheet) {\n    draw(paint);\n    draw(sheet);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 8,
+      "byteOffset": {
+        "start": 132,
+        "end": 137
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 6,
+            "byteOffset": {
+              "start": 96,
+              "end": 105
+            }
+          },
+          {
+            "file": "Palette.java",
+            "line": 9,
+            "byteOffset": {
+              "start": 156,
+              "end": 167
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 8,
+          "byteOffset": {
+            "start": 132,
+            "end": 137
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 6,
+            "byteOffset": {
+              "start": 96,
+              "end": 105
+            }
+          },
+          {
+            "file": "Palette.java",
+            "line": 10,
+            "byteOffset": {
+              "start": 173,
+              "end": 184
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 8,
+          "byteOffset": {
+            "start": 143,
+            "end": 148
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Java/flower",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void petal(int hue, int seed) {\n    dab(hue);\n    dab(seed);\n}\nstatic void lesson(int paint, int sheet) {\n    petal(paint, 7);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 9,
+      "byteOffset": {
+        "start": 156,
+        "end": 161
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 6,
+            "byteOffset": {
+              "start": 106,
+              "end": 114
+            }
+          },
+          {
+            "file": "Palette.java",
+            "line": 10,
+            "byteOffset": {
+              "start": 180,
+              "end": 195
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 9,
+          "byteOffset": {
+            "start": 156,
+            "end": 161
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 7,
+            "byteOffset": {
+              "start": 120,
+              "end": 129
+            }
+          },
+          {
+            "file": "Palette.java",
+            "line": 10,
+            "byteOffset": {
+              "start": 180,
+              "end": 195
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 10,
+          "byteOffset": {
+            "start": 193,
+            "end": 194
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Java/blend",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void lesson(int sheet, int paint) {\n    dab(paint + sheet);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 5,
+      "byteOffset": {
+        "start": 97,
+        "end": 102
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "Java/glaze",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void lesson(int sheet, int paint) {\n    dab(paint);\n    dab(sheet + 2);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 5,
+      "byteOffset": {
+        "start": 97,
+        "end": 102
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "Java/spiral",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void curl(int hue) {\n    dab(hue);\n    if (hue > 0) { curl(hue); }\n}\nstatic void lesson(int paint, int sheet) {\n    curl(paint);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 9,
+      "byteOffset": {
+        "start": 162,
+        "end": 167
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "Java/repaint",
+    "language": "Java",
+    "source": "// 课堂绘画\nclass Palette {\nstatic void dab(int color) {\n}\nstatic void lesson(int sheet, int paint) {\n    int cup = paint;\n    cup = sheet;\n    dab(cup);\n}\n}\n",
+    "file": "Palette.java",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.java",
+      "line": 3,
+      "byteOffset": {
+        "start": 52,
+        "end": 57
+      }
+    },
+    "entry": {
+      "file": "Palette.java",
+      "line": 5,
+      "byteOffset": {
+        "start": 97,
+        "end": 102
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.java",
+            "line": 8,
+            "byteOffset": {
+              "start": 148,
+              "end": 156
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.java",
+          "line": 5,
+          "byteOffset": {
+            "start": 86,
+            "end": 91
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "JS/brush",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction lesson(sheet, paint) {\n    dab(paint);\n}\n",
+    "file": "Palette.js",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 4,
+      "byteOffset": {
+        "start": 63,
+        "end": 68
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 5,
+            "byteOffset": {
+              "start": 76,
+              "end": 86
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 4,
+          "byteOffset": {
+            "start": 63,
+            "end": 68
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "JS/paper",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction lesson(sheet, paint) {\n    dab(sheet);\n}\n",
+    "file": "Palette.js",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 4,
+      "byteOffset": {
+        "start": 63,
+        "end": 68
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 5,
+            "byteOffset": {
+              "start": 76,
+              "end": 86
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 4,
+          "byteOffset": {
+            "start": 56,
+            "end": 61
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "JS/chalk",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction lesson(sheet, paint) {\n    dab(17);\n}\n",
+    "file": "Palette.js",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 4,
+      "byteOffset": {
+        "start": 63,
+        "end": 68
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 5,
+            "byteOffset": {
+              "start": 76,
+              "end": 83
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 5,
+          "byteOffset": {
+            "start": 80,
+            "end": 82
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "JS/wash",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction lesson(paint, sheet) {\n    let cup = (paint);\n    let well = cup;\n    dab((well));\n}\n",
+    "file": "Palette.js",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 4,
+      "byteOffset": {
+        "start": 56,
+        "end": 61
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 7,
+            "byteOffset": {
+              "start": 119,
+              "end": 130
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 4,
+          "byteOffset": {
+            "start": 56,
+            "end": 61
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "JS/tray",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction pour(left, right) {\n    dab(right);\n}\nfunction lesson(paint, sheet) {\n    pour(sheet, paint);\n}\n",
+    "file": "Palette.js",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 7,
+      "byteOffset": {
+        "start": 103,
+        "end": 108
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 5,
+            "byteOffset": {
+              "start": 73,
+              "end": 83
+            }
+          },
+          {
+            "file": "Palette.js",
+            "line": 8,
+            "byteOffset": {
+              "start": 123,
+              "end": 141
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 7,
+          "byteOffset": {
+            "start": 103,
+            "end": 108
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "JS/frame",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction rim(ink, border) {\n    let cup = ink;\n    dab(cup);\n}\nfunction lesson(sheet, paint) {\n    rim(sheet, paint);\n}\n",
+    "file": "Palette.js",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 8,
+      "byteOffset": {
+        "start": 126,
+        "end": 131
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 6,
+            "byteOffset": {
+              "start": 91,
+              "end": 99
+            }
+          },
+          {
+            "file": "Palette.js",
+            "line": 9,
+            "byteOffset": {
+              "start": 139,
+              "end": 156
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 8,
+          "byteOffset": {
+            "start": 119,
+            "end": 124
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "JS/mural",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction coat(edge, shade) {\n    dab(shade);\n}\nfunction mix(tone, base) {\n    let jar = tone;\n    coat(base, jar);\n}\nfunction lesson(sheet, paint) {\n    mix(paint, sheet);\n}\n",
+    "file": "Palette.js",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 11,
+      "byteOffset": {
+        "start": 180,
+        "end": 185
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 5,
+            "byteOffset": {
+              "start": 73,
+              "end": 83
+            }
+          },
+          {
+            "file": "Palette.js",
+            "line": 9,
+            "byteOffset": {
+              "start": 138,
+              "end": 153
+            }
+          },
+          {
+            "file": "Palette.js",
+            "line": 12,
+            "byteOffset": {
+              "start": 193,
+              "end": 210
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 11,
+          "byteOffset": {
+            "start": 180,
+            "end": 185
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "JS/stamp",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction press(hue) {\n    dab(23);\n}\nfunction lesson(sheet, paint) {\n    press(paint);\n    press(sheet);\n}\n",
+    "file": "Palette.js",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 7,
+      "byteOffset": {
+        "start": 100,
+        "end": 105
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 5,
+            "byteOffset": {
+              "start": 66,
+              "end": 73
+            }
+          },
+          {
+            "file": "Palette.js",
+            "line": 8,
+            "byteOffset": {
+              "start": 113,
+              "end": 125
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 5,
+          "byteOffset": {
+            "start": 70,
+            "end": 72
+          }
+        },
+        "relation": "literal"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 5,
+            "byteOffset": {
+              "start": 66,
+              "end": 73
+            }
+          },
+          {
+            "file": "Palette.js",
+            "line": 9,
+            "byteOffset": {
+              "start": 131,
+              "end": 143
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 5,
+          "byteOffset": {
+            "start": 70,
+            "end": 72
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "JS/sky",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction lesson(sheet, paint) {\n    let pot = paint;\n    dab(pot);\n    dab(paint);\n}\n",
+    "file": "Palette.js",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 4,
+      "byteOffset": {
+        "start": 63,
+        "end": 68
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 6,
+            "byteOffset": {
+              "start": 97,
+              "end": 105
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 4,
+          "byteOffset": {
+            "start": 63,
+            "end": 68
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 7,
+            "byteOffset": {
+              "start": 111,
+              "end": 121
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 4,
+          "byteOffset": {
+            "start": 63,
+            "end": 68
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "JS/wall",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction lesson(paint, sheet) {\n    dab(sheet);\n    dab(31);\n}\n",
+    "file": "Palette.js",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 4,
+      "byteOffset": {
+        "start": 56,
+        "end": 61
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 5,
+            "byteOffset": {
+              "start": 76,
+              "end": 86
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 4,
+          "byteOffset": {
+            "start": 63,
+            "end": 68
+          }
+        },
+        "relation": "other"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 6,
+            "byteOffset": {
+              "start": 92,
+              "end": 99
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 6,
+          "byteOffset": {
+            "start": 96,
+            "end": 98
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "JS/leaf",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction draw(tone) {\n    dab(tone);\n}\nfunction lesson(paint, sheet) {\n    draw(paint);\n    draw(sheet);\n}\n",
+    "file": "Palette.js",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 7,
+      "byteOffset": {
+        "start": 95,
+        "end": 100
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 5,
+            "byteOffset": {
+              "start": 66,
+              "end": 75
+            }
+          },
+          {
+            "file": "Palette.js",
+            "line": 8,
+            "byteOffset": {
+              "start": 115,
+              "end": 126
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 7,
+          "byteOffset": {
+            "start": 95,
+            "end": 100
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 5,
+            "byteOffset": {
+              "start": 66,
+              "end": 75
+            }
+          },
+          {
+            "file": "Palette.js",
+            "line": 9,
+            "byteOffset": {
+              "start": 132,
+              "end": 143
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 7,
+          "byteOffset": {
+            "start": 102,
+            "end": 107
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "JS/flower",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction petal(hue, seed) {\n    dab(hue);\n    dab(seed);\n}\nfunction lesson(paint, sheet) {\n    petal(paint, 7);\n}\n",
+    "file": "Palette.js",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 8,
+      "byteOffset": {
+        "start": 115,
+        "end": 120
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 5,
+            "byteOffset": {
+              "start": 72,
+              "end": 80
+            }
+          },
+          {
+            "file": "Palette.js",
+            "line": 9,
+            "byteOffset": {
+              "start": 135,
+              "end": 150
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 8,
+          "byteOffset": {
+            "start": 115,
+            "end": 120
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 6,
+            "byteOffset": {
+              "start": 86,
+              "end": 95
+            }
+          },
+          {
+            "file": "Palette.js",
+            "line": 9,
+            "byteOffset": {
+              "start": 135,
+              "end": 150
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 9,
+          "byteOffset": {
+            "start": 148,
+            "end": 149
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "JS/blend",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction lesson(sheet, paint) {\n    dab(paint + sheet);\n}\n",
+    "file": "Palette.js",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 4,
+      "byteOffset": {
+        "start": 63,
+        "end": 68
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "JS/glaze",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction lesson(sheet, paint) {\n    dab(paint);\n    dab(sheet + 2);\n}\n",
+    "file": "Palette.js",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 4,
+      "byteOffset": {
+        "start": 63,
+        "end": 68
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "JS/spiral",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction curl(hue) {\n    dab(hue);\n    if (hue > 0) { curl(hue); }\n}\nfunction lesson(paint, sheet) {\n    curl(paint);\n}\n",
+    "file": "Palette.js",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 8,
+      "byteOffset": {
+        "start": 125,
+        "end": 130
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "JS/repaint",
+    "language": "JS",
+    "source": "// 课堂绘画\nfunction dab(color) {\n}\nfunction lesson(sheet, paint) {\n    let cup = paint;\n    cup = sheet;\n    dab(cup);\n}\n",
+    "file": "Palette.js",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.js",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.js",
+      "line": 4,
+      "byteOffset": {
+        "start": 63,
+        "end": 68
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.js",
+            "line": 7,
+            "byteOffset": {
+              "start": 114,
+              "end": 122
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.js",
+          "line": 4,
+          "byteOffset": {
+            "start": 56,
+            "end": 61
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "TS/brush",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(paint);\n}\n",
+    "file": "Palette.ts",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 5,
+            "byteOffset": {
+              "start": 112,
+              "end": 122
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 4,
+          "byteOffset": {
+            "start": 85,
+            "end": 90
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "TS/paper",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(sheet);\n}\n",
+    "file": "Palette.ts",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 5,
+            "byteOffset": {
+              "start": 112,
+              "end": 122
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 4,
+          "byteOffset": {
+            "start": 70,
+            "end": 75
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "TS/chalk",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(17);\n}\n",
+    "file": "Palette.ts",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 5,
+            "byteOffset": {
+              "start": 112,
+              "end": 119
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 5,
+          "byteOffset": {
+            "start": 116,
+            "end": 118
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "TS/wash",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(paint: number, sheet: number): void {\n    let cup = (paint);\n    let well = cup;\n    dab((well));\n}\n",
+    "file": "Palette.ts",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 4,
+      "byteOffset": {
+        "start": 70,
+        "end": 75
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 7,
+            "byteOffset": {
+              "start": 155,
+              "end": 166
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 4,
+          "byteOffset": {
+            "start": 70,
+            "end": 75
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "TS/tray",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction pour(left: number, right: number): void {\n    dab(right);\n}\nfunction lesson(paint: number, sheet: number): void {\n    pour(sheet, paint);\n}\n",
+    "file": "Palette.ts",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 7,
+      "byteOffset": {
+        "start": 139,
+        "end": 144
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 5,
+            "byteOffset": {
+              "start": 109,
+              "end": 119
+            }
+          },
+          {
+            "file": "Palette.ts",
+            "line": 8,
+            "byteOffset": {
+              "start": 181,
+              "end": 199
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 7,
+          "byteOffset": {
+            "start": 139,
+            "end": 144
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "TS/frame",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction rim(ink: number, border: number): void {\n    let cup = ink;\n    dab(cup);\n}\nfunction lesson(sheet: number, paint: number): void {\n    rim(sheet, paint);\n}\n",
+    "file": "Palette.ts",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 8,
+      "byteOffset": {
+        "start": 170,
+        "end": 175
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 6,
+            "byteOffset": {
+              "start": 127,
+              "end": 135
+            }
+          },
+          {
+            "file": "Palette.ts",
+            "line": 9,
+            "byteOffset": {
+              "start": 197,
+              "end": 214
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 8,
+          "byteOffset": {
+            "start": 155,
+            "end": 160
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "TS/mural",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction coat(edge: number, shade: number): void {\n    dab(shade);\n}\nfunction mix(tone: number, base: number): void {\n    let jar = tone;\n    coat(base, jar);\n}\nfunction lesson(sheet: number, paint: number): void {\n    mix(paint, sheet);\n}\n",
+    "file": "Palette.ts",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 11,
+      "byteOffset": {
+        "start": 246,
+        "end": 251
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 5,
+            "byteOffset": {
+              "start": 109,
+              "end": 119
+            }
+          },
+          {
+            "file": "Palette.ts",
+            "line": 9,
+            "byteOffset": {
+              "start": 196,
+              "end": 211
+            }
+          },
+          {
+            "file": "Palette.ts",
+            "line": 12,
+            "byteOffset": {
+              "start": 273,
+              "end": 290
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 11,
+          "byteOffset": {
+            "start": 246,
+            "end": 251
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "TS/stamp",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction press(hue: number): void {\n    dab(23);\n}\nfunction lesson(sheet: number, paint: number): void {\n    press(paint);\n    press(sheet);\n}\n",
+    "file": "Palette.ts",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 7,
+      "byteOffset": {
+        "start": 136,
+        "end": 141
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 5,
+            "byteOffset": {
+              "start": 94,
+              "end": 101
+            }
+          },
+          {
+            "file": "Palette.ts",
+            "line": 8,
+            "byteOffset": {
+              "start": 163,
+              "end": 175
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 5,
+          "byteOffset": {
+            "start": 98,
+            "end": 100
+          }
+        },
+        "relation": "literal"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 5,
+            "byteOffset": {
+              "start": 94,
+              "end": 101
+            }
+          },
+          {
+            "file": "Palette.ts",
+            "line": 9,
+            "byteOffset": {
+              "start": 181,
+              "end": 193
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 5,
+          "byteOffset": {
+            "start": 98,
+            "end": 100
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "TS/sky",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    let pot = paint;\n    dab(pot);\n    dab(paint);\n}\n",
+    "file": "Palette.ts",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 6,
+            "byteOffset": {
+              "start": 133,
+              "end": 141
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 4,
+          "byteOffset": {
+            "start": 85,
+            "end": 90
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 7,
+            "byteOffset": {
+              "start": 147,
+              "end": 157
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 4,
+          "byteOffset": {
+            "start": 85,
+            "end": 90
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "TS/wall",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(paint: number, sheet: number): void {\n    dab(sheet);\n    dab(31);\n}\n",
+    "file": "Palette.ts",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 4,
+      "byteOffset": {
+        "start": 70,
+        "end": 75
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 5,
+            "byteOffset": {
+              "start": 112,
+              "end": 122
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 4,
+          "byteOffset": {
+            "start": 85,
+            "end": 90
+          }
+        },
+        "relation": "other"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 6,
+            "byteOffset": {
+              "start": 128,
+              "end": 135
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 6,
+          "byteOffset": {
+            "start": 132,
+            "end": 134
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "TS/leaf",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction draw(tone: number): void {\n    dab(tone);\n}\nfunction lesson(paint: number, sheet: number): void {\n    draw(paint);\n    draw(sheet);\n}\n",
+    "file": "Palette.ts",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 7,
+      "byteOffset": {
+        "start": 123,
+        "end": 128
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 5,
+            "byteOffset": {
+              "start": 94,
+              "end": 103
+            }
+          },
+          {
+            "file": "Palette.ts",
+            "line": 8,
+            "byteOffset": {
+              "start": 165,
+              "end": 176
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 7,
+          "byteOffset": {
+            "start": 123,
+            "end": 128
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 5,
+            "byteOffset": {
+              "start": 94,
+              "end": 103
+            }
+          },
+          {
+            "file": "Palette.ts",
+            "line": 9,
+            "byteOffset": {
+              "start": 182,
+              "end": 193
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 7,
+          "byteOffset": {
+            "start": 138,
+            "end": 143
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "TS/flower",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction petal(hue: number, seed: number): void {\n    dab(hue);\n    dab(seed);\n}\nfunction lesson(paint: number, sheet: number): void {\n    petal(paint, 7);\n}\n",
+    "file": "Palette.ts",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 8,
+      "byteOffset": {
+        "start": 151,
+        "end": 156
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 5,
+            "byteOffset": {
+              "start": 108,
+              "end": 116
+            }
+          },
+          {
+            "file": "Palette.ts",
+            "line": 9,
+            "byteOffset": {
+              "start": 193,
+              "end": 208
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 8,
+          "byteOffset": {
+            "start": 151,
+            "end": 156
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 6,
+            "byteOffset": {
+              "start": 122,
+              "end": 131
+            }
+          },
+          {
+            "file": "Palette.ts",
+            "line": 9,
+            "byteOffset": {
+              "start": 193,
+              "end": 208
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 9,
+          "byteOffset": {
+            "start": 206,
+            "end": 207
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "TS/blend",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(paint + sheet);\n}\n",
+    "file": "Palette.ts",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "TS/glaze",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(paint);\n    dab(sheet + 2);\n}\n",
+    "file": "Palette.ts",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "TS/spiral",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction curl(hue: number): void {\n    dab(hue);\n    if (hue > 0) { curl(hue); }\n}\nfunction lesson(paint: number, sheet: number): void {\n    curl(paint);\n}\n",
+    "file": "Palette.ts",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 8,
+      "byteOffset": {
+        "start": 153,
+        "end": 158
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "TS/repaint",
+    "language": "TS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    let cup = paint;\n    cup = sheet;\n    dab(cup);\n}\n",
+    "file": "Palette.ts",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.ts",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ts",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ts",
+            "line": 7,
+            "byteOffset": {
+              "start": 150,
+              "end": 158
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ts",
+          "line": 4,
+          "byteOffset": {
+            "start": 70,
+            "end": 75
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "TSX/brush",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(paint);\n}\n",
+    "file": "Palette.tsx",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 5,
+            "byteOffset": {
+              "start": 112,
+              "end": 122
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 4,
+          "byteOffset": {
+            "start": 85,
+            "end": 90
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "TSX/paper",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(sheet);\n}\n",
+    "file": "Palette.tsx",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 5,
+            "byteOffset": {
+              "start": 112,
+              "end": 122
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 4,
+          "byteOffset": {
+            "start": 70,
+            "end": 75
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "TSX/chalk",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(17);\n}\n",
+    "file": "Palette.tsx",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 5,
+            "byteOffset": {
+              "start": 112,
+              "end": 119
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 5,
+          "byteOffset": {
+            "start": 116,
+            "end": 118
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "TSX/wash",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(paint: number, sheet: number): void {\n    let cup = (paint);\n    let well = cup;\n    dab((well));\n}\n",
+    "file": "Palette.tsx",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 4,
+      "byteOffset": {
+        "start": 70,
+        "end": 75
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 7,
+            "byteOffset": {
+              "start": 155,
+              "end": 166
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 4,
+          "byteOffset": {
+            "start": 70,
+            "end": 75
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "TSX/tray",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction pour(left: number, right: number): void {\n    dab(right);\n}\nfunction lesson(paint: number, sheet: number): void {\n    pour(sheet, paint);\n}\n",
+    "file": "Palette.tsx",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 7,
+      "byteOffset": {
+        "start": 139,
+        "end": 144
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 5,
+            "byteOffset": {
+              "start": 109,
+              "end": 119
+            }
+          },
+          {
+            "file": "Palette.tsx",
+            "line": 8,
+            "byteOffset": {
+              "start": 181,
+              "end": 199
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 7,
+          "byteOffset": {
+            "start": 139,
+            "end": 144
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "TSX/frame",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction rim(ink: number, border: number): void {\n    let cup = ink;\n    dab(cup);\n}\nfunction lesson(sheet: number, paint: number): void {\n    rim(sheet, paint);\n}\n",
+    "file": "Palette.tsx",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 8,
+      "byteOffset": {
+        "start": 170,
+        "end": 175
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 6,
+            "byteOffset": {
+              "start": 127,
+              "end": 135
+            }
+          },
+          {
+            "file": "Palette.tsx",
+            "line": 9,
+            "byteOffset": {
+              "start": 197,
+              "end": 214
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 8,
+          "byteOffset": {
+            "start": 155,
+            "end": 160
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "TSX/mural",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction coat(edge: number, shade: number): void {\n    dab(shade);\n}\nfunction mix(tone: number, base: number): void {\n    let jar = tone;\n    coat(base, jar);\n}\nfunction lesson(sheet: number, paint: number): void {\n    mix(paint, sheet);\n}\n",
+    "file": "Palette.tsx",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 11,
+      "byteOffset": {
+        "start": 246,
+        "end": 251
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 5,
+            "byteOffset": {
+              "start": 109,
+              "end": 119
+            }
+          },
+          {
+            "file": "Palette.tsx",
+            "line": 9,
+            "byteOffset": {
+              "start": 196,
+              "end": 211
+            }
+          },
+          {
+            "file": "Palette.tsx",
+            "line": 12,
+            "byteOffset": {
+              "start": 273,
+              "end": 290
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 11,
+          "byteOffset": {
+            "start": 246,
+            "end": 251
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "TSX/stamp",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction press(hue: number): void {\n    dab(23);\n}\nfunction lesson(sheet: number, paint: number): void {\n    press(paint);\n    press(sheet);\n}\n",
+    "file": "Palette.tsx",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 7,
+      "byteOffset": {
+        "start": 136,
+        "end": 141
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 5,
+            "byteOffset": {
+              "start": 94,
+              "end": 101
+            }
+          },
+          {
+            "file": "Palette.tsx",
+            "line": 8,
+            "byteOffset": {
+              "start": 163,
+              "end": 175
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 5,
+          "byteOffset": {
+            "start": 98,
+            "end": 100
+          }
+        },
+        "relation": "literal"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 5,
+            "byteOffset": {
+              "start": 94,
+              "end": 101
+            }
+          },
+          {
+            "file": "Palette.tsx",
+            "line": 9,
+            "byteOffset": {
+              "start": 181,
+              "end": 193
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 5,
+          "byteOffset": {
+            "start": 98,
+            "end": 100
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "TSX/sky",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    let pot = paint;\n    dab(pot);\n    dab(paint);\n}\n",
+    "file": "Palette.tsx",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 6,
+            "byteOffset": {
+              "start": 133,
+              "end": 141
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 4,
+          "byteOffset": {
+            "start": 85,
+            "end": 90
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 7,
+            "byteOffset": {
+              "start": 147,
+              "end": 157
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 4,
+          "byteOffset": {
+            "start": 85,
+            "end": 90
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "TSX/wall",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(paint: number, sheet: number): void {\n    dab(sheet);\n    dab(31);\n}\n",
+    "file": "Palette.tsx",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 4,
+      "byteOffset": {
+        "start": 70,
+        "end": 75
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 5,
+            "byteOffset": {
+              "start": 112,
+              "end": 122
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 4,
+          "byteOffset": {
+            "start": 85,
+            "end": 90
+          }
+        },
+        "relation": "other"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 6,
+            "byteOffset": {
+              "start": 128,
+              "end": 135
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 6,
+          "byteOffset": {
+            "start": 132,
+            "end": 134
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "TSX/leaf",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction draw(tone: number): void {\n    dab(tone);\n}\nfunction lesson(paint: number, sheet: number): void {\n    draw(paint);\n    draw(sheet);\n}\n",
+    "file": "Palette.tsx",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 7,
+      "byteOffset": {
+        "start": 123,
+        "end": 128
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 5,
+            "byteOffset": {
+              "start": 94,
+              "end": 103
+            }
+          },
+          {
+            "file": "Palette.tsx",
+            "line": 8,
+            "byteOffset": {
+              "start": 165,
+              "end": 176
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 7,
+          "byteOffset": {
+            "start": 123,
+            "end": 128
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 5,
+            "byteOffset": {
+              "start": 94,
+              "end": 103
+            }
+          },
+          {
+            "file": "Palette.tsx",
+            "line": 9,
+            "byteOffset": {
+              "start": 182,
+              "end": 193
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 7,
+          "byteOffset": {
+            "start": 138,
+            "end": 143
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "TSX/flower",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction petal(hue: number, seed: number): void {\n    dab(hue);\n    dab(seed);\n}\nfunction lesson(paint: number, sheet: number): void {\n    petal(paint, 7);\n}\n",
+    "file": "Palette.tsx",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 8,
+      "byteOffset": {
+        "start": 151,
+        "end": 156
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 5,
+            "byteOffset": {
+              "start": 108,
+              "end": 116
+            }
+          },
+          {
+            "file": "Palette.tsx",
+            "line": 9,
+            "byteOffset": {
+              "start": 193,
+              "end": 208
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 8,
+          "byteOffset": {
+            "start": 151,
+            "end": 156
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 6,
+            "byteOffset": {
+              "start": 122,
+              "end": 131
+            }
+          },
+          {
+            "file": "Palette.tsx",
+            "line": 9,
+            "byteOffset": {
+              "start": 193,
+              "end": 208
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 9,
+          "byteOffset": {
+            "start": 206,
+            "end": 207
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "TSX/blend",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(paint + sheet);\n}\n",
+    "file": "Palette.tsx",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "TSX/glaze",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(paint);\n    dab(sheet + 2);\n}\n",
+    "file": "Palette.tsx",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "TSX/spiral",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction curl(hue: number): void {\n    dab(hue);\n    if (hue > 0) { curl(hue); }\n}\nfunction lesson(paint: number, sheet: number): void {\n    curl(paint);\n}\n",
+    "file": "Palette.tsx",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 8,
+      "byteOffset": {
+        "start": 153,
+        "end": 158
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "TSX/repaint",
+    "language": "TSX",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    let cup = paint;\n    cup = sheet;\n    dab(cup);\n}\n",
+    "file": "Palette.tsx",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.tsx",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.tsx",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.tsx",
+            "line": 7,
+            "byteOffset": {
+              "start": 150,
+              "end": 158
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.tsx",
+          "line": 4,
+          "byteOffset": {
+            "start": 70,
+            "end": 75
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "ArkTS/brush",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(paint);\n}\n",
+    "file": "Palette.ets",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 5,
+            "byteOffset": {
+              "start": 112,
+              "end": 122
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 4,
+          "byteOffset": {
+            "start": 85,
+            "end": 90
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "ArkTS/paper",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(sheet);\n}\n",
+    "file": "Palette.ets",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 5,
+            "byteOffset": {
+              "start": 112,
+              "end": 122
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 4,
+          "byteOffset": {
+            "start": 70,
+            "end": 75
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "ArkTS/chalk",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(17);\n}\n",
+    "file": "Palette.ets",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 5,
+            "byteOffset": {
+              "start": 112,
+              "end": 119
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 5,
+          "byteOffset": {
+            "start": 116,
+            "end": 118
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "ArkTS/wash",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(paint: number, sheet: number): void {\n    let cup = (paint);\n    let well = cup;\n    dab((well));\n}\n",
+    "file": "Palette.ets",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 4,
+      "byteOffset": {
+        "start": 70,
+        "end": 75
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 7,
+            "byteOffset": {
+              "start": 155,
+              "end": 166
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 4,
+          "byteOffset": {
+            "start": 70,
+            "end": 75
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "ArkTS/tray",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction pour(left: number, right: number): void {\n    dab(right);\n}\nfunction lesson(paint: number, sheet: number): void {\n    pour(sheet, paint);\n}\n",
+    "file": "Palette.ets",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 7,
+      "byteOffset": {
+        "start": 139,
+        "end": 144
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 5,
+            "byteOffset": {
+              "start": 109,
+              "end": 119
+            }
+          },
+          {
+            "file": "Palette.ets",
+            "line": 8,
+            "byteOffset": {
+              "start": 181,
+              "end": 199
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 7,
+          "byteOffset": {
+            "start": 139,
+            "end": 144
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "ArkTS/frame",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction rim(ink: number, border: number): void {\n    let cup = ink;\n    dab(cup);\n}\nfunction lesson(sheet: number, paint: number): void {\n    rim(sheet, paint);\n}\n",
+    "file": "Palette.ets",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 8,
+      "byteOffset": {
+        "start": 170,
+        "end": 175
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 6,
+            "byteOffset": {
+              "start": 127,
+              "end": 135
+            }
+          },
+          {
+            "file": "Palette.ets",
+            "line": 9,
+            "byteOffset": {
+              "start": 197,
+              "end": 214
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 8,
+          "byteOffset": {
+            "start": 155,
+            "end": 160
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "ArkTS/mural",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction coat(edge: number, shade: number): void {\n    dab(shade);\n}\nfunction mix(tone: number, base: number): void {\n    let jar = tone;\n    coat(base, jar);\n}\nfunction lesson(sheet: number, paint: number): void {\n    mix(paint, sheet);\n}\n",
+    "file": "Palette.ets",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 11,
+      "byteOffset": {
+        "start": 246,
+        "end": 251
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 5,
+            "byteOffset": {
+              "start": 109,
+              "end": 119
+            }
+          },
+          {
+            "file": "Palette.ets",
+            "line": 9,
+            "byteOffset": {
+              "start": 196,
+              "end": 211
+            }
+          },
+          {
+            "file": "Palette.ets",
+            "line": 12,
+            "byteOffset": {
+              "start": 273,
+              "end": 290
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 11,
+          "byteOffset": {
+            "start": 246,
+            "end": 251
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "ArkTS/stamp",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction press(hue: number): void {\n    dab(23);\n}\nfunction lesson(sheet: number, paint: number): void {\n    press(paint);\n    press(sheet);\n}\n",
+    "file": "Palette.ets",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 7,
+      "byteOffset": {
+        "start": 136,
+        "end": 141
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 5,
+            "byteOffset": {
+              "start": 94,
+              "end": 101
+            }
+          },
+          {
+            "file": "Palette.ets",
+            "line": 8,
+            "byteOffset": {
+              "start": 163,
+              "end": 175
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 5,
+          "byteOffset": {
+            "start": 98,
+            "end": 100
+          }
+        },
+        "relation": "literal"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 5,
+            "byteOffset": {
+              "start": 94,
+              "end": 101
+            }
+          },
+          {
+            "file": "Palette.ets",
+            "line": 9,
+            "byteOffset": {
+              "start": 181,
+              "end": 193
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 5,
+          "byteOffset": {
+            "start": 98,
+            "end": 100
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "ArkTS/sky",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    let pot = paint;\n    dab(pot);\n    dab(paint);\n}\n",
+    "file": "Palette.ets",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 6,
+            "byteOffset": {
+              "start": 133,
+              "end": 141
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 4,
+          "byteOffset": {
+            "start": 85,
+            "end": 90
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 7,
+            "byteOffset": {
+              "start": 147,
+              "end": 157
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 4,
+          "byteOffset": {
+            "start": 85,
+            "end": 90
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "ArkTS/wall",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(paint: number, sheet: number): void {\n    dab(sheet);\n    dab(31);\n}\n",
+    "file": "Palette.ets",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 4,
+      "byteOffset": {
+        "start": 70,
+        "end": 75
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 5,
+            "byteOffset": {
+              "start": 112,
+              "end": 122
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 4,
+          "byteOffset": {
+            "start": 85,
+            "end": 90
+          }
+        },
+        "relation": "other"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 6,
+            "byteOffset": {
+              "start": 128,
+              "end": 135
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 6,
+          "byteOffset": {
+            "start": 132,
+            "end": 134
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "ArkTS/leaf",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction draw(tone: number): void {\n    dab(tone);\n}\nfunction lesson(paint: number, sheet: number): void {\n    draw(paint);\n    draw(sheet);\n}\n",
+    "file": "Palette.ets",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 7,
+      "byteOffset": {
+        "start": 123,
+        "end": 128
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 5,
+            "byteOffset": {
+              "start": 94,
+              "end": 103
+            }
+          },
+          {
+            "file": "Palette.ets",
+            "line": 8,
+            "byteOffset": {
+              "start": 165,
+              "end": 176
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 7,
+          "byteOffset": {
+            "start": 123,
+            "end": 128
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 5,
+            "byteOffset": {
+              "start": 94,
+              "end": 103
+            }
+          },
+          {
+            "file": "Palette.ets",
+            "line": 9,
+            "byteOffset": {
+              "start": 182,
+              "end": 193
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 7,
+          "byteOffset": {
+            "start": 138,
+            "end": 143
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "ArkTS/flower",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction petal(hue: number, seed: number): void {\n    dab(hue);\n    dab(seed);\n}\nfunction lesson(paint: number, sheet: number): void {\n    petal(paint, 7);\n}\n",
+    "file": "Palette.ets",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 8,
+      "byteOffset": {
+        "start": 151,
+        "end": 156
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 5,
+            "byteOffset": {
+              "start": 108,
+              "end": 116
+            }
+          },
+          {
+            "file": "Palette.ets",
+            "line": 9,
+            "byteOffset": {
+              "start": 193,
+              "end": 208
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 8,
+          "byteOffset": {
+            "start": 151,
+            "end": 156
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 6,
+            "byteOffset": {
+              "start": 122,
+              "end": 131
+            }
+          },
+          {
+            "file": "Palette.ets",
+            "line": 9,
+            "byteOffset": {
+              "start": 193,
+              "end": 208
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 9,
+          "byteOffset": {
+            "start": 206,
+            "end": 207
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "ArkTS/blend",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(paint + sheet);\n}\n",
+    "file": "Palette.ets",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "ArkTS/glaze",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    dab(paint);\n    dab(sheet + 2);\n}\n",
+    "file": "Palette.ets",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "ArkTS/spiral",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction curl(hue: number): void {\n    dab(hue);\n    if (hue > 0) { curl(hue); }\n}\nfunction lesson(paint: number, sheet: number): void {\n    curl(paint);\n}\n",
+    "file": "Palette.ets",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 8,
+      "byteOffset": {
+        "start": 153,
+        "end": 158
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "ArkTS/repaint",
+    "language": "ArkTS",
+    "source": "// 课堂绘画\nfunction dab(color: number): void {\n}\nfunction lesson(sheet: number, paint: number): void {\n    let cup = paint;\n    cup = sheet;\n    dab(cup);\n}\n",
+    "file": "Palette.ets",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.ets",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.ets",
+      "line": 4,
+      "byteOffset": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.ets",
+            "line": 7,
+            "byteOffset": {
+              "start": 150,
+              "end": 158
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.ets",
+          "line": 4,
+          "byteOffset": {
+            "start": 70,
+            "end": 75
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Python/brush",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef lesson(sheet: int, paint: int) -> None:\n    dab(paint)\n",
+    "file": "Palette.py",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 4,
+      "byteOffset": {
+        "start": 76,
+        "end": 81
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 5,
+            "byteOffset": {
+              "start": 101,
+              "end": 111
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 4,
+          "byteOffset": {
+            "start": 76,
+            "end": 81
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Python/paper",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef lesson(sheet: int, paint: int) -> None:\n    dab(sheet)\n",
+    "file": "Palette.py",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 4,
+      "byteOffset": {
+        "start": 76,
+        "end": 81
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 5,
+            "byteOffset": {
+              "start": 101,
+              "end": 111
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 4,
+          "byteOffset": {
+            "start": 64,
+            "end": 69
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Python/chalk",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef lesson(sheet: int, paint: int) -> None:\n    dab(17)\n",
+    "file": "Palette.py",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 4,
+      "byteOffset": {
+        "start": 76,
+        "end": 81
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 5,
+            "byteOffset": {
+              "start": 101,
+              "end": 108
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 5,
+          "byteOffset": {
+            "start": 105,
+            "end": 107
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Python/wash",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef lesson(paint: int, sheet: int) -> None:\n    cup = (paint)\n    well = cup\n    dab((well))\n",
+    "file": "Palette.py",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 4,
+      "byteOffset": {
+        "start": 64,
+        "end": 69
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 7,
+            "byteOffset": {
+              "start": 134,
+              "end": 145
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 4,
+          "byteOffset": {
+            "start": 64,
+            "end": 69
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Python/tray",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef pour(left: int, right: int) -> None:\n    dab(right)\ndef lesson(paint: int, sheet: int) -> None:\n    pour(sheet, paint)\n",
+    "file": "Palette.py",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 6,
+      "byteOffset": {
+        "start": 120,
+        "end": 125
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 5,
+            "byteOffset": {
+              "start": 98,
+              "end": 108
+            }
+          },
+          {
+            "file": "Palette.py",
+            "line": 7,
+            "byteOffset": {
+              "start": 157,
+              "end": 175
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 6,
+          "byteOffset": {
+            "start": 120,
+            "end": 125
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Python/frame",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef rim(ink: int, border: int) -> None:\n    cup = ink\n    dab(cup)\ndef lesson(sheet: int, paint: int) -> None:\n    rim(sheet, paint)\n",
+    "file": "Palette.py",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 7,
+      "byteOffset": {
+        "start": 143,
+        "end": 148
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 6,
+            "byteOffset": {
+              "start": 111,
+              "end": 119
+            }
+          },
+          {
+            "file": "Palette.py",
+            "line": 8,
+            "byteOffset": {
+              "start": 168,
+              "end": 185
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 7,
+          "byteOffset": {
+            "start": 131,
+            "end": 136
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Python/mural",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef coat(edge: int, shade: int) -> None:\n    dab(shade)\ndef mix(tone: int, base: int) -> None:\n    jar = tone\n    coat(base, jar)\ndef lesson(sheet: int, paint: int) -> None:\n    mix(paint, sheet)\n",
+    "file": "Palette.py",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 9,
+      "byteOffset": {
+        "start": 206,
+        "end": 211
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 5,
+            "byteOffset": {
+              "start": 98,
+              "end": 108
+            }
+          },
+          {
+            "file": "Palette.py",
+            "line": 8,
+            "byteOffset": {
+              "start": 167,
+              "end": 182
+            }
+          },
+          {
+            "file": "Palette.py",
+            "line": 10,
+            "byteOffset": {
+              "start": 231,
+              "end": 248
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 9,
+          "byteOffset": {
+            "start": 206,
+            "end": 211
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Python/stamp",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef press(hue: int) -> None:\n    dab(23)\ndef lesson(sheet: int, paint: int) -> None:\n    press(paint)\n    press(sheet)\n",
+    "file": "Palette.py",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 6,
+      "byteOffset": {
+        "start": 117,
+        "end": 122
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 5,
+            "byteOffset": {
+              "start": 86,
+              "end": 93
+            }
+          },
+          {
+            "file": "Palette.py",
+            "line": 7,
+            "byteOffset": {
+              "start": 142,
+              "end": 154
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 5,
+          "byteOffset": {
+            "start": 90,
+            "end": 92
+          }
+        },
+        "relation": "literal"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 5,
+            "byteOffset": {
+              "start": 86,
+              "end": 93
+            }
+          },
+          {
+            "file": "Palette.py",
+            "line": 8,
+            "byteOffset": {
+              "start": 159,
+              "end": 171
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 5,
+          "byteOffset": {
+            "start": 90,
+            "end": 92
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Python/sky",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef lesson(sheet: int, paint: int) -> None:\n    pot = paint\n    dab(pot)\n    dab(paint)\n",
+    "file": "Palette.py",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 4,
+      "byteOffset": {
+        "start": 76,
+        "end": 81
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 6,
+            "byteOffset": {
+              "start": 117,
+              "end": 125
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 4,
+          "byteOffset": {
+            "start": 76,
+            "end": 81
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 7,
+            "byteOffset": {
+              "start": 130,
+              "end": 140
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 4,
+          "byteOffset": {
+            "start": 76,
+            "end": 81
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Python/wall",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef lesson(paint: int, sheet: int) -> None:\n    dab(sheet)\n    dab(31)\n",
+    "file": "Palette.py",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 4,
+      "byteOffset": {
+        "start": 64,
+        "end": 69
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 5,
+            "byteOffset": {
+              "start": 101,
+              "end": 111
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 4,
+          "byteOffset": {
+            "start": 76,
+            "end": 81
+          }
+        },
+        "relation": "other"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 6,
+            "byteOffset": {
+              "start": 116,
+              "end": 123
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 6,
+          "byteOffset": {
+            "start": 120,
+            "end": 122
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Python/leaf",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef draw(tone: int) -> None:\n    dab(tone)\ndef lesson(paint: int, sheet: int) -> None:\n    draw(paint)\n    draw(sheet)\n",
+    "file": "Palette.py",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 6,
+      "byteOffset": {
+        "start": 107,
+        "end": 112
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 5,
+            "byteOffset": {
+              "start": 86,
+              "end": 95
+            }
+          },
+          {
+            "file": "Palette.py",
+            "line": 7,
+            "byteOffset": {
+              "start": 144,
+              "end": 155
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 6,
+          "byteOffset": {
+            "start": 107,
+            "end": 112
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 5,
+            "byteOffset": {
+              "start": 86,
+              "end": 95
+            }
+          },
+          {
+            "file": "Palette.py",
+            "line": 8,
+            "byteOffset": {
+              "start": 160,
+              "end": 171
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 6,
+          "byteOffset": {
+            "start": 119,
+            "end": 124
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Python/flower",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef petal(hue: int, seed: int) -> None:\n    dab(hue)\n    dab(seed)\ndef lesson(paint: int, sheet: int) -> None:\n    petal(paint, 7)\n",
+    "file": "Palette.py",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 7,
+      "byteOffset": {
+        "start": 131,
+        "end": 136
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 5,
+            "byteOffset": {
+              "start": 97,
+              "end": 105
+            }
+          },
+          {
+            "file": "Palette.py",
+            "line": 8,
+            "byteOffset": {
+              "start": 168,
+              "end": 183
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 7,
+          "byteOffset": {
+            "start": 131,
+            "end": 136
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 6,
+            "byteOffset": {
+              "start": 110,
+              "end": 119
+            }
+          },
+          {
+            "file": "Palette.py",
+            "line": 8,
+            "byteOffset": {
+              "start": 168,
+              "end": 183
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 8,
+          "byteOffset": {
+            "start": 181,
+            "end": 182
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Python/blend",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef lesson(sheet: int, paint: int) -> None:\n    dab(paint + sheet)\n",
+    "file": "Palette.py",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 4,
+      "byteOffset": {
+        "start": 76,
+        "end": 81
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "Python/glaze",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef lesson(sheet: int, paint: int) -> None:\n    dab(paint)\n    dab(sheet + 2)\n",
+    "file": "Palette.py",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 4,
+      "byteOffset": {
+        "start": 76,
+        "end": 81
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "Python/spiral",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef curl(hue: int) -> None:\n    dab(hue)\n    if hue > 0:\n        curl(hue)\ndef lesson(paint: int, sheet: int) -> None:\n    curl(paint)\n",
+    "file": "Palette.py",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 8,
+      "byteOffset": {
+        "start": 139,
+        "end": 144
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "Python/repaint",
+    "language": "Python",
+    "source": "# 课堂绘画\ndef dab(color: int) -> None:\n    pass\ndef lesson(sheet: int, paint: int) -> None:\n    cup = paint\n    cup = sheet\n    dab(cup)\n",
+    "file": "Palette.py",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.py",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.py",
+      "line": 4,
+      "byteOffset": {
+        "start": 76,
+        "end": 81
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.py",
+            "line": 7,
+            "byteOffset": {
+              "start": 133,
+              "end": 141
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.py",
+          "line": 4,
+          "byteOffset": {
+            "start": 64,
+            "end": 69
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Go/brush",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc lesson(sheet int, paint int) {\n    dab(paint)\n}\n",
+    "file": "Palette.go",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 5,
+      "byteOffset": {
+        "start": 79,
+        "end": 84
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 6,
+            "byteOffset": {
+              "start": 96,
+              "end": 106
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 5,
+          "byteOffset": {
+            "start": 79,
+            "end": 84
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Go/paper",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc lesson(sheet int, paint int) {\n    dab(sheet)\n}\n",
+    "file": "Palette.go",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 5,
+      "byteOffset": {
+        "start": 79,
+        "end": 84
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 6,
+            "byteOffset": {
+              "start": 96,
+              "end": 106
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 5,
+          "byteOffset": {
+            "start": 68,
+            "end": 73
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Go/chalk",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc lesson(sheet int, paint int) {\n    dab(17)\n}\n",
+    "file": "Palette.go",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 5,
+      "byteOffset": {
+        "start": 79,
+        "end": 84
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 6,
+            "byteOffset": {
+              "start": 96,
+              "end": 103
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 6,
+          "byteOffset": {
+            "start": 100,
+            "end": 102
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Go/wash",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc lesson(paint int, sheet int) {\n    cup := (paint)\n    well := cup\n    dab((well))\n}\n",
+    "file": "Palette.go",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 5,
+      "byteOffset": {
+        "start": 68,
+        "end": 73
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 8,
+            "byteOffset": {
+              "start": 131,
+              "end": 142
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 5,
+          "byteOffset": {
+            "start": 68,
+            "end": 73
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Go/tray",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc pour(left int, right int) {\n    dab(right)\n}\nfunc lesson(paint int, sheet int) {\n    pour(sheet, paint)\n}\n",
+    "file": "Palette.go",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 8,
+      "byteOffset": {
+        "start": 118,
+        "end": 123
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 6,
+            "byteOffset": {
+              "start": 93,
+              "end": 103
+            }
+          },
+          {
+            "file": "Palette.go",
+            "line": 9,
+            "byteOffset": {
+              "start": 146,
+              "end": 164
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 8,
+          "byteOffset": {
+            "start": 118,
+            "end": 123
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Go/frame",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc rim(ink int, border int) {\n    cup := ink\n    dab(cup)\n}\nfunc lesson(sheet int, paint int) {\n    rim(sheet, paint)\n}\n",
+    "file": "Palette.go",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 9,
+      "byteOffset": {
+        "start": 141,
+        "end": 146
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 7,
+            "byteOffset": {
+              "start": 107,
+              "end": 115
+            }
+          },
+          {
+            "file": "Palette.go",
+            "line": 10,
+            "byteOffset": {
+              "start": 158,
+              "end": 175
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 9,
+          "byteOffset": {
+            "start": 130,
+            "end": 135
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Go/mural",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc coat(edge int, shade int) {\n    dab(shade)\n}\nfunc mix(tone int, base int) {\n    jar := tone\n    coat(base, jar)\n}\nfunc lesson(sheet int, paint int) {\n    mix(paint, sheet)\n}\n",
+    "file": "Palette.go",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 12,
+      "byteOffset": {
+        "start": 198,
+        "end": 203
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 6,
+            "byteOffset": {
+              "start": 93,
+              "end": 103
+            }
+          },
+          {
+            "file": "Palette.go",
+            "line": 10,
+            "byteOffset": {
+              "start": 157,
+              "end": 172
+            }
+          },
+          {
+            "file": "Palette.go",
+            "line": 13,
+            "byteOffset": {
+              "start": 215,
+              "end": 232
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 12,
+          "byteOffset": {
+            "start": 198,
+            "end": 203
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Go/stamp",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc press(hue int) {\n    dab(23)\n}\nfunc lesson(sheet int, paint int) {\n    press(paint)\n    press(sheet)\n}\n",
+    "file": "Palette.go",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 8,
+      "byteOffset": {
+        "start": 115,
+        "end": 120
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 6,
+            "byteOffset": {
+              "start": 82,
+              "end": 89
+            }
+          },
+          {
+            "file": "Palette.go",
+            "line": 9,
+            "byteOffset": {
+              "start": 132,
+              "end": 144
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 6,
+          "byteOffset": {
+            "start": 86,
+            "end": 88
+          }
+        },
+        "relation": "literal"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 6,
+            "byteOffset": {
+              "start": 82,
+              "end": 89
+            }
+          },
+          {
+            "file": "Palette.go",
+            "line": 10,
+            "byteOffset": {
+              "start": 149,
+              "end": 161
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 6,
+          "byteOffset": {
+            "start": 86,
+            "end": 88
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Go/sky",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc lesson(sheet int, paint int) {\n    pot := paint\n    dab(pot)\n    dab(paint)\n}\n",
+    "file": "Palette.go",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 5,
+      "byteOffset": {
+        "start": 79,
+        "end": 84
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 7,
+            "byteOffset": {
+              "start": 113,
+              "end": 121
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 5,
+          "byteOffset": {
+            "start": 79,
+            "end": 84
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 8,
+            "byteOffset": {
+              "start": 126,
+              "end": 136
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 5,
+          "byteOffset": {
+            "start": 79,
+            "end": 84
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Go/wall",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc lesson(paint int, sheet int) {\n    dab(sheet)\n    dab(31)\n}\n",
+    "file": "Palette.go",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 5,
+      "byteOffset": {
+        "start": 68,
+        "end": 73
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 6,
+            "byteOffset": {
+              "start": 96,
+              "end": 106
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 5,
+          "byteOffset": {
+            "start": 79,
+            "end": 84
+          }
+        },
+        "relation": "other"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 7,
+            "byteOffset": {
+              "start": 111,
+              "end": 118
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 7,
+          "byteOffset": {
+            "start": 115,
+            "end": 117
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Go/leaf",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc draw(tone int) {\n    dab(tone)\n}\nfunc lesson(paint int, sheet int) {\n    draw(paint)\n    draw(sheet)\n}\n",
+    "file": "Palette.go",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 8,
+      "byteOffset": {
+        "start": 106,
+        "end": 111
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 6,
+            "byteOffset": {
+              "start": 82,
+              "end": 91
+            }
+          },
+          {
+            "file": "Palette.go",
+            "line": 9,
+            "byteOffset": {
+              "start": 134,
+              "end": 145
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 8,
+          "byteOffset": {
+            "start": 106,
+            "end": 111
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 6,
+            "byteOffset": {
+              "start": 82,
+              "end": 91
+            }
+          },
+          {
+            "file": "Palette.go",
+            "line": 10,
+            "byteOffset": {
+              "start": 150,
+              "end": 161
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 8,
+          "byteOffset": {
+            "start": 117,
+            "end": 122
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Go/flower",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc petal(hue int, seed int) {\n    dab(hue)\n    dab(seed)\n}\nfunc lesson(paint int, sheet int) {\n    petal(paint, 7)\n}\n",
+    "file": "Palette.go",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 9,
+      "byteOffset": {
+        "start": 129,
+        "end": 134
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 6,
+            "byteOffset": {
+              "start": 92,
+              "end": 100
+            }
+          },
+          {
+            "file": "Palette.go",
+            "line": 10,
+            "byteOffset": {
+              "start": 157,
+              "end": 172
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 9,
+          "byteOffset": {
+            "start": 129,
+            "end": 134
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 7,
+            "byteOffset": {
+              "start": 105,
+              "end": 114
+            }
+          },
+          {
+            "file": "Palette.go",
+            "line": 10,
+            "byteOffset": {
+              "start": 157,
+              "end": 172
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 10,
+          "byteOffset": {
+            "start": 170,
+            "end": 171
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Go/blend",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc lesson(sheet int, paint int) {\n    dab(paint + sheet)\n}\n",
+    "file": "Palette.go",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 5,
+      "byteOffset": {
+        "start": 79,
+        "end": 84
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "Go/glaze",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc lesson(sheet int, paint int) {\n    dab(paint)\n    dab(sheet + 2)\n}\n",
+    "file": "Palette.go",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 5,
+      "byteOffset": {
+        "start": 79,
+        "end": 84
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "Go/spiral",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc curl(hue int) {\n    dab(hue)\n    if hue > 0 { curl(hue); }\n}\nfunc lesson(paint int, sheet int) {\n    curl(paint)\n}\n",
+    "file": "Palette.go",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 9,
+      "byteOffset": {
+        "start": 134,
+        "end": 139
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "Go/repaint",
+    "language": "Go",
+    "source": "// 课堂绘画\npackage palette\nfunc dab(color int) {\n}\nfunc lesson(sheet int, paint int) {\n    cup := paint\n    cup = sheet\n    dab(cup)\n}\n",
+    "file": "Palette.go",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.go",
+      "line": 3,
+      "byteOffset": {
+        "start": 41,
+        "end": 46
+      }
+    },
+    "entry": {
+      "file": "Palette.go",
+      "line": 5,
+      "byteOffset": {
+        "start": 79,
+        "end": 84
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.go",
+            "line": 8,
+            "byteOffset": {
+              "start": 129,
+              "end": 137
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.go",
+          "line": 5,
+          "byteOffset": {
+            "start": 68,
+            "end": 73
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "C/brush",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int sheet, int paint) {\n    dab(paint);\n}\n",
+    "file": "Palette.c",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 4,
+      "byteOffset": {
+        "start": 67,
+        "end": 72
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 5,
+            "byteOffset": {
+              "start": 80,
+              "end": 90
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 4,
+          "byteOffset": {
+            "start": 67,
+            "end": 72
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "C/paper",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int sheet, int paint) {\n    dab(sheet);\n}\n",
+    "file": "Palette.c",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 4,
+      "byteOffset": {
+        "start": 67,
+        "end": 72
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 5,
+            "byteOffset": {
+              "start": 80,
+              "end": 90
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 4,
+          "byteOffset": {
+            "start": 56,
+            "end": 61
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "C/chalk",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int sheet, int paint) {\n    dab(17);\n}\n",
+    "file": "Palette.c",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 4,
+      "byteOffset": {
+        "start": 67,
+        "end": 72
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 5,
+            "byteOffset": {
+              "start": 80,
+              "end": 87
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 5,
+          "byteOffset": {
+            "start": 84,
+            "end": 86
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "C/wash",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int paint, int sheet) {\n    int cup = (paint);\n    int well = cup;\n    dab((well));\n}\n",
+    "file": "Palette.c",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 4,
+      "byteOffset": {
+        "start": 56,
+        "end": 61
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 7,
+            "byteOffset": {
+              "start": 123,
+              "end": 134
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 4,
+          "byteOffset": {
+            "start": 56,
+            "end": 61
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "C/tray",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid pour(int left, int right) {\n    dab(right);\n}\nvoid lesson(int paint, int sheet) {\n    pour(sheet, paint);\n}\n",
+    "file": "Palette.c",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 7,
+      "byteOffset": {
+        "start": 107,
+        "end": 112
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 5,
+            "byteOffset": {
+              "start": 77,
+              "end": 87
+            }
+          },
+          {
+            "file": "Palette.c",
+            "line": 8,
+            "byteOffset": {
+              "start": 131,
+              "end": 149
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 7,
+          "byteOffset": {
+            "start": 107,
+            "end": 112
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "C/frame",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid rim(int ink, int border) {\n    int cup = ink;\n    dab(cup);\n}\nvoid lesson(int sheet, int paint) {\n    rim(sheet, paint);\n}\n",
+    "file": "Palette.c",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 8,
+      "byteOffset": {
+        "start": 134,
+        "end": 139
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 6,
+            "byteOffset": {
+              "start": 95,
+              "end": 103
+            }
+          },
+          {
+            "file": "Palette.c",
+            "line": 9,
+            "byteOffset": {
+              "start": 147,
+              "end": 164
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 8,
+          "byteOffset": {
+            "start": 123,
+            "end": 128
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "C/mural",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid coat(int edge, int shade) {\n    dab(shade);\n}\nvoid mix(int tone, int base) {\n    int jar = tone;\n    coat(base, jar);\n}\nvoid lesson(int sheet, int paint) {\n    mix(paint, sheet);\n}\n",
+    "file": "Palette.c",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 11,
+      "byteOffset": {
+        "start": 192,
+        "end": 197
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 5,
+            "byteOffset": {
+              "start": 77,
+              "end": 87
+            }
+          },
+          {
+            "file": "Palette.c",
+            "line": 9,
+            "byteOffset": {
+              "start": 146,
+              "end": 161
+            }
+          },
+          {
+            "file": "Palette.c",
+            "line": 12,
+            "byteOffset": {
+              "start": 205,
+              "end": 222
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 11,
+          "byteOffset": {
+            "start": 192,
+            "end": 197
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "C/stamp",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid press(int hue) {\n    dab(23);\n}\nvoid lesson(int sheet, int paint) {\n    press(paint);\n    press(sheet);\n}\n",
+    "file": "Palette.c",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 7,
+      "byteOffset": {
+        "start": 104,
+        "end": 109
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 5,
+            "byteOffset": {
+              "start": 66,
+              "end": 73
+            }
+          },
+          {
+            "file": "Palette.c",
+            "line": 8,
+            "byteOffset": {
+              "start": 117,
+              "end": 129
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 5,
+          "byteOffset": {
+            "start": 70,
+            "end": 72
+          }
+        },
+        "relation": "literal"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 5,
+            "byteOffset": {
+              "start": 66,
+              "end": 73
+            }
+          },
+          {
+            "file": "Palette.c",
+            "line": 9,
+            "byteOffset": {
+              "start": 135,
+              "end": 147
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 5,
+          "byteOffset": {
+            "start": 70,
+            "end": 72
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "C/sky",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int sheet, int paint) {\n    int pot = paint;\n    dab(pot);\n    dab(paint);\n}\n",
+    "file": "Palette.c",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 4,
+      "byteOffset": {
+        "start": 67,
+        "end": 72
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 6,
+            "byteOffset": {
+              "start": 101,
+              "end": 109
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 4,
+          "byteOffset": {
+            "start": 67,
+            "end": 72
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 7,
+            "byteOffset": {
+              "start": 115,
+              "end": 125
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 4,
+          "byteOffset": {
+            "start": 67,
+            "end": 72
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "C/wall",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int paint, int sheet) {\n    dab(sheet);\n    dab(31);\n}\n",
+    "file": "Palette.c",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 4,
+      "byteOffset": {
+        "start": 56,
+        "end": 61
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 5,
+            "byteOffset": {
+              "start": 80,
+              "end": 90
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 4,
+          "byteOffset": {
+            "start": 67,
+            "end": 72
+          }
+        },
+        "relation": "other"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 6,
+            "byteOffset": {
+              "start": 96,
+              "end": 103
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 6,
+          "byteOffset": {
+            "start": 100,
+            "end": 102
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "C/leaf",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid draw(int tone) {\n    dab(tone);\n}\nvoid lesson(int paint, int sheet) {\n    draw(paint);\n    draw(sheet);\n}\n",
+    "file": "Palette.c",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 7,
+      "byteOffset": {
+        "start": 95,
+        "end": 100
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 5,
+            "byteOffset": {
+              "start": 66,
+              "end": 75
+            }
+          },
+          {
+            "file": "Palette.c",
+            "line": 8,
+            "byteOffset": {
+              "start": 119,
+              "end": 130
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 7,
+          "byteOffset": {
+            "start": 95,
+            "end": 100
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 5,
+            "byteOffset": {
+              "start": 66,
+              "end": 75
+            }
+          },
+          {
+            "file": "Palette.c",
+            "line": 9,
+            "byteOffset": {
+              "start": 136,
+              "end": 147
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 7,
+          "byteOffset": {
+            "start": 106,
+            "end": 111
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "C/flower",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid petal(int hue, int seed) {\n    dab(hue);\n    dab(seed);\n}\nvoid lesson(int paint, int sheet) {\n    petal(paint, 7);\n}\n",
+    "file": "Palette.c",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 8,
+      "byteOffset": {
+        "start": 119,
+        "end": 124
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 5,
+            "byteOffset": {
+              "start": 76,
+              "end": 84
+            }
+          },
+          {
+            "file": "Palette.c",
+            "line": 9,
+            "byteOffset": {
+              "start": 143,
+              "end": 158
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 8,
+          "byteOffset": {
+            "start": 119,
+            "end": 124
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 6,
+            "byteOffset": {
+              "start": 90,
+              "end": 99
+            }
+          },
+          {
+            "file": "Palette.c",
+            "line": 9,
+            "byteOffset": {
+              "start": 143,
+              "end": 158
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 9,
+          "byteOffset": {
+            "start": 156,
+            "end": 157
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "C/blend",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int sheet, int paint) {\n    dab(paint + sheet);\n}\n",
+    "file": "Palette.c",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 4,
+      "byteOffset": {
+        "start": 67,
+        "end": 72
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "C/glaze",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int sheet, int paint) {\n    dab(paint);\n    dab(sheet + 2);\n}\n",
+    "file": "Palette.c",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 4,
+      "byteOffset": {
+        "start": 67,
+        "end": 72
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "C/spiral",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid curl(int hue) {\n    dab(hue);\n    if (hue > 0) { curl(hue); }\n}\nvoid lesson(int paint, int sheet) {\n    curl(paint);\n}\n",
+    "file": "Palette.c",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 8,
+      "byteOffset": {
+        "start": 125,
+        "end": 130
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "C/repaint",
+    "language": "C",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int sheet, int paint) {\n    int cup = paint;\n    cup = sheet;\n    dab(cup);\n}\n",
+    "file": "Palette.c",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.c",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.c",
+      "line": 4,
+      "byteOffset": {
+        "start": 67,
+        "end": 72
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.c",
+            "line": 7,
+            "byteOffset": {
+              "start": 118,
+              "end": 126
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.c",
+          "line": 4,
+          "byteOffset": {
+            "start": 56,
+            "end": 61
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "C++/brush",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int sheet, int paint) {\n    dab(paint);\n}\n",
+    "file": "Palette.cpp",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 4,
+      "byteOffset": {
+        "start": 67,
+        "end": 72
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 5,
+            "byteOffset": {
+              "start": 80,
+              "end": 90
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 4,
+          "byteOffset": {
+            "start": 67,
+            "end": 72
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "C++/paper",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int sheet, int paint) {\n    dab(sheet);\n}\n",
+    "file": "Palette.cpp",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 4,
+      "byteOffset": {
+        "start": 67,
+        "end": 72
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 5,
+            "byteOffset": {
+              "start": 80,
+              "end": 90
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 4,
+          "byteOffset": {
+            "start": 56,
+            "end": 61
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "C++/chalk",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int sheet, int paint) {\n    dab(17);\n}\n",
+    "file": "Palette.cpp",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 4,
+      "byteOffset": {
+        "start": 67,
+        "end": 72
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 5,
+            "byteOffset": {
+              "start": 80,
+              "end": 87
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 5,
+          "byteOffset": {
+            "start": 84,
+            "end": 86
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "C++/wash",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int paint, int sheet) {\n    int cup = (paint);\n    int well = cup;\n    dab((well));\n}\n",
+    "file": "Palette.cpp",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 4,
+      "byteOffset": {
+        "start": 56,
+        "end": 61
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 7,
+            "byteOffset": {
+              "start": 123,
+              "end": 134
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 4,
+          "byteOffset": {
+            "start": 56,
+            "end": 61
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "C++/tray",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid pour(int left, int right) {\n    dab(right);\n}\nvoid lesson(int paint, int sheet) {\n    pour(sheet, paint);\n}\n",
+    "file": "Palette.cpp",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 7,
+      "byteOffset": {
+        "start": 107,
+        "end": 112
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 5,
+            "byteOffset": {
+              "start": 77,
+              "end": 87
+            }
+          },
+          {
+            "file": "Palette.cpp",
+            "line": 8,
+            "byteOffset": {
+              "start": 131,
+              "end": 149
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 7,
+          "byteOffset": {
+            "start": 107,
+            "end": 112
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "C++/frame",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid rim(int ink, int border) {\n    int cup = ink;\n    dab(cup);\n}\nvoid lesson(int sheet, int paint) {\n    rim(sheet, paint);\n}\n",
+    "file": "Palette.cpp",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 8,
+      "byteOffset": {
+        "start": 134,
+        "end": 139
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 6,
+            "byteOffset": {
+              "start": 95,
+              "end": 103
+            }
+          },
+          {
+            "file": "Palette.cpp",
+            "line": 9,
+            "byteOffset": {
+              "start": 147,
+              "end": 164
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 8,
+          "byteOffset": {
+            "start": 123,
+            "end": 128
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "C++/mural",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid coat(int edge, int shade) {\n    dab(shade);\n}\nvoid mix(int tone, int base) {\n    int jar = tone;\n    coat(base, jar);\n}\nvoid lesson(int sheet, int paint) {\n    mix(paint, sheet);\n}\n",
+    "file": "Palette.cpp",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 11,
+      "byteOffset": {
+        "start": 192,
+        "end": 197
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 5,
+            "byteOffset": {
+              "start": 77,
+              "end": 87
+            }
+          },
+          {
+            "file": "Palette.cpp",
+            "line": 9,
+            "byteOffset": {
+              "start": 146,
+              "end": 161
+            }
+          },
+          {
+            "file": "Palette.cpp",
+            "line": 12,
+            "byteOffset": {
+              "start": 205,
+              "end": 222
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 11,
+          "byteOffset": {
+            "start": 192,
+            "end": 197
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "C++/stamp",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid press(int hue) {\n    dab(23);\n}\nvoid lesson(int sheet, int paint) {\n    press(paint);\n    press(sheet);\n}\n",
+    "file": "Palette.cpp",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 7,
+      "byteOffset": {
+        "start": 104,
+        "end": 109
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 5,
+            "byteOffset": {
+              "start": 66,
+              "end": 73
+            }
+          },
+          {
+            "file": "Palette.cpp",
+            "line": 8,
+            "byteOffset": {
+              "start": 117,
+              "end": 129
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 5,
+          "byteOffset": {
+            "start": 70,
+            "end": 72
+          }
+        },
+        "relation": "literal"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 5,
+            "byteOffset": {
+              "start": 66,
+              "end": 73
+            }
+          },
+          {
+            "file": "Palette.cpp",
+            "line": 9,
+            "byteOffset": {
+              "start": 135,
+              "end": 147
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 5,
+          "byteOffset": {
+            "start": 70,
+            "end": 72
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "C++/sky",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int sheet, int paint) {\n    int pot = paint;\n    dab(pot);\n    dab(paint);\n}\n",
+    "file": "Palette.cpp",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 4,
+      "byteOffset": {
+        "start": 67,
+        "end": 72
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 6,
+            "byteOffset": {
+              "start": 101,
+              "end": 109
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 4,
+          "byteOffset": {
+            "start": 67,
+            "end": 72
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 7,
+            "byteOffset": {
+              "start": 115,
+              "end": 125
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 4,
+          "byteOffset": {
+            "start": 67,
+            "end": 72
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "C++/wall",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int paint, int sheet) {\n    dab(sheet);\n    dab(31);\n}\n",
+    "file": "Palette.cpp",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 4,
+      "byteOffset": {
+        "start": 56,
+        "end": 61
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 5,
+            "byteOffset": {
+              "start": 80,
+              "end": 90
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 4,
+          "byteOffset": {
+            "start": 67,
+            "end": 72
+          }
+        },
+        "relation": "other"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 6,
+            "byteOffset": {
+              "start": 96,
+              "end": 103
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 6,
+          "byteOffset": {
+            "start": 100,
+            "end": 102
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "C++/leaf",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid draw(int tone) {\n    dab(tone);\n}\nvoid lesson(int paint, int sheet) {\n    draw(paint);\n    draw(sheet);\n}\n",
+    "file": "Palette.cpp",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 7,
+      "byteOffset": {
+        "start": 95,
+        "end": 100
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 5,
+            "byteOffset": {
+              "start": 66,
+              "end": 75
+            }
+          },
+          {
+            "file": "Palette.cpp",
+            "line": 8,
+            "byteOffset": {
+              "start": 119,
+              "end": 130
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 7,
+          "byteOffset": {
+            "start": 95,
+            "end": 100
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 5,
+            "byteOffset": {
+              "start": 66,
+              "end": 75
+            }
+          },
+          {
+            "file": "Palette.cpp",
+            "line": 9,
+            "byteOffset": {
+              "start": 136,
+              "end": 147
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 7,
+          "byteOffset": {
+            "start": 106,
+            "end": 111
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "C++/flower",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid petal(int hue, int seed) {\n    dab(hue);\n    dab(seed);\n}\nvoid lesson(int paint, int sheet) {\n    petal(paint, 7);\n}\n",
+    "file": "Palette.cpp",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 8,
+      "byteOffset": {
+        "start": 119,
+        "end": 124
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 5,
+            "byteOffset": {
+              "start": 76,
+              "end": 84
+            }
+          },
+          {
+            "file": "Palette.cpp",
+            "line": 9,
+            "byteOffset": {
+              "start": 143,
+              "end": 158
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 8,
+          "byteOffset": {
+            "start": 119,
+            "end": 124
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 6,
+            "byteOffset": {
+              "start": 90,
+              "end": 99
+            }
+          },
+          {
+            "file": "Palette.cpp",
+            "line": 9,
+            "byteOffset": {
+              "start": 143,
+              "end": 158
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 9,
+          "byteOffset": {
+            "start": 156,
+            "end": 157
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "C++/blend",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int sheet, int paint) {\n    dab(paint + sheet);\n}\n",
+    "file": "Palette.cpp",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 4,
+      "byteOffset": {
+        "start": 67,
+        "end": 72
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "C++/glaze",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int sheet, int paint) {\n    dab(paint);\n    dab(sheet + 2);\n}\n",
+    "file": "Palette.cpp",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 4,
+      "byteOffset": {
+        "start": 67,
+        "end": 72
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "C++/spiral",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid curl(int hue) {\n    dab(hue);\n    if (hue > 0) { curl(hue); }\n}\nvoid lesson(int paint, int sheet) {\n    curl(paint);\n}\n",
+    "file": "Palette.cpp",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 8,
+      "byteOffset": {
+        "start": 125,
+        "end": 130
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "C++/repaint",
+    "language": "C++",
+    "source": "// 课堂绘画\nvoid dab(int color) {\n}\nvoid lesson(int sheet, int paint) {\n    int cup = paint;\n    cup = sheet;\n    dab(cup);\n}\n",
+    "file": "Palette.cpp",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.cpp",
+      "line": 2,
+      "byteOffset": {
+        "start": 29,
+        "end": 34
+      }
+    },
+    "entry": {
+      "file": "Palette.cpp",
+      "line": 4,
+      "byteOffset": {
+        "start": 67,
+        "end": 72
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.cpp",
+            "line": 7,
+            "byteOffset": {
+              "start": 118,
+              "end": 126
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.cpp",
+          "line": 4,
+          "byteOffset": {
+            "start": 56,
+            "end": 61
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Rust/brush",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn lesson(sheet: i32, paint: i32) {\n    dab(paint);\n}\n",
+    "file": "Palette.rs",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 4,
+      "byteOffset": {
+        "start": 61,
+        "end": 66
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 5,
+            "byteOffset": {
+              "start": 79,
+              "end": 89
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 4,
+          "byteOffset": {
+            "start": 61,
+            "end": 66
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Rust/paper",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn lesson(sheet: i32, paint: i32) {\n    dab(sheet);\n}\n",
+    "file": "Palette.rs",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 4,
+      "byteOffset": {
+        "start": 61,
+        "end": 66
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 5,
+            "byteOffset": {
+              "start": 79,
+              "end": 89
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 4,
+          "byteOffset": {
+            "start": 49,
+            "end": 54
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Rust/chalk",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn lesson(sheet: i32, paint: i32) {\n    dab(17);\n}\n",
+    "file": "Palette.rs",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 4,
+      "byteOffset": {
+        "start": 61,
+        "end": 66
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 5,
+            "byteOffset": {
+              "start": 79,
+              "end": 86
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 5,
+          "byteOffset": {
+            "start": 83,
+            "end": 85
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Rust/wash",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn lesson(paint: i32, sheet: i32) {\n    let cup = (paint);\n    let well = cup;\n    dab((well));\n}\n",
+    "file": "Palette.rs",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 4,
+      "byteOffset": {
+        "start": 49,
+        "end": 54
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 7,
+            "byteOffset": {
+              "start": 122,
+              "end": 133
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 4,
+          "byteOffset": {
+            "start": 49,
+            "end": 54
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Rust/tray",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn pour(left: i32, right: i32) {\n    dab(right);\n}\nfn lesson(paint: i32, sheet: i32) {\n    pour(sheet, paint);\n}\n",
+    "file": "Palette.rs",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 7,
+      "byteOffset": {
+        "start": 100,
+        "end": 105
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 5,
+            "byteOffset": {
+              "start": 76,
+              "end": 86
+            }
+          },
+          {
+            "file": "Palette.rs",
+            "line": 8,
+            "byteOffset": {
+              "start": 130,
+              "end": 148
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 7,
+          "byteOffset": {
+            "start": 100,
+            "end": 105
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Rust/frame",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn rim(ink: i32, border: i32) {\n    let cup = ink;\n    dab(cup);\n}\nfn lesson(sheet: i32, paint: i32) {\n    rim(sheet, paint);\n}\n",
+    "file": "Palette.rs",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 8,
+      "byteOffset": {
+        "start": 128,
+        "end": 133
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 6,
+            "byteOffset": {
+              "start": 94,
+              "end": 102
+            }
+          },
+          {
+            "file": "Palette.rs",
+            "line": 9,
+            "byteOffset": {
+              "start": 146,
+              "end": 163
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 8,
+          "byteOffset": {
+            "start": 116,
+            "end": 121
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Rust/mural",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn coat(edge: i32, shade: i32) {\n    dab(shade);\n}\nfn mix(tone: i32, base: i32) {\n    let jar = tone;\n    coat(base, jar);\n}\nfn lesson(sheet: i32, paint: i32) {\n    mix(paint, sheet);\n}\n",
+    "file": "Palette.rs",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 11,
+      "byteOffset": {
+        "start": 186,
+        "end": 191
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 5,
+            "byteOffset": {
+              "start": 76,
+              "end": 86
+            }
+          },
+          {
+            "file": "Palette.rs",
+            "line": 9,
+            "byteOffset": {
+              "start": 145,
+              "end": 160
+            }
+          },
+          {
+            "file": "Palette.rs",
+            "line": 12,
+            "byteOffset": {
+              "start": 204,
+              "end": 221
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 11,
+          "byteOffset": {
+            "start": 186,
+            "end": 191
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Rust/stamp",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn press(hue: i32) {\n    dab(23);\n}\nfn lesson(sheet: i32, paint: i32) {\n    press(paint);\n    press(sheet);\n}\n",
+    "file": "Palette.rs",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 7,
+      "byteOffset": {
+        "start": 97,
+        "end": 102
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 5,
+            "byteOffset": {
+              "start": 64,
+              "end": 71
+            }
+          },
+          {
+            "file": "Palette.rs",
+            "line": 8,
+            "byteOffset": {
+              "start": 115,
+              "end": 127
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 5,
+          "byteOffset": {
+            "start": 68,
+            "end": 70
+          }
+        },
+        "relation": "literal"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 5,
+            "byteOffset": {
+              "start": 64,
+              "end": 71
+            }
+          },
+          {
+            "file": "Palette.rs",
+            "line": 9,
+            "byteOffset": {
+              "start": 133,
+              "end": 145
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 5,
+          "byteOffset": {
+            "start": 68,
+            "end": 70
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Rust/sky",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn lesson(sheet: i32, paint: i32) {\n    let pot = paint;\n    dab(pot);\n    dab(paint);\n}\n",
+    "file": "Palette.rs",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 4,
+      "byteOffset": {
+        "start": 61,
+        "end": 66
+      }
+    },
+    "comparison": "all-copies",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 6,
+            "byteOffset": {
+              "start": 100,
+              "end": 108
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 4,
+          "byteOffset": {
+            "start": 61,
+            "end": 66
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 7,
+            "byteOffset": {
+              "start": 114,
+              "end": 124
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 4,
+          "byteOffset": {
+            "start": 61,
+            "end": 66
+          }
+        },
+        "relation": "entry"
+      }
+    ]
+  },
+  {
+    "id": "Rust/wall",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn lesson(paint: i32, sheet: i32) {\n    dab(sheet);\n    dab(31);\n}\n",
+    "file": "Palette.rs",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 4,
+      "byteOffset": {
+        "start": 49,
+        "end": 54
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 5,
+            "byteOffset": {
+              "start": 79,
+              "end": 89
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 4,
+          "byteOffset": {
+            "start": 61,
+            "end": 66
+          }
+        },
+        "relation": "other"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 6,
+            "byteOffset": {
+              "start": 95,
+              "end": 102
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 6,
+          "byteOffset": {
+            "start": 99,
+            "end": 101
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Rust/leaf",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn draw(tone: i32) {\n    dab(tone);\n}\nfn lesson(paint: i32, sheet: i32) {\n    draw(paint);\n    draw(sheet);\n}\n",
+    "file": "Palette.rs",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 7,
+      "byteOffset": {
+        "start": 87,
+        "end": 92
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 5,
+            "byteOffset": {
+              "start": 64,
+              "end": 73
+            }
+          },
+          {
+            "file": "Palette.rs",
+            "line": 8,
+            "byteOffset": {
+              "start": 117,
+              "end": 128
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 7,
+          "byteOffset": {
+            "start": 87,
+            "end": 92
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 5,
+            "byteOffset": {
+              "start": 64,
+              "end": 73
+            }
+          },
+          {
+            "file": "Palette.rs",
+            "line": 9,
+            "byteOffset": {
+              "start": 134,
+              "end": 145
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 7,
+          "byteOffset": {
+            "start": 99,
+            "end": 104
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  },
+  {
+    "id": "Rust/flower",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn petal(hue: i32, seed: i32) {\n    dab(hue);\n    dab(seed);\n}\nfn lesson(paint: i32, sheet: i32) {\n    petal(paint, 7);\n}\n",
+    "file": "Palette.rs",
+    "group": "score",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 8,
+      "byteOffset": {
+        "start": 112,
+        "end": 117
+      }
+    },
+    "comparison": "mixed",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 5,
+            "byteOffset": {
+              "start": 75,
+              "end": 83
+            }
+          },
+          {
+            "file": "Palette.rs",
+            "line": 9,
+            "byteOffset": {
+              "start": 142,
+              "end": 157
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 8,
+          "byteOffset": {
+            "start": 112,
+            "end": 117
+          }
+        },
+        "relation": "entry"
+      },
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 6,
+            "byteOffset": {
+              "start": 89,
+              "end": 98
+            }
+          },
+          {
+            "file": "Palette.rs",
+            "line": 9,
+            "byteOffset": {
+              "start": 142,
+              "end": 157
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 9,
+          "byteOffset": {
+            "start": 155,
+            "end": 156
+          }
+        },
+        "relation": "literal"
+      }
+    ]
+  },
+  {
+    "id": "Rust/blend",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn lesson(sheet: i32, paint: i32) {\n    dab(paint + sheet);\n}\n",
+    "file": "Palette.rs",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 4,
+      "byteOffset": {
+        "start": 61,
+        "end": 66
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "Rust/glaze",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn lesson(sheet: i32, paint: i32) {\n    dab(paint);\n    dab(sheet + 2);\n}\n",
+    "file": "Palette.rs",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 4,
+      "byteOffset": {
+        "start": 61,
+        "end": 66
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "Rust/spiral",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn curl(hue: i32) {\n    dab(hue);\n    if hue > 0 { curl(hue); }\n}\nfn lesson(paint: i32, sheet: i32) {\n    curl(paint);\n}\n",
+    "file": "Palette.rs",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 8,
+      "byteOffset": {
+        "start": 115,
+        "end": 120
+      }
+    },
+    "comparison": "unknown",
+    "routes": []
+  },
+  {
+    "id": "Rust/repaint",
+    "language": "Rust",
+    "source": "// 课堂绘画\nfn dab(color: i32) {\n}\nfn lesson(sheet: i32, paint: i32) {\n    let mut cup = paint;\n    cup = sheet;\n    dab(cup);\n}\n",
+    "file": "Palette.rs",
+    "group": "guard",
+    "receiver": {
+      "file": "Palette.rs",
+      "line": 2,
+      "byteOffset": {
+        "start": 23,
+        "end": 28
+      }
+    },
+    "entry": {
+      "file": "Palette.rs",
+      "line": 4,
+      "byteOffset": {
+        "start": 61,
+        "end": 66
+      }
+    },
+    "comparison": "no-copy",
+    "routes": [
+      {
+        "calls": [
+          {
+            "file": "Palette.rs",
+            "line": 7,
+            "byteOffset": {
+              "start": 121,
+              "end": 129
+            }
+          }
+        ],
+        "origin": {
+          "file": "Palette.rs",
+          "line": 4,
+          "byteOffset": {
+            "start": 49,
+            "end": 54
+          }
+        },
+        "relation": "other"
+      }
+    ]
+  }
+]

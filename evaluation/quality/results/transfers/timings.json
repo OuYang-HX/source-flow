@@ -1,0 +1,2828 @@
+{
+  "linux-a": {
+    "groups": [
+      {
+        "case": [
+          1,
+          1,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 38532,
+            "median_ns": 28893.5,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 346775,
+            "median_ns": 278202.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 71523,
+            "median_ns": 60593.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 80300,
+            "median_ns": 69203.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          1,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 215882,
+            "median_ns": 201575.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 883704,
+            "median_ns": 867713.5,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 80470,
+            "median_ns": 59355.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 73968,
+            "median_ns": 71548.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          2,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 36628,
+            "median_ns": 30677.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 337868,
+            "median_ns": 325875.5,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 77665,
+            "median_ns": 68963.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 89286,
+            "median_ns": 78125.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          2,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 224438,
+            "median_ns": 202056.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1000932,
+            "median_ns": 910679.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 77213,
+            "median_ns": 70135.5,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 95748,
+            "median_ns": 83004.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          3,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 89156,
+            "median_ns": 33111.5,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 727493,
+            "median_ns": 386108.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 99255,
+            "median_ns": 80289.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 168413,
+            "median_ns": 95517.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          3,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 247690,
+            "median_ns": 210315.5,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1192467,
+            "median_ns": 1004704.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 96449,
+            "median_ns": 83891.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 114553,
+            "median_ns": 99134.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          1,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 44613,
+            "median_ns": 38606.5,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 613561,
+            "median_ns": 519767.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 97502,
+            "median_ns": 84437.5,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 108382,
+            "median_ns": 97546.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          1,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 235638,
+            "median_ns": 209815.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1216592,
+            "median_ns": 1102045.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 101208,
+            "median_ns": 85959.5,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 125724,
+            "median_ns": 101854.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          2,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 82182,
+            "median_ns": 53765.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1002073,
+            "median_ns": 842131.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 249084,
+            "median_ns": 227853.5,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 279650,
+            "median_ns": 243307.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          2,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 259683,
+            "median_ns": 222143.5,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1628940,
+            "median_ns": 1432614.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 245787,
+            "median_ns": 231731.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 274320,
+            "median_ns": 246828.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          3,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 56905,
+            "median_ns": 52462.5,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 1050253,
+            "median_ns": 966807.5,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 297524,
+            "median_ns": 266696.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 319343,
+            "median_ns": 282460.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          3,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 282325,
+            "median_ns": 225149.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 3750855,
+            "median_ns": 1557676.5,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 323000,
+            "median_ns": 267021.5,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 405184,
+            "median_ns": 282750.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          1,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 58719,
+            "median_ns": 53128.5,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 952001,
+            "median_ns": 903705.5,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 165227,
+            "median_ns": 135117.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 171439,
+            "median_ns": 149487.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          1,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 248192,
+            "median_ns": 222589.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1582433,
+            "median_ns": 1468912.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 160659,
+            "median_ns": 132511.5,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 180626,
+            "median_ns": 148732.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          2,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 89767,
+            "median_ns": 67475.5,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 3232422,
+            "median_ns": 1331601.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 292524,
+            "median_ns": 248782.5,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 431171,
+            "median_ns": 270898.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          2,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 260384,
+            "median_ns": 235869.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 1934958,
+            "median_ns": 1852595.5,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 307342,
+            "median_ns": 245175.5,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 293747,
+            "median_ns": 262223.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          3,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 86090,
+            "median_ns": 75490.5,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 1595126,
+            "median_ns": 1465760.5,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 256056,
+            "median_ns": 218145.5,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 270814,
+            "median_ns": 237477.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          3,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 279119,
+            "median_ns": 235718.5,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 2085808,
+            "median_ns": 1967539.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 222163,
+            "median_ns": 209809.5,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 266696,
+            "median_ns": 228725.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          1,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 56404,
+            "median_ns": 52147.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 936541,
+            "median_ns": 839842.5,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 122828,
+            "median_ns": 113501.5,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 148456,
+            "median_ns": 127522.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          1,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 241690,
+            "median_ns": 219859.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 1526398,
+            "median_ns": 1407643.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 121265,
+            "median_ns": 113461.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 153646,
+            "median_ns": 129806.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          2,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 75931,
+            "median_ns": 66959.5,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 1234746,
+            "median_ns": 1131133.5,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 142124,
+            "median_ns": 115590.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 149448,
+            "median_ns": 132416.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          2,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 269952,
+            "median_ns": 229326.5,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 1835433,
+            "median_ns": 1678756.5,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 136003,
+            "median_ns": 117598.5,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 156401,
+            "median_ns": 130798.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          3,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 101599,
+            "median_ns": 80179.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 1514507,
+            "median_ns": 1379280.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 124241,
+            "median_ns": 116777.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 176278,
+            "median_ns": 132010.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          3,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 261036,
+            "median_ns": 243963.5,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 2092602,
+            "median_ns": 1947346.5,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 153736,
+            "median_ns": 114848.5,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 161150,
+            "median_ns": 133123.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      }
+    ],
+    "runs": 16,
+    "warmups": 2
+  },
+  "linux-b": {
+    "groups": [
+      {
+        "case": [
+          1,
+          1,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 53801,
+            "median_ns": 48695.5,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 480225,
+            "median_ns": 429020.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 111892,
+            "median_ns": 108866.5,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 133342,
+            "median_ns": 115621.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          1,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 457905,
+            "median_ns": 426184.5,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1506617,
+            "median_ns": 1377340.5,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 124881,
+            "median_ns": 111081.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 125281,
+            "median_ns": 118556.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          2,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 59721,
+            "median_ns": 53830.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 575747,
+            "median_ns": 537801.5,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 131321,
+            "median_ns": 129226.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 148221,
+            "median_ns": 135201.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          2,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 459815,
+            "median_ns": 433460.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1605888,
+            "median_ns": 1480606.5,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 141961,
+            "median_ns": 131682.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 156272,
+            "median_ns": 138611.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          3,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 84291,
+            "median_ns": 60961.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 891830,
+            "median_ns": 635662.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 158652,
+            "median_ns": 147852.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 179022,
+            "median_ns": 154931.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          3,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 502596,
+            "median_ns": 437674.5,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1623568,
+            "median_ns": 1589188.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 151992,
+            "median_ns": 150377.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 173772,
+            "median_ns": 159022.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          1,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 79641,
+            "median_ns": 70905.5,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 904090,
+            "median_ns": 878395.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 174662,
+            "median_ns": 162217.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 180912,
+            "median_ns": 171672.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          1,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 470075,
+            "median_ns": 449055.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1970913,
+            "median_ns": 1803040.5,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 173972,
+            "median_ns": 161471.5,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 203252,
+            "median_ns": 173141.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          2,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 141401,
+            "median_ns": 98391.5,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1551088,
+            "median_ns": 1412780.5,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 431175,
+            "median_ns": 395764.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 443795,
+            "median_ns": 408655.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          2,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 702337,
+            "median_ns": 486520.5,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 3498510,
+            "median_ns": 2377877.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 493845,
+            "median_ns": 391775.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 532996,
+            "median_ns": 406905.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          3,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 135901,
+            "median_ns": 99861.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 1752690,
+            "median_ns": 1650693.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 521986,
+            "median_ns": 460975.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 527226,
+            "median_ns": 474741.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          3,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 1206144,
+            "median_ns": 478095.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 3442148,
+            "median_ns": 2595304.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 1143353,
+            "median_ns": 458280.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 1209713,
+            "median_ns": 471390.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          1,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 112551,
+            "median_ns": 102126.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1674629,
+            "median_ns": 1559692.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 257403,
+            "median_ns": 244757.5,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 287053,
+            "median_ns": 258197.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          1,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 640317,
+            "median_ns": 489250.5,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 4327429,
+            "median_ns": 2556844.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 628557,
+            "median_ns": 243917.5,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 627737,
+            "median_ns": 257703.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          2,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 167842,
+            "median_ns": 129341.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 2629640,
+            "median_ns": 2216800.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 614427,
+            "median_ns": 429345.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 623687,
+            "median_ns": 444935.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          2,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 1294335,
+            "median_ns": 514805.5,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 4131126,
+            "median_ns": 3195101.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 1056212,
+            "median_ns": 426264.5,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 1125623,
+            "median_ns": 441005.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          3,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 232433,
+            "median_ns": 164191.5,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 3905973,
+            "median_ns": 2646680.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 994651,
+            "median_ns": 397179.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 961341,
+            "median_ns": 413569.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          3,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 581686,
+            "median_ns": 537301.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 3646570,
+            "median_ns": 3558035.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 1180643,
+            "median_ns": 387394.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 493886,
+            "median_ns": 404634.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          1,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 155511,
+            "median_ns": 125821.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 2040523,
+            "median_ns": 1649253.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 275723,
+            "median_ns": 228052.5,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 337154,
+            "median_ns": 254778.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          1,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 646467,
+            "median_ns": 528500.5,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 3665201,
+            "median_ns": 2727410.5,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 284973,
+            "median_ns": 242592.5,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 382115,
+            "median_ns": 259153.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          2,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 160711,
+            "median_ns": 141507.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 2255815,
+            "median_ns": 2099818.5,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 252553,
+            "median_ns": 228378.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 284313,
+            "median_ns": 242078.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          2,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 580186,
+            "median_ns": 521956.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 3387698,
+            "median_ns": 3029799.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 246942,
+            "median_ns": 226292.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 272723,
+            "median_ns": 242493.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          3,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 193592,
+            "median_ns": 169386.5,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 2663930,
+            "median_ns": 2578214.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 301563,
+            "median_ns": 230652.5,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 286393,
+            "median_ns": 246597.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          3,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 568406,
+            "median_ns": 551846.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 3765832,
+            "median_ns": 3524959.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 243633,
+            "median_ns": 225418.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 270733,
+            "median_ns": 243067.5,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      }
+    ],
+    "runs": 16,
+    "warmups": 2
+  },
+  "windows": {
+    "groups": [
+      {
+        "case": [
+          1,
+          1,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 60000,
+            "median_ns": 55200.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 519300,
+            "median_ns": 465750.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 96700,
+            "median_ns": 94300.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 125900,
+            "median_ns": 112550.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          1,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 527200,
+            "median_ns": 477250.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1475300,
+            "median_ns": 1452200.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 103600,
+            "median_ns": 94600.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 125500,
+            "median_ns": 116850.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          2,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 72600,
+            "median_ns": 62100.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 666100,
+            "median_ns": 575300.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 128600,
+            "median_ns": 111200.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 142200,
+            "median_ns": 132350.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          2,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 594100,
+            "median_ns": 493950.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1861500,
+            "median_ns": 1595600.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 124400,
+            "median_ns": 115500.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 164000,
+            "median_ns": 136750.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          3,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 69300,
+            "median_ns": 68800.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 709500,
+            "median_ns": 670350.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 134400,
+            "median_ns": 127850.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 163300,
+            "median_ns": 148450.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          1,
+          3,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 513800,
+            "median_ns": 495600.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1777500,
+            "median_ns": 1666550.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 137000,
+            "median_ns": 129950.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 182400,
+            "median_ns": 151650.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          1,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 104600,
+            "median_ns": 80000.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 945100,
+            "median_ns": 894050.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 152500,
+            "median_ns": 139400.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 169200,
+            "median_ns": 160950.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          1,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 547700,
+            "median_ns": 508250.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 2020100,
+            "median_ns": 1878450.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 192900,
+            "median_ns": 137550.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 178200,
+            "median_ns": 163950.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          2,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 102200,
+            "median_ns": 98350.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1446600,
+            "median_ns": 1375050.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 379100,
+            "median_ns": 340600.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 377300,
+            "median_ns": 362650.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          2,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 544300,
+            "median_ns": 525800.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 2478100,
+            "median_ns": 2367250.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 384100,
+            "median_ns": 340700.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 441200,
+            "median_ns": 368950.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          3,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 112400,
+            "median_ns": 104650.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 1705500,
+            "median_ns": 1537850.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 394800,
+            "median_ns": 388550.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 419500,
+            "median_ns": 406950.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          3,
+          3,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 569600,
+            "median_ns": 522100.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 2697800,
+            "median_ns": 2559500.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 413000,
+            "median_ns": 396050.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 434100,
+            "median_ns": 419900.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          1,
+          0
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 114800,
+            "median_ns": 111000.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 1547900,
+            "median_ns": 1504500.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 216200,
+            "median_ns": 209800.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 241700,
+            "median_ns": 233000.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          1,
+          48
+        ],
+        "causes": {},
+        "costs": {
+          "build": {
+            "max_ns": 539700,
+            "median_ns": 528350.0,
+            "n": 16
+          },
+          "first/solved": {
+            "max_ns": 2541300,
+            "median_ns": 2496550.0,
+            "n": 16
+          },
+          "move/solved": {
+            "max_ns": 218500,
+            "median_ns": 206900.0,
+            "n": 16
+          },
+          "repeat/solved": {
+            "max_ns": 259300,
+            "median_ns": 233750.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/solved": 16,
+          "measured/move/solved": 16,
+          "measured/repeat/solved": 16,
+          "warm/first/solved": 2,
+          "warm/move/solved": 2,
+          "warm/repeat/solved": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          2,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 157300,
+            "median_ns": 134050.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 2299900,
+            "median_ns": 2065450.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 457200,
+            "median_ns": 363900.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 621800,
+            "median_ns": 386950.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          2,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 744900,
+            "median_ns": 557950.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 3684300,
+            "median_ns": 3045550.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 470800,
+            "median_ns": 366750.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 451700,
+            "median_ns": 390700.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          3,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 172500,
+            "median_ns": 163050.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 2559000,
+            "median_ns": 2437600.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 380100,
+            "median_ns": 330300.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 371300,
+            "median_ns": 356400.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          6,
+          3,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer output limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 610200,
+            "median_ns": 582850.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 4014000,
+            "median_ns": 3451250.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 347700,
+            "median_ns": 330500.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 386000,
+            "median_ns": 358100.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          1,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 121300,
+            "median_ns": 112050.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 1506700,
+            "median_ns": 1431500.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 193400,
+            "median_ns": 180200.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 214800,
+            "median_ns": 204900.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          1,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 573500,
+            "median_ns": 530550.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 2602600,
+            "median_ns": 2443200.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 186700,
+            "median_ns": 180950.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 218100,
+            "median_ns": 207400.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          2,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 162100,
+            "median_ns": 149700.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 2153900,
+            "median_ns": 1942950.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 191400,
+            "median_ns": 181550.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 239600,
+            "median_ns": 207600.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          2,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 580300,
+            "median_ns": 565650.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 3071200,
+            "median_ns": 2971950.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 195100,
+            "median_ns": 183550.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 225900,
+            "median_ns": 212050.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          3,
+          0
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 192800,
+            "median_ns": 183250.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 2630200,
+            "median_ns": 2417150.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 194500,
+            "median_ns": 181500.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 225900,
+            "median_ns": 209400.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      },
+      {
+        "case": [
+          7,
+          3,
+          48
+        ],
+        "causes": {
+          "exhausted/input transfer depth limit exceeded": 54
+        },
+        "costs": {
+          "build": {
+            "max_ns": 644200,
+            "median_ns": 600050.0,
+            "n": 16
+          },
+          "first/exhausted": {
+            "max_ns": 3645000,
+            "median_ns": 3443650.0,
+            "n": 16
+          },
+          "move/exhausted": {
+            "max_ns": 192600,
+            "median_ns": 184950.0,
+            "n": 16
+          },
+          "repeat/exhausted": {
+            "max_ns": 226700,
+            "median_ns": 213500.0,
+            "n": 16
+          }
+        },
+        "counts": {
+          "measured/first/exhausted": 16,
+          "measured/move/exhausted": 16,
+          "measured/repeat/exhausted": 16,
+          "warm/first/exhausted": 2,
+          "warm/move/exhausted": 2,
+          "warm/repeat/exhausted": 2
+        }
+      }
+    ],
+    "runs": 16,
+    "warmups": 2
+  }
+}

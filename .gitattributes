@@ -6,6 +6,10 @@ evaluation/quality/results/** text eol=lf
 evaluation/quality/results/**/*.gz binary
 evaluation/quality/controls/** text eol=lf
 evaluation/quality/*.py text eol=lf
+# Reproduction receipts cover protocols and their independent unit tests.
+# Keep bytes identical even on core.autocrlf=true checkouts.
+evaluation/quality/*.md text eol=lf
+tests/*.py text eol=lf
 # Preregistered manifests are checked byte for byte on every platform.
 evaluation/quality/*_lock.json text eol=lf
 evaluation/quality/return_evidence.json text eol=lf
