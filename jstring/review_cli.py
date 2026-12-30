@@ -35,6 +35,8 @@ def add_review(commands):
     mapping.add_argument("--capture", help="single capture name, e.g. TITLE")
     mapping.add_argument("--bindings", help="JSON mapping each ruleId to a capture name")
     cmd.add_argument("--format", choices=("report", "context", "context-pages"), default="report")
+    cmd.add_argument("--spool-pages", action="store_true",
+                     help="allow temporary files for context-pages output over 256 KiB")
     cmd.add_argument("--include-values", action="store_true", help="show values and numeric intervals in report only")
     cmd.add_argument("--context-bytes", type=int, default=65536, help="context size including LF")
     cmd.add_argument("--max-report-bytes", type=int, help="report size limit (32 MiB for schema v2)")
@@ -85,6 +87,8 @@ def _run(args) -> int:
         raise ValueError("--before requires --base")
     if args.format != "report" and args.include_values:
         raise ValueError("--include-values is only available for --format report")
+    if args.spool_pages and args.format != "context-pages":
+        raise ValueError("--spool-pages requires --format context-pages")
     if min(args.input_bytes, args.max_records, args.context_bytes) <= 0:
         raise ValueError("review limits must be positive")
     if [args.before, args.after, args.bindings].count("-") > 1:
@@ -128,7 +132,13 @@ def _run(args) -> int:
     if args.format == "context":
         _write_output(context_json(report, max_bytes=args.context_bytes))
     elif args.format == "context-pages":
-        _write_pages(context_pages(report, max_bytes=args.context_bytes))
+        pages = context_pages(report, max_bytes=args.context_bytes)
+        if args.spool_pages:
+            _write_pages(pages)
+        else:
+            # Finish validation before writing any bytes. No second joined copy.
+            for page in list(pages):
+                _write_output(page)
     else:
         _write_output(_encode_report(report, args.max_report_bytes))
     if stats is not None:

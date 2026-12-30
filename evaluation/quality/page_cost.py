@@ -95,6 +95,8 @@ def measure(cli, report, peak):
     cli.add_review(parser.add_subparsers())
     args = parser.parse_args(["review", "--units", "--format", "context-pages",
                               "--context-bytes", str(BUDGET), "canvas.py"])
+    if hasattr(args, "spool_pages"):
+        args.spool_pages = True  # Preserve the two-arm protocol on opt-in versions.
     pair = SimpleNamespace(after={}, base_id=None, head_id="canvas")
     sink = Sink()
     with patch("jstring.git_snapshot.read_pair", lambda *a, **kw: pair), \

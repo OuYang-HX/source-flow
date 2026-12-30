@@ -17,11 +17,12 @@ def sample():
                 mappingLimited=[], items=[dict(row, file=f"{i}例.py") for i in range(4)])
 
 
-def emit(report, stdout):
+def emit(report, stdout, *, spool=True):
     parser = argparse.ArgumentParser()
     review_cli.add_review(parser.add_subparsers())
     args = parser.parse_args(["review", "--units", "--format", "context-pages",
-                              "--context-bytes", "300", "例.py"])
+                              "--context-bytes", "300",
+                              *(["--spool-pages"] if spool else []), "例.py"])
     pair = SimpleNamespace(after={}, base_id=None, head_id="demo")
     with patch("jstring.git_snapshot.read_pair", return_value=pair), \
             patch("jstring.review.review", return_value=report), \
@@ -30,6 +31,26 @@ def emit(report, stdout):
 
 
 class PageOutputTests(unittest.TestCase):
+    def test_spool_requires_pages_before_git(self):
+        parser = argparse.ArgumentParser()
+        review_cli.add_review(parser.add_subparsers())
+        for mode in ("context", "report"):
+            args = parser.parse_args(["review", "--units", "--format", mode,
+                                      "--spool-pages", "例.py"])
+            with patch("jstring.git_snapshot.read_pair", side_effect=AssertionError("Git read")), \
+                    self.assertRaisesRegex(ValueError, "requires --format context-pages"):
+                args.run(args)
+
+    def test_default_never_spools_and_writes_individual_pages(self):
+        report = sample()
+        pages = list(context_pages(report, max_bytes=300))
+        self.assertGreater(len(pages), 1)
+        chunks = []
+        out = SimpleNamespace(buffer=SimpleNamespace(write=chunks.append))
+        with patch("tempfile.SpooledTemporaryFile", side_effect=AssertionError("unexpected buffer")):
+            self.assertEqual(emit(report, out, spool=False), 0)
+        self.assertEqual(chunks, pages)
+
     def test_one_page_does_not_construct_a_spool(self):
         report = sample()
         report["items"].clear()
@@ -68,10 +89,11 @@ class PageOutputTests(unittest.TestCase):
                                 (float("nan"), "Out of range float")]:
             report = sample()
             report["items"][-1]["reasons"] = [reason]
-            out = io.StringIO()
-            with self.assertRaisesRegex(ValueError, message):
-                emit(report, out)
-            self.assertEqual(out.getvalue(), "")
+            for spool in (False, True):
+                out = io.StringIO()
+                with self.assertRaisesRegex(ValueError, message):
+                    emit(report, out, spool=spool)
+                self.assertEqual(out.getvalue(), "")
 
     def test_spill_failure_emits_nothing(self):
         out = io.StringIO()
