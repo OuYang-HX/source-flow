@@ -15,7 +15,7 @@ from jstring.languages import canonical
 from . import evidence
 from .replay import _check, _json
 
-ROOT = evidence.ROOT / "results" / "badge"
+ROOT = evidence.ROOT / "results" / "gouache"
 GRAMMARS = tuple(matrix.GRAMMARS)
 OBSERVED = frozenset({"pair", "juliet", "fact"})
 
@@ -155,6 +155,11 @@ def lookup(number, language, folder=ROOT):
         from . import badge_study
         path, rules = badge_study.rules(badge_study.ROOT, lang)
         pack = badge_study.ROOT.relative_to(evidence.ROOT.parents[1]).as_posix() + "/" + path
+        result.update(pack=pack, rules=rules)
+    if number == 372 and (result["sourceFacts"] or {}).get("contract") == "event-membership-equals-condition":
+        from . import gouache_study
+        path, rules = gouache_study.rules(gouache_study.ROOT, lang)
+        pack = gouache_study.ROOT.relative_to(evidence.ROOT.parents[1]).as_posix() + "/" + path
         result.update(pack=pack, rules=rules)
     if number in {231, 238, 240} and result["sourceFacts"]:
         from . import palette_study, tiles_probe

@@ -1,0 +1,6 @@
+id: decision-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: if_statement

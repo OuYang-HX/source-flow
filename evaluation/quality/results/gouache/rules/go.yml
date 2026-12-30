@@ -1,0 +1,6 @@
+id: decision-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: if_statement

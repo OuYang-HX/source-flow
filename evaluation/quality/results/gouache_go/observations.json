@@ -1,0 +1,1385 @@
+{
+  "languages": {
+    "go": {
+      "protection": {
+        "after": {
+          "missed": 0,
+          "overclaimed": 0,
+          "refused": 8
+        },
+        "before": {
+          "missed": 0,
+          "overclaimed": 0,
+          "refused": 8
+        },
+        "cases": 8,
+        "regressions": 0
+      },
+      "regular": {
+        "after": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 16,
+          "TP": 16,
+          "exact": 32,
+          "missed": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "before": {
+          "FN": 0,
+          "FP": 16,
+          "TN": 0,
+          "TP": 16,
+          "exact": 0,
+          "missed": 0,
+          "unknown": 32,
+          "wrong": 0
+        },
+        "cases": 32,
+        "regressions": 0
+      }
+    }
+  },
+  "positions": 118,
+  "records": [
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 2
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 2
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_01",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "mixed",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 0,
+            "condition": true,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_02",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 3
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_03",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "mixed",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 2
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_04",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 2
+          },
+          {
+            "before": 2,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_05",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "mixed",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 2
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_06",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 2
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 2
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_07",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "mixed",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 0,
+            "condition": true,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_08",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 2,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_09",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 2,
+        "status": "none",
+        "support": [
+          {
+            "before": 0,
+            "condition": true,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_10",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 3,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 2
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_11",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 3,
+        "status": "none",
+        "support": [
+          {
+            "before": 0,
+            "condition": true,
+            "matches": false,
+            "supportCount": 2
+          },
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_12",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 2,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_13",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 2,
+        "status": "none",
+        "support": [
+          {
+            "before": 0,
+            "condition": true,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_14",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 3,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 2
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_15",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 1,
+        "status": "none",
+        "support": [
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_16",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "mixed",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 0,
+            "condition": true,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_17",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 2
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 2
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_18",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "mixed",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 2
+          },
+          {
+            "before": 0,
+            "condition": true,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_19",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 3
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_20",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "mixed",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 2,
+            "condition": true,
+            "matches": false,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_21",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 3
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_22",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "mixed",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 0,
+            "condition": true,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_23",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 4,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 2
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 2
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_24",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 2,
+        "status": "none",
+        "support": [
+          {
+            "before": 0,
+            "condition": true,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_25",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 2,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_26",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 3,
+        "status": "none",
+        "support": [
+          {
+            "before": 0,
+            "condition": true,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 2
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_27",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 3,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 2
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_28",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 2,
+        "status": "none",
+        "support": [
+          {
+            "before": 0,
+            "condition": true,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_29",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 2,
+        "status": "all",
+        "support": [
+          {
+            "before": 0,
+            "condition": false,
+            "matches": true,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_30",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": true
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 3,
+        "status": "none",
+        "support": [
+          {
+            "before": 0,
+            "condition": true,
+            "matches": false,
+            "supportCount": 1
+          },
+          {
+            "before": 1,
+            "condition": false,
+            "matches": false,
+            "supportCount": 2
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_31",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "exact",
+        "review": false
+      },
+      "before": {
+        "outcome": "unknown",
+        "review": true
+      },
+      "expected": {
+        "reachedInputs": 1,
+        "status": "all",
+        "support": [
+          {
+            "before": 1,
+            "condition": true,
+            "matches": true,
+            "supportCount": 1
+          }
+        ]
+      },
+      "group": "regular",
+      "id": "gouache_32",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "refused",
+        "review": true
+      },
+      "before": {
+        "outcome": "refused",
+        "review": true
+      },
+      "expected": null,
+      "group": "protection",
+      "id": "gouache_33",
+      "language": "go",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "refused",
+        "review": true
+      },
+      "before": {
+        "outcome": "refused",
+        "review": true
+      },
+      "expected": null,
+      "group": "protection",
+      "id": "gouache_34",
+      "language": "go",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "refused",
+        "review": true
+      },
+      "before": {
+        "outcome": "refused",
+        "review": true
+      },
+      "expected": null,
+      "group": "protection",
+      "id": "gouache_35",
+      "language": "go",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "refused",
+        "review": true
+      },
+      "before": {
+        "outcome": "refused",
+        "review": true
+      },
+      "expected": null,
+      "group": "protection",
+      "id": "gouache_36",
+      "language": "go",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "refused",
+        "review": true
+      },
+      "before": {
+        "outcome": "refused",
+        "review": true
+      },
+      "expected": null,
+      "group": "protection",
+      "id": "gouache_37",
+      "language": "go",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "refused",
+        "review": true
+      },
+      "before": {
+        "outcome": "refused",
+        "review": true
+      },
+      "expected": null,
+      "group": "protection",
+      "id": "gouache_38",
+      "language": "go",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "refused",
+        "review": true
+      },
+      "before": {
+        "outcome": "refused",
+        "review": true
+      },
+      "expected": null,
+      "group": "protection",
+      "id": "gouache_39",
+      "language": "go",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "outcome": "refused",
+        "review": true
+      },
+      "before": {
+        "outcome": "refused",
+        "review": true
+      },
+      "expected": null,
+      "group": "protection",
+      "id": "gouache_40",
+      "language": "go",
+      "located": true,
+      "positive": null,
+      "regression": false
+    }
+  ],
+  "targets": 40,
+  "total": {
+    "protection": {
+      "after": {
+        "missed": 0,
+        "overclaimed": 0,
+        "refused": 8
+      },
+      "before": {
+        "missed": 0,
+        "overclaimed": 0,
+        "refused": 8
+      },
+      "cases": 8,
+      "regressions": 0
+    },
+    "regular": {
+      "after": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 16,
+        "TP": 16,
+        "exact": 32,
+        "missed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "before": {
+        "FN": 0,
+        "FP": 16,
+        "TN": 0,
+        "TP": 16,
+        "exact": 0,
+        "missed": 0,
+        "unknown": 32,
+        "wrong": 0
+      },
+      "cases": 32,
+      "regressions": 0
+    }
+  },
+  "witnesses": 76
+}

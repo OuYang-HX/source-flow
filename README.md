@@ -1,4 +1,4 @@
-# source-flow 0.58.0
+# source-flow 0.59.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -98,7 +98,7 @@
 | [`inferred_constraints`、`finite_influence`](evaluation/quality/numeric.md) | 结果比静态类型的范围更小吗？只改变一个形参会改变结果吗？ | Java 整数表达式的额外限制，含[调用适用性和返回位置](evaluation/quality/calls.md)、[接收者与实现定位](evaluation/quality/projections.md)。形参影响需要明确给出有限输入区间 |
 | [`native_updates`、`go_updates`、`number_bits`](evaluation/quality/numeric.md) | 一次赋值或位操作保留了数学整数结果吗？ | C、C++ 的数据模型和输入区间，Go 的计数器更新，JavaScript、TypeScript、TSX 的 Number 位操作 |
 | [`partition_state`、`partition_constraints`](evaluation/quality/partitions.md) | 多次读取同一布尔参数时，哪些整数结果能一起出现？ | Java，最多按四个布尔形参的入口值分组，给出实际组数、预算回退与未解析调用标记 |
-| [`guarded_events`、`event_balance`](evaluation/quality/partitions.md) | 计入守卫后，约定的顺序是否成立？当前余额和此前每一步是否在界内？ | 传入事件的精确位置与转移表或增减量。按结构路径或受支持的布尔输入给出见证和未知原因 |
+| [`guarded_events`、`event_balance`](evaluation/quality/partitions.md) | 计入守卫后，约定的顺序是否成立？当前余额和此前每一步是否在界内？ | 传入事件的精确位置与转移表或增减量。按结构路径或受支持的布尔输入给出见证和未知原因。用 [`comparison="condition"`](evaluation/quality/gouache.md) 检查整个 `if` 的条件是否与允许状态一致 |
 | [`integer_state`、`integer_constraints`](evaluation/quality/storage.md) | 整数存入窄类型、经运算或调用后还可能取什么值？ | Java 声明位宽、局部副作用、字段和数组单元。对外数值受 JSON 可精确表示范围限制 |
 | [`int_summaries`](evaluation/quality/int_summaries.md) | 哪些输入组合会使方法的整数运算改变数学结果？ | Java 静态方法，明确给出各参数闭区间。最多 128 组输入，提供运算与调用位置 |
 | [`exception_routes`](evaluation/quality/exception_routes.md) | 抛出的异常如何越过处理和清理代码？ | Java 和 Python 的显式异常，分别报告原异常和最终退出方式 |
@@ -442,7 +442,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-[当前证据表](evaluation/quality/results/badge/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。200 个编号至少有一项练习，其中 7 个有公开教学组专项评分，114 个有条件事实，79 个仅有语法例对。其余 757 个保留证据缺口。用 `python -m evaluation.quality.catalog` 查看统计，或 `python -m evaluation.quality.catalog 908 python` 核对一项的前提与规则。条件事实依赖显式约定，不能按真实项目的检出率解读。
+[当前证据表](evaluation/quality/results/gouache/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。201 个编号至少有一项练习，其中 7 个有公开教学组专项评分，115 个有条件事实，79 个仅有语法例对。其余 756 个保留证据缺口。用 `python -m evaluation.quality.catalog` 查看统计，或 `python -m evaluation.quality.catalog 372 python` 核对一项的前提与规则。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
 
 [固定 6 类 Java 场景的同口径对照](evaluation/quality/numeric.md)中，ast-grep 初筛后送审 47,669 项，接入默认数据流后送审 42,385 项，可选位宽与作用域分析进一步减到 39,891 项。后一组依靠场景回退保留 13,592 个原正例。取消回退、只看精确命中会漏掉 25 个，仍有 26,299 个反例进入队列。这是教学样例中的实验配置。不同编号的评分分母和单位各自独立。
 
@@ -545,6 +545,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.57 复用 Java 类头检查结果](evaluation/quality/reuse.md)保留每份快照内最多 9 份成功核对的声明信息。同类 32 个查询、12 个无关方法时，首批耗时的配对中位比在三台设备上为 0.62、0.64、0.41。单个查询和重复查询有变慢的组合。
 
 [0.58 按调用点追踪返回来源](evaluation/quality/axis.md)在 10 种语法的 240 道绘画题中找回 360 条路径，40 道保护题均拒答。只在需要时开启。相比在调用处停止的默认查询，首查耗时约 1.55–1.61 倍，重复查询约 8.83–9.35 倍。
+
+[0.59 事件状态与分支判断](evaluation/quality/gouache.md)在同一组输入和到达路径上核对两者是否一致。240 道课堂题精确 216 道，24 道缺少包声明的 Go 题未决，队列反例从 130 减至 13。完整 Go 文件的独立复核另计。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

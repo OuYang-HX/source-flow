@@ -1,0 +1,6 @@
+id: decision-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: if_statement
