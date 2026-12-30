@@ -1,4 +1,4 @@
-# source-flow 0.59.0
+# source-flow 0.60.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -91,7 +91,7 @@
 | [`transfer_graph`](evaluation/quality/graphs.md) | 调用链反复汇合时，能否保留所有来源关系而不逐一列出路线？ | 和 `input_transfer` 相同的选择与契约，按有向无环图返回步骤与精确的结构路线计数。 |
 | [`local_assertions`](evaluation/quality/assertions.md) | 完整断言在启用、禁用两种模式下，哪些输入失败、通过、提前返回或未抵达？ | Java 和 Python，至多 8 个布尔形参。Java 支持部分局部字符串和整数表达式。 |
 | [`stable_constraints`](evaluation/quality/stable.md) | 局部整数复制、偏移和有符号回绕后，这个表达式有哪些可能取值？ | Java，无环路径，至多四次稳定复制和一次常量偏移。 |
-| [`finite_assertions`](evaluation/quality/branches.md) | 一条断言首次通过后，在循环后续访问中还会失败吗？ | Java，区分两种断言模式，支持有界循环、传统 switch、局部写入、部分私有常量和静态助手。可另选[本类常量、结构化循环和 32 位整数](evaluation/quality/brush.md)，可[显式提供其他类](evaluation/quality/chalk.md)或[只读指定类的常量](evaluation/quality/swatch.md)。 |
+| [`finite_assertions`](evaluation/quality/branches.md) | 一条断言首次通过后，在循环后续访问中还会失败吗？ | Java，区分两种断言模式，支持有界循环、传统 switch、局部写入、部分私有常量和静态助手。可另选[本类常量、结构化循环和 32 位整数](evaluation/quality/brush.md)，可[显式提供其他类](evaluation/quality/chalk.md)、[只读指定类的常量](evaluation/quality/swatch.md)或[展开当前实例的不可覆盖方法](evaluation/quality/pigment.md)。 |
 | [`loop_work`](evaluation/quality/nests.md) | 输入规模改变时，最内层执行多少次？所有层合计的多项式次数是多少？ | 十种过程语法中由单个整数参数界定的 1 至 6 层规则循环。可选具体规模与上限或最高次数约定。保留循环和边界的字节证据 |
 | [`sequence_state`](evaluation/quality/palettes.md) | 这次下标读取对应哪个存储、哪些写入与别名？复制以后值还会变吗？ | 十种过程语法的有界局部整数数组和固定下标，支持元素间复制。SQL 只回答单条整数投影。可加长度、标记数量或[行宽与列关系](evaluation/quality/tiles.md)约定 |
 | [`scoped_symbols`、`allocation_contexts`](evaluation/quality/numeric.md) | 标识符属于哪次声明？新建的具体对象能否确定调用目标？ | Java 传统 switch、异常参数与普通对象分配，区分完整、部分和未决的调用链 |
@@ -547,6 +547,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.58 按调用点追踪返回来源](evaluation/quality/axis.md)在 10 种语法的 240 道绘画题中找回 360 条路径，40 道保护题均拒答。只在需要时开启。相比在调用处停止的默认查询，首查耗时约 1.55–1.61 倍，重复查询约 8.83–9.35 倍。
 
 [0.59 事件状态与分支判断](evaluation/quality/gouache.md)在同一组输入和到达路径上核对两者是否一致。240 道课堂题精确 216 道，24 道缺少包声明的 Go 题未决，队列反例从 130 减至 13。完整 Go 文件的独立复核另计。
+
+[0.60 Java 当前接收者方法](evaluation/quality/pigment.md)在声明可确定且只有一条纯返回语句时展开实例方法。96 道专项题均解出，16 道保护题均拒答。公开教学组仍有 62 个未决位置，未新增排除。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
