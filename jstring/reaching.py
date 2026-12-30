@@ -19,6 +19,7 @@ class Reaching:
 
     def __init__(self, ir):
         self.ir = ir
+        self.exhausted = ir.exhausted
         self.reasons = list(ir.reasons)
         self.defs, self.uses = [], []
         self.def_nodes, self.use_nodes = [], []
@@ -84,6 +85,7 @@ class Reaching:
             for dst, label in ir.succ[src]:
                 budget -= 1
                 if budget < 0:
+                    self.exhausted = True
                     self.reasons.append("definition propagation limit exceeded")
                     return
                 # An initializer may throw before the next one in the same statement.
@@ -106,6 +108,7 @@ class Reaching:
                     ids = list(_indices(active & real))
                     links += len(ids)
                     if links > 4096:
+                        self.exhausted = True
                         self.reasons.append("definition link limit exceeded")
                         return
                     index = len(self.uses)

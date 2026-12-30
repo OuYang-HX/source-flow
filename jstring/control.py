@@ -49,6 +49,10 @@ class _Stop(Exception):
     """Do not return a disconnected fragment when a construction budget runs out."""
 
 
+class _Limit(_Stop):
+    """Construction stopped because a resource bound was reached."""
+
+
 def _location(node: Node, kind: str) -> dict:
     start, end = node.byte_range
     if kind == "entry":
@@ -90,6 +94,7 @@ class ControlFlow:
     def __init__(self, unit: Node, lang: str):
         self.unit = unit
         self.lang = lang
+        self.exhausted = False
         self._blocks = []
         self._edges = []
         self._owners = {}
@@ -114,6 +119,7 @@ class ControlFlow:
             for item in self._pending:
                 self._reasons.add("embedded control: " + item.type)
         except _Stop as exc:
+            self.exhausted = isinstance(exc, _Limit)
             self._reasons.add(str(exc))
             del self._blocks[2:], self._branches[2:]
             self._owners = {unit: 0}
@@ -140,12 +146,12 @@ class ControlFlow:
                 self._pending.add(node)
             remaining -= node.child_count
             if remaining < 0:
-                raise _Stop("syntax node limit exceeded")
+                raise _Limit("syntax node limit exceeded")
             pending.extend(node.named_children)
 
     def _add(self, node: Node, kind: str, path: tuple) -> int:
         if len(self._blocks) >= 256:
-            raise _Stop("control block limit exceeded")
+            raise _Limit("control block limit exceeded")
         index = len(self._blocks)
         self._blocks.append(dict(id=index, kind=kind, syntax=node.type, **_location(node, kind)))
         self._owners[node] = index
@@ -167,7 +173,7 @@ class ControlFlow:
         # Build backwards. Both branches share the real continuation, whereas
         # a transfer bypasses it even if that leaves later statements isolated.
         if depth >= 64 or len(path) >= 64:
-            raise _Stop("control nesting limit exceeded")
+            raise _Limit("control nesting limit exceeded")
         if node is None:
             raise _Stop("missing statement")
         if self.lang == "rust" and node.type == "expression_statement":

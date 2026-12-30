@@ -71,6 +71,10 @@ def _callee(node: Node) -> str | None:
     return _name(target)
 
 
+class SyntaxIndexExhausted(ValueError):
+    """Syntax traversal exceeded its size bound."""
+
+
 def _walk(root: Node, limit: int, *, functions_only: bool = False) -> Iterator[tuple[Node, Node]]:
     """Yield declarations and calls, visiting each syntax node at most once."""
     stack = [(root, root)]
@@ -82,7 +86,7 @@ def _walk(root: Node, limit: int, *, functions_only: bool = False) -> Iterator[t
             owner = node
         count = node.named_child_count
         if limit < len(stack) + count or node.child_count > 32768:
-            raise ValueError("syntax index node limit exceeded")
+            raise SyntaxIndexExhausted("syntax index node limit exceeded")
         if function or not functions_only:
             yield node, owner
         if count:

@@ -35,7 +35,7 @@ class Decision:
 
 
 _LIMIT = 2048
-_REQUIRED = frozenset({"boolean_outcomes", "call_totals"})
+_REQUIRED = frozenset({"boolean_outcomes", "call_totals", "input_transfer"})
 
 
 def _validate(item, valid):
@@ -71,6 +71,12 @@ def _answer(row, fact):
     part = row["facts"][fact]
     if type(part["complete"]) is not bool:
         raise TypeError("fact must declare completeness")
+    if fact == "input_transfer":
+        status = Reason(part["status"])
+        if (status not in {Reason.SOLVED, Reason.UNSUPPORTED, Reason.EXHAUSTED}
+                or part["complete"] != (status == Reason.SOLVED)):
+            raise TypeError("inconsistent input transfer")
+        return Decision(status, row, tuple(part["reasons"]))
     if part["complete"]:
         return Decision(Reason.SOLVED, row)
     # A legacy abstention does not encode the cause in a machine-readable way.

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from .control import ControlFlow, _BLOCKS, _CHOICE_REASONS, _IF, _LOOPS, _Stop, _location
+from .control import ControlFlow, _BLOCKS, _CHOICE_REASONS, _IF, _LOOPS, _Limit, _Stop, _location
 from .dominance import dominance
 
 _SWITCH = {"switch_statement", "switch_expression", "expression_switch_statement"}
@@ -117,15 +117,15 @@ class ExtendedGraph(ControlFlow):
 
     def _edge(self, src, dst, kind):
         if len(self._edges) >= 1024:
-            raise _Stop("control edge limit exceeded")
+            raise _Limit("control edge limit exceeded")
         super()._edge(src, dst, kind)
 
     def _statement(self, node, following, loop, path, depth):
         self._remaining -= 1
         if self._remaining < 0:
-            raise _Stop("control traversal limit exceeded")
+            raise _Limit("control traversal limit exceeded")
         if depth >= 64 or len(path) >= 64:
-            raise _Stop("control nesting limit exceeded")
+            raise _Limit("control nesting limit exceeded")
         if node is None:
             raise _Stop("missing statement")
         kind = node.type

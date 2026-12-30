@@ -68,6 +68,7 @@ class Bindings:
     def __init__(self, unit: Node, lang: str, *, max_nodes: int = 12_000):
         self.unit, self.lang = unit, lang
         self.body = unit.child_by_field_name("body") or unit
+        self.exhausted = False
         self._issues: set[str] = set()
         self._symbols: dict[tuple[Node, str], _Symbol] = {}
         self._refs: dict[Node, _Symbol] = {}
@@ -78,6 +79,7 @@ class Bindings:
         elif unit.has_error:
             self._issues.add("syntax errors")
         elif unit.descendant_count > max_nodes or unit.end_byte - unit.start_byte > 512 * 1024:
+            self.exhausted = True
             self._issues.add("binding unit limit exceeded")
         else:
             self._parameters()
@@ -85,6 +87,7 @@ class Bindings:
 
     def _name(self, node: Node) -> str:
         if node.end_byte - node.start_byte > 256:
+            self.exhausted = True
             self._issues.add("identifier length limit exceeded")
             return ""
         name = node.text.decode("utf-8")
@@ -250,6 +253,7 @@ class Bindings:
         while pending:
             node, scope, depth = pending.pop()
             if depth > 96:
+                self.exhausted = True
                 self._issues.add("binding depth limit exceeded")
                 return
             kind = node.type

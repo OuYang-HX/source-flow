@@ -27,6 +27,8 @@ class Slice:
     def __init__(self, unit):
         reaching = self.reaching = unit.reaching
         ir = self.ir = unit.ir
+        # Construction status only. Individual queries must not taint later selections.
+        self.exhausted = reaching.exhausted
         self.reasons = list(reaching.reasons)
         if self.reasons:
             return

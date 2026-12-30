@@ -8,7 +8,8 @@ from __future__ import annotations
 import json
 import os
 
-from .decision_errors import InvalidInput, is_strict, legacy_failure
+from .decision_errors import (Exhausted, ExpectedIssue, InvalidInput, InvalidSource, Unsupported,
+                              is_strict, legacy_failure, strict_decisions)
 from .structure import enclosing, position
 
 _LIMIT = 65536
@@ -46,7 +47,7 @@ def parse(text: str) -> dict:
                 if type(entry) is dict and type(entry.get("file")) is str:
                     _file(entry["file"])
                     entry["file"] = os.path.abspath(entry["file"])
-    for name in ("target", "peer"):
+    for name in ("target", "peer", "entry"):
         target = data.get(name)
         if type(target) is dict and type(target.get("file")) is str:
             target["file"] = os.path.abspath(_file(target["file"]))
@@ -150,6 +151,18 @@ def _api(ev, obj):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "input_transfer":
+        from .input_transfer import describe
+        _shape(obj, "entry")
+        anchor = obj["entry"]
+        _shape(anchor, "file", "start", "end")
+        source = _file(anchor["file"])
+        entry = _span(ev, source, anchor)
+        if is_strict() and source not in ev._roots and source in ev._errors:
+            issue = InvalidSource if source in ev._invalid_sources else Unsupported
+            raise issue(ev.source_error(source))
+        _require(entry is not None, "expected an exact entry parameter selection")
+        return describe, (source, entry)
     if fact == "boolean_outcomes":
         from .boolean_outcomes import bind, describe
         return describe, bind(obj)
@@ -509,10 +522,20 @@ def assess_node(view, file, node, fact, obj):
 
     lang = ev.language_of(file)
     try:
-        unit = view._unit(enclosing(node), lang)
-        answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
+        if fact == "input_transfer":
+            source, entry = requirement
+            with strict_decisions():
+                unit = view._unit(enclosing(node), lang)
+                answer = describe(view._ensure_callers(), file, node, unit, entry_file=source, entry=entry)
+        else:
+            unit = view._unit(enclosing(node), lang)
+            answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
     except (ValueError, RecursionError) as ex:
+        if fact == "input_transfer" and not isinstance(ex, (ExpectedIssue, RecursionError)):
+            raise
         reason = legacy_failure(ex)
         answer = _incomplete((fact,), reason)[fact]
+        if fact == "input_transfer" and isinstance(ex, (Exhausted, RecursionError)):
+            answer["status"] = "exhausted"
     return dict(file=file, language=lang, scope=list(view._scopes.describe(node, lang).names),
                 facts={fact: _detach(answer)}, **position(node))

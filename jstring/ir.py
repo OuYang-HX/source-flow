@@ -97,10 +97,13 @@ def _native(node):
     return (Action("expr", value=node),)
 
 
-def _lower(node, lang, kind):
+def _lower(node, lang, kind, owner):
     if kind in _MARKERS or node.is_extra or node.type in {"empty_statement", ";"}:
         return ()
-    if node.has_error or node.descendant_count > 2048:
+    if node.has_error:
+        return _UNKNOWN
+    if node.descendant_count > 2048:
+        owner.exhausted = True
         return _UNKNOWN
     if kind == "bind":
         targets = _parts(node) if lang == "go" and node.type == "expression_list" else [unwrap(node)]
@@ -223,6 +226,7 @@ class Instructions:
             self.bindings = unit.bindings
         else:
             self.bindings = _StructuredBindings(unit.node, unit.lang)
+        self.exhausted = self.graph.exhausted or self.bindings.exhausted
         problems = set(self.bindings.issues) | set(layout["reasons"])
         if unit.lang == "go" and problems == {"possible alias"} and _only_go_allocations(unit.node):
             problems.clear()
@@ -236,6 +240,7 @@ class Instructions:
             reads.extend(uses)
             writes.update(defs)
         if len(self.slots) > 128 or len(reads) + len(writes) > 1024:
+            self.exhausted = True
             problems.add("instruction unit limit exceeded")
         self.code = [[] for _ in self.blocks]
         if not problems:
@@ -249,7 +254,7 @@ class Instructions:
                     target = self.bindings.handlers.get(node.parent)
                     actions = (Action("catch", target),) if target is not None else ()
                 else:
-                    actions = _lower(node, unit.lang, kind)
+                    actions = _lower(node, unit.lang, kind, self)
                     if embedded is not None and actions == _UNKNOWN and self.graph is unit.cfg:
                         # Only the specialized interpreter understands nested
                         # writes. Require explicit accounting for every target.
@@ -276,6 +281,7 @@ class Instructions:
                     covered.update(access)
                     count += 1 + len(access)
                     if count > 2048:
+                        self.exhausted = True
                         problems.add("instruction expansion limit exceeded")
                         break
                     conditional = action.compound and _conditional_write(node)

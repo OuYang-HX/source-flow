@@ -13,10 +13,10 @@ from unicodedata import normalize
 
 from tree_sitter import Node
 
-from .direct_calls import Target, Unresolved, parameters
+from .direct_calls import IndexLimit, Target, Unresolved, parameters
 from .languages import analysis_group
 from .scalar import scalar
-from .structure import FUNCTIONS, _callee, _walk, function_name, position
+from .structure import FUNCTIONS, SyntaxIndexExhausted, _callee, _walk, function_name, position
 
 _DIRECT = {"call", "method_invocation", "call_expression"}
 _LIMITATIONS = ("explicit snapshot only", "indirect calls and external entries are not enumerated",
@@ -36,6 +36,7 @@ class _Index:
     calls: dict[tuple[str, Node], list[Incoming]]
     unresolved: Counter
     count: int
+    limited: bool = False
 
 
 def _key(name: str | None, lang: str):
@@ -62,6 +63,14 @@ def _closed(node, lang):
     return scalar(node, lang)["complete"]
 
 
+class CallerIndexUnavailable(ValueError):
+    """An explicit source group cannot be indexed."""
+
+
+class CallerIndexExhausted(CallerIndexUnavailable):
+    """The reverse index hit a structural or work bound."""
+
+
 class Callers:
     """Share a lazy reverse index within one immutable Inspector."""
 
@@ -75,7 +84,7 @@ class Callers:
         self.ev, self.resolver, self.unit_for = evaluator, resolver, unit_for
         self.max_files, self.max_nodes, self.max_calls = max_files, max_nodes, max_calls
         self.max_depth, self.max_edges, self.max_work = max_depth, max_edges, max_work
-        self._groups: dict[str, _Index | str] = {}
+        self._groups: dict[str, _Index | tuple[type[CallerIndexUnavailable], str]] = {}
         self._answers = OrderedDict()
         self._weight = 0
 
@@ -86,44 +95,51 @@ class Callers:
             if not lang or analysis_group(lang) != group:
                 continue
             if len(roots) >= self.max_files:
-                raise ValueError("caller file limit exceeded")
+                raise CallerIndexExhausted("caller file limit exceeded")
             root = self.ev.root_of(file)
             if root is None:
-                raise ValueError("unavailable source in caller language group")
+                raise CallerIndexUnavailable("unavailable source in caller language group")
             remaining -= root.descendant_count
             if remaining < 0:
-                raise ValueError("caller syntax node limit exceeded")
+                raise CallerIndexExhausted("caller syntax node limit exceeded")
             roots[file] = (lang, root)
         calls = defaultdict(list)
-        unresolved, total = Counter(), 0
+        unresolved, total, limited = Counter(), 0, False
         for file, (lang, root) in sorted(roots.items()):
             for site, owner in _walk(root, root.descendant_count):
                 if site.type not in _DIRECT:
                     continue
                 total += 1
                 if total > self.max_calls:
-                    raise ValueError("caller site limit exceeded")
+                    raise CallerIndexExhausted("caller site limit exceeded")
                 try:
                     target = self.resolver.resolve(file, site)
-                except Unresolved:
+                except Unresolved as exc:
+                    limited |= isinstance(exc, IndexLimit)
                     unresolved[_key(_callee(site), lang)] += 1
                     continue
                 if target.file not in roots:
-                    raise ValueError("resolved target outside caller language group")
+                    raise CallerIndexUnavailable("resolved target outside caller language group")
                 calls[target.file, target.unit].append(Incoming(file, owner, site, target))
-        return _Index(dict(calls), unresolved, total)
+        return _Index(dict(calls), unresolved, total, limited)
 
     def index(self, lang: str) -> _Index:
         group = analysis_group(lang)
         if group not in self._groups:
             try:
                 self._groups[group] = self._build(group)
-            except (ValueError, RecursionError) as exc:
-                self._groups[group] = (str(exc) if isinstance(exc, ValueError)
-                                       else "caller index nesting limit exceeded")
+            except CallerIndexUnavailable as exc:
+                self._groups[group] = (type(exc), str(exc))
+                raise
+            except (SyntaxIndexExhausted, RecursionError) as exc:
+                message = ("caller index nesting limit exceeded" if isinstance(exc, RecursionError)
+                           else str(exc))
+                self._groups[group] = (CallerIndexExhausted, message)
+                raise CallerIndexExhausted(message) from exc
         graph = self._groups[group]
-        if isinstance(graph, str):
-            raise ValueError(graph)
+        if isinstance(graph, tuple):
+            error, message = graph
+            raise error(message)
         return graph
 
     def describe(self, file, node, unit):

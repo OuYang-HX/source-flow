@@ -44,7 +44,7 @@ SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "co
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
                "use_paths", "truth", "shift_operands", "text_units", "extensions", *_ADDITIONAL, *_INTEGER_FACTS,
                *_PARTITION_FACTS, "allocation_contexts", "inferred_constraints", "receiver_constraints", "scoped_symbols",
-               "argument_sources", "correlated_constraints")
+               "argument_sources", "correlated_constraints", "input_transfer")
 _LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic",
                   "representation", "iterations", "uses", "arguments", "promotions", "use_paths", "truth",
                   "shift_operands", "text_units", "extensions", *_ADDITIONAL}
@@ -74,6 +74,9 @@ def _incomplete(facts, reason):
     if "boolean_outcomes" in result:
         from .boolean_outcomes import unknown
         result["boolean_outcomes"] = unknown(reason)
+    if "input_transfer" in result:
+        result["input_transfer"].update(kind="input-transfer", status="unsupported", comparison="unknown",
+                                        routes=[], assumptions=[])
     if "call_totals" in result:
         result["call_totals"].update(status="unknown", comparison="unknown", evidence=[], assumptions=[])
     return result
@@ -735,6 +738,13 @@ class Inspector:
             from .typed_calls import TypedCalls
             self._resolver = TypedCalls(self.evaluator, unit_for=self._unit)
 
+    def _ensure_callers(self):
+        if self._callers is None:
+            from .callers import Callers
+            self._ensure_resolver()
+            self._callers = Callers(self.evaluator, self._resolver, self._unit)
+        return self._callers
+
     def _ensure_flow(self):
         if self._dataflow is None:
             from .dataflow import DataFlow
@@ -744,6 +754,8 @@ class Inspector:
         return self._dataflow
 
     def _extended(self, key: str, file: str, node: Node, unit: _Unit) -> dict:
+        if key == "input_transfer":
+            return _incomplete((key,), "expected an explicit entry parameter")[key]
         if key == "query_outline":
             from .query_outline import describe
             return describe(None, file, node, unit)
@@ -833,9 +845,7 @@ class Inspector:
         if key in _RESOLVER_ONLY:
             return self._local_query(key, file, node, unit)
         if key in {"callers", "contexts", "argument_sources"}:
-            if self._callers is None:
-                from .callers import Callers
-                self._callers = Callers(self.evaluator, self._resolver, self._unit)
+            self._ensure_callers()
             if key == "callers":
                 return self._callers.describe(file, node, unit)
             if key == "argument_sources":
