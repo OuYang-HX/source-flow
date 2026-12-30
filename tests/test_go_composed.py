@@ -72,7 +72,8 @@ class GoComposed(unittest.TestCase):
         for imp in ('import "example.org/colour"', 'import join "fmt"', 'import . "fmt"'):
             self.refused(PAINT.replace("func vivid", imp + "\nfunc vivid"))
         self.refused(PAINT.replace("first :=", 'join := "ink"; first :='))
-        self.refused(PAINT.replace("join", "fmt").replace("func vivid", 'import "fmt"\nfunc vivid'))
+        self.refused(PAINT.replace("join", "fmt").replace("func vivid", 'import "fmt"\nfunc vivid'),
+                     point=POINT.replace("join", "fmt"))
 
     def test_unsupported_helpers_even_in_short_circuit(self):
         for change in ("return join(left, right)", "return *(&left)", "return missing",
