@@ -85,6 +85,30 @@ class Bindings:
             self._parameters()
             self._index()
 
+    def _private_prefix(self) -> str:
+        """Only variable bindings use this spelling. Nested functions inherit it."""
+        if hasattr(self, "_python_prefix"):
+            return self._python_prefix
+        self._python_prefix = ""
+        owner = self.unit
+        for _ in range(96):
+            if owner is None:
+                return ""
+            if owner.type == "class_definition":
+                ident = owner.child_by_field_name("name")
+                if not ident or ident.is_missing:
+                    self._issues.add("missing Python class name")
+                    return ""
+                if ident.end_byte - ident.start_byte > 256:
+                    break
+                name = normalize("NFKC", ident.text.decode("utf-8")).lstrip("_")
+                self._python_prefix = "_" + name if name else ""
+                return self._python_prefix
+            owner = owner.parent
+        self.exhausted = True
+        self._issues.add("private binding scope limit exceeded")
+        return ""
+
     def _name(self, node: Node) -> str:
         if node.end_byte - node.start_byte > 256:
             self.exhausted = True
@@ -95,7 +119,16 @@ class Bindings:
             self._issues.add("escaped identifier")
             return ""
         if self.lang == "python":
-            return normalize("NFKC", name)
+            name = normalize("NFKC", name)
+            if name.startswith("__") and not name.endswith("__"):
+                prefix = self._private_prefix()
+                if prefix and len(prefix) + len(name) > 255:
+                    # Truncation of very long private names is implementation defined.
+                    self.exhausted = True
+                    self._issues.add("private binding length limit exceeded")
+                    return ""
+                return prefix + name
+            return name
         if self.lang == "rust":
             return normalize("NFC", name.removeprefix("r#"))
         return name

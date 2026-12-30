@@ -1,0 +1,50 @@
+# 用已有 ast-grep 命中检视 PR
+
+假设规则匹配 `return $X`，想知道绘图标记的值由哪些局部定义和形参组成。以下命令使用已安装的 `source-flow`，在目标仓库根目录执行。
+
+## 1. 先核对新版的一条记录
+
+假设新版 `draw.py` 使用 UTF-8、LF 换行，无 BOM。
+
+```python
+# 蓝
+def line(x):
+    mark=8+x
+    return mark
+```
+
+取新版扫描结果 `after.ndjson` 中的一行。每行一个 JSON 对象，保留整条匹配和单个捕获的原文与位置。
+
+```json
+{"file":"draw.py","language":"Python","ruleId":"paint","text":"return mark","range":{"byteOffset":{"start":36,"end":47}},"metaVariables":{"single":{"X":{"text":"mark","range":{"byteOffset":{"start":43,"end":47}}}}}
+```
+
+`range.byteOffset` 从文件头的 0 开始，按 UTF-8 字节计数，左闭右开。`蓝` 占 3 字节，最后一次读取 `mark` 占用 `[43,47)`。换行或源码改变后应重新扫描。
+
+```sh
+source-flow decide draw.py --ast-grep argument_sources --capture X \
+  --contract '{"boundary":"function"}' < after.ndjson
+```
+
+`decide` 读取磁盘文件，确保它与扫描版本一致。`--ast-grep` 选一项事实，`--capture X` 只查读取位置，省略时查整条匹配。这里显式限定在函数内，沿赋值查看常量 `8` 和形参 `x` 的参与情况。按输出的 `line` 对回输入，先看 `decision.reason`，再核对 `decision.answer.facts.argument_sources` 的证据。这个例子的 `comparison` 应为 `mixed`，代表既有字面量又有形参。
+
+## 2. 用两份扫描结果比较提交
+
+假设旧版给 `mark` 赋常量 `8`，新版改成上面的表达式。用同一规则分别扫描两版，保存为 `before.ndjson` 和 `after.ndjson`，文件名均相对仓库根目录。示例比较最近一次提交与其父提交，多提交 PR 请把 `HEAD~1` 和 `HEAD` 换成实际扫描的基线与新版提交。
+
+```sh
+source-flow review --base HEAD~1 --head HEAD \
+  --before before.ndjson --after after.ndjson \
+  --capture X --facts argument_sources --contract '{"boundary":"function"}' \
+  --format context-pages -- draw.py > pending.ndjson
+```
+
+`review` 从 Git 读取两版源码。按两边记录涉及的路径补全 `--` 后的文件列表。同一契约分别作用于两版，仅对本次查询生效。这个例子应该看到 `before` 一侧为 `literal-only`，`after` 一侧为 `mixed`。两者都是有条件的判断。只由字面量组成的值也可能受分支选择影响。要核对全部配对和 `needsReview`，去掉 `--format context-pages` 并将输出另存为完整 JSON 报告。
+
+## 3. 交给人工或大模型复核
+
+默认最多处理两侧合计 2,048 条记录、256 个文件路径和 8 MiB 源码。命令成功后逐页读取 `pending.ndjson` 的 `items`。把规则意图、两版位置和证据一起交给审查者，请其说明变化、核对调用方传入的值，并列出仍缺的条件。工具不会调用模型。
+
+- `solved` 只表示所问事实已有完整答案。出现形参不能证明外部可控，还需看调用方、输入限制和实际可达路径。
+- 遇到 `unknown`、无法精确定位到单个语法节点、暂不支持（`unsupported`）或预算耗尽（`exhausted`），保留原命中待审。输入过期时重扫，命令失败时检查标准错误并保留整批记录。
+- 待审清单用于安排复核。不要据此自动拦截 PR，也不要把空清单当作通过证明。

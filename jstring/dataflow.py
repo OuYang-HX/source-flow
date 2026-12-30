@@ -277,7 +277,8 @@ class _Analysis:
 
     def query(self, node):
         if self.reasons:
-            return UNKNOWN, self.reasons
+            # A failure may be reused at many sites and by the IR report.
+            return UNKNOWN, self.reasons.copy()
         if node == self.ir.node:
             if self.exit is None or self.exit.result is None:
                 return UNKNOWN, ["no modeled return value"]

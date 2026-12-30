@@ -161,6 +161,13 @@ class _Unit:
         return Reaching(self.ir)
 
     @cached_property
+    def component_alias(self):
+        # This scope belongs to one immutable function. Reuse a single bit,
+        # never a mutable graph, an inferred type, a selector or a budget.
+        from .local_components import _isolated
+        return _isolated(self.node, self.lang)
+
+    @cached_property
     def data_slice(self):
         from .slice import Slice
         return Slice(self)
@@ -185,9 +192,18 @@ class _Unit:
         from .identities import Identities
         return Identities(self)
 
-    def flow(self):
+    def flow(self, whole=None):
         if self._flow is None:
-            self._flow = liveness(self.bindings.describe(self.node), self.cfg.describe(self.node))
+            # Only a report for this precise function contains every binding.
+            # Reuse earlier work in this request, without requesting any fact
+            # ahead of its turn or retaining another report on the unit.
+            symbols = whole.get("symbols") if whole is not None else None
+            graph = whole.get("control") if whole is not None else None
+            if symbols is None:
+                symbols = self.bindings.describe(self.node)
+            if graph is None:
+                graph = self.cfg.describe(self.node)
+            self._flow = liveness(symbols, graph)
         return self._flow
 
     def calls(self, index):
@@ -511,6 +527,7 @@ class Inspector:
         self._special = self._python = self._packed_relations = None
         self._projections = self._integer_flow = self._partition_flow = self._inferred_flow = None
         self._receiver_flow = self._correlated_flow = self._stable_flow = self._composed_flow = None
+        self._piecewise_flow = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
         view = Inspector(self.evaluator.updated(sources, languages=languages),
@@ -987,7 +1004,7 @@ class Inspector:
                 elif key == "control":
                     part = unit.cfg.describe(node)
                 elif key == "flow":
-                    part = unit.flow()
+                    part = unit.flow(result if node == anchor else None)
                 elif key == "calls":
                     group = analysis_group(lang)
                     if group not in self._calls:

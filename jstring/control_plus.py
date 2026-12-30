@@ -320,7 +320,8 @@ class ExtendedGraph(ControlFlow):
             report["reachable"] = None
         ids = [] if selected is None else [selected]
         if selected is not None and selected > 1:
-            ids = self._copies[self._nodes[selected]]
+            # Different analyses can publish positions from the same cleanup.
+            ids = self._copies[self._nodes[selected]].copy()
             selected = next((i for i in ids if report["blocks"][i]["reachable"]), ids[0])
             report["branches"] = [{"block": i, "arm": k} for i, k in self._branches[selected]]
             report["selectedBlock"] = selected

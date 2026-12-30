@@ -1,0 +1,54 @@
+"""Source-free discovery of query names and explicit record review options."""
+
+from .decision_errors import Reason
+from .decisions import _REQUIRED
+from .inspection import DEFAULT_FACTS, FACTS, STANDARD, STRUCTURAL
+from .review_contract import _FIELDS
+
+
+# Illustrative alternatives, checked against review_contract.validate in tests.
+# Binding them here would load analysis implementations just to list names.
+_EXAMPLES = {
+    "argument_sources": [
+        {"returns": "parameters"},
+        {"boundary": "function"},
+        {"boundary": "function", "returns": "expressions"},
+        {"boundary": "function", "choices": "boolean-text"},
+    ],
+    "stable_constraints": [{"copies": "composed"}, {"copies": "piecewise"}],
+    "invocations": [{"maximum": 2}],
+    "truth": [{"model": "java32"}],
+    "number_bits": [
+        {"required": "mathematical-integer"},
+        {"required": "mathematical-integer", "scope": "expression"},
+        {"required": "mathematical-integer", "scope": "expression", "budget": "subtree"},
+    ],
+    "sql_logic": [{"dialect": "sqlite", "builtins": "standard"}],
+    "sql_indexes": [{"access": "ordered-prefix"}],
+}
+
+
+def capabilities(fact: str | None = None) -> dict:
+    if fact is not None and fact not in FACTS:
+        raise ValueError("expected one supported fact name")
+    names = FACTS if fact is None else (fact,)
+    return {
+        "facts": list(names),
+        "defaults": {
+            "inspect": [name for name in names if name in DEFAULT_FACTS],
+            "reviewUnits": [name for name in names if name in STRUCTURAL],
+            "reviewRecords": [],
+        },
+        "bundles": {"all": [name for name in names if name in STANDARD], "full": list(names)},
+        "decide": {
+            "reasons": [reason.value for reason in Reason],
+            "requiresContract": [name for name in names if name in _REQUIRED],
+        },
+        "reviewContracts": {
+            name: {
+                "fields": sorted(_FIELDS[name]),
+                "examples": [option.copy() for option in _EXAMPLES[name]],
+            }
+            for name in names if name in _FIELDS
+        },
+    }

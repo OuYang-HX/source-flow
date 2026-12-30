@@ -176,7 +176,7 @@ class _Prefix:
     """Record provenance using bounded bitsets of statement-local evidence."""
 
     def __init__(self, file, unit):
-        self.file, self.unit = file, unit
+        self.file, self.unit, self.lang = file, unit, unit.lang
         self.ark = unit.lang == "arkts"
         self.records, self.values = [], {}
         self.mutable, self.env = set(), {}
@@ -254,7 +254,7 @@ class _Prefix:
         kind = node.type
         stored = None
         if kind == "number":
-            actual = _literal(node, self.unit.lang)
+            actual = _literal(node, self.lang)
             self.check(actual)
             value = _Value(actual, actual if type(actual) is int else None, self.note("literal", node))
         elif kind == "identifier":
@@ -388,9 +388,9 @@ class _Cache:
 class _Expression(_Prefix):
     """Use only the numeric reader. Never enter a prefix or resolve bindings."""
 
-    def __init__(self, file, unit):
-        _require(unit.lang != "arkts", "expression scope requires ECMAScript Number semantics")
-        self.file, self.unit = file, unit
+    def __init__(self, file, lang):
+        _require(lang != "arkts", "expression scope requires ECMAScript Number semantics")
+        self.file, self.lang = file, lang
         self.ark = False
         self.records, self.pending = [], {}
         self.remaining = _VISITS
@@ -431,25 +431,39 @@ def _strict_expression(contract):
 
 def describe(flow, file, node, unit, *, contract=None):
     """Inspect a selected bit expression, write, update or a dependent local read."""
+    return _describe(flow.ev, file, node, contract, flow=flow, unit=unit)
+
+
+def describe_subtree(ev, file, node, *, contract):
+    """Isolate a selected expression without entering any enclosing statement."""
+    return _describe(ev, file, node, contract, subtree=True)
+
+
+def _describe(ev, file, node, contract, *, flow=None, unit=None, subtree=False):
     base = dict(kind="number-bits", **(position(node) if isinstance(node, Node) else {}))
     try:
-        ev, lang = flow.ev, flow.ev.language_of(file)
+        lang = ev.language_of(file)
         root = ev.root_of(file)
-        _require(lang in _LANGS and unit and lang == unit.lang and isinstance(node, Node),
+        _require(lang in _LANGS and (subtree or unit and lang == unit.lang) and isinstance(node, Node),
                  "expected a Number expression in a supported language")
         if not root or root.has_error:
             if _strict_expression(contract):
                 raise InvalidSource("invalid Number source")
             raise Unresolved("invalid or excessive Number source")
-        _budget(root.descendant_count <= 8192 and root.end_byte <= 262144,
-                "invalid or excessive Number source")
-        _require(ev.exact_node(file, *node.byte_range) == node and enclosing(node) == unit.node,
+        if subtree:
+            _require(type(contract) is NumberBitsContract and contract.scope == "expression",
+                     "expected an expression-only Number contract")
+            _budget(node.end_byte - node.start_byte <= 262144, "excessive Number expression bytes")
+        else:
+            _budget(root.descendant_count <= 8192 and root.end_byte <= 262144,
+                    "invalid or excessive Number source")
+        _require(ev.exact_node(file, *node.byte_range) == node and (subtree or enclosing(node) == unit.node),
                  "Number expression outside this snapshot")
         _require(contract is None or type(contract) is NumberBitsContract and contract.file == file
                  and contract.node == node and contract.required == _MODEL, "unexpected Number contract")
         if contract is not None and contract.scope is not None:
             _require(type(contract.scope) is str and contract.scope == "expression", "unexpected Number scope")
-            x, stored, evidence, operations = _Expression(file, unit).select(node)
+            x, stored, evidence, operations = _Expression(file, lang).select(node)
             assumptions = ["valid program, conditional on evaluation of the selected expression",
                            "no assumption of entry into the enclosing code or reachability"]
         else:

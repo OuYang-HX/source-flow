@@ -38,13 +38,18 @@ def describe(callers, file, node, unit, *, entry_file, entry):
                              "the designated entry bounds each caller route"])
 
 
+def _may_alias(item):
+    return (item.type in {"identifier", "shorthand_property_identifier"}
+            and (item.text == b"arguments" or b"\\" in item.text))
+
+
 class _Transfer(_Query):
     """Reuse local reads and their copy evidence. Bound caller expansion separately."""
 
     def has_result(self):
         return bool(self.paths)
 
-    def signature(self, file, unit):
+    def signature(self, file, unit, *, aliased=None):
         owner = unit.node
         if owner not in self.signatures:
             if (len(self.signatures) >= self.limits.functions or owner.descendant_count > 4096
@@ -57,10 +62,10 @@ class _Transfer(_Query):
             if unit.lang in {"javascript", "typescript", "tsx", "arkts"}:
                 # A non-strict function can mutate a formal through its
                 # arguments object or a captured reference to that object.
-                for item, _ in _walk(owner, 4096):
-                    if (item.type in {"identifier", "shorthand_property_identifier"}
-                            and (item.text == b"arguments" or b"\\" in item.text)):
-                        raise Unsupported("possible aliased parameter access")
+                if aliased is None:
+                    aliased = any(_may_alias(item) for item, _ in _walk(owner, 4096))
+                if aliased:
+                    raise Unsupported("possible aliased parameter access")
             self.signatures[owner] = parameters(owner, unit.lang)
         return self.signatures[owner]
 

@@ -1,7 +1,8 @@
 """Opt-in same-file selector edges. Never enumerate callers of a selector."""
 from collections import Counter, OrderedDict
+from typing import NamedTuple
 
-from .argument_sources import ArgumentSources, _LANGUAGES, _Limit, _Query, _at, _result
+from .argument_sources import ArgumentSources, _LANGUAGES, _Limit, _Query, _result
 from .direct_calls import Unresolved
 from .event_order import _Unknown
 from .guarded_events import _ECMA, _check, _name
@@ -11,6 +12,30 @@ from .ticket_returns import _binding, _one, _selection
 
 _SHAPE = "expected a unique direct scalar parameter return"
 _ACTUAL = "expected assigned local reads or small integer arguments"
+
+
+class _Point(NamedTuple):
+    """Immutable file position, expanded once per occurrence on delivery."""
+
+    file: str
+    line: int
+    start: int
+    end: int
+
+
+def _point(file, node):
+    return _Point(file, node.start_point.row + 1, node.start_byte, node.end_byte)
+
+
+def _render(value):
+    if type(value) is _Point:
+        return {"file": value.file, "line": value.line,
+                "byteOffset": {"start": value.start, "end": value.end}}
+    if type(value) is dict:
+        return {key: _render(item) for key, item in value.items()}
+    if type(value) is list:
+        return [_render(item) for item in value]
+    return value
 
 
 class _Reports:
@@ -48,12 +73,11 @@ class _Reports:
 
 
 def describe(callers, file, node, unit):
-    from .inspection import _detach
-    return _detach(_snapshot(callers, file, node, unit))
+    return _render(_snapshot(callers, file, node, unit))
 
 
 def _snapshot(callers, file, node, unit):
-    """Borrow only until the contract detaches its result."""
+    """Private report with packed locations. Only describe publishes it."""
     if (len(file) > 1024 or unit.lang not in _LANGUAGES or node.type != "identifier"
             or node.has_error or unit.node.type not in FUNCTIONS):
         return _result([], ["expected a formal or local read in this snapshot"])
@@ -65,7 +89,7 @@ def _snapshot(callers, file, node, unit):
         cached = reports.get(key)
         if cached is not None:
             return cached
-    query = _Query(ArgumentSources(callers), returns=True)
+    query = _Query(ArgumentSources(callers), returns=True, at=_point)
     report = query.run(file, node, unit)
     report["limitations"][-1] = "no heap or control dependence; same-file scalar parameter returns only"
     if report["complete"] and query.return_checks:
@@ -93,9 +117,12 @@ def _scope(query, file, unit, target, key):
         # Charge the full traversal on every new query even when a prior
         # complete namespace check can be reused inside this snapshot.
         shared = query.callers._projected_scopes
-        if shared is not None and scope in shared:
-            query.return_scopes[scope] = shared[scope]
-            _check(shared[scope][key] == 1, _SHAPE)
+        # A Node wrapper can retain the child wrappers populated by _walk.
+        # The callers index owns one immutable tree per file throughout.
+        scope_key = file, scope.id
+        if shared is not None and (cached := shared.get(scope_key)) is not None:
+            query.return_scopes[scope] = cached
+            _check(cached[key] == 1, _SHAPE)
             return
         members = children(scope)
         _check(lang == "java" or all(c.type == kind for c in members), _SHAPE)
@@ -118,7 +145,7 @@ def _scope(query, file, unit, target, key):
             if shared is None:
                 shared = query.callers._projected_scopes = {}
             if len(shared) < 4:
-                shared[scope] = names
+                shared[scope_key] = names
     _check(query.return_scopes[scope][key] == 1, _SHAPE)
 
 
@@ -170,6 +197,6 @@ def project(query, file, unit, call, target):
     except _Unknown as exc:
         raise Unresolved(str(exc)) from None
     actual = target.arguments[index]
-    return actual, dict(kind="return-argument", call=_at(file, call), target=_at(file, target.unit),
-                        returned=_at(file, read), formal=_at(file, formal),
-                        argument=_at(file, actual), index=index)
+    return actual, dict(kind="return-argument", call=query.at(file, call), target=query.at(file, target.unit),
+                        returned=query.at(file, read), formal=query.at(file, formal),
+                        argument=query.at(file, actual), index=index)

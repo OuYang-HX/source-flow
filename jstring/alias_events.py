@@ -38,6 +38,7 @@ class AliasContract:
     phase: str
     boolean_inputs: bool = False
     returns: str | None = None
+    declarations: str | None = None
 
 
 _BINDING = "expected a direct scalar declaration or local copy"
@@ -50,6 +51,8 @@ def _contract(flow, file, node, unit, spec):
     _check(type(spec) is AliasContract, "explicit ticket event contract required")
     _check(spec.returns is None or type(spec.returns) is str and spec.returns in ("parameters", "forwarded"),
            "expected parameter returns")
+    _check(spec.declarations is None or (type(spec.declarations) is str and spec.declarations == "go-int"
+                                        and unit.lang == "go"), "expected Go integer declarations")
     p = ProtocolContract(spec.file, spec.node, spec.events, spec.transitions, spec.initial, spec.allowed, spec.phase)
     _validate(flow, file, node, unit, p, ticket_returns=spec.returns is not None)
     tickets = spec.tickets
@@ -79,7 +82,23 @@ def _plain(value):
     raise _Unknown("ticket operand nesting limit exceeded")
 
 
-def _copy(owner, lang, ins):
+def _go_initializer(owner, name):
+    """Accept one initialized scalar, including a single spec in a group."""
+    spec = _one(owner)
+    if spec.type == "var_spec_list":
+        spec = _one(spec)
+    _check(spec.type == "var_spec" and spec.children_by_field_name("name") == [name], _BINDING)
+    hint = spec.child_by_field_name("type")
+    if hint is not None:
+        _check(hint.type == "type_identifier" and hint.end_byte - hint.start_byte == 3 and hint.text == b"int",
+               "expected a built-in Go int")
+    value = spec.child_by_field_name("value")
+    _check(value and value.type == "expression_list" and
+           children(spec) == ([name, hint, value] if hint else [name, value]), _BINDING)
+    return _one(value)
+
+
+def _copy(owner, lang, ins, declarations=None):
     """Only identity-preserving storage and an entire direct RHS are accepted."""
     action = ins.action
     name = action.target
@@ -98,6 +117,9 @@ def _copy(owner, lang, ins):
         if lang == "rust":
             _check(any(n.type == "mutable_specifier" for n in children(ins.slot.parent)), "immutable Rust local")
         rhs = tokens[2]
+    elif declarations == "go-int" and expr.type == "var_declaration":
+        _check(lang == "go" and declared, _BINDING)
+        rhs = _go_initializer(expr, name)
     elif expr.type in {"local_variable_declaration", "declaration"}:
         fields = children(expr)
         _check(declared and len(fields) == 2 and fields[0].text == b"int" and fields[1] == name.parent
@@ -189,6 +211,10 @@ def _compile(flow, file, unit, graph, sites, contract):
     fn = function_name(unit.node, unit.lang)
     _check(fn and re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", fn), "expected a simple function name")
     names.add(fn.encode())
+    if contract.declarations == "go-int":
+        flow.resolver.types._go_builtin(file, "int")
+        _check(not names.intersection({b"int", b"bool", b"true", b"false", b"_"}),
+               "uncertain Go local binding")
     count = 1 << len(flags)
     full = (1 << count) - 1
     masks = {slot: sum(1 << i for i in range(count) if i & (1 << bit))
@@ -229,7 +255,7 @@ def _compile(flow, file, unit, graph, sites, contract):
             sites[event].update(argument=_at(file, argument), slot=slot)
             continue
         _check(ins.slot in slots, _BINDING)
-        rhs = _copy(owner, unit.lang, ins)
+        rhs = _copy(owner, unit.lang, ins, contract.declarations)
         step.write = slots[ins.slot]
         site = dict(block=index, **_at(file, ins.action.target))
         if rhs in sources:

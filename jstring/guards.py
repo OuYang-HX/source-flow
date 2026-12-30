@@ -334,16 +334,17 @@ class _Paths:
                 "unproven local conversion")
         env[slot] = values
 
-    def solve(self, node):
+    def _branch(self, code, env, active):
+        _expect(len(code) == 1 and code[0].action.kind == "test", "unexpected branch instruction")
+        test = code[0].action.value
+        self.note("condition", test)
+        t, f = _partition(self.evaluate(test, env, active), self.lang)
+        _expect((t | f) == active and not (t & f), "incomplete Boolean partition")
+        return t, f
+
+    def arrivals(self, target, universe, initial):
+        """Partition inputs at the entry of one block. None means earlier exit."""
         ir = self.ir
-        universe, initial = self.signature()
-        selected = _strip(node)
-        matches = [i for i, code in enumerate(ir.code) for ins in code
-                   if ins.action.kind == "test" and _strip(ins.action.value) == selected]
-        _expect(len(matches) == 1, "expected one complete branch condition")
-        target = matches[0]
-        self.note("selected condition", node)
-        yes = no = exited = 0
         # Distinct path masks never overlap. A previously visited input bit
         # at the same statement would indicate a cycle, not a second path.
         visited = [0] * len(ir.code)
@@ -353,23 +354,18 @@ class _Paths:
             self.spend()
             _expect(not visited[i] & active, "cyclic control dependency")
             visited[i] |= active
+            if i == target:
+                yield active, env
+                continue
             kind = ir.blocks[i]["kind"]
             if kind in {"return", "exit"}:
                 if kind == "return":
                     self.note("earlier exit", ir.nodes[i])
-                exited |= active
+                yield active, None
                 continue
             code = ir.code[i]
             if kind == "branch":
-                _expect(len(code) == 1 and code[0].action.kind == "test", "unexpected branch instruction")
-                test = code[0].action.value
-                self.note("condition", test)
-                t, f = _partition(self.evaluate(test, env, active), self.lang)
-                _expect((t | f) == active and not (t & f), "incomplete Boolean partition")
-                if i == target:
-                    yes |= t
-                    no |= f
-                    continue
+                t, f = self._branch(code, env, active)
                 destinations = {label: dest for dest, label in ir.succ[i]}
                 _expect(len(ir.succ[i]) == 2 and destinations.keys() == {"true", "false"},
                         "ambiguous branch edges")
@@ -385,6 +381,25 @@ class _Paths:
                     self.spend()
                     self.store(ins, env, active)
                 todo.append((ir.succ[i][0][0], active, env))
+
+    def solve(self, node):
+        ir = self.ir
+        universe, initial = self.signature()
+        selected = _strip(node)
+        matches = [i for i, code in enumerate(ir.code) for ins in code
+                   if ins.action.kind == "test" and _strip(ins.action.value) == selected]
+        _expect(len(matches) == 1, "expected one complete branch condition")
+        target = matches[0]
+        self.note("selected condition", node)
+        yes = no = exited = 0
+        for active, env in self.arrivals(target, universe, initial):
+            if env is None:
+                exited |= active
+            else:
+                _expect(ir.blocks[target]["kind"] == "branch", "unexpected branch location")
+                t, f = self._branch(ir.code[target], env, active)
+                yes |= t
+                no |= f
         _expect(yes | no | exited == universe and not (yes & no or (yes | no) & exited),
                 "incomplete finite input partition")
         counts = dict(true=yes.bit_count(), false=no.bit_count(), excluded=exited.bit_count())

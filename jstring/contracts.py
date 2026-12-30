@@ -174,6 +174,9 @@ def _bind(ev, file, node, fact, obj):
     if fact == "stable_constraints":
         from .stable_constraints import describe_composed
         _shape(obj, "copies")
+        if type(obj["copies"]) is str and obj["copies"] == "piecewise":
+            from .piecewise_copies import describe
+            return describe, None
         _require(type(obj["copies"]) is str and obj["copies"] == "composed",
                  "expected composed copies")
         return describe_composed, None
@@ -186,12 +189,23 @@ def _bind(ev, file, node, fact, obj):
         return describe, dict(obj)
     if fact == "argument_sources":
         if "boundary" in obj:
-            from .local_components import describe
-            _shape(obj, "boundary")
+            if "choices" in obj:
+                from .text_choices import describe
+                _shape(obj, "boundary", "choices")
+                _require(type(obj["choices"]) is str and obj["choices"] == "boolean-text",
+                         "expected Boolean choices of text")
+            elif "returns" in obj:
+                from .component_returns import describe
+                _shape(obj, "boundary", "returns")
+                _require(type(obj["returns"]) is str and obj["returns"] == "expressions",
+                         "expected expression returns")
+            else:
+                from .local_components import describe
+                _shape(obj, "boundary")
             _require(type(obj["boundary"]) is str and obj["boundary"] == "function",
                      "expected a function boundary")
             return describe, None
-        from .argument_returns import _snapshot as describe
+        from .argument_returns import describe
         _shape(obj, "returns")
         _require(type(obj["returns"]) is str and obj["returns"] == "parameters",
                  "expected parameter returns")
@@ -407,7 +421,13 @@ def _bind(ev, file, node, fact, obj):
     if fact == "number_bits":
         from .number_bits import NumberBitsContract, describe
         if "scope" in obj:
-            _shape(obj, "required", "scope")
+            if "budget" in obj:
+                from .number_bits import describe_subtree as describe
+                _shape(obj, "required", "scope", "budget")
+                _require(type(obj["budget"]) is str and obj["budget"] == "subtree",
+                         "expected a subtree budget")
+            else:
+                _shape(obj, "required", "scope")
             _require(type(obj["scope"]) is str and obj["scope"] == "expression",
                      "expected expression scope")
         else:
@@ -448,6 +468,15 @@ def _bind(ev, file, node, fact, obj):
                      "expected primitive type names")
             axes.append(tuple(row))
         return describe, TypePartitionContract(file, node, tuple(axes), accepted)
+    if fact == "sql_predicate" and "column" in obj:
+        from .sql_key_ranges import KeyRange, describe, valid_name
+        _shape(obj, "column", "minKey", "maxKey", "rowsPerKey", "maximumRows")
+        _require(valid_name(obj["column"]), "expected one unquoted column name")
+        lo = _int(obj["minKey"], -(2**31), 2**31-1)
+        hi = _int(obj["maxKey"], lo, 2**31-1)
+        weight = _int(obj["rowsPerKey"], 1)
+        _require((hi-lo+1)*weight <= _SAFE, "row count exceeds exact output range")
+        return describe, KeyRange(file, node, obj["column"].lower(), lo, hi, weight, _int(obj["maximumRows"]))
     if fact == "sql_predicate":
         from .sql_predicate import SqlPredicateContract, describe
         accepted = _predicate(obj, "columns")
@@ -524,6 +553,12 @@ def _bind(ev, file, node, fact, obj):
             _require(type(obj["comparison"]) is str and obj["comparison"] == "condition"
                      and obj.get("phase") == "before", "expected condition comparison before an if")
             extra += ("comparison",)
+        declarations = None
+        if fact == "alias_events" and "declarations" in obj:
+            declarations = obj["declarations"]
+            _require(type(declarations) is str and declarations == "go-int" and ev.language_of(file) == "go",
+                     "expected Go integer declarations")
+            extra += ("declarations",)
         returns = None
         if fact == "alias_events" and "returns" in obj:
             returns = obj["returns"]
@@ -551,7 +586,8 @@ def _bind(ev, file, node, fact, obj):
             from .alias_events import AliasContract, describe
             tickets = tuple(_anchor(ev, file, entry) for entry in _array(obj["tickets"], 4))
             return describe, AliasContract(file, node, tickets, tuple(anchors), tuple(rows),
-                                           _int(obj["initial"], 0, 7), allowed, phase, boolean_inputs, returns)
+                                           _int(obj["initial"], 0, 7), allowed, phase, boolean_inputs, returns,
+                                           declarations)
         return describe, ProtocolContract(file, node, tuple(anchors), tuple(rows),
                                           _int(obj["initial"], 0, 7), allowed, phase)
     if fact == "text_comparison":
@@ -586,6 +622,12 @@ def _bind(ev, file, node, fact, obj):
         _require(obj["performanceCritical"] is True, "expected a performance-critical region")
         return describe, BoxingContract(file, node, _int(obj["maximum"]))
     if fact == "sql_indexes":
+        if "access" in obj:
+            from .sql_ordered_prefix import Access, describe
+            _shape(obj, "access")
+            _require(type(obj["access"]) is str and obj["access"] == "ordered-prefix",
+                     "expected ordered-prefix access model")
+            return describe, Access(file, node)
         from .sql_indexes import IndexContract, describe
         _shape(obj, "rows", "largeAt", "maxExplicit")
         return describe, IndexContract(file, node, _int(obj["rows"]), _int(obj["largeAt"], 1),
@@ -647,13 +689,16 @@ def assess_node(view, file, node, fact, obj):
     return _assess_bound(view, file, node, fact, obj, *_bind(view.evaluator, file, node, fact, obj))
 
 
-def _assess_bound(view, file, node, fact, obj, describe, requirement):
+def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plans=None):
     """Consume a just-validated contract bound to this node in this snapshot."""
     from .inspection import _detach, _detach_visits, _incomplete
     ev = view.evaluator
     if node is None or describe is None:
         result = view._render(file, [node], (fact,))[0]
         answer = result["facts"][fact]
+        if fact == "argument_sources" and "choices" in obj:
+            from .text_choices import unknown
+            result["facts"][fact] = unknown("expected a complete text read")
         if fact == "guarded_events" and "comparison" in obj:
             from .event_condition import unknown
             result["facts"][fact] = unknown("expected a complete if selection")
@@ -675,6 +720,8 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement):
 
     lang = ev.language_of(file)
     compare_condition = fact == "guarded_events" and "comparison" in obj
+    key_ranges = fact == "sql_predicate" and "column" in obj
+    ordered_index = fact == "sql_indexes" and "access" in obj
     try:
         if fact == "stable_constraints":
             with strict_decisions():
@@ -683,13 +730,16 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement):
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
+        elif key_ranges or ordered_index or (fact == "number_bits" and "budget" in obj):
+            answer = describe(ev, file, node, contract=requirement)
         elif fact == "truth":
             with strict_decisions():
                 answer = describe(ev, file, node, lang)
         elif fact == "argument_sources":
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
-                answer = describe(view._ensure_callers(), file, node, unit)
+                service = view._ensure_flow() if "choices" in obj else view._ensure_callers()
+                answer = describe(service, file, node, unit)
         elif fact in ("input_transfer", "transfer_graph"):
             source, entry = requirement
             with strict_decisions():
@@ -702,10 +752,14 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement):
         else:
             unit = view._unit(enclosing(node), lang)
             flow = None if fact in {"loop_work", "sequence_state"} else view._ensure_flow()
-            answer = describe(flow, file, node, unit, contract=requirement)
+            if event_plans is not None and fact in ("event_protocol", "event_balance"):
+                answer = describe(flow, file, node, unit, contract=requirement, _plans=event_plans)
+            else:
+                answer = describe(flow, file, node, unit, contract=requirement)
     except (ValueError, RecursionError) as ex:
         transfer = fact in ("input_transfer", "transfer_graph")
-        strict_issue = transfer or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth") or compare_condition
+        strict_issue = (transfer or compare_condition or key_ranges or ordered_index
+                        or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth"))
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
         reason = legacy_failure(ex)
@@ -713,10 +767,18 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement):
         if compare_condition:
             from .event_condition import unknown
             answer = unknown(reason)
-        if transfer and isinstance(ex, (Exhausted, RecursionError)):
+        if fact == "argument_sources" and "choices" in obj:
+            from .text_choices import unknown
+            answer = unknown(reason)
+        if (transfer or fact == "argument_sources" and "choices" in obj) and isinstance(ex, (Exhausted, RecursionError)):
             answer["status"] = "exhausted"
     if fact == "finite_assertions" and answer.get("complete"):
         answer = _detach_visits(answer)
+    elif fact == "argument_sources":
+        # The selector projection expands private points. The local DAG,
+        # return frames and text partitions are built fresh for each query.
+        # No published container belongs to an Inspector or another request.
+        pass
     elif fact != "sequence_state":
         answer = _detach(answer)
     return dict(file=file, language=lang, scope=list(view._scopes.describe(node, lang).names),

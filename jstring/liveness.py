@@ -36,7 +36,10 @@ def liveness(symbols: dict, graph: dict) -> dict:
     variables = []
     work = 0
     for index, symbol in enumerate(declarations):
-        variables.append(dict(id=index, name=symbol["name"], declaration=symbol["declaration"]))
+        # The caller may publish the symbol and flow facts side by side.
+        declaration = symbol["declaration"].copy()
+        declaration["byteOffset"] = declaration["byteOffset"].copy()
+        variables.append(dict(id=index, name=symbol["name"], declaration=declaration))
         bit = 1 << index
         for field, mask in (("reads", reads), ("writes", writes)):
             for event in symbol[field]:
@@ -104,7 +107,7 @@ def liveness(symbols: dict, graph: dict) -> dict:
     result = []
     for block in blocks:
         i = block["id"]
-        result.append(dict(id=i, line=block["line"], byteOffset=block["byteOffset"],
+        result.append(dict(id=i, line=block["line"], byteOffset=block["byteOffset"].copy(),
                            reads=ids(reads[i]), writes=ids(writes[i]),
                            liveIn=ids(live_in[i]), liveOut=ids(live_out[i])))
     return {"complete": True, "reasons": [], "variables": variables, "blocks": result}

@@ -33,7 +33,7 @@ _Pair = tuple[int, bool]
 _LIMIT = 64
 
 
-def _anchors(flow, file, node, unit, contract):
+def _anchors(flow, file, node, unit, contract, plans=None):
     if type(contract) is not BalanceContract:
         raise _Unknown("explicit event balance contract required")
     events, deltas = contract.events, contract.deltas
@@ -50,8 +50,7 @@ def _anchors(flow, file, node, unit, contract):
     # checks. Numeric transitions below use the exact reachable balances.
     spec = event_protocol.ProtocolContract(contract.file, contract.node, events, ((0,),) * len(events),
                                            0, (0,), contract.phase)
-    event_protocol._validate(flow, file, node, unit, spec)
-    return event_protocol._anchors(file, node, unit, spec)
+    return event_protocol._ordinary(flow, file, node, unit, spec, plans)
 
 
 def _prefixes(graph, target):
@@ -100,10 +99,11 @@ def _status(checks):
     return "all" if True in values else "none"
 
 
-def describe(flow, file: str, node: Node, unit, *, contract: BalanceContract | None = None) -> dict:
+def describe(flow, file: str, node: Node, unit, *, contract: BalanceContract | None = None,
+             _plans=None) -> dict:
     """Return exact arrivals, departures and prefix compliance, or abstain."""
     try:
-        graph, target, sites = _anchors(flow, file, node, unit, contract)
+        graph, target, sites = _anchors(flow, file, node, unit, contract, _plans)
         low, high = contract.lower, contract.upper
         start = contract.initial, not low <= contract.initial <= high
         seen = {start}

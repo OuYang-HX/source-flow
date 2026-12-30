@@ -1,5 +1,5 @@
 """Eligibility for native positional paths. No pointer, lifetime or alias inference."""
-from .direct_calls import Unresolved, _require
+from .direct_calls import IndexLimit, Unresolved, _require
 from .structure import _walk
 from .type_facts import TypeFacts, _Inference, _KINDS
 
@@ -21,6 +21,8 @@ def _pass_by_value(resolver, file, node):
         return
     try:
         target = resolver.resolve(file,node)
+    except IndexLimit:
+        raise
     except Unresolved:
         # A call on plain numeric literals cannot acquire a local reference.
         _require(all(a.type in {"number_literal", "true", "false"} for a in args.named_children),
@@ -31,7 +33,7 @@ def _pass_by_value(resolver, file, node):
              "possible reference argument")
 
 
-def check(callers, file, unit, *, components=False):
+def check(callers, file, unit, *, components=False, direct=False):
     """Admit ordinary top-level routines and local integral or boolean slots.
 
     A structural route records written components, not a retained run-time
@@ -55,7 +57,7 @@ def check(callers, file, unit, *, components=False):
                      "indirect Go operand")
         if kind in {"type_qualifier","storage_class_specifier"}:
             _require(node.text==b"const" or node.parent==owner, "nonlocal or observable storage")
-        if components and kind == "call_expression":
+        if components and not direct and kind == "call_expression":
             raise Unresolved("expected an isolated native routine")
         if kind == "call_expression" and unit.lang == "cpp":
             calls += 1

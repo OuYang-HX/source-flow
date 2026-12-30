@@ -31,8 +31,7 @@ class ProtocolContract:
     phase: str
 
 
-def _validate(flow, file, node, unit, contract, *, literal_returns=False, ticket_returns=False,
-              defer_rust_conditions=False):
+def _table(file, contract):
     if type(contract) is not ProtocolContract:
         raise _Unknown("explicit event protocol contract required")
     if (type(file) is not str or len(file) > 512 or type(contract.file) is not str
@@ -57,6 +56,10 @@ def _validate(flow, file, node, unit, contract, *, literal_returns=False, ticket
             or not all(map(valid, allowed)) or len(set(allowed)) != len(allowed)):
         raise _Unknown("invalid initial or allowed states")
 
+
+def _locations(flow, file, node, unit, contract, *, literal_returns=False, ticket_returns=False,
+               defer_rust_conditions=False):
+    events = contract.events
     # The shared function, tree, language, preprocessing and syntax checks
     # need only one walk. Check the remaining anchors by declaration identity.
     _bind(flow, file, node, unit, OrderContract(contract.file, contract.node, events[0]),
@@ -66,6 +69,29 @@ def _validate(flow, file, node, unit, contract, *, literal_returns=False, ticket
         raise _Unknown("select the whole function only for its normal exit")
     if any(enclosing(e) != unit.node for e in events[1:]):
         raise _Unknown("events must belong to one function in the selected tree")
+
+
+def _validate(flow, file, node, unit, contract, *, literal_returns=False, ticket_returns=False,
+              defer_rust_conditions=False):
+    _table(file, contract)
+    _locations(flow, file, node, unit, contract, literal_returns=literal_returns,
+               ticket_returns=ticket_returns, defer_rust_conditions=defer_rust_conditions)
+
+
+def _ordinary(flow, file, node, unit, contract, plans):
+    """Reuse only ordinary syntax and CFG positions within one bound batch."""
+    _table(file, contract)
+    if plans is not None:
+        # A balance specification also uses this exact statement model.
+        # Keep the event order and the actual (not just declared) target.
+        key = flow, unit, file, node, contract.file, contract.node, contract.events, contract.phase
+        if key in plans:
+            return plans[key]
+    _locations(flow, file, node, unit, contract)
+    result = _anchors(file, node, unit, contract)
+    if plans is not None and len(plans) < 4:
+        plans[key] = result
+    return result
 
 
 def _anchors(file, node, unit, contract, *, locate_target=_location):
@@ -127,11 +153,11 @@ def _routes(report, target, table, initial):
     return witnesses
 
 
-def describe(flow, file: str, node: Node, unit, *, contract: ProtocolContract | None = None) -> dict:
+def describe(flow, file: str, node: Node, unit, *, contract: ProtocolContract | None = None,
+             _plans=None) -> dict:
     """Compare the selected phase's reachable states with an explicit allowed set."""
     try:
-        _validate(flow, file, node, unit, contract)
-        graph, target, sites = _anchors(file, node, unit, contract)
+        graph, target, sites = _ordinary(flow, file, node, unit, contract, _plans)
         table = {site["block"]: row for site, row in zip(sites, contract.transitions, strict=True)}
         witnesses = _routes(graph, target["block"], table, contract.initial)
     except (_Unknown, ValueError, RecursionError) as exc:

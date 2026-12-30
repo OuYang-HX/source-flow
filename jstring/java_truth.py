@@ -1,4 +1,6 @@
 """Truth of a closed Java expression when evaluated, independent of reachability."""
+from collections import OrderedDict
+
 from .decision_errors import Exhausted
 from .finite_integers import IntScalars
 from .guard_values import UnmodeledCondition, expect
@@ -7,6 +9,7 @@ from .model import children
 from .structure import position
 
 _WORK = 4096
+_MAX_SOLVED = 128
 
 
 class _Closed(IntScalars):
@@ -61,7 +64,13 @@ def describe(ev, file, node, lang):
         # Tree-sitter parses the original bytes. A Unicode escape outside
         # the selected span can change comment or token boundaries in Java.
         expect(b"\\u" not in root.text, "Unicode preprocessing is outside this domain")
-        verdict = query.solve(node)
+        # updated() creates a fresh evaluator even when it shares a syntax tree.
+        # Keep only successful proofs, never an interpreter or a public answer.
+        cache = getattr(ev, "_closed_java_truth", None)
+        key = file, node, _WORK
+        saved = cache.get(key) if cache is not None else None
+        if saved is None:
+            verdict = query.solve(node)
     except (Exhausted, RecursionError) as error:
         state = "exhausted"
         why = str(error) or "expression nesting limit exceeded"
@@ -69,7 +78,18 @@ def describe(ev, file, node, lang):
         state = "unsupported"
         why = str(error) or "unsupported closed expression"
     else:
+        if saved is None:
+            steps = _WORK - query.remaining
+            evidence = list(query.proof.values())
+            if cache is None:
+                cache = ev._closed_java_truth = OrderedDict()
+            cache[key] = verdict, steps, tuple(query.proof)
+            if len(cache) > _MAX_SOLVED:
+                cache.popitem(last=False)
+        else:
+            verdict, steps, sites = saved
+            evidence = [dict(file=file, role=role, **position(site)) for role, site in sites]
         return dict(answer, complete=True, status="solved", verdict=verdict, reasons=[],
-                    evidence=list(query.proof.values()), steps=_WORK-query.remaining)
+                    evidence=evidence, steps=steps)
     return dict(answer, complete=False, status=state, verdict="unknown", reasons=[why],
                 evidence=[], steps=_WORK-query.remaining)

@@ -6,7 +6,7 @@ A parameter use need not survive evaluation or come from an external caller.
 from .argument_sources import ArgumentSources, _LANGUAGES, _Limit, _NATIVE, _STEPS, _at
 from .decision_errors import Exhausted, Unsupported
 from .direct_calls import IndexLimit, Unresolved, parameters
-from .input_transfer import _Transfer
+from .input_transfer import _Transfer, _may_alias
 from .scalar import _parts, scalar
 from .structure import FUNCTIONS, SyntaxIndexExhausted, _walk
 
@@ -15,13 +15,31 @@ _LITERAL, _PARAM = 1, 2
 _CLASS = {_LITERAL: "literal-only", _PARAM: "parameter-component", 3: "mixed"}
 
 
+def _isolated(owner, lang):
+    # Keep isolation checks ahead of budget and parameter-alias diagnostics.
+    # Check both properties in one walk even when an early alias is found.
+    script = lang in {"javascript", "typescript", "tsx", "arkts"}
+    aliased = False
+    for item, scope in _walk(owner, 4096):
+        if (scope != owner or item.type in {"with_statement", "global_statement", "nonlocal_statement"}
+                or script and item.type == "identifier" and item.text == b"eval"):
+            raise Unsupported("expected an isolated local scope")
+        if script and not aliased:
+            aliased = _may_alias(item)
+    return aliased
+
+
 def describe(callers, file, node, unit):
+    return _describe(callers, file, node, unit, _Local)
+
+
+def _describe(callers, file, node, unit, model):
     result = dict(kind="argument-sources", scope="function-components", indexUsed=False,
                   complete=False, status="unsupported", comparison="unknown", nodes=[], reasons=[],
                   assumptions=["local structural data only, no control or path feasibility",
                                "ordinary scalar '+' operands, no dynamic or indirect writes",
                                "no value, external control or caller inference"])
-    query = _Local(ArgumentSources(callers), file, unit)
+    query = model(ArgumentSources(callers), file, unit)
     try:
         mask = query.solve(node)
     except (Exhausted, IndexLimit, SyntaxIndexExhausted, _Limit, RecursionError) as exc:
@@ -35,6 +53,8 @@ def describe(callers, file, node, unit):
 
 class _Local(_Transfer):
     """Share syntax suffixes. Track both alternative and simultaneous dependencies."""
+
+    expand = False
 
     def __init__(self, limits, file, unit):
         super().__init__(limits)
@@ -51,19 +71,15 @@ class _Local(_Transfer):
         if owner.descendant_count > 4096 or owner.end_byte - owner.start_byte > 262144:
             raise Exhausted("local component function limit exceeded")
         # Native signature validation can otherwise follow an implicit C++
-        # reference through a call. This query never resolves another routine.
-        for item, scope in _walk(owner, 4096):
-            if (scope != owner or item.type in {"with_statement", "global_statement", "nonlocal_statement"}
-                    or (lang in {"javascript", "typescript", "tsx", "arkts"}
-                        and item.type == "identifier" and item.text == b"eval")):
-                raise Unsupported("expected an isolated local scope")
+        # reference through a call. Only the explicit expansion checks callees.
+        aliased = self.unit.component_alias
         if lang in _NATIVE:
             from .argument_native import check
             self.spend(1 + owner.descendant_count)
-            check(self.callers, self.file, self.unit, components=True)
+            check(self.callers, self.file, self.unit, components=True, direct=self.expand)
             self.formals = parameters(owner, lang)
         else:
-            self.formals = self.signature(self.file, self.unit)
+            self.formals = self.signature(self.file, self.unit, aliased=aliased)
         if node in self.formals:
             raise Unsupported("expected a read, not a parameter declaration")
         self.local = self.unit.data_slice
@@ -81,31 +97,41 @@ class _Local(_Transfer):
                 return "string"
         return super().literal(node, lang)
 
-    def visit(self, node, depth):
+    def visit(self, node, depth, frame=None):
         self.spend()
         if depth > _STEPS:
             raise Exhausted("local component depth limit exceeded")
-        if node in self.ids:
-            if node not in self.done:
+        # A returned expression depends on the actuals at this invocation.
+        key = node if frame is None else (frame.call, node)
+        if key in self.ids:
+            if key not in self.done:
                 raise Unsupported("cyclic local component")
-            known = self.done[node]
+            known = self.done[key]
             if depth + known[2] > _STEPS:
                 raise Exhausted("local component depth limit exceeded")
             return known
         idx = len(self.nodes)
         if idx >= _NODES:
             raise Exhausted("local component node limit exceeded")
-        self.ids[node] = idx
+        self.ids[key] = idx
         row = dict(id=idx, site=_at(self.file, node))
         self.nodes.append(row)
-        if node in self.formals:
+        if frame is not None:
+            row["frame"] = frame.call
+        if frame is None and node in self.formals:
             row.update(kind="parameter", index=self.formals.index(node))
             mask, height = _PARAM, 0
         elif kind := self.literal(node, self.unit.lang):
+            if frame is not None and kind != "integer":
+                raise Unsupported("expected an integer literal in the returned expression")
             row.update(kind="literal", literalKind=kind)
             mask, height = _LITERAL, 0
         else:
-            op, refs = self.children(node)
+            child_frame = frame
+            if self.expand:
+                op, refs, child_frame = self.expand_children(node, row, frame)
+            else:
+                op, refs = self.children(node)
             if not refs:
                 raise Unsupported("no complete component")
             self.links += len(refs)
@@ -117,7 +143,7 @@ class _Local(_Transfer):
             # parameter-free expansion exists only if each admits one.
             only_literals_possible = True
             for child, write in refs:
-                dest, part, level = self.visit(child, depth+1)
+                dest, part, level = self.visit(child, depth+1, child_frame)
                 edge = dict(to=dest)
                 if write is not None:
                     edge["definition"] = _at(self.file, write)
@@ -128,8 +154,8 @@ class _Local(_Transfer):
             if op == "plus" and not only_literals_possible:
                 mask &= ~_LITERAL
         row["comparison"] = _CLASS[mask]
-        self.done[node] = idx, mask, height
-        return self.done[node]
+        self.done[key] = idx, mask, height
+        return self.done[key]
 
     def children(self, node):
         if node.type == "identifier":

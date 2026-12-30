@@ -40,7 +40,7 @@ _ASSUMPTIONS = (
 )
 
 
-def _lexical(root, data):
+def _lexical(root, data, *, pattern=_NUMBER, low=-32767, high=32767):
     """Check token boundaries. The grammar may expose only the sign below a literal."""
     pending = [(root, 0)]
     end, word = 0, False
@@ -75,7 +75,7 @@ def _lexical(root, data):
             _name(node)
         elif kind == "literal":
             _need(token.lower() in {b"null", b"true", b"false"}
-                  or _NUMBER.fullmatch(token) and abs(int(token)) <= 32767, _SYNTAX)
+                  or pattern.fullmatch(token) and low <= int(token) <= high, _SYNTAX)
         else:
             _need(not node.is_extra and token == kind.encode(), _SYNTAX)
     _need(not data[end:].strip(b" \t\r\n\f"), _SYNTAX)
@@ -192,8 +192,10 @@ def _tokens(expr):
 class _Predicate:
     """Vector operations over one bounded Cartesian product, in PG precedence."""
 
-    def __init__(self, expr, visible, points, anchors):
-        self.tokens = _tokens(expr)
+    _number = _NUMBER
+
+    def __init__(self, expr, visible, points, anchors, *, tokens=None):
+        self.tokens = _tokens(expr) if tokens is None else tokens
         self.visible = visible
         self.index = 0
         self.size = len(points)
@@ -242,7 +244,7 @@ class _Predicate:
             return _Truth(self.all, 0)
         if token == b"false":
             return _Truth(0, self.all)
-        _need(_NUMBER.fullmatch(token), _SYNTAX)
+        _need(self._number.fullmatch(token), _SYNTAX)
         return (int(token),) * self.size
 
     def _compare(self, left, op, right):

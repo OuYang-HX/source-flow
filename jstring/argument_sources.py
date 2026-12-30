@@ -98,7 +98,8 @@ class ArgumentSources:
 
 
 class _Query:
-    def __init__(self, limits, *, returns=False):
+    def __init__(self, limits, *, returns=False, at=_at):
+        self.at = at
         self.returns = returns
         if returns:
             self.return_scopes = {}
@@ -138,7 +139,7 @@ class _Query:
         if any(step["kind"] == "operand" for step in trail):
             reasons.append(_OPERAND)
         self.reasons.update(reasons)
-        terminal = dict(kind=kind, site=_at(file, node), **details)
+        terminal = dict(kind=kind, site=self.at(file, node), **details)
         self.paths.append(dict(steps=list(trail), terminal=terminal, complete=not reasons, reasons=reasons))
 
     def run(self, file, node, unit):
@@ -241,8 +242,8 @@ class _Query:
                 self.end(trail, file, param, "unknown", "inconsistent incoming binding")
                 continue
             actual = edge.target.arguments[index]
-            step = dict(kind="parameter-argument", call=_at(edge.file, edge.site), index=index,
-                        formal=_at(file, param), argument=_at(edge.file, actual))
+            step = dict(kind="parameter-argument", call=self.at(edge.file, edge.site), index=index,
+                        formal=self.at(file, param), argument=self.at(edge.file, actual))
             route = (*trail, step)
             if self.returns and len(route) > _STEPS:
                 raise _Limit("argument source step limit exceeded")
@@ -290,8 +291,8 @@ class _Query:
                 self.end(trail, file, name, "unknown", "unsupported local write")
             else:
                 expr = local.rhs[i]
-                step = dict(kind="copy", read=_at(file, node), definition=_at(file, name),
-                            expression=_at(file, expr))
+                step = dict(kind="copy", read=self.at(file, node), definition=self.at(file, name),
+                            expression=self.at(file, expr))
                 self.expr(file, unit, expr, (*trail, step), active | {node}, depth)
 
     def literal(self, node, lang):
@@ -364,12 +365,12 @@ class _Query:
                     if "limit" in str(exc):
                         raise _Limit("argument source binding limit exceeded") from None
                     return self.end(trail, file, node, "opaque-call", str(exc),
-                                    resolution="bound", target=_at(target.file, target.unit))
+                                    resolution="bound", target=self.at(target.file, target.unit))
                 if depth >= self.limits.depth:
                     raise _Limit("argument source depth limit exceeded")
                 return self.expr(file, unit, actual, (*trail, step), active, depth + 1)
             return self.end(trail, file, node, "opaque-call", "call result not expanded",
-                            resolution="bound", target=_at(target.file, target.unit))
+                            resolution="bound", target=self.at(target.file, target.unit))
         if node.type in {"conditional_expression", "ternary_expression"}:
             parts = _parts(node)
             if unit.lang == "python" and len(parts) == 5:
@@ -387,5 +388,5 @@ class _Query:
 
     def parts(self, file, unit, node, expressions, relation, trail, active, depth):
         for i, expr in enumerate(expressions):
-            step = dict(kind=relation, expression=_at(file, node), index=i)
+            step = dict(kind=relation, expression=self.at(file, node), index=i)
             self.expr(file, unit, expr, (*trail, step), active, depth)

@@ -106,6 +106,8 @@ def main(argv=None) -> int:
     prog = "source-flow" if Path(sys.argv[0]).stem == "source-flow" else "jstring"
     parser = argparse.ArgumentParser(prog=prog, description="Inspect selected facts in UTF-8 source.")
     commands = parser.add_subparsers(dest="command", required=True)
+    catalog = commands.add_parser("capabilities", help="list facts, strict reasons and review contracts as JSON")
+    catalog.add_argument("--fact", metavar="NAME", help="show one exact fact name")
     at = commands.add_parser(
         "at", help="evaluate one expression",
         description="Use --start and --end for a byte range or --line and --column for a position.",
@@ -137,6 +139,14 @@ def main(argv=None) -> int:
         description="Read file, start and end byte offsets, fact, optional contract and text per line.",
     )
     decide.add_argument("files", nargs="+", metavar="FILE")
+    decide.add_argument("--ast-grep", metavar="FACT",
+                        help="read ast-grep JSON lines and request this one fact for each match")
+    decide.add_argument("--capture", metavar="NAME",
+                        help="select a single named capture inside each --ast-grep match")
+    decide.add_argument("--contract", metavar="JSON",
+                        help="use one explicit contract for all --ast-grep matches")
+    decide.add_argument("--interactive", action="store_true",
+                        help="answer and flush each line before reading the next one")
     decide.add_argument("--window", type=int, default=256,
                         help="reset analysis caches every N physical lines (1-2048, default 256)")
     for command in (inspect, annotate):
@@ -168,6 +178,10 @@ def main(argv=None) -> int:
         args.files = [args.file, *args.with_source]
 
     try:
+        if args.command == "capabilities":
+            from .capabilities import capabilities
+            print(json.dumps(capabilities(args.fact), sort_keys=True))
+            return 0
         if args.command == "review":
             return args.run(args)
         inspector = None

@@ -9,8 +9,8 @@ from pathlib import Path
 from . import contracts
 from .cli import _local_paths, _source_names
 from .decisions import Decision, Reason, Request
-from .inspection import Inspector
-from .records import _batches
+from .inspection import FACTS, Inspector
+from .records import _batches, _verified
 
 _LIMIT = 128 * 1024
 _REQUIRED = {"file", "start", "end", "fact"}
@@ -84,9 +84,12 @@ def _request(raw, sources) -> Request | Decision:
             return _invalid("source not provided")
         if not 0 <= start < end <= len(sources[path]):
             return _invalid("invalid byte selection")
-        if "text" in obj and (type(obj["text"]) is not str
-                              or obj["text"].encode() != sources[path][start:end]):
-            return _invalid("text differs from selected source")
+        if "text" in obj:
+            # A short stale snippet can name a much larger byte range.
+            # Compare in place and never copy an unbounded source slice.
+            snippet = obj["text"].encode() if type(obj["text"]) is str else None
+            if snippet is None or len(snippet) != end - start or not sources[path].startswith(snippet, start, end):
+                return _invalid("text differs from selected source")
     except (ValueError, RecursionError, OSError, OverflowError):
         return _invalid("invalid UTF-8 JSON request")
     try:
@@ -96,7 +99,53 @@ def _request(raw, sources) -> Request | Decision:
     return Request(path, start, end, fact, contract)
 
 
+def _match(raw, sources, evaluator, fact, capture, contract):
+    """A saved match can select a range, never a source file to open or a contract."""
+    if raw is None:
+        return _invalid("line exceeds 128 KiB")
+    try:
+        row = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique,
+                         parse_constant=_reject, parse_float=_reject)
+        if type(row) is not dict:
+            return _invalid("expected one ast-grep match")
+        json.dumps(row, ensure_ascii=False).encode("utf-8")
+        file = row.get("file")
+        if type(file) is not str or not file or "\0" in file:
+            return _invalid("expected a match file")
+        path = os.path.abspath(file)
+        if path not in sources:
+            return _invalid("source not provided")
+        start, end, _ = _verified(row, capture, sources[path], evaluator.language_of(path), unique=True)
+    except (ValueError, RecursionError, OSError, OverflowError):
+        return _invalid("invalid match, capture, language or source bytes")
+    return Request(path, start, end, fact, contract)
+
+
+def _match_options(args, parser):
+    fact = getattr(args, "ast_grep", None)
+    capture = getattr(args, "capture", None)
+    contract = getattr(args, "contract", None)
+    if fact is None:
+        if capture is not None or contract is not None:
+            parser.error("--capture and --contract require --ast-grep FACT")
+        return None
+    if fact not in FACTS:
+        parser.error("--ast-grep requires one supported fact name")
+    if capture is not None:
+        name = capture.removeprefix("$")
+        if not name or "$" in name or "\0" in name or name != name.strip():
+            parser.error("--capture requires a nonempty name, optionally prefixed with $")
+    if contract is not None:
+        try:
+            contract = contracts.parse(contract)
+            json.dumps(contract, ensure_ascii=False).encode("utf-8")
+        except (ValueError, RecursionError, OSError, OverflowError):
+            parser.error("invalid --contract or contract exceeds 64 KiB")
+    return fact, capture, contract
+
+
 def run(args, parser):
+    mode = _match_options(args, parser)
     if not 1 <= args.window <= 2048:
         parser.error("--window requires an integer from 1 to 2048")
     try:
@@ -113,8 +162,12 @@ def run(args, parser):
     names = _source_names(sources)
     incoming = getattr(sys.stdin, "buffer", sys.stdin)
     output = getattr(sys.stdout, "buffer", sys.stdout)
-    rows = enumerate((_request(raw, sources) for raw in _lines(incoming)), 1)
-    for view, batch in _batches(rows, view, args.window):
+    if mode is None:
+        rows = enumerate((_request(raw, sources) for raw in _lines(incoming)), 1)
+    else:
+        evaluator = view.evaluator
+        rows = enumerate((_match(raw, sources, evaluator, *mode) for raw in _lines(incoming)), 1)
+    for view, batch in _batches(rows, view, args.window, single=args.interactive):
         requests = [item for _, item in batch if isinstance(item, Request)]
         answers = view.decide_many(requests) if requests else []
         if len(answers) != len(requests):
@@ -126,4 +179,6 @@ def run(args, parser):
             line = json.dumps({"line": number, "decision": result}, ensure_ascii=False, allow_nan=False)
             data = (line + "\n").encode("utf-8", "backslashreplace")
             output.write(data.decode() if isinstance(output, io.TextIOBase) else data)
+        if args.interactive:
+            output.flush()
     return 0

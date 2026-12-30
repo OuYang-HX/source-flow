@@ -1,4 +1,4 @@
-# source-flow 0.69.0
+# source-flow 0.70.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -6,13 +6,15 @@
 
 主要场景是 PR 增量检视。可以直接比较指定文件中的函数，在编辑器里按源码位置查询，或者沿用现有 ast-grep 规则，只求解命中位置关心的事实。输出中同时保留结论、源码位置和无法确认的原因，供人工或模型继续检视。
 
-**已有 ast-grep 规则时，建议先用 `--facts state`。** 它沿命中表达式的控制流前驱查找赋值、条件、直接调用和对象写入，输出可核对的证据。需要追问时加 `reaching` 查定义与使用，或加 `constraints` 查区间和空值。见[四条真实匹配的完整示例](evaluation/dataflow.md)和[适用边界](evaluation/dataflow.md#支持范围)。
+**已有 ast-grep 规则时**，可以[直接读命中记录并比较 PR](docs/pr-guide.zh.md)。用 `source-flow capabilities --fact argument_sources` 查看[支持的选项](evaluation/quality/capabilities.md)。单版用 `decide --ast-grep`，对比 Git 提交用 `review --capture` 或 `review --match`。显式契约在两侧分别绑定。依赖外部假设、未求解或无法确认的结果仍需复核。
+
+**先查看一个表达式的局部状态时**，建议用 `--facts state`。 它沿命中表达式的控制流前驱查找赋值、条件、直接调用和对象写入，输出可核对的证据。需要追问时加 `reaching` 查定义与使用，或加 `constraints` 查区间和空值。见[四条真实匹配的完整示例](evaluation/dataflow.md)和[适用边界](evaluation/dataflow.md#支持范围)。
 
 **连续检视多个 PR 时**，可以在同一个 Python 进程里为每个版本新建 `Inspector`，用 [`annotate` 接收 ast-grep 记录](evaluation/quality/batches.md)。100 个 Java 小文件合计约 51 KiB，200 个查询，从扫描到输出的中位耗时在两台 Linux 机器上为 140 和 266 毫秒，在 Windows 上为 274 毫秒。每批另起 Python 进程时分别为 278、486、811 毫秒。数据来自受控的双文件示例，未包含 Git 或模型耗时。
 
 **文件多或命中密集时**，用 [`--java-index declarations` 和 `--window 256`](evaluation/quality/scaling.md) 按需扩展直接调用查询，逐行消费 NDJSON。窗口会重新分配局部分析预算。源码和语法树仍保存在内存中，能答出更多问题也会增加总耗时。
 
-**每个位置要查的问题不同时**，可用 [`source-flow decide FILE...`](evaluation/quality/wire.md) 接收 NDJSON。每行指定文件、字节范围、事实和可选契约，逐行返回答案和处理状态。若匹配时的源码片段已过期，可通过 `text` 显式校验。
+**每个位置要查的问题不同时**，可用 [`source-flow decide FILE...`](evaluation/quality/wire.md) 接收 NDJSON。每行指定文件、字节范围、事实和可选契约，逐行返回答案和处理状态。若匹配时的源码片段已过期，可通过 `text` 显式校验。生产者每发一条就等待答复时，用 [`--interactive`](evaluation/quality/line_plan.md) 逐条刷新。
 
 ## 程序分析能力
 
@@ -67,7 +69,7 @@
 | [`object_paths`](evaluation/quality/object_paths.md) | Java 两个引用在选中语句后一定、可能还是从不指向同一个对象？ | 在受限布尔输入域内追踪分配、字段更新、别名与调用上下文，按到达情况给出见证 |
 | [`event_protocol`](evaluation/quality/event_protocol.md) | 每条到达路径上的事件顺序都符合给定约定吗？ | 指定事件的字节区间和有限状态转移，查询语句前、后或函数正常出口，单列未达和未知 |
 | [`completion_order`](evaluation/quality/completion_order.md) | 选中的语句之后，还会依次执行哪些语句？ | Java 和 Python 的有限布尔输入，分别查询正常结束、返回、抛出及清理后的出口 |
-| [`argument_sources`](evaluation/quality/positions.md) | 一个形参或局部读取能沿哪些赋值和调用追到实参？ | Java、Python、JavaScript、TypeScript、TSX、ArkTS，以及 [C、C++、Go、Rust 的值传递子集](evaluation/quality/native_sources.md)。区分字面量位置、未展开调用、开放参数、循环和预算截断。可选[字面量端点](evaluation/quality/calls.md)。用 [`returns="parameters"`](evaluation/quality/axis.md) 沿同文件直接返回的形参追到本次调用的实参。[同快照复查](evaluation/quality/glaze.md)最多保留 16 份完整的形参返回结果。用 [`boundary="function"`](evaluation/quality/ochre.md) 查看局部组成及每次写入的证据 |
+| [`argument_sources`](evaluation/quality/positions.md) | 一个形参或局部读取能沿哪些赋值和调用追到实参？ | Java、Python、JavaScript、TypeScript、TSX、ArkTS，以及 [C、C++、Go、Rust 的值传递子集](evaluation/quality/native_sources.md)。区分字面量位置、未展开调用、开放参数、循环和预算截断。可选[字面量端点](evaluation/quality/calls.md)。用 [`returns="parameters"`](evaluation/quality/axis.md) 沿同文件直接返回的形参追到本次调用的实参。[同快照复查](evaluation/quality/glaze.md)最多保留 16 份完整的形参返回结果。用 [`boundary="function"`](evaluation/quality/ochre.md) 查看局部组成及每次写入的证据。加 [`returns="expressions"`](evaluation/quality/cobalt_plan.md) 展开同文件的直接返回表达式，或加 [`choices="boolean-text"`](evaluation/quality/tempera_plan.md) 比较布尔输入下可达性和文本等价类 |
 | [`input_contexts`](evaluation/quality/input_contexts.md) | 指定 Java 调用链和联合实参后，这个位置能到达吗？值是多少？ | 明确给出最多四次静态调用、32 行输入，不推断所有调用方 |
 | [`argument_slots`、`named_inputs`](evaluation/quality/positions.md) | 展开后传了几个参数？有必需项缺失、同层重名或约定外的键吗？ | JS 系位置参数和普通对象，Python 关键字收集器。ArkTS 限位置形状 |
 | [`class_state`、`assignment_pairs`](evaluation/quality/positions.md) | 哪些字段被哪些方法读写？多重赋值的每对局部位置是否一致？ | Java 类内直接字段访问、Go 局部普通赋值与可确认的固定下标 |

@@ -58,7 +58,7 @@ def _kinds(nodes):
     return tuple(child.type for child in nodes)
 
 
-def _tokens(root, raw):
+def _tokens(root, raw, *, query=False):
     """Check syntax leaves and every gap, including bytes outside the root."""
     pending, end, previous_word = [root], 0, False
     while pending:
@@ -75,7 +75,7 @@ def _tokens(root, raw):
         _need(end <= node.start_byte < node.end_byte and not gap.strip(_SPACE))
         token, end = raw[node.start_byte:node.end_byte], node.end_byte
         kind = node.type
-        word = kind == "identifier" or kind.startswith("keyword_")
+        word = kind == "identifier" or kind.startswith("keyword_") or (query and kind == "literal")
         _need(not (word and previous_word and not gap), "ambiguous SQL token boundary")
         previous_word = word
         if kind in _COMMENTS:
@@ -88,6 +88,10 @@ def _tokens(root, raw):
         elif kind == "identifier":
             _need(_IDENTIFIER.fullmatch(token) and token.lower() not in _EXCLUDED,
                   "unsupported SQL identifier")
+        elif query and kind == "literal":
+            _need(re.fullmatch(rb"0|[1-9][0-9]{0,9}", token), "expected an unsigned decimal literal")
+        elif query and kind in {"*", "=", "<", ">", "<=", ">="}:
+            _need(token == kind.encode())
         elif word:
             _need(token.lower() == kind[8:].encode() or (kind == "keyword_int" and token.lower() == b"integer"))
         else:

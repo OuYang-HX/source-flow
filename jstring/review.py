@@ -5,6 +5,7 @@ import os
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 
 from tree_sitter import Node
@@ -16,7 +17,7 @@ from .git_snapshot import validate_path
 from .languages import analysis_group, canonical
 from .line_map import LineMap
 from .model import Value
-from .records import _check_bindings, _query
+from .records import _check_bindings, _query, _span
 from .review_baseline import PreparedBase
 from .review_scope import ScopeIndex
 from .review_reuse import _LOCAL
@@ -40,7 +41,6 @@ class _Site:
     value: Value | None = None
     node: Node | None = None
     facts: dict | None = None
-    isolate: bool = False
 
     def key(self):
         return self.file, self.rule, self.label
@@ -48,14 +48,14 @@ class _Site:
     def location(self):
         return self.key(), self.match, self.span
 
-    def render(self, include_values: bool) -> dict:
+    def render(self, include_values: bool, seen=None) -> dict:
         start, end = self.span
         if self.facts is None:
             result = self.value.to_dict()
             if not include_values:
                 del result["values"]
         else:
-            data = _detach_facts(self.facts) if self.isolate else dict(self.facts)
+            data = _published(self.facts, seen)
             if not include_values:
                 if "input_contexts" in data:
                     answer = data["input_contexts"]
@@ -141,7 +141,7 @@ class _Site:
                     matchByteOffset={"start": self.match[0], "end": self.match[1]})
 
 
-def _read(rows: Iterable[dict], captures: Captures, sources: Sources, ev: Evaluator,
+def _read(rows: Iterable[dict], captures: Captures | None, sources: Sources, ev: Evaluator,
           side: str, remaining: int) -> list[_Site]:
     sites = []
     for number, row in enumerate(rows, 1):
@@ -162,7 +162,13 @@ def _read(rows: Iterable[dict], captures: Captures, sources: Sources, ev: Evalua
             lang = ev.language_of(path)
             if "language" in row and lang and canonical(row["language"]) != lang:
                 raise ValueError("record language differs from source language")
-            label, match, (start, end, _) = _query(row, captures, sources[path])
+            if captures is None:
+                match = _span(row, sources[path])
+                if match is None:
+                    raise ValueError("match range or text does not match source")
+                label, (start, end) = "@match", match
+            else:
+                label, match, (start, end, _) = _query(row, captures, sources[path], unique=True)
             sites.append(_Site(path, rule, label, match, (start, end)))
         except ValueError as exc:
             raise ValueError(f"{side} record {number}: {exc}") from exc
@@ -236,7 +242,7 @@ def _outside_units(base, head, before, after, old, new, changed, max_records, ma
 
 
 def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex, facts: tuple[str, ...],
-              inspector: Inspector | None = None) -> int:
+              inspector: Inspector | None = None, contract=None) -> int:
     if facts and inspector is None:
         inspector = Inspector(ev)
     groups = defaultdict(list)
@@ -260,7 +266,11 @@ def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex, facts: tupl
             pending = [(s, n) for s, n in zip(group, nodes) if s.facts is None]
             evaluated += len(pending)
             if pending:
-                results = inspector.facts_for(file, [n for _, n in pending], facts)
+                if contract is None:
+                    results = inspector.facts_for(file, [n for _, n in pending], facts)
+                else:
+                    from .review_contract import evaluate
+                    results = evaluate(inspector, file, pending, facts[0], contract)
                 for (site, _), result in zip(pending, results, strict=True):
                     site.facts = result
                 del results
@@ -293,25 +303,40 @@ def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex, facts: tupl
     return evaluated
 
 
-def _isolate_facts(old: list[_Site], new: list[_Site]) -> None:
-    # Batch evaluation can reuse a whole answer. Unit reuse can also put
-    # individual reports into a fresh answer. Keep the first owner of each.
-    seen = set()
-    for sites in (old, new):
-        for site in sites:
-            if site.facts is None:
+# These reports expose a common list for every selection of the same
+# underlying result. IR can borrow control edges from either CFG. A report
+# without the listed field has no reusable payload, e.g. a failure.
+_SHARED = {"control": "edges", "ir": "edges", "dominance": "edges",
+           "reaching": "reasons", "relations": "reasons", "aliases": "objects"}
+_OWNED = frozenset((*STRUCTURAL, "state", *_SHARED))
+
+
+def _published(data, seen):
+    """Separate escaping reports and keep the first owner of known schemas."""
+    result = data.copy()
+    if seen is None:
+        return result
+    copies = None
+    for name, report in data.items():
+        if name in _OWNED or (name == "value" and "basis" not in report):
+            token = _SHARED.get(name)
+            owner = id(report.get(token, report) if token else report)
+            if owner not in seen:
+                seen.add(owner)
                 continue
-            for report in site.facts.values():
-                key = id(report)
-                if key in seen:
-                    site.isolate = True
-                    break
-                seen.add(key)
+        # Unknown schemas may borrow arbitrarily nested records. A value
+        # inferred from another fact also borrows that fact's evidence.
+        if copies is None:
+            copies = {}
+        copies[name] = report
+    if copies:
+        result.update(_detach_facts(copies))
+    return result
 
 
 def _evaluate_pair(base: Evaluator, head: Evaluator, files: list[str], changed: list[str],
                    old: list[_Site], new: list[_Site], facts: tuple[str, ...], *,
-                   before: Sources, after: Sources, units: bool, stats: dict | None, cache):
+                   before: Sources, after: Sources, units: bool, stats: dict | None, cache, contract=None):
     # The same bytes can switch between C and C++ as includers change.
     # Invalidate both groups whenever file membership or language changes.
     dirty = set()
@@ -333,13 +358,14 @@ def _evaluate_pair(base: Evaluator, head: Evaluator, files: list[str], changed: 
     previous = Inspector(base) if facts and refresh and old and len(changed) < len(files) else None
     if units and cache:
         cache.load(base, before, old)
-    left = _evaluate(base, old if units else old + shared, scopes, facts, previous)
+    evaluate = _evaluate if contract is None else partial(_evaluate, contract=contract)
+    left = evaluate(base, old if units else old + shared, scopes, facts, previous)
     inspector = Inspector(head) if units or previous is not None else None
     if previous is not None:
         inspector._unit.reuse(previous._unit, head)
         del previous
     if not units:
-        _evaluate(head, refresh, scopes, facts, inspector)
+        evaluate(head, refresh, scopes, facts, inspector)
         if stats is not None:
             # A shared snapshot can still contain a newly requested range.
             seen = {(s.file, s.span) for s in old}
@@ -638,7 +664,8 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
            facts: str | Iterable[str] | None = None, cache_dir: Path | None = None,
            stats: dict | None = None, java_index: str = "syntax",
            incremental_syntax: bool = False, prepared_base: PreparedBase | None = None,
-           pending_only: bool = False) -> dict:
+           pending_only: bool = False, contract: dict | None = None,
+           whole_match: bool = False) -> dict:
     """Compare explicit records or, when omitted, functions from the supplied files.
 
     None as the base selects a full snapshot. With only head records, project
@@ -648,13 +675,26 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     Different sources or parser options bypass it without replacing it.
     Pass a stats dictionary for evaluation counts outside the returned report.
     pending_only skips unchanged items while retaining counts for every status.
+    Set whole_match=True instead of captures to use exact whole matches.
+    A record review can apply one scalar contract to every verified span on
+    both sides. Explicit assumptions and incomplete facts still need review.
     """
+    if type(whole_match) is not bool:
+        raise TypeError("whole_match must be a bool")
+    if whole_match and (captures is not None or after_records is None):
+        raise ValueError("whole_match requires explicit records without captures")
     if type(pending_only) is not bool:
         raise TypeError("pending_only must be a bool")
     if before is None and before_records is not None:
         raise ValueError("baseline records require a baseline snapshot")
     if type(max_records) is not int or max_records <= 0:
         raise ValueError("max_records must be a positive integer")
+    # Facts and records may be caller-owned generators. Keep validation,
+    # parsing and position mapping on the same immutable byte strings.
+    before = None if before is None else dict(before)
+    after = dict(after)
+    if type(contract) is dict:
+        contract = contract.copy()
     if after_records is None:
         if captures is not None or before_records is not None:
             raise ValueError("record inputs require after_records")
@@ -662,17 +702,20 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         selected = STRUCTURAL if facts is None else select_facts(facts)
     else:
         if isinstance(captures, dict):
+            captures = dict(captures)
             _check_bindings(captures)
-        elif not isinstance(captures, str) or not captures.removeprefix("$").strip():
+        elif not whole_match and (not isinstance(captures, str) or not captures.removeprefix("$").strip()):
             raise ValueError("capture must be a nonempty string")
         mode = "snapshot" if before is None else "mapped" if before_records is None else "paired"
         selected = () if facts is None else select_facts(facts)
+    if contract is not None:
+        if mode == "units" or cache_dir is not None:
+            raise ValueError("review contracts require explicit records without a persistent cache")
+        from .review_contract import validate
+        contract = validate(selected, contract)
     base = indexed = None
-    if prepared_base is not None:
-        if not isinstance(prepared_base, PreparedBase):
-            raise TypeError("prepared_base must be a PreparedBase")
-        if before is not None:
-            before = dict(before)
+    if prepared_base is not None and not isinstance(prepared_base, PreparedBase):
+        raise TypeError("prepared_base must be a PreparedBase")
     before = {} if before is None else before
     files = sorted(validate_path(f) for f in set(before) | set(after))
     if any(not isinstance(data, bytes) for sources in (before, after) for data in sources.values()):
@@ -704,10 +747,10 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     if cache_dir is not None and mode == "units":
         from .review_cache import ReviewCache
         cache = ReviewCache(cache_dir, selected, include_values, max_records)
-    _evaluate_pair(base, head, files, changed, old, new, selected, before=before, after=after,
-                   units=mode == "units", stats=stats, cache=cache)
-    if selected and len(old) + len(new) > 1:
-        _isolate_facts(old, new)
+    compare = _evaluate_pair if contract is None else partial(_evaluate_pair, contract=contract)
+    compare(base, head, files, changed, old, new, selected, before=before, after=after,
+            units=mode == "units", stats=stats, cache=cache)
+    published = set() if selected and (len(selected) > 1 or len(old) + len(new) > 1) else None
     if incremental_syntax and stats is not None:
         stats["incrementalFiles"] = head.incremental_files
     errors = [{"side": side, "file": file, "reason": error}
@@ -730,14 +773,15 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         item = dict(file=site.file, ruleId=site.rule, capture=site.label, status=status,
                     needsReview=status != "unchanged", reasons=reasons)
         if a is not None:
-            item["before"] = a.render(include_values)
+            item["before"] = a.render(include_values, published)
         if b is not None:
-            item["after"] = b.render(include_values)
+            item["after"] = b.render(include_values, published)
         items.append(item)
     total = sum(by_status.values())
     return {
         "schemaVersion": 2 if selected else 1, "mode": mode,
         **({"analyses": list(selected)} if selected else {}),
+        **({"contractApplied": True} if contract is not None else {}),
         "changedFiles": changed,
         "sourceErrors": errors,
         "mappingLimited": sorted(f for f, index in maps.cache.items() if index.limited),

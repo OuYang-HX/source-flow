@@ -56,13 +56,16 @@ def _span(node: dict, source: bytes) -> tuple[int, int] | None:
         return None
     if type(start) is not int or type(end) is not int or not isinstance(text, str):
         return None
-    if not 0 <= start < end <= len(source) or source[start:end] != text.encode("utf-8"):
+    if not 0 <= start < end <= len(source):
+        return None
+    snippet = text.encode("utf-8")
+    if len(snippet) != end - start or not source.startswith(snippet, start, end):
         return None
     return start, end
 
 
 def _query(
-    row: dict, captures: str | dict[str, str], source: bytes
+    row: dict, captures: str | dict[str, str], source: bytes, *, unique=False
 ) -> tuple[str, tuple[int, int], tuple[int, int, str]]:
     if isinstance(captures, dict):
         rule = row.get("ruleId")
@@ -78,7 +81,12 @@ def _query(
         raise ValueError("match range or text does not match source")
     try:
         single = row["metaVariables"]["single"]
-        capture = single[label if label in single else label.removeprefix("$")]
+        # Historical annotations give exact keys precedence. Paired reviews
+        # canonicalize labels, so the same label must identify just one site.
+        name = label.removeprefix("$")
+        if unique and (not isinstance(single, dict) or (name in single and "$" + name in single)):
+            raise ValueError(f"missing or ambiguous single capture {label}")
+        capture = single[label if label in single else name]
     except (KeyError, TypeError):
         raise ValueError(f"missing single capture {label}") from None
     span = _span(capture, source)
@@ -89,7 +97,7 @@ def _query(
     return label.removeprefix("$"), match, (*span, capture["text"])
 
 
-def _verified(row, captures, source, language):
+def _verified(row, captures, source, language, *, unique=False):
     """Apply the same byte and language checks to CLI and in-process records."""
     if captures is None:
         match = _span(row, source)
@@ -97,7 +105,7 @@ def _verified(row, captures, source, language):
             raise ValueError("match range or text does not match source")
         query = (*match, row["text"])
     else:
-        _, _, query = _query(row, captures, source)
+        _, _, query = _query(row, captures, source, unique=unique)
     if "language" in row and language is not None:
         from .languages import canonical
         if canonical(row["language"]) != language:
@@ -105,13 +113,13 @@ def _verified(row, captures, source, language):
     return query
 
 
-def _batches(incoming, view, window):
+def _batches(incoming, view, window, *, single=False):
     """Group records without changing the source universe at a boundary."""
     from itertools import islice
 
     if window is not None and (type(window) is not int or not 1 <= window <= 2048 or view is None):
         raise ValueError("window requires analysis facts and an integer from 1 to 2048")
-    size = 32 if view is not None else 1024
+    size = 1 if single else (32 if view is not None else 1024)
     left = 0
     while batch := list(islice(incoming, min(size, left or window or size))):
         if window is not None:

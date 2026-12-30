@@ -131,6 +131,10 @@ def _fact_summary(side: dict) -> dict:
                 if key in fact:
                     info[key] = fact[key]
             info["evidenceCount"] = len(fact.get("evidence", ()))
+        if name == "sql_indexes" and fact["complete"] and fact.get("kind") == "ordered-index-prefix":
+            value = fact.get("comparison")
+            if type(value) is str and value in {"covered", "uncovered", "empty"}:
+                info["comparison"] = value
         if name == "sql_logic" and fact["complete"]:
             info.update(rows=fact["rowCount"], filterTruth=fact["filterTruth"])
         if name == "sql_projection" and fact["complete"]:
@@ -173,6 +177,29 @@ def _fact_summary(side: dict) -> dict:
             info.update(edges=len(fact["edges"]), openParameters=len(fact["openParameters"]),
                         scope=fact["scope"], indexed=fact["indexUsed"])
             info["depth"] = max((e["depth"] for e in fact["edges"]), default=0)
+        if name == "invocations" and fact["complete"]:
+            comparison = fact.get("comparison")
+            if type(comparison) is str and comparison in {"over-limit", "within-limit", "crosses-limit"}:
+                info["comparison"] = comparison
+        if name == "argument_sources" and fact.get("scope") == "boolean-text":
+            info.update(conditional=True, groups=len(fact["groups"]), excluded=len(fact["excluded"]))
+            comparison = fact.get("comparison")
+            if fact["complete"] and type(comparison) is str and comparison in {"fixed", "varies", "unreachable"}:
+                info["comparison"] = comparison
+                axes = fact.get("parameters")
+                if (type(axes) is list and len(axes) <= 8
+                        and all(type(axis) is dict and type(axis.get("changesValue")) is bool
+                                and type(axis.get("changesReach")) is bool for axis in axes)):
+                    for key in ("changesValue", "changesReach"):
+                        info[key] = [i for i, axis in enumerate(axes) if axis[key]]
+        if name == "argument_sources" and "nodes" in fact:
+            info["nodes"] = len(fact["nodes"])
+            if fact.get("assumptions"):
+                info["conditional"] = True
+            comparison = fact.get("comparison")
+            if type(comparison) is str and comparison in {"literal-only", "parameter-component", "mixed"}:
+                if fact["complete"]:
+                    info["comparison"] = comparison
         if name == "argument_sources" and "paths" in fact:
             terminals = {}
             for path in fact["paths"]:
@@ -263,7 +290,15 @@ def _fact_summary(side: dict) -> dict:
             info.update(storageType=fact["storageType"], operator=fact["operator"],
                         preservation=fact["preservation"], assumptions=fact["assumptions"])
         if name == "number_bits" and "comparison" in fact:
-            info.update(comparison=fact["comparison"], assumptions=fact["assumptions"])
+            info["assumptions"] = fact["assumptions"]
+            comparison = fact["comparison"]
+            if comparison is None:
+                info["comparison"] = None
+            elif (fact["complete"] and type(comparison) is dict
+                  and type(comparison.get("required")) is str and comparison["required"] == "mathematical-integer"
+                  and type(comparison.get("effect")) is str
+                  and comparison["effect"] in {"preserved", "changed", "unknown"}):
+                info["comparison"] = dict(required="mathematical-integer", effect=comparison["effect"])
             if "operations" in fact:
                 info["operations"] = len(fact["operations"])
         if name in {"int_summaries", "finite_influence"} and "status" in fact:
@@ -378,6 +413,8 @@ def context_pages(report: dict, *, max_bytes: int = 65536) -> Iterator[bytes]:
     """Emit one JSON document per page. The byte budget includes its final LF."""
     header = {key: report[key] for key in ("schemaVersion", "mode", "base", "head", "summary", "analyses")
               if key in report}
+    if report.get("contractApplied") is True:
+        header["contractApplied"] = True
     header.update(sourceErrorCount=len(report["sourceErrors"]),
                   mappingLimitedCount=len(report["mappingLimited"]))
     total = report["summary"]["needsReview"]

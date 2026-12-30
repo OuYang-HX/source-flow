@@ -25,6 +25,8 @@ _SITES = 64
 _KEYS = {
     "layer-count": {"layers", "minimum", "maximum"},
     "dependencies": {"source", "allowed"},
+    "documented-calls": {"caller", "documented"},
+    "required-calls": {"caller", "component"},
     "manager": {"manager", "operations"},
     "resource-sites": {"resource", "caller", "operations", "maximum"},
     "single-layer": {"target", "layers"},
@@ -202,8 +204,8 @@ class Architecture:
                  "expected an exact function declaration")
         return ref
 
-    def _refs(self, items):
-        refs = {self._ref(v) for v in _items(items, _DEFINITIONS)}
+    def _refs(self, items, *, empty=False):
+        refs = {self._ref(v) for v in _items(items, _DEFINITIONS, empty=empty)}
         _require(len(refs) == len(items), "duplicate declaration in contract")
         return refs
 
@@ -220,6 +222,35 @@ class Architecture:
             definitions.append(dict(self._at(ref), role="adapter" if adapter else "ordinary",
                                     outside=(ref[0] in modules) != adapter))
         return sum(entry["outside"] for entry in definitions)
+
+    def _documented_calls(self, doc, definitions, sites):
+        """Check one declaration's direct targets against a supplied design list.
+
+        Documented but absent calls do not violate completeness. A missing
+        resolution prevents a negative claim for unseen listed targets.
+        """
+        owner = self._ref(doc["caller"])
+        known = self._refs(doc["documented"], empty=True)
+        edges = self._edges
+        _require(edges is not None, "direct call index unavailable")
+        definitions.append(dict(self._at(owner), role="caller"))
+        seen = set()
+        pending = False
+        for caller, site, callee in edges:
+            if caller != owner:
+                continue
+            if callee is None:
+                pending, role = True, "unresolved"
+            else:
+                seen.add(callee)
+                role = "documented" if callee in known else "undocumented"
+            sites.append(dict(position(site), file=caller[0], caller=self._at(caller),
+                              target=self._at(callee) if callee else None, role=role))
+        for ref in sorted(known):
+            role = "observed" if ref in seen else "uncertain" if pending else "unobserved"
+            definitions.append(dict(self._at(ref), role=role))
+        missing = seen - known
+        return len(missing), bool(missing)
 
     def _calls(self, doc, definitions, sites):
         kind = doc["kind"]
@@ -306,6 +337,11 @@ class Architecture:
                 _require(_number(lo) and _number(hi) and lo <= hi, "invalid layer interval")
                 count = len(set(layers.values()) - {"utility"})
                 deviation = not lo <= count <= hi
+            elif kind == "required-calls":
+                from .required_calls import describe
+                return describe(self, self._ref(contract["caller"]), self._ref(contract["component"]))
+            elif kind == "documented-calls":
+                count, deviation = self._documented_calls(contract, definitions, sites)
             elif kind == "adapter-placement":
                 count = self._placement(contract, definitions)
                 deviation = count > 0

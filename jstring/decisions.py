@@ -38,7 +38,7 @@ _LIMIT = 2048
 _EVENT_FACTS = frozenset({"event_order", "event_protocol", "guarded_events", "alias_events", "event_balance"})
 _TRANSFERS = frozenset({"input_transfer", "transfer_graph"})
 _STATUS_FACTS = frozenset({"local_assertions", "finite_assertions", "stable_constraints",
-                           "loop_work", "sequence_state", "argument_sources", "truth"})
+                           "loop_work", "sequence_state", "argument_sources", "truth", "sql_indexes"})
 _REQUIRED = frozenset({"boolean_outcomes", "call_totals", *_TRANSFERS})
 
 
@@ -146,7 +146,7 @@ def _prepare(view, items, nodes, answers, valid):
             start = stop + 1
 
 
-def _event_decision(view, item, node, previous):
+def _event_decision(view, item, node, previous, plans):
     from .contracts import _assess_bound, _bind
     from .inspection import _detach
 
@@ -160,7 +160,7 @@ def _event_decision(view, item, node, previous):
     prior = previous.get(key)
     if prior is not None:
         return Decision(prior.reason, _detach(prior.answer), prior.diagnostics)
-    row = _assess_bound(view, item.file, node, name, obj, describe, bound)
+    row = _assess_bound(view, item.file, node, name, obj, describe, bound, plans)
     decision = _answer(row, name)
     if decision.reason is Reason.SOLVED and len(previous) < 32:
         previous[key] = decision
@@ -182,7 +182,7 @@ def decide_many(view, requests: Iterable[Request]) -> list[Decision]:
     ev = view.evaluator
     nodes = {}
     answers = {}
-    events = None
+    events = plans = None
     decisions = []
     with strict_decisions():
         for item, ready in _prepare(view, items, nodes, answers, FACTS):
@@ -207,8 +207,8 @@ def decide_many(view, requests: Iterable[Request]) -> list[Decision]:
                     if item.contract is not None:
                         if len(items) > 1 and name in _EVENT_FACTS and type(item) is Request:
                             if events is None:
-                                events = {}
-                            decision = _event_decision(view, item, node, events)
+                                events, plans = {}, {}
+                            decision = _event_decision(view, item, node, events, plans)
                         else:
                             row = assess_node(view, item.file, node, name, item.contract)
                             decision = _answer(row, name)

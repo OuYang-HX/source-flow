@@ -1,0 +1,48 @@
+"""Apply one snapshot-independent option to each verified record selection."""
+from .contracts import _bind
+from .decisions import Request
+
+
+# Only scalar options that do not refer to an anchor in either revision.
+# _bind validates the exact keys, types and alternatives for each fact.
+_FIELDS = {
+    "argument_sources": {"boundary", "returns", "choices"},
+    "stable_constraints": {"copies"},
+    "invocations": {"maximum"},
+    "truth": {"model"},
+    "number_bits": {"required", "scope", "budget"},
+    "sql_logic": {"dialect", "builtins"},
+    "sql_indexes": {"access"},
+}
+_WINDOW = 256
+
+
+def validate(facts, contract):
+    if (len(facts) != 1 or type(facts[0]) is not str or facts[0] not in _FIELDS
+            or type(contract) is not dict or not contract.keys() <= _FIELDS[facts[0]]
+            or any(type(k) is not str or type(v) not in (int, str) for k, v in contract.items())):
+        raise ValueError("expected one supported review fact and scalar contract options")
+    # Snapshot before consuming possibly lazy user-supplied record iterators.
+    options = contract.copy()
+    # These forms never read a source during validation. Discard any temporary
+    # binding. Each real selection gets its own node, file and strict decision.
+    _bind(None, None, None, facts[0], options)
+    return options
+
+
+def evaluate(inspector, file, pending, fact, options):
+    """Share one decision per interval under one contract and immutable view."""
+    answers = dict.fromkeys(site.span for site, _ in pending)
+    spans = list(answers)
+    for start in range(0, len(spans), _WINDOW):
+        part = spans[start:start + _WINDOW]
+        requests = [Request(file, a, b, fact, options) for a, b in part]
+        for span, decision in zip(part, inspector.decide_many(requests), strict=True):
+            if decision.answer is None:
+                # Neither a missing exact node nor an exhausted solver can
+                # fall back to an ordinary fact with different assumptions.
+                answers[span] = {fact: dict(complete=False, status=decision.reason.value,
+                                            reasons=[decision.reason.value, *decision.diagnostics])}
+            else:
+                answers[span] = decision.answer["facts"]
+    return (answers[site.span] for site, _ in pending)

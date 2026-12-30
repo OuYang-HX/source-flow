@@ -1,0 +1,102 @@
+"""Bounded call-site-sensitive substitution into a local component graph."""
+
+from dataclasses import dataclass
+
+from .argument_returns import _actual, _scope
+from .argument_sources import _CALL, _at
+from .decision_errors import Exhausted, Unsupported
+from .direct_calls import Target
+from .event_order import _Unknown
+from .guarded_events import _check, _name
+from .local_components import _Local, _describe
+from .model import children
+from .ticket_returns import _return_value
+
+_CALLS = 16
+_SHAPE = "expected one same-file scalar return with direct positional arguments"
+
+
+def describe(callers, file, node, unit):
+    result = _describe(callers, file, node, unit, _Expressions)
+    result["scope"] = "function-return-components"
+    result["assumptions"].append(
+        "same-file direct positional calls only, helper parameters substituted by occurrence")
+    return result
+
+
+@dataclass(frozen=True, eq=False, slots=True)
+class _Frame:
+    # The graph id identifies the invocation, even when another invocation
+    # traverses the very same syntax for a nested call.
+    call: int
+    unit: object
+    target: Target
+    parent: object
+    depth: int
+
+
+class _Expressions(_Local):
+    expand = True
+
+    def solve(self, node):
+        self.return_scopes = {}
+        self.calls = 0
+        try:
+            answer = super().solve(node)
+        except _Unknown as exc:
+            raise Unsupported(str(exc)) from None
+        total = sum(1 + sum(k in row for k in ("formal", "argument", "returned", "target"))
+                    + sum("definition" in edge for edge in row.get("edges", ()))
+                    for row in self.nodes)
+        if total > self.limits.sites:
+            raise Exhausted("returned component evidence limit exceeded")
+        return answer
+
+    def expand_children(self, node, row, frame):
+        if node.type in _CALL:
+            return self.invoke(node, row, frame)
+        if frame is not None:
+            if node.type == "identifier":
+                params = frame.target.params
+                bindings = frame.unit.bindings
+                formal = bindings.declaration(node)
+                _check(formal in params and bindings.unchanged_parameter(node), _SHAPE)
+                index = params.index(formal)
+                actual = frame.target.arguments[index]
+                row.update(index=index, formal=_at(self.file, formal), argument=_at(self.file, actual))
+                return "return-argument", [(actual, None)], frame.parent
+            _check(node.type in {"parenthesized_expression", "binary_operator", "binary_expression"},
+                   _SHAPE)
+        op, refs = self.children(node)
+        return op, refs, frame
+
+    def invoke(self, call, row, frame):
+        depth = 1 if frame is None else frame.depth + 1
+        self.calls += 1
+        if depth > self.limits.depth or self.calls > _CALLS:
+            raise Exhausted("returned component call limit exceeded")
+        owner = self.unit if frame is None else frame.unit
+        file, lang = self.file, owner.lang
+        self.spend(call.descendant_count)
+        fn = call.child_by_field_name("function") or call.child_by_field_name("name")
+        key = _name(fn)
+        _check(children(call) == [fn, call.child_by_field_name("arguments")]
+               and not owner.bindings.issues and not owner.bindings.declaration(fn), _SHAPE)
+        target = self.callers.resolver.resolve(file, call)
+        _check(target.file == file and 1 <= len(target.arguments) <= 8, _SHAPE)
+        current = frame
+        while current is not None:
+            _check(target.unit != current.unit.node, "recursive component return")
+            current = current.parent
+        _check(target.unit != self.unit.node, "recursive component return")
+        callee = self.callers.unit_for(target.unit, lang)
+        _check(self.signature(file, callee) == target.params and not callee.bindings.issues, _SHAPE)
+        _scope(self, file, owner, target, key)
+        returned = _return_value(target, lang)
+        # Validate all arguments, including ignored ones. Only a formal that
+        # occurs in the returned expression can add an actual as a data leaf.
+        for actual in target.arguments:
+            _actual(self, owner, actual)
+        row.update(target=_at(file, target.unit), returned=_at(file, returned))
+        child = _Frame(row["id"], callee, target, frame, depth)
+        return "call-return", [(returned, None)], child
