@@ -1,5 +1,7 @@
 """Demand-only Boolean syntax over primitive inputs. No evaluation or call lookup."""
 
+from itertools import islice
+
 from .decision_errors import Exhausted, Unsupported, is_strict
 
 _TS = {"typescript", "tsx", "arkts"}
@@ -185,19 +187,33 @@ def _selection(fn, selected):
     return expr, condition
 
 
-def extract(flow, file, node, unit, names):
-    """Return immutable formula, declaration nodes and source-ordered uses."""
-    fn, lang = unit.node, unit.lang
-    _context(flow, file, fn, lang)
+def _validate_names(names, lang):
     _require(isinstance(names, tuple) and 1 <= len(names) <= 16
              and all(isinstance(n, str) and len(n) <= 128 and n.isascii()
                      and n.isidentifier() and n not in {"true", "false", "True", "False"}
                      and not (lang == "go" and n == "_") for n in names)
              and len(set(names)) == len(names), "invalid boolean inputs")
+
+
+def extract(flow, file, node, unit, names):
+    """Use declaration order when names is None. Validate both modes identically."""
+    fn, lang = unit.node, unit.lang
+    _context(flow, file, fn, lang)
+    if names is not None:
+        _validate_names(names, lang)
     expr, condition = _selection(fn, node)
-    declarations = tuple(_parameters(flow, file, fn, lang, condition))
-    index = {name.encode(): i for i, name in enumerate(names)}
-    _require(tuple(d.text for d in declarations) == tuple(index), "boolean input mismatch")
+    params = _parameters(flow, file, fn, lang, condition)
+    if names is None:
+        declarations = tuple(islice(params, 17))
+        _budget(len(declarations) <= 16, "boolean parameter limit exceeded")
+        raw = tuple(d.text for d in declarations)
+        _require(all(n.isascii() for n in raw), "invalid boolean inputs")
+        _validate_names(tuple(n.decode("ascii") for n in raw), lang)
+    else:
+        declarations = tuple(params)
+        raw = tuple(n.encode() for n in names)
+        _require(tuple(d.text for d in declarations) == raw, "boolean input mismatch")
+    index = {name: i for i, name in enumerate(raw)}
     uses = []
     remaining = 512
 

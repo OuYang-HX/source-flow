@@ -1,4 +1,4 @@
-# source-flow 0.73.0
+# source-flow 0.74.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -8,9 +8,13 @@
 
 **已有 ast-grep 规则时**，可以[直接读命中记录并比较 PR](docs/pr-guide.zh.md)。用 `source-flow capabilities --fact argument_sources` 查看[支持的选项](evaluation/quality/capabilities.md)。单版用 `decide --ast-grep`，对比 Git 提交用 `review --capture` 或 `review --match`。显式契约在两侧分别绑定。依赖外部假设、未求解或无法确认的结果仍需复核。
 
+**接在 CI 的扫描步骤后面时**，可用 [`--scan-receipt`](docs/scan-receipt.zh.md) 核对生产者声明的完成状态、选定文件全集和原始记录，避免把缺失的输出当成零命中。核对失败时不输出部分报告。
+
 **从调用的某个实参倒查时**，可以选中[整个实参并追到调用方](docs/caller-components.zh.md)，同时保留同一次调用的参数组合。用 `--explain-differences` 给待审的前后版本标出一处差异。只看来源类别无法判断实际值或外部可控性。
 
 **两边选区本身都改了**，可用 [`--pair-by-context`](docs/paired-positions.zh.md) 试着合并原本无法配对的记录。只有外围字节相同且语法位置能唯一对应时才配对，仍需复核。碰到无关的未解析调用，可在确认名称绑定假设后使用 [`resolution="direct-names"`](docs/paired-positions.zh.md)。Java、Python 小型布尔流程也可查看每个指定组件的第一条调用路径。
+
+**判断其他调用是否可能改变当前读到的值时**，单文件 C++ 的少数直线程序可以显式选择[局部标量写入证明](docs/native-borrows.zh.md)。布尔条件可以从[形参或所读列取得输入顺序](docs/boolean-inputs.zh.md)，也可在 SQLite 无表查询中[核对某一结果列](docs/sql-columns.zh.md)。这些契约都沿用原有的 `decide` 和 `review` 入口。
 
 **两版都能证明文本固定时**，内容仍可能变了。对布尔输入、局部字段别名和简单同文件辅助函数，可用 [`choices="composed-text"` 和 `--align-text-parameters`](docs/paired-text.zh.md) 按形参位置核对。结果区分文本变化与到达条件变化，只把行号或计数写入报告。
 
@@ -94,7 +98,7 @@
 | [`field_mapping`](evaluation/quality/mapping_exercises.md) | 从记录转换成新记录或列表时，指定字段的整数值是否保持？ | Python、JS、TS、TSX 简单转换，须给出输入范围与目标字段或下标 |
 | [`receiver_constraints`](evaluation/quality/joins.md) | 局部对象经过分支合流后，会执行哪些方法？ | Java 最多四个确定的候选分配点，按声明选择重载，按对象选择实现，合并正常返回的整数结果 |
 | [`storage_values`](evaluation/quality/joins.md) | 给定 SQLite 列亲和性，写入的字面量会以什么类型保存？ | 普通表单行显式 INSERT，可选给出每列允许的存储类，需提供契约 |
-| [`boolean_outcomes`](evaluation/quality/logic.md) | 表达式在给定输入域上会得出几种结果，哪些输入能改变结果？ | 11 种语法，独立布尔输入，最多 65,536 种组合，PostgreSQL 可含 NULL |
+| [`boolean_outcomes`](evaluation/quality/logic.md) | 表达式在给定输入域上会得出几种结果，哪些输入能改变结果？ | 11 种语法，独立布尔输入，最多 65,536 种组合，PostgreSQL 可含 NULL。可按[形参声明或列首次读取的顺序](docs/boolean-inputs.zh.md)推导轴 |
 | [`correlated_constraints`](evaluation/quality/updates.md) | 不同分支同时修改接收对象和整数参数时，实际会返回哪些值？ | Java 在有界布尔分区内解释纯整数方法体，附实现和返回点，遇到开放参数可保留未知 |
 | [`call_totals`](evaluation/quality/totals.md) | 一次进入函数后，多个指定调用总共执行几次？ | 同一入口条件下给出上下界和阈值关系。Java、Python 的结构化循环与八种语法的简单分支，须传入精确的 `sites` 和 `maximum` |
 | [`input_transfer`](evaluation/quality/transfers.md) | 接收形参的每条直接调用链都复制了指定的入口形参吗？ | 十种过程式语法，显式 `entry` 契约。区分全部、部分、没有复制和未决，保留逐步位置。 |

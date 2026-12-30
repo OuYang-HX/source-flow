@@ -61,6 +61,7 @@ class _Local(_Transfer):
     expand = False
 
     selected_operand = None
+    native_check = None
 
     def __init__(self, limits, file, unit):
         super().__init__(limits)
@@ -81,14 +82,14 @@ class _Local(_Transfer):
             raise Unsupported("expected a local identifier read in one function")
         if owner.descendant_count > 4096 or owner.end_byte - owner.start_byte > 262144:
             raise Exhausted("local component function limit exceeded")
-        # The default read still requires an isolated native routine. Both
-        # call-aware modes retain the C++ pass-by-value checks.
+        # The default read requires an isolated native routine. A C++ write
+        # proof, when requested, is scoped to these complete arguments only.
         aliased = self.unit.component_alias
         if lang in _NATIVE:
             from .argument_native import check
             self.spend(1 + owner.descendant_count)
             check(self.callers, self.file, self.unit, components=True, direct=self.expand or argument,
-                  read_before=self.selected_operand)
+                  read_before=self.selected_operand, independent=self.native_check)
             self.formals = parameters(owner, lang)
         else:
             self.formals = self.signature(self.file, self.unit, aliased=aliased)

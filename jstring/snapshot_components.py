@@ -16,7 +16,7 @@ from .local_components import _CLASS, _LINKS, _LITERAL, _PARAM
 from .structure import FUNCTIONS, SyntaxIndexExhausted, function_name
 
 
-def describe(callers, file, node, unit, *, argument=False, direct_names=False):
+def describe(callers, file, node, unit, *, argument=False, direct_names=False, scalar_writes=False):
     """Build a fresh answer. Neither unresolved nor truncated routes certify closure."""
     query = _Snapshot(ArgumentSources(callers), file, unit)
     result = dict(kind="argument-sources", scope="snapshot-return-components",
@@ -26,6 +26,7 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False):
                                "same-file helpers, ordinary scalar operations, no indirect writes",
                                "structural data only, no path, value or external control inference"])
     query.direct_names = direct_names
+    query.excluded_calls = [] if scalar_writes else None
     if direct_names:
         result["resolution"] = "direct-names"
         result["assumptions"].append(
@@ -33,6 +34,12 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False):
         if argument:
             query.selected_operand = node
     try:
+        if scalar_writes:
+            if unit.lang != "cpp" or not argument or not direct_names:
+                raise Unsupported("scalar writes require a name-preserving C++ argument selection")
+            result["effects"] = "scalar-writes"
+            result["assumptions"].append(
+                "one C++ file for write exclusion, int or bool locals, no retained or hidden references")
         if argument:
             result["selection"] = "argument"
             require_argument(node, unit.lang)
@@ -44,6 +51,8 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False):
     else:
         result.update(complete=True, status="solved", comparison=_CLASS[mask], nodes=query.nodes,
                       root=0, invocations=query.invocations, openParameters=query.open_parameters)
+        if scalar_writes:
+            result["independentCalls"] = query.excluded_calls
     result["indexUsed"] = query.indexed
     result["unresolvedSites"] = query.index.unresolved.total() if query.index is not None else None
     return result
@@ -88,7 +97,21 @@ class _Snapshot(_Expressions):
         # nodes to a single pool so all frame, edge and root ids stay unique.
         self.file, self.unit = file, unit
         self.ids, self.done = {}, {}
+        if self.excluded_calls is not None:
+            def check_call(call):
+                from .native_borrows import independent
+                tree = unit.node.parent
+                ev = self.callers.ev
+                if tree is None or len(ev._roots) != 1 or ev._errors:
+                    return False
+                self.spend(tree.descendant_count + 1)
+                if not independent(unit, call, roots):
+                    return False
+                self.excluded_calls.append(_at(file, call))
+                return True
+            self.native_check = check_call
         self.prepare(roots[0], argument=argument)
+        self.native_check = None
         start = len(self.nodes)
         ids = tuple(self.visit(node, 0)[0] for node in roots)
         local = self.nodes[start:]
@@ -175,7 +198,7 @@ class _Snapshot(_Expressions):
         if len(set(self.signatures).union(owner for _, owner in self.owners)) > self.limits.functions:
             raise Exhausted("snapshot component function limit exceeded")
         heights = {}
-        sites = 0
+        sites = len(self.excluded_calls or ())
         for row in self.nodes:
             sites += 1 + sum(k in row for k in ("formal", "argument", "returned", "target"))
             sites += sum("definition" in e or "call" in e for e in row.get("edges", ()))

@@ -152,12 +152,20 @@ def _fact_summary(side: dict) -> dict:
                 if key in fact:
                     info[key] = fact[key]
             info["evidenceCount"] = len(fact.get("evidence", ()))
+        if name == "boolean_outcomes" and fact["complete"] and "inputOrder" in fact:
+            info.update(inputOrder=fact["inputOrder"], inputCount=fact["inputCount"],
+                        counts=fact["counts"], verdict=fact["verdict"], conditional=True,
+                        essential=fact["essential"])
+            if fact.get("nulls") in {"absent", "possible"}:
+                info["nulls"] = fact["nulls"]
         if name == "sql_indexes" and fact["complete"] and fact.get("kind") == "ordered-index-prefix":
             value = fact.get("comparison")
             if type(value) is str and value in {"covered", "uncovered", "empty"}:
                 info["comparison"] = value
         if name == "sql_logic" and fact["complete"]:
             info.update(rows=fact["rowCount"], filterTruth=fact["filterTruth"])
+            if "ordinal" in fact:
+                info.update(ordinal=fact["ordinal"], columns=fact["columns"], conditional=True)
         if name == "sql_projection" and fact["complete"]:
             info.update(clause=fact["clause"], via=fact["via"], ordinal=fact["ordinal"],
                         projection=fact["projection"], assumptions=fact["assumptions"])
@@ -225,6 +233,10 @@ def _fact_summary(side: dict) -> dict:
                             unresolvedSites=fact["unresolvedSites"])
                 if fact.get("resolution") == "direct-names":
                     info["resolution"] = "direct-names"
+                if fact.get("effects") == "scalar-writes":
+                    info["effects"] = "scalar-writes"
+                    if fact["complete"]:
+                        info["independentCalls"] = len(fact["independentCalls"])
                 if fact["complete"]:
                     info.update(invocations=fact["invocations"], openParameters=fact["openParameters"])
             if fact.get("assumptions"):
@@ -450,6 +462,13 @@ def context_pages(report: dict, *, max_bytes: int = 65536) -> Iterator[bytes]:
         header["contractApplied"] = True
     if report.get("explainDifferences") is True:
         header["explainDifferences"] = True
+    if "scanReceipt" in report:
+        scan = report["scanReceipt"]
+        if (type(scan) is not dict or type(scan.get("sides")) is not int or scan["sides"] not in (1, 2)
+                or type(scan.get("schemaVersion")) is not int or scan["schemaVersion"] != 1
+                or scan.get("status") != "consistent"):
+            raise ValueError("invalid scan receipt summary")
+        header["scanReceipt"] = dict(schemaVersion=1, status="consistent", sides=scan["sides"])
     if "contextPairing" in report:
         pair = report["contextPairing"]
         if (type(pair) is not dict or type(pair.get("limited")) is not bool

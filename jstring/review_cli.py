@@ -23,6 +23,8 @@ def add_review(commands):
     cmd.add_argument("--head", default="HEAD", help="exact head commit (default HEAD)")
     cmd.add_argument("--before", metavar="FILE", help="baseline JSON/NDJSON for paired comparison")
     cmd.add_argument("--after", metavar="FILE", help="head JSON/NDJSON (default stdin)")
+    cmd.add_argument("--scan-receipt", metavar="FILE",
+                     help="check a producer's completion declaration against Git blobs and raw records")
     mapping = cmd.add_mutually_exclusive_group(required=True)
     mapping.add_argument("--units", action="store_true", help="compare functions without ast-grep input")
     cmd.add_argument("--facts", help=FACTS_HELP)
@@ -88,6 +90,8 @@ def _run(args) -> int:
 
     if args.cache_dir is not None and not args.units:
         raise ValueError("--cache-dir requires --units")
+    if args.units and args.scan_receipt is not None:
+        raise ValueError("--scan-receipt requires explicit matches")
     if args.units and (args.before is not None or args.after is not None):
         raise ValueError("--units does not use --before or --after")
     if not args.units and args.after is None:
@@ -100,7 +104,7 @@ def _run(args) -> int:
         raise ValueError("--spool-pages requires --format context-pages")
     if min(args.input_bytes, args.max_records, args.context_bytes) <= 0:
         raise ValueError("review limits must be positive")
-    if [args.before, args.after, args.bindings].count("-") > 1:
+    if [args.before, args.after, args.bindings, args.scan_receipt].count("-") > 1:
         raise ValueError("only one JSON input can use stdin")
     remaining = args.input_bytes
     contract = None
@@ -128,27 +132,54 @@ def _run(args) -> int:
             raise ValueError("JSON input byte limit exceeded")
         return data
 
-    def records(name):
+    def records(name, data=None):
         try:
-            yield from _records(io.StringIO(read(name).decode("utf-8")))
+            yield from _records(io.StringIO((read(name) if data is None else data).decode("utf-8")))
         except ValueError as exc:
+            if data is not None:
+                raise ValueError("invalid record input for scan receipt") from None
             raise ValueError(f"invalid records in {name}: {exc}") from exc
+
+    def collected(name, limit):
+        data, rows = read(name), []
+        for row in records(name, data):
+            if len(rows) >= limit:
+                raise ValueError("record limit exceeded")
+            rows.append(row)
+        return data, rows
 
     pair = read_pair(args.repo, args.base, args.head, args.files, max_files=args.max_files,
                      max_bytes=args.max_bytes, timeout=args.git_timeout)
     captures = args.capture
     if args.bindings is not None:
         captures = _bindings(args.bindings, data_bytes=read(args.bindings))
+    receipt = None
+    if args.scan_receipt is None:
+        current = None if args.units else records(args.after)
+        earlier = records(args.before) if args.before is not None else None
+    else:
+        from .review_receipt import validate
+        # Consume each input just once. Validate both sides and feed the very
+        # same objects to review, even for stdin or mutable paths.
+        data = read(args.scan_receipt)
+        after_bytes, current = collected(args.after, args.max_records)
+        before_bytes = earlier = None
+        if args.before is not None:
+            before_bytes, earlier = collected(args.before, args.max_records - len(current))
+        receipt = validate(data, pair, before=before_bytes, after=after_bytes,
+                           before_rows=earlier, after_rows=current)
+        del data, before_bytes, after_bytes
     stats = {} if args.stats else None
     report = review(pair.before if args.base is not None else None, pair.after,
-                    None if args.units else records(args.after), facts=args.facts, contract=contract,
-                    before_records=records(args.before) if args.before is not None else None,
+                    current, facts=args.facts, contract=contract, before_records=earlier,
                     captures=captures, whole_match=args.match, include_values=args.include_values,
                     max_records=args.max_records, align_text_parameters=args.align_text_parameters,
                     explain_differences=args.explain_differences, pair_by_context=args.pair_by_context,
                     cache_dir=args.cache_dir, stats=stats, java_index=args.java_index,
                     incremental_syntax=args.incremental_syntax, pending_only=args.format != "report")
     report.update(base=pair.base_id, head=pair.head_id)
+    if receipt is not None:
+        report["scanReceipt"] = receipt
     if args.format == "context":
         _write_output(context_json(report, max_bytes=args.context_bytes))
     elif args.format == "context-pages":

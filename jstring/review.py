@@ -89,6 +89,9 @@ class _Site:
                 if "int_summaries" in data:
                     data["int_summaries"] = {k: v for k, v in data["int_summaries"].items()
                                              if k not in {"inputs", "values", "sites"}}
+                if "inputOrder" in data.get("boolean_outcomes", {}):
+                    data["boolean_outcomes"] = {k: v for k, v in data["boolean_outcomes"].items()
+                                                if k != "witnesses"}
                 if "completion_order" in data:
                     data["completion_order"] = {k: v for k, v in data["completion_order"].items()
                                                 if k not in {"executions", "witnesses"}}

@@ -6,12 +6,13 @@ from .decisions import Request
 # Only scalar options that do not refer to an anchor in either revision.
 # _bind validates the exact keys, types and alternatives for each fact.
 _FIELDS = {
-    "argument_sources": {"boundary", "returns", "choices", "selection", "resolution"},
+    "argument_sources": {"boundary", "returns", "choices", "selection", "resolution", "effects"},
+    "boolean_outcomes": {"inputs", "nulls"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
     "truth": {"model"},
     "number_bits": {"required", "scope", "budget"},
-    "sql_logic": {"dialect", "builtins"},
+    "sql_logic": {"dialect", "builtins", "projection"},
     "sql_indexes": {"access"},
 }
 _WINDOW = 256

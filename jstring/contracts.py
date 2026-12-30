@@ -191,6 +191,13 @@ def _bind(ev, file, node, fact, obj):
                  "expected composed copies")
         return describe_composed, None
     if fact == "sql_logic":
+        if "projection" in obj:
+            from .sqlite_columns import describe
+            _shape(obj, "dialect", "builtins", "projection")
+            _require(all(type(v) is str for v in obj.values())
+                     and obj == {"dialect": "sqlite", "builtins": "standard", "projection": "selected"},
+                     "expected one selected SQLite result column with standard builtins")
+            return describe, dict(obj)
         from .sqlite_scalar import describe
         _shape(obj, "dialect", "builtins")
         _require(all(type(v) is str for v in obj.values())
@@ -210,6 +217,11 @@ def _bind(ev, file, node, fact, obj):
                     _require(type(obj["resolution"]) is str and obj["resolution"] == "direct-names",
                              "expected direct names without aliases")
                     extra += ("resolution",)
+                    if "effects" in obj:
+                        _require("selection" in obj and type(obj["effects"]) is str
+                                 and obj["effects"] == "scalar-writes",
+                                 "expected a complete C++ argument for scalar writes")
+                        extra += ("effects",)
                 _shape(obj, "boundary", "returns", *extra)
                 _require(type(obj["returns"]) is str and obj["returns"] == "expressions",
                          "expected expression returns")
@@ -762,7 +774,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 service = view._ensure_flow() if "choices" in obj else view._ensure_callers()
-                if "resolution" in obj:
+                if "effects" in obj:
+                    answer = describe(service, file, node, unit, argument=True, direct_names=True, scalar_writes=True)
+                elif "resolution" in obj:
                     answer = describe(service, file, node, unit, argument="selection" in obj, direct_names=True)
                 elif "selection" in obj:
                     answer = describe(service, file, node, unit, argument=True)
@@ -787,6 +801,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
     except (ValueError, RecursionError) as ex:
         transfer = fact in ("input_transfer", "transfer_graph")
         strict_issue = (transfer or compare_condition or key_ranges or ordered_index
+                        or (fact == "boolean_outcomes" and type(obj.get("inputs")) is str)
                         or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth"))
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise

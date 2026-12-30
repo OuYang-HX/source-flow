@@ -14,7 +14,7 @@ _INDIRECT = frozenset({
 })
 
 
-def _pass_by_value(resolver, file, node):
+def _pass_by_value(resolver, file, node, *, independent=None):
     """C++ can hand a local to a writer without spelling an address at the call."""
     args = node.child_by_field_name("arguments")
     if not args or not args.named_child_count:
@@ -25,8 +25,8 @@ def _pass_by_value(resolver, file, node):
         raise
     except Unresolved:
         # A call on plain numeric literals cannot acquire a local reference.
-        _require(all(a.type in {"number_literal", "true", "false"} for a in args.named_children),
-                 "unconfirmed argument passing")
+        _require(all(a.type in {"number_literal", "true", "false"} for a in args.named_children)
+                 or independent is not None and independent(node), "unconfirmed argument passing")
         return
     _require(all(p.parent and p.parent.type=="parameter_declaration" and
                  p.parent.child_by_field_name("declarator")==p for p in target.params),
@@ -53,7 +53,7 @@ def _at_entry(owner, operand):
     return None
 
 
-def check(callers, file, unit, *, components=False, direct=False, read_before=None):
+def check(callers, file, unit, *, components=False, direct=False, read_before=None, independent=None):
     """Admit ordinary top-level routines and local integral or boolean slots.
 
     A structural route records written components, not a retained run-time
@@ -86,7 +86,7 @@ def check(callers, file, unit, *, components=False, direct=False, read_before=No
             calls += 1
             _require(calls <= 32, "native call limit exceeded")
             if node != entry:
-                _pass_by_value(callers.resolver,file,node)
+                _pass_by_value(callers.resolver, file, node, independent=independent)
     types = getattr(callers.resolver, "types", None)
     if types is None:
         types = TypeFacts(callers.ev, callers.resolver, unit_for=callers.unit_for)

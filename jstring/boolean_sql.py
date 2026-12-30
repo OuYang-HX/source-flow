@@ -7,7 +7,7 @@ from tree_sitter import Node
 
 from .decision_errors import Exhausted, Unsupported, is_strict
 from .sql_predicate import _field, _lexical, _query, _tokens
-from .sql_projection import _Budget, _Unknown, _name, _need
+from .sql_projection import _Budget, _Unknown, _budget, _name, _need
 
 _SITE = "expected a complete SQL Boolean projection or WHERE condition"
 _SYNTAX = "unsupported SQL Boolean expression"
@@ -19,13 +19,19 @@ _EQUALITY = {"=": "eq", "!=": "ne", "<>": "ne"}
 _SYSTEM = {"tableoid", "xmin", "xmax", "cmin", "cmax", "ctid"}
 
 
+def _valid_column(name):
+    return (type(name) is str and len(name) <= 63 and re.fullmatch("[a-z_][a-z0-9_]*", name)
+            and name not in _SYSTEM)
+
+
 class _Formula:
     """Regroup validated tokens because generic SQL attaches NOT and IS differently."""
 
     def __init__(self, expr, visible, names):
         self.tokens = _tokens(expr)
         self.visible = visible
-        self.inputs = {name.encode(): i for i, name in enumerate(names)}
+        self.infer = names is None
+        self.inputs = {name.encode(): i for i, name in enumerate(names or ())}
         self.first = {}
         self.uses = []
         self.index = 0
@@ -54,6 +60,10 @@ class _Formula:
         _need(token.type == "field", _SYNTAX)
         column = _field(token, self.visible)
         name = _name(column)
+        if self.infer and name not in self.inputs:
+            _need(name.isascii() and _valid_column(name.decode("ascii")), _BIND)
+            _budget(len(self.inputs) < 16, "SQL Boolean column limit exceeded")
+            self.inputs[name] = len(self.inputs)
         _need(name in self.inputs, _BIND)
         ordinal = self.inputs[name]
         self.first.setdefault(ordinal, column)
@@ -96,16 +106,16 @@ class _Formula:
     def extract(self):
         value = self.disjunction()
         _need(self.index == len(self.tokens), _SYNTAX)
-        _need(len(self.first) == len(self.inputs), _BIND)
+        _need(self.first and len(self.first) == len(self.inputs), _BIND)
         return value, tuple(self.first[i] for i in range(len(self.inputs))), tuple(self.uses)
 
 
-def extract(flow, file: str, node: Node, unit, names: tuple[str, ...]):
-    """Bind Boolean columns by caller order. Only expression uses supply evidence."""
+def extract(flow, file: str, node: Node, unit, names: tuple[str, ...] | None):
+    """Bind by caller order or, with None, by first use in this expression."""
     try:
-        _need(type(names) is tuple and 1 <= len(names) <= 16
-              and all(type(k) is str and len(k) <= 63 and re.fullmatch("[a-z_][a-z0-9_]*", k)
-                      and k not in _SYSTEM for k in names) and len(set(names)) == len(names), _BIND)
+        if names is not None:
+            _need(type(names) is tuple and 1 <= len(names) <= 16
+                  and all(map(_valid_column, names)) and len(set(names)) == len(names), _BIND)
         ev = getattr(flow, "ev", None)
         _need(ev is not None and type(file) is str and isinstance(node, Node), _SITE)
         root = ev.root_of(file)

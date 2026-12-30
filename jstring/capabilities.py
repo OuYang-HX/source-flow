@@ -21,6 +21,13 @@ _EXAMPLES = {
         {"boundary": "snapshot", "returns": "expressions", "selection": "argument"},
         {"boundary": "snapshot", "returns": "expressions", "resolution": "direct-names"},
         {"boundary": "snapshot", "returns": "expressions", "selection": "argument", "resolution": "direct-names"},
+        {"boundary": "snapshot", "returns": "expressions", "selection": "argument",
+         "resolution": "direct-names", "effects": "scalar-writes"},
+    ],
+    "boolean_outcomes": [
+        {"inputs": "parameters"},
+        {"inputs": "columns", "nulls": "possible"},
+        {"inputs": "columns", "nulls": "absent"},
     ],
     "stable_constraints": [{"copies": "composed"}, {"copies": "piecewise"}],
     "invocations": [{"maximum": 2}],
@@ -30,7 +37,10 @@ _EXAMPLES = {
         {"required": "mathematical-integer", "scope": "expression"},
         {"required": "mathematical-integer", "scope": "expression", "budget": "subtree"},
     ],
-    "sql_logic": [{"dialect": "sqlite", "builtins": "standard"}],
+    "sql_logic": [
+        {"dialect": "sqlite", "builtins": "standard"},
+        {"dialect": "sqlite", "builtins": "standard", "projection": "selected"},
+    ],
     "sql_indexes": [{"access": "ordered-prefix"}],
 }
 
