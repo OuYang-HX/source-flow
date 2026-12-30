@@ -155,7 +155,7 @@ def project(folder):
     return sorted(rows, key=lambda row: (row["cwe"], row["language"]))
 
 
-def coverage(rows):
+def coverage(rows, public_scores=()):
     with MATRIX.open(encoding="utf-8", newline="") as source:
         catalog = {int(r["cwe"]): r for r in csv.DictReader(source) if r["coverage"] != "retired"}
     known = {k for k, row in catalog.items() if row["coverage"] in {"syntax", "scored"}}
@@ -164,8 +164,18 @@ def coverage(rows):
     if (len(catalog) != 957 or len(known) != 85 or not measured <= catalog.keys()
             or len(cells) != len(rows) or not all(lang in LANGUAGES and lang in catalog[k] for k, lang in cells)):
         raise ValueError("inconsistent catalog evidence")
-    return dict(current=len(catalog), originalExercises=len(known), factOnly=sorted(measured - known),
-                factCells=len(cells), anyExercise=len(known | measured), open=len(catalog.keys() - known - measured))
+    scored = {r["cwe"] for r in public_scores}
+    extra = {(r["cwe"], r["language"]) for r in public_scores}
+    if (len(extra) != len(public_scores) or cells & extra
+            or not all(code in catalog and lang in LANGUAGES and catalog[code][lang] == "open"
+                       for code, lang in extra)):
+        raise ValueError("invalid supplemental score")
+    observed = known | measured | scored
+    counts = dict(current=len(catalog), originalExercises=len(known), factOnly=sorted(measured - known - scored),
+                  factCells=len(cells), anyExercise=len(observed), open=len(catalog.keys() - observed))
+    if extra:
+        counts["additionalScoredCells"] = len(extra)
+    return counts
 
 
 def main():

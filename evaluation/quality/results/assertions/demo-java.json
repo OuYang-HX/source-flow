@@ -1,0 +1,1060 @@
+{
+  "anchors": {
+    "Demo01_java": {
+      "assertions": [
+        [
+          69,
+          80
+        ]
+      ],
+      "declarations": [
+        [
+          29,
+          86
+        ]
+      ],
+      "file": "Unit0.java",
+      "sha256": "f60857e5f1cb83409d86339d67114fb44cc0b3b5427d663609e91eef7d42bb7c"
+    },
+    "Demo02_java": {
+      "assertions": [
+        [
+          58,
+          70
+        ]
+      ],
+      "declarations": [
+        [
+          29,
+          76
+        ]
+      ],
+      "file": "Unit1.java",
+      "sha256": "fd8cfb61606327a562c6f603a015b7fb93a2da56a16289542f7034aa60ebc2e4"
+    },
+    "Demo03_java": {
+      "assertions": [
+        [
+          141,
+          154
+        ]
+      ],
+      "declarations": [
+        [
+          29,
+          170
+        ]
+      ],
+      "file": "Unit2.java",
+      "sha256": "e9080afc7d2d52c9c1b8a4d261dd46b4c90518e26a141392a68258702aef52c5"
+    }
+  },
+  "assertion_paths": {
+    "Demo01_java": [
+      {
+        "answer": {
+          "byteOffset": {
+            "end": 80,
+            "start": 69
+          },
+          "facts": {
+            "assertion_paths": {
+              "assumptions": [
+                "Java SE 21 after class initialization",
+                "all actual arguments are primitive booleans",
+                "one assertion status for the declaring class",
+                "ordinary evaluation and AssertionError construction",
+                "stop means leaving this function at failure"
+              ],
+              "byteOffset": {
+                "end": 80,
+                "start": 69
+              },
+              "complete": true,
+              "disabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 0,
+                  "skipped": 2,
+                  "stopped": 0
+                },
+                "reached": 2,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [],
+                  "skipped": [
+                    0,
+                    1
+                  ],
+                  "stopped": []
+                },
+                "verdict": "skipped",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "skipped",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 80,
+                          "start": 69
+                        },
+                        "file": "Unit0.java",
+                        "kind": "assert",
+                        "line": 4,
+                        "value": null
+                      }
+                    ]
+                  }
+                ]
+              },
+              "domain": "all-boolean-inputs",
+              "enabled": {
+                "checked": 2,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 1,
+                  "returned": 0,
+                  "skipped": 0,
+                  "stopped": 1
+                },
+                "reached": 2,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [
+                    1
+                  ],
+                  "returned": [],
+                  "skipped": [],
+                  "stopped": [
+                    0
+                  ]
+                },
+                "verdict": "mixed",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      true
+                    ],
+                    "outcome": "passed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 80,
+                          "start": 69
+                        },
+                        "file": "Unit0.java",
+                        "kind": "assert",
+                        "line": 4,
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "stopped",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 80,
+                          "start": 69
+                        },
+                        "file": "Unit0.java",
+                        "kind": "assert",
+                        "line": 4,
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "inputs": 2,
+              "kind": "assertion-paths",
+              "line": 4,
+              "parameters": [
+                {
+                  "byteOffset": {
+                    "end": 57,
+                    "start": 54
+                  },
+                  "file": "Unit0.java",
+                  "line": 3
+                }
+              ],
+              "reasons": [],
+              "universe": 2
+            }
+          },
+          "file": "Unit0.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Demo01",
+            "draw"
+          ]
+        },
+        "diagnostics": [],
+        "reason": "solved"
+      }
+    ],
+    "Demo02_java": [
+      {
+        "answer": {
+          "byteOffset": {
+            "end": 70,
+            "start": 58
+          },
+          "facts": {
+            "assertion_paths": {
+              "assumptions": [
+                "Java SE 21 after class initialization",
+                "all actual arguments are primitive booleans",
+                "one assertion status for the declaring class",
+                "ordinary evaluation and AssertionError construction",
+                "stop means leaving this function at failure"
+              ],
+              "byteOffset": {
+                "end": 70,
+                "start": 58
+              },
+              "complete": true,
+              "disabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 0,
+                  "skipped": 1,
+                  "stopped": 0
+                },
+                "reached": 1,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [],
+                  "skipped": [
+                    0
+                  ],
+                  "stopped": []
+                },
+                "verdict": "skipped",
+                "witnesses": [
+                  {
+                    "arguments": [],
+                    "outcome": "skipped",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 70,
+                          "start": 58
+                        },
+                        "file": "Unit1.java",
+                        "kind": "assert",
+                        "line": 4,
+                        "value": null
+                      }
+                    ]
+                  }
+                ]
+              },
+              "domain": "all-boolean-inputs",
+              "enabled": {
+                "checked": 1,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 1,
+                  "returned": 0,
+                  "skipped": 0,
+                  "stopped": 0
+                },
+                "reached": 1,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [
+                    0
+                  ],
+                  "returned": [],
+                  "skipped": [],
+                  "stopped": []
+                },
+                "verdict": "always-pass",
+                "witnesses": [
+                  {
+                    "arguments": [],
+                    "outcome": "passed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 70,
+                          "start": 58
+                        },
+                        "file": "Unit1.java",
+                        "kind": "assert",
+                        "line": 4,
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "inputs": 1,
+              "kind": "assertion-paths",
+              "line": 4,
+              "parameters": [],
+              "reasons": [],
+              "universe": 1
+            }
+          },
+          "file": "Unit1.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Demo02",
+            "draw"
+          ]
+        },
+        "diagnostics": [],
+        "reason": "solved"
+      }
+    ],
+    "Demo03_java": [
+      {
+        "answer": {
+          "byteOffset": {
+            "end": 154,
+            "start": 141
+          },
+          "facts": {
+            "assertion_paths": {
+              "assumptions": [
+                "Java SE 21 after class initialization",
+                "all actual arguments are primitive booleans",
+                "one assertion status for the declaring class",
+                "ordinary evaluation and AssertionError construction",
+                "stop means leaving this function at failure"
+              ],
+              "byteOffset": {
+                "end": 154,
+                "start": 141
+              },
+              "complete": true,
+              "disabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 1,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 1,
+                  "skipped": 0,
+                  "stopped": 0
+                },
+                "reached": 0,
+                "rows": {
+                  "bypassed": [
+                    0
+                  ],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [
+                    1
+                  ],
+                  "skipped": [],
+                  "stopped": []
+                },
+                "verdict": "unreachable",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      true
+                    ],
+                    "outcome": "returned",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 77,
+                          "start": 72
+                        },
+                        "file": "Unit2.java",
+                        "kind": "condition",
+                        "line": 4,
+                        "value": true
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 99,
+                          "start": 92
+                        },
+                        "file": "Unit2.java",
+                        "kind": "return",
+                        "line": 5,
+                        "value": null
+                      }
+                    ]
+                  },
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "bypassed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 77,
+                          "start": 72
+                        },
+                        "file": "Unit2.java",
+                        "kind": "condition",
+                        "line": 4,
+                        "value": false
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 126,
+                          "start": 121
+                        },
+                        "file": "Unit2.java",
+                        "kind": "condition",
+                        "line": 7,
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "domain": "all-boolean-inputs",
+              "enabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 1,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 1,
+                  "skipped": 0,
+                  "stopped": 0
+                },
+                "reached": 0,
+                "rows": {
+                  "bypassed": [
+                    0
+                  ],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [
+                    1
+                  ],
+                  "skipped": [],
+                  "stopped": []
+                },
+                "verdict": "unreachable",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      true
+                    ],
+                    "outcome": "returned",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 77,
+                          "start": 72
+                        },
+                        "file": "Unit2.java",
+                        "kind": "condition",
+                        "line": 4,
+                        "value": true
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 99,
+                          "start": 92
+                        },
+                        "file": "Unit2.java",
+                        "kind": "return",
+                        "line": 5,
+                        "value": null
+                      }
+                    ]
+                  },
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "bypassed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 77,
+                          "start": 72
+                        },
+                        "file": "Unit2.java",
+                        "kind": "condition",
+                        "line": 4,
+                        "value": false
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 126,
+                          "start": 121
+                        },
+                        "file": "Unit2.java",
+                        "kind": "condition",
+                        "line": 7,
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "inputs": 2,
+              "kind": "assertion-paths",
+              "line": 8,
+              "parameters": [
+                {
+                  "byteOffset": {
+                    "end": 57,
+                    "start": 54
+                  },
+                  "file": "Unit2.java",
+                  "line": 3
+                }
+              ],
+              "reasons": [],
+              "universe": 2
+            }
+          },
+          "file": "Unit2.java",
+          "language": "java",
+          "line": 8,
+          "scope": [
+            "Demo03",
+            "draw"
+          ]
+        },
+        "diagnostics": [],
+        "reason": "solved"
+      }
+    ]
+  },
+  "local_assertions": {
+    "Demo01_java": [
+      {
+        "answer": {
+          "byteOffset": {
+            "end": 80,
+            "start": 69
+          },
+          "facts": {
+            "local_assertions": {
+              "assumptions": [
+                "Java SE 21 after class initialization",
+                "all actual arguments are primitive booleans",
+                "one assertion status for the declaring class",
+                "ordinary evaluation and AssertionError construction",
+                "stop means leaving this function at failure",
+                "well-typed local code and java.lang.String where String is used"
+              ],
+              "byteOffset": {
+                "end": 80,
+                "start": 69
+              },
+              "complete": true,
+              "disabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 0,
+                  "skipped": 2,
+                  "stopped": 0
+                },
+                "reached": 2,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [],
+                  "skipped": [
+                    0,
+                    1
+                  ],
+                  "stopped": []
+                },
+                "verdict": "skipped",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "skipped",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 80,
+                          "start": 69
+                        },
+                        "file": "Unit0.java",
+                        "kind": "assert",
+                        "line": 4,
+                        "value": null
+                      }
+                    ]
+                  }
+                ]
+              },
+              "domain": "all-boolean-inputs",
+              "enabled": {
+                "checked": 2,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 1,
+                  "returned": 0,
+                  "skipped": 0,
+                  "stopped": 1
+                },
+                "reached": 2,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [
+                    1
+                  ],
+                  "returned": [],
+                  "skipped": [],
+                  "stopped": [
+                    0
+                  ]
+                },
+                "verdict": "mixed",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      true
+                    ],
+                    "outcome": "passed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 80,
+                          "start": 69
+                        },
+                        "file": "Unit0.java",
+                        "kind": "assert",
+                        "line": 4,
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "stopped",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 80,
+                          "start": 69
+                        },
+                        "file": "Unit0.java",
+                        "kind": "assert",
+                        "line": 4,
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "inputs": 2,
+              "kind": "local-assertions",
+              "line": 4,
+              "parameters": [
+                {
+                  "byteOffset": {
+                    "end": 57,
+                    "start": 54
+                  },
+                  "file": "Unit0.java",
+                  "line": 3
+                }
+              ],
+              "reasons": [],
+              "status": "solved",
+              "universe": 2
+            }
+          },
+          "file": "Unit0.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Demo01",
+            "draw"
+          ]
+        },
+        "diagnostics": [],
+        "reason": "solved"
+      }
+    ],
+    "Demo02_java": [
+      {
+        "answer": {
+          "byteOffset": {
+            "end": 70,
+            "start": 58
+          },
+          "facts": {
+            "local_assertions": {
+              "assumptions": [
+                "Java SE 21 after class initialization",
+                "all actual arguments are primitive booleans",
+                "one assertion status for the declaring class",
+                "ordinary evaluation and AssertionError construction",
+                "stop means leaving this function at failure",
+                "well-typed local code and java.lang.String where String is used"
+              ],
+              "byteOffset": {
+                "end": 70,
+                "start": 58
+              },
+              "complete": true,
+              "disabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 0,
+                  "skipped": 1,
+                  "stopped": 0
+                },
+                "reached": 1,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [],
+                  "skipped": [
+                    0
+                  ],
+                  "stopped": []
+                },
+                "verdict": "skipped",
+                "witnesses": [
+                  {
+                    "arguments": [],
+                    "outcome": "skipped",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 70,
+                          "start": 58
+                        },
+                        "file": "Unit1.java",
+                        "kind": "assert",
+                        "line": 4,
+                        "value": null
+                      }
+                    ]
+                  }
+                ]
+              },
+              "domain": "all-boolean-inputs",
+              "enabled": {
+                "checked": 1,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 1,
+                  "returned": 0,
+                  "skipped": 0,
+                  "stopped": 0
+                },
+                "reached": 1,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [
+                    0
+                  ],
+                  "returned": [],
+                  "skipped": [],
+                  "stopped": []
+                },
+                "verdict": "always-pass",
+                "witnesses": [
+                  {
+                    "arguments": [],
+                    "outcome": "passed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 70,
+                          "start": 58
+                        },
+                        "file": "Unit1.java",
+                        "kind": "assert",
+                        "line": 4,
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "inputs": 1,
+              "kind": "local-assertions",
+              "line": 4,
+              "parameters": [],
+              "reasons": [],
+              "status": "solved",
+              "universe": 1
+            }
+          },
+          "file": "Unit1.java",
+          "language": "java",
+          "line": 4,
+          "scope": [
+            "Demo02",
+            "draw"
+          ]
+        },
+        "diagnostics": [],
+        "reason": "solved"
+      }
+    ],
+    "Demo03_java": [
+      {
+        "answer": {
+          "byteOffset": {
+            "end": 154,
+            "start": 141
+          },
+          "facts": {
+            "local_assertions": {
+              "assumptions": [
+                "Java SE 21 after class initialization",
+                "all actual arguments are primitive booleans",
+                "one assertion status for the declaring class",
+                "ordinary evaluation and AssertionError construction",
+                "stop means leaving this function at failure",
+                "well-typed local code and java.lang.String where String is used"
+              ],
+              "byteOffset": {
+                "end": 154,
+                "start": 141
+              },
+              "complete": true,
+              "disabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 1,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 1,
+                  "skipped": 0,
+                  "stopped": 0
+                },
+                "reached": 0,
+                "rows": {
+                  "bypassed": [
+                    0
+                  ],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [
+                    1
+                  ],
+                  "skipped": [],
+                  "stopped": []
+                },
+                "verdict": "unreachable",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      true
+                    ],
+                    "outcome": "returned",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 77,
+                          "start": 72
+                        },
+                        "file": "Unit2.java",
+                        "kind": "condition",
+                        "line": 4,
+                        "value": true
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 99,
+                          "start": 92
+                        },
+                        "file": "Unit2.java",
+                        "kind": "return",
+                        "line": 5,
+                        "value": null
+                      }
+                    ]
+                  },
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "bypassed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 77,
+                          "start": 72
+                        },
+                        "file": "Unit2.java",
+                        "kind": "condition",
+                        "line": 4,
+                        "value": false
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 126,
+                          "start": 121
+                        },
+                        "file": "Unit2.java",
+                        "kind": "condition",
+                        "line": 7,
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "domain": "all-boolean-inputs",
+              "enabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 1,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 1,
+                  "skipped": 0,
+                  "stopped": 0
+                },
+                "reached": 0,
+                "rows": {
+                  "bypassed": [
+                    0
+                  ],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [
+                    1
+                  ],
+                  "skipped": [],
+                  "stopped": []
+                },
+                "verdict": "unreachable",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      true
+                    ],
+                    "outcome": "returned",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 77,
+                          "start": 72
+                        },
+                        "file": "Unit2.java",
+                        "kind": "condition",
+                        "line": 4,
+                        "value": true
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 99,
+                          "start": 92
+                        },
+                        "file": "Unit2.java",
+                        "kind": "return",
+                        "line": 5,
+                        "value": null
+                      }
+                    ]
+                  },
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "bypassed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 77,
+                          "start": 72
+                        },
+                        "file": "Unit2.java",
+                        "kind": "condition",
+                        "line": 4,
+                        "value": false
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 126,
+                          "start": 121
+                        },
+                        "file": "Unit2.java",
+                        "kind": "condition",
+                        "line": 7,
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "inputs": 2,
+              "kind": "local-assertions",
+              "line": 8,
+              "parameters": [
+                {
+                  "byteOffset": {
+                    "end": 57,
+                    "start": 54
+                  },
+                  "file": "Unit2.java",
+                  "line": 3
+                }
+              ],
+              "reasons": [],
+              "status": "solved",
+              "universe": 2
+            }
+          },
+          "file": "Unit2.java",
+          "language": "java",
+          "line": 8,
+          "scope": [
+            "Demo03",
+            "draw"
+          ]
+        },
+        "diagnostics": [],
+        "reason": "solved"
+      }
+    ]
+  }
+}

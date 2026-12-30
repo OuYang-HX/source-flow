@@ -1,0 +1,518 @@
+{
+  "boards": {
+    "demo": {
+      "java": {
+        "outcomes": {
+          "Demo01_java": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Demo02_java": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Demo03_java": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          }
+        },
+        "stats": {
+          "assertion_paths": {
+            "correctModes": 10,
+            "exact": 3,
+            "inputs": 5,
+            "modes": 10
+          },
+          "local_assertions": {
+            "correctModes": 10,
+            "exact": 3,
+            "inputs": 5,
+            "modes": 10
+          }
+        },
+        "syntax": {
+          "missed": 0,
+          "other": 0,
+          "positions": 3,
+          "selected": 3
+        }
+      },
+      "python": {
+        "outcomes": {
+          "Demo01_python": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Demo02_python": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Demo03_python": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          }
+        },
+        "stats": {
+          "assertion_paths": {
+            "correctModes": 10,
+            "exact": 3,
+            "inputs": 5,
+            "modes": 10
+          },
+          "local_assertions": {
+            "correctModes": 10,
+            "exact": 3,
+            "inputs": 5,
+            "modes": 10
+          }
+        },
+        "syntax": {
+          "missed": 0,
+          "other": 0,
+          "positions": 3,
+          "selected": 3
+        }
+      }
+    },
+    "independent": {
+      "java": {
+        "outcomes": {
+          "Canvas01_java": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas02_java": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas03_java": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas04_java": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas05_java": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas06_java": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas07_java": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas08_java": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas09_java": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas10_java": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas11_java": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas12_java": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas13_java": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas14_java": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas15_java": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas16_java": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas17_java": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas18_java": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas19_java": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas20_java": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas21_java": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          }
+        },
+        "stats": {
+          "assertion_paths": {
+            "correctModes": 292,
+            "exact": 21,
+            "inputs": 146,
+            "modes": 292
+          },
+          "local_assertions": {
+            "correctModes": 292,
+            "exact": 21,
+            "inputs": 146,
+            "modes": 292
+          }
+        },
+        "syntax": {
+          "missed": 0,
+          "other": 16,
+          "positions": 37,
+          "selected": 21
+        }
+      },
+      "python": {
+        "outcomes": {
+          "Canvas01_python": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas02_python": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas03_python": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas04_python": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas05_python": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas06_python": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas07_python": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas08_python": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas09_python": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas10_python": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas11_python": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas12_python": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas13_python": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas14_python": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas15_python": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas16_python": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas17_python": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas18_python": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas19_python": {
+            "assertion_paths": "exact",
+            "group": "unreachable",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas20_python": {
+            "assertion_paths": "exact",
+            "group": "fails",
+            "local_assertions": "exact",
+            "selected": true
+          },
+          "Canvas21_python": {
+            "assertion_paths": "exact",
+            "group": "safe",
+            "local_assertions": "exact",
+            "selected": true
+          }
+        },
+        "stats": {
+          "assertion_paths": {
+            "correctModes": 292,
+            "exact": 21,
+            "inputs": 146,
+            "modes": 292
+          },
+          "local_assertions": {
+            "correctModes": 292,
+            "exact": 21,
+            "inputs": 146,
+            "modes": 292
+          }
+        },
+        "syntax": {
+          "missed": 0,
+          "other": 16,
+          "positions": 37,
+          "selected": 21
+        }
+      }
+    }
+  },
+  "conditionalCounts": {
+    "java": {
+      "conditional": 21,
+      "correctNegative": 14,
+      "correctPositive": 7,
+      "negative": 14,
+      "negativeRetained": 14,
+      "positive": 7,
+      "positiveMissed": 0,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "python": {
+      "conditional": 21,
+      "correctNegative": 14,
+      "correctPositive": 7,
+      "negative": 14,
+      "negativeRetained": 14,
+      "positive": 7,
+      "positiveMissed": 0,
+      "unknown": 0,
+      "wrong": 0
+    }
+  },
+  "diagnostics": {
+    "expected a local String observation": 20,
+    "missing local definition": 16,
+    "unsupported assertion control flow": 6,
+    "unsupported cyclic or exceptional control flow": 8,
+    "unsupported preceding statement": 12,
+    "unsupported scalar operation": 24
+  },
+  "oldScores": {
+    "baseline": {
+      "f1": 0.53125,
+      "fn": 0,
+      "fp": 60,
+      "fpr": 1.0,
+      "precision": 0.3617021276595745,
+      "recall": 1.0,
+      "reviews": 94,
+      "sites": 98,
+      "tn": 0,
+      "tp": 34
+    },
+    "combined": {
+      "f1": 0.53125,
+      "fn": 0,
+      "fp": 60,
+      "fpr": 1.0,
+      "precision": 0.3617021276595745,
+      "recall": 1.0,
+      "reviews": 94,
+      "sites": 98,
+      "tn": 0,
+      "tp": 34
+    },
+    "delta": {
+      "falsePositiveReduction": 0.0,
+      "falsePositivesRemoved": 0,
+      "lostPositives": 0,
+      "precisionGain": 0.0,
+      "recallGain": 0.0,
+      "reviewReduction": 0.0,
+      "reviewsRemoved": 0,
+      "siteReduction": 0.0,
+      "sitesRemoved": 0
+    },
+    "methods": 94,
+    "negatives": 60,
+    "positives": 34
+  },
+  "previousIdenticalFiles": 82,
+  "public": {
+    "cwe": 617,
+    "fact": "local_assertions",
+    "language": "java",
+    "methodsWithUnknown": 82,
+    "model": "assertions enabled",
+    "registrationSha256": "856a71ddb1aceb4519197d2ba8bede616306376237f16f935c03759b1f019d00",
+    "report": "evaluation/quality/results/assertions/public-local_assertions.json",
+    "reportSha256": "ba6d6c35669ec32978a239b052ebc0c072852da41e06f150ad3f7fa7362ba918",
+    "results": {
+      "baseline": {
+        "f1": 0.53125,
+        "fn": 0,
+        "fp": 60,
+        "fpr": 1.0,
+        "precision": 0.3617021276595745,
+        "recall": 1.0,
+        "reviews": 94,
+        "sites": 98,
+        "tn": 0,
+        "tp": 34
+      },
+      "combined": {
+        "f1": 0.5573770491803278,
+        "fn": 0,
+        "fp": 54,
+        "fpr": 0.9,
+        "precision": 0.38636363636363635,
+        "recall": 1.0,
+        "reviews": 88,
+        "sites": 92,
+        "tn": 6,
+        "tp": 34
+      },
+      "delta": {
+        "falsePositiveReduction": 0.1,
+        "falsePositivesRemoved": 6,
+        "lostPositives": 0,
+        "precisionGain": 0.024661508704061863,
+        "recallGain": 0.0,
+        "reviewReduction": 0.06382978723404255,
+        "reviewsRemoved": 6,
+        "siteReduction": 0.061224489795918366,
+        "sitesRemoved": 6
+      },
+      "methods": 94,
+      "negatives": 60,
+      "positives": 34
+    },
+    "ruleSha256": "bba687979e92638ac52d9a76cd49c5e276761684900d5884a7c428de977a35ba",
+    "suite": "SARD 111",
+    "unknownSites": 86
+  }
+}

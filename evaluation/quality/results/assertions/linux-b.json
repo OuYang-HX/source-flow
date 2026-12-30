@@ -1,0 +1,2213 @@
+{
+  "data": {
+    "meta": {
+      "archive": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+      "board": "ec768b5bc71319dac667028fe723cf94cf6164d4fad3969d2a919c8361f02efc",
+      "clock": "perf_counter_ns",
+      "engine": "55ffcc53cbc5cc112b12929a21665465f2ceb022ca90d7a170e3d99e1af348d8",
+      "locator": "ast-grep 0.51.4",
+      "protocol": "assertion-cost-41-v1",
+      "registration": "856a71ddb1aceb4519197d2ba8bede616306376237f16f935c03759b1f019d00",
+      "rules": {
+        "java": "bba687979e92638ac52d9a76cd49c5e276761684900d5884a7c428de977a35ba",
+        "python": "ae4b053a5abd4f64e5db83d6fa6fe1e7d1dfbdf74deed8d92b889efd02dc86a6"
+      }
+    },
+    "pairs": 24,
+    "rows": [
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 13754677,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2771916,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          },
+          {
+            "coldNs": 32019591,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3166026,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          }
+        ],
+        "files": 34,
+        "locateNs": 18262953,
+        "pair": 0,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 23871393,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2570717,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          },
+          {
+            "coldNs": 24749378,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 3069511,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          }
+        ],
+        "files": 21,
+        "locateNs": 10467208,
+        "pair": 0,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 22620008,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2474261,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          },
+          {
+            "coldNs": 27220170,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2679671,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          }
+        ],
+        "files": 21,
+        "locateNs": 11497215,
+        "pair": 0,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 31833841,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3418532,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          },
+          {
+            "coldNs": 13585886,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2599895,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          }
+        ],
+        "files": 34,
+        "locateNs": 15176674,
+        "pair": 1,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 25612173,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2623544,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          },
+          {
+            "coldNs": 24104221,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2534309,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9730536,
+        "pair": 1,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 24717970,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2740828,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          },
+          {
+            "coldNs": 21602821,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2537708,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          }
+        ],
+        "files": 21,
+        "locateNs": 12549149,
+        "pair": 1,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 16699794,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2845813,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          },
+          {
+            "coldNs": 31549076,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3408573,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          }
+        ],
+        "files": 34,
+        "locateNs": 15489588,
+        "pair": 2,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 26321926,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2754097,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          },
+          {
+            "coldNs": 25437515,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2665242,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9815561,
+        "pair": 2,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 22965593,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2773107,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          },
+          {
+            "coldNs": 26373467,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2567757,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9467380,
+        "pair": 2,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 31565918,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3473330,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          },
+          {
+            "coldNs": 13535990,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2631414,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          }
+        ],
+        "files": 34,
+        "locateNs": 17613220,
+        "pair": 3,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 26704780,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2820434,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          },
+          {
+            "coldNs": 25426235,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2607976,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          }
+        ],
+        "files": 21,
+        "locateNs": 11734773,
+        "pair": 3,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 24266355,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2558158,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          },
+          {
+            "coldNs": 21614812,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2391636,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          }
+        ],
+        "files": 21,
+        "locateNs": 11134445,
+        "pair": 3,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 13538030,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2808395,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          },
+          {
+            "coldNs": 30045166,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3178006,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          }
+        ],
+        "files": 34,
+        "locateNs": 15281650,
+        "pair": 4,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 25441605,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2724539,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          },
+          {
+            "coldNs": 24838645,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2614535,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9732556,
+        "pair": 4,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 23235309,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2795055,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          },
+          {
+            "coldNs": 24752220,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2717300,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9608563,
+        "pair": 4,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 30140962,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3132328,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          },
+          {
+            "coldNs": 13583298,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2711320,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          }
+        ],
+        "files": 34,
+        "locateNs": 14659662,
+        "pair": 5,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 25848113,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 3093320,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          },
+          {
+            "coldNs": 24869054,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2755518,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9313248,
+        "pair": 5,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 24233407,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2635903,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          },
+          {
+            "coldNs": 21273711,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2568727,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          }
+        ],
+        "files": 21,
+        "locateNs": 13374718,
+        "pair": 5,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 13547080,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2634784,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          },
+          {
+            "coldNs": 31665433,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3446631,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          }
+        ],
+        "files": 34,
+        "locateNs": 14357108,
+        "pair": 6,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 25884803,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2752728,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          },
+          {
+            "coldNs": 25264897,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2585127,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9782164,
+        "pair": 6,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 22165267,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 3160867,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          },
+          {
+            "coldNs": 26568430,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2965837,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          }
+        ],
+        "files": 21,
+        "locateNs": 13131643,
+        "pair": 6,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 32725852,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3444992,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          },
+          {
+            "coldNs": 14772728,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2817504,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          }
+        ],
+        "files": 34,
+        "locateNs": 14951689,
+        "pair": 7,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 27777457,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 3795575,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          },
+          {
+            "coldNs": 24026650,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2544889,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9876561,
+        "pair": 7,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 22938817,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2604876,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          },
+          {
+            "coldNs": 21865432,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2551318,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          }
+        ],
+        "files": 21,
+        "locateNs": 10477630,
+        "pair": 7,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 13504943,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2639684,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          },
+          {
+            "coldNs": 32832496,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3361117,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          }
+        ],
+        "files": 34,
+        "locateNs": 14292713,
+        "pair": 8,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 25148663,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2722560,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          },
+          {
+            "coldNs": 26243666,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2891791,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          }
+        ],
+        "files": 21,
+        "locateNs": 8994936,
+        "pair": 8,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 21842063,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2463493,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          },
+          {
+            "coldNs": 23062730,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2607235,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9991515,
+        "pair": 8,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 31289966,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 4288459,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          },
+          {
+            "coldNs": 13630727,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2652443,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          }
+        ],
+        "files": 34,
+        "locateNs": 14758779,
+        "pair": 9,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 25967051,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2680332,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          },
+          {
+            "coldNs": 25363282,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2496821,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9576776,
+        "pair": 9,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 24811260,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2687851,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          },
+          {
+            "coldNs": 21273033,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 3027864,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          }
+        ],
+        "files": 21,
+        "locateNs": 10828402,
+        "pair": 9,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 13556701,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2630304,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          },
+          {
+            "coldNs": 29722617,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 4043311,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          }
+        ],
+        "files": 34,
+        "locateNs": 17082339,
+        "pair": 10,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 23782026,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2651503,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          },
+          {
+            "coldNs": 25317136,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2765538,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          }
+        ],
+        "files": 21,
+        "locateNs": 11587763,
+        "pair": 10,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 24211104,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2772007,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          },
+          {
+            "coldNs": 24586904,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2813805,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9985086,
+        "pair": 10,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 31855351,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3441442,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          },
+          {
+            "coldNs": 13679256,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2668982,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          }
+        ],
+        "files": 34,
+        "locateNs": 14732002,
+        "pair": 11,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 26520915,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2912380,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          },
+          {
+            "coldNs": 24823852,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2579767,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          }
+        ],
+        "files": 21,
+        "locateNs": 11493268,
+        "pair": 11,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 24143637,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 3119309,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          },
+          {
+            "coldNs": 24149137,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2447214,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          }
+        ],
+        "files": 21,
+        "locateNs": 10187135,
+        "pair": 11,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 13579301,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2667692,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          },
+          {
+            "coldNs": 30524229,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3587165,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          }
+        ],
+        "files": 34,
+        "locateNs": 14450126,
+        "pair": 12,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 25346806,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2554948,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          },
+          {
+            "coldNs": 27812908,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2741289,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          }
+        ],
+        "files": 21,
+        "locateNs": 10111570,
+        "pair": 12,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 22296542,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2676133,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          },
+          {
+            "coldNs": 22841654,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2854393,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          }
+        ],
+        "files": 21,
+        "locateNs": 10325349,
+        "pair": 12,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 29498702,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3184576,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          },
+          {
+            "coldNs": 13541034,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 3032964,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          }
+        ],
+        "files": 34,
+        "locateNs": 14828627,
+        "pair": 13,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 24958375,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2923870,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          },
+          {
+            "coldNs": 25656520,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 3530148,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          }
+        ],
+        "files": 21,
+        "locateNs": 12215322,
+        "pair": 13,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 26814670,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2604625,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          },
+          {
+            "coldNs": 21212449,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2473732,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9533319,
+        "pair": 13,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 14126903,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2857313,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          },
+          {
+            "coldNs": 33652009,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3176197,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          }
+        ],
+        "files": 34,
+        "locateNs": 14249136,
+        "pair": 14,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 24076664,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2538839,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          },
+          {
+            "coldNs": 26029263,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2603926,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          }
+        ],
+        "files": 21,
+        "locateNs": 8868045,
+        "pair": 14,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 21363063,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2476803,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          },
+          {
+            "coldNs": 23067425,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2608206,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          }
+        ],
+        "files": 21,
+        "locateNs": 13058939,
+        "pair": 14,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 29852167,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3221074,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          },
+          {
+            "coldNs": 14811509,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 3799385,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          }
+        ],
+        "files": 34,
+        "locateNs": 14377131,
+        "pair": 15,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 26184825,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2634205,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          },
+          {
+            "coldNs": 24078493,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2553279,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9374039,
+        "pair": 15,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 22942852,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2569148,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          },
+          {
+            "coldNs": 21108356,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2492652,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9510672,
+        "pair": 15,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 13626250,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2648644,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          },
+          {
+            "coldNs": 31191318,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3471452,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          }
+        ],
+        "files": 34,
+        "locateNs": 13945053,
+        "pair": 16,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 24376878,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2551238,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          },
+          {
+            "coldNs": 25123649,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 3138339,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9540560,
+        "pair": 16,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 21640069,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2472163,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          },
+          {
+            "coldNs": 27917026,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2520990,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          }
+        ],
+        "files": 21,
+        "locateNs": 12765614,
+        "pair": 16,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 31261734,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3449893,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          },
+          {
+            "coldNs": 13944533,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2657304,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          }
+        ],
+        "files": 34,
+        "locateNs": 14963751,
+        "pair": 17,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 26575895,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2772668,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          },
+          {
+            "coldNs": 30512293,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2581738,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          }
+        ],
+        "files": 21,
+        "locateNs": 11733707,
+        "pair": 17,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 22829577,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2628885,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          },
+          {
+            "coldNs": 24287492,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2510551,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9861973,
+        "pair": 17,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 13713716,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2956328,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          },
+          {
+            "coldNs": 29921166,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3234515,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          }
+        ],
+        "files": 34,
+        "locateNs": 14128694,
+        "pair": 18,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 23697605,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 3107951,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          },
+          {
+            "coldNs": 24730342,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2648104,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          }
+        ],
+        "files": 21,
+        "locateNs": 8793109,
+        "pair": 18,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 21513248,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2496112,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          },
+          {
+            "coldNs": 23143963,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2652494,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          }
+        ],
+        "files": 21,
+        "locateNs": 12762416,
+        "pair": 18,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 31195972,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3397105,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          },
+          {
+            "coldNs": 15721904,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2944169,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          }
+        ],
+        "files": 34,
+        "locateNs": 14523436,
+        "pair": 19,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 24562321,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2803866,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          },
+          {
+            "coldNs": 25248906,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2664904,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          }
+        ],
+        "files": 21,
+        "locateNs": 8575051,
+        "pair": 19,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 24906963,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 3257783,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          },
+          {
+            "coldNs": 21565394,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 15049049,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9820257,
+        "pair": 19,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 14701746,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 2828016,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          },
+          {
+            "coldNs": 32226808,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3451654,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          }
+        ],
+        "files": 34,
+        "locateNs": 18340390,
+        "pair": 20,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 23680327,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2625405,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          },
+          {
+            "coldNs": 25184259,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2643575,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          }
+        ],
+        "files": 21,
+        "locateNs": 10742989,
+        "pair": 20,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 22617901,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2554329,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          },
+          {
+            "coldNs": 23514575,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2570208,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          }
+        ],
+        "files": 21,
+        "locateNs": 10249045,
+        "pair": 20,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 31153824,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 4416193,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          },
+          {
+            "coldNs": 13787044,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 3152739,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          }
+        ],
+        "files": 34,
+        "locateNs": 16583250,
+        "pair": 21,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 24614339,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2708361,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          },
+          {
+            "coldNs": 23944493,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2571358,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9182660,
+        "pair": 21,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 23421110,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2618166,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          },
+          {
+            "coldNs": 23655078,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2523421,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9578639,
+        "pair": 21,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 14940024,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 3103131,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          },
+          {
+            "coldNs": 32083729,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3430895,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          }
+        ],
+        "files": 34,
+        "locateNs": 14167934,
+        "pair": 22,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 25875697,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2804067,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          },
+          {
+            "coldNs": 26298865,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2792337,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9017449,
+        "pair": 22,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 21605915,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2540151,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          },
+          {
+            "coldNs": 22952826,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 3170168,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          }
+        ],
+        "files": 21,
+        "locateNs": 9865935,
+        "pair": 22,
+        "panel": "boardPython",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "63108e0b8e8ab7af9a8e5ee5b80c1db8ca4727549cee731b2b8ff3530c467222",
+        "arms": [
+          {
+            "coldNs": 29468893,
+            "coldSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 12,
+              "unsupported": 86
+            },
+            "repeatNs": 3233175,
+            "repeatSha256": "c2d7aa75b3e214483489049f9007059360852e35e7df27c25f84ba906d149911"
+          },
+          {
+            "coldNs": 13954256,
+            "coldSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7",
+            "fact": "assertion_paths",
+            "reasons": {
+              "indeterminate": 98
+            },
+            "repeatNs": 14859161,
+            "repeatSha256": "bd7762d3f06c6a348b76dc1c7f16122e54b6db4394adb90f04289fd03452aab7"
+          }
+        ],
+        "files": 34,
+        "locateNs": 18089815,
+        "pair": 23,
+        "panel": "lessonJava",
+        "sites": 98
+      },
+      {
+        "anchorsSha256": "5646f1e915d1f7a7f19e147a26e643bb0bf2648f4e09791e7da962f404e973ac",
+        "arms": [
+          {
+            "coldNs": 24543365,
+            "coldSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2640185,
+            "repeatSha256": "806000b7963f3c9bd47ad3d1a066d574409cf48c11cb5bbf09f172375cb560ad"
+          },
+          {
+            "coldNs": 24229231,
+            "coldSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2579529,
+            "repeatSha256": "3088eee03f754c8fece8a2a6c1088959a829cd13e5c7e2bc46844a32bac87c85"
+          }
+        ],
+        "files": 21,
+        "locateNs": 10552551,
+        "pair": 23,
+        "panel": "boardJava",
+        "sites": 37
+      },
+      {
+        "anchorsSha256": "d01052fb9b64af18c4486fe75a92d89c0987d561e01036c4d6edec404c4684c6",
+        "arms": [
+          {
+            "coldNs": 26079347,
+            "coldSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762",
+            "fact": "local_assertions",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2858133,
+            "repeatSha256": "a9c1d713c85e4b882dce010fe923b076216eb1372c236cf8daed966ab8321762"
+          },
+          {
+            "coldNs": 22090360,
+            "coldSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3",
+            "fact": "assertion_paths",
+            "reasons": {
+              "solved": 37
+            },
+            "repeatNs": 2538381,
+            "repeatSha256": "d0ff08405388ae302692f141848351a445715496a702ffaa46ddc8cfa87d63e3"
+          }
+        ],
+        "files": 21,
+        "locateNs": 10128512,
+        "pair": 23,
+        "panel": "boardPython",
+        "sites": 37
+      }
+    ],
+    "runtime": {
+      "machine": "x86_64",
+      "python": "3.13.5",
+      "system": "Linux",
+      "tree-sitter": "0.25.2",
+      "tree-sitter-java": "0.23.5",
+      "tree-sitter-python": "0.25.0"
+    }
+  },
+  "sha256": "d5cad349b91b129c0404376c04cd38bc5cf9a80e1aa2d65dcca1b6b52e1e10d3"
+}

@@ -1,0 +1,254 @@
+{
+  "linux-a": {
+    "boardJava": {
+      "coldNs": {
+        "median": {
+          "assertion_paths": 13972140.0,
+          "local_assertions": 14478582.5
+        },
+        "medianPairedAfterOverBefore": 1.0477538783702038
+      },
+      "comparable": true,
+      "locateMedianNs": 7014670.5,
+      "pairs": 24,
+      "reasons": {
+        "assertion_paths": {
+          "solved": 37
+        },
+        "local_assertions": {
+          "solved": 37
+        }
+      },
+      "repeatNs": {
+        "median": {
+          "assertion_paths": 1277171.5,
+          "local_assertions": 1343235.0
+        },
+        "medianPairedAfterOverBefore": 1.0901750112220303
+      }
+    },
+    "boardPython": {
+      "coldNs": {
+        "median": {
+          "assertion_paths": 13149279.5,
+          "local_assertions": 13594042.0
+        },
+        "medianPairedAfterOverBefore": 1.0254932094059357
+      },
+      "comparable": true,
+      "locateMedianNs": 7467748.5,
+      "pairs": 24,
+      "reasons": {
+        "assertion_paths": {
+          "solved": 37
+        },
+        "local_assertions": {
+          "solved": 37
+        }
+      },
+      "repeatNs": {
+        "median": {
+          "assertion_paths": 1291974.0,
+          "local_assertions": 1283854.0
+        },
+        "medianPairedAfterOverBefore": 1.0423593934227708
+      }
+    },
+    "lessonJava": {
+      "coldNs": {
+        "median": {
+          "assertion_paths": 6781828.0,
+          "local_assertions": 16305075.5
+        },
+        "medianPairedAfterOverBefore": null
+      },
+      "comparable": false,
+      "locateMedianNs": 10438841.5,
+      "pairs": 24,
+      "reasons": {
+        "assertion_paths": {
+          "indeterminate": 98
+        },
+        "local_assertions": {
+          "solved": 12,
+          "unsupported": 86
+        }
+      },
+      "repeatNs": {
+        "median": {
+          "assertion_paths": 1294138.0,
+          "local_assertions": 1576487.5
+        },
+        "medianPairedAfterOverBefore": null
+      }
+    }
+  },
+  "linux-b": {
+    "boardJava": {
+      "coldNs": {
+        "median": {
+          "assertion_paths": 24846453.0,
+          "local_assertions": 25524844.0
+        },
+        "medianPairedAfterOverBefore": 1.0380741818633168
+      },
+      "comparable": true,
+      "locateMedianNs": 9757360.0,
+      "pairs": 24,
+      "reasons": {
+        "assertion_paths": {
+          "solved": 37
+        },
+        "local_assertions": {
+          "solved": 37
+        }
+      },
+      "repeatNs": {
+        "median": {
+          "assertion_paths": 2594857.0,
+          "local_assertions": 2753413.5
+        },
+        "medianPairedAfterOverBefore": 1.0475764504007214
+      }
+    },
+    "boardPython": {
+      "coldNs": {
+        "median": {
+          "assertion_paths": 21853747.5,
+          "local_assertions": 24249881.0
+        },
+        "medianPairedAfterOverBefore": 1.0833446544779155
+      },
+      "comparable": true,
+      "locateMedianNs": 10218090.0,
+      "pairs": 24,
+      "reasons": {
+        "assertion_paths": {
+          "solved": 37
+        },
+        "local_assertions": {
+          "solved": 37
+        }
+      },
+      "repeatNs": {
+        "median": {
+          "assertion_paths": 2538044.5,
+          "local_assertions": 2644198.5
+        },
+        "medianPairedAfterOverBefore": 1.0423404622612082
+      }
+    },
+    "lessonJava": {
+      "coldNs": {
+        "median": {
+          "assertion_paths": 13696486.0,
+          "local_assertions": 31275850.0
+        },
+        "medianPairedAfterOverBefore": null
+      },
+      "comparable": false,
+      "locateMedianNs": 14793703.0,
+      "pairs": 24,
+      "reasons": {
+        "assertion_paths": {
+          "indeterminate": 98
+        },
+        "local_assertions": {
+          "solved": 12,
+          "unsupported": 86
+        }
+      },
+      "repeatNs": {
+        "median": {
+          "assertion_paths": 2790155.5,
+          "local_assertions": 3424713.5
+        },
+        "medianPairedAfterOverBefore": null
+      }
+    }
+  },
+  "windows": {
+    "boardJava": {
+      "coldNs": {
+        "median": {
+          "assertion_paths": 22537000.0,
+          "local_assertions": 23467900.0
+        },
+        "medianPairedAfterOverBefore": 1.0389540157005404
+      },
+      "comparable": true,
+      "locateMedianNs": 56618200.0,
+      "pairs": 24,
+      "reasons": {
+        "assertion_paths": {
+          "solved": 37
+        },
+        "local_assertions": {
+          "solved": 37
+        }
+      },
+      "repeatNs": {
+        "median": {
+          "assertion_paths": 2066700.0,
+          "local_assertions": 2106900.0
+        },
+        "medianPairedAfterOverBefore": 1.0066773803276252
+      }
+    },
+    "boardPython": {
+      "coldNs": {
+        "median": {
+          "assertion_paths": 19546600.0,
+          "local_assertions": 21475050.0
+        },
+        "medianPairedAfterOverBefore": 1.1303794866917296
+      },
+      "comparable": true,
+      "locateMedianNs": 54689800.0,
+      "pairs": 24,
+      "reasons": {
+        "assertion_paths": {
+          "solved": 37
+        },
+        "local_assertions": {
+          "solved": 37
+        }
+      },
+      "repeatNs": {
+        "median": {
+          "assertion_paths": 2042750.0,
+          "local_assertions": 2079750.0
+        },
+        "medianPairedAfterOverBefore": 1.0691658569629885
+      }
+    },
+    "lessonJava": {
+      "coldNs": {
+        "median": {
+          "assertion_paths": 13278550.0,
+          "local_assertions": 28369000.0
+        },
+        "medianPairedAfterOverBefore": null
+      },
+      "comparable": false,
+      "locateMedianNs": 73590750.0,
+      "pairs": 24,
+      "reasons": {
+        "assertion_paths": {
+          "indeterminate": 98
+        },
+        "local_assertions": {
+          "solved": 12,
+          "unsupported": 86
+        }
+      },
+      "repeatNs": {
+        "median": {
+          "assertion_paths": 2461100.0,
+          "local_assertions": 2750650.0
+        },
+        "medianPairedAfterOverBefore": null
+      }
+    }
+  }
+}

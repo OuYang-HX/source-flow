@@ -1,0 +1,228 @@
+{
+  "engineTree": "53f4d39a6d2896cbd2912c034e23991819641ced",
+  "experiments": {
+    "evaluation/quality/assertion_cost.py": "b1e5f0d3a68e4eb670fa34c34976928980401a747de4215a78ed81a265f56fd0",
+    "evaluation/quality/assertion_plan.md": "5760074dba7fbc226b8d808d65900b2bf1eaf20ad4f7708c157746d601cbc9f1",
+    "evaluation/quality/assertion_study.py": "76eaa3a3858a4da5a23341a1967d33514bf7e7339dfb4db8571106706647c397",
+    "evaluation/quality/assertions/java.yml": "bba687979e92638ac52d9a76cd49c5e276761684900d5884a7c428de977a35ba",
+    "evaluation/quality/assertions/python.yml": "ae4b053a5abd4f64e5db83d6fa6fe1e7d1dfbdf74deed8d92b889efd02dc86a6",
+    "evaluation/quality/condition_cases.md": "504d650c0e195a46d70ca150ea956b9c12a1a09615d145f9576c0be7547e339e",
+    "evaluation/quality/condition_cases.py": "bc380d419b4a599a40c94d4f86debe651d58830d20fac6d41430018765ee72a4",
+    "evaluation/quality/lesson_groups.md": "697f0272f140a92ffabf3d623d12a5b244b6a4c62ae8bd6418d9a831a16a954f",
+    "evaluation/quality/lesson_groups.py": "828ee932dfa73ee7ff0f88ce5f9c0d8ad87fcb44fc932f595b1bf83a81bd989c",
+    "evaluation/quality/lesson_probe.py": "9046e5513067315ad128f4d801443e5002f69ce93c0464f8888fa42ffbba4b28",
+    "evaluation/quality/results/assertions/census.json": "cffd7a059c56b24b4079d594156ca40ca996f28ad797f22b99012e12d44a809f",
+    "evaluation/quality/results/assertions/coverage.json": "b47e1e96d66944ae45c36ebaed7a00e7fbbe92ff8d557d20d273c9b76a43f20f",
+    "evaluation/quality/results/assertions/demo-java.json": "4a952da1d5cd40da91464804356532d664ebcab107446060b1c9d5e1b85f4372",
+    "evaluation/quality/results/assertions/demo-python.json": "7f8f6f1179e2aa4483717273c852f6068907bb66b4c8b83f986346cb9ee10db3",
+    "evaluation/quality/results/assertions/facts.csv": "5db0de91addaac5a6cb3289d11fd96797b03dfc5872f9c799efec6895783f528",
+    "evaluation/quality/results/assertions/independent-java.json": "f44fdadd4cb0bd0be2a86de0d405ede9efb117b622828bba98dbe5dd32aed690",
+    "evaluation/quality/results/assertions/independent-python.json": "1d107ee02b0d1e0696e540813edc14162bff10efc5e467c4e4c9bdf95a2d29b5",
+    "evaluation/quality/results/assertions/linux-a.json": "d48750b6c6be980faf55baadabe3c07c594d4c6883ff0ac4746142f4517fa6e6",
+    "evaluation/quality/results/assertions/linux-b.json": "cf19b64adca7f0a3859efabda563c5e2248ce85af3517b58986ef21fd386f764",
+    "evaluation/quality/results/assertions/observations.json": "b6faaeeedbe1064fb31429a11d6dcc6dd8f062b2a90581274d9da5cfa41ec41a",
+    "evaluation/quality/results/assertions/overview.csv": "930b25b270b3101e495b5bf2900313a351f27c50e3998af2c3dcd74dc67281d1",
+    "evaluation/quality/results/assertions/pr41-a.json": "51d1ee1df3f58cdc9e83d64af4150c6b1bf75bfb9dd797662afb5a6326ef0117",
+    "evaluation/quality/results/assertions/pr41-b.json": "64a2ec99c3dabcfeefaad89c4dfa5168e10ba22673b8d49e52df25e311564075",
+    "evaluation/quality/results/assertions/pr41-c.json": "5f2f3b0d1ee5c304b6c077c98145bd2941366bfb528189e1304fa714c4b31463",
+    "evaluation/quality/results/assertions/pr41-d.json": "33441aba51ef41d44c84c74ff99a7b3cc3be7782896d05b9fbe7e0081dcc1fc3",
+    "evaluation/quality/results/assertions/pr41-e.json": "334c44247678a3d000136f7c7c7c9c8a6ac0c68cf0cd19d002a3edf53d989193",
+    "evaluation/quality/results/assertions/pr41-f.json": "a9675066a9e63086f774a41d8c8daf97c0b86af403b4280e6d0ede11fa9559e4",
+    "evaluation/quality/results/assertions/pr41-g.json": "3006a2d0b96521cfef353fac39f2816f1632b1010a60256708273eb6f2a18164",
+    "evaluation/quality/results/assertions/pr41-h.json": "ab19be7a5a9d457e77f98b39e2c59cfffb0f1fc3b90514e43109be74fc463daa",
+    "evaluation/quality/results/assertions/prior.json": "e5c6b6585a304fbb49468770dc0c7a0b5d31614581ddefd138741cd9da4593cc",
+    "evaluation/quality/results/assertions/prior41.json": "045fa514c187a2127a7782a494534dbe437d395e41b4bb54d8276931d98fabfa",
+    "evaluation/quality/results/assertions/public-assertion_paths.json": "809456707f299379a83f9f782d8b5d385ece11c67dba52ddc207bfb5890c74ee",
+    "evaluation/quality/results/assertions/public-local_assertions.json": "ba6d6c35669ec32978a239b052ebc0c072852da41e06f150ad3f7fa7362ba918",
+    "evaluation/quality/results/assertions/public.json": "59b10dbdc65d6b3fff62b27fd258f18829f0325aef8ef417281af016cbc35db6",
+    "evaluation/quality/results/assertions/summary.json": "866d0fc3e352562a1cebf35a47c0e218061bc95c6f9ab3ade69cc05a16a24bd3",
+    "evaluation/quality/results/assertions/timings.json": "464086dfaa0cf256cc65fdb38b883f9870a96bccc442ff0d620c0f6a2b6386ce",
+    "evaluation/quality/results/assertions/windows.json": "061025363362a6c7ea3bdab1d3971941087bf811061ec3bab59c447c5ec2083e",
+    "evaluation/quality/results/condition_cases/registration.json": "ec768b5bc71319dac667028fe723cf94cf6164d4fad3969d2a919c8361f02efc",
+    "evaluation/quality/results/lesson_groups/registration.json": "856a71ddb1aceb4519197d2ba8bede616306376237f16f935c03759b1f019d00",
+    "tests/test_assertion_cost.py": "fd4454069a649e6134945b8a818d8350d929545ae868c6069cbe2c29e888d1d0",
+    "tests/test_condition_cases.py": "5b88d9ef583b53feb73ad9b33a8780eaaa8b6fb18e2e8bfacd9303134dab7f61",
+    "tests/test_lesson_groups.py": "98f243318f9043efad17ffdd0ac2222789049e7fdd89c5f35a5f56fd1b0c0daf",
+    "tests/test_local_assertions.py": "e71969322bad321203cf2c3a6734dfb8b04c5d3d0aac3eaef0b7a0db7a2be84e",
+    "tests/test_local_assertions_edges.py": "2ae631f4814f56342e1081838067d79fd8e987502a7e1af4cfa3407d3a317b3b"
+  },
+  "matchingHashes": {
+    "first-assertstudy41": "55b9305b982d8b0b357cf2c24d24c235e8972cdbcfe4014eee96fe86c06bfeed",
+    "hash33-assertengine": "16931c4eb3bac1d3e16ae8243097bf2dfe118550965af483048029ef766fdd29",
+    "hash37-assertengine": "332df1a2ce7a2cf00463fbd8bc16bdc25aad22c1a88e6e56def9ece20f2dc608",
+    "hash39-assertengine": "bdbe5cffb2a295ff9021a32312b73a97cccf8b3495d926d6dc8ec2b8455b6a38",
+    "hash40-assertengine": "d8543d1bfc0675ba58c283ab94887c517a5981701c5cf77e17d986a2b70799c6",
+    "hash41-assertstudy41": "2888a1f2328166afecf64790b756402f999f3ff7f405af47c351304ab332b71f",
+    "prior41-assertengine": "045fa514c187a2127a7782a494534dbe437d395e41b4bb54d8276931d98fabfa",
+    "sql-transfer-assertengine": "818622cb08ee6b3d926d74212ef56a0d2ab27d42ab12246ffeb7874362297446",
+    "updates-assertengine": "cb05636238c1d8e68839a03ed607dd18d9d9596c8c815091f722714717fb016b"
+  },
+  "pr": {
+    "pr": {
+      "first": {
+        "base": {
+          "medianMs": 20.7,
+          "p95Ms": 26.339,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 20.723,
+          "p95Ms": 25.6,
+          "samples": 192
+        }
+      }
+    },
+    "reachability": {
+      "first": {
+        "base": {
+          "medianMs": 125.551,
+          "p95Ms": 141.971,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 125.526,
+          "p95Ms": 143.362,
+          "samples": 192
+        }
+      },
+      "repeat": {
+        "base": {
+          "medianMs": 2.579,
+          "p95Ms": 3.42,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 2.612,
+          "p95Ms": 3.845,
+          "samples": 192
+        }
+      }
+    },
+    "state,constraints": {
+      "first": {
+        "base": {
+          "medianMs": 139.382,
+          "p95Ms": 161.731,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 139.275,
+          "p95Ms": 158.514,
+          "samples": 192
+        }
+      },
+      "repeat": {
+        "base": {
+          "medianMs": 6.468,
+          "p95Ms": 9.814,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 6.533,
+          "p95Ms": 9.397,
+          "samples": 192
+        }
+      }
+    }
+  },
+  "protected": {
+    "39": {
+      "census.json": "ff0be4b908ab083ea54a5700e59af27db917219f50ed73009481b4b2b2e04b1a",
+      "coverage.json": "3b4969164baacf9d8c20b9af5309ec1d835293e9500ee614cb85fdf93a4f3154",
+      "facts.csv": "445d88aecf836dea1665e8a8e1c4b605e82dd519aea4257429275497c9a18efe",
+      "observations.json": "f67d6c06d21339d5eed7d715ba00c083f4f9d72d82f5d7028dc015c3373513c6",
+      "overview.csv": "c4a4cfc8de890fd32776c9ee5800410b795c8ca1249c5d1f87c79f94004a94b6",
+      "summary.json": "0768f6017d86ed711350cd989b13d3b2244799b1cff06f3f4a6c3c7b9fc45e7f"
+    },
+    "40": {
+      "observations.json": "57cde4d3ce7c0a7c32a69547ae455d84fca869d834d5b36202fd00c00fb59e23",
+      "summary.json": "5657a8389dd1da240d9287521cdbec990e4f703dc15b7c7f77f7f31e10226b16"
+    }
+  },
+  "stage": {
+    "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+    "astGrep": "ast-grep 0.51.4",
+    "currentEngineSha256": "55ffcc53cbc5cc112b12929a21665465f2ceb022ca90d7a170e3d99e1af348d8",
+    "example": "pass",
+    "julietCCSha256": "ada9d7e1c323d283446df3f55bdee0d00bda1fed786785fe98764d58688f38eb",
+    "manifests": {
+      "evaluation/manifest.json": {
+        "constant": 23,
+        "exact": 37,
+        "exact_rate": 1.0,
+        "finite": 5,
+        "kind_matches": 37,
+        "missing": 0,
+        "total": 37,
+        "unexpected": 0,
+        "unknown": 9,
+        "unknown_rate": 0.24324324324324326,
+        "wrong_constant": 0
+      },
+      "evaluation/paired/manifest.json": {
+        "constant": 0,
+        "exact": 25,
+        "exact_rate": 1.0,
+        "finite": 25,
+        "kind_matches": 25,
+        "missing": 0,
+        "total": 25,
+        "unexpected": 0,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "wrong_constant": 0
+      }
+    },
+    "platforms": [
+      {
+        "arch": "x86_64",
+        "git": "git version 2.54.0",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.18"
+      },
+      {
+        "arch": "x86_64",
+        "git": "git version 2.47.3",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      },
+      {
+        "arch": "AMD64",
+        "git": "git version 2.56.1.windows.2",
+        "os": "Windows",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      }
+    ],
+    "skipped": 0,
+    "sortedSourceSha256": "aecebe576fd14561a0f77c8ccd98bb7071a9ae61d0cd94c68305e075d2d60a77",
+    "success": true,
+    "taxonomySha256": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+    "testsRun": 2905,
+    "trace": {
+      "captures": 590494,
+      "engineSha256": "e7ffb1e1fc939ba5c91661d858df21f3d8acfe4255449dbf439983c558a18756",
+      "files": 46177,
+      "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+      "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21"
+    },
+    "trackedFiles": 2604,
+    "tree": "61846bd33ed96960343391ee0f5fadfd336f3e06",
+    "verificationTests": [
+      "unittest discover -s tests"
+    ]
+  },
+  "studyTree": "13166c5aa99cbb7aa2d58a7bfac026b0de024521",
+  "trialTree": "5e6c8e706a7e19824179a44ca5a18327ae43cef2"
+}

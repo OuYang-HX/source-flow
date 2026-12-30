@@ -1,0 +1,1966 @@
+[
+  {
+    "id": "Canvas01_java",
+    "file": "Canvas01.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas01 {\n    static void draw() {\n        boolean shade = true;\n        shade = (!shade);\n        assert shade;\n    }\n}\n",
+    "start": 116,
+    "end": 129,
+    "group": "fails",
+    "arity": 0,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "fail",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas01_python",
+    "file": "Canvas01.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw():\n    shade = True\n    shade = (not shade)\n    assert shade\n",
+    "start": 66,
+    "end": 78,
+    "group": "fails",
+    "arity": 0,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "fail",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas02_java",
+    "file": "Canvas02.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas02 {\n    static void draw(boolean ink, boolean wash) {\n        if ((ink && wash)) {\n            return;\n        }\n        assert ((!ink) || (!wash));\n    }\n}\n",
+    "start": 144,
+    "end": 171,
+    "group": "safe",
+    "arity": 2,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      }
+    ]
+  },
+  {
+    "id": "Canvas02_python",
+    "file": "Canvas02.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool):\n    if (ink and wash):\n        return\n    assert ((not ink) or (not wash))\n",
+    "start": 84,
+    "end": 116,
+    "group": "safe",
+    "arity": 2,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      }
+    ]
+  },
+  {
+    "id": "Canvas03_java",
+    "file": "Canvas03.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas03 {\n    static void draw(boolean ink, boolean wash) {\n        assert ink;\n        assert (!ink);\n        assert wash;\n    }\n}\n",
+    "start": 128,
+    "end": 140,
+    "group": "unreachable",
+    "arity": 2,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 3,
+        "enabled": "prior",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas03_python",
+    "file": "Canvas03.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool):\n    assert ink\n    assert (not ink)\n    assert wash\n",
+    "start": 82,
+    "end": 93,
+    "group": "unreachable",
+    "arity": 2,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 3,
+        "enabled": "prior",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas04_java",
+    "file": "Canvas04.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas04 {\n    static void draw(boolean ink, boolean wash) {\n        assert (ink || wash);\n        assert (ink && wash);\n    }\n}\n",
+    "start": 115,
+    "end": 136,
+    "group": "fails",
+    "arity": 2,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 3,
+        "enabled": "pass",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas04_python",
+    "file": "Canvas04.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool):\n    assert (ink or wash)\n    assert (ink and wash)\n",
+    "start": 71,
+    "end": 92,
+    "group": "fails",
+    "arity": 2,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 3,
+        "enabled": "pass",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas05_java",
+    "file": "Canvas05.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas05 {\n    static void draw(boolean ink) {\n        if ((ink && (!ink))) {\n            assert ink;\n        }\n    }\n}\n",
+    "start": 106,
+    "end": 117,
+    "group": "unreachable",
+    "arity": 1,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 1,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      }
+    ]
+  },
+  {
+    "id": "Canvas05_python",
+    "file": "Canvas05.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool):\n    if (ink and (not ink)):\n        assert ink\n",
+    "start": 66,
+    "end": 76,
+    "group": "unreachable",
+    "arity": 1,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 1,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      }
+    ]
+  },
+  {
+    "id": "Canvas06_java",
+    "file": "Canvas06.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas06 {\n    static void draw(boolean ink, boolean wash) {\n        boolean shade = ink;\n        if (wash) {\n            shade = true;\n        }\n        assert (shade || (!wash));\n    }\n}\n",
+    "start": 170,
+    "end": 196,
+    "group": "safe",
+    "arity": 2,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 3,
+        "enabled": "pass",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas06_python",
+    "file": "Canvas06.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool):\n    shade = ink\n    if wash:\n        shade = True\n    assert (shade or (not wash))\n",
+    "start": 96,
+    "end": 124,
+    "group": "safe",
+    "arity": 2,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 3,
+        "enabled": "pass",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas07_java",
+    "file": "Canvas07.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas07 {\n    static void draw(boolean ink, boolean wash, boolean line) {\n        if (ink) {\n            if (wash) {\n                return;\n            }\n            assert line;\n        } else {\n            assert wash;\n        }\n    }\n}\n",
+    "start": 184,
+    "end": 196,
+    "group": "fails",
+    "arity": 3,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 1,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 4,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 5,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 6,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 7,
+        "enabled": "return",
+        "disabled": "return"
+      }
+    ]
+  },
+  {
+    "id": "Canvas07_python",
+    "file": "Canvas07.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool, line: bool):\n    if ink:\n        if wash:\n            return\n        assert line\n    else:\n        assert wash\n",
+    "start": 110,
+    "end": 121,
+    "group": "fails",
+    "arity": 3,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 1,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 4,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 5,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 6,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 7,
+        "enabled": "return",
+        "disabled": "return"
+      }
+    ]
+  },
+  {
+    "id": "Canvas08_java",
+    "file": "Canvas08.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas08 {\n    static void draw(boolean ink, boolean wash, boolean line) {\n        assert (ink || wash);\n        if (line) {\n            assert (!wash);\n            assert ink;\n        }\n    }\n}\n",
+    "start": 181,
+    "end": 192,
+    "group": "safe",
+    "arity": 3,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 1,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 2,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 3,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 4,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 5,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 6,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 7,
+        "enabled": "prior",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas08_python",
+    "file": "Canvas08.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool, line: bool):\n    assert (ink or wash)\n    if line:\n        assert (not wash)\n        assert ink\n",
+    "start": 126,
+    "end": 136,
+    "group": "safe",
+    "arity": 3,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 1,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 2,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 3,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 4,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 5,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 6,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 7,
+        "enabled": "prior",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas09_java",
+    "file": "Canvas09.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas09 {\n    static void draw(boolean ink, boolean wash, boolean line) {\n        boolean shade = (ink || wash);\n        if (shade) {\n            return;\n        }\n        if (line) {\n            if (wash) {\n                assert line;\n            }\n        }\n    }\n}\n",
+    "start": 241,
+    "end": 253,
+    "group": "unreachable",
+    "arity": 3,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 1,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 2,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 4,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 5,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 6,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 7,
+        "enabled": "return",
+        "disabled": "return"
+      }
+    ]
+  },
+  {
+    "id": "Canvas09_python",
+    "file": "Canvas09.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool, line: bool):\n    shade = (ink or wash)\n    if shade:\n        return\n    if line:\n        if wash:\n            assert line\n",
+    "start": 151,
+    "end": 162,
+    "group": "unreachable",
+    "arity": 3,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 1,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 2,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 4,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 5,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 6,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 7,
+        "enabled": "return",
+        "disabled": "return"
+      }
+    ]
+  },
+  {
+    "id": "Canvas10_java",
+    "file": "Canvas10.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas10 {\n    static void draw(boolean ink, boolean wash, boolean line, boolean dot) {\n        boolean shade = (ink && wash);\n        boolean tint = (line || dot);\n        if ((!tint)) {\n            return;\n        }\n        assert (shade || tint);\n    }\n}\n",
+    "start": 242,
+    "end": 265,
+    "group": "safe",
+    "arity": 4,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 1,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 2,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 4,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 5,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 6,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 7,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 8,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 9,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 10,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 11,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 12,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 13,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 14,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 15,
+        "enabled": "pass",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas10_python",
+    "file": "Canvas10.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool, line: bool, dot: bool):\n    shade = (ink and wash)\n    tint = (line or dot)\n    if (not tint):\n        return\n    assert (shade or tint)\n",
+    "start": 155,
+    "end": 177,
+    "group": "safe",
+    "arity": 4,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 1,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 2,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 4,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 5,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 6,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 7,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 8,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 9,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 10,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 11,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 12,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 13,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 14,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 15,
+        "enabled": "pass",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas11_java",
+    "file": "Canvas11.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas11 {\n    static void draw(boolean ink, boolean wash, boolean line, boolean dot) {\n        boolean shade = (ink && wash);\n        boolean tint = (line || dot);\n        if ((!tint)) {\n            return;\n        }\n        assert (shade && tint);\n    }\n}\n",
+    "start": 242,
+    "end": 265,
+    "group": "fails",
+    "arity": 4,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 1,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 2,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 4,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 5,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 6,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 7,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 8,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 9,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 10,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 11,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 12,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 13,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 14,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 15,
+        "enabled": "pass",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas11_python",
+    "file": "Canvas11.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool, line: bool, dot: bool):\n    shade = (ink and wash)\n    tint = (line or dot)\n    if (not tint):\n        return\n    assert (shade and tint)\n",
+    "start": 155,
+    "end": 178,
+    "group": "fails",
+    "arity": 4,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 1,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 2,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 4,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 5,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 6,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 7,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 8,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 9,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 10,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 11,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 12,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 13,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 14,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 15,
+        "enabled": "pass",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas12_java",
+    "file": "Canvas12.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas12 {\n    static void draw(boolean ink, boolean wash) {\n        boolean shade = ink;\n        if (wash) {\n            shade = (!ink);\n        }\n        assert wash;\n        if ((ink && shade)) {\n            assert false;\n        }\n    }\n}\n",
+    "start": 227,
+    "end": 240,
+    "group": "unreachable",
+    "arity": 2,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 1,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 3,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      }
+    ]
+  },
+  {
+    "id": "Canvas12_python",
+    "file": "Canvas12.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool):\n    shade = ink\n    if wash:\n        shade = (not ink)\n    assert wash\n    if (ink and shade):\n        assert False\n",
+    "start": 145,
+    "end": 157,
+    "group": "unreachable",
+    "arity": 2,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 1,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 3,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      }
+    ]
+  },
+  {
+    "id": "Canvas13_java",
+    "file": "Canvas13.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas13 {\n    static void draw(boolean ink, boolean wash) {\n        boolean shade = ink;\n        boolean tint = wash;\n        if (shade) {\n            tint = (!tint);\n        } else {\n            tint = true;\n        }\n        if (wash) {\n            return;\n        }\n        assert tint;\n    }\n}\n",
+    "start": 294,
+    "end": 306,
+    "group": "safe",
+    "arity": 2,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      }
+    ]
+  },
+  {
+    "id": "Canvas13_python",
+    "file": "Canvas13.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool):\n    shade = ink\n    tint = wash\n    if shade:\n        tint = (not tint)\n    else:\n        tint = True\n    if wash:\n        return\n    assert tint\n",
+    "start": 176,
+    "end": 187,
+    "group": "safe",
+    "arity": 2,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      }
+    ]
+  },
+  {
+    "id": "Canvas14_java",
+    "file": "Canvas14.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas14 {\n    static void draw(boolean ink, boolean wash, boolean line) {\n        if (ink) {\n            assert line;\n        } else {\n            if (wash) {\n                return;\n            }\n        }\n        if ((!line)) {\n            assert ink;\n        }\n    }\n}\n",
+    "start": 259,
+    "end": 270,
+    "group": "fails",
+    "arity": 3,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 3,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 4,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 5,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 6,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 7,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      }
+    ]
+  },
+  {
+    "id": "Canvas14_python",
+    "file": "Canvas14.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool, line: bool):\n    if ink:\n        assert line\n    else:\n        if wash:\n            return\n    if (not line):\n        assert ink\n",
+    "start": 159,
+    "end": 169,
+    "group": "fails",
+    "arity": 3,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 3,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 4,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 5,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 6,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 7,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      }
+    ]
+  },
+  {
+    "id": "Canvas15_java",
+    "file": "Canvas15.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas15 {\n    static void draw(boolean ink, boolean wash, boolean line, boolean dot) {\n        assert (ink || wash);\n        if (line) {\n            return;\n        }\n        if (dot) {\n            assert (!ink);\n            if ((!wash)) {\n                assert line;\n            }\n        }\n    }\n}\n",
+    "start": 273,
+    "end": 285,
+    "group": "unreachable",
+    "arity": 4,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 1,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 2,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 3,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 4,
+        "enabled": "prior",
+        "disabled": "return"
+      },
+      {
+        "bits": 5,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 6,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 7,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 8,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 9,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 10,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 11,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 12,
+        "enabled": "prior",
+        "disabled": "return"
+      },
+      {
+        "bits": 13,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 14,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 15,
+        "enabled": "return",
+        "disabled": "return"
+      }
+    ]
+  },
+  {
+    "id": "Canvas15_python",
+    "file": "Canvas15.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool, line: bool, dot: bool):\n    assert (ink or wash)\n    if line:\n        return\n    if dot:\n        assert (not ink)\n        if (not wash):\n            assert line\n",
+    "start": 190,
+    "end": 201,
+    "group": "unreachable",
+    "arity": 4,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 1,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 2,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 3,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 4,
+        "enabled": "prior",
+        "disabled": "return"
+      },
+      {
+        "bits": 5,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 6,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 7,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 8,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 9,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 10,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 11,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 12,
+        "enabled": "prior",
+        "disabled": "return"
+      },
+      {
+        "bits": 13,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 14,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 15,
+        "enabled": "return",
+        "disabled": "return"
+      }
+    ]
+  },
+  {
+    "id": "Canvas16_java",
+    "file": "Canvas16.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas16 {\n    static void draw(boolean ink) {\n        if (ink) {\n            assert false;\n        } else {\n            assert (!ink);\n        }\n    }\n}\n",
+    "start": 137,
+    "end": 151,
+    "group": "safe",
+    "arity": 1,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "prior",
+        "disabled": "bypass"
+      }
+    ]
+  },
+  {
+    "id": "Canvas16_python",
+    "file": "Canvas16.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool):\n    if ink:\n        assert False\n    else:\n        assert (not ink)\n",
+    "start": 81,
+    "end": 97,
+    "group": "safe",
+    "arity": 1,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "prior",
+        "disabled": "bypass"
+      }
+    ]
+  },
+  {
+    "id": "Canvas17_java",
+    "file": "Canvas17.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas17 {\n    static void draw(boolean ink, boolean wash) {\n        boolean shade = ink;\n        if (wash) {\n            shade = (!shade);\n        }\n        assert (shade || (!ink));\n        assert false;\n    }\n}\n",
+    "start": 174,
+    "end": 199,
+    "group": "fails",
+    "arity": 2,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 3,
+        "enabled": "fail",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas17_python",
+    "file": "Canvas17.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool):\n    shade = ink\n    if wash:\n        shade = (not shade)\n    assert (shade or (not ink))\n    assert False\n",
+    "start": 103,
+    "end": 130,
+    "group": "fails",
+    "arity": 2,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 3,
+        "enabled": "fail",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas18_java",
+    "file": "Canvas18.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas18 {\n    static void draw() {\n        assert false;\n        assert true;\n    }\n}\n",
+    "start": 82,
+    "end": 94,
+    "group": "unreachable",
+    "arity": 0,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas18_python",
+    "file": "Canvas18.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw():\n    assert False\n    assert True\n",
+    "start": 42,
+    "end": 53,
+    "group": "unreachable",
+    "arity": 0,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas19_java",
+    "file": "Canvas19.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas19 {\n    static void draw(boolean ink, boolean wash, boolean line) {\n        if ((!ink)) {\n            return;\n        }\n        if (wash) {\n            return;\n        }\n        if (((!ink) || wash)) {\n            assert line;\n        }\n    }\n}\n",
+    "start": 237,
+    "end": 249,
+    "group": "unreachable",
+    "arity": 3,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 1,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 2,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 4,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 5,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 6,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 7,
+        "enabled": "return",
+        "disabled": "return"
+      }
+    ]
+  },
+  {
+    "id": "Canvas19_python",
+    "file": "Canvas19.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool, line: bool):\n    if (not ink):\n        return\n    if wash:\n        return\n    if ((not ink) or wash):\n        assert line\n",
+    "start": 151,
+    "end": 162,
+    "group": "unreachable",
+    "arity": 3,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 1,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 2,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 4,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 5,
+        "enabled": "bypass",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 6,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 7,
+        "enabled": "return",
+        "disabled": "return"
+      }
+    ]
+  },
+  {
+    "id": "Canvas20_java",
+    "file": "Canvas20.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas20 {\n    static void draw(boolean ink, boolean wash, boolean line, boolean dot) {\n        assert ink;\n        if (wash) {\n            return;\n        }\n        if (line) {\n            assert false;\n        }\n        if ((!line)) {\n            assert dot;\n        }\n    }\n}\n",
+    "start": 265,
+    "end": 276,
+    "group": "fails",
+    "arity": 4,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "prior",
+        "disabled": "return"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 4,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 5,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 6,
+        "enabled": "prior",
+        "disabled": "return"
+      },
+      {
+        "bits": 7,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 8,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 9,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 10,
+        "enabled": "prior",
+        "disabled": "return"
+      },
+      {
+        "bits": 11,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 12,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 13,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 14,
+        "enabled": "prior",
+        "disabled": "return"
+      },
+      {
+        "bits": 15,
+        "enabled": "return",
+        "disabled": "return"
+      }
+    ]
+  },
+  {
+    "id": "Canvas20_python",
+    "file": "Canvas20.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool, line: bool, dot: bool):\n    assert ink\n    if wash:\n        return\n    if line:\n        assert False\n    if (not line):\n        assert dot\n",
+    "start": 169,
+    "end": 179,
+    "group": "fails",
+    "arity": 4,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "fail",
+        "disabled": "skip"
+      },
+      {
+        "bits": 2,
+        "enabled": "prior",
+        "disabled": "return"
+      },
+      {
+        "bits": 3,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 4,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 5,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 6,
+        "enabled": "prior",
+        "disabled": "return"
+      },
+      {
+        "bits": 7,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 8,
+        "enabled": "prior",
+        "disabled": "skip"
+      },
+      {
+        "bits": 9,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 10,
+        "enabled": "prior",
+        "disabled": "return"
+      },
+      {
+        "bits": 11,
+        "enabled": "return",
+        "disabled": "return"
+      },
+      {
+        "bits": 12,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 13,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 14,
+        "enabled": "prior",
+        "disabled": "return"
+      },
+      {
+        "bits": 15,
+        "enabled": "return",
+        "disabled": "return"
+      }
+    ]
+  },
+  {
+    "id": "Canvas21_java",
+    "file": "Canvas21.java",
+    "language": "java",
+    "source": "// 绘画\nclass Canvas21 {\n    static void draw(boolean ink, boolean wash, boolean line) {\n        boolean shade = (!line);\n        if (ink) {\n            shade = wash;\n        }\n        if (shade) {\n            assert (wash || (!ink));\n        }\n        assert false;\n    }\n}\n",
+    "start": 212,
+    "end": 236,
+    "group": "safe",
+    "arity": 3,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 2,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 3,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 4,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 5,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 6,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 7,
+        "enabled": "pass",
+        "disabled": "skip"
+      }
+    ]
+  },
+  {
+    "id": "Canvas21_python",
+    "file": "Canvas21.py",
+    "language": "python",
+    "source": "# 绘画\ndef draw(ink: bool, wash: bool, line: bool):\n    shade = (not line)\n    if ink:\n        shade = wash\n    if shade:\n        assert (wash or (not ink))\n    assert False\n",
+    "start": 132,
+    "end": 158,
+    "group": "safe",
+    "arity": 3,
+    "outcomes": [
+      {
+        "bits": 0,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 1,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 2,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 3,
+        "enabled": "pass",
+        "disabled": "skip"
+      },
+      {
+        "bits": 4,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 5,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 6,
+        "enabled": "prior",
+        "disabled": "bypass"
+      },
+      {
+        "bits": 7,
+        "enabled": "pass",
+        "disabled": "skip"
+      }
+    ]
+  }
+]

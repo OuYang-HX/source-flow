@@ -67,7 +67,7 @@ def project(packet):
     return cells,dict(cells=len(cells),grades=report["grades"],transport=report["transport"]["totals"])
 
 
-def assemble(previous,out,reference,additions,classroom):
+def assemble(previous,out,reference,additions,classroom,*,public_scores=()):
     """Extend only an intact previous matrix. Never silently replace an existing cell."""
     current,_ = equivalent._read(out)
     earlier,_ = equivalent._read(previous)
@@ -76,8 +76,13 @@ def assemble(previous,out,reference,additions,classroom):
     prior = list(catalog._published(previous).values())
     rows = sorted(prior+additions,key=lambda r:(r["cwe"],r["language"]))
     _check(len({(r["cwe"],r["language"]) for r in rows})==len(rows),"duplicate evidence cell")
-    info = dict(previous=evidence.coverage(prior),coverage=evidence.coverage(rows),
+    old = catalog._scores(previous)
+    _check(old == catalog._scores(reference),"different prior scores")
+    scores = list(old.values())+list(public_scores)
+    info = dict(previous=evidence.coverage(prior,list(old.values())),coverage=evidence.coverage(rows,scores),
                 additionalCells=len(additions),classroom=classroom)
+    if scores:
+        info["publicScores"] = scores
     advanced_evidence.save(rows,out/"facts.csv")
     _write(out,"coverage",info)
     table,_ = catalog.assemble(out)

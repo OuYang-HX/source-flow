@@ -1,0 +1,1051 @@
+{
+  "anchors": {
+    "Demo01_python": {
+      "assertions": [
+        [
+          34,
+          44
+        ]
+      ],
+      "declarations": [
+        [
+          9,
+          44
+        ]
+      ],
+      "file": "Unit0.py",
+      "sha256": "5226f8f33e9d441cbdb6bf416d2d855147c95d0999b7168d5af9b0024df2a143"
+    },
+    "Demo02_python": {
+      "assertions": [
+        [
+          25,
+          36
+        ]
+      ],
+      "declarations": [
+        [
+          9,
+          36
+        ]
+      ],
+      "file": "Unit1.py",
+      "sha256": "d57da612b7e23d22a532e0b900b4d0b371c4e7b5bc8aafe6fea03d299e307ad4"
+    },
+    "Demo03_python": {
+      "assertions": [
+        [
+          77,
+          89
+        ]
+      ],
+      "declarations": [
+        [
+          9,
+          89
+        ]
+      ],
+      "file": "Unit2.py",
+      "sha256": "df29698d4df3f216dc8f64719177be1ba78924853c026ecf7dd6eb11980f0acd"
+    }
+  },
+  "assertion_paths": {
+    "Demo01_python": [
+      {
+        "answer": {
+          "byteOffset": {
+            "end": 44,
+            "start": 34
+          },
+          "facts": {
+            "assertion_paths": {
+              "assumptions": [
+                "Python 3.13 with built-in __debug__ and AssertionError",
+                "all actual arguments are built-in bool values",
+                "disabled mode omits assertions as with -O",
+                "ordinary evaluation and AssertionError construction",
+                "stop means leaving this function at failure"
+              ],
+              "byteOffset": {
+                "end": 44,
+                "start": 34
+              },
+              "complete": true,
+              "disabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 0,
+                  "skipped": 2,
+                  "stopped": 0
+                },
+                "reached": 2,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [],
+                  "skipped": [
+                    0,
+                    1
+                  ],
+                  "stopped": []
+                },
+                "verdict": "skipped",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "skipped",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 44,
+                          "start": 34
+                        },
+                        "file": "Unit0.py",
+                        "kind": "assert",
+                        "line": 3,
+                        "value": null
+                      }
+                    ]
+                  }
+                ]
+              },
+              "domain": "all-boolean-inputs",
+              "enabled": {
+                "checked": 2,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 1,
+                  "returned": 0,
+                  "skipped": 0,
+                  "stopped": 1
+                },
+                "reached": 2,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [
+                    1
+                  ],
+                  "returned": [],
+                  "skipped": [],
+                  "stopped": [
+                    0
+                  ]
+                },
+                "verdict": "mixed",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      true
+                    ],
+                    "outcome": "passed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 44,
+                          "start": 34
+                        },
+                        "file": "Unit0.py",
+                        "kind": "assert",
+                        "line": 3,
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "stopped",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 44,
+                          "start": 34
+                        },
+                        "file": "Unit0.py",
+                        "kind": "assert",
+                        "line": 3,
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "inputs": 2,
+              "kind": "assertion-paths",
+              "line": 3,
+              "parameters": [
+                {
+                  "byteOffset": {
+                    "end": 21,
+                    "start": 18
+                  },
+                  "file": "Unit0.py",
+                  "line": 2
+                }
+              ],
+              "reasons": [],
+              "universe": 2
+            }
+          },
+          "file": "Unit0.py",
+          "language": "python",
+          "line": 3,
+          "scope": [
+            "draw"
+          ]
+        },
+        "diagnostics": [],
+        "reason": "solved"
+      }
+    ],
+    "Demo02_python": [
+      {
+        "answer": {
+          "byteOffset": {
+            "end": 36,
+            "start": 25
+          },
+          "facts": {
+            "assertion_paths": {
+              "assumptions": [
+                "Python 3.13 with built-in __debug__ and AssertionError",
+                "all actual arguments are built-in bool values",
+                "disabled mode omits assertions as with -O",
+                "ordinary evaluation and AssertionError construction",
+                "stop means leaving this function at failure"
+              ],
+              "byteOffset": {
+                "end": 36,
+                "start": 25
+              },
+              "complete": true,
+              "disabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 0,
+                  "skipped": 1,
+                  "stopped": 0
+                },
+                "reached": 1,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [],
+                  "skipped": [
+                    0
+                  ],
+                  "stopped": []
+                },
+                "verdict": "skipped",
+                "witnesses": [
+                  {
+                    "arguments": [],
+                    "outcome": "skipped",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 36,
+                          "start": 25
+                        },
+                        "file": "Unit1.py",
+                        "kind": "assert",
+                        "line": 3,
+                        "value": null
+                      }
+                    ]
+                  }
+                ]
+              },
+              "domain": "all-boolean-inputs",
+              "enabled": {
+                "checked": 1,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 1,
+                  "returned": 0,
+                  "skipped": 0,
+                  "stopped": 0
+                },
+                "reached": 1,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [
+                    0
+                  ],
+                  "returned": [],
+                  "skipped": [],
+                  "stopped": []
+                },
+                "verdict": "always-pass",
+                "witnesses": [
+                  {
+                    "arguments": [],
+                    "outcome": "passed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 36,
+                          "start": 25
+                        },
+                        "file": "Unit1.py",
+                        "kind": "assert",
+                        "line": 3,
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "inputs": 1,
+              "kind": "assertion-paths",
+              "line": 3,
+              "parameters": [],
+              "reasons": [],
+              "universe": 1
+            }
+          },
+          "file": "Unit1.py",
+          "language": "python",
+          "line": 3,
+          "scope": [
+            "draw"
+          ]
+        },
+        "diagnostics": [],
+        "reason": "solved"
+      }
+    ],
+    "Demo03_python": [
+      {
+        "answer": {
+          "byteOffset": {
+            "end": 89,
+            "start": 77
+          },
+          "facts": {
+            "assertion_paths": {
+              "assumptions": [
+                "Python 3.13 with built-in __debug__ and AssertionError",
+                "all actual arguments are built-in bool values",
+                "disabled mode omits assertions as with -O",
+                "ordinary evaluation and AssertionError construction",
+                "stop means leaving this function at failure"
+              ],
+              "byteOffset": {
+                "end": 89,
+                "start": 77
+              },
+              "complete": true,
+              "disabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 1,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 1,
+                  "skipped": 0,
+                  "stopped": 0
+                },
+                "reached": 0,
+                "rows": {
+                  "bypassed": [
+                    0
+                  ],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [
+                    1
+                  ],
+                  "skipped": [],
+                  "stopped": []
+                },
+                "verdict": "unreachable",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      true
+                    ],
+                    "outcome": "returned",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 40,
+                          "start": 37
+                        },
+                        "file": "Unit2.py",
+                        "kind": "condition",
+                        "line": 3,
+                        "value": true
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 56,
+                          "start": 50
+                        },
+                        "file": "Unit2.py",
+                        "kind": "return",
+                        "line": 4,
+                        "value": null
+                      }
+                    ]
+                  },
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "bypassed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 40,
+                          "start": 37
+                        },
+                        "file": "Unit2.py",
+                        "kind": "condition",
+                        "line": 3,
+                        "value": false
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 67,
+                          "start": 64
+                        },
+                        "file": "Unit2.py",
+                        "kind": "condition",
+                        "line": 5,
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "domain": "all-boolean-inputs",
+              "enabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 1,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 1,
+                  "skipped": 0,
+                  "stopped": 0
+                },
+                "reached": 0,
+                "rows": {
+                  "bypassed": [
+                    0
+                  ],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [
+                    1
+                  ],
+                  "skipped": [],
+                  "stopped": []
+                },
+                "verdict": "unreachable",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      true
+                    ],
+                    "outcome": "returned",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 40,
+                          "start": 37
+                        },
+                        "file": "Unit2.py",
+                        "kind": "condition",
+                        "line": 3,
+                        "value": true
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 56,
+                          "start": 50
+                        },
+                        "file": "Unit2.py",
+                        "kind": "return",
+                        "line": 4,
+                        "value": null
+                      }
+                    ]
+                  },
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "bypassed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 40,
+                          "start": 37
+                        },
+                        "file": "Unit2.py",
+                        "kind": "condition",
+                        "line": 3,
+                        "value": false
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 67,
+                          "start": 64
+                        },
+                        "file": "Unit2.py",
+                        "kind": "condition",
+                        "line": 5,
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "inputs": 2,
+              "kind": "assertion-paths",
+              "line": 6,
+              "parameters": [
+                {
+                  "byteOffset": {
+                    "end": 21,
+                    "start": 18
+                  },
+                  "file": "Unit2.py",
+                  "line": 2
+                }
+              ],
+              "reasons": [],
+              "universe": 2
+            }
+          },
+          "file": "Unit2.py",
+          "language": "python",
+          "line": 6,
+          "scope": [
+            "draw"
+          ]
+        },
+        "diagnostics": [],
+        "reason": "solved"
+      }
+    ]
+  },
+  "local_assertions": {
+    "Demo01_python": [
+      {
+        "answer": {
+          "byteOffset": {
+            "end": 44,
+            "start": 34
+          },
+          "facts": {
+            "local_assertions": {
+              "assumptions": [
+                "Python 3.13 with built-in __debug__ and AssertionError",
+                "all actual arguments are built-in bool values",
+                "disabled mode omits assertions as with -O",
+                "ordinary evaluation and AssertionError construction",
+                "stop means leaving this function at failure"
+              ],
+              "byteOffset": {
+                "end": 44,
+                "start": 34
+              },
+              "complete": true,
+              "disabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 0,
+                  "skipped": 2,
+                  "stopped": 0
+                },
+                "reached": 2,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [],
+                  "skipped": [
+                    0,
+                    1
+                  ],
+                  "stopped": []
+                },
+                "verdict": "skipped",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "skipped",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 44,
+                          "start": 34
+                        },
+                        "file": "Unit0.py",
+                        "kind": "assert",
+                        "line": 3,
+                        "value": null
+                      }
+                    ]
+                  }
+                ]
+              },
+              "domain": "all-boolean-inputs",
+              "enabled": {
+                "checked": 2,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 1,
+                  "returned": 0,
+                  "skipped": 0,
+                  "stopped": 1
+                },
+                "reached": 2,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [
+                    1
+                  ],
+                  "returned": [],
+                  "skipped": [],
+                  "stopped": [
+                    0
+                  ]
+                },
+                "verdict": "mixed",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      true
+                    ],
+                    "outcome": "passed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 44,
+                          "start": 34
+                        },
+                        "file": "Unit0.py",
+                        "kind": "assert",
+                        "line": 3,
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "stopped",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 44,
+                          "start": 34
+                        },
+                        "file": "Unit0.py",
+                        "kind": "assert",
+                        "line": 3,
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "inputs": 2,
+              "kind": "local-assertions",
+              "line": 3,
+              "parameters": [
+                {
+                  "byteOffset": {
+                    "end": 21,
+                    "start": 18
+                  },
+                  "file": "Unit0.py",
+                  "line": 2
+                }
+              ],
+              "reasons": [],
+              "status": "solved",
+              "universe": 2
+            }
+          },
+          "file": "Unit0.py",
+          "language": "python",
+          "line": 3,
+          "scope": [
+            "draw"
+          ]
+        },
+        "diagnostics": [],
+        "reason": "solved"
+      }
+    ],
+    "Demo02_python": [
+      {
+        "answer": {
+          "byteOffset": {
+            "end": 36,
+            "start": 25
+          },
+          "facts": {
+            "local_assertions": {
+              "assumptions": [
+                "Python 3.13 with built-in __debug__ and AssertionError",
+                "all actual arguments are built-in bool values",
+                "disabled mode omits assertions as with -O",
+                "ordinary evaluation and AssertionError construction",
+                "stop means leaving this function at failure"
+              ],
+              "byteOffset": {
+                "end": 36,
+                "start": 25
+              },
+              "complete": true,
+              "disabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 0,
+                  "skipped": 1,
+                  "stopped": 0
+                },
+                "reached": 1,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [],
+                  "skipped": [
+                    0
+                  ],
+                  "stopped": []
+                },
+                "verdict": "skipped",
+                "witnesses": [
+                  {
+                    "arguments": [],
+                    "outcome": "skipped",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 36,
+                          "start": 25
+                        },
+                        "file": "Unit1.py",
+                        "kind": "assert",
+                        "line": 3,
+                        "value": null
+                      }
+                    ]
+                  }
+                ]
+              },
+              "domain": "all-boolean-inputs",
+              "enabled": {
+                "checked": 1,
+                "counts": {
+                  "bypassed": 0,
+                  "earlierStop": 0,
+                  "passed": 1,
+                  "returned": 0,
+                  "skipped": 0,
+                  "stopped": 0
+                },
+                "reached": 1,
+                "rows": {
+                  "bypassed": [],
+                  "earlierStop": [],
+                  "passed": [
+                    0
+                  ],
+                  "returned": [],
+                  "skipped": [],
+                  "stopped": []
+                },
+                "verdict": "always-pass",
+                "witnesses": [
+                  {
+                    "arguments": [],
+                    "outcome": "passed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 36,
+                          "start": 25
+                        },
+                        "file": "Unit1.py",
+                        "kind": "assert",
+                        "line": 3,
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "inputs": 1,
+              "kind": "local-assertions",
+              "line": 3,
+              "parameters": [],
+              "reasons": [],
+              "status": "solved",
+              "universe": 1
+            }
+          },
+          "file": "Unit1.py",
+          "language": "python",
+          "line": 3,
+          "scope": [
+            "draw"
+          ]
+        },
+        "diagnostics": [],
+        "reason": "solved"
+      }
+    ],
+    "Demo03_python": [
+      {
+        "answer": {
+          "byteOffset": {
+            "end": 89,
+            "start": 77
+          },
+          "facts": {
+            "local_assertions": {
+              "assumptions": [
+                "Python 3.13 with built-in __debug__ and AssertionError",
+                "all actual arguments are built-in bool values",
+                "disabled mode omits assertions as with -O",
+                "ordinary evaluation and AssertionError construction",
+                "stop means leaving this function at failure"
+              ],
+              "byteOffset": {
+                "end": 89,
+                "start": 77
+              },
+              "complete": true,
+              "disabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 1,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 1,
+                  "skipped": 0,
+                  "stopped": 0
+                },
+                "reached": 0,
+                "rows": {
+                  "bypassed": [
+                    0
+                  ],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [
+                    1
+                  ],
+                  "skipped": [],
+                  "stopped": []
+                },
+                "verdict": "unreachable",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      true
+                    ],
+                    "outcome": "returned",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 40,
+                          "start": 37
+                        },
+                        "file": "Unit2.py",
+                        "kind": "condition",
+                        "line": 3,
+                        "value": true
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 56,
+                          "start": 50
+                        },
+                        "file": "Unit2.py",
+                        "kind": "return",
+                        "line": 4,
+                        "value": null
+                      }
+                    ]
+                  },
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "bypassed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 40,
+                          "start": 37
+                        },
+                        "file": "Unit2.py",
+                        "kind": "condition",
+                        "line": 3,
+                        "value": false
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 67,
+                          "start": 64
+                        },
+                        "file": "Unit2.py",
+                        "kind": "condition",
+                        "line": 5,
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "domain": "all-boolean-inputs",
+              "enabled": {
+                "checked": 0,
+                "counts": {
+                  "bypassed": 1,
+                  "earlierStop": 0,
+                  "passed": 0,
+                  "returned": 1,
+                  "skipped": 0,
+                  "stopped": 0
+                },
+                "reached": 0,
+                "rows": {
+                  "bypassed": [
+                    0
+                  ],
+                  "earlierStop": [],
+                  "passed": [],
+                  "returned": [
+                    1
+                  ],
+                  "skipped": [],
+                  "stopped": []
+                },
+                "verdict": "unreachable",
+                "witnesses": [
+                  {
+                    "arguments": [
+                      true
+                    ],
+                    "outcome": "returned",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 40,
+                          "start": 37
+                        },
+                        "file": "Unit2.py",
+                        "kind": "condition",
+                        "line": 3,
+                        "value": true
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 56,
+                          "start": 50
+                        },
+                        "file": "Unit2.py",
+                        "kind": "return",
+                        "line": 4,
+                        "value": null
+                      }
+                    ]
+                  },
+                  {
+                    "arguments": [
+                      false
+                    ],
+                    "outcome": "bypassed",
+                    "path": [
+                      {
+                        "byteOffset": {
+                          "end": 40,
+                          "start": 37
+                        },
+                        "file": "Unit2.py",
+                        "kind": "condition",
+                        "line": 3,
+                        "value": false
+                      },
+                      {
+                        "byteOffset": {
+                          "end": 67,
+                          "start": 64
+                        },
+                        "file": "Unit2.py",
+                        "kind": "condition",
+                        "line": 5,
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "inputs": 2,
+              "kind": "local-assertions",
+              "line": 6,
+              "parameters": [
+                {
+                  "byteOffset": {
+                    "end": 21,
+                    "start": 18
+                  },
+                  "file": "Unit2.py",
+                  "line": 2
+                }
+              ],
+              "reasons": [],
+              "status": "solved",
+              "universe": 2
+            }
+          },
+          "file": "Unit2.py",
+          "language": "python",
+          "line": 6,
+          "scope": [
+            "draw"
+          ]
+        },
+        "diagnostics": [],
+        "reason": "solved"
+      }
+    ]
+  }
+}

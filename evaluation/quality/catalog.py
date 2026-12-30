@@ -15,7 +15,7 @@ from jstring.languages import canonical
 from . import evidence
 from .replay import _check, _json
 
-ROOT = evidence.ROOT / "results" / "transfers"
+ROOT = evidence.ROOT / "results" / "assertions"
 GRAMMARS = tuple(matrix.GRAMMARS)
 OBSERVED = frozenset({"pair", "juliet", "fact"})
 
@@ -35,10 +35,24 @@ def _index(rows, key):
     return data
 
 
+def _scores(folder=ROOT):
+    """Additional method-level scores live beside, and never rewrite, the original matrix."""
+    metadata = json.loads((folder / "coverage.json").read_bytes())
+    entries = metadata.get("publicScores", [])
+    _check(len(entries) == metadata["coverage"].get("additionalScoredCells", 0), "missing score")
+    if entries:
+        from .assertion_study import public_entry
+        supported = [public_entry()]
+        _check(all(_json(row) in [_json(item) for item in supported] for row in entries),
+               "unregistered teaching score")
+    return _index(entries, lambda r: (r["cwe"], r["language"]))
+
+
 def _published(folder=ROOT):
     rows = list(_records(folder / "facts.csv", {"language", "contract"}))
     metadata = json.loads((folder / "coverage.json").read_bytes())
-    _check(evidence.coverage(rows) == metadata["coverage"], "inconsistent published evidence")
+    _check(evidence.coverage(rows, metadata.get("publicScores", [])) == metadata["coverage"],
+           "inconsistent published evidence")
     for item in rows:
         _check(item["contract"] and min(item["positive"], item["negative"]) > 0 and
                0 <= item["positiveMissed"] <= item["positive"] and
@@ -49,6 +63,7 @@ def _published(folder=ROOT):
 
 def assemble(folder=ROOT):
     facts = _published(folder)
+    scores = _scores(folder)
     with (example.CATALOG / "inventory.csv").open(encoding="utf-8", newline="") as source:
         detail = _index(csv.DictReader(source), lambda r: int(r["cwe"]))
     with evidence.MATRIX.open(encoding="utf-8", newline="") as source:
@@ -67,6 +82,9 @@ def assemble(folder=ROOT):
             if (code, lang) in facts:
                 _check(status == "open", "a measured cell cannot overwrite an earlier exercise")
                 status = "fact"
+            if (code, lang) in scores:
+                _check(status == "open", "scoring cannot overwrite an earlier exercise")
+                status = "juliet"
             _check(status in OBSERVED | {"open", "outside"}, "unknown coverage class")
             cells[lang] = status
         active = set(cells.values()).intersection(OBSERVED)
@@ -119,6 +137,13 @@ def lookup(number, language, folder=ROOT):
     result["sourceFacts"] = facts.get((number, lang))
     if result["sourceFacts"]:
         result["scope"] = "teaching contract only"
+    score = _scores(folder).get((number, lang))
+    if score:
+        result["publicScore"] = score
+        result["scope"] = "separate teaching method score under explicit assumptions"
+    if score or (result["sourceFacts"] or {}).get("contract") == "assertion-enabled-boolean-domain":
+        from .assertion_study import rule_docs
+        result["pack"], result["rules"] = rule_docs(lang)
     return result
 
 
