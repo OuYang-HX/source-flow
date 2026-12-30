@@ -244,7 +244,18 @@ def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex, facts: tupl
         groups[site.file].append(site)
     evaluated = 0
     for index, (file, group) in enumerate(groups.items(), 1):
-        nodes = [s.node or ev.exact_node(file, *s.span) for s in group]
+        # Resolve each explicit interval once per file. Preselected unit
+        # nodes take precedence, even when a wrapper has an identical span.
+        nodes = []
+        found = {}
+        for site in group:
+            node = site.node
+            if node is None:
+                if site.span not in found:
+                    found[site.span] = ev.exact_node(file, *site.span)
+                node = found[site.span]
+            nodes.append(node)
+        del found
         if inspector:
             pending = [(s, n) for s, n in zip(group, nodes) if s.facts is None]
             evaluated += len(pending)
@@ -518,8 +529,15 @@ def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
             for key, data in a.facts.items():
                 # Reused structural facts do not reference external files.
                 # Value and call evidence still needs its own position mapping.
-                if data is b.facts[key] and key in _LOCAL:
-                    continue
+                if data is b.facts[key]:
+                    if key in _LOCAL:
+                        continue
+                    if (key == "value" and "definitions" in data and data.keys() <=
+                            {"complete", "kind", "value", "definitions", "reasons"}):
+                        # _Unit.value only emits positions in this file.
+                        # The equality of the enclosing scope is checked
+                        # above. External and state evidence still map below.
+                        continue
                 if not maps.equivalent_fact(data, b.facts[key]):
                     reasons.append(key + "-changed")
         else:

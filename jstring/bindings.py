@@ -175,7 +175,16 @@ class Bindings:
                 self._declare(name, self.body)
 
     def _statement(self, node: Node, scope: Node):
-        kind, get = node.type, node.child_by_field_name
+        kind = node.type
+        # These contribute only through their children. The indexer still
+        # visits every operand, including nested declarations and writes.
+        if kind in {"block", "statement_block", "compound_statement", "return_statement",
+                    "return_expression", "expression_statement", "binary_operator",
+                    "binary_expression", "parenthesized_expression", "integer", "number",
+                    "number_literal", "decimal_integer_literal", "integer_literal", "string",
+                    "string_literal", "string_content", "true", "false"}:
+            return
+        get = node.child_by_field_name
         if kind == "variable_declarator":
             stmt = node.parent
             if stmt.type == "variable_declaration":  # JS var

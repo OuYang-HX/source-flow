@@ -228,8 +228,15 @@ class _Unit:
                         continue
                     value = fold(initial, depth + 1)
                     if value["complete"] and _compatible(initial, self.lang, value, c_bool):
-                        values[name.text.decode()] = value
                         evidence.append(position(initial))
+                        # This is the whole expression. Its immutable primitive
+                        # has already passed scalar limits for this language
+                        # and the declaration conversion above. It never came
+                        # from a caller's bindings.
+                        if name == expr and not name.has_error and not name.is_missing and not name.child_count:
+                            computed[expr] = value
+                            return value
+                        values[name.text.decode()] = value
                 if values or result is None:
                     result = scalar(expr, self.lang, bindings=values, c_bool=c_bool)
             computed[expr] = result
@@ -334,6 +341,14 @@ def _detach_evidence(items):
 def _detach(data):
     """Snapshot facts are JSON trees with immutable leaves. Copy their containers."""
     if type(data) is dict:
+        # Source locations recur throughout symbol, call and value facts.
+        # Only take the shortcut for this exact shape with primitive leaves.
+        if (len(data) == 2 and type(data.get("line")) is int
+                and type(span := data.get("byteOffset")) is dict and len(span) == 2
+                and type(span.get("start")) is int and type(span.get("end")) is int):
+            result = data.copy()
+            result["byteOffset"] = span.copy()
+            return result
         result = data.copy()
         for key, value in data.items():
             if key == "evidence" and type(value) is list:

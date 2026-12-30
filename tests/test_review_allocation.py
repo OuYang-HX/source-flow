@@ -52,3 +52,46 @@ class ReviewAllocationTests(unittest.TestCase):
             self.assertFalse(facts["other.py"]["complete"])
             self.assertEqual(facts["third.py"]["value"], 21)
             self.assertEqual(result["summary"]["needsReview"], 1)
+
+    def test_positions_are_independent_even_inside_an_arbitrary_literal(self):
+        from jstring.inspection import _detach
+
+        for point in (dict(line=1, byteOffset=dict(start=0, end=1)),
+                      dict(line=1, byteOffset=dict(start=[], end=1)),
+                      dict(line=1, byteOffset=dict(start=0, end=1, extra=[])),
+                      dict(line=[], byteOffset=dict(start=0, end=1)),
+                      dict(line=1, byteOffset=dict(start=0, end=1), extra={})):
+            original = json.dumps(point)
+            copy = _detach({"value": point})["value"]
+            self.assertEqual(copy, point)
+            self.assertIsNot(copy["byteOffset"], point["byteOffset"])
+            copy["byteOffset"]["end"] = 55
+            for data in (copy, copy["byteOffset"]):
+                for value in data.values():
+                    if type(value) is list:
+                        value.append("other")
+                    if type(value) is dict:
+                        value["note"] = 3
+            self.assertEqual(json.dumps(point), original)
+
+    def test_multiple_rules_resolve_interval_once_per_file(self):
+        from jstring.engine import Evaluator
+
+        files = {"one.py": b"w = 32\n", "two.py": b"w = 11\n"}
+        rows = []
+        for name, source in files.items():
+            point = dict(text=source[4:6].decode(), range={"byteOffset": dict(start=4, end=6)})
+            rows.extend(dict(point, file=name, ruleId=key, metaVariables={"single": {"X": point}})
+                        for key in ("shade", "width"))
+        original = Evaluator.exact_node
+        resolved = []
+
+        def lookup(ev, file, start, end):
+            resolved.append((file, start, end))
+            return original(ev, file, start, end)
+
+        with patch.object(Evaluator, "exact_node", lookup):
+            outcome = review(files, files, rows, captures="X", before_records=rows, facts="value",
+                             include_values=True)
+        self.assertCountEqual(resolved, [(file, 4, 6) for file in files])
+        self.assertEqual([x["after"]["facts"]["value"]["value"] for x in outcome["items"]], [32, 32, 11, 11])
