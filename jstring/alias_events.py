@@ -47,10 +47,10 @@ _INTEGERS = {"decimal_integer_literal", "int_literal", "integer_literal", "integ
 
 def _contract(flow, file, node, unit, spec):
     _check(type(spec) is AliasContract, "explicit ticket event contract required")
-    _check(spec.returns is None or type(spec.returns) is str and spec.returns == "parameters",
+    _check(spec.returns is None or type(spec.returns) is str and spec.returns in ("parameters", "forwarded"),
            "expected parameter returns")
     p = ProtocolContract(spec.file, spec.node, spec.events, spec.transitions, spec.initial, spec.allowed, spec.phase)
-    _validate(flow, file, node, unit, p, ticket_returns=spec.returns == "parameters")
+    _validate(flow, file, node, unit, p, ticket_returns=spec.returns is not None)
     tickets = spec.tickets
     _check(type(tickets) is tuple and 1 <= len(tickets) <= 4, "expected one to four ticket origins")
     for n in tickets:
@@ -198,8 +198,9 @@ def _compile(flow, file, unit, graph, sites, contract):
     edges, table, work = [], {}, [8192]
     projections = None
     if contract.returns:
-        from .ticket_returns import Projections
-        projections = Projections(flow, file, unit, names)
+        from .ticket_returns import Forwarding, Projections
+        factory = Forwarding if contract.returns == "forwarded" else Projections
+        projections = factory(flow, file, unit, names)
     for index, block in enumerate(ir.blocks):
         kind, owner = block["kind"], ir.nodes[index]
         out, code = ir.succ[index], ir.code[index]
@@ -306,6 +307,8 @@ def describe(flow, file, node, unit, *, contract: AliasContract | None = None):
                    "finite visits only"]
     if contract.returns and any("returnLink" in w for local in slots for w in local["writes"]):
         assumptions.append("direct same-file parameter returns with stable scalar bindings")
+        if contract.returns == "forwarded":
+            assumptions.append("forwarding helpers have stable bindings and no implicit effects")
     if unit.lang in _TS | {"python"}:
         assumptions.append("actual arguments satisfy the Boolean annotations")
     if contract.boolean_inputs:

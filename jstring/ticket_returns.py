@@ -141,7 +141,7 @@ def _signature(fn, lang, params):
     return body
 
 
-def _selection(target, lang):
+def _return_value(target, lang):
     statement = _one(_signature(target.unit, lang, target.params))
     if lang == "go" and statement.type == "statement_list":
         statement = _one(statement)
@@ -158,7 +158,11 @@ def _selection(target, lang):
         if lang in _ECMA:
             gap = statement.text[:value.start_byte - statement.start_byte]
             _check(not any(c in gap for c in (b"\n", b"\r", b"\xe2\x80\xa8", b"\xe2\x80\xa9")), _SHAPE)
-    key = _name(value)
+    return value
+
+
+def _selection(target, lang):
+    key = _name(_return_value(target, lang))
     names = [p.text for p in target.params]
     _check(key in names, _SHAPE)
     return names.index(key)
@@ -186,12 +190,12 @@ class Projections:
                                         for c in members if c.type == kind)
         _check(self.declarations[key] == 1 and (lang != "python" or b"int" not in self.declarations), _SHAPE)
 
-    def resolve(self, call):
+    def _target(self, call, names):
         self.calls -= 1
         _check(self.calls >= 0, "ticket return call limit exceeded")
         fn = call.child_by_field_name("function") or call.child_by_field_name("name")
         key = _name(fn)
-        _check(key not in self.names and children(call) == [fn, call.child_by_field_name("arguments")], _SHAPE)
+        _check(key not in names and children(call) == [fn, call.child_by_field_name("arguments")], _SHAPE)
         target = self.flow.resolver.resolve(self.file, call)
         self.remaining -= call.descendant_count + target.unit.descendant_count
         _check(self.remaining >= 0, "ticket return work limit exceeded")
@@ -209,9 +213,47 @@ class Projections:
             self._unique(key, lang, owner)
         elif lang == "python" or lang in _ECMA:
             self._unique(key, lang, self.flow.ev.root_of(self.file))
-        i = _selection(target, lang)
-        link = dict(kind="parameter-argument", callerFile=self.file, calleeFile=target.file,
+        return target
+
+    def _link(self, call, target, index):
+        return dict(kind="parameter-argument", callerFile=self.file, calleeFile=target.file,
                     callByteOffset=_span(call), calleeByteOffset=_span(target.unit),
-                    parameterIndex=i, parameterByteOffset=_span(target.params[i]),
-                    argumentByteOffset=_span(target.arguments[i]))
-        return target.arguments, i, link
+                    parameterIndex=index, parameterByteOffset=_span(target.params[index]),
+                    argumentByteOffset=_span(target.arguments[index]))
+
+    def resolve(self, call):
+        target = self._target(call, self.names)
+        i = _selection(target, self.unit.lang)
+        return target.arguments, i, self._link(call, target, i)
+
+
+class Forwarding(Projections):
+    """Follow single-return frames without mixing arguments from distinct calls."""
+
+    def _trace(self, call, names, active):
+        _check(len(active) < 6, "ticket return depth limit exceeded")
+        target = self._target(call, names)
+        _check(target.unit not in active, "recursive ticket forwarding")
+        value = _return_value(target, self.unit.lang)
+        formals = [p.text for p in target.params]
+        links = []
+        if value.type in {"call", "method_invocation", "call_expression"}:
+            # All arguments, including discarded ones, must be plain reads
+            # of this frame's parameters. Never assume an unused call is pure.
+            child, index, links = self._trace(value, formals, active + (target.unit,))
+            _check(all(_name(arg) in formals for arg in child.arguments), _SHAPE)
+            selected = child.arguments[index]
+        else:
+            selected = value
+        key = _name(selected)
+        _check(key in formals, _SHAPE)
+        i = formals.index(key)
+        link = self._link(call, target, i)
+        link["returnedByteOffset"] = _span(selected)
+        return target, i, [link, *links]
+
+    def resolve(self, call):
+        target, i, links = self._trace(call, self.names, ())
+        first, *inner = links
+        first["forwarded"] = inner
+        return target.arguments, i, first

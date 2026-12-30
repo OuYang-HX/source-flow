@@ -516,7 +516,8 @@ def _bind(ev, file, node, fact, obj):
         returns = None
         if fact == "alias_events" and "returns" in obj:
             returns = obj["returns"]
-            _require(type(returns) is str and returns == "parameters", "expected parameter returns")
+            _require(type(returns) is str and returns in ("parameters", "forwarded"),
+                     "expected parameter returns")
             extra += ("returns",)
         boolean_inputs = fact in {"guarded_events", "alias_events"} and "booleanInputs" in obj
         if boolean_inputs:
