@@ -3,12 +3,29 @@ from collections import Counter
 from hashlib import sha256
 from importlib import import_module
 import json
+import os
+from unittest.mock import patch
 
 from .replay import _check, _json
 from .scaling import HERE, digest, read
 
 SPLITS = ("calibration", "heldout")
 ARMS = ("before", "after")
+
+
+def identifiers(cases, binary):
+    """Use the registered per-extension selectors only for languages in this batch."""
+    from . import axis_probe as axis, finite_positions
+    if binary is None:
+        return axis._points(cases)
+    extensions = {v: k for k, v in axis.EXTENSIONS.items()}
+    names = {c["id"]: f"Drawing{n}.{extensions[c['language']]}" for n, c in enumerate(cases)}
+    files = {names[c["id"]]: (None, c["source"], []) for c in cases}
+    keys = {"read-" + extensions[c["language"]] for c in cases}
+    rules = {key: axis.RULES[key] for key in sorted(keys)}
+    with patch.dict(os.environ, AST_GREP=str(binary)):
+        hits = finite_positions.collect(files, rules)
+    return {key: [[start, end] for _, start, end in hits[name]] for key, name in names.items()}
 
 
 def registered(name, hashes):

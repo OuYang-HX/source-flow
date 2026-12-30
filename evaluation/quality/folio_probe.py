@@ -47,7 +47,7 @@ def capture(binary, *, baseline=False):
 
 
 def _capture(cases, binary, baseline):
-    points = selector._points(cases, binary)
+    points = paired.identifiers(cases, binary)
     answers = {}
     for c in cases:
         if check._hit(c, points):

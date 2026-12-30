@@ -4,7 +4,7 @@ from time import perf_counter_ns
 
 from jstring.review import review
 from jstring.review_context import context_pages
-from . import axis_probe as selector, fact_cost as cost, folio_probe as text, paired_questions as paired
+from . import fact_cost as cost, folio_probe as text, paired_questions as paired
 from .replay import _check, _json
 
 HASHES = {
@@ -41,7 +41,7 @@ def boards():
 def _points(cases, binary=None):
     batch = [dict(id=c["id"] + "/" + side, language=c["language"], source=c[side]["source"])
              for c in cases for side in SIDES]
-    groups = selector._points(batch, binary)
+    groups = paired.identifiers(batch, binary)
     return {c["id"]: {s: groups[c["id"] + "/" + s] for s in SIDES} for c in cases}
 
 

@@ -1,5 +1,6 @@
 """Scoring invariants use independent, inert fragments instead of the registered population."""
 import unittest
+from unittest.mock import patch
 
 from evaluation.quality import paired_catalog, paired_cost, paired_questions as questions
 from evaluation.quality import paired_study as study, ports_probe, swatches_probe
@@ -55,6 +56,15 @@ class PairedQuestions(unittest.TestCase):
         self.assertEqual(paired_catalog._location(1103, "java"), paired_catalog._location(1104, "java"))
         with self.assertRaises(ValueError):
             paired_catalog._location(1103, "js")
+
+    def test_identifier_pack_uses_only_loaded_grammars(self):
+        from evaluation.quality import axis_probe
+        samples = [dict(id=k, language=k, source="") for k in ("go", "java")]
+        with patch("evaluation.quality.finite_positions.collect",
+                   side_effect=lambda files, rules: {f: [] for f in files}) as collect:
+            self.assertEqual(questions.identifiers(samples, "tool"), {"go": [], "java": []})
+        rules = collect.call_args.args[1]
+        self.assertEqual(rules, {k: axis_probe.RULES[k] for k in ("read-go", "read-java")})
 
     def test_explicit_studies_only(self):
         self.assertTrue(set(study.STUDIES).isdisjoint(paired_cost.SHARED))
