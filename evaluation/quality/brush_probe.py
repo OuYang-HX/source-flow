@@ -13,19 +13,20 @@ from . import lesson_probe as locator
 from .branch_grading import FINITE, LOCAL
 from .replay import _check, _json
 
-OPTIONS = dict(members="declared", loops="structured")
+OPTIONS = cost._contracts()["after"]
 ARMS = ("before", "after")
 REGISTERED = "bf9a04d0054da486095259871e705b208a06eaf3595157a5a3c21aa6c9bb0ccc"
 
 
-def _answers(texts, anchors):
+def _answers(texts, anchors, *, integers=False):
+    options = cost._contracts(integers)["after"]
     _check(texts.keys() == anchors.keys(), "missing file")
     result = {k: {} for k in ARMS}
     for key, source in texts.items():
         loc = anchors[key]
         file, points = loc["file"], loc["assertions"]
         _check(sha256(source).hexdigest() == loc["sha256"], "changed input")
-        ask = {arm: [Request(file, *point, FINITE, None if arm == "before" else dict(OPTIONS))
+        ask = {arm: [Request(file, *point, FINITE, None if arm == "before" else dict(options))
                      for point in points] for arm in ARMS}
         view = Inspector({file: source})
         for arm in ARMS:
@@ -85,12 +86,12 @@ def _sites(packet):
                 lost=lost, changed=changed)
 
 
-def _primary(cases, packet):
+def _primary(cases, packet, *, inventory=(164, 160)):
     sites = _sites(packet)
     parser = Parser(grammar("java"))
     results, anchors = {k: {} for k in ARMS}, {}
-    _check(len(cases) == len(packet["anchors"]) == 164 and
-           sum(row["group"] == "regular" for row in cases) == 160, "different denominator")
+    _check(len(cases) == len(packet["anchors"]) == inventory[0] and
+           sum(row["group"] == "regular" for row in cases) == inventory[1], "different denominator")
     for row in cases:
         key, point = row["id"], [row["start"], row["end"]]
         location = packet["anchors"][key]
@@ -145,7 +146,7 @@ def jobs(cases, data, group, *, archive=None):
     """Only registered targets on the independent board. Every position on SARD 111."""
     packet = data[group]
     categories = {}
-    if group == "primary":
+    if group in {"primary", "ink"}:
         selected = [(r["id"], [r["start"], r["end"]]) for r in cases]
         categories = {r["id"]: r["group"] for r in cases}
         sources = {r["id"]: r["source"] for r in cases}
@@ -154,7 +155,7 @@ def jobs(cases, data, group, *, archive=None):
         selected = [(k, p) for k, loc in sorted(packet["anchors"].items()) for p in loc["assertions"]]
         sources = None if archive is None else {k: v.decode() for k, v in locator.sources(archive).items()}
     groups = {k: [] for k in ("both", "gained", "lost", "neither")}
-    if group == "primary":
+    if group in {"primary", "ink"}:
         groups.update(regular=[], protection=[])
     expected = {arm: {} for arm in ARMS}
     work = []

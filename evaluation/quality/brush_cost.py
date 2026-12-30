@@ -18,13 +18,17 @@ _FACT = "finite_assertions"
 _MODES = ("cold", "repeat")
 
 
-def _contracts():
-    return dict(before=None, after=dict(members="declared", loops="structured"))
+def _contracts(integers=False):
+    _check(type(integers) is bool, "invalid integer mode")
+    options = dict(members="declared", loops="structured")
+    if integers:
+        options.update(integers="java32")
+    return dict(before=None, after=options)
 
 
-def _metadata(jobs, engine, answers):
+def _metadata(jobs, engine, answers, integers=False):
     return dict(_header(jobs, _sha(engine), _PAIRS), protocol="brush-cyclic-floor-v1",
-                fact=_FACT, contracts=_contracts(), answersSha256=answers)
+                fact=_FACT, contracts=_contracts(integers), answersSha256=answers)
 
 
 def _schedule(size):
@@ -33,13 +37,13 @@ def _schedule(size):
             yield dict(pair=pair, arm=arm, offset=pair * size // _PAIRS)
 
 
-def _trial(jobs, arm, engine):
+def _trial(jobs, arm, engine, integers):
     cold, repeat, decisions = [], [], []
     for job in jobs:
         name = job["file"]
         sources = {name: job["source"]}
         args = name, job["start"], job["end"], _FACT
-        request = Request(*args) if arm == "before" else Request(*args, _contracts()[arm])
+        request = Request(*args) if arm == "before" else Request(*args, _contracts(integers)[arm])
         start = perf_counter_ns()
         view = Inspector(sources)
         first = view.decide(request)
@@ -57,14 +61,14 @@ def _trial(jobs, arm, engine):
     return sample, decisions
 
 
-def measure(path, jobs):
+def measure(path, jobs, *, integers=False):
     """Time fresh view plus decision, then a decision on that same view."""
     engine = engine_digest()
     answers, rows = {}, []
-    data = _metadata(jobs, engine, answers)
+    data = _metadata(jobs, engine, answers, integers)
     for step in _schedule(len(jobs)):
         arm, offset = step["arm"], step["offset"]
-        sample, decisions = _trial(_rotate(jobs, offset), arm, engine)
+        sample, decisions = _trial(_rotate(jobs, offset), arm, engine, integers)
         digest = _digest(_rotate(decisions, -offset))
         _check(answers.setdefault(arm, digest) == digest, "different trial")
         rows.append(dict(step, **sample))
@@ -91,19 +95,19 @@ def _group(rows, indices):
     return result
 
 
-def summarize(path, jobs, expected, engine, groups):
+def summarize(path, jobs, expected, engine, groups, *, integers=False):
     """Verify each rotated full decision digest against independent per-arm answers."""
-    return _summarize(path, jobs, expected, groups, _metadata(jobs, engine, {}))
+    return _summarize(path, jobs, expected, groups, _metadata(jobs, engine, {}, integers))
 
 
-def summarize_public(path, expected, engine, groups):
+def summarize_public(path, expected, engine, groups, *, integers=False):
     """Use the pre-registered site ordering and input digest without redistributing Java."""
     from . import branch_study
     jobs, _ = branch_study.trial.workload(branch_study.raw(), "public")
     _check(_digest(jobs) == branch_study.SITES["public"], "changed public requests")
     header = dict(version=1, pairs=_PAIRS, engineSha256=_sha(engine),
                   jobsSha256=branch_study.WORK["public"], protocol="brush-cyclic-floor-v1",
-                  fact=_FACT, contracts=_contracts(), answersSha256={})
+                  fact=_FACT, contracts=_contracts(integers), answersSha256={})
     return _summarize(path, jobs, expected, groups, header)
 
 

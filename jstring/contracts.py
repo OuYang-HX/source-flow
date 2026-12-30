@@ -238,12 +238,19 @@ def _bind(ev, file, node, fact, obj):
         return describe, PathContract(file, node, _maximum(obj))
     if fact == "finite_assertions":
         from .finite_assertions import describe
-        _shape(obj, "members", "loops")
+        if "integers" in obj:
+            _shape(obj, "members", "loops", "integers")
+            _require(type(obj["integers"]) is str and obj["integers"] == "java32",
+                     "expected java32 int semantics")
+        else:
+            _shape(obj, "members", "loops")
         members, loops = obj["members"], obj["loops"]
         _require(type(members) is str and members in ("private", "declared"),
                  "expected private or declared members")
         _require(type(loops) is str and loops in ("basic", "structured"),
                  "expected basic or structured loops")
+        if "integers" in obj:
+            return describe, (members == "declared", loops == "structured", True)
         if members == "private" and loops == "basic":
             return None, None
         return describe, (members == "declared", loops == "structured")

@@ -22,6 +22,7 @@ class BrushTests(unittest.TestCase):
         self.calls = []
         self.clock = 0
         self.drift = None
+        self.integers = False
 
     def inspector(self, sources):
         key = sources["Exercise.java"]
@@ -34,7 +35,10 @@ class BrushTests(unittest.TestCase):
                              ("Exercise.java", 0, 1, "finite_assertions"))
             arm = "before" if request.contract is None else "after"
             if arm == "after":
-                self.assertEqual(request.contract, {"members": "declared", "loops": "structured"})
+                expected = {"members": "declared", "loops": "structured"}
+                if self.integers:
+                    expected["integers"] = "java32"
+                self.assertEqual(request.contract, expected)
             repeat = first is not None
             if repeat:
                 self.assertIs(request, first)
@@ -53,10 +57,20 @@ class BrushTests(unittest.TestCase):
         with patch.object(cost, "Inspector", self.inspector), \
              patch.object(cost, "engine_digest", return_value=self.engine), \
              patch.object(cost, "perf_counter_ns", lambda: self.clock):
-            cost.measure(self.path, self.jobs)
+            cost.measure(self.path, self.jobs, integers=self.integers)
 
     def report(self, **groups):
-        return cost.summarize(self.path, self.jobs, self.expected, self.engine, groups)
+        return cost.summarize(self.path, self.jobs, self.expected, self.engine, groups, integers=self.integers)
+
+    def test_explicit_width_has_its_own_evidence(self):
+        self.integers = True
+        self.measure()
+        self.assertEqual(self.report()["contracts"]["after"]["integers"], "java32")
+        self.integers = False
+        with self.assertRaises(ValueError):
+            self.report()
+        with self.assertRaises(ValueError):
+            cost._contracts(1)
 
     def test_schedule_and_totals(self):
         self.measure()

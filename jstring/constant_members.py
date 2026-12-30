@@ -49,6 +49,8 @@ class _Member:
 
 
 class MemberScalars(_Scalars):
+    java_int = False
+
     def __init__(self, file, unit, flow, *, budget=32768, max_depth=24, declared_members=False):
         super().__init__(file, unit, flow)
         _bound(type(budget) is int and budget > 0 and type(max_depth) is int

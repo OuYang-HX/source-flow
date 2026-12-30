@@ -19,6 +19,7 @@ from .predicates import declared, parts
 from .structure import position
 
 _TYPES = {"integer": int, "boolean": bool, "string": str}
+_INT_WRITES = {"*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>=", ">>>="}
 _EXITS = {"aborted": "earlierStop", "return": "returned", "bypass": "bypassed"}
 
 
@@ -52,7 +53,8 @@ def _write(local, node):
             expr = terms[1] if terms[0].type == operation else terms[0]
             target = expr
         else:
-            expect(len(terms) == 3 and terms[1].type in {"=", "+=", "-="}, "unsupported assignment")
+            expect(len(terms) == 3 and (terms[1].type in {"=", "+=", "-="} or
+                   local.java_int and terms[1].type in _INT_WRITES), "unsupported assignment")
             operation = terms[1].type
             target, _, expr = terms
         paths._name(target)
@@ -62,7 +64,8 @@ def _write(local, node):
     if expr is not None:
         source = local.operands(expr)
         expect(source is typ or typ is str and source is type(None), "unsupported local conversion")
-    expect(operation == "=" or typ is int, "expected int update")
+    expect(operation == "=" or typ is int or
+           local.java_int and typ is bool and operation in {"&=", "|=", "^="}, "expected int update")
     return slot, expr, operation
 
 
@@ -127,7 +130,9 @@ def _mode(local, formals, plan, writes, assertions, target, enabled):
                 value = None
             else:
                 value = _value(local, expr, env)
-                if operation in {"++", "--"}:
+                if operation != "=" and local.java_int:
+                    value = local.update(operation, env.get(slot), value)
+                elif operation in {"++", "--"}:
                     value = bounded(value + (1 if operation == "++" else -1), "java")
                 elif operation in {"+=", "-="}:
                     previous = env.get(slot)
@@ -215,8 +220,12 @@ def describe(flow, file, node, unit, *, contract=None):
                                    "unsupported binding construct: switch_block"}, "uncertain Java bindings")
         scope = SimpleNamespace(node=unit.node, lang=unit.lang, bindings=bindings,
                                 ir=SimpleNamespace(bindings=bindings))
-        declared_members, extended = (False, False) if contract is None else contract
-        local = MemberScalars(file, scope, flow, budget=32768, declared_members=declared_members)
+        declared_members, extended = (False, False) if contract is None else contract[:2]
+        scalars = MemberScalars
+        if contract is not None and len(contract) == 3 and contract[2]:
+            from .finite_integers import IntScalars
+            scalars = IntScalars
+        local = scalars(file, scope, flow, budget=32768, declared_members=declared_members)
         # The bounded plan replaces the ordinary acyclic CFG signature.
         local.worlds = 1 << len(formals)
         plan, writes, assertions = _plan(local, node, extended=extended)
@@ -232,6 +241,8 @@ def describe(flow, file, node, unit, *, contract=None):
                             "rows and verdict describe first arrival, failureRows covers every visit"])
         if declared_members:
             assumptions.append("fully initialized receiver and same-class constant declarations")
+        if local.java_int:
+            assumptions.append("Java int operations with signed 32-bit wraparound")
         result.update(complete=True, status="solved", assumptions=assumptions, inputs=local.worlds,
                       evidence=list(local.proof.values()),
                       parameters=[dict(file=file, **position(p)) for p in formals], universe=local.worlds,
