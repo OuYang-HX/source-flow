@@ -175,7 +175,10 @@ def run(args, parser):
         decisions = iter(answers)
         for number, item in batch:
             decision = next(decisions) if isinstance(item, Request) else item
-            result = _local_paths(decision.to_dict(), names)
+            # This is the only consumer of the detached decision. Relocate
+            # its owned tree once. Public Decision.to_dict() remains a copy.
+            result = dict(reason=decision.reason.value, answer=_local_paths(decision.answer, names),
+                          diagnostics=list(decision.diagnostics))
             line = json.dumps({"line": number, "decision": result}, ensure_ascii=False, allow_nan=False)
             data = (line + "\n").encode("utf-8", "backslashreplace")
             output.write(data.decode() if isinstance(output, io.TextIOBase) else data)

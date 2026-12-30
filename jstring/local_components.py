@@ -29,11 +29,11 @@ def _isolated(owner, lang):
     return aliased
 
 
-def describe(callers, file, node, unit):
-    return _describe(callers, file, node, unit, _Local)
+def describe(callers, file, node, unit, *, argument=False):
+    return _describe(callers, file, node, unit, _Local, argument=argument)
 
 
-def _describe(callers, file, node, unit, model):
+def _describe(callers, file, node, unit, model, *, argument=False):
     result = dict(kind="argument-sources", scope="function-components", indexUsed=False,
                   complete=False, status="unsupported", comparison="unknown", nodes=[], reasons=[],
                   assumptions=["local structural data only, no control or path feasibility",
@@ -41,7 +41,11 @@ def _describe(callers, file, node, unit, model):
                                "no value, external control or caller inference"])
     query = model(ArgumentSources(callers), file, unit)
     try:
-        mask = query.solve(node)
+        if argument:
+            from .argument_selection import require_argument
+            result["selection"] = "argument"
+            require_argument(node, unit.lang)
+        mask = query.solve(node, argument=argument)
     except (Exhausted, IndexLimit, SyntaxIndexExhausted, _Limit, RecursionError) as exc:
         result.update(status="exhausted", reasons=[str(exc) or "local component nesting limit exceeded"])
     except (Unsupported, Unresolved) as exc:
@@ -63,20 +67,25 @@ class _Local(_Transfer):
         self.nodes, self.ids, self.done = [], {}, {}
         self.links = 0
 
-    def solve(self, node):
+    def solve(self, node, *, argument=False):
+        self.prepare(node, argument=argument)
+        _, mask, _ = self.visit(node, 0)
+        return mask
+
+    def prepare(self, node, *, argument):
         owner, lang = self.unit.node, self.unit.lang
-        if (node.type != "identifier" or len(self.file) > 1024 or lang not in _LANGUAGES
+        if ((not argument and node.type != "identifier") or len(self.file) > 1024 or lang not in _LANGUAGES
                 or owner.type not in FUNCTIONS or owner.has_error):
             raise Unsupported("expected a local identifier read in one function")
         if owner.descendant_count > 4096 or owner.end_byte - owner.start_byte > 262144:
             raise Exhausted("local component function limit exceeded")
-        # Native signature validation can otherwise follow an implicit C++
-        # reference through a call. Only the explicit expansion checks callees.
+        # The default read still requires an isolated native routine. Both
+        # call-aware modes retain the C++ pass-by-value checks.
         aliased = self.unit.component_alias
         if lang in _NATIVE:
             from .argument_native import check
             self.spend(1 + owner.descendant_count)
-            check(self.callers, self.file, self.unit, components=True, direct=self.expand)
+            check(self.callers, self.file, self.unit, components=True, direct=self.expand or argument)
             self.formals = parameters(owner, lang)
         else:
             self.formals = self.signature(self.file, self.unit, aliased=aliased)
@@ -87,8 +96,6 @@ class _Local(_Transfer):
             raise Exhausted("local definition budget exceeded")
         if self.local.reasons:
             raise Unsupported("incomplete local definitions")
-        _, mask, _ = self.visit(node, 0)
-        return mask
 
     def literal(self, node, lang):
         if lang == "go" and node.type == "interpreted_string_literal" and node.end_byte - node.start_byte <= 1024:

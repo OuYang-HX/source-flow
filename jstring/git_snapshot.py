@@ -11,6 +11,7 @@ from pathlib import Path
 from time import monotonic
 
 _CONTROL = re.compile(r"[\x00-\x1f\x7f]")
+_BLOB_BATCH_BYTES = 8 * 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -94,17 +95,36 @@ class _Git:
                 yield path, oid, int(size)
 
     def blobs(self, sizes: dict[bytes, int]) -> dict[bytes, bytes]:
-        payload = self.run("cat-file", "--batch", data=b"".join(oid + b"\n" for oid in sizes))
-        result, pos = {}, 0
+        result = {}
+        batch, total = [], 0
         for oid, size in sizes.items():
+            if size < 0:
+                raise ValueError("incomplete Git blob")
             header = oid + b" blob " + str(size).encode("ascii") + b"\n"
+            length = len(header) + size + 1
+            # A single large blob must travel intact, even above the target.
+            if batch and total + length > _BLOB_BATCH_BYTES:
+                self._read_blobs(batch, result)
+                batch, total = [], 0
+            batch.append((oid, header, size))
+            total += length
+        if batch:
+            self._read_blobs(batch, result)
+        return result
+
+    def _read_blobs(self, batch: list[tuple[bytes, bytes, int]], result: dict[bytes, bytes]) -> None:
+        # Keep the raw response local so it can be freed before the next run.
+        payload = self.run("cat-file", "--batch", data=b"".join(oid + b"\n" for oid, _, _ in batch))
+        pos = 0
+        for oid, header, size in batch:
             start = pos + len(header)
             end = start + size
             if not payload.startswith(header, pos) or not payload.startswith(b"\n", end):
                 raise ValueError("incomplete Git blob")
             result[oid] = payload[start:end]
             pos = end + 1
-        return result
+        if pos != len(payload):
+            raise ValueError("incomplete Git blob")
 
 
 def read_pair(repo: Path, base: str | None, head: str, paths: Iterable[str], *,

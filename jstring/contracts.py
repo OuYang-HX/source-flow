@@ -199,17 +199,28 @@ def _bind(ev, file, node, fact, obj):
         return describe, dict(obj)
     if fact == "argument_sources":
         if "boundary" in obj:
+            extra = ()
+            if "selection" in obj:
+                _require(type(obj["selection"]) is str and obj["selection"] == "argument",
+                         "expected an entire positional argument")
+                extra = ("selection",)
+            if type(obj["boundary"]) is str and obj["boundary"] == "snapshot":
+                from .snapshot_components import describe
+                _shape(obj, "boundary", "returns", *extra)
+                _require(type(obj["returns"]) is str and obj["returns"] == "expressions",
+                         "expected expression returns")
+                return describe, None
             if "choices" in obj:
                 _shape(obj, "boundary", "choices")
                 describe = _text_model(obj["choices"]).describe
             elif "returns" in obj:
                 from .component_returns import describe
-                _shape(obj, "boundary", "returns")
+                _shape(obj, "boundary", "returns", *extra)
                 _require(type(obj["returns"]) is str and obj["returns"] == "expressions",
                          "expected expression returns")
             else:
                 from .local_components import describe
-                _shape(obj, "boundary")
+                _shape(obj, "boundary", *extra)
             _require(type(obj["boundary"]) is str and obj["boundary"] == "function",
                      "expected a function boundary")
             return describe, None
@@ -747,7 +758,10 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 service = view._ensure_flow() if "choices" in obj else view._ensure_callers()
-                answer = describe(service, file, node, unit)
+                if "selection" in obj:
+                    answer = describe(service, file, node, unit, argument=True)
+                else:
+                    answer = describe(service, file, node, unit)
         elif fact in ("input_transfer", "transfer_graph"):
             source, entry = requirement
             with strict_decisions():

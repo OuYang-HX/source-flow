@@ -16,8 +16,8 @@ _CALLS = 16
 _SHAPE = "expected one same-file scalar return with direct positional arguments"
 
 
-def describe(callers, file, node, unit):
-    result = _describe(callers, file, node, unit, _Expressions)
+def describe(callers, file, node, unit, *, argument=False):
+    result = _describe(callers, file, node, unit, _Expressions, argument=argument)
     result["scope"] = "function-return-components"
     result["assumptions"].append(
         "same-file direct positional calls only, helper parameters substituted by occurrence")
@@ -38,11 +38,11 @@ class _Frame:
 class _Expressions(_Local):
     expand = True
 
-    def solve(self, node):
+    def solve(self, node, *, argument=False):
         self.return_scopes = {}
         self.calls = 0
         try:
-            answer = super().solve(node)
+            answer = super().solve(node, argument=argument)
         except _Unknown as exc:
             raise Unsupported(str(exc)) from None
         total = sum(1 + sum(k in row for k in ("formal", "argument", "returned", "target"))

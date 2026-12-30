@@ -9,6 +9,27 @@ def _json(data: dict) -> bytes:
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
 
 
+def _component_sites(nodes):
+    """Keep three distinct data leaves, prioritizing open parameters."""
+    from .git_snapshot import validate_path
+
+    positions = set()
+    for row in nodes:
+        if row["kind"] not in {"parameter", "literal"}:
+            continue
+        site = row["site"]
+        start, end = site["byteOffset"]["start"], site["byteOffset"]["end"]
+        if type(start) is not int or type(end) is not int or not 0 <= start < end:
+            raise ValueError("invalid data leaf position")
+        positions.add((row["kind"] != "parameter", validate_path(site["file"]), start, end))
+    shown = []
+    for literal, file, start, end in sorted(positions)[:3]:
+        if len(file.encode()) <= 256:
+            shown.append(dict(kind="literal" if literal else "parameter", file=file,
+                              byteOffset=dict(start=start, end=end)))
+    return dict(sites=shown, omitted=len(positions)-len(shown))
+
+
 def _fact_summary(side: dict) -> dict:
     data = {k: side[k] for k in ("language", "scope", "line", "byteOffset")}
     facts = {}
@@ -194,6 +215,16 @@ def _fact_summary(side: dict) -> dict:
                         info[key] = [i for i, axis in enumerate(axes) if axis[key]]
         if name == "argument_sources" and "nodes" in fact:
             info["nodes"] = len(fact["nodes"])
+            if fact["complete"] and (fact.get("selection") == "argument"
+                                     or fact.get("scope") == "snapshot-return-components"):
+                info["dataLeaves"] = _component_sites(fact["nodes"])
+            if fact.get("selection") == "argument":
+                info["selection"] = "argument"
+            if fact.get("scope") == "snapshot-return-components":
+                info.update(scope="snapshot-return-components", indexUsed=fact["indexUsed"],
+                            unresolvedSites=fact["unresolvedSites"])
+                if fact["complete"]:
+                    info.update(invocations=fact["invocations"], openParameters=fact["openParameters"])
             if fact.get("assumptions"):
                 info["conditional"] = True
             comparison = fact.get("comparison")
@@ -415,6 +446,8 @@ def context_pages(report: dict, *, max_bytes: int = 65536) -> Iterator[bytes]:
               if key in report}
     if report.get("contractApplied") is True:
         header["contractApplied"] = True
+    if report.get("explainDifferences") is True:
+        header["explainDifferences"] = True
     if report.get("textAlignment") == "position":
         header["textAlignment"] = "position"
     header.update(sourceErrorCount=len(report["sourceErrors"]),
@@ -439,6 +472,9 @@ def context_pages(report: dict, *, max_bytes: int = 65536) -> Iterator[bytes]:
         for name in ("before", "after"):
             if name in item:
                 data[name] = _brief(item[name])
+        if "difference" in item and "explainDifferences" in header:
+            from .review_difference import brief as difference_brief
+            data["difference"] = difference_brief(item["difference"])
         if "textDelta" in item and "textAlignment" in header:
             from .review_text import brief
             data["textDelta"] = brief(item["textDelta"])

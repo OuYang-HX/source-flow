@@ -1,0 +1,187 @@
+"""Compose local expression DAGs with ordered vectors of incoming arguments.
+
+Each call chooses one vector for *all* uses of the callee's parameters.
+This preserves caller identity without enumerating unrelated combinations.
+"""
+from __future__ import annotations
+
+from .argument_selection import require_argument
+from .argument_sources import ArgumentSources, _Limit, _STEPS, _at
+from .callers import CallerIndexExhausted, CallerIndexUnavailable
+from .component_returns import _Expressions
+from .decision_errors import Exhausted, Unsupported
+from .direct_calls import IndexLimit, Unresolved
+from .event_order import _Unknown
+from .local_components import _CLASS, _LINKS, _LITERAL, _PARAM
+from .structure import FUNCTIONS, SyntaxIndexExhausted
+
+
+def describe(callers, file, node, unit, *, argument=False):
+    """Build a fresh answer. Neither unresolved nor truncated routes certify closure."""
+    query = _Snapshot(ArgumentSources(callers), file, unit)
+    result = dict(kind="argument-sources", scope="snapshot-return-components",
+                  complete=False, status="unsupported", comparison="unknown", nodes=[], reasons=[],
+                  assumptions=["resolved direct positional callers in the supplied snapshot only",
+                               "a parameter without such callers remains open",
+                               "same-file helpers, ordinary scalar operations, no indirect writes",
+                               "structural data only, no path, value or external control inference"])
+    try:
+        if argument:
+            result["selection"] = "argument"
+            require_argument(node, unit.lang)
+        mask = query.trace(node, argument)
+    except (Exhausted, CallerIndexExhausted, IndexLimit, SyntaxIndexExhausted, _Limit, RecursionError) as exc:
+        result.update(status="exhausted", reasons=[str(exc) or "snapshot component nesting limit exceeded"])
+    except (Unsupported, CallerIndexUnavailable, Unresolved, _Unknown) as exc:
+        result.update(reasons=[str(exc) or "unsupported snapshot expression"])
+    else:
+        result.update(complete=True, status="solved", comparison=_CLASS[mask], nodes=query.nodes,
+                      root=0, invocations=query.invocations, openParameters=query.open_parameters)
+    result["indexUsed"] = query.indexed
+    result["unresolvedSites"] = query.index.unresolved.total() if query.index is not None else None
+    return result
+
+
+class _Snapshot(_Expressions):
+    def trace(self, node, argument):
+        self.return_scopes = {}
+        self.calls = self.invocations = self.open_parameters = 0
+        self.segments = {}
+        self.owners = set()
+        self.active = set()
+        _, vectors = self.segment(self.file, self.unit, (node,), argument)
+        # References can reuse an entire upstream segment. Check composed
+        # depth on the final DAG too, including the longest route to a join.
+        self.check_bounds()
+        return self.union(v[0] for v in vectors)
+
+    @staticmethod
+    def union(values):
+        result = 0
+        for value in values:
+            result |= value
+        return result
+
+    def segment(self, file, unit, roots, argument):
+        """Return root ids and the possible *joint* masks of their written leaves."""
+        owner = file, unit.node
+        marker = owner, roots
+        self.spend(1 + len(roots))
+        if owner in self.active:
+            raise Unsupported("recursive caller component")
+        if len(self.active) > self.limits.depth:
+            raise Exhausted("snapshot caller depth limit exceeded")
+        if marker in self.segments:
+            return self.segments[marker]
+        self.owners.add(owner)
+        if len(self.owners) > self.limits.functions:
+            raise Exhausted("snapshot component function limit exceeded")
+        self.active.add(owner)
+        # The local solver walks one lexical scope at a time. Append its
+        # nodes to a single pool so all frame, edge and root ids stay unique.
+        self.file, self.unit = file, unit
+        self.ids, self.done = {}, {}
+        self.prepare(roots[0], argument=argument)
+        start = len(self.nodes)
+        ids = tuple(self.visit(node, 0)[0] for node in roots)
+        local = self.nodes[start:]
+        formals = [n for n in local if n["kind"] == "parameter"]
+        incoming = self.incoming(file, unit) if formals else ()
+        if not incoming:
+            self.open_parameters += len(formals)
+            for row in formals:
+                row["open"] = True
+            vectors = (tuple(self.done[node][1] for node in roots),)
+        else:
+            signature = self.formals
+            for row in formals:
+                row.update(kind="incoming-parameter", edges=[])
+            bindings = set()
+            for edge in incoming:
+                self.links += len(formals)
+                if self.links > min(_LINKS, self.callers.max_edges):
+                    raise Exhausted("snapshot component edge limit exceeded")
+                if (edge.owner.type not in FUNCTIONS or len(edge.file) > 1024
+                        or (edge.target.file, edge.target.unit) != owner
+                        or edge.target.params != signature or len(edge.target.arguments) != len(signature)):
+                    raise Unsupported("unsupported incoming binding")
+                lang = self.callers.ev.language_of(edge.file)
+                parent = self.callers.unit_for(edge.owner, lang)
+                actuals = tuple(edge.target.arguments[n["index"]] for n in formals)
+                self.spend(1 + edge.site.descendant_count)
+                require_argument(actuals[0], lang, bound=True)
+                targets, options = self.segment(edge.file, parent, actuals, True)
+                invocation = self.invocations
+                self.invocations += 1
+                for row, target in zip(formals, targets, strict=True):
+                    row["edges"].append(dict(to=target, call=_at(edge.file, edge.site), invocation=invocation))
+                self.spend(len(options))
+                bindings.update(options)
+                if len(bindings) > self.limits.paths:
+                    raise Exhausted("snapshot component vector limit exceeded")
+            vectors = self.combine(ids, local, formals, bindings)
+        self.active.remove(owner)
+        self.segments[marker] = ids, vectors
+        return ids, vectors
+
+    def incoming(self, file, unit):
+        if self.index is None:
+            self.indexed = True
+            self.index = self.callers.index(unit.lang)
+            if self.index.limited:
+                raise Exhausted("snapshot component binding limit exceeded")
+            if self.index.unresolved:
+                raise Unsupported("unresolved calls in snapshot language group")
+        return self.index.calls.get((file, unit.node), ())
+
+    def combine(self, roots, local, formals, bindings):
+        """Evaluate each local suffix once per distinct caller vector."""
+        merged = dict.fromkeys((n["id"] for n in local), 0)
+        vectors = set()
+        for binding in bindings:
+            self.spend(len(local))
+            masks = {row["id"]: value for row, value in zip(formals, binding, strict=True)}
+
+            def visit(idx):
+                if idx not in masks:
+                    row = self.nodes[idx]
+                    if row["kind"] == "literal":
+                        masks[idx] = _LITERAL
+                    else:
+                        parts = [visit(edge["to"]) for edge in row["edges"]]
+                        # A parameter-free sum requires both operands to
+                        # admit a literal expansion in the same invocation.
+                        masks[idx] = (_PARAM if row["kind"] == "plus" and _PARAM in parts
+                                      else self.union(parts))
+                return masks[idx]
+
+            vectors.add(tuple(visit(i) for i in roots))
+            for idx, mask in masks.items():
+                merged[idx] |= mask
+        for row in local:
+            row["comparison"] = _CLASS[merged[row["id"]]]
+        return tuple(sorted(vectors))
+
+    def check_bounds(self):
+        if len(set(self.signatures).union(owner for _, owner in self.owners)) > self.limits.functions:
+            raise Exhausted("snapshot component function limit exceeded")
+        heights = {}
+        sites = 0
+        for row in self.nodes:
+            sites += 1 + sum(k in row for k in ("formal", "argument", "returned", "target"))
+            sites += sum("definition" in e or "call" in e for e in row.get("edges", ()))
+        if sites > self.limits.sites:
+            raise Exhausted("snapshot component evidence limit exceeded")
+
+        def height(idx):
+            if idx not in heights:
+                row = self.nodes[idx]
+                children = [height(edge["to"]) for edge in row.get("edges", ())]
+                step = row["kind"] in {"call-return", "incoming-parameter"}
+                heights[idx] = (max((d + 1 for d, _ in children), default=0),
+                                step + max((n for _, n in children), default=0))
+            return heights[idx]
+
+        depth, calls = height(0)
+        if depth > _STEPS or calls > self.limits.depth:
+            raise Exhausted("snapshot component route limit exceeded")

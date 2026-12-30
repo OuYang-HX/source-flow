@@ -1,4 +1,4 @@
-# source-flow 0.71.0
+# source-flow 0.72.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -7,6 +7,8 @@
 主要场景是 PR 增量检视。可以直接比较指定文件中的函数，在编辑器里按源码位置查询，或者沿用现有 ast-grep 规则，只求解命中位置关心的事实。输出中同时保留结论、源码位置和无法确认的原因，供人工或模型继续检视。
 
 **已有 ast-grep 规则时**，可以[直接读命中记录并比较 PR](docs/pr-guide.zh.md)。用 `source-flow capabilities --fact argument_sources` 查看[支持的选项](evaluation/quality/capabilities.md)。单版用 `decide --ast-grep`，对比 Git 提交用 `review --capture` 或 `review --match`。显式契约在两侧分别绑定。依赖外部假设、未求解或无法确认的结果仍需复核。
+
+**从调用的某个实参倒查时**，可以选中[整个实参并追到调用方](docs/caller-components.zh.md)，同时保留同一次调用的参数组合。用 `--explain-differences` 给待审的前后版本标出一处差异。只看来源类别无法判断实际值或外部可控性。
 
 **两版都能证明文本固定时**，内容仍可能变了。对布尔输入、局部字段别名和简单同文件辅助函数，可用 [`choices="composed-text"` 和 `--align-text-parameters`](docs/paired-text.zh.md) 按形参位置核对。结果区分文本变化与到达条件变化，只把行号或计数写入报告。
 
@@ -577,6 +579,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.69 Java 条件真值](evaluation/quality/umber.md)在 SARD 111 已用回归组的 94 个方法中，把待审从 76 个降至 34 个，保留全部 34 个正例。16 处路径未决仍保留。显式开启后，单独查询公开组条件的复查耗时约为原来的 2.00 至 2.36 倍。
 
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
+
+[按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
 
 [0.71 合并测量](evaluation/quality/paired.md)中，180 个普通文本问题有 90 个可变、90 个固定。按“可变或未决就复核”的约定，组合求值将这一组的待审数从 180 降至 90。另有 120 对普通 PR，单看分组会漏掉 36 对变化，按输入逐行比较后都识别出来。这项比较只提供事实，实际队列不变。多组件可达性组的 72 个普通问题有 4 个与预存行号不符。
 

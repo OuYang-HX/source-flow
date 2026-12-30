@@ -1,0 +1,45 @@
+# 从 PR 的一个实参倒查它由什么组成
+
+已经有 ast-grep 规则时，用 `$X` 捕获完整的位置实参，保留匹配记录里的文件名、文本和 UTF-8 字节区间。对下面的 `mark(add(n))`，选中 `add(n)`。这里问的是这个参数由哪些代码位置组成。
+
+```python
+def mark(a): return a
+def add(x): return x + 2
+def picture(n): return mark(add(n))
+def board(): return picture(7)
+```
+
+## 先把查询范围选小
+
+| 希望看到什么 | `argument_sources` 契约 |
+|---|---|
+| 本函数内的简单局部定义、括号、加法与形参 | `{"boundary":"function","selection":"argument"}` |
+| 再展开同文件的简单辅助函数返回式 | `{"boundary":"function","selection":"argument","returns":"expressions"}` |
+| 继续沿本次提供的文件找直接调用方 | `{"boundary":"snapshot","selection":"argument","returns":"expressions"}` |
+
+本例第一种查询遇到 `add` 会报告未支持。第二种能指出 `2` 和 `picture` 的形参 `n`。第三种再把 `n` 关联到 `board` 中的 `7`，得到 `literal-only`。去掉 `board` 时，`n` 仍然开放。加入另一条 `def copy(t): return picture(t)` 时，两种调用都存在，结果为 `mixed`。
+
+对于 `draw(x, y)` 中的 `x + y`，若来处分别是 `draw(p, 1)` 和 `draw(2, q)`，两种调用各有一个开放参数。调用编号 `invocation` 让同一次调用的实参保持在一起，不会拼出从未出现的 `draw(2, 1)`。返回式中的形参也只展开到当前调用的实参。查看完整报告的 `nodes` 可沿 `edges[].to` 回到每一处源码。
+
+## 复用现有的匹配结果
+
+[准备两个提交各自的记录](pr-guide.zh.md)。文件列表须包含需要分析的源码。只给出改动文件时，未提供的调用方不在结论范围内。
+
+```sh
+source-flow review --base HEAD~1 --head HEAD \
+  --before before.ndjson --after after.ndjson --capture X \
+  --facts argument_sources \
+  --contract '{"boundary":"snapshot","selection":"argument","returns":"expressions"}' \
+  --explain-differences --format context-pages -- draw.py
+```
+
+`selection` 省略时沿用局部变量读取入口。指定 `argument` 时，要求普通、直接、位置传参的完整实参，包括属于该实参的分组括号。命名传参、展开、列表内写入和部分子表达式留给复核。上述入口用于 Java、JavaScript、TypeScript、TSX、ArkTS、Python、Go、Rust、C、C++ 的受支持子集。SQL 使用单独的查询事实。
+
+两边都能配对且需复核时，`--explain-differences` 最多给一处可观察差异。`result` 是结果字段有变，`evidence` 说明证据不同，`unmapped` 表示未能可靠映射位置，`limit` 表示比较预算用尽。它不改变排队结果，也不保证找到了根因。部分记录没有可用提示。新来源契约在模型上下文里另给最多三个叶子位置和省略数。查看完整图时用 `--format report`，默认不输出具体值。
+
+## 怎样解释范围
+
+- `literal-only` 只说明在给定源码和假设内，结构数据叶子全是字面量。控制条件、间接写入、动态分派、未提供的文件以及同名重载都需要另外核实。这个分类不能证明值在两版相同或行为安全。
+- `parameter-component` 说明每一种可展开的组合都带有开放形参。`mixed` 表示也有仅含字面量的组合。参数可能来自固定上游，计算也可能抵消其影响。这两类均无法直接证明外部可控。
+- 回查到形参时才建调用索引。`indexUsed` 记录是否触发，`openParameters` 记录没有已知调用方的形参节点数。若索引中该语言组有无法绑定的调用，哪怕与所查位置无关，也会放弃跨调用结论。未触发索引时 `unresolvedSites` 为 `null`。
+- 递归、超限、缺失或无法确认的绑定保留未决，不能用已找到的部分叶子关闭问题。单次快照回查最多 96 个节点、128 条边、256 处证据、32 个函数、6 层调用、64 组来源组合和 8192 单位工作量。外层索引也有独立限制。超过预算后缩小输入范围要重新确认假设。

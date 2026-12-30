@@ -166,7 +166,6 @@ class Evaluator:
                     self._languages.pop(file, None)
                     self._invalid_sources.discard(file)
                     self._errors[file] = "ambiguous .h file: specify c or cpp"
-        self._project = registry.Project(self._roots, self._languages)
         self._trace_files = {root: file for file, root in self._roots.items()} if explain else None
 
     @property
@@ -183,6 +182,12 @@ class Evaluator:
     def java_index(self) -> str:
         """Budget for Java direct calls. Other language groups keep their own limits."""
         return self._java_index
+
+    @cached_property
+    def _project(self):
+        # Registry grouping is only needed by non-Java value adapters.
+        # Updated snapshots may share roots, never this per-file index.
+        return registry.Project(self._roots, self._languages)
 
     @cached_property
     def _java(self):

@@ -685,7 +685,8 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
            stats: dict | None = None, java_index: str = "syntax",
            incremental_syntax: bool = False, prepared_base: PreparedBase | None = None,
            pending_only: bool = False, contract: dict | None = None,
-           whole_match: bool = False, align_text_parameters: bool = False) -> dict:
+           whole_match: bool = False, align_text_parameters: bool = False,
+           explain_differences: bool = False) -> dict:
     """Compare explicit records or, when omitted, functions from the supplied files.
 
     None as the base selects a full snapshot. With only head records, project
@@ -700,7 +701,13 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     both sides. Explicit assumptions and incomplete facts still need review.
     align_text_parameters compares text on corresponding Boolean input rows
     in a paired composed-text review. It never changes the review decision.
+    explain_differences optionally points at one observable fact or evidence
+    difference in a paired, pending item. The location does not imply cause.
     """
+    if type(explain_differences) is not bool:
+        raise TypeError("explain_differences must be a bool")
+    if explain_differences and before is None:
+        raise ValueError("difference explanations require a baseline snapshot")
     if type(align_text_parameters) is not bool:
         raise TypeError("align_text_parameters must be a bool")
     if type(whole_match) is not bool:
@@ -808,6 +815,11 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         site = b or a
         item = dict(file=site.file, ruleId=site.rule, capture=site.label, status=status,
                     needsReview=status != "unchanged", reasons=reasons)
+        if explain_differences and item["needsReview"] and a is not None and b is not None:
+            from .review_difference import difference
+            observation = difference(a, b, maps)
+            if observation is not None:
+                item["difference"] = observation
         if alignment is not None:
             item["textDelta"] = alignment.compare(a, b, bad_files)
         if a is not None:
@@ -825,6 +837,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         **({"analyses": list(selected)} if selected else {}),
         **({"contractApplied": True} if contract is not None else {}),
         **({"textAlignment": "position"} if alignment is not None else {}),
+        **({"explainDifferences": True} if explain_differences else {}),
         "changedFiles": changed,
         "sourceErrors": errors,
         "mappingLimited": sorted(f for f, index in maps.cache.items() if index.limited),
