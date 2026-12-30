@@ -1,0 +1,5138 @@
+[
+  [
+    {
+      "byteOffset": {
+        "end": 38,
+        "start": 33
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson01.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 23,
+                "start": 19
+              },
+              "file": "lesson01.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 38,
+                "start": 33
+              },
+              "file": "lesson01.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson01.sql",
+      "language": "sql",
+      "line": 3,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 38,
+        "start": 33
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson01.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 23,
+                "start": 19
+              },
+              "file": "lesson01.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 38,
+                "start": 33
+              },
+              "file": "lesson01.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson01.sql",
+      "language": "sql",
+      "line": 3,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 45,
+        "start": 44
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson02.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 25,
+                "start": 20
+              },
+              "file": "lesson02.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 45,
+                "start": 44
+              },
+              "file": "lesson02.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson02.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 45,
+        "start": 44
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson02.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 25,
+                "start": 20
+              },
+              "file": "lesson02.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 45,
+                "start": 44
+              },
+              "file": "lesson02.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson02.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 57,
+        "start": 49
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson02.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 34,
+                "start": 27
+              },
+              "file": "lesson02.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 57,
+                "start": 49
+              },
+              "file": "lesson02.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson02.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 57,
+        "start": 49
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson02.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 34,
+                "start": 27
+              },
+              "file": "lesson02.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 57,
+                "start": 49
+              },
+              "file": "lesson02.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson02.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 55,
+        "start": 50
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson03.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 25,
+                "start": 18
+              },
+              "file": "lesson03.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 55,
+                "start": 50
+              },
+              "file": "lesson03.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson03.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 55,
+        "start": 50
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson03.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 25,
+                "start": 18
+              },
+              "file": "lesson03.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 55,
+                "start": 50
+              },
+              "file": "lesson03.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson03.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 62,
+        "start": 57
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson03.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 32,
+                "start": 29
+              },
+              "file": "lesson03.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 62,
+                "start": 57
+              },
+              "file": "lesson03.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson03.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 62,
+        "start": 57
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson03.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 32,
+                "start": 29
+              },
+              "file": "lesson03.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 62,
+                "start": 57
+              },
+              "file": "lesson03.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson03.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 65,
+        "start": 64
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson03.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 40,
+                "start": 36
+              },
+              "file": "lesson03.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 65,
+                "start": 64
+              },
+              "file": "lesson03.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson03.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 65,
+        "start": 64
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson03.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 40,
+                "start": 36
+              },
+              "file": "lesson03.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 65,
+                "start": 64
+              },
+              "file": "lesson03.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson03.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 62,
+        "start": 54
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 22,
+                "start": 19
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 62,
+                "start": 54
+              },
+              "file": "lesson04.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson04.sql",
+      "language": "sql",
+      "line": 3,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 62,
+        "start": 54
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 22,
+                "start": 19
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 62,
+                "start": 54
+              },
+              "file": "lesson04.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson04.sql",
+      "language": "sql",
+      "line": 3,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 72,
+        "start": 66
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 28,
+                "start": 24
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 72,
+                "start": 66
+              },
+              "file": "lesson04.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson04.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 72,
+        "start": 66
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 28,
+                "start": 24
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 72,
+                "start": 66
+              },
+              "file": "lesson04.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson04.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 81,
+        "start": 76
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 35,
+                "start": 30
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 81,
+                "start": 76
+              },
+              "file": "lesson04.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson04.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 81,
+        "start": 76
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 35,
+                "start": 30
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 81,
+                "start": 76
+              },
+              "file": "lesson04.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson04.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 86,
+        "start": 85
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 44,
+                "start": 37
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 86,
+                "start": 85
+              },
+              "file": "lesson04.sql",
+              "line": 6,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson04.sql",
+      "language": "sql",
+      "line": 6,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 86,
+        "start": 85
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 44,
+                "start": 37
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 86,
+                "start": 85
+              },
+              "file": "lesson04.sql",
+              "line": 6,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson04.sql",
+      "language": "sql",
+      "line": 6,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 67,
+        "start": 61
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 24,
+                "start": 20
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 67,
+                "start": 61
+              },
+              "file": "lesson05.sql",
+              "line": 7,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson05.sql",
+      "language": "sql",
+      "line": 7,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 67,
+        "start": 61
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 24,
+                "start": 20
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 67,
+                "start": 61
+              },
+              "file": "lesson05.sql",
+              "line": 7,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson05.sql",
+      "language": "sql",
+      "line": 7,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 76,
+        "start": 71
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 33,
+                "start": 28
+              },
+              "file": "lesson05.sql",
+              "line": 4,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 76,
+                "start": 71
+              },
+              "file": "lesson05.sql",
+              "line": 8,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson05.sql",
+      "language": "sql",
+      "line": 8,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 76,
+        "start": 71
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 33,
+                "start": 28
+              },
+              "file": "lesson05.sql",
+              "line": 4,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 76,
+                "start": 71
+              },
+              "file": "lesson05.sql",
+              "line": 8,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson05.sql",
+      "language": "sql",
+      "line": 8,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 84,
+        "start": 80
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 44,
+                "start": 37
+              },
+              "file": "lesson05.sql",
+              "line": 5,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 84,
+                "start": 80
+              },
+              "file": "lesson05.sql",
+              "line": 9,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson05.sql",
+      "language": "sql",
+      "line": 9,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 84,
+        "start": 80
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 44,
+                "start": 37
+              },
+              "file": "lesson05.sql",
+              "line": 5,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 84,
+                "start": 80
+              },
+              "file": "lesson05.sql",
+              "line": 9,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson05.sql",
+      "language": "sql",
+      "line": 9,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 90,
+        "start": 88
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 51,
+                "start": 48
+              },
+              "file": "lesson05.sql",
+              "line": 6,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 90,
+                "start": 88
+              },
+              "file": "lesson05.sql",
+              "line": 10,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson05.sql",
+      "language": "sql",
+      "line": 10,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 90,
+        "start": 88
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 51,
+                "start": 48
+              },
+              "file": "lesson05.sql",
+              "line": 6,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 90,
+                "start": 88
+              },
+              "file": "lesson05.sql",
+              "line": 10,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson05.sql",
+      "language": "sql",
+      "line": 10,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 51,
+        "start": 47
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 23,
+                "start": 18
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 51,
+                "start": 47
+              },
+              "file": "lesson06.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson06.sql",
+      "language": "sql",
+      "line": 2,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 51,
+        "start": 47
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 23,
+                "start": 18
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 51,
+                "start": 47
+              },
+              "file": "lesson06.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson06.sql",
+      "language": "sql",
+      "line": 2,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 58,
+        "start": 53
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 32,
+                "start": 25
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 58,
+                "start": 53
+              },
+              "file": "lesson06.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson06.sql",
+      "language": "sql",
+      "line": 2,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 58,
+        "start": 53
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 32,
+                "start": 25
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 58,
+                "start": 53
+              },
+              "file": "lesson06.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson06.sql",
+      "language": "sql",
+      "line": 2,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 61,
+        "start": 60
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 37,
+                "start": 34
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 61,
+                "start": 60
+              },
+              "file": "lesson06.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson06.sql",
+      "language": "sql",
+      "line": 2,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 61,
+        "start": 60
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 37,
+                "start": 34
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 61,
+                "start": 60
+              },
+              "file": "lesson06.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson06.sql",
+      "language": "sql",
+      "line": 2,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 50,
+        "start": 43
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson07.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 26,
+                "start": 19
+              },
+              "file": "lesson07.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 50,
+                "start": 43
+              },
+              "file": "lesson07.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson07.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 50,
+        "start": 43
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson07.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 26,
+                "start": 19
+              },
+              "file": "lesson07.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 50,
+                "start": 43
+              },
+              "file": "lesson07.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson07.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 58,
+        "start": 54
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson07.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 33,
+                "start": 30
+              },
+              "file": "lesson07.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 58,
+                "start": 54
+              },
+              "file": "lesson07.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson07.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 58,
+        "start": 54
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson07.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 33,
+                "start": 30
+              },
+              "file": "lesson07.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 58,
+                "start": 54
+              },
+              "file": "lesson07.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson07.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 41,
+        "start": 33
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson08.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 23,
+                "start": 20
+              },
+              "file": "lesson08.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 41,
+                "start": 33
+              },
+              "file": "lesson08.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson08.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 41,
+        "start": 33
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson08.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 23,
+                "start": 20
+              },
+              "file": "lesson08.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 41,
+                "start": 33
+              },
+              "file": "lesson08.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson08.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 63,
+        "start": 59
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 22,
+                "start": 18
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 63,
+                "start": 59
+              },
+              "file": "lesson09.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson09.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 63,
+        "start": 59
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 22,
+                "start": 18
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 63,
+                "start": 59
+              },
+              "file": "lesson09.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson09.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 69,
+        "start": 65
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 31,
+                "start": 26
+              },
+              "file": "lesson09.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 69,
+                "start": 65
+              },
+              "file": "lesson09.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson09.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 69,
+        "start": 65
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 31,
+                "start": 26
+              },
+              "file": "lesson09.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 69,
+                "start": 65
+              },
+              "file": "lesson09.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson09.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 76,
+        "start": 71
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 42,
+                "start": 35
+              },
+              "file": "lesson09.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 76,
+                "start": 71
+              },
+              "file": "lesson09.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson09.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 76,
+        "start": 71
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 42,
+                "start": 35
+              },
+              "file": "lesson09.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 76,
+                "start": 71
+              },
+              "file": "lesson09.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson09.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 83,
+        "start": 78
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 49,
+                "start": 46
+              },
+              "file": "lesson09.sql",
+              "line": 4,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 83,
+                "start": 78
+              },
+              "file": "lesson09.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson09.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 83,
+        "start": 78
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 49,
+                "start": 46
+              },
+              "file": "lesson09.sql",
+              "line": 4,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 83,
+                "start": 78
+              },
+              "file": "lesson09.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson09.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 49,
+        "start": 48
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 24,
+                "start": 19
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 49,
+                "start": 48
+              },
+              "file": "lesson10.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson10.sql",
+      "language": "sql",
+      "line": 3,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 49,
+        "start": 48
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 24,
+                "start": 19
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 49,
+                "start": 48
+              },
+              "file": "lesson10.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson10.sql",
+      "language": "sql",
+      "line": 3,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 58,
+        "start": 53
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 33,
+                "start": 26
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 58,
+                "start": 53
+              },
+              "file": "lesson10.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson10.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 58,
+        "start": 53
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 33,
+                "start": 26
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 58,
+                "start": 53
+              },
+              "file": "lesson10.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson10.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 67,
+        "start": 62
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 38,
+                "start": 35
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 67,
+                "start": 62
+              },
+              "file": "lesson10.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson10.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 67,
+        "start": 62
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 38,
+                "start": 35
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 67,
+                "start": 62
+              },
+              "file": "lesson10.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson10.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 52,
+        "start": 44
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson11.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 27,
+                "start": 20
+              },
+              "file": "lesson11.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 52,
+                "start": 44
+              },
+              "file": "lesson11.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson11.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 52,
+        "start": 44
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson11.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 27,
+                "start": 20
+              },
+              "file": "lesson11.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 52,
+                "start": 44
+              },
+              "file": "lesson11.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson11.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 64,
+        "start": 56
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson11.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 34,
+                "start": 31
+              },
+              "file": "lesson11.sql",
+              "line": 4,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 64,
+                "start": 56
+              },
+              "file": "lesson11.sql",
+              "line": 6,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson11.sql",
+      "language": "sql",
+      "line": 6,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 64,
+        "start": 56
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson11.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 34,
+                "start": 31
+              },
+              "file": "lesson11.sql",
+              "line": 4,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 64,
+                "start": 56
+              },
+              "file": "lesson11.sql",
+              "line": 6,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson11.sql",
+      "language": "sql",
+      "line": 6,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 54,
+        "start": 53
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 21,
+                "start": 18
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 54,
+                "start": 53
+              },
+              "file": "lesson12.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson12.sql",
+      "language": "sql",
+      "line": 2,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 54,
+        "start": 53
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 21,
+                "start": 18
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 54,
+                "start": 53
+              },
+              "file": "lesson12.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson12.sql",
+      "language": "sql",
+      "line": 2,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 57,
+        "start": 56
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 27,
+                "start": 23
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 57,
+                "start": 56
+              },
+              "file": "lesson12.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson12.sql",
+      "language": "sql",
+      "line": 2,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 57,
+        "start": 56
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 27,
+                "start": 23
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 57,
+                "start": 56
+              },
+              "file": "lesson12.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson12.sql",
+      "language": "sql",
+      "line": 2,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 60,
+        "start": 59
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 34,
+                "start": 29
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 60,
+                "start": 59
+              },
+              "file": "lesson12.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson12.sql",
+      "language": "sql",
+      "line": 2,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 60,
+        "start": 59
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 34,
+                "start": 29
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 60,
+                "start": 59
+              },
+              "file": "lesson12.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson12.sql",
+      "language": "sql",
+      "line": 2,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 63,
+        "start": 62
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 43,
+                "start": 36
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 63,
+                "start": 62
+              },
+              "file": "lesson12.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson12.sql",
+      "language": "sql",
+      "line": 2,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 63,
+        "start": 62
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 43,
+                "start": 36
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 63,
+                "start": 62
+              },
+              "file": "lesson12.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson12.sql",
+      "language": "sql",
+      "line": 2,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 59,
+        "start": 53
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson13.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 23,
+                "start": 19
+              },
+              "file": "lesson13.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 59,
+                "start": 53
+              },
+              "file": "lesson13.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson13.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 59,
+        "start": 53
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson13.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 23,
+                "start": 19
+              },
+              "file": "lesson13.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 59,
+                "start": 53
+              },
+              "file": "lesson13.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson13.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 69,
+        "start": 63
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson13.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 32,
+                "start": 27
+              },
+              "file": "lesson13.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 69,
+                "start": 63
+              },
+              "file": "lesson13.sql",
+              "line": 6,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson13.sql",
+      "language": "sql",
+      "line": 6,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 69,
+        "start": 63
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson13.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 32,
+                "start": 27
+              },
+              "file": "lesson13.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 69,
+                "start": 63
+              },
+              "file": "lesson13.sql",
+              "line": 6,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson13.sql",
+      "language": "sql",
+      "line": 6,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 79,
+        "start": 73
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson13.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 43,
+                "start": 36
+              },
+              "file": "lesson13.sql",
+              "line": 4,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 79,
+                "start": 73
+              },
+              "file": "lesson13.sql",
+              "line": 7,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson13.sql",
+      "language": "sql",
+      "line": 7,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 79,
+        "start": 73
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson13.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 43,
+                "start": 36
+              },
+              "file": "lesson13.sql",
+              "line": 4,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 79,
+                "start": 73
+              },
+              "file": "lesson13.sql",
+              "line": 7,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson13.sql",
+      "language": "sql",
+      "line": 7,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 66,
+        "start": 55
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 25,
+                "start": 20
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 66,
+                "start": 55
+              },
+              "file": "lesson14.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson14.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 66,
+        "start": 55
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "brush",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 25,
+                "start": 20
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 66,
+                "start": 55
+              },
+              "file": "lesson14.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson14.sql",
+      "language": "sql",
+      "line": 4,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 81,
+        "start": 70
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 34,
+                "start": 27
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 81,
+                "start": 70
+              },
+              "file": "lesson14.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson14.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 81,
+        "start": 70
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 34,
+                "start": 27
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 81,
+                "start": 70
+              },
+              "file": "lesson14.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson14.sql",
+      "language": "sql",
+      "line": 5,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 90,
+        "start": 85
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 39,
+                "start": 36
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 90,
+                "start": 85
+              },
+              "file": "lesson14.sql",
+              "line": 6,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson14.sql",
+      "language": "sql",
+      "line": 6,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 90,
+        "start": 85
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 39,
+                "start": 36
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 90,
+                "start": 85
+              },
+              "file": "lesson14.sql",
+              "line": 6,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson14.sql",
+      "language": "sql",
+      "line": 6,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 95,
+        "start": 94
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 45,
+                "start": 41
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 95,
+                "start": 94
+              },
+              "file": "lesson14.sql",
+              "line": 7,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson14.sql",
+      "language": "sql",
+      "line": 7,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 95,
+        "start": 94
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 45,
+                "start": 41
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 95,
+                "start": 94
+              },
+              "file": "lesson14.sql",
+              "line": 7,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "kind": "storage-values",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson14.sql",
+      "language": "sql",
+      "line": 7,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 45,
+        "start": 42
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson15.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 25,
+                "start": 18
+              },
+              "file": "lesson15.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 45,
+                "start": 42
+              },
+              "file": "lesson15.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson15.sql",
+      "language": "sql",
+      "line": 3,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 45,
+        "start": 42
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson15.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 25,
+                "start": 18
+              },
+              "file": "lesson15.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 45,
+                "start": 42
+              },
+              "file": "lesson15.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson15.sql",
+      "language": "sql",
+      "line": 3,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 52,
+        "start": 47
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson15.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 32,
+                "start": 29
+              },
+              "file": "lesson15.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 52,
+                "start": 47
+              },
+              "file": "lesson15.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson15.sql",
+      "language": "sql",
+      "line": 3,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 52,
+        "start": 47
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "assumptions": [
+            "sqlite-ordinary-insert",
+            "successful write"
+          ],
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson15.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 32,
+                "start": 29
+              },
+              "file": "lesson15.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 52,
+                "start": 47
+              },
+              "file": "lesson15.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "kind": "storage-values",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson15.sql",
+      "language": "sql",
+      "line": 3,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 32,
+        "start": 31
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false,
+          "evidence": [],
+          "kind": "storage-values",
+          "reasons": [
+            "unsupported INSERT syntax"
+          ]
+        }
+      },
+      "file": "guard0.sql",
+      "language": "sql",
+      "line": 1,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 32,
+        "start": 31
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false,
+          "evidence": [],
+          "kind": "storage-values",
+          "reasons": [
+            "unsupported INSERT syntax"
+          ]
+        }
+      },
+      "file": "guard0.sql",
+      "language": "sql",
+      "line": 1,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 42,
+        "start": 37
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false,
+          "evidence": [],
+          "kind": "storage-values",
+          "reasons": [
+            "unsupported INSERT syntax"
+          ]
+        }
+      },
+      "file": "guard1.sql",
+      "language": "sql",
+      "line": 1,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 42,
+        "start": 37
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false,
+          "evidence": [],
+          "kind": "storage-values",
+          "reasons": [
+            "unsupported INSERT syntax"
+          ]
+        }
+      },
+      "file": "guard1.sql",
+      "language": "sql",
+      "line": 1,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 32,
+        "start": 31
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false,
+          "evidence": [],
+          "kind": "storage-values",
+          "reasons": [
+            "unsupported INSERT syntax"
+          ]
+        }
+      },
+      "file": "guard2.sql",
+      "language": "sql",
+      "line": 1,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 32,
+        "start": 31
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false,
+          "evidence": [],
+          "kind": "storage-values",
+          "reasons": [
+            "unsupported INSERT syntax"
+          ]
+        }
+      },
+      "file": "guard2.sql",
+      "language": "sql",
+      "line": 1,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 31,
+        "start": 30
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false,
+          "evidence": [],
+          "kind": "storage-values",
+          "reasons": [
+            "unsupported INSERT syntax"
+          ]
+        }
+      },
+      "file": "guard3.sql",
+      "language": "sql",
+      "line": 1,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 31,
+        "start": 30
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false,
+          "evidence": [],
+          "kind": "storage-values",
+          "reasons": [
+            "unsupported INSERT syntax"
+          ]
+        }
+      },
+      "file": "guard3.sql",
+      "language": "sql",
+      "line": 1,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 32,
+        "start": 31
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false,
+          "evidence": [],
+          "kind": "storage-values",
+          "reasons": [
+            "unsupported INSERT syntax"
+          ]
+        }
+      },
+      "file": "guard4.sql",
+      "language": "sql",
+      "line": 1,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 32,
+        "start": 31
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false,
+          "evidence": [],
+          "kind": "storage-values",
+          "reasons": [
+            "unsupported INSERT syntax"
+          ]
+        }
+      },
+      "file": "guard4.sql",
+      "language": "sql",
+      "line": 1,
+      "scope": []
+    }
+  ],
+  [
+    {
+      "byteOffset": {
+        "end": 36,
+        "start": 35
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false,
+          "evidence": [],
+          "kind": "storage-values",
+          "reasons": [
+            "unsupported INSERT syntax"
+          ]
+        }
+      },
+      "file": "guard5.sql",
+      "language": "sql",
+      "line": 1,
+      "scope": []
+    },
+    {
+      "byteOffset": {
+        "end": 36,
+        "start": 35
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false,
+          "evidence": [],
+          "kind": "storage-values",
+          "reasons": [
+            "unsupported INSERT syntax"
+          ]
+        }
+      },
+      "file": "guard5.sql",
+      "language": "sql",
+      "line": 1,
+      "scope": []
+    }
+  ]
+]

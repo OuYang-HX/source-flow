@@ -51,3 +51,18 @@ evaluation/quality/results/storage_values/** text eol=lf
 jstring/storage_values.py text eol=lf
 tests/test_receiver_cost.py text eol=lf
 tests/test_storage_values.py text eol=lf
+evaluation/quality/results/java_field_exercises/** text eol=lf
+evaluation/quality/results/sql_contract_transfer/** text eol=lf
+evaluation/quality/results/sql_range_exercises/** text eol=lf
+evaluation/quality/results/receiver_joins/** text eol=lf
+evaluation/quality/java_field_exercises.* text eol=lf
+evaluation/quality/receiver_joins* text eol=lf
+evaluation/quality/receiver_sanity.py text eol=lf
+evaluation/quality/sql_contract_transfer.* text eol=lf
+evaluation/quality/sql_range_exercises.* text eol=lf
+tests/test_sql_range_exercises.py text eol=lf
+evaluation/quality/results/receiver_joins/*.gz binary
+evaluation/quality/results/receiver_joins/sanity/*.gz binary
+# Keep the original bytes of these two preregistered experiments.
+evaluation/quality/drawing-slice/protocol.md whitespace=-blank-at-eol
+evaluation/quality/receiver_joins_cases.py whitespace=-blank-at-eof

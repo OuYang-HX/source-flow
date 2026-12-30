@@ -1,0 +1,104 @@
+{
+  "engine": "af82a0b044ca30e13ac692dd08d5fe1df11fc93d1c38a33fe4d17a622bb8bca9",
+  "rounds": 24,
+  "python": "3.13.5",
+  "script_sha256": "36d5f9400b6f5e4a812dcf0708af14fca25aa84e94c58028027e4b1d1bcec0ed",
+  "results": [
+    {
+      "case": "single",
+      "queries": 1,
+      "fact": "inferred_constraints",
+      "complete": 1,
+      "median_cold_ms": 2.95475,
+      "median_reuse_ms": 0.02665
+    },
+    {
+      "case": "single",
+      "queries": 1,
+      "fact": "receiver_constraints",
+      "complete": 1,
+      "median_cold_ms": 2.9756,
+      "median_reuse_ms": 0.02655
+    },
+    {
+      "case": "single",
+      "queries": 100,
+      "fact": "inferred_constraints",
+      "complete": 100,
+      "median_cold_ms": 61.4912,
+      "median_reuse_ms": 1.65895
+    },
+    {
+      "case": "single",
+      "queries": 100,
+      "fact": "receiver_constraints",
+      "complete": 100,
+      "median_cold_ms": 62.9285,
+      "median_reuse_ms": 1.66105
+    },
+    {
+      "case": "joined",
+      "queries": 1,
+      "fact": "inferred_constraints",
+      "complete": 0,
+      "median_cold_ms": 4.3596,
+      "median_reuse_ms": 0.0256
+    },
+    {
+      "case": "joined",
+      "queries": 1,
+      "fact": "receiver_constraints",
+      "complete": 1,
+      "median_cold_ms": 4.8534,
+      "median_reuse_ms": 0.02915
+    },
+    {
+      "case": "joined",
+      "queries": 100,
+      "fact": "inferred_constraints",
+      "complete": 0,
+      "median_cold_ms": 99.42175,
+      "median_reuse_ms": 1.38575
+    },
+    {
+      "case": "joined",
+      "queries": 100,
+      "fact": "receiver_constraints",
+      "complete": 100,
+      "median_cold_ms": 139.49305,
+      "median_reuse_ms": 1.84685
+    },
+    {
+      "case": "open",
+      "queries": 1,
+      "fact": "inferred_constraints",
+      "complete": 0,
+      "median_cold_ms": 2.51305,
+      "median_reuse_ms": 0.02435
+    },
+    {
+      "case": "open",
+      "queries": 1,
+      "fact": "receiver_constraints",
+      "complete": 0,
+      "median_cold_ms": 2.54395,
+      "median_reuse_ms": 0.02445
+    },
+    {
+      "case": "open",
+      "queries": 100,
+      "fact": "inferred_constraints",
+      "complete": 0,
+      "median_cold_ms": 49.2911,
+      "median_reuse_ms": 1.35815
+    },
+    {
+      "case": "open",
+      "queries": 100,
+      "fact": "receiver_constraints",
+      "complete": 0,
+      "median_cold_ms": 54.73875,
+      "median_reuse_ms": 1.30805
+    }
+  ]
+}

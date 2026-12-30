@@ -1,4 +1,4 @@
-# source-flow 0.32.0
+# source-flow 0.33.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -82,6 +82,8 @@
 | [`type_partitions`](evaluation/quality/type_partitions.md) | 哪些原始类型会通过条件？ | Python、JS、TS、TSX、ArkTS，须给出有限类型域。可选传入预期集合 |
 | [`query_outline`](evaluation/quality/query_outline.md) | 最外层查询直接引用哪些关系、连接与子查询？ | SQL 单条 SELECT 的外层结构，嵌套查询只报告位置 |
 | [`field_mapping`](evaluation/quality/mapping_exercises.md) | 从记录转换成新记录或列表时，指定字段的整数值是否保持？ | Python、JS、TS、TSX 简单转换，须给出输入范围与目标字段或下标 |
+| [`receiver_constraints`](evaluation/quality/joins.md) | 局部对象经过分支合流后，会执行哪些方法？ | Java 最多四个确定的候选分配点，按声明选择重载，按对象选择实现，合并正常返回的整数结果 |
+| [`storage_values`](evaluation/quality/joins.md) | 给定 SQLite 列亲和性，写入的字面量会以什么类型保存？ | 普通表单行显式 INSERT，可选给出每列允许的存储类，需提供契约 |
 | [`scoped_symbols`、`allocation_contexts`](evaluation/quality/numeric.md) | 标识符属于哪次声明？新建的具体对象能否确定调用目标？ | Java 传统 switch、异常参数与普通对象分配，区分完整、部分和未决的调用链 |
 | [`inferred_constraints`、`finite_influence`](evaluation/quality/numeric.md) | 结果比静态类型的范围更小吗？只改变一个形参会改变结果吗？ | Java 整数表达式的额外限制，含[调用适用性和返回位置](evaluation/quality/calls.md)、[接收者与实现定位](evaluation/quality/projections.md)。形参影响需要明确给出有限输入区间 |
 | [`native_updates`、`go_updates`、`number_bits`](evaluation/quality/numeric.md) | 一次赋值或位操作保留了数学整数结果吗？ | C、C++ 的数据模型和输入区间，Go 的计数器更新，JavaScript、TypeScript、TSX 的 Number 位操作 |
@@ -467,6 +469,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.31 批量检视](evaluation/quality/batches.md)加入进程内 `Inspector.annotate`，复用求解器进程并校验匹配位置，提供三台机器的分项计时和可复现实验。新增字段映射契约后，[累计矩阵](evaluation/quality/results/batches/overview.csv)涉及 187/957 个编号，其中 6 个有独立评分、102 个有条件事实、79 个仅有语法样例。
 
 [0.32 大批量查询和 Rust 实验](evaluation/quality/scaling.md)增加按声明计量的 Java 直接调用索引和 `annotate` 查询窗口。保留同一快照内的完整声明，分批释放局部分析结果。主包使用优化后的 Python 活跃变量求解器，Rust 实验独立复核。
+
+[0.33 Java 接收者和 SQL 存储](evaluation/quality/joins.md)按字段声明区分同名成员。新增的按需查询在 72 个有限分派位置中有 54 个同时给准值和实际方法、返回位置，旧查询为 2 个。加入 SQLite 存储类条件练习后，[累计矩阵](evaluation/quality/results/joins/overview.csv)涉及 188/957 个现行编号，其中 6 个有独立评分。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

@@ -1,0 +1,308 @@
+{
+  "engineSha256": "af82a0b044ca30e13ac692dd08d5fe1df11fc93d1c38a33fe4d17a622bb8bca9",
+  "evidence": {
+    "observations.json": "ee619581acbf8a7257d98a5e578af6b8409e862223ded29620f87f8d247825bd"
+  },
+  "panels": {
+    "fields": {
+      "exercises": {
+        "baseline": {
+          "answers": "29ede731a8557faa6516d85a08024a8b3691ee50d2ff6f90ca41833dba5600c9",
+          "grades": {
+            "control": {
+              "inferred_constraints": {
+                "unknown": 12
+              },
+              "state": {
+                "unknown": 12
+              }
+            },
+            "hidden": {
+              "inferred_constraints": {
+                "unknown": 18
+              },
+              "state": {
+                "unknown": 18
+              }
+            },
+            "inherited": {
+              "inferred_constraints": {
+                "unknown": 18
+              },
+              "state": {
+                "unknown": 18
+              }
+            }
+          }
+        },
+        "candidate": {
+          "answers": "13a6d807fb7ef0ebbdc9947d2f50943c9eb067994644a9aa5c94b407e33124d0",
+          "grades": {
+            "control": {
+              "inferred_constraints": {
+                "exact": 12
+              },
+              "state": {
+                "unknown": 12
+              }
+            },
+            "hidden": {
+              "inferred_constraints": {
+                "exact": 18
+              },
+              "state": {
+                "unknown": 18
+              }
+            },
+            "inherited": {
+              "inferred_constraints": {
+                "exact": 18
+              },
+              "state": {
+                "unknown": 18
+              }
+            }
+          }
+        }
+      },
+      "regressions": [
+        {
+          "inferred": [
+            4
+          ],
+          "must": [
+            [
+              "b",
+              "x"
+            ],
+            [
+              "s",
+              "c"
+            ]
+          ],
+          "state": 4
+        },
+        {
+          "inferred": [
+            2
+          ],
+          "must": [
+            [
+              "a",
+              "x"
+            ],
+            [
+              "s",
+              "c"
+            ]
+          ],
+          "state": 2
+        }
+      ]
+    },
+    "receivers": {
+      "joins": {
+        "extra": "a6f98b57988410f1fa0997731558cd8f50d2b8156a1d49a5d1218b28dcfcaed6",
+        "first": "f0cc0ca23cd1d96d001ae5a1c3109e3233da1266e8a5c98e29965995a823cdf4",
+        "registered": {
+          "finite": {
+            "call": 2,
+            "exact": 2,
+            "intType": 2,
+            "location": 2,
+            "method-exact": 2,
+            "queries": 72,
+            "receiver": 2,
+            "result-exact": 2,
+            "unresolved": 70,
+            "withRuntimePositions": 2
+          },
+          "incomplete": {
+            "queries": 3,
+            "unresolved": 3
+          },
+          "open": {
+            "queries": 7,
+            "unresolved": 7
+          }
+        },
+        "supplement": {
+          "finite": {
+            "call": 55,
+            "exact": 54,
+            "intType": 55,
+            "location": 55,
+            "method-exact": 54,
+            "method-extra": 1,
+            "queries": 72,
+            "receiver": 55,
+            "result-exact": 54,
+            "result-extra": 1,
+            "unresolved": 17,
+            "wider": 1,
+            "withRuntimePositions": 54
+          },
+          "incomplete": {
+            "queries": 3,
+            "unresolved": 3
+          },
+          "open": {
+            "queries": 7,
+            "unresolved": 7
+          }
+        },
+        "targetCounts": {
+          "incomplete": {
+            "positions": 3,
+            "unresolved": 3
+          },
+          "more-targets": {
+            "exact": 13,
+            "positions": 16,
+            "runtimeExact": 13,
+            "unresolved": 3
+          },
+          "one-target": {
+            "exact": 11,
+            "positions": 19,
+            "runtimeExact": 11,
+            "unresolved": 7,
+            "wider": 1
+          },
+          "open": {
+            "positions": 7,
+            "unresolved": 7
+          },
+          "two-targets-one-value": {
+            "exact": 6,
+            "positions": 8,
+            "runtimeExact": 6,
+            "unresolved": 2
+          },
+          "two-targets-two-values": {
+            "exact": 24,
+            "positions": 29,
+            "runtimeExact": 24,
+            "unresolved": 5
+          }
+        },
+        "transitions": {
+          "exact -> exact": 2,
+          "unresolved -> exact": 52,
+          "unresolved -> unresolved": 27,
+          "unresolved -> wider": 1
+        }
+      },
+      "sanity": {
+        "extra": "17698fb9688b3754c7dee15a69c5a3891432136023f72c448f4f5aaed61a1b51",
+        "first": "2058c5d66166dccade27da0c3b798a664e87334a2b42701a735feb3a2d4b72c7",
+        "registered": {
+          "finite": {
+            "call": 36,
+            "exact": 36,
+            "intType": 36,
+            "location": 36,
+            "method-exact": 36,
+            "queries": 101,
+            "receiver": 36,
+            "result-exact": 36,
+            "unresolved": 65,
+            "withRuntimePositions": 36
+          },
+          "incomplete": {
+            "queries": 3,
+            "unresolved": 3
+          },
+          "invalid": {
+            "queries": 6,
+            "unresolved": 6
+          },
+          "open": {
+            "queries": 3,
+            "unresolved": 3
+          }
+        },
+        "supplement": {
+          "finite": {
+            "call": 54,
+            "exact": 53,
+            "intType": 54,
+            "location": 54,
+            "method-exact": 53,
+            "method-extra": 1,
+            "queries": 101,
+            "receiver": 54,
+            "result-exact": 53,
+            "result-extra": 1,
+            "unresolved": 47,
+            "wider": 1,
+            "withRuntimePositions": 53
+          },
+          "incomplete": {
+            "queries": 3,
+            "unresolved": 3
+          },
+          "invalid": {
+            "queries": 6,
+            "unresolved": 6
+          },
+          "open": {
+            "queries": 3,
+            "unresolved": 3
+          }
+        },
+        "targetCounts": null,
+        "transitions": {
+          "exact -> exact": 36,
+          "unresolved -> exact": 17,
+          "unresolved -> unresolved": 59,
+          "unresolved -> wider": 1
+        }
+      }
+    },
+    "storage": {
+      "ranges": {
+        "allLocatorMatches": 46,
+        "counts": {
+          "conditional": 42,
+          "correctNegative": 23,
+          "correctPositive": 19,
+          "negative": 23,
+          "negativeRetained": 23,
+          "positive": 19,
+          "positiveMissed": 0,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "files": 21,
+        "reached": {
+          "controlLocated": 2,
+          "controlNotLocated": 4,
+          "decisionLocated": 42
+        },
+        "scores": {
+          "decision": {
+            "passed": 42,
+            "total": 42
+          },
+          "guard": {
+            "passed": 6,
+            "total": 6
+          }
+        }
+      },
+      "transfer": {
+        "diagnostic": {
+          "aligned": 48,
+          "guarded": 5
+        },
+        "first": {
+          "guarded": 5,
+          "sql-column": 48
+        },
+        "originalPass": false
+      }
+    }
+  },
+  "schema": 1
+}

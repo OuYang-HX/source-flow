@@ -1,0 +1,92 @@
+{
+  "bytes_at": {
+    "source": "class Canvas                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    { void f(int n){drawWidth(n);} }",
+    "cap": [
+      4090,
+      4091
+    ],
+    "status": "Solved",
+    "definitions": 1
+  },
+  "parameters_at": {
+    "source": "class Canvas { void f(int n,int b0,int b1,int b2,int b3,int b4,int b5,int b6,int b7,int b8,int b9,int b10,int b11,int b12,int b13,int b14){drawWidth(n);} }",
+    "cap": [
+      149,
+      150
+    ],
+    "status": "Solved",
+    "definitions": 1
+  },
+  "depth_at": {
+    "source": "class Canvas { void f(int n){n=n+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1;drawWidth(n);} }",
+    "cap": [
+      75,
+      76
+    ],
+    "status": "Solved",
+    "definitions": 2
+  },
+  "statements_at": {
+    "source": "class Canvas { void f(int n){n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;drawWidth(n);} }",
+    "cap": [
+      291,
+      292
+    ],
+    "status": "Solved",
+    "definitions": 1
+  },
+  "definitions_at": {
+    "source": "class Canvas { void f(int n,int b){n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;drawWidth(n);} }",
+    "cap": [
+      417,
+      418
+    ],
+    "status": "Solved",
+    "definitions": 64
+  },
+  "bytes_over": {
+    "source": "class Canvas                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     { void f(int n){drawWidth(n);} }",
+    "cap": [
+      4091,
+      4092
+    ],
+    "status": "Exhausted",
+    "definitions": null
+  },
+  "parameters_over": {
+    "source": "class Canvas { void f(int n,int b0,int b1,int b2,int b3,int b4,int b5,int b6,int b7,int b8,int b9,int b10,int b11,int b12,int b13,int b14,int b15){drawWidth(n);} }",
+    "cap": [
+      157,
+      158
+    ],
+    "status": "Exhausted",
+    "definitions": null
+  },
+  "depth_over": {
+    "source": "class Canvas { void f(int n){n=n+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1;drawWidth(n);} }",
+    "cap": [
+      77,
+      78
+    ],
+    "status": "Exhausted",
+    "definitions": null
+  },
+  "statements_over": {
+    "source": "class Canvas { void f(int n){n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;n=1;drawWidth(n);} }",
+    "cap": [
+      295,
+      296
+    ],
+    "status": "Exhausted",
+    "definitions": null
+  },
+  "definitions_over": {
+    "source": "class Canvas { void f(int n,int b){n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;n=n+b;drawWidth(n);} }",
+    "cap": [
+      423,
+      424
+    ],
+    "status": "Exhausted",
+    "definitions": null
+  }
+}

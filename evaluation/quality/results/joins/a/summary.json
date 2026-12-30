@@ -1,0 +1,104 @@
+{
+  "engine": "af82a0b044ca30e13ac692dd08d5fe1df11fc93d1c38a33fe4d17a622bb8bca9",
+  "rounds": 24,
+  "python": "3.13.18",
+  "script_sha256": "36d5f9400b6f5e4a812dcf0708af14fca25aa84e94c58028027e4b1d1bcec0ed",
+  "results": [
+    {
+      "case": "single",
+      "queries": 1,
+      "fact": "inferred_constraints",
+      "complete": 1,
+      "median_cold_ms": 1.614836,
+      "median_reuse_ms": 0.018115
+    },
+    {
+      "case": "single",
+      "queries": 1,
+      "fact": "receiver_constraints",
+      "complete": 1,
+      "median_cold_ms": 1.6273045,
+      "median_reuse_ms": 0.0186655
+    },
+    {
+      "case": "single",
+      "queries": 100,
+      "fact": "inferred_constraints",
+      "complete": 100,
+      "median_cold_ms": 40.2018365,
+      "median_reuse_ms": 0.9694005
+    },
+    {
+      "case": "single",
+      "queries": 100,
+      "fact": "receiver_constraints",
+      "complete": 100,
+      "median_cold_ms": 39.926604,
+      "median_reuse_ms": 0.9444765
+    },
+    {
+      "case": "joined",
+      "queries": 1,
+      "fact": "inferred_constraints",
+      "complete": 0,
+      "median_cold_ms": 2.281085,
+      "median_reuse_ms": 0.016862
+    },
+    {
+      "case": "joined",
+      "queries": 1,
+      "fact": "receiver_constraints",
+      "complete": 1,
+      "median_cold_ms": 2.619159,
+      "median_reuse_ms": 0.021306
+    },
+    {
+      "case": "joined",
+      "queries": 100,
+      "fact": "inferred_constraints",
+      "complete": 0,
+      "median_cold_ms": 62.577931,
+      "median_reuse_ms": 0.7463085
+    },
+    {
+      "case": "joined",
+      "queries": 100,
+      "fact": "receiver_constraints",
+      "complete": 100,
+      "median_cold_ms": 91.1424165,
+      "median_reuse_ms": 1.2330515
+    },
+    {
+      "case": "open",
+      "queries": 1,
+      "fact": "inferred_constraints",
+      "complete": 0,
+      "median_cold_ms": 1.3189955,
+      "median_reuse_ms": 0.01584
+    },
+    {
+      "case": "open",
+      "queries": 1,
+      "fact": "receiver_constraints",
+      "complete": 0,
+      "median_cold_ms": 1.3902625,
+      "median_reuse_ms": 0.0159855
+    },
+    {
+      "case": "open",
+      "queries": 100,
+      "fact": "inferred_constraints",
+      "complete": 0,
+      "median_cold_ms": 29.663236,
+      "median_reuse_ms": 0.7419655
+    },
+    {
+      "case": "open",
+      "queries": 100,
+      "fact": "receiver_constraints",
+      "complete": 0,
+      "median_cold_ms": 32.575436,
+      "median_reuse_ms": 0.7273375
+    }
+  ]
+}

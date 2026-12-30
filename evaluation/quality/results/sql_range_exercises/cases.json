@@ -1,0 +1,3356 @@
+[
+  {
+    "contract": {
+      "columns": {
+        "tint": "INTEGER"
+      },
+      "expected": {
+        "tint": [
+          "INTEGER"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 38,
+        "start": 33
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson01.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 23,
+                "start": 19
+              },
+              "file": "lesson01.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 38,
+                "start": 33
+              },
+              "file": "lesson01.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson01.sql",
+      "language": "sql",
+      "line": 3
+    },
+    "source": "\nINSERT INTO dOTs (TiNt)\nVALUES ('007');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "REAL",
+        "palette": "TEXT"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER",
+          "TEXT"
+        ],
+        "palette": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 45,
+        "start": 44
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson02.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 25,
+                "start": 20
+              },
+              "file": "lesson02.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 45,
+                "start": 44
+              },
+              "file": "lesson02.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson02.sql",
+      "language": "sql",
+      "line": 4
+    },
+    "source": "\n\nINSERT INTO DoTs (BrUsh, PaLeTte)\nVALUES (8,\n  '朱红');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "REAL",
+        "palette": "TEXT"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER",
+          "TEXT"
+        ],
+        "palette": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 57,
+        "start": 49
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson02.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 34,
+                "start": 27
+              },
+              "file": "lesson02.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 57,
+                "start": 49
+              },
+              "file": "lesson02.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson02.sql",
+      "language": "sql",
+      "line": 5
+    },
+    "source": "\n\nINSERT INTO DoTs (BrUsh, PaLeTte)\nVALUES (8,\n  '朱红');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "NUMERIC",
+        "palette": "BLOB",
+        "tint": "TEXT"
+      },
+      "expected": {
+        "hue": [
+          "INTEGER",
+          "REAL"
+        ],
+        "palette": [
+          "BLOB"
+        ],
+        "tint": [
+          "INTEGER"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 55,
+        "start": 50
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson03.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 25,
+                "start": 18
+              },
+              "file": "lesson03.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 55,
+                "start": 50
+              },
+              "file": "lesson03.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson03.sql",
+      "language": "sql",
+      "line": 4
+    },
+    "source": "INSERT INTO dOTs (PaLeTte,\n  HuE,\n  TiNt)\nVALUES ('墨', '008', 9);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "NUMERIC",
+        "palette": "BLOB",
+        "tint": "TEXT"
+      },
+      "expected": {
+        "hue": [
+          "INTEGER",
+          "REAL"
+        ],
+        "palette": [
+          "BLOB"
+        ],
+        "tint": [
+          "INTEGER"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 62,
+        "start": 57
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson03.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 32,
+                "start": 29
+              },
+              "file": "lesson03.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 62,
+                "start": 57
+              },
+              "file": "lesson03.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson03.sql",
+      "language": "sql",
+      "line": 4
+    },
+    "source": "INSERT INTO dOTs (PaLeTte,\n  HuE,\n  TiNt)\nVALUES ('墨', '008', 9);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "NUMERIC",
+        "palette": "BLOB",
+        "tint": "TEXT"
+      },
+      "expected": {
+        "hue": [
+          "INTEGER",
+          "REAL"
+        ],
+        "palette": [
+          "BLOB"
+        ],
+        "tint": [
+          "INTEGER"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 65,
+        "start": 64
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "column": "tint",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson03.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 40,
+                "start": 36
+              },
+              "file": "lesson03.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 65,
+                "start": 64
+              },
+              "file": "lesson03.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson03.sql",
+      "language": "sql",
+      "line": 4
+    },
+    "source": "INSERT INTO dOTs (PaLeTte,\n  HuE,\n  TiNt)\nVALUES ('墨', '008', 9);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "INTEGER",
+        "hue": "TEXT",
+        "palette": "BLOB",
+        "tint": "REAL"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "TEXT",
+          "INTEGER"
+        ],
+        "tint": [
+          "REAL"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 62,
+        "start": 54
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 22,
+                "start": 19
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 62,
+                "start": 54
+              },
+              "file": "lesson04.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson04.sql",
+      "language": "sql",
+      "line": 3
+    },
+    "source": "\nINSERT INTO DoTs (HuE, TiNt, BrUsh, PaLeTte)\nVALUES ('蓝绿',\n  '0004',\n  'red',\n  5);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "INTEGER",
+        "hue": "TEXT",
+        "palette": "BLOB",
+        "tint": "REAL"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "TEXT",
+          "INTEGER"
+        ],
+        "tint": [
+          "REAL"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 72,
+        "start": 66
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 28,
+                "start": 24
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 72,
+                "start": 66
+              },
+              "file": "lesson04.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson04.sql",
+      "language": "sql",
+      "line": 4
+    },
+    "source": "\nINSERT INTO DoTs (HuE, TiNt, BrUsh, PaLeTte)\nVALUES ('蓝绿',\n  '0004',\n  'red',\n  5);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "INTEGER",
+        "hue": "TEXT",
+        "palette": "BLOB",
+        "tint": "REAL"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "TEXT",
+          "INTEGER"
+        ],
+        "tint": [
+          "REAL"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 81,
+        "start": 76
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 35,
+                "start": 30
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 81,
+                "start": 76
+              },
+              "file": "lesson04.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson04.sql",
+      "language": "sql",
+      "line": 5
+    },
+    "source": "\nINSERT INTO DoTs (HuE, TiNt, BrUsh, PaLeTte)\nVALUES ('蓝绿',\n  '0004',\n  'red',\n  5);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "INTEGER",
+        "hue": "TEXT",
+        "palette": "BLOB",
+        "tint": "REAL"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "TEXT",
+          "INTEGER"
+        ],
+        "tint": [
+          "REAL"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 86,
+        "start": 85
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 44,
+                "start": 37
+              },
+              "file": "lesson04.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 86,
+                "start": 85
+              },
+              "file": "lesson04.sql",
+              "line": 6,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson04.sql",
+      "language": "sql",
+      "line": 6
+    },
+    "source": "\nINSERT INTO DoTs (HuE, TiNt, BrUsh, PaLeTte)\nVALUES ('蓝绿',\n  '0004',\n  'red',\n  5);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "BLOB",
+        "hue": "INTEGER",
+        "palette": "REAL",
+        "tint": "NUMERIC"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "hue": [
+          "REAL"
+        ],
+        "palette": [
+          "REAL",
+          "NULL"
+        ],
+        "tint": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 67,
+        "start": 61
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 24,
+                "start": 20
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 67,
+                "start": 61
+              },
+              "file": "lesson05.sql",
+              "line": 7,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson05.sql",
+      "language": "sql",
+      "line": 7
+    },
+    "source": "\n\nINSERT INTO dOTs (TiNt,\n  BrUsh,\n  PaLeTte,\n  HuE)\nVALUES ('blue',\n  '004',\n  NULL,\n  12);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "BLOB",
+        "hue": "INTEGER",
+        "palette": "REAL",
+        "tint": "NUMERIC"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "hue": [
+          "REAL"
+        ],
+        "palette": [
+          "REAL",
+          "NULL"
+        ],
+        "tint": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 76,
+        "start": 71
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 33,
+                "start": 28
+              },
+              "file": "lesson05.sql",
+              "line": 4,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 76,
+                "start": 71
+              },
+              "file": "lesson05.sql",
+              "line": 8,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson05.sql",
+      "language": "sql",
+      "line": 8
+    },
+    "source": "\n\nINSERT INTO dOTs (TiNt,\n  BrUsh,\n  PaLeTte,\n  HuE)\nVALUES ('blue',\n  '004',\n  NULL,\n  12);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "BLOB",
+        "hue": "INTEGER",
+        "palette": "REAL",
+        "tint": "NUMERIC"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "hue": [
+          "REAL"
+        ],
+        "palette": [
+          "REAL",
+          "NULL"
+        ],
+        "tint": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 84,
+        "start": 80
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 44,
+                "start": 37
+              },
+              "file": "lesson05.sql",
+              "line": 5,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 84,
+                "start": 80
+              },
+              "file": "lesson05.sql",
+              "line": 9,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson05.sql",
+      "language": "sql",
+      "line": 9
+    },
+    "source": "\n\nINSERT INTO dOTs (TiNt,\n  BrUsh,\n  PaLeTte,\n  HuE)\nVALUES ('blue',\n  '004',\n  NULL,\n  12);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "BLOB",
+        "hue": "INTEGER",
+        "palette": "REAL",
+        "tint": "NUMERIC"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "hue": [
+          "REAL"
+        ],
+        "palette": [
+          "REAL",
+          "NULL"
+        ],
+        "tint": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 90,
+        "start": 88
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson05.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 51,
+                "start": 48
+              },
+              "file": "lesson05.sql",
+              "line": 6,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 90,
+                "start": 88
+              },
+              "file": "lesson05.sql",
+              "line": 10,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson05.sql",
+      "language": "sql",
+      "line": 10
+    },
+    "source": "\n\nINSERT INTO dOTs (TiNt,\n  BrUsh,\n  PaLeTte,\n  HuE)\nVALUES ('blue',\n  '004',\n  NULL,\n  12);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "BLOB",
+        "hue": "NUMERIC",
+        "palette": "TEXT"
+      },
+      "expected": {
+        "brush": [
+          "BLOB"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 51,
+        "start": 47
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 23,
+                "start": 18
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 51,
+                "start": 47
+              },
+              "file": "lesson06.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson06.sql",
+      "language": "sql",
+      "line": 2
+    },
+    "source": "INSERT INTO DoTs (BrUsh, PaLeTte, HuE)\nVALUES (NULL, '白', 3);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "BLOB",
+        "hue": "NUMERIC",
+        "palette": "TEXT"
+      },
+      "expected": {
+        "brush": [
+          "BLOB"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 58,
+        "start": 53
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 32,
+                "start": 25
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 58,
+                "start": 53
+              },
+              "file": "lesson06.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson06.sql",
+      "language": "sql",
+      "line": 2
+    },
+    "source": "INSERT INTO DoTs (BrUsh, PaLeTte, HuE)\nVALUES (NULL, '白', 3);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "BLOB",
+        "hue": "NUMERIC",
+        "palette": "TEXT"
+      },
+      "expected": {
+        "brush": [
+          "BLOB"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 61,
+        "start": 60
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 37,
+                "start": 34
+              },
+              "file": "lesson06.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 61,
+                "start": 60
+              },
+              "file": "lesson06.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson06.sql",
+      "language": "sql",
+      "line": 2
+    },
+    "source": "INSERT INTO DoTs (BrUsh, PaLeTte, HuE)\nVALUES (NULL, '白', 3);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "INTEGER",
+        "palette": "REAL"
+      },
+      "expected": {
+        "hue": [
+          "INTEGER",
+          "NULL"
+        ],
+        "palette": [
+          "REAL"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 50,
+        "start": 43
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson07.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 26,
+                "start": 19
+              },
+              "file": "lesson07.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 50,
+                "start": 43
+              },
+              "file": "lesson07.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson07.sql",
+      "language": "sql",
+      "line": 4
+    },
+    "source": "\nINSERT INTO dOTs (PaLeTte,\n  HuE)\nVALUES ('green',\n  NULL);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "INTEGER",
+        "palette": "REAL"
+      },
+      "expected": {
+        "hue": [
+          "INTEGER",
+          "NULL"
+        ],
+        "palette": [
+          "REAL"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 58,
+        "start": 54
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson07.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 33,
+                "start": 30
+              },
+              "file": "lesson07.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 58,
+                "start": 54
+              },
+              "file": "lesson07.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson07.sql",
+      "language": "sql",
+      "line": 5
+    },
+    "source": "\nINSERT INTO dOTs (PaLeTte,\n  HuE)\nVALUES ('green',\n  NULL);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "TEXT"
+      },
+      "expected": {
+        "hue": [
+          "INTEGER"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 41,
+        "start": 33
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson08.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 23,
+                "start": 20
+              },
+              "file": "lesson08.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 41,
+                "start": 33
+              },
+              "file": "lesson08.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson08.sql",
+      "language": "sql",
+      "line": 4
+    },
+    "source": "\n\nINSERT INTO DoTs (HuE)\nVALUES ('浅黄');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "TEXT",
+        "hue": "INTEGER",
+        "palette": "BLOB",
+        "tint": "NUMERIC"
+      },
+      "expected": {
+        "brush": [
+          "TEXT"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "TEXT"
+        ],
+        "tint": [
+          "INTEGER",
+          "NULL"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 63,
+        "start": 59
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 22,
+                "start": 18
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 63,
+                "start": 59
+              },
+              "file": "lesson09.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson09.sql",
+      "language": "sql",
+      "line": 5
+    },
+    "source": "INSERT INTO dOTs (TiNt,\n  BrUsh,\n  PaLeTte,\n  HuE)\nVALUES (NULL, NULL, '青', '002');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "TEXT",
+        "hue": "INTEGER",
+        "palette": "BLOB",
+        "tint": "NUMERIC"
+      },
+      "expected": {
+        "brush": [
+          "TEXT"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "TEXT"
+        ],
+        "tint": [
+          "INTEGER",
+          "NULL"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 69,
+        "start": 65
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "column": "brush",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 31,
+                "start": 26
+              },
+              "file": "lesson09.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 69,
+                "start": 65
+              },
+              "file": "lesson09.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "NULL",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "NULL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson09.sql",
+      "language": "sql",
+      "line": 5
+    },
+    "source": "INSERT INTO dOTs (TiNt,\n  BrUsh,\n  PaLeTte,\n  HuE)\nVALUES (NULL, NULL, '青', '002');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "TEXT",
+        "hue": "INTEGER",
+        "palette": "BLOB",
+        "tint": "NUMERIC"
+      },
+      "expected": {
+        "brush": [
+          "TEXT"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "TEXT"
+        ],
+        "tint": [
+          "INTEGER",
+          "NULL"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 76,
+        "start": 71
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 42,
+                "start": 35
+              },
+              "file": "lesson09.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 76,
+                "start": 71
+              },
+              "file": "lesson09.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson09.sql",
+      "language": "sql",
+      "line": 5
+    },
+    "source": "INSERT INTO dOTs (TiNt,\n  BrUsh,\n  PaLeTte,\n  HuE)\nVALUES (NULL, NULL, '青', '002');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "TEXT",
+        "hue": "INTEGER",
+        "palette": "BLOB",
+        "tint": "NUMERIC"
+      },
+      "expected": {
+        "brush": [
+          "TEXT"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "TEXT"
+        ],
+        "tint": [
+          "INTEGER",
+          "NULL"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 83,
+        "start": 78
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson09.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 49,
+                "start": 46
+              },
+              "file": "lesson09.sql",
+              "line": 4,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 83,
+                "start": 78
+              },
+              "file": "lesson09.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson09.sql",
+      "language": "sql",
+      "line": 5
+    },
+    "source": "INSERT INTO dOTs (TiNt,\n  BrUsh,\n  PaLeTte,\n  HuE)\nVALUES (NULL, NULL, '青', '002');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "REAL",
+        "hue": "BLOB",
+        "palette": "REAL"
+      },
+      "expected": {
+        "brush": [
+          "REAL"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "INTEGER"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 49,
+        "start": 48
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "column": "brush",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 24,
+                "start": 19
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 49,
+                "start": 48
+              },
+              "file": "lesson10.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson10.sql",
+      "language": "sql",
+      "line": 3
+    },
+    "source": "\nINSERT INTO DoTs (BrUsh, PaLeTte, HuE)\nVALUES (7,\n  '007',\n  '007');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "REAL",
+        "hue": "BLOB",
+        "palette": "REAL"
+      },
+      "expected": {
+        "brush": [
+          "REAL"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "INTEGER"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 58,
+        "start": 53
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 33,
+                "start": 26
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 58,
+                "start": 53
+              },
+              "file": "lesson10.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson10.sql",
+      "language": "sql",
+      "line": 4
+    },
+    "source": "\nINSERT INTO DoTs (BrUsh, PaLeTte, HuE)\nVALUES (7,\n  '007',\n  '007');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "REAL",
+        "hue": "BLOB",
+        "palette": "REAL"
+      },
+      "expected": {
+        "brush": [
+          "REAL"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "INTEGER"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 67,
+        "start": 62
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 38,
+                "start": 35
+              },
+              "file": "lesson10.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 67,
+                "start": 62
+              },
+              "file": "lesson10.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson10.sql",
+      "language": "sql",
+      "line": 5
+    },
+    "source": "\nINSERT INTO DoTs (BrUsh, PaLeTte, HuE)\nVALUES (7,\n  '007',\n  '007');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "NUMERIC",
+        "palette": "INTEGER"
+      },
+      "expected": {
+        "hue": [
+          "INTEGER",
+          "REAL"
+        ],
+        "palette": [
+          "INTEGER",
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 52,
+        "start": 44
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "column": "palette",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson11.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 27,
+                "start": 20
+              },
+              "file": "lesson11.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 52,
+                "start": 44
+              },
+              "file": "lesson11.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson11.sql",
+      "language": "sql",
+      "line": 5
+    },
+    "source": "\n\nINSERT INTO dOTs (PaLeTte,\n  HuE)\nVALUES ('orange',\n  'orange');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "NUMERIC",
+        "palette": "INTEGER"
+      },
+      "expected": {
+        "hue": [
+          "INTEGER",
+          "REAL"
+        ],
+        "palette": [
+          "INTEGER",
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 64,
+        "start": 56
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson11.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 34,
+                "start": 31
+              },
+              "file": "lesson11.sql",
+              "line": 4,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 64,
+                "start": 56
+              },
+              "file": "lesson11.sql",
+              "line": 6,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson11.sql",
+      "language": "sql",
+      "line": 6
+    },
+    "source": "\n\nINSERT INTO dOTs (PaLeTte,\n  HuE)\nVALUES ('orange',\n  'orange');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "NUMERIC",
+        "hue": "BLOB",
+        "palette": "REAL",
+        "tint": "TEXT"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "hue": [
+          "BLOB"
+        ],
+        "palette": [
+          "INTEGER"
+        ],
+        "tint": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 54,
+        "start": 53
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "column": "hue",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 21,
+                "start": 18
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 54,
+                "start": 53
+              },
+              "file": "lesson12.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson12.sql",
+      "language": "sql",
+      "line": 2
+    },
+    "source": "INSERT INTO DoTs (HuE, TiNt, BrUsh, PaLeTte)\nVALUES (6, 6, 6, 6);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "NUMERIC",
+        "hue": "BLOB",
+        "palette": "REAL",
+        "tint": "TEXT"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "hue": [
+          "BLOB"
+        ],
+        "palette": [
+          "INTEGER"
+        ],
+        "tint": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 57,
+        "start": 56
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 27,
+                "start": 23
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 57,
+                "start": 56
+              },
+              "file": "lesson12.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson12.sql",
+      "language": "sql",
+      "line": 2
+    },
+    "source": "INSERT INTO DoTs (HuE, TiNt, BrUsh, PaLeTte)\nVALUES (6, 6, 6, 6);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "NUMERIC",
+        "hue": "BLOB",
+        "palette": "REAL",
+        "tint": "TEXT"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "hue": [
+          "BLOB"
+        ],
+        "palette": [
+          "INTEGER"
+        ],
+        "tint": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 60,
+        "start": 59
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "column": "brush",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 34,
+                "start": 29
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 60,
+                "start": 59
+              },
+              "file": "lesson12.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson12.sql",
+      "language": "sql",
+      "line": 2
+    },
+    "source": "INSERT INTO DoTs (HuE, TiNt, BrUsh, PaLeTte)\nVALUES (6, 6, 6, 6);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "NUMERIC",
+        "hue": "BLOB",
+        "palette": "REAL",
+        "tint": "TEXT"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "hue": [
+          "BLOB"
+        ],
+        "palette": [
+          "INTEGER"
+        ],
+        "tint": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 63,
+        "start": 62
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 43,
+                "start": 36
+              },
+              "file": "lesson12.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 63,
+                "start": 62
+              },
+              "file": "lesson12.sql",
+              "line": 2,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson12.sql",
+      "language": "sql",
+      "line": 2
+    },
+    "source": "INSERT INTO DoTs (HuE, TiNt, BrUsh, PaLeTte)\nVALUES (6, 6, 6, 6);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "INTEGER",
+        "palette": "NUMERIC",
+        "tint": "TEXT"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "palette": [
+          "REAL"
+        ],
+        "tint": [
+          "INTEGER",
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 59,
+        "start": 53
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson13.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 23,
+                "start": 19
+              },
+              "file": "lesson13.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 59,
+                "start": 53
+              },
+              "file": "lesson13.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson13.sql",
+      "language": "sql",
+      "line": 5
+    },
+    "source": "\nINSERT INTO dOTs (TiNt,\n  BrUsh,\n  PaLeTte)\nVALUES ('0009',\n  '0009',\n  '0009');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "INTEGER",
+        "palette": "NUMERIC",
+        "tint": "TEXT"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "palette": [
+          "REAL"
+        ],
+        "tint": [
+          "INTEGER",
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 69,
+        "start": 63
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "column": "brush",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson13.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 32,
+                "start": 27
+              },
+              "file": "lesson13.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 69,
+                "start": 63
+              },
+              "file": "lesson13.sql",
+              "line": 6,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson13.sql",
+      "language": "sql",
+      "line": 6
+    },
+    "source": "\nINSERT INTO dOTs (TiNt,\n  BrUsh,\n  PaLeTte)\nVALUES ('0009',\n  '0009',\n  '0009');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "INTEGER",
+        "palette": "NUMERIC",
+        "tint": "TEXT"
+      },
+      "expected": {
+        "brush": [
+          "INTEGER"
+        ],
+        "palette": [
+          "REAL"
+        ],
+        "tint": [
+          "INTEGER",
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 79,
+        "start": 73
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 17,
+                "start": 13
+              },
+              "file": "lesson13.sql",
+              "line": 2,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 43,
+                "start": 36
+              },
+              "file": "lesson13.sql",
+              "line": 4,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 79,
+                "start": 73
+              },
+              "file": "lesson13.sql",
+              "line": 7,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson13.sql",
+      "language": "sql",
+      "line": 7
+    },
+    "source": "\nINSERT INTO dOTs (TiNt,\n  BrUsh,\n  PaLeTte)\nVALUES ('0009',\n  '0009',\n  '0009');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "TEXT",
+        "hue": "REAL",
+        "palette": "BLOB",
+        "tint": "INTEGER"
+      },
+      "expected": {
+        "brush": [
+          "TEXT"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "INTEGER",
+          "BLOB"
+        ],
+        "tint": [
+          "INTEGER",
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 66,
+        "start": 55
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "TEXT",
+          "column": "brush",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 25,
+                "start": 20
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 66,
+                "start": 55
+              },
+              "file": "lesson14.sql",
+              "line": 4,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson14.sql",
+      "language": "sql",
+      "line": 4
+    },
+    "source": "\n\nINSERT INTO DoTs (BrUsh, PaLeTte, HuE, TiNt)\nVALUES ('紫罗兰',\n  '紫罗兰',\n  'red',\n  2);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "TEXT",
+        "hue": "REAL",
+        "palette": "BLOB",
+        "tint": "INTEGER"
+      },
+      "expected": {
+        "brush": [
+          "TEXT"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "INTEGER",
+          "BLOB"
+        ],
+        "tint": [
+          "INTEGER",
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 81,
+        "start": 70
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "BLOB",
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 34,
+                "start": 27
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 81,
+                "start": 70
+              },
+              "file": "lesson14.sql",
+              "line": 5,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson14.sql",
+      "language": "sql",
+      "line": 5
+    },
+    "source": "\n\nINSERT INTO DoTs (BrUsh, PaLeTte, HuE, TiNt)\nVALUES ('紫罗兰',\n  '紫罗兰',\n  'red',\n  2);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "TEXT",
+        "hue": "REAL",
+        "palette": "BLOB",
+        "tint": "INTEGER"
+      },
+      "expected": {
+        "brush": [
+          "TEXT"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "INTEGER",
+          "BLOB"
+        ],
+        "tint": [
+          "INTEGER",
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 90,
+        "start": 85
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 39,
+                "start": 36
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 90,
+                "start": 85
+              },
+              "file": "lesson14.sql",
+              "line": 6,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 3,
+          "reasons": [],
+          "storageClass": "TEXT",
+          "table": "dots"
+        }
+      },
+      "file": "lesson14.sql",
+      "language": "sql",
+      "line": 6
+    },
+    "source": "\n\nINSERT INTO DoTs (BrUsh, PaLeTte, HuE, TiNt)\nVALUES ('紫罗兰',\n  '紫罗兰',\n  'red',\n  2);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "brush": "TEXT",
+        "hue": "REAL",
+        "palette": "BLOB",
+        "tint": "INTEGER"
+      },
+      "expected": {
+        "brush": [
+          "TEXT"
+        ],
+        "hue": [
+          "TEXT"
+        ],
+        "palette": [
+          "INTEGER",
+          "BLOB"
+        ],
+        "tint": [
+          "INTEGER",
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 95,
+        "start": 94
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "INTEGER",
+          "column": "tint",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 18,
+                "start": 14
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 45,
+                "start": 41
+              },
+              "file": "lesson14.sql",
+              "line": 3,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 95,
+                "start": 94
+              },
+              "file": "lesson14.sql",
+              "line": 7,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "INTEGER",
+          "ordinal": 4,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson14.sql",
+      "language": "sql",
+      "line": 7
+    },
+    "source": "\n\nINSERT INTO DoTs (BrUsh, PaLeTte, HuE, TiNt)\nVALUES ('紫罗兰',\n  '紫罗兰',\n  'red',\n  2);\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "REAL",
+        "palette": "NUMERIC"
+      },
+      "expected": {
+        "hue": [
+          "REAL"
+        ],
+        "palette": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 45,
+        "start": 42
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "NUMERIC",
+          "column": "palette",
+          "comparison": "outside",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson15.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 25,
+                "start": 18
+              },
+              "file": "lesson15.sql",
+              "line": 1,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 45,
+                "start": 42
+              },
+              "file": "lesson15.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 1,
+          "reasons": [],
+          "storageClass": "INTEGER",
+          "table": "dots"
+        }
+      },
+      "file": "lesson15.sql",
+      "language": "sql",
+      "line": 3
+    },
+    "source": "INSERT INTO dOTs (PaLeTte,\n  HuE)\nVALUES ('0', '000');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "REAL",
+        "palette": "NUMERIC"
+      },
+      "expected": {
+        "hue": [
+          "REAL"
+        ],
+        "palette": [
+          "TEXT"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 52,
+        "start": 47
+      },
+      "facts": {
+        "storage_values": {
+          "affinity": "REAL",
+          "column": "hue",
+          "comparison": "within",
+          "complete": true,
+          "evidence": [
+            {
+              "byteOffset": {
+                "end": 16,
+                "start": 12
+              },
+              "file": "lesson15.sql",
+              "line": 1,
+              "role": "sql-table"
+            },
+            {
+              "byteOffset": {
+                "end": 32,
+                "start": 29
+              },
+              "file": "lesson15.sql",
+              "line": 2,
+              "role": "sql-column"
+            },
+            {
+              "byteOffset": {
+                "end": 52,
+                "start": 47
+              },
+              "file": "lesson15.sql",
+              "line": 3,
+              "role": "sql-value"
+            }
+          ],
+          "inputClass": "TEXT",
+          "ordinal": 2,
+          "reasons": [],
+          "storageClass": "REAL",
+          "table": "dots"
+        }
+      },
+      "file": "lesson15.sql",
+      "language": "sql",
+      "line": 3
+    },
+    "source": "INSERT INTO dOTs (PaLeTte,\n  HuE)\nVALUES ('0', '000');\n"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "INTEGER"
+      },
+      "expected": {
+        "hue": [
+          "INTEGER"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 32,
+        "start": 31
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false
+        }
+      },
+      "file": "guard0.sql",
+      "language": "sql",
+      "line": 1
+    },
+    "source": "INSERT INTO DoTs (HuE) VALUES (1),(2)"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "INTEGER"
+      },
+      "expected": {
+        "hue": [
+          "INTEGER"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 42,
+        "start": 37
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false
+        }
+      },
+      "file": "guard1.sql",
+      "language": "sql",
+      "line": 1
+    },
+    "source": "INSERT INTO DoTs (HuE) VALUES (upper('red'))"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "INTEGER"
+      },
+      "expected": {
+        "hue": [
+          "INTEGER"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 32,
+        "start": 31
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false
+        }
+      },
+      "file": "guard2.sql",
+      "language": "sql",
+      "line": 1
+    },
+    "source": "INSERT INTO DoTs (HuE) VALUES (2); INSERT INTO DoTs (HuE) VALUES (3)"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "INTEGER"
+      },
+      "expected": {
+        "hue": [
+          "INTEGER"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 31,
+        "start": 30
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false
+        }
+      },
+      "file": "guard3.sql",
+      "language": "sql",
+      "line": 1
+    },
+    "source": "INSERT INTO DoTs (HuE) SELECT 6"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "INTEGER"
+      },
+      "expected": {
+        "hue": [
+          "INTEGER"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 32,
+        "start": 31
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false
+        }
+      },
+      "file": "guard4.sql",
+      "language": "sql",
+      "line": 1
+    },
+    "source": "INSERT INTO DoTs (HuE) VALUES (1 + 2)"
+  },
+  {
+    "contract": {
+      "columns": {
+        "hue": "INTEGER"
+      },
+      "expected": {
+        "hue": [
+          "INTEGER"
+        ]
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "oracle": {
+      "byteOffset": {
+        "end": 36,
+        "start": 35
+      },
+      "facts": {
+        "storage_values": {
+          "comparison": "unknown",
+          "complete": false
+        }
+      },
+      "file": "guard5.sql",
+      "language": "sql",
+      "line": 1
+    },
+    "source": "INSERT INTO DoTs (HuE) VALUES (abs(4))"
+  }
+]

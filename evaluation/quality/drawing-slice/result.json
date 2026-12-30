@@ -1,0 +1,51 @@
+{
+  "files": 26,
+  "hits": 28,
+  "rust_errors": [],
+  "python_vs_oracle": {
+    "equal": [
+      "plain/0",
+      "kill/0",
+      "diamond/0",
+      "copy/0",
+      "copy/1",
+      "reuse/0",
+      "reuse/1",
+      "unicode/0",
+      "unicode/1"
+    ],
+    "different": [],
+    "unavailable": [],
+    "outside": [
+      "unknown/0",
+      "blank/0",
+      "branch/0",
+      "loop/0",
+      "nested/0",
+      "duplicate/0",
+      "inc/0",
+      "compound/0",
+      "later/0",
+      "expr/0",
+      "invoke/0",
+      "multiple/0",
+      "broken/0",
+      "block/0",
+      "wide/0",
+      "array/0",
+      "cast/0",
+      "budget/0",
+      "length/0"
+    ]
+  },
+  "median_ms": [
+    21.87556,
+    35.165722
+  ],
+  "ratio_min_median_max": [
+    1.5605155158178057,
+    1.6098618281732529,
+    1.676890861178175
+  ],
+  "single_wins": 24
+}
