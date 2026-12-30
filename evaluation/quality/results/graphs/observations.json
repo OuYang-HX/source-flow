@@ -1,0 +1,372 @@
+{
+  "byLanguage": {
+    "ArkTS": {
+      "guard/input_transfer/unsupported": 1,
+      "guard/transfer_graph/unsupported": 1,
+      "score/input_transfer/correct": 6,
+      "score/transfer_graph/correct": 6
+    },
+    "C": {
+      "guard/input_transfer/unsupported": 1,
+      "guard/transfer_graph/unsupported": 1,
+      "score/input_transfer/correct": 6,
+      "score/transfer_graph/correct": 6
+    },
+    "C++": {
+      "guard/input_transfer/unsupported": 1,
+      "guard/transfer_graph/unsupported": 1,
+      "score/input_transfer/correct": 6,
+      "score/transfer_graph/correct": 6
+    },
+    "Go": {
+      "guard/input_transfer/unsupported": 1,
+      "guard/transfer_graph/unsupported": 1,
+      "score/input_transfer/correct": 6,
+      "score/transfer_graph/correct": 6
+    },
+    "Java": {
+      "guard/input_transfer/unsupported": 1,
+      "guard/transfer_graph/unsupported": 1,
+      "score/input_transfer/correct": 6,
+      "score/transfer_graph/correct": 6
+    },
+    "JavaScript": {
+      "guard/input_transfer/unsupported": 1,
+      "guard/transfer_graph/unsupported": 1,
+      "score/input_transfer/correct": 6,
+      "score/transfer_graph/correct": 6
+    },
+    "Python": {
+      "guard/input_transfer/unsupported": 1,
+      "guard/transfer_graph/unsupported": 1,
+      "score/input_transfer/correct": 6,
+      "score/transfer_graph/correct": 6
+    },
+    "Rust": {
+      "guard/input_transfer/unsupported": 1,
+      "guard/transfer_graph/unsupported": 1,
+      "score/input_transfer/correct": 6,
+      "score/transfer_graph/correct": 6
+    },
+    "TSX": {
+      "guard/input_transfer/unsupported": 1,
+      "guard/transfer_graph/unsupported": 1,
+      "score/input_transfer/correct": 6,
+      "score/transfer_graph/correct": 6
+    },
+    "TypeScript": {
+      "guard/input_transfer/unsupported": 1,
+      "guard/transfer_graph/unsupported": 1,
+      "score/input_transfer/correct": 6,
+      "score/transfer_graph/correct": 6
+    }
+  },
+  "counts": {
+    "guard/input_transfer/unsupported": 10,
+    "guard/transfer_graph/unsupported": 10,
+    "score/input_transfer/correct": 60,
+    "score/transfer_graph/correct": 60
+  },
+  "outcomes": {
+    "draw-c-01": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-c-02": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-c-03": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-c-04": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-c-05": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-c-06": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-c-07": {
+      "input_transfer": "unsupported",
+      "transfer_graph": "unsupported"
+    },
+    "draw-cpp-01": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-cpp-02": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-cpp-03": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-cpp-04": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-cpp-05": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-cpp-06": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-cpp-07": {
+      "input_transfer": "unsupported",
+      "transfer_graph": "unsupported"
+    },
+    "draw-ets-01": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-ets-02": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-ets-03": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-ets-04": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-ets-05": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-ets-06": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-ets-07": {
+      "input_transfer": "unsupported",
+      "transfer_graph": "unsupported"
+    },
+    "draw-go-01": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-go-02": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-go-03": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-go-04": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-go-05": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-go-06": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-go-07": {
+      "input_transfer": "unsupported",
+      "transfer_graph": "unsupported"
+    },
+    "draw-java-01": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-java-02": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-java-03": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-java-04": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-java-05": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-java-06": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-java-07": {
+      "input_transfer": "unsupported",
+      "transfer_graph": "unsupported"
+    },
+    "draw-js-01": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-js-02": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-js-03": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-js-04": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-js-05": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-js-06": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-js-07": {
+      "input_transfer": "unsupported",
+      "transfer_graph": "unsupported"
+    },
+    "draw-py-01": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-py-02": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-py-03": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-py-04": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-py-05": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-py-06": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-py-07": {
+      "input_transfer": "unsupported",
+      "transfer_graph": "unsupported"
+    },
+    "draw-rs-01": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-rs-02": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-rs-03": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-rs-04": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-rs-05": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-rs-06": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-rs-07": {
+      "input_transfer": "unsupported",
+      "transfer_graph": "unsupported"
+    },
+    "draw-ts-01": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-ts-02": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-ts-03": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-ts-04": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-ts-05": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-ts-06": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-ts-07": {
+      "input_transfer": "unsupported",
+      "transfer_graph": "unsupported"
+    },
+    "draw-tsx-01": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-tsx-02": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-tsx-03": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-tsx-04": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-tsx-05": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-tsx-06": {
+      "input_transfer": "correct",
+      "transfer_graph": "correct"
+    },
+    "draw-tsx-07": {
+      "input_transfer": "unsupported",
+      "transfer_graph": "unsupported"
+    }
+  },
+  "previous": {
+    "routes": 180,
+    "solved": 130,
+    "unsupported": 30
+  },
+  "structure": {
+    "differentOrderOrSteps": 0,
+    "edges": 560,
+    "mixed": 50,
+    "no-copy": 10,
+    "nodes": 530,
+    "routes": 260,
+    "sameOrderAndSteps": 60
+  },
+  "syntax": {
+    "missed": 0,
+    "positions": 820,
+    "selected": 140,
+    "unassigned": 680
+  }
+}
