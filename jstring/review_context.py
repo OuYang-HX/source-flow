@@ -130,14 +130,17 @@ def _fact_summary(side: dict) -> dict:
         if name == "event_order" and "status" in fact:
             info.update(status=fact["status"], firstVisit=fact["firstVisit"],
                         repeatVisit=fact["repeatVisit"], assumptions=fact["assumptions"])
-        if name in {"binding", "binding_paths"} and "status" in fact:
+        if name in {"binding", "binding_paths", "module_bindings"} and "status" in fact:
             info.update(status=fact["status"], scope=fact.get("scope"),
                         assumptions=fact.get("assumptions", []))
-            if name == "binding_paths":
+            if name == "module_bindings":
+                info.update(namespaceStatus=fact["namespaceStatus"], sourceKinds=fact["sourceKinds"],
+                            opaqueControl=fact["opaqueControl"])
+            if name in {"binding_paths", "module_bindings"}:
                 info.update(conditional=fact["conditional"], evidenceCount=len(fact["evidence"]))
         if name == "arity" and "contract" in fact:
             info.update(contract=fact["contract"], comparison=fact["comparison"], issues=fact["issues"])
-        if name == "call_binding" and "contract" in fact:
+        if name in {"call_binding", "declaration_binding"} and "contract" in fact:
             info.update(contract=fact["contract"], stage=fact["stage"], issues=fact["issues"],
                         arguments=len(fact["arguments"]), parameters=len(fact["parameters"]),
                         implicit=fact.get("implicit", 0), assumptions=fact["assumptions"])
@@ -162,10 +165,27 @@ def _fact_summary(side: dict) -> dict:
                         unresolved=sum(not r["complete"] for r in rows),
                         excluded=sum(r["mayReach"] is False for r in rows),
                         depth=max((len(r["calls"]) for r in rows), default=0))
-        if name == "identities":
+        if name in {"identities", "object_paths"}:
             pairs = fact.get("pairs", ())
             info["identities"] = {key: sum(p["relation"] == key for p in pairs)
                                   for key in ("must", "may", "distinct", "unknown")}
+            if name == "object_paths" and "point" in fact:
+                info.update(point=fact["point"], allocations=len(fact["allocations"]),
+                            callCount=len(fact["calls"]), fields=len(fact["fields"]),
+                            assumptions=fact["assumptions"])
+        if name == "event_protocol" and "status" in fact:
+            info.update(phase=fact["phase"], status=fact["status"], events=len(fact["events"]),
+                        states=len(fact["states"]), witnesses=len(fact["witnesses"]),
+                        assumptions=fact["assumptions"])
+        if name == "assertion_paths" and "domain" in fact:
+            info.update(domain=fact["domain"], inputs=fact["inputs"], universe=fact["universe"],
+                        assumptions=fact["assumptions"])
+            for mode in ("enabled", "disabled"):
+                info[mode] = {k: fact[mode][k] for k in ("verdict", "reached", "checked", "counts")}
+        if name == "exception_routes" and "completion" in fact:
+            info.update(scope=fact["scope"], completion=fact["completion"],
+                        selectedEscapes=fact["selectedEscapes"], exitsExceptionally=fact["exitsExceptionally"],
+                        steps=len(fact["steps"]), assumptions=fact["assumptions"])
         if name == "slice" and fact["complete"]:
             info.update(links=fact["links"], parameters=len(fact["parameterDefinitions"]),
                         reads=len(fact["uses"]), possiblyUnassigned=len(fact["unassignedUses"]),

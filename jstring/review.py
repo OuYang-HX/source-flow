@@ -54,6 +54,13 @@ class _Site:
         else:
             data = dict(self.facts)
             if not include_values:
+                if "assertion_paths" in data:
+                    fact = data["assertion_paths"] = dict(data["assertion_paths"])
+                    for mode in ("enabled", "disabled"):
+                        if mode in fact:
+                            fact[mode] = {k: v for k, v in fact[mode].items() if k not in {"rows", "witnesses"}}
+                if "object_paths" in data:
+                    data["object_paths"] = {k: v for k, v in data["object_paths"].items() if k != "paths"}
                 if "contexts" in data and "contexts" in data["contexts"]:
                     data["contexts"] = dict(data["contexts"], contexts=[
                         {k: v for k, v in row.items() if k != "value"}
@@ -104,7 +111,7 @@ def _read(rows: Iterable[dict], captures: Captures, sources: Sources, ev: Evalua
     return sites
 
 
-def _units(ev: Evaluator, sources: Sources, remaining: int) -> list[_Site]:
+def _units(ev: Evaluator, sources: Sources, remaining: int, *, indexed=None) -> list[_Site]:
     sites = []
     for file in sorted(sources):
         root = ev.root_of(file)
@@ -113,11 +120,17 @@ def _units(ev: Evaluator, sources: Sources, remaining: int) -> list[_Site]:
             span = (0, len(sources[file]))
             sites.append(_Site(file, "file", "UNIT", span, span))
         elif sources[file]:
-            for n in units(root):
+            # Identical tree nodes are shared by Evaluator.updated. Reuse
+            # only the bounded function inventory, never a mutable _Site.
+            known = indexed.get(root) if indexed is not None else None
+            start = len(sites)
+            for n in known if known is not None else units(root):
                 if len(sites) >= remaining:
                     raise ValueError("unit record limit exceeded")
                 rule = "function" if n.type in FUNCTIONS else "file"
                 sites.append(_Site(file, rule, "UNIT", n.byte_range, n.byte_range, node=n))
+            if indexed is not None and known is None:
+                indexed[root] = tuple(s.node for s in sites[start:])
         if len(sites) > remaining:
             raise ValueError("unit record limit exceeded")
     return sites
@@ -213,23 +226,28 @@ def _evaluate_pair(base: Evaluator, head: Evaluator, files: list[str], changed: 
         else:
             refresh.append(site)
     scopes = ScopeIndex()
+    # The input snapshots are immutable. Borrow only local graphs of roots
+    # reused by the parser. The head always has a new resolver and solver.
+    previous = Inspector(base) if facts and refresh and old and len(changed) < len(files) else None
+    if units and cache:
+        cache.load(base, before, old)
+    left = _evaluate(base, old if units else old + shared, scopes, facts, previous)
+    inspector = Inspector(head) if units or previous is not None else None
+    if previous is not None:
+        inspector._unit.reuse(previous._unit, head)
+        del previous
     if not units:
-        _evaluate(base, old + shared, scopes, facts)
-        _evaluate(head, refresh, scopes, facts)
+        _evaluate(head, refresh, scopes, facts, inspector)
         if stats is not None:
             # A shared snapshot can still contain a newly requested range.
             seen = {(s.file, s.span) for s in old}
             reused = sum((s.file, s.span) in seen for s in shared)
             left, right = len(old), len(new) - reused
     else:
-        if cache:
-            cache.load(base, before, old)
-        left = _evaluate(base, old, scopes, facts)
         if shared:
-            previous = {s.location(): s.facts for s in old}
+            answers = {s.location(): s.facts for s in old}
             for site in shared:
-                site.facts = previous.get(site.location())
-        inspector = Inspector(head)
+                site.facts = answers.get(site.location())
         if dirty and old and refresh:
             from .review_reuse import reuse
             reuse(base, head, before, after, old, refresh, dirty, facts, inspector)
@@ -446,10 +464,12 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     changed = [f for f in files if before.get(f) != after.get(f)]
     base = Evaluator(before, explain=True)
     head = base.updated(after) if changed else base
-    new = (_units(head, after, max_records) if mode == "units"
+    indexed = {} if mode == "units" and len(changed) < len(files) else None
+    new = (_units(head, after, max_records, indexed=indexed) if mode == "units"
            else _read(after_records, captures, after, head, "after", max_records))
     if mode == "units":
-        old = _units(base, before, max_records - len(new))
+        old = _units(base, before, max_records - len(new), indexed=indexed)
+        del indexed
         _outside_units(base, head, before, after, old, new, changed, max_records, maps)
     elif mode == "paired":
         old = _read(before_records, captures, before, base, "before", max_records - len(new))

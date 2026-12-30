@@ -24,7 +24,10 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "invocations", "path_counts", "serial_fields", "sql_indexes",
                "number_formats", "array_ownership", "declared_truth", "data_models", "record_comparison",
                "argument_origins", "sql_projection", "comparands", "binding_paths", "event_order",
-               "copy_members", "text_comparison", "return_origins", "call_binding", "size_measure")
+               "copy_members", "text_comparison", "return_origins", "call_binding", "size_measure",
+               "object_paths", "event_protocol", "declaration_binding", "exception_routes",
+               "assertion_paths", "module_bindings")
+_RESOLVER_ONLY = frozenset({"arity", "call_binding", "declaration_binding"})
 SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "conversions",
                "identities", "slice", "shifts", "quotients", "loops", "callers", "guards", "binding", "arity",
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
@@ -426,6 +429,9 @@ class Inspector:
         return dict(complete=True, reasons=[], kind="return-sites", value=known, sites=sites)
 
     def _local_query(self, key, file, node, unit):
+        if key == "object_paths":
+            from .object_paths import _snapshot
+            return _snapshot(self._dataflow, file, node, unit)
         if key == "return_origins":
             # This query owns a weighted result cache, shared with its direct
             # API. Do not pin copies of large paths in a second LRU.
@@ -500,6 +506,8 @@ class Inspector:
             from .sql_projection import describe
         elif key == "comparands":
             from .comparands import describe
+        elif key == "module_bindings":
+            from .module_bindings import describe
         elif key == "binding_paths":
             from .binding_paths import describe
         elif key == "event_order":
@@ -524,11 +532,19 @@ class Inspector:
             from .size_measure import describe
         elif key == "call_binding":
             from .call_binding import describe
+        elif key == "declaration_binding":
+            from .declaration_binding import describe
+        elif key == "event_protocol":
+            from .event_protocol import describe
+        elif key == "exception_routes":
+            from .exception_routes import describe
+        elif key == "assertion_paths":
+            from .assertion_paths import describe
         elif key == "arity":
             from .arity import describe
         else:
             raise ValueError("unknown local query")
-        result = describe(self._resolver if key in {"arity", "call_binding"} else self._dataflow,
+        result = describe(self._resolver if key in _RESOLVER_ONLY else self._dataflow,
                           file, node, unit)
         if key == "iterations" and result.get("proof") == "builtin-range":
             result["assumptions"] = ["standard Python builtins"]
@@ -584,7 +600,7 @@ class Inspector:
         self._ensure_resolver()
         if key == "types":
             return self._resolver.types.describe(file, node)
-        if key in {"arity", "call_binding"}:
+        if key in _RESOLVER_ONLY:
             return self._local_query(key, file, node, unit)
         if key in {"callers", "contexts"}:
             if self._callers is None:

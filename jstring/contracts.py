@@ -133,6 +133,25 @@ def _bind(ev, file, node, fact, obj):
         _shape(obj, "predecessor")
         _shape(obj["predecessor"], "start", "end")
         return describe, OrderContract(file, node, _span(ev, file, obj["predecessor"]))
+    if fact == "assertion_paths":
+        from .assertion_paths import AssertionContract, describe
+        _shape(obj, "inputs")
+        inputs = tuple(tuple(_flag(n) for n in _array(row, 8))
+                       for row in _array(obj["inputs"], 256))
+        return describe, AssertionContract(file, node, inputs)
+    if fact == "event_protocol":
+        from .event_protocol import ProtocolContract, describe
+        _shape(obj, "events", "initial", "allowed", "phase")
+        phase = obj["phase"]
+        _require(type(phase) is str and phase in ("before", "after", "exit"), "invalid event phase")
+        anchors, rows = [], []
+        for row in _array(obj["events"], 16):
+            _shape(row, "start", "end", "next")
+            anchors.append(_span(ev, file, row))
+            rows.append(tuple(_int(n, 0, 7) for n in _array(row["next"], 8)))
+        allowed = tuple(_int(n, 0, 7) for n in _array(obj["allowed"], 8))
+        return describe, ProtocolContract(file, node, tuple(anchors), tuple(rows),
+                                          _int(obj["initial"], 0, 7), allowed, phase)
     if fact == "text_comparison":
         from .text_comparison import FullTextContract, describe
         _shape(obj, "required")
