@@ -1,0 +1,256 @@
+{
+  "engineTree": "4e2a0043f292a711e889e608fa0ea316fd85601d",
+  "experiments": {
+    "evaluation/quality/results/umber/answers.json.gz": "1f31e2cf60116f19bf3ddb7e335263bd8bc27eb308ec25511dfd27fa7f1a8314",
+    "evaluation/quality/results/umber/checks.json": "7815cbc6d5712b72563e4bf750dc654d4f540bea337ddfbd982557ad26af470d",
+    "evaluation/quality/results/umber/controls.json": "e5188e5b13c491a3ab620069c638bea7234b7b2e7108209cff394dd2225e09df",
+    "evaluation/quality/results/umber/incremental.json": "d3fabb82eaec8fa2820ab67f274868f22c0a4367e8e5cba52b6d2842073e07ec",
+    "evaluation/quality/results/umber/legacy.json.gz": "069755149d23dced5c9fbcc5c65b869a5d833bc347ae511c1857b945f3ca25b8",
+    "evaluation/quality/results/umber/linux-a.json.gz": "f21d13d3e097c321a2845b75ce3d2d1960631954c583db5f3a94fc61748f390e",
+    "evaluation/quality/results/umber/linux-b.json.gz": "aa8dd396b36cd15d0ee4171cb6bfde86e812f66bf3a79515e6dc2c36d4e38cb7",
+    "evaluation/quality/results/umber/observations.json": "d300aee44493bb34492eb9328bfbbecd057a05aca698acbe75e39e9fecedbc78",
+    "evaluation/quality/results/umber/pr70-a.json": "f332a71d6f8cb0a82be102bb850765061b56ca6c3e7fb22bbc15c9baa2fac808",
+    "evaluation/quality/results/umber/pr70-b.json": "c057e7956216bdcc6f8f5a341d281a3d73c30f970c36fe9a0e42945b23295685",
+    "evaluation/quality/results/umber/pr70-c.json": "8bba7ba6d5e9b7f2c93af869d17b34bd4f7817a1bed008d388a9f81c82292a1a",
+    "evaluation/quality/results/umber/pr70-d.json": "a2cbe5420f2ca498851f05cdff18fb0d15bf6d388b5f59ed82977ed0a7e4dc57",
+    "evaluation/quality/results/umber/pr70-e.json": "28dcd15af6d83367d112b1b61f8f1635589820b3c9a243eeb338fc917b3c5ea4",
+    "evaluation/quality/results/umber/pr70-f.json": "56f296bda23aeae59b5814df07100c78af46b1a4e04aca3766b32b01625981a8",
+    "evaluation/quality/results/umber/pr70-g.json": "5ed58054e6c2f2403073402fd37755f726c2dd47d4729a3aca508ce0d9d2c7c3",
+    "evaluation/quality/results/umber/pr70-h.json": "ce01b0b9543fd29475732c30f9b0834bff741588e2dca3c3b1cf6ae9edd6d94b",
+    "evaluation/quality/results/umber/prior70.json": "ab711a75164c4b63db43e386effd243cf6fa3931379da5a3acee202daf4baf17",
+    "evaluation/quality/results/umber/timings.json": "176be88bc4b3699a55cfae3e6f8d17e1d0195e021dda9914d267503e2b6909e4",
+    "evaluation/quality/results/umber/windows.json.gz": "f1ba3157563448ebf525082a787f32129b0efd06f90a31fc62ce310d61db2a1b",
+    "evaluation/quality/results/umber_cases/registration.json": "a1a1f6cdc19267cbea60d0f9a39dd717211350e36ac89ae27b13059ca90c2804",
+    "evaluation/quality/umber_cases.md": "482c14f9e8d4a439b314cb4a8a04142196c0b9f7ea5afadb7b4a3851fb0ec32c",
+    "evaluation/quality/umber_cases.py": "c9e9363351fdaa85586b3f79c50c40b9172ffebdfba48385393d2d4ebbe50366",
+    "evaluation/quality/umber_plan.md": "c6d5e88b1ed6ae4f65397525869eafd223b9ef34b204c06d756fe6209d21bec9",
+    "evaluation/quality/umber_probe.py": "da88f04829ac879ffdec2057cb2763f2b56dc2d293495d33ecf5cd279e19ff9b",
+    "evaluation/quality/umber_study.py": "fd70e1b9a907933bbdb87cb8d56ce25c7bd9f212929037914c896c9cdcc2b3d9",
+    "tests/test_java_truth.py": "c5fa1058f46c85ea5559868997618d0a5b0c654cf8697c19af1b2cd4975743ff",
+    "tests/test_umber_cases.py": "3c762a8e0e159bc571e046289af0db1ed7788c21a047fd27c1efb6bbc67a4509",
+    "tests/test_umber_probe.py": "6d3d18cae6c33e6ad736199b6fa606b9214b401d613549de4055722e4e79f059"
+  },
+  "matchingHashes": {
+    "hash-visits": "e5459eec67f92923a93c3d6943150944398383fc37398e8ee27589c169237fe4",
+    "hash33": "7211687db008ef5205553899313dcfeced3ca1a4274da825f531347df8b6ddd2",
+    "hash37": "d49680d18ecbf7707be3e016d054946d00fe09ce537b305afe4abe1eb99254f6",
+    "hash39": "7b1d1ac1a975adee89fb9f151ef5352f4262a53e305b4a730b7b86d6c6dc4f97",
+    "hash40": "2b0ccfcdface18b1410c644f517331a7fdcf0d23eb8f02881bee72ce5b0b10fd",
+    "hash41": "42602010d1f6782899a8c43bbcf47568b6997095f0d187f5113d83a3c4d29e14",
+    "hash42": "d0a23b7d25885f5160b46d5a136f4c1fa21915eccff7d455882d54a73146a1e3",
+    "hash43": "744901419e38c28b301a79eea48eb5049d36c5277c27f93d7d1151fc0403f193",
+    "hash44": "fe41fc01b6c6454b5d108b64fef5032115b7c93db37b649333a05f46ac3a6480",
+    "hash47": "d55c8be91f63a2eee87b9edefdfaff2beafc998c1d32ea060b622645133292e2",
+    "hash48": "0a0e5de6eddb0b48827ff951685f8053a069fdf2c05123b81d66b568646937b5",
+    "hash49": "51385172fff256c94d670ff20a826158408b5f528a224d489e5bf8e190835e22",
+    "hash50": "e61c536c04102f71edd31f5b934c65bd246e43a95dcc5a84291ca1925b4724fc",
+    "hash51": "ccdf4b8c62ee40707a58e294433ef743541ae7422360724d5f56f4fcef715237",
+    "hash52": "9216ba314c97e1f20ecc6c97ef9b6f8d214e01a50d76e1d73301b254d57a25f8",
+    "hash53": "0a17bc75c909a286656f44de7c319804124960c8b1cb8862a9be02bab749f870",
+    "hash54": "df29acc804b891a394e4fde91bd721b6a4f4ac7545268335f37f46fb9cfb79cb",
+    "hash55": "486dcaaa3466c092695662c42daa709c590a2c1773634a52520f9127236b2ad4",
+    "hash56": "ccdf4b8c62ee40707a58e294433ef743541ae7422360724d5f56f4fcef715237",
+    "hash57": "0502f2daefd2291b07af8fa37717c1c3763fe27b7878bb4f0e59ff8e201e040f",
+    "hash58": "ccdf4b8c62ee40707a58e294433ef743541ae7422360724d5f56f4fcef715237",
+    "hash59": "a287f5c7faac1bcfd48d4dc884dc9a40e80c2b304afdea6546e344cd66dcdd8d",
+    "hash60": "dec31b527a5f1beeeb5e85a57e60f0a6a493a6669e8bb1f8717e6f345d871128",
+    "hash61": "76642cbebbc56a5d62118eaefc96adc0431b266027c25bc76dbee8824fdcf608",
+    "hash62": "a5421ea0434a29c3139ff7244a8a428562fe7d7f3ff9b6b2e02e5a4b3275487f",
+    "hash63": "b5d79beaee81fecf24ec4c6617ceb02c73342f93c4ea871bf51be13d36ccf108",
+    "hash64": "57510f01ba1af387ada80dee28fa22ca5ecb7d169632b92b47f0efacc1fde56d",
+    "hash65": "33790cb436e7008c74a9c42c3cae3bf724c28e4deb8d76df0e7cf9dc03490426",
+    "hash66": "07e600270455ebaba5e3027b7880b9299c300d586cfb1f77796c9db484f22c4d",
+    "hash67": "ccdf4b8c62ee40707a58e294433ef743541ae7422360724d5f56f4fcef715237",
+    "hash68": "ccdf4b8c62ee40707a58e294433ef743541ae7422360724d5f56f4fcef715237",
+    "hash69": "03546ea7446b5828b84317d18dbd6bf19f122d0d981e4385abb5675f7cf34ced",
+    "hash70": "7815cbc6d5712b72563e4bf750dc654d4f540bea337ddfbd982557ad26af470d",
+    "prior70": "ab711a75164c4b63db43e386effd243cf6fa3931379da5a3acee202daf4baf17",
+    "sql-transfer": "818622cb08ee6b3d926d74212ef56a0d2ab27d42ab12246ffeb7874362297446",
+    "updates": "cb05636238c1d8e68839a03ed607dd18d9d9596c8c815091f722714717fb016b"
+  },
+  "pilot": "8cd66188dc47ef7e155ae2a971b5a7d41d2dccd5",
+  "pr": {
+    "pr": {
+      "first": {
+        "base": {
+          "medianMs": 19.05,
+          "p95Ms": 23.915,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 19.041,
+          "p95Ms": 23.832,
+          "samples": 192
+        }
+      }
+    },
+    "reachability": {
+      "first": {
+        "base": {
+          "medianMs": 119.24,
+          "p95Ms": 135.632,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 119.451,
+          "p95Ms": 134.787,
+          "samples": 192
+        }
+      },
+      "repeat": {
+        "base": {
+          "medianMs": 2.586,
+          "p95Ms": 3.547,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 2.599,
+          "p95Ms": 3.277,
+          "samples": 192
+        }
+      }
+    },
+    "state,constraints": {
+      "first": {
+        "base": {
+          "medianMs": 132.387,
+          "p95Ms": 157.166,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 132.678,
+          "p95Ms": 152.05,
+          "samples": 192
+        }
+      },
+      "repeat": {
+        "base": {
+          "medianMs": 6.401,
+          "p95Ms": 9.537,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 6.41,
+          "p95Ms": 9.509,
+          "samples": 192
+        }
+      }
+    }
+  },
+  "previousTree": "73411c0b1d1e28d3cc41ad8f4314141acfbc3cca",
+  "protected": {
+    "39": {
+      "census.json": "ff0be4b908ab083ea54a5700e59af27db917219f50ed73009481b4b2b2e04b1a",
+      "coverage.json": "3b4969164baacf9d8c20b9af5309ec1d835293e9500ee614cb85fdf93a4f3154",
+      "facts.csv": "445d88aecf836dea1665e8a8e1c4b605e82dd519aea4257429275497c9a18efe",
+      "observations.json": "f67d6c06d21339d5eed7d715ba00c083f4f9d72d82f5d7028dc015c3373513c6",
+      "overview.csv": "c4a4cfc8de890fd32776c9ee5800410b795c8ca1249c5d1f87c79f94004a94b6",
+      "summary.json": "d36c0250a05351353cf4f55bce5706ac7253d39bce4f8a6fdf6864d7a7e66345"
+    },
+    "40": {
+      "observations.json": "57cde4d3ce7c0a7c32a69547ae455d84fca869d834d5b36202fd00c00fb59e23",
+      "summary.json": "ad02ffff16a2c6fc1718e39165a43b35daf73df2d3d71e4a198b342f5807b694"
+    },
+    "41": {
+      "census.json": "cffd7a059c56b24b4079d594156ca40ca996f28ad797f22b99012e12d44a809f",
+      "coverage.json": "b47e1e96d66944ae45c36ebaed7a00e7fbbe92ff8d557d20d273c9b76a43f20f",
+      "facts.csv": "5db0de91addaac5a6cb3289d11fd96797b03dfc5872f9c799efec6895783f528",
+      "observations.json": "b6faaeeedbe1064fb31429a11d6dcc6dd8f062b2a90581274d9da5cfa41ec41a",
+      "overview.csv": "930b25b270b3101e495b5bf2900313a351f27c50e3998af2c3dcd74dc67281d1",
+      "summary.json": "46493b4b281b06b78c72c7362dbf7789a57834cddac158e13503ce132ac9b678"
+    },
+    "42": {
+      "observations.json": "a249d397c92957420564ce35bcabb0ced7f4d1fba0ba37c13b80cbe0c0094acb",
+      "summary.json": "9af98fdc429e9f4cd2b5cea3ce36d18ea421c6def344554f1d29fef1a7e29556"
+    },
+    "43": {
+      "observations.json": "c602ad7c73dc86a671bd387fd2070ccc8916f7fe49c1a2c91f79e79fe3b8c7a5",
+      "summary.json": "c1356e8c6c861837453a4515eeb5350145acb2d213c7f3206998defe7331766b"
+    }
+  },
+  "stage": {
+    "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+    "astGrep": "ast-grep 0.51.4",
+    "currentEngineSha256": "3efc23609d0619a909bd364075358dfa7872623fa6fd91be9f5a41acff350296",
+    "example": "pass",
+    "julietCCSha256": "ada9d7e1c323d283446df3f55bdee0d00bda1fed786785fe98764d58688f38eb",
+    "manifests": {
+      "evaluation/manifest.json": {
+        "constant": 23,
+        "exact": 37,
+        "exact_rate": 1.0,
+        "finite": 5,
+        "kind_matches": 37,
+        "missing": 0,
+        "total": 37,
+        "unexpected": 0,
+        "unknown": 9,
+        "unknown_rate": 0.24324324324324326,
+        "wrong_constant": 0
+      },
+      "evaluation/paired/manifest.json": {
+        "constant": 0,
+        "exact": 25,
+        "exact_rate": 1.0,
+        "finite": 25,
+        "kind_matches": 25,
+        "missing": 0,
+        "total": 25,
+        "unexpected": 0,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "wrong_constant": 0
+      }
+    },
+    "platforms": [
+      {
+        "arch": "x86_64",
+        "git": "git version 2.54.0",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.18"
+      },
+      {
+        "arch": "x86_64",
+        "git": "git version 2.47.3",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      },
+      {
+        "arch": "AMD64",
+        "git": "git version 2.56.1.windows.2",
+        "os": "Windows",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      }
+    ],
+    "skipped": 0,
+    "sortedSourceSha256": "abfb76ae59bab975cf3a85ef0e6713309a900472c693003d0d1e649f35373813",
+    "success": true,
+    "taxonomySha256": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+    "testsRun": 3704,
+    "trace": {
+      "captures": 590494,
+      "engineSha256": "e7ffb1e1fc939ba5c91661d858df21f3d8acfe4255449dbf439983c558a18756",
+      "files": 46177,
+      "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+      "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21"
+    },
+    "trackedFiles": 3796,
+    "tree": "7d40abb922366a7c73e223433daf74f793a60d37",
+    "verificationTests": [
+      "unittest discover -s tests"
+    ]
+  },
+  "timings": "176be88bc4b3699a55cfae3e6f8d17e1d0195e021dda9914d267503e2b6909e4"
+}

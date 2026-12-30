@@ -1,4 +1,4 @@
-# source-flow 0.68.0
+# source-flow 0.69.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -47,7 +47,7 @@
 | [`contexts`](evaluation/quality/contextual.md) | 同一读点在各条直接调用链上分别取什么值？ | 分开求解成组实参、调用方的局部计算和短路分支。整数与布尔子集，保留未闭合的边界 |
 | [`uses`](evaluation/quality/uses.md) | 局部写入完成后，是否必定在覆盖或退出前被读取？ | Java、[JS、TS、TSX 和 ArkTS](evaluation/quality/ecma_writes.md) 的直接局部访问，按操作数顺序记录首读、覆盖、退出和循环 |
 | [`use_paths`](evaluation/quality/repeated_guards.md) | 更完整的控制流下还能知道哪些首读？ | Java 重复条件按布尔赋值分组。[JS 家族](evaluation/quality/ecma_effects_oracle.md) 扩展到解构、局部异常、成员访问、调用和循环，单列假设 |
-| [`truth`](evaluation/quality/lexical.md) | 选中的表达式在正常求值时能确定真假吗？ | Python 与 ECMAScript 子集。处理短路、词法绑定、别名写入和有限闭包，保留正常完成前提 |
+| [`truth`](evaluation/quality/lexical.md) | 选中的表达式在正常求值时能确定真假吗？ | Python 与 ECMAScript 子集。处理短路、词法绑定、别名写入和有限闭包，保留正常完成前提。Java 的封闭表达式可显式使用 [`model="java32"`](evaluation/quality/umber.md)，含 32 位整数及字符串长度，不推断路径可达性 |
 | [`declared_truth`](evaluation/quality/structural.md) | 严格 TypeScript 的类型信息是否足以判断条件？ | 保留可选参数和空值，尝试擦除类型再算一次。条件依赖声明时继续送审 |
 | [`array_ownership`](evaluation/quality/array_ownership.md) | Java 原始类型数组返回或写入后仍共享存储吗？ | 区分同一对象、不同对象与完整独立副本 |
 | [`invocations`、`path_counts`、`boxing`](evaluation/quality/structural.md) | 调用频率、无环路径和隐式转换各有多少？ | 计量和上限分开提供。调用次数可为区间，结构路径不保证可行 |
@@ -569,6 +569,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.67 同批事件查询](evaluation/quality/hue.md)先校验每项选项，只复用成功答复，意外求解错误会向调用方暴露。192 项仅含六种请求时首查耗时下降约 67% 到 69%，全不同时增加约 4% 到 8%。
 
 [0.68 局部表达式组成](evaluation/quality/ochre.md)从读取追溯每个操作数及备选定义。384 道普通题中可确认仅有字面量参与的从 9 道增至 192 道。条件仍可影响取值。显式开启后，三台设备的复查配对耗时中位比均大于 1。
+
+[0.69 Java 条件真值](evaluation/quality/umber.md)在 SARD 111 已用回归组的 94 个方法中，把待审从 76 个降至 34 个，保留全部 34 个正例。16 处路径未决仍保留。显式开启后，单独查询公开组条件的复查耗时约为原来的 2.00 至 2.36 倍。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
