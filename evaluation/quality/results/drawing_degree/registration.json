@@ -1,0 +1,165 @@
+{
+  "count": 240,
+  "generatorSHA256": "ab37986437cb7045d5acf07e363b6bc98550b57a2d8f9a364f2faefd9448015f",
+  "inputsSHA256": "ab57dc001f2d925afa95a3600f47a1f1829af664bb4c2f7c519f78e8f7efa133",
+  "labelsSHA256": "d19016e84429d6994a581df32b21e50d3954cc2dacd1dbe8b39d16e49e096e32",
+  "languages": {
+    "arkts": "ets",
+    "c": "c",
+    "cpp": "cpp",
+    "go": "go",
+    "java": "java",
+    "javascript": "js",
+    "python": "py",
+    "rust": "rs",
+    "tsx": "tsx",
+    "typescript": "ts"
+  },
+  "shapes": [
+    {
+      "bounds": "0",
+      "degree": 0,
+      "maxDegree": 0,
+      "proof": "No entries."
+    },
+    {
+      "bounds": "3",
+      "degree": 0,
+      "maxDegree": 1,
+      "proof": "Three entries."
+    },
+    {
+      "bounds": "n",
+      "degree": 1,
+      "maxDegree": 0,
+      "proof": "Exactly n entries."
+    },
+    {
+      "bounds": "+n",
+      "degree": 1,
+      "maxDegree": 1,
+      "proof": "Exactly n+1 entries."
+    },
+    {
+      "bounds": "n 0",
+      "degree": 1,
+      "maxDegree": 1,
+      "proof": "Only the n outer entries survive."
+    },
+    {
+      "bounds": "0 n n",
+      "degree": 0,
+      "maxDegree": 0,
+      "proof": "The first bound prevents every entry."
+    },
+    {
+      "bounds": "2 +a n",
+      "degree": 1,
+      "maxDegree": 2,
+      "proof": "The first two levels yield three pairs, each with n children."
+    },
+    {
+      "bounds": "n a",
+      "degree": 2,
+      "maxDegree": 1,
+      "proof": "Strictly descending pairs contribute choose(n,2)."
+    },
+    {
+      "bounds": "+n +a",
+      "degree": 2,
+      "maxDegree": 2,
+      "proof": "Weakly descending pairs contribute choose(n+2,2)."
+    },
+    {
+      "bounds": "n n 2",
+      "degree": 2,
+      "maxDegree": 1,
+      "proof": "Two independent n axes, doubled at the last level."
+    },
+    {
+      "bounds": "n 1 b n",
+      "degree": 1,
+      "maxDegree": 0,
+      "proof": "b is always zero, so only the first two levels contribute."
+    },
+    {
+      "bounds": "n 2 +a b",
+      "degree": 2,
+      "maxDegree": 2,
+      "proof": "The a,c triangle is repeated twice and b=1 allows one child."
+    },
+    {
+      "bounds": "n a b",
+      "degree": 3,
+      "maxDegree": 2,
+      "proof": "Descending triples contribute choose(n,3)."
+    },
+    {
+      "bounds": "n a +a",
+      "degree": 3,
+      "maxDegree": 3,
+      "proof": "Two siblings give a(a+1) pairs per outer index."
+    },
+    {
+      "bounds": "+n 2 n a",
+      "degree": 3,
+      "maxDegree": 3,
+      "proof": "An independent n axis multiplies the a,d triangle twice."
+    },
+    {
+      "bounds": "n n a b",
+      "degree": 4,
+      "maxDegree": 3,
+      "proof": "Independent a,c and b,d triangles multiply."
+    },
+    {
+      "bounds": "n +a 0 n n",
+      "degree": 2,
+      "maxDegree": 3,
+      "proof": "The weak triangle remains when the third level vanishes."
+    },
+    {
+      "bounds": "2 +a +b c 3",
+      "degree": 0,
+      "maxDegree": 0,
+      "proof": "All axes are bounded by fixed constants."
+    },
+    {
+      "bounds": "n n +b 2 a",
+      "degree": 4,
+      "maxDegree": 2,
+      "proof": "Two independent triangles with a constant factor of two."
+    },
+    {
+      "bounds": "n a b c d",
+      "degree": 5,
+      "maxDegree": 3,
+      "proof": "Descending five-tuples contribute choose(n,5)."
+    },
+    {
+      "bounds": "n 1 +b a 2 +d",
+      "degree": 3,
+      "maxDegree": 2,
+      "proof": "The a,d,f chain has three growing axes, all others fixed."
+    },
+    {
+      "bounds": "n a b c d e",
+      "degree": 6,
+      "maxDegree": 3,
+      "proof": "Descending six-tuples contribute choose(n,6)."
+    },
+    {
+      "bounds": "+n +a +a b c +a",
+      "degree": 6,
+      "maxDegree": 0,
+      "proof": "For large a the branches give quadratic, quadratic and linear factors before summing over a."
+    },
+    {
+      "bounds": "n n a b +c +d",
+      "degree": 6,
+      "maxDegree": 1,
+      "proof": "Two independent three-axis chains multiply."
+    }
+  ],
+  "version": 1
+}
