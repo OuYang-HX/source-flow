@@ -64,7 +64,7 @@ assert sorted(r["relation"] for r in result["routes"]) == ["entry", "other"]
 
 三端各有 12 组可解、6 组输出超限、6 组深度超限。三层、每层三处调用时，27 条路线要重复输出大量相同证据。未完成问题的耗时单列。
 
-[默认 PR 对照](results/transfers/verification39.json)每类在 Linux A 顺序执行八组、共 192 对。0.38 到 0.39 的 PR 中位数 20.590 → 20.591 ms，P95 为 25.279 → 24.837 ms。`state,constraints` 首查中位 138.258 → 138.315 ms，P95 为 157.582 → 158.470 ms。`reachability` 首查中位 125.283 → 124.802 ms，P95 为 141.819 → 143.376 ms。两项 P95 增加。这些微型工作负载无法预测大仓库吞吐。
+[`state` PR 对照](results/transfers/verification39.json)每类在 Linux A 顺序执行八组、共 192 对。0.38 到 0.39 的 PR 中位数 20.590 → 20.591 ms，P95 为 25.279 → 24.837 ms。`state,constraints` 首查中位 138.258 → 138.315 ms，P95 为 157.582 → 158.470 ms。`reachability` 首查中位 125.283 → 124.802 ms，P95 为 141.819 → 143.376 ms。两项 P95 增加。这些微型工作负载无法预测大仓库吞吐。
 
 ## 复现
 

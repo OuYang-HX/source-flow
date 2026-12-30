@@ -56,8 +56,8 @@ assert decision.answer["facts"]["finite_assertions"]["enabled"]["failureRows"] =
 | Linux B | 114.62 → 200.40 | 7.74 → 10.83 | 1.361 | 345.70 → 906.41 |
 | Windows | 114.11 → 192.99 | 6.96 → 10.27 | 1.359 | 302.87 → 767.49 |
 
-仅看 24 个有配套声明的公开位置，首查成本为原来的 1.81 至 1.91 倍。另 74 个位置为 1.01 倍左右。单独的 12 对归档读入对照包含校验、枚举与解析候选头部，每次多花约 350 至 562 ms。PR 检视可以直接给出已知的声明，优先重用快照，先查未决位置。默认 PR 仍为原来的一份 Python 文件 100 个函数改 1 个，Linux A 上 192 对，耗时中位数 19.27 → 19.38 ms，P95 为 24.08 → 23.40 ms。
+仅看 24 个有配套声明的公开位置，首查成本为原来的 1.81 至 1.91 倍。另 74 个位置为 1.01 倍左右。单独的 12 对归档读入对照包含校验、枚举与解析候选头部，每次多花约 350 至 562 ms。PR 检视可以直接给出已知的声明，优先重用快照，先查未决位置。`state` PR 仍为原来的一份 Python 文件 100 个函数改 1 个，Linux A 上 192 对，耗时中位数 19.27 → 19.38 ms，P95 为 24.08 → 23.40 ms。
 
-[逐项评分](results/swatch/observations.json) · [计时](results/swatch/timings.json) · [公开归档读取](results/swatch/reads.json) · [默认 PR](results/swatch/incremental.json) · [三端校验](results/swatch/verification55.json)
+[逐项评分](results/swatch/observations.json) · [计时](results/swatch/timings.json) · [公开归档读取](results/swatch/reads.json) · [`state` PR](results/swatch/incremental.json) · [三端校验](results/swatch/verification55.json)
 
 在仓库根目录执行 `python -B -m unittest discover -s tests -p test_swatch_release.py` 即可离线复核已经保存的证据。实际重新定位公开组还需要登记的原归档和 ast-grep。

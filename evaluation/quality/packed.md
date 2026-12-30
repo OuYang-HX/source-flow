@@ -36,9 +36,9 @@
 
 ## 默认路径及复核
 
-[首次 192 对](results/packed/verification38.json)与其他历史重放同机并行。默认 PR 中位数 21.691 → 22.368 ms，P95 为 35.947 → 33.887 ms。`state,constraints` 首查 143.538 → 144.082 ms，P95 为 212.527 → 216.520 ms。`reachability` 首查 129.030 → 130.858 ms，P95 为 194.817 → 193.670 ms。
+[首次 192 对](results/packed/verification38.json)与其他历史重放同机并行。`state` PR 中位数 21.691 → 22.368 ms，P95 为 35.947 → 33.887 ms。`state,constraints` 首查 143.538 → 144.082 ms，P95 为 212.527 → 216.520 ms。`reachability` 首查 129.030 → 130.858 ms，P95 为 194.817 → 193.670 ms。
 
-首次中位数增加，因此在这台机器完成历史重放后按同样方式[另测 192 对](results/packed_control/repeat.json)。默认 PR 中位数 20.579 → 20.566 ms，P95 为 24.424 → 24.694 ms。另两组首次查询分别为 137.596 → 138.527 ms 和 124.704 → 124.650 ms。补测保留在单独目录，不替换首次结果。
+首次中位数增加，因此在这台机器完成历史重放后按同样方式[另测 192 对](results/packed_control/repeat.json)。`state` PR 中位数 20.579 → 20.566 ms，P95 为 24.424 → 24.694 ms。另两组首次查询分别为 137.596 → 138.527 ms 和 124.704 → 124.650 ms。补测保留在单独目录，不替换首次结果。
 
 引擎在两台 Linux 和 Windows 上重新生成 [0.37](decisions.md) 的记录，保留原有的 20 处首次分歧。[更早的 323 份报告](results/packed/prior38.json)的评分和位置无变化。没有新增或更改 CWE 规则、标签和证据组合。
 

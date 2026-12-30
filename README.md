@@ -1,4 +1,4 @@
-# source-flow 0.63.0
+# source-flow 0.64.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -92,7 +92,7 @@
 | [`input_transfer`](evaluation/quality/transfers.md) | 接收形参的每条直接调用链都复制了指定的入口形参吗？ | 十种过程式语法，显式 `entry` 契约。区分全部、部分、没有复制和未决，保留逐步位置。 |
 | [`transfer_graph`](evaluation/quality/graphs.md) | 调用链反复汇合时，能否保留所有来源关系而不逐一列出路线？ | 和 `input_transfer` 相同的选择与契约，按有向无环图返回步骤与精确的结构路线计数。 |
 | [`local_assertions`](evaluation/quality/assertions.md) | 完整断言在启用、禁用两种模式下，哪些输入失败、通过、提前返回或未抵达？ | Java 和 Python，至多 8 个布尔形参。Java 支持部分局部字符串和整数表达式。 |
-| [`stable_constraints`](evaluation/quality/stable.md) | 局部整数复制、偏移和有符号回绕后，这个表达式有哪些可能取值？ | Java，无环路径，至多四次稳定复制和一次常量偏移。 |
+| [`stable_constraints`](evaluation/quality/stable.md) | 局部整数复制、偏移和有符号回绕后，这个表达式有哪些可能取值？ | Java，无环路径，至多四次稳定复制。默认一次常量偏移，[显式开启多次偏移](evaluation/quality/ruler.md) |
 | [`finite_assertions`](evaluation/quality/branches.md) | 一条断言首次通过后，在循环后续访问中还会失败吗？ | Java，区分两种断言模式，支持有界循环、传统 switch、局部写入、部分私有常量和静态助手。可另选[本类常量、结构化循环和 32 位整数](evaluation/quality/brush.md)，可[显式提供其他类](evaluation/quality/chalk.md)、[只读指定类的常量](evaluation/quality/swatch.md)或[展开当前实例的不可覆盖方法](evaluation/quality/pigment.md)。 |
 | [`loop_work`](evaluation/quality/nests.md) | 输入规模改变时，最内层执行多少次？所有层合计的多项式次数是多少？ | 十种过程语法中由单个整数参数界定的 1 至 6 层规则循环。可选具体规模与上限或最高次数约定。保留循环和边界的字节证据 |
 | [`sequence_state`](evaluation/quality/palettes.md) | 这次下标读取对应哪个存储、哪些写入与别名？复制以后值还会变吗？ | 十种过程语法的有界局部整数数组和固定下标，支持元素间复制。SQL 只回答单条整数投影。可加长度、标记数量或[行宽与列关系](evaluation/quality/tiles.md)约定 |
@@ -450,6 +450,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ### 历次对照
 
+**PR 计时的口径**　[统一基准](evaluation/quality/benchmark.py)在一个 Python 文件里改动 100 个函数中的一个，显式执行 `review(..., facts="state")`。早期记录和冻结方案里把这一组简称为“默认 PR”，容易与不传事实选项时的行为混淆。实际 `review --units` 默认查询 `syntax,symbols,control,flow,calls`。下方的 `state` 计时只适用于前一种工作量。旧输入、计时、评分和登记文件均保留。
+
 [初版跨语言目录与对照实验](evaluation/cwe/catalog.md)按 11 种语法列出 957 个现行 CWE 的评估范围。85 个编号有课堂样例，涉及 672 个编号与语言组合，其中 6 个 Java 编号有固定的送审评分。可以用 `python -m evaluation.cwe.example 484 C++` 查看一对示例和对应规则。目录中 `open` 表示还没有相应证据。
 
 [NIST Juliet Java 1.3](evaluation/cwe/catalog.md#固定规则下的引擎对照) 的 112 类、28,881 例均参与运行。对其中 6 类，带条件的 ast-grep 基线送审 47,669 个场景，接入 Source Flow 和保守策略后送审 42,385 个。入队反例从 34,077 个减至 28,793 个，减少 15.51%。固定全部规则，只比较是否读取同类常量字段时，少送审 124 个反例，另有 12 个回到队列，净减少 112 个。13,592 个原本命中的正例场景都保留，命中官方标注行的仍有 4,740 个。单独的模拟 PR 实验减少 56.84% 的方法复核，所有编辑目标均保留。结果限于合成样例。
@@ -468,15 +470,15 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 [0.18 实参来源与跨语言度量](evaluation/quality/portable.md)在 864 个冻结问题中选取 334 个独立位置做双向对照。[合并矩阵](evaluation/quality/results/portable/overview.csv)有 127/957 个编号具备练习，新增 9 个语言组合。性能改动前后重新核对了 [140 份结果](evaluation/quality/results/portable/unchanged18.json)。Linux 同机 PR 检视的中位数从 22.71 降至 21.29 毫秒。
 
-[0.19 局部路径、声明与投影](evaluation/quality/selected.md)的 2,119 个教学查询中，450 个不同位置用于新增的 14 个语言组合。[矩阵](evaluation/quality/results/selected/overview.csv)计有 129/957 个编号具备练习。另用五组公开质量测试检查可迁移性。ESLint 的 44 个标注位置从命中 20 个到 22 个，另有 2 个未标位置被提示。计入有条件结论时分别为 39 个和 5 个。默认 PR 检视中位数 21.44 → 21.53 毫秒，未更换筛选规则。
+[0.19 局部路径、声明与投影](evaluation/quality/selected.md)的 2,119 个教学查询中，450 个不同位置用于新增的 14 个语言组合。[矩阵](evaluation/quality/results/selected/overview.csv)计有 129/957 个编号具备练习。另用五组公开质量测试检查可迁移性。ESLint 的 44 个标注位置从命中 20 个到 22 个，另有 2 个未标位置被提示。计入有条件结论时分别为 39 个和 5 个。`state` PR 检视中位数 21.44 → 21.53 毫秒，未更换筛选规则。
 
 [0.20 调用来源与度量](evaluation/quality/origins.md)统一了 Java 声明访问校验，新增静态调用返回来源和 Python 参数绑定。C、C++ 中 98 个不同的数组位置在明确要求度量整个数组的前提下，为 467 提供正反练习。[当期矩阵](evaluation/quality/results/origins/overview.csv)计有 130/957 个编号具备练习。192 次配对的 PR 中位耗时 21.71 → 20.66 毫秒，P95 为 26.36 → 27.30 毫秒。
 
-[0.21 路径、对象与绑定](evaluation/quality/routes.md)在 PointerBench 74 对可比引用上，将新旧查询的合并答案从 22 对增加到 47 对，保留 27 对未知。在 mypy 78 个目标警告中，绑定复核提示从 32 个增加到 53 个。新增 47 个有明确前提的双向练习，[累计矩阵](evaluation/quality/results/routes/overview.csv)涉及 136/957 个编号。默认 PR 检视中位耗时 20.17 → 20.19 毫秒，64 个跨文件 Java 观察点的改动检视为 35.01 → 29.87 毫秒。
+[0.21 路径、对象与绑定](evaluation/quality/routes.md)在 PointerBench 74 对可比引用上，将新旧查询的合并答案从 22 对增加到 47 对，保留 27 对未知。在 mypy 78 个目标警告中，绑定复核提示从 32 个增加到 53 个。新增 47 个有明确前提的双向练习，[累计矩阵](evaluation/quality/results/routes/overview.csv)涉及 136/957 个编号。`state` PR 检视中位耗时 20.17 → 20.19 毫秒，64 个跨文件 Java 观察点的改动检视为 35.01 → 29.87 毫秒。
 
 [0.22 整数存储与退出顺序](evaluation/quality/storage.md)在同一批 Java 语法候选中把位宽推导作为可选项。6 类的负场景入队数从 34,077（ast-grep）到 28,793（默认数据流）再到 27,007（位宽数据流）。新减少的 1,786 项全部来自同一方法。13,592 个正场景仍入队，逐点筛选仍会漏 25 个。[累计矩阵](evaluation/quality/results/storage/overview.csv)涉及 143/957 个编号。
 
-[0.23 分支相关性与事件计数](evaluation/quality/partitions.md)在独立留出组把 156 个整数位置的联合精确结果从 24 个提高到 144 个。12 个保护位置中的过度断言也从 4 个增加到 8 个，单列为退步。Java 教学语料的送审结果与 0.22 位宽分析相同，默认 PR 检视的 96 对中位耗时为 20.44 → 20.42 毫秒。[累计矩阵](evaluation/quality/results/partitions/overview.csv)涉及 155/957 个编号，其中 6 个有独立场景计分。
+[0.23 分支相关性与事件计数](evaluation/quality/partitions.md)在独立留出组把 156 个整数位置的联合精确结果从 24 个提高到 144 个。12 个保护位置中的过度断言也从 4 个增加到 8 个，单列为退步。Java 教学语料的送审结果与 0.22 位宽分析相同，`state` PR 检视的 96 对中位耗时为 20.44 → 20.42 毫秒。[累计矩阵](evaluation/quality/results/partitions/overview.csv)涉及 155/957 个编号，其中 6 个有独立场景计分。
 
 [0.24 声明与数值推导](evaluation/quality/numeric.md)另做了只换声明表的对照。相同规则下，位宽实验的负场景送审数由 27,007 降到 26,299，正场景均保留，直接逐点筛选仍漏 25 个。默认检视未切换。增加 5 个有条件的语言组合，[矩阵](evaluation/quality/results/numeric/overview.csv)含 330 个专项事实组合。
 
@@ -540,7 +542,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 [0.54 Java 跨文件常量](evaluation/quality/swatch.md)允许只选择其他类中需要的不可变字段。SARD 111 的 94 个带标签方法里，原规则送审 94 个，上一档送审 80 个，显式提供声明后送审 76 个。34 个正例都保留，仍有 42 个误报。公开组首次查询耗时增加 36% 至 38%，归档读入另计。
 
-[0.55 稀疏修改的作用域配对](evaluation/quality/pair.md)只为未匹配项建立回退索引。512 个表达式改一处，三台设备的 Python 分配峰值各减少约 27 KiB。默认 PR 中位数从 19.212 ms 变为 19.188 ms，尚无普遍加速的证据。
+[0.55 稀疏修改的作用域配对](evaluation/quality/pair.md)只为未匹配项建立回退索引。512 个表达式改一处，三台设备的 Python 分配峰值各减少约 27 KiB。`state` PR 中位数从 19.212 ms 变为 19.188 ms，尚无普遍加速的证据。
 
 [0.56 跨函数跟踪显式票据](evaluation/quality/badge.md)从指定使用点回看实际返回的参数。十种语法的 240 道课堂题中少送审 80 道，40 项保护仍拒答。启用后首次查询的配对耗时比为 1.58 至 1.70。默认检视不启用这项契约。
 
@@ -557,6 +559,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.62 混合查询与类型比较](evaluation/quality/wire.md)支持逐行选择事实、锚点和契约。超长请求或文本不匹配只影响当行。PR 检视在比较列表和对象时也会区分嵌套的布尔值与整数。
 
 [0.63 SQLite 标量](evaluation/quality/tint.md)在 182 道课堂题上由 79 道正确增至 173 道，官方子集由 11/16 增至 12/16。两套解析器有 8 处投影位置不一致，全部计入漏定位。扩展查询单独开启。
+
+[0.64 Java 多步偏移](evaluation/quality/ruler.md)逐段检查数值提升与整数回绕。96 道独立题中，精确取值集合从 36 道增至 72 道，其余 24 道仍偏宽。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

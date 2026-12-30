@@ -74,6 +74,6 @@ for decision in answers:
 | Linux B | 86.276 / 91.413 | 22.522 / 23.460 | 21.841 / 22.906 |
 | Windows | 74.815 / 78.200 | 17.401 / 18.077 | 16.340 / 17.035 |
 
-Linux A 的默认 PR 另测 192 对，从 20.296 变为 20.258 ms，P95 从 26.057 变为 25.751 ms。显式 state 与 constraints 首次中位从 131.992 升至 132.912 ms，重复从 6.265 升至 6.349 ms。reachability 首次从 119.878 变为 119.713 ms，重复从 2.491 变为 2.481 ms。这些小变化不足以说明总体提速。
+Linux A 的 `state` PR 另测 192 对，从 20.296 变为 20.258 ms，P95 从 26.057 变为 25.751 ms。显式 state 与 constraints 首次中位从 131.992 升至 132.912 ms，重复从 6.265 升至 6.349 ms。reachability 首次从 119.878 变为 119.713 ms，重复从 2.491 变为 2.481 ms。这些小变化不足以说明总体提速。
 
 在项目根用 `python -B -m unittest discover -s tests -p 'test_nest*.py'` 重新计算。设置 AST_GREP 和 CWE_GRAMMARS 后可验证实际定位。用 `python -B -m evaluation.quality.catalog 407 Rust` 查询目录。完整观察重算为 `nest_study.observations(binary=..., grammars=...)`，时间重算为 `nest_study.timings()`，两个模块均在 `evaluation.quality` 下。

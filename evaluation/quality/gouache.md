@@ -71,6 +71,6 @@ assert {(w["before"], w["condition"]) for w in fact["witnesses"]} == {(0, False)
 | Linux B | 74.521 → 154.680 | 80.873 → 159.527 | 2.0736 | 26.812 → 48.225 | 28.932 → 49.779 | 1.7808 |
 | Windows | 89.509 → 196.900 | 110.700 → 232.975 | 2.2334 | 31.334 → 58.593 | 39.371 → 75.134 | 1.9942 |
 
-此选项额外计算路径与条件的相关性。Linux A 的默认增量检视另测 192 对。中位数 19.151 → 19.174 ms，P95 为 24.437 → 25.177 ms。默认 PR 实验只编辑 100 个 Python 函数中的一个，不覆盖额外的联合查询。保留 P95 变慢的结果。
+此选项额外计算路径与条件的相关性。Linux A 另测 192 对指定 `state` 的增量检视。中位数 19.151 → 19.174 ms，P95 为 24.437 → 25.177 ms。`state` PR 实验只编辑 100 个 Python 函数中的一个，不覆盖额外的联合查询。保留 P95 变慢的结果。
 
 [MITRE CWE-372](https://cwe.mitre.org/data/definitions/372.html)涉及内部状态的误判。本轮主表只在 Java、JavaScript、TypeScript、TSX、ArkTS、Python、C、C++、Rust 各登记一个[条件事实](results/gouache/projection.json)。依赖明示的状态机，未增加公开教学计分或专用规则数。[原始答卷](results/gouache/answers.json.gz) · [逐项判断](results/gouache/observations.json) · [全部耗时](results/gouache/timings.json) · [文件清单](results/gouache/verification60.json) · [离线溯源](fact_history.md)

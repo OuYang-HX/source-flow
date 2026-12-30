@@ -61,7 +61,7 @@ for path in facts["argument_sources"]["paths"]:
 ## 复查
 
 - [登记文件](paths_lock.json)分别记录历史和本次协议。`paths.historical()` 验证压缩包与每个原始分片的摘要再还原 51 份记录。用 [完整性测试](../../tests/test_paths_release.py) 可离线重算关键数据。
-- 候选在两台 Linux 和一台 Windows 上各通过 2,255 个测试，零跳过。[三机记录](results/paths/verification27.json)包含 25 份结果摘要，另有 [260 份旧证据](results/paths/equivalent27.json)按明列的版本字段对齐。默认 PR 192 对，首次中位 21.230 → 21.145 毫秒，P95 为 25.588 → 25.234 毫秒。
+- 候选在两台 Linux 和一台 Windows 上各通过 2,255 个测试，零跳过。[三机记录](results/paths/verification27.json)包含 25 份结果摘要，另有 [260 份旧证据](results/paths/equivalent27.json)按明列的版本字段对齐。`state` PR 192 对，首次中位 21.230 → 21.145 毫秒，P95 为 25.588 → 25.234 毫秒。
 - 完整重跑需要 [0.19 夹具](selected.md)的 `cpp`、`java` 子目录、[SQLFluff 原文件与许可](projection_names.md)、[Java 教学压缩包和 ast-grep 环境](../cwe/catalog.md)。只读文件，不执行其中的程序。生成结果必须写到新目录。
 
 ```sh

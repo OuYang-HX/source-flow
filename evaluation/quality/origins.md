@@ -77,4 +77,4 @@ python -B -m evaluation.quality.catalog 467 cpp
 python -B -m evaluation.quality.benchmark ../previous .
 ```
 
-前七个目录均应使用同一候选引擎按照[上一轮协议](selected.md)重放。新结果目录需为空。默认 PR 对照和独立语料详见[三平台记录](results/origins/verification20.json)。
+前七个目录均应使用同一候选引擎按照[上一轮协议](selected.md)重放。新结果目录需为空。`state` PR 对照和独立语料详见[三平台记录](results/origins/verification20.json)。

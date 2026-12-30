@@ -45,7 +45,7 @@ assert answers[0].answer["facts"]["boolean_outcomes"]["complete"] is True
 
 ## 时间与复算
 
-[同机 192 对](results/decisions/verification37.json)默认 PR 中位数 21.467 → 21.386 ms，P95 为 27.231 → 26.677 ms。`state,constraints` 首次查询 143.070 → 142.078 ms，`reachability` 为 128.867 → 128.490 ms。重复查询的 P95 分别为 9.877 → 9.946、3.406 → 3.826 ms。短测波动不能证明普遍提速。
+[同机 192 对](results/decisions/verification37.json)`state` PR 中位数 21.467 → 21.386 ms，P95 为 27.231 → 26.677 ms。`state,constraints` 首次查询 143.070 → 142.078 ms，`reachability` 为 128.867 → 128.490 ms。重复查询的 P95 分别为 9.877 → 9.946、3.406 → 3.826 ms。短测波动不能证明普遍提速。
 
 [另测新接口](decision_costs.md)，17 组全行及完成状态相同，预热后每组 6 对。64、512、2,048 个不同 `value` 位置的逐对耗时比中位数为旧批量入口的 2.56、2.53、2.13 倍，各有一半未决。2,048 次循环 8 个位置为 1.08 倍。三组布尔契约为 1.06 至 1.11 倍。[原始样本](results/decision_costs/pairs.jsonl)包含预热。
 

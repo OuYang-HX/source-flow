@@ -78,7 +78,7 @@ assert fact["disabled"]["visitCounts"] == [4, 4]
 
 第二轮独立题从快速拒答变为枚举，首次耗时增加至约 3.2–3.8 倍。公开组首次增加约 0.9%–2.3%，没有带来额外收益。不建议对所有命中无条件打开。另测 Linux A 上一个 Python 文件中 100 个函数只改 1 个的默认 `state` 检视，192 对输出一致，中位数 19.293 → 19.427 ms，P95 24.248 → 24.057 ms。没有据此估算全仓吞吐。
 
-[原始证据](results/brush/)含逐题判定、保护、未决类别、两轮全量答卷、各设备原始测量和默认 PR 记录。[离线重算](brush_study.py)只需项目本身和已有解析依赖。
+[原始证据](results/brush/)含逐题判定、保护、未决类别、两轮全量答卷、各设备原始测量和 `state` PR 记录。[离线重算](brush_study.py)只需项目本身和已有解析依赖。
 
 ```sh
 python -B -m unittest tests.test_brush_release

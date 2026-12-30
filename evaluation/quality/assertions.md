@@ -62,7 +62,7 @@ assert f["disabled"]["rows"]["skipped"] == [0, 1]
 | Linux B | 24.846 → 25.525 | 21.854 → 24.250 | 14.794 | 31.276 / 3.425 |
 | Windows | 22.537 → 23.468 | 19.547 → 21.475 | 73.591 | 28.369 / 2.751 |
 
-在能够完整比较的独立题上，新增校验和语义有成本。公开组两端的作答数量不同，只列绝对成本。[Linux A 默认 PR 对照](results/assertions/verification41.json)测量 192 对，中位数 20.700 → 20.723 ms，P95 为 26.339 → 25.600 ms。`state,constraints` 和 `reachability` 另各测 192 对。三端重放[之前的 323 份记录](results/assertions/prior41.json)，并核对 0.39 与 0.40 的观察和图证据。
+在能够完整比较的独立题上，新增校验和语义有成本。公开组两端的作答数量不同，只列绝对成本。[Linux A `state` PR 对照](results/assertions/verification41.json)测量 192 对，中位数 20.700 → 20.723 ms，P95 为 26.339 → 25.600 ms。`state,constraints` 和 `reachability` 另各测 192 对。三端重放[之前的 323 份记录](results/assertions/prior41.json)，并核对 0.39 与 0.40 的观察和图证据。
 
 离线检查可运行 `python -B -m unittest discover -s tests -p 'test_assertion_release.py'`。在本次引擎快照上，设置 `SG` 和 `JULIET_JAVA_ZIP` 为 ast-grep 与原始归档的绝对路径，可重做定位、首答、反序、逐项和交错计时。计时输出文件须为新路径。
 
