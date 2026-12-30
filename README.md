@@ -1,4 +1,4 @@
-# source-flow 0.66.0
+# source-flow 0.67.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -57,7 +57,7 @@
 | [`extensions`](evaluation/quality/extension_oracle.md) | 显式整数加宽实际填了哪些位？ | Java、Go、Rust、[C 和 C++](evaluation/quality/portable_extensions.md) 的已知位宽。可给出要求的补零或符号扩展方式 |
 | [`argument_origins`](evaluation/quality/portable.md) | 每个实参从哪个声明或常量传来？ | Java、C、[Go 和 Rust](evaluation/quality/positional_origins.md) 的直接调用。Go 支持同一包内已提供的多个文件。按目标形参位置提供约定后，区分顺序交换、超额重复和其他替换 |
 | [`binding_paths`](evaluation/quality/binding_paths.md) | 到达这个 Python 读取位置的执行分支里，哪些给局部名赋过值？ | 单函数，区分已赋值、缺失、两者都有和未知 |
-| [`event_order`](evaluation/quality/event_order.md) | 到达一个语句时，另一个语句是否已经执行？ | 十种过程语法的普通语句路径，含 [Rust 的限定子集](evaluation/quality/rust_events.md)。指定前序位置，区分首次与再次到达 |
+| [`event_order`](evaluation/quality/event_order.md) | 到达一个语句时，另一个语句是否已经执行？ | 十种过程语法的普通语句路径，含 [Rust 的限定子集](evaluation/quality/rust_events.md)。指定前序位置，区分首次与再次到达。[批内复用与错误分类](evaluation/quality/hue.md)保留每个请求的独立校验 |
 | [`comparands`](jstring/comparands.py) | 比较两侧的语法结构是否相同？ | 十一种语法，保留操作数位置，不推导值、纯度或真假 |
 | [`sql_projection`](evaluation/quality/sql_projection.md) | 这个排序或分组引用对应哪一个投影项？ | PostgreSQL 直接序号或独立名称。需要数据库元数据才能判定时保留未知 |
 | [`copy_members`](evaluation/quality/copy_members.md) | 这个类的复制构造与赋值如何声明？ | C++23 顶层无继承类的有限成员，分别给出形式、删除条件和位置 |
@@ -565,6 +565,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.65 逐层转发的对象身份](evaluation/quality/pastel.md)在每层调用中跟踪实参与形参的对应。240 道课堂题精确 216 道，待检视从 240 减至 185。24 道 Go 普通题仍未决。
 
 [0.66 相同问题的复查](evaluation/quality/glaze.md)保留同快照内有界的直接形参返回结果。既有 280 个查询复查耗时下降约 65% 至 66%，首次 Python 分配峰值增加 17.4%。
+
+[0.67 同批事件查询](evaluation/quality/hue.md)先校验每项选项，只复用成功答复，意外求解错误会向调用方暴露。192 项仅含六种请求时首查耗时下降约 67% 到 69%，全不同时增加约 4% 到 8%。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
