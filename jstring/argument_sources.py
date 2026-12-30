@@ -16,7 +16,8 @@ from .scalar import _NUMBER, _parts, scalar
 from .structure import FUNCTIONS, enclosing, position
 
 
-_LANGUAGES = {"java", "python", "javascript", "typescript", "tsx", "arkts"}
+_NATIVE = {"c", "cpp", "rust", "go"}
+_LANGUAGES = _NATIVE | {"java", "python", "javascript", "typescript", "tsx", "arkts"}
 _LITERAL = _NUMBER | {"string", "string_literal", "true", "false", "null", "none", "null_literal"}
 _CALL = {"call", "method_invocation", "call_expression"}
 _LIMITATIONS = ("explicit snapshot and resolved plain positional calls only",
@@ -101,6 +102,7 @@ class _Query:
         self.paths = []
         self.reasons = set()
         self.signatures = {}
+        self.exclusions = {}
         self.index = None
         self.indexed = False
         self.literal_kinds = {}
@@ -132,7 +134,9 @@ class _Query:
     def run(self, file, node, unit):
         truncated = False
         try:
-            if not self.enter(unit):
+            if not self.enter(file, unit):
+                if unit.node in self.exclusions:
+                    return _result([], [self.exclusions[unit.node]])
                 self.end((), file, node, "unknown", "unsupported function signature")
             elif node in self.signatures[unit.node]:
                 self.formal(file, unit, node, (), frozenset(), 0)
@@ -156,7 +160,7 @@ class _Query:
         return _result(self.paths, self.reasons, indexed=self.indexed,
                        unresolved=unresolved, truncated=truncated)
 
-    def enter(self, unit):
+    def enter(self, file, unit):
         owner = unit.node
         if owner not in self.signatures:
             if len(self.signatures) >= self.limits.functions:
@@ -165,8 +169,15 @@ class _Query:
                 raise _Limit("argument source unit limit exceeded")
             self.spend(1 + owner.descendant_count)
             try:
+                if unit.lang in _NATIVE:
+                    from .argument_native import check
+                    check(self.callers, file, unit)
                 self.signatures[owner] = parameters(owner, unit.lang)
-            except Unresolved:
+            except Unresolved as exc:
+                if unit.lang in _NATIVE:
+                    if "limit" in str(exc):
+                        raise _Limit("native argument inspection limit exceeded") from None
+                    self.exclusions[owner] = str(exc) or "expected a direct native scalar scope"
                 self.signatures[owner] = None
         return self.signatures[owner] is not None
 
@@ -209,8 +220,9 @@ class _Query:
                 self.end(route, edge.file, actual, "unknown", "unsupported caller scope")
                 continue
             parent = self.callers.unit_for(edge.owner, lang)
-            if not self.enter(parent):
-                self.end(route, edge.file, actual, "unknown", "unsupported caller signature")
+            if not self.enter(edge.file, parent):
+                self.end(route, edge.file, actual, "unknown",
+                         self.exclusions.get(parent.node, "unsupported caller signature"))
                 continue
             self.expr(edge.file, parent, actual, route, active | {param}, depth + 1)
 
@@ -255,7 +267,7 @@ class _Query:
             kind = None
             if node.type in _LITERAL and node.end_byte - node.start_byte <= 1024:
                 fact = scalar(node, lang)
-                if fact["complete"]:
+                if fact["complete"] and (lang not in _NATIVE or fact["kind"] in {"integer", "boolean"}):
                     kind = fact["kind"]
             self.literal_kinds[node] = kind
         return self.literal_kinds[node]

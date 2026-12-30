@@ -177,6 +177,36 @@ def _fact_summary(side: dict) -> dict:
         if name == "class_state" and "fields" in fact:
             info.update(scope=fact["scope"], fields=len(fact["fields"]), methods=len(fact["methods"]),
                         accesses=sum(len(m["accesses"]) for m in fact["methods"]))
+        if name == "copy_policy" and "checks" in fact:
+            info.update(verdict=fact["verdict"], checks=len(fact["checks"]),
+                        bothCopiesDeleted=fact["bothCopiesDeleted"])
+        if name == "destructor_dispatch" and "chain" in fact:
+            info.update(status=fact["status"], levels=len(fact["chain"]), form=fact["form"])
+        if name == "serialization_methods" and "rows" in fact:
+            info.update(status=fact["status"], matched=sum(bool(r["matched"]) for r in fact["rows"]),
+                        nonmatching=sum(len(r["nonmatching"]) for r in fact["rows"]))
+        if name == "doc_bindings" and "documentation" in fact:
+            p = fact["parameters"]
+            info.update(status=fact["status"], format=fact["format"], empty=fact["empty"],
+                        parameters=p["status"], missing=len(p["missing"]), duplicate=len(p["duplicate"]),
+                        unmatched=len(p["unmatched"]))
+        if name == "projection_names" and "groups" in fact:
+            info.update(status=fact["status"], items=len(fact["items"]), duplicates=len(fact["groups"]),
+                        repeatedExpressions=len(fact["expressionGroups"]))
+        if name == "switch_routes" and "groups" in fact:
+            info.update(defaultComplete=fact["defaultComplete"], hasDefault=fact["hasDefault"])
+            if "underNormalCalls" in fact:
+                item = fact["underNormalCalls"]
+                info["underNormalCalls"] = dict(assumptions=item["assumptions"], groups=len(item["groups"]),
+                                                transfers=sum(g["fallsThrough"] is True for g in item["groups"]))
+            if fact["complete"]:
+                info.update(groups=len(fact["groups"]), empty=sum(g["empty"] for g in fact["groups"]),
+                            transfers=sum(g["fallsThrough"] is True for g in fact["groups"]))
+        if name == "local_slots" and "firstUses" in fact:
+            info.update(bindingKind=fact["bindingKind"],
+                        joinedReads=sum(len(u["reachingDefinitions"])>1 for u in fact["firstUses"]))
+        if name in {"local_uses","local_slots"} and "firstUses" in fact:
+            info.update(status=fact["status"], firstUses=len(fact["firstUses"]), stops=len(fact["stops"]))
         if name == "assignment_pairs" and "pairs" in fact:
             info.update(status=fact["status"], pairs=len(fact["pairs"]),
                         same=sum(p["status"]=="same" for p in fact["pairs"]))

@@ -137,6 +137,28 @@ def _api(ev, obj):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "copy_policy":
+        from .copy_policy import CopyPolicy, CopyRequirement, _ALLOWED, describe
+        _shape(obj, "members")
+
+        def alternatives(entries):
+            out = []
+            for entry in _array(entries, len(_ALLOWED)):
+                _shape(entry, "form", "status")
+                pair = entry["form"], entry["status"]
+                _require(all(type(word) is str and len(word) <= 16 for word in pair)
+                         and pair in _ALLOWED and pair not in out, "invalid allowed copy declaration")
+                out.append(pair)
+            _require(out, "expected at least one allowed copy declaration")
+            return tuple(out)
+
+        rules = []
+        for row in _array(obj["members"], 32):
+            _shape(row, "start", "end", "constructor", "assignment")
+            rules.append(CopyRequirement(_span(ev, file, row), alternatives(row["constructor"]),
+                                         alternatives(row["assignment"])))
+        _require(rules, "expected a pointer member")
+        return describe, CopyPolicy(file, node, tuple(rules))
     if fact == "input_contexts":
         from .input_contexts import InputContextContract, describe
         _shape(obj, "calls", "inputs")

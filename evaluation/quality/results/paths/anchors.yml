@@ -1,0 +1,97 @@
+id: copy-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: struct_specifier
+---
+id: invoke-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: method_invocation
+---
+id: invoke-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call
+---
+id: member-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_definition
+---
+id: member-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_definition
+---
+id: member-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: member-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: member-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: method_declaration
+---
+id: member-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: member-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_definition
+---
+id: member-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_item
+---
+id: member-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: member-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: serial-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: class_declaration
