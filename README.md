@@ -1,4 +1,4 @@
-# source-flow 0.49.0
+# source-flow 0.50.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -168,6 +168,8 @@ uv run --no-sync python -m jstring inspect examples/interproc/Panel.java \
 第一条命令同时展示数值求解、形参角色和两版检视。第二条查看原版本的完整别名证据。检视中能看到 `Panel.preview` 标为 `impacted`，而无关的 `Panel.columns` 仍为 `unchanged`。
 
 ## PR 增量检视
+
+模型只需要待审上下文时，使用 `--format context` 或 `--format context-pages`。Python 接口的 [`review(..., pending_only=True)`](evaluation/quality/pending.md) 会保留完整统计，按原顺序只返回待审记录，包含未决和无法配对的项。
 
 `review --units` 会尝试复用未变函数。`--stats` 将实际求解、复用和缓存命中次数作为一行 JSON 写到标准错误。需要在多次运行之间保留部分无值事实时，可显式指定 `--cache-dir`。见[复用条件与缓存边界](evaluation/dataflow.md#增量复用)。在同一进程重复比较相同基线时，可显式传入 [`PreparedBase`](evaluation/review.md#多次比较同一个基线)。
 
@@ -519,6 +521,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.48 重复查询与 PR 结果隔离](evaluation/quality/isolation.md)在 11 种语法的课堂对照中，单查 `syntax` 时，未改目标因另一文件出错而送审的报告从 33 份降至 0 份，33 份改动全部保留。512 个不同位置的三份报告合计快约 10% 到 17%，但第三份本身慢约 1% 到 20%，独立可变结果也增加内存。不改变 0.47 的目录或规则。
 
 [0.49 Java 断言与整数](evaluation/quality/brush.md)为 `finite_assertions` 增加本类常量、结构化循环和 Java 32 位整数选项。独立课堂题送审从 192 降至 106，首次查询耗时增至约 3.2–3.8 倍。SARD 111 仍有 70/98 个断言未决，送审方法数未变。默认检视不启用这些选项。
+
+[0.50 只生成待审明细](evaluation/quality/pending.md)让 `review` 的两种上下文输出跳过已确认不变的明细构造。512 条命中中只有 1 条待审时，三台设备的成对耗时中位比下降约 2% 到 3%。128 处各命中 4 次、合计 4 条待审时下降约 16% 到 19%。完整报告仍是默认 API 输出。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
