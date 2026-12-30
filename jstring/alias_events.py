@@ -12,6 +12,7 @@ import re
 
 from tree_sitter import Node
 
+from .decision_errors import is_strict
 from .arguments import _at
 from .direct_calls import Unresolved
 from .event_order import _Unknown
@@ -287,6 +288,8 @@ def describe(flow, file, node, unit, *, contract: AliasContract | None = None):
     except (_Unknown, Unresolved, _ScopeUnknown) as exc:
         return _unknown(str(exc))
     except (ValueError, OverflowError, RecursionError):
+        if is_strict():
+            raise
         return _unknown("incomplete or excessive ticket model")
 
     before, after = [sorted({w[side][1] for w in visits}) for side in ("before", "after")]

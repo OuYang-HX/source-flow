@@ -10,6 +10,7 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
+from .decision_errors import is_strict
 from . import event_protocol
 from .event_order import _Unknown
 
@@ -111,6 +112,8 @@ def describe(flow, file: str, node: Node, unit, *, contract: BalanceContract | N
         block = target["block"]
         visits = event_protocol._routes(_prefixes(graph, block), block, table, start)
     except (_Unknown, ValueError, RecursionError) as exc:
+        if is_strict() and not isinstance(exc, _Unknown):
+            raise
         reason = str(exc) if isinstance(exc, _Unknown) else "unsupported event nesting"
         return dict(kind="event-balance", complete=False, status="unknown", currentStatus="unknown",
                     phase="unknown", reasons=[reason], assumptions=[], before=[], after=[], balances=[],

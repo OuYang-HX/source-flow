@@ -633,9 +633,13 @@ def assess(view, file, start, end, fact, obj):
 
 def assess_node(view, file, node, fact, obj):
     """Reuse the already selected node. Missing selections still validate the contract."""
+    return _assess_bound(view, file, node, fact, obj, *_bind(view.evaluator, file, node, fact, obj))
+
+
+def _assess_bound(view, file, node, fact, obj, describe, requirement):
+    """Consume a just-validated contract bound to this node in this snapshot."""
     from .inspection import _detach, _detach_visits, _incomplete
     ev = view.evaluator
-    describe, requirement = _bind(ev, file, node, fact, obj)
     if node is None or describe is None:
         result = view._render(file, [node], (fact,))[0]
         answer = result["facts"][fact]

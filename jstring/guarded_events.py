@@ -11,6 +11,7 @@ import re
 
 from tree_sitter import Node
 
+from .decision_errors import is_strict
 from .arguments import _at
 from .direct_calls import Unresolved, parameters
 from .event_order import _Unknown
@@ -330,6 +331,8 @@ def describe(flow, file: str, node: Node, unit, *, contract: ProtocolContract | 
         table = {site["block"]: row for site, row in zip(sites, contract.transitions, strict=True)}
         witnesses, reached = _routes(edges, len(slots), target["block"], table, contract.initial)
     except (_Unknown, ValueError, RecursionError, OverflowError) as exc:
+        if is_strict() and not isinstance(exc, _Unknown):
+            raise
         reason = str(exc) if isinstance(exc, _Unknown) else "incomplete or excessive guarded event model"
         return dict(kind="guarded-events", complete=False, status="unknown", phase="unknown",
                     assumptions=[], reasons=[reason], before=[], after=[], states=[], target=None,

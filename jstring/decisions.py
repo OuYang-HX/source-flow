@@ -35,6 +35,7 @@ class Decision:
 
 
 _LIMIT = 2048
+_EVENT_FACTS = frozenset({"event_order", "event_protocol", "guarded_events", "alias_events", "event_balance"})
 _TRANSFERS = frozenset({"input_transfer", "transfer_graph"})
 _STATUS_FACTS = frozenset({"local_assertions", "finite_assertions", "stable_constraints",
                            "loop_work", "sequence_state"})
@@ -145,6 +146,27 @@ def _prepare(view, items, nodes, answers, valid):
             start = stop + 1
 
 
+def _event_decision(view, item, node, previous):
+    from .contracts import _assess_bound, _bind
+    from .inspection import _detach
+
+    # Bind and type-check every request before comparing it. Only the
+    # immutable event dataclasses (including file and exact node) are
+    # eligible. Some guarded options select a different implementation
+    # with the same ProtocolContract, so they must also distinguish keys.
+    name, obj = item.fact, item.contract
+    describe, bound = _bind(view.evaluator, item.file, node, name, obj)
+    key = name, bound, "comparison" in obj, "booleanInputs" in obj
+    prior = previous.get(key)
+    if prior is not None:
+        return Decision(prior.reason, _detach(prior.answer), prior.diagnostics)
+    row = _assess_bound(view, item.file, node, name, obj, describe, bound)
+    decision = _answer(row, name)
+    if decision.reason is Reason.SOLVED and len(previous) < 32:
+        previous[key] = decision
+    return decision
+
+
 def decide_many(view, requests: Iterable[Request]) -> list[Decision]:
     """Preserve order, validate each contract separately and share only within this call.
 
@@ -160,6 +182,7 @@ def decide_many(view, requests: Iterable[Request]) -> list[Decision]:
     ev = view.evaluator
     nodes = {}
     answers = {}
+    events = None
     decisions = []
     with strict_decisions():
         for item, ready in _prepare(view, items, nodes, answers, FACTS):
@@ -182,8 +205,13 @@ def decide_many(view, requests: Iterable[Request]) -> list[Decision]:
                         nodes[key] = _resolve(ev, item)
                     node = nodes[key]
                     if item.contract is not None:
-                        row = assess_node(view, item.file, node, name, item.contract)
-                        decision = _answer(row, name)
+                        if len(items) > 1 and name in _EVENT_FACTS and type(item) is Request:
+                            if events is None:
+                                events = {}
+                            decision = _event_decision(view, item, node, events)
+                        else:
+                            row = assess_node(view, item.file, node, name, item.contract)
+                            decision = _answer(row, name)
                     else:
                         row = ready[key] if key in ready else view._render(item.file, [node], (name,))[0]
                         answers[memo] = decision = _answer(row, name)

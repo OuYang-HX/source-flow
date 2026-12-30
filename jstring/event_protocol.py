@@ -10,6 +10,7 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
+from .decision_errors import is_strict
 from .event_order import OrderContract, _Unknown, _bind, _location
 from .structure import enclosing
 
@@ -134,6 +135,8 @@ def describe(flow, file: str, node: Node, unit, *, contract: ProtocolContract | 
         table = {site["block"]: row for site, row in zip(sites, contract.transitions, strict=True)}
         witnesses = _routes(graph, target["block"], table, contract.initial)
     except (_Unknown, ValueError, RecursionError) as exc:
+        if is_strict() and not isinstance(exc, _Unknown):
+            raise
         reason = str(exc) if isinstance(exc, _Unknown) else "unsupported event nesting"
         return dict(kind="event-protocol", complete=False, status="unknown", phase="unknown",
                     reasons=[reason], assumptions=[], before=[], after=[], states=[],

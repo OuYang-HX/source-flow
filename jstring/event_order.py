@@ -10,6 +10,7 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
+from .decision_errors import is_strict
 from .structure import FUNCTIONS, enclosing, position
 
 
@@ -66,6 +67,8 @@ def _bind(flow, file, node, unit, contract, *, literal_returns=False, ticket_ret
         if any(enclosing(n) != unit.node for n in (node, contract.predecessor)):
             raise _Unknown("events must belong to one function in the selected tree")
     except ValueError as exc:
+        if is_strict():
+            raise
         raise _Unknown("event nesting limit exceeded") from exc
     if unit.lang == "rust":
         from .rust_events import validate
