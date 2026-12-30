@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "rows": 144,
+  "families": 24,
+  "cases_sha256": "a3918815ea90da46747ddafefc3a62d198f9103918a3a6158798e94cd146887f",
+  "inputs_sha256": "eee6b3b8b0c236cc75d0ac7176e5103ba0de84255939221107a22000f7eb4d3d",
+  "labels_sha256": "c3c0e5a6f0bbc52cd40ff69798b321169b9b119f8dd84233fa30aa5e9d0da6e9",
+  "method": "Hand-authored finite boolean formulas, first parameter least significant. Null entry skips final read.",
+  "boundary": "Final local read in UTF-8 bytes [start,end). Calls, loops and indexing abstain with null table.",
+  "serialization": "Sorted compact JSON, ensure_ascii=False, UTF-8 LF. Original order. Inputs exclude expected and outputs. Labels retain id, expected and outputs."
+}
