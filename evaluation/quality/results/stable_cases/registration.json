@@ -1,0 +1,1767 @@
+[
+  {
+    "digest": "a58ff420f4d9fd241ee25d345aeba5b0e18dacfe59c506324e405569e8a1a99e",
+    "distinct": 1,
+    "end": 116,
+    "expected": {
+      "max": -8,
+      "min": -8,
+      "values": [
+        -8
+      ]
+    },
+    "file": "Stable001.java",
+    "group": "chain_root",
+    "id": "Stable001",
+    "matched": 1,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable001 {\n  static int value(byte x) {\n    int a = x; int b = a; int c = b;\n    if (c == -17) { return x + 9; }\n    return 0;\n  }\n}\n",
+    "start": 111,
+    "type": "int"
+  },
+  {
+    "digest": "972c645b343feb6567542f82fb6698a635b0f18d2a5568251ef2849f39066b89",
+    "distinct": 1,
+    "end": 119,
+    "expected": {
+      "max": -14329,
+      "min": -14329,
+      "values": [
+        -14329
+      ]
+    },
+    "file": "Stable002.java",
+    "group": "root_chain",
+    "id": "Stable002",
+    "matched": 1,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable002 {\n  static int value(short x) {\n    int a = x; int b = a; int c = b;\n    if (2047 == x) { return c * -7; }\n    return 0;\n  }\n}\n",
+    "start": 113,
+    "type": "int"
+  },
+  {
+    "digest": "f23b9da75d73875e0b75c555788450180d9b7e1ece2960e9b74dba651c93fbba",
+    "distinct": 1,
+    "end": 110,
+    "expected": {
+      "max": -32766,
+      "min": -32766,
+      "values": [
+        -32766
+      ]
+    },
+    "file": "Stable003.java",
+    "group": "shift_root",
+    "id": "Stable003",
+    "matched": 1,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable003 {\n  static int value(short x) {\n    int a = x - 13; int b = a;\n    if (b == -32779) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 109,
+    "type": "int"
+  },
+  {
+    "digest": "7317417b13640cb8f4830f5b509133d01b05f33c1634347f84b1ff6623fb3470",
+    "distinct": 1,
+    "end": 106,
+    "expected": {
+      "max": 160,
+      "min": 160,
+      "values": [
+        160
+      ]
+    },
+    "file": "Stable004.java",
+    "group": "root_shift",
+    "id": "Stable004",
+    "matched": 1,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable004 {\n  static int value(byte x) {\n    int a = x; int b = a + 37;\n    if (x == 123) { return b; }\n    return 0;\n  }\n}\n",
+    "start": 105,
+    "type": "int"
+  },
+  {
+    "digest": "94d1d4936d49fedcb9a29c4f81e4c16dfc9d3ce4041b5b549e4eb413c44d9060",
+    "distinct": 1,
+    "end": 109,
+    "expected": {
+      "max": 119,
+      "min": 119,
+      "values": [
+        119
+      ]
+    },
+    "file": "Stable005.java",
+    "group": "siblings",
+    "id": "Stable005",
+    "matched": 1,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable005 {\n  static int value(byte x) {\n    int a = x + 2; int b = x - 5;\n    if (126 == a) { return b; }\n    return 0;\n  }\n}\n",
+    "start": 108,
+    "type": "int"
+  },
+  {
+    "digest": "57d7675b206dc3ae8cde28b26ea91383e5b60a4e0700737b5860339a73cfbc41",
+    "distinct": 4,
+    "end": 123,
+    "expected": {
+      "max": 254,
+      "min": 248,
+      "values": [
+        248,
+        250,
+        252,
+        254
+      ]
+    },
+    "file": "Stable006.java",
+    "group": "sum",
+    "id": "Stable006",
+    "matched": 4,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable006 {\n  static int value(byte x, byte y) {\n    int a = x; int b = a;\n    if (b == y && y >= 124) { return x + y; }\n    return 0;\n  }\n}\n",
+    "start": 118,
+    "type": "int"
+  },
+  {
+    "digest": "747903e3a24d6dd32bf9133e4ad3cd7d116da71b8c6e89dcbd40215819d0138a",
+    "distinct": 1,
+    "end": 115,
+    "expected": {
+      "max": -4,
+      "min": -4,
+      "values": [
+        -4
+      ]
+    },
+    "file": "Stable007.java",
+    "group": "difference",
+    "id": "Stable007",
+    "matched": 252,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable007 {\n  static int value(byte x, byte y) {\n    int a = x + 4; int b = a;\n    if (y == b) { return x - y; }\n    return 0;\n  }\n}\n",
+    "start": 110,
+    "type": "int"
+  },
+  {
+    "digest": "30096d6b4d18d9d3f077669304933abb39f28c683ea3a993cdd5d099f57074cd",
+    "distinct": 1,
+    "end": 121,
+    "expected": {
+      "max": 0,
+      "min": 0,
+      "values": [
+        0
+      ]
+    },
+    "file": "Stable008.java",
+    "group": "round_trip",
+    "id": "Stable008",
+    "matched": 256,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable008 {\n  static int value(byte x, byte y) {\n    int a = x; int b = y;\n    if (a == y && b <= x) { return a - b; }\n    return 0;\n  }\n}\n",
+    "start": 116,
+    "type": "int"
+  },
+  {
+    "digest": "2cd4c6a7b6d270bb0325c69c22a686775aee749d9a0275e34a5b119076b9fec5",
+    "distinct": 2,
+    "end": 118,
+    "expected": {
+      "max": 125,
+      "min": -124,
+      "values": [
+        -124,
+        125
+      ]
+    },
+    "file": "Stable009.java",
+    "group": "either",
+    "id": "Stable009",
+    "matched": 2,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable009 {\n  static int value(byte x) {\n    int a = x - 6; int b = a;\n    if (b == -130 || x == 125) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 117,
+    "type": "int"
+  },
+  {
+    "digest": "9206da016494b7add7eb7e6545d51bbce42dbcc96ba7b8f748d9e97280e9f919",
+    "distinct": 1,
+    "end": 115,
+    "expected": {
+      "max": 32764,
+      "min": 32764,
+      "values": [
+        32764
+      ]
+    },
+    "file": "Stable010.java",
+    "group": "boundary",
+    "id": "Stable010",
+    "matched": 1,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable010 {\n  static int value(short x) {\n    int a = x + 2147450880;\n    if (a == 2147483645) { return x - 1; }\n    return 0;\n  }\n}\n",
+    "start": 110,
+    "type": "int"
+  },
+  {
+    "digest": "e06d133541f28588e70f8835967246661ece443f4157e44d7bf105e0f6265463",
+    "distinct": 255,
+    "end": 116,
+    "expected": {
+      "max": 136,
+      "min": -119,
+      "values": null
+    },
+    "file": "Stable011.java",
+    "group": "chain_root",
+    "id": "Stable011",
+    "matched": 255,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable011 {\n  static int value(byte x) {\n    int a = x; int b = a; int c = b;\n    if (c != -17) { return x + 9; }\n    return 0;\n  }\n}\n",
+    "start": 111,
+    "type": "int"
+  },
+  {
+    "digest": "d535fccd9389016d2d270f19eb537fda4167492e272eb2aa327e85df5195e64e",
+    "distinct": 65535,
+    "end": 119,
+    "expected": {
+      "max": 229376,
+      "min": -229369,
+      "values": null
+    },
+    "file": "Stable012.java",
+    "group": "root_chain",
+    "id": "Stable012",
+    "matched": 65535,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable012 {\n  static int value(short x) {\n    int a = x; int b = a; int c = b;\n    if (2047 != x) { return c * -7; }\n    return 0;\n  }\n}\n",
+    "start": 113,
+    "type": "int"
+  },
+  {
+    "digest": "0dbd5534a53c23a5ac5689fc0584b1e516b9662b5926415604a194fc8b531d1e",
+    "distinct": 65535,
+    "end": 110,
+    "expected": {
+      "max": 32767,
+      "min": -32768,
+      "values": null
+    },
+    "file": "Stable013.java",
+    "group": "shift_root",
+    "id": "Stable013",
+    "matched": 65535,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable013 {\n  static int value(short x) {\n    int a = x - 13; int b = a;\n    if (b != -32779) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 109,
+    "type": "int"
+  },
+  {
+    "digest": "ec5965dc57582a8cf9eecf9da98a91c03d5b376e0648295fe8f38035e20f2948",
+    "distinct": 255,
+    "end": 106,
+    "expected": {
+      "max": 164,
+      "min": -91,
+      "values": null
+    },
+    "file": "Stable014.java",
+    "group": "root_shift",
+    "id": "Stable014",
+    "matched": 255,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable014 {\n  static int value(byte x) {\n    int a = x; int b = a + 37;\n    if (x != 123) { return b; }\n    return 0;\n  }\n}\n",
+    "start": 105,
+    "type": "int"
+  },
+  {
+    "digest": "deee47d5051c348b8eed3b1c95016cd4b9ce8df0977fc3ce38762ae9cd49ee57",
+    "distinct": 255,
+    "end": 109,
+    "expected": {
+      "max": 122,
+      "min": -133,
+      "values": null
+    },
+    "file": "Stable015.java",
+    "group": "siblings",
+    "id": "Stable015",
+    "matched": 255,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable015 {\n  static int value(byte x) {\n    int a = x + 2; int b = x - 5;\n    if (126 != a) { return b; }\n    return 0;\n  }\n}\n",
+    "start": 108,
+    "type": "int"
+  },
+  {
+    "digest": "edc46ee1d6f7661e1c25e2cf1a82c132846ebb2c57b4b794e4076f4406f35c1b",
+    "distinct": 258,
+    "end": 123,
+    "expected": {
+      "max": 253,
+      "min": -4,
+      "values": null
+    },
+    "file": "Stable016.java",
+    "group": "sum",
+    "id": "Stable016",
+    "matched": 1020,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable016 {\n  static int value(byte x, byte y) {\n    int a = x; int b = a;\n    if (b != y && y >= 124) { return x + y; }\n    return 0;\n  }\n}\n",
+    "start": 118,
+    "type": "int"
+  },
+  {
+    "digest": "f140eb6aa39a9d80b543ec0b4202816a2a17974bcef7681528a8f629e779d46f",
+    "distinct": 510,
+    "end": 115,
+    "expected": {
+      "max": 255,
+      "min": -255,
+      "values": null
+    },
+    "file": "Stable017.java",
+    "group": "difference",
+    "id": "Stable017",
+    "matched": 65284,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable017 {\n  static int value(byte x, byte y) {\n    int a = x + 4; int b = a;\n    if (y != b) { return x - y; }\n    return 0;\n  }\n}\n",
+    "start": 110,
+    "type": "int"
+  },
+  {
+    "digest": "a652e7d2166763f77bd9496b7bb04992c87b4c826aa4c1052bd7f456dea6784d",
+    "distinct": 255,
+    "end": 121,
+    "expected": {
+      "max": 255,
+      "min": 1,
+      "values": null
+    },
+    "file": "Stable018.java",
+    "group": "round_trip",
+    "id": "Stable018",
+    "matched": 32640,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable018 {\n  static int value(byte x, byte y) {\n    int a = x; int b = y;\n    if (a != y && b <= x) { return a - b; }\n    return 0;\n  }\n}\n",
+    "start": 116,
+    "type": "int"
+  },
+  {
+    "digest": "1f41df6262012eeaa155c2433ce1ff38e6572e7fb7ae1f3700567e711cc6ecbc",
+    "distinct": 255,
+    "end": 118,
+    "expected": {
+      "max": 127,
+      "min": -128,
+      "values": null
+    },
+    "file": "Stable019.java",
+    "group": "either",
+    "id": "Stable019",
+    "matched": 255,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable019 {\n  static int value(byte x) {\n    int a = x - 6; int b = a;\n    if (b != -130 || x == 125) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 117,
+    "type": "int"
+  },
+  {
+    "digest": "cb15741ef991a8b9f24b2e5d47ea66391c2ace91984004037454df99d052e44b",
+    "distinct": 65535,
+    "end": 115,
+    "expected": {
+      "max": 32766,
+      "min": -32769,
+      "values": null
+    },
+    "file": "Stable020.java",
+    "group": "boundary",
+    "id": "Stable020",
+    "matched": 65535,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable020 {\n  static int value(short x) {\n    int a = x + 2147450880;\n    if (a != 2147483645) { return x - 1; }\n    return 0;\n  }\n}\n",
+    "start": 110,
+    "type": "int"
+  },
+  {
+    "digest": "a7a4723129c48584e6d84774d2782e1aafbaa59aae45fe595a466aa48e3458ea",
+    "distinct": 111,
+    "end": 115,
+    "expected": {
+      "max": -9,
+      "min": -119,
+      "values": null
+    },
+    "file": "Stable021.java",
+    "group": "chain_root",
+    "id": "Stable021",
+    "matched": 111,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable021 {\n  static int value(byte x) {\n    int a = x; int b = a; int c = b;\n    if (c < -17) { return x + 9; }\n    return 0;\n  }\n}\n",
+    "start": 110,
+    "type": "int"
+  },
+  {
+    "digest": "abdea7151d4518c864f8d3205346fe944a38a115ed398bc40d81a3982361fe9c",
+    "distinct": 30720,
+    "end": 118,
+    "expected": {
+      "max": -14336,
+      "min": -229369,
+      "values": null
+    },
+    "file": "Stable022.java",
+    "group": "root_chain",
+    "id": "Stable022",
+    "matched": 30720,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable022 {\n  static int value(short x) {\n    int a = x; int b = a; int c = b;\n    if (2047 < x) { return c * -7; }\n    return 0;\n  }\n}\n",
+    "start": 112,
+    "type": "int"
+  },
+  {
+    "digest": "62f0158c9d8281fa250fe0e988c124650e5f0820925c5f5a81d7a0661e576b69",
+    "distinct": 2,
+    "end": 109,
+    "expected": {
+      "max": -32767,
+      "min": -32768,
+      "values": [
+        -32768,
+        -32767
+      ]
+    },
+    "file": "Stable023.java",
+    "group": "shift_root",
+    "id": "Stable023",
+    "matched": 2,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable023 {\n  static int value(short x) {\n    int a = x - 13; int b = a;\n    if (b < -32779) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 108,
+    "type": "int"
+  },
+  {
+    "digest": "4eb8cb9a52b7cee129797ed8bc6fdf303937379fc582fa382c5534d7347a6264",
+    "distinct": 251,
+    "end": 105,
+    "expected": {
+      "max": 159,
+      "min": -91,
+      "values": null
+    },
+    "file": "Stable024.java",
+    "group": "root_shift",
+    "id": "Stable024",
+    "matched": 251,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable024 {\n  static int value(byte x) {\n    int a = x; int b = a + 37;\n    if (x < 123) { return b; }\n    return 0;\n  }\n}\n",
+    "start": 104,
+    "type": "int"
+  },
+  {
+    "digest": "4428c9b0d25f950751a154b73d80cfcbb02a80c93682683de740924311ff8de7",
+    "distinct": 3,
+    "end": 108,
+    "expected": {
+      "max": 122,
+      "min": 120,
+      "values": [
+        120,
+        121,
+        122
+      ]
+    },
+    "file": "Stable025.java",
+    "group": "siblings",
+    "id": "Stable025",
+    "matched": 3,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable025 {\n  static int value(byte x) {\n    int a = x + 2; int b = x - 5;\n    if (126 < a) { return b; }\n    return 0;\n  }\n}\n",
+    "start": 107,
+    "type": "int"
+  },
+  {
+    "digest": "4c8aaf17f25d5584c6e66999370469911af8a11b6580bebdec1f0d5e33c92b14",
+    "distinct": 258,
+    "end": 122,
+    "expected": {
+      "max": 253,
+      "min": -4,
+      "values": null
+    },
+    "file": "Stable026.java",
+    "group": "sum",
+    "id": "Stable026",
+    "matched": 1014,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable026 {\n  static int value(byte x, byte y) {\n    int a = x; int b = a;\n    if (b < y && y >= 124) { return x + y; }\n    return 0;\n  }\n}\n",
+    "start": 117,
+    "type": "int"
+  },
+  {
+    "digest": "933ab84c1ed16b833321cb28b13072e8b6f7044e1c567db604c133ef54374863",
+    "distinct": 259,
+    "end": 114,
+    "expected": {
+      "max": 255,
+      "min": -3,
+      "values": null
+    },
+    "file": "Stable027.java",
+    "group": "difference",
+    "id": "Stable027",
+    "matched": 33658,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable027 {\n  static int value(byte x, byte y) {\n    int a = x + 4; int b = a;\n    if (y < b) { return x - y; }\n    return 0;\n  }\n}\n",
+    "start": 109,
+    "type": "int"
+  },
+  {
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "distinct": 0,
+    "end": 120,
+    "expected": {
+      "max": null,
+      "min": null,
+      "values": []
+    },
+    "file": "Stable028.java",
+    "group": "round_trip",
+    "id": "Stable028",
+    "matched": 0,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable028 {\n  static int value(byte x, byte y) {\n    int a = x; int b = y;\n    if (a < y && b <= x) { return a - b; }\n    return 0;\n  }\n}\n",
+    "start": 115,
+    "type": "int"
+  },
+  {
+    "digest": "39e1ce9c76430e5110e74870251444241cf76b8194eac98ad1b687321b8a04bb",
+    "distinct": 5,
+    "end": 117,
+    "expected": {
+      "max": 125,
+      "min": -128,
+      "values": [
+        -128,
+        -127,
+        -126,
+        -125,
+        125
+      ]
+    },
+    "file": "Stable029.java",
+    "group": "either",
+    "id": "Stable029",
+    "matched": 5,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable029 {\n  static int value(byte x) {\n    int a = x - 6; int b = a;\n    if (b < -130 || x == 125) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 116,
+    "type": "int"
+  },
+  {
+    "digest": "52f2a847a36cb47911ffa3bba949c355493b103ead1ea540750266cf60cdd6cc",
+    "distinct": 65533,
+    "end": 114,
+    "expected": {
+      "max": 32763,
+      "min": -32769,
+      "values": null
+    },
+    "file": "Stable030.java",
+    "group": "boundary",
+    "id": "Stable030",
+    "matched": 65533,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable030 {\n  static int value(short x) {\n    int a = x + 2147450880;\n    if (a < 2147483645) { return x - 1; }\n    return 0;\n  }\n}\n",
+    "start": 109,
+    "type": "int"
+  },
+  {
+    "digest": "1115ae0fbb28d2a5abb237f433492226ef412e7b6b18f75b96928e4fd7269bb4",
+    "distinct": 112,
+    "end": 116,
+    "expected": {
+      "max": -8,
+      "min": -119,
+      "values": null
+    },
+    "file": "Stable031.java",
+    "group": "chain_root",
+    "id": "Stable031",
+    "matched": 112,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable031 {\n  static int value(byte x) {\n    int a = x; int b = a; int c = b;\n    if (c <= -17) { return x + 9; }\n    return 0;\n  }\n}\n",
+    "start": 111,
+    "type": "int"
+  },
+  {
+    "digest": "200593ba10f9a25aea2c0e459c6662932b1d442b1e1e36af14b95b7e4037b055",
+    "distinct": 30721,
+    "end": 119,
+    "expected": {
+      "max": -14329,
+      "min": -229369,
+      "values": null
+    },
+    "file": "Stable032.java",
+    "group": "root_chain",
+    "id": "Stable032",
+    "matched": 30721,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable032 {\n  static int value(short x) {\n    int a = x; int b = a; int c = b;\n    if (2047 <= x) { return c * -7; }\n    return 0;\n  }\n}\n",
+    "start": 113,
+    "type": "int"
+  },
+  {
+    "digest": "1e009108a962bc7e6f8f39d58ba4ec5221e561e6881149c1536d4346f94b3961",
+    "distinct": 3,
+    "end": 110,
+    "expected": {
+      "max": -32766,
+      "min": -32768,
+      "values": [
+        -32768,
+        -32767,
+        -32766
+      ]
+    },
+    "file": "Stable033.java",
+    "group": "shift_root",
+    "id": "Stable033",
+    "matched": 3,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable033 {\n  static int value(short x) {\n    int a = x - 13; int b = a;\n    if (b <= -32779) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 109,
+    "type": "int"
+  },
+  {
+    "digest": "37cba30a07989b00dcc96baddf2e9096e52f0d49714a1b2e32b2ba1e9f5d9484",
+    "distinct": 252,
+    "end": 106,
+    "expected": {
+      "max": 160,
+      "min": -91,
+      "values": null
+    },
+    "file": "Stable034.java",
+    "group": "root_shift",
+    "id": "Stable034",
+    "matched": 252,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable034 {\n  static int value(byte x) {\n    int a = x; int b = a + 37;\n    if (x <= 123) { return b; }\n    return 0;\n  }\n}\n",
+    "start": 105,
+    "type": "int"
+  },
+  {
+    "digest": "f8f9810798566835588ead31b5cf008a64ef3461eb89a3e21fa5e9b665e46127",
+    "distinct": 4,
+    "end": 109,
+    "expected": {
+      "max": 122,
+      "min": 119,
+      "values": [
+        119,
+        120,
+        121,
+        122
+      ]
+    },
+    "file": "Stable035.java",
+    "group": "siblings",
+    "id": "Stable035",
+    "matched": 4,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable035 {\n  static int value(byte x) {\n    int a = x + 2; int b = x - 5;\n    if (126 <= a) { return b; }\n    return 0;\n  }\n}\n",
+    "start": 108,
+    "type": "int"
+  },
+  {
+    "digest": "8b37021059cc382f34ded531ac3b9ad22f707b2587b268db34a9002b117dde41",
+    "distinct": 259,
+    "end": 123,
+    "expected": {
+      "max": 254,
+      "min": -4,
+      "values": null
+    },
+    "file": "Stable036.java",
+    "group": "sum",
+    "id": "Stable036",
+    "matched": 1018,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable036 {\n  static int value(byte x, byte y) {\n    int a = x; int b = a;\n    if (b <= y && y >= 124) { return x + y; }\n    return 0;\n  }\n}\n",
+    "start": 118,
+    "type": "int"
+  },
+  {
+    "digest": "718d4c6e46d66a60c974ff9b65fd782b2464f84b36d15013917d8e6aede757da",
+    "distinct": 260,
+    "end": 115,
+    "expected": {
+      "max": 255,
+      "min": -4,
+      "values": null
+    },
+    "file": "Stable037.java",
+    "group": "difference",
+    "id": "Stable037",
+    "matched": 33910,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable037 {\n  static int value(byte x, byte y) {\n    int a = x + 4; int b = a;\n    if (y <= b) { return x - y; }\n    return 0;\n  }\n}\n",
+    "start": 110,
+    "type": "int"
+  },
+  {
+    "digest": "30096d6b4d18d9d3f077669304933abb39f28c683ea3a993cdd5d099f57074cd",
+    "distinct": 1,
+    "end": 121,
+    "expected": {
+      "max": 0,
+      "min": 0,
+      "values": [
+        0
+      ]
+    },
+    "file": "Stable038.java",
+    "group": "round_trip",
+    "id": "Stable038",
+    "matched": 256,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable038 {\n  static int value(byte x, byte y) {\n    int a = x; int b = y;\n    if (a <= y && b <= x) { return a - b; }\n    return 0;\n  }\n}\n",
+    "start": 116,
+    "type": "int"
+  },
+  {
+    "digest": "cc40a80603c89eade29a555e10fd31d86fe6bbd7bbf5d6351795507ac8eaaeb3",
+    "distinct": 6,
+    "end": 118,
+    "expected": {
+      "max": 125,
+      "min": -128,
+      "values": [
+        -128,
+        -127,
+        -126,
+        -125,
+        -124,
+        125
+      ]
+    },
+    "file": "Stable039.java",
+    "group": "either",
+    "id": "Stable039",
+    "matched": 6,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable039 {\n  static int value(byte x) {\n    int a = x - 6; int b = a;\n    if (b <= -130 || x == 125) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 117,
+    "type": "int"
+  },
+  {
+    "digest": "f29136f77c492feb7aa76a79ce044810ca117e635704ba752cfda6446a48981f",
+    "distinct": 65534,
+    "end": 115,
+    "expected": {
+      "max": 32764,
+      "min": -32769,
+      "values": null
+    },
+    "file": "Stable040.java",
+    "group": "boundary",
+    "id": "Stable040",
+    "matched": 65534,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable040 {\n  static int value(short x) {\n    int a = x + 2147450880;\n    if (a <= 2147483645) { return x - 1; }\n    return 0;\n  }\n}\n",
+    "start": 110,
+    "type": "int"
+  },
+  {
+    "digest": "660c38bee64911e99dfe989ece1876dd5e3bdf1a86465e25292372c009cfdcc4",
+    "distinct": 144,
+    "end": 115,
+    "expected": {
+      "max": 136,
+      "min": -7,
+      "values": null
+    },
+    "file": "Stable041.java",
+    "group": "chain_root",
+    "id": "Stable041",
+    "matched": 144,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable041 {\n  static int value(byte x) {\n    int a = x; int b = a; int c = b;\n    if (c > -17) { return x + 9; }\n    return 0;\n  }\n}\n",
+    "start": 110,
+    "type": "int"
+  },
+  {
+    "digest": "517d2ccba0a02d4cc588b8a97def5e6942364c210925fe4b20f8c7ee04d045d1",
+    "distinct": 34815,
+    "end": 118,
+    "expected": {
+      "max": 229376,
+      "min": -14322,
+      "values": null
+    },
+    "file": "Stable042.java",
+    "group": "root_chain",
+    "id": "Stable042",
+    "matched": 34815,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable042 {\n  static int value(short x) {\n    int a = x; int b = a; int c = b;\n    if (2047 > x) { return c * -7; }\n    return 0;\n  }\n}\n",
+    "start": 112,
+    "type": "int"
+  },
+  {
+    "digest": "1aa304791877eb66dac77f69735a3aef8ea3fb46f83e78f2cd7839029cc0119f",
+    "distinct": 65533,
+    "end": 109,
+    "expected": {
+      "max": 32767,
+      "min": -32765,
+      "values": null
+    },
+    "file": "Stable043.java",
+    "group": "shift_root",
+    "id": "Stable043",
+    "matched": 65533,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable043 {\n  static int value(short x) {\n    int a = x - 13; int b = a;\n    if (b > -32779) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 108,
+    "type": "int"
+  },
+  {
+    "digest": "fd105757eb905fd58cdfb9116d811529ba333e1808db26dac1fd7b4c8ccea138",
+    "distinct": 4,
+    "end": 105,
+    "expected": {
+      "max": 164,
+      "min": 161,
+      "values": [
+        161,
+        162,
+        163,
+        164
+      ]
+    },
+    "file": "Stable044.java",
+    "group": "root_shift",
+    "id": "Stable044",
+    "matched": 4,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable044 {\n  static int value(byte x) {\n    int a = x; int b = a + 37;\n    if (x > 123) { return b; }\n    return 0;\n  }\n}\n",
+    "start": 104,
+    "type": "int"
+  },
+  {
+    "digest": "24df68615c2726f2cff75723d2f97cb1d901c7d5be2b125db92d7059f8a60d64",
+    "distinct": 252,
+    "end": 108,
+    "expected": {
+      "max": 118,
+      "min": -133,
+      "values": null
+    },
+    "file": "Stable045.java",
+    "group": "siblings",
+    "id": "Stable045",
+    "matched": 252,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable045 {\n  static int value(byte x) {\n    int a = x + 2; int b = x - 5;\n    if (126 > a) { return b; }\n    return 0;\n  }\n}\n",
+    "start": 107,
+    "type": "int"
+  },
+  {
+    "digest": "3c4b08fbca3e00b2d82321fd9957bf46188b85e50554b4df64d232b0f8054d97",
+    "distinct": 5,
+    "end": 122,
+    "expected": {
+      "max": 253,
+      "min": 249,
+      "values": [
+        249,
+        250,
+        251,
+        252,
+        253
+      ]
+    },
+    "file": "Stable046.java",
+    "group": "sum",
+    "id": "Stable046",
+    "matched": 6,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable046 {\n  static int value(byte x, byte y) {\n    int a = x; int b = a;\n    if (b > y && y >= 124) { return x + y; }\n    return 0;\n  }\n}\n",
+    "start": 117,
+    "type": "int"
+  },
+  {
+    "digest": "ff42e253193dad6815d8328e391b833a6502d40370d0897f602a928feddc5f49",
+    "distinct": 251,
+    "end": 114,
+    "expected": {
+      "max": -5,
+      "min": -255,
+      "values": null
+    },
+    "file": "Stable047.java",
+    "group": "difference",
+    "id": "Stable047",
+    "matched": 31626,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable047 {\n  static int value(byte x, byte y) {\n    int a = x + 4; int b = a;\n    if (y > b) { return x - y; }\n    return 0;\n  }\n}\n",
+    "start": 109,
+    "type": "int"
+  },
+  {
+    "digest": "a652e7d2166763f77bd9496b7bb04992c87b4c826aa4c1052bd7f456dea6784d",
+    "distinct": 255,
+    "end": 120,
+    "expected": {
+      "max": 255,
+      "min": 1,
+      "values": null
+    },
+    "file": "Stable048.java",
+    "group": "round_trip",
+    "id": "Stable048",
+    "matched": 32640,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable048 {\n  static int value(byte x, byte y) {\n    int a = x; int b = y;\n    if (a > y && b <= x) { return a - b; }\n    return 0;\n  }\n}\n",
+    "start": 115,
+    "type": "int"
+  },
+  {
+    "digest": "e0b0443661bb7e682273d294cfc2c964e901ccf7ed255822aa7b495f441daafd",
+    "distinct": 251,
+    "end": 117,
+    "expected": {
+      "max": 127,
+      "min": -123,
+      "values": null
+    },
+    "file": "Stable049.java",
+    "group": "either",
+    "id": "Stable049",
+    "matched": 251,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable049 {\n  static int value(byte x) {\n    int a = x - 6; int b = a;\n    if (b > -130 || x == 125) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 116,
+    "type": "int"
+  },
+  {
+    "digest": "aa71c4b6af5a89d092b6427fa0e42556e23d6473f11e74fd430019d5dd91c7e1",
+    "distinct": 2,
+    "end": 114,
+    "expected": {
+      "max": 32766,
+      "min": 32765,
+      "values": [
+        32765,
+        32766
+      ]
+    },
+    "file": "Stable050.java",
+    "group": "boundary",
+    "id": "Stable050",
+    "matched": 2,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable050 {\n  static int value(short x) {\n    int a = x + 2147450880;\n    if (a > 2147483645) { return x - 1; }\n    return 0;\n  }\n}\n",
+    "start": 109,
+    "type": "int"
+  },
+  {
+    "digest": "d77faad93cdcf4b158f53439d2a283e2baf1759112259ea6e9b09cf87909e58f",
+    "distinct": 145,
+    "end": 116,
+    "expected": {
+      "max": 136,
+      "min": -8,
+      "values": null
+    },
+    "file": "Stable051.java",
+    "group": "chain_root",
+    "id": "Stable051",
+    "matched": 145,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable051 {\n  static int value(byte x) {\n    int a = x; int b = a; int c = b;\n    if (c >= -17) { return x + 9; }\n    return 0;\n  }\n}\n",
+    "start": 111,
+    "type": "int"
+  },
+  {
+    "digest": "e9a50edfeb334f77642d38662f16c7e4e82e774227497c8436d88a1424158bba",
+    "distinct": 34816,
+    "end": 119,
+    "expected": {
+      "max": 229376,
+      "min": -14329,
+      "values": null
+    },
+    "file": "Stable052.java",
+    "group": "root_chain",
+    "id": "Stable052",
+    "matched": 34816,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable052 {\n  static int value(short x) {\n    int a = x; int b = a; int c = b;\n    if (2047 >= x) { return c * -7; }\n    return 0;\n  }\n}\n",
+    "start": 113,
+    "type": "int"
+  },
+  {
+    "digest": "a8ed1725a98ad3a805540ab566bd465d4aa891585c9f26486834dcc0e1b30e57",
+    "distinct": 65534,
+    "end": 110,
+    "expected": {
+      "max": 32767,
+      "min": -32766,
+      "values": null
+    },
+    "file": "Stable053.java",
+    "group": "shift_root",
+    "id": "Stable053",
+    "matched": 65534,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable053 {\n  static int value(short x) {\n    int a = x - 13; int b = a;\n    if (b >= -32779) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 109,
+    "type": "int"
+  },
+  {
+    "digest": "3bc87493a503dd95751bc8df773736d8659b02036c6d78ea5b949835511844a7",
+    "distinct": 5,
+    "end": 106,
+    "expected": {
+      "max": 164,
+      "min": 160,
+      "values": [
+        160,
+        161,
+        162,
+        163,
+        164
+      ]
+    },
+    "file": "Stable054.java",
+    "group": "root_shift",
+    "id": "Stable054",
+    "matched": 5,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable054 {\n  static int value(byte x) {\n    int a = x; int b = a + 37;\n    if (x >= 123) { return b; }\n    return 0;\n  }\n}\n",
+    "start": 105,
+    "type": "int"
+  },
+  {
+    "digest": "8c5c1364f3acd26a446e7c853f7af015769d6b5bef78035086413eefe52a2800",
+    "distinct": 253,
+    "end": 109,
+    "expected": {
+      "max": 119,
+      "min": -133,
+      "values": null
+    },
+    "file": "Stable055.java",
+    "group": "siblings",
+    "id": "Stable055",
+    "matched": 253,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable055 {\n  static int value(byte x) {\n    int a = x + 2; int b = x - 5;\n    if (126 >= a) { return b; }\n    return 0;\n  }\n}\n",
+    "start": 108,
+    "type": "int"
+  },
+  {
+    "digest": "46ed6a2ce4f4ae0d9641166390dc4a268ada2d5224d7c75fc625b72b94e5fee9",
+    "distinct": 7,
+    "end": 123,
+    "expected": {
+      "max": 254,
+      "min": 248,
+      "values": null
+    },
+    "file": "Stable056.java",
+    "group": "sum",
+    "id": "Stable056",
+    "matched": 10,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable056 {\n  static int value(byte x, byte y) {\n    int a = x; int b = a;\n    if (b >= y && y >= 124) { return x + y; }\n    return 0;\n  }\n}\n",
+    "start": 118,
+    "type": "int"
+  },
+  {
+    "digest": "939ae3077032faa3f5d1101941c079a74566663a325fc5327d8fb6fa714231ec",
+    "distinct": 252,
+    "end": 115,
+    "expected": {
+      "max": -4,
+      "min": -255,
+      "values": null
+    },
+    "file": "Stable057.java",
+    "group": "difference",
+    "id": "Stable057",
+    "matched": 31878,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable057 {\n  static int value(byte x, byte y) {\n    int a = x + 4; int b = a;\n    if (y >= b) { return x - y; }\n    return 0;\n  }\n}\n",
+    "start": 110,
+    "type": "int"
+  },
+  {
+    "digest": "e25304b4aa3100577c38ef746b51fd41242b70aa45950eabb6ce780f0a9b0a58",
+    "distinct": 256,
+    "end": 121,
+    "expected": {
+      "max": 255,
+      "min": 0,
+      "values": null
+    },
+    "file": "Stable058.java",
+    "group": "round_trip",
+    "id": "Stable058",
+    "matched": 32896,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable058 {\n  static int value(byte x, byte y) {\n    int a = x; int b = y;\n    if (a >= y && b <= x) { return a - b; }\n    return 0;\n  }\n}\n",
+    "start": 116,
+    "type": "int"
+  },
+  {
+    "digest": "010f97c1c6acfd914a593842fd5aee3fbc3830ce82eccf55c6c3f5e4ce1b83b0",
+    "distinct": 252,
+    "end": 118,
+    "expected": {
+      "max": 127,
+      "min": -124,
+      "values": null
+    },
+    "file": "Stable059.java",
+    "group": "either",
+    "id": "Stable059",
+    "matched": 252,
+    "protection": false,
+    "samples": 256,
+    "source": "class Stable059 {\n  static int value(byte x) {\n    int a = x - 6; int b = a;\n    if (b >= -130 || x == 125) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 117,
+    "type": "int"
+  },
+  {
+    "digest": "55ecf13a75ed700c1f9fa4cbafaa61352164d11db80bd3187ef3412f7092d09c",
+    "distinct": 3,
+    "end": 115,
+    "expected": {
+      "max": 32766,
+      "min": 32764,
+      "values": [
+        32764,
+        32765,
+        32766
+      ]
+    },
+    "file": "Stable060.java",
+    "group": "boundary",
+    "id": "Stable060",
+    "matched": 3,
+    "protection": false,
+    "samples": 65536,
+    "source": "class Stable060 {\n  static int value(short x) {\n    int a = x + 2147450880;\n    if (a >= 2147483645) { return x - 1; }\n    return 0;\n  }\n}\n",
+    "start": 110,
+    "type": "int"
+  },
+  {
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "distinct": 0,
+    "end": 112,
+    "expected": {
+      "max": null,
+      "min": null,
+      "values": []
+    },
+    "file": "Stable061.java",
+    "group": "impossible",
+    "id": "Stable061",
+    "matched": 0,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable061 {\n  static int value(byte x) {\n    int a = x + -120; int b = a;\n    if (b < x + -120) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 111,
+    "type": "int"
+  },
+  {
+    "digest": "5aa247bc2acea62fb0633391e73eaa98e39024d4d1aa2e4366864b0ece3b9c18",
+    "distinct": 264,
+    "end": 110,
+    "expected": {
+      "max": 255,
+      "min": -8,
+      "values": null
+    },
+    "file": "Stable062.java",
+    "group": "parameter_write",
+    "id": "Stable062",
+    "matched": 2304,
+    "protection": true,
+    "samples": 65536,
+    "source": "class Stable062 {\n  static int value(byte x, byte y) {\n    int a = x; x = y;\n    if (a <= -120) { return x - a; }\n    return 0;\n  }\n}\n",
+    "start": 105,
+    "type": "int"
+  },
+  {
+    "digest": "a85be1d419ca3c9b4cb014bb86e90eee80d74cefbb4474bbb88a143be0b31f77",
+    "distinct": 256,
+    "end": 121,
+    "expected": {
+      "max": 254,
+      "min": -256,
+      "values": null
+    },
+    "file": "Stable063.java",
+    "group": "local_write",
+    "id": "Stable063",
+    "matched": 63488,
+    "protection": true,
+    "samples": 65536,
+    "source": "class Stable063 {\n  static int value(byte x, byte y) {\n    int a = x; int b = a; a = y;\n    if (a >= -120) { return b + x; }\n    return 0;\n  }\n}\n",
+    "start": 116,
+    "type": "int"
+  },
+  {
+    "digest": "1d56fb003497a9b3c0362c601a5f5b0080f98fef78a2f2f64fed5da6f807a1aa",
+    "distinct": 136,
+    "end": 147,
+    "expected": {
+      "max": 134,
+      "min": -136,
+      "values": null
+    },
+    "file": "Stable064.java",
+    "group": "shadow_blocks",
+    "id": "Stable064",
+    "matched": 136,
+    "protection": true,
+    "samples": 65536,
+    "source": "class Stable064 {\n  static int value(byte x, byte y) {\n    int b; { int a = x; b = a; } { int a = y; b = a - b; }\n    if (b == -120) { return x + y; }\n    return 0;\n  }\n}\n",
+    "start": 142,
+    "type": "int"
+  },
+  {
+    "digest": "87e63ac86618b3c7fbd459063038b05537464d56be6dd4dac8ba54bf403ed85c",
+    "distinct": 124,
+    "end": 113,
+    "expected": {
+      "max": 127,
+      "min": 4,
+      "values": null
+    },
+    "file": "Stable065.java",
+    "group": "wrap_shift",
+    "id": "Stable065",
+    "matched": 124,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable065 {\n  static int value(byte x) {\n    int a = x + 2147483644;\n    if (a < 0 && x >= -120) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 112,
+    "type": "int"
+  },
+  {
+    "digest": "f748a8d79eb3589e30360bf13262540b60917e03b538c6d004ebf059bcb4184f",
+    "distinct": 248,
+    "end": 121,
+    "expected": {
+      "max": 2110065738,
+      "min": -2110065720,
+      "values": null
+    },
+    "file": "Stable066.java",
+    "group": "widen_after",
+    "id": "Stable066",
+    "matched": 248,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable066 {\n  static long value(byte x) {\n    int a = x; long b = a * 100000003;\n    if (x >= -120) { return b + 9L; }\n    return 0;\n  }\n}\n",
+    "start": 115,
+    "type": "long"
+  },
+  {
+    "digest": "5cb9813ed1d156b5e121dc6c2fffb0207885685844ed55bdb87fc5b24b4605dc",
+    "distinct": 9,
+    "end": 122,
+    "expected": {
+      "max": -12000000369,
+      "min": -12800000393,
+      "values": null
+    },
+    "file": "Stable067.java",
+    "group": "widen_before",
+    "id": "Stable067",
+    "matched": 9,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable067 {\n  static long value(byte x) {\n    long a = x; long b = a * 100000003;\n    if (x <= -120) { return b - 9L; }\n    return 0;\n  }\n}\n",
+    "start": 116,
+    "type": "long"
+  },
+  {
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "distinct": 0,
+    "end": 108,
+    "expected": {
+      "max": null,
+      "min": null,
+      "values": []
+    },
+    "file": "Stable068.java",
+    "group": "impossible",
+    "id": "Stable068",
+    "matched": 0,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable068 {\n  static int value(byte x) {\n    int a = x + -3; int b = a;\n    if (b < x + -3) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 107,
+    "type": "int"
+  },
+  {
+    "digest": "051b4c091224c9ba3579bb369c47fa5f0685ab15a06f1e6c1c1d85b637e75727",
+    "distinct": 381,
+    "end": 108,
+    "expected": {
+      "max": 255,
+      "min": -125,
+      "values": null
+    },
+    "file": "Stable069.java",
+    "group": "parameter_write",
+    "id": "Stable069",
+    "matched": 32256,
+    "protection": true,
+    "samples": 65536,
+    "source": "class Stable069 {\n  static int value(byte x, byte y) {\n    int a = x; x = y;\n    if (a <= -3) { return x - a; }\n    return 0;\n  }\n}\n",
+    "start": 103,
+    "type": "int"
+  },
+  {
+    "digest": "9cc53d9524ce8f07fe26f776b87ea40d32e00ccd5505375c7616e80135fdc7d2",
+    "distinct": 256,
+    "end": 119,
+    "expected": {
+      "max": 254,
+      "min": -256,
+      "values": null
+    },
+    "file": "Stable070.java",
+    "group": "local_write",
+    "id": "Stable070",
+    "matched": 33536,
+    "protection": true,
+    "samples": 65536,
+    "source": "class Stable070 {\n  static int value(byte x, byte y) {\n    int a = x; int b = a; a = y;\n    if (a >= -3) { return b + x; }\n    return 0;\n  }\n}\n",
+    "start": 114,
+    "type": "int"
+  },
+  {
+    "digest": "fda076208fbef50e2fad67779a56635379f607f900863e4bf0721d2d64a71365",
+    "distinct": 253,
+    "end": 145,
+    "expected": {
+      "max": 251,
+      "min": -253,
+      "values": null
+    },
+    "file": "Stable071.java",
+    "group": "shadow_blocks",
+    "id": "Stable071",
+    "matched": 253,
+    "protection": true,
+    "samples": 65536,
+    "source": "class Stable071 {\n  static int value(byte x, byte y) {\n    int b; { int a = x; b = a; } { int a = y; b = a - b; }\n    if (b == -3) { return x + y; }\n    return 0;\n  }\n}\n",
+    "start": 140,
+    "type": "int"
+  },
+  {
+    "digest": "87e63ac86618b3c7fbd459063038b05537464d56be6dd4dac8ba54bf403ed85c",
+    "distinct": 124,
+    "end": 111,
+    "expected": {
+      "max": 127,
+      "min": 4,
+      "values": null
+    },
+    "file": "Stable072.java",
+    "group": "wrap_shift",
+    "id": "Stable072",
+    "matched": 124,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable072 {\n  static int value(byte x) {\n    int a = x + 2147483644;\n    if (a < 0 && x >= -3) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 110,
+    "type": "int"
+  },
+  {
+    "digest": "b7baa2efc756ccd880ae6d3bdf3043754eea5e5325c8680a94d623558cd1053f",
+    "distinct": 131,
+    "end": 119,
+    "expected": {
+      "max": 2110065738,
+      "min": -2094967221,
+      "values": null
+    },
+    "file": "Stable073.java",
+    "group": "widen_after",
+    "id": "Stable073",
+    "matched": 131,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable073 {\n  static long value(byte x) {\n    int a = x; long b = a * 100000003;\n    if (x >= -3) { return b + 9L; }\n    return 0;\n  }\n}\n",
+    "start": 113,
+    "type": "long"
+  },
+  {
+    "digest": "875fe1ec7ab8445ab16fb79b37a623906b1787a33bc0a30f71bd40848c864c0d",
+    "distinct": 126,
+    "end": 120,
+    "expected": {
+      "max": -300000018,
+      "min": -12800000393,
+      "values": null
+    },
+    "file": "Stable074.java",
+    "group": "widen_before",
+    "id": "Stable074",
+    "matched": 126,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable074 {\n  static long value(byte x) {\n    long a = x; long b = a * 100000003;\n    if (x <= -3) { return b - 9L; }\n    return 0;\n  }\n}\n",
+    "start": 114,
+    "type": "long"
+  },
+  {
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "distinct": 0,
+    "end": 106,
+    "expected": {
+      "max": null,
+      "min": null,
+      "values": []
+    },
+    "file": "Stable075.java",
+    "group": "impossible",
+    "id": "Stable075",
+    "matched": 0,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable075 {\n  static int value(byte x) {\n    int a = x + 5; int b = a;\n    if (b < x + 5) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 105,
+    "type": "int"
+  },
+  {
+    "digest": "757e4c4cf292ff97730e62c6e5c8477aca55436f33a161b1c47a0c4bcc7d70a0",
+    "distinct": 389,
+    "end": 107,
+    "expected": {
+      "max": 255,
+      "min": -133,
+      "values": null
+    },
+    "file": "Stable076.java",
+    "group": "parameter_write",
+    "id": "Stable076",
+    "matched": 34304,
+    "protection": true,
+    "samples": 65536,
+    "source": "class Stable076 {\n  static int value(byte x, byte y) {\n    int a = x; x = y;\n    if (a <= 5) { return x - a; }\n    return 0;\n  }\n}\n",
+    "start": 102,
+    "type": "int"
+  },
+  {
+    "digest": "88f05fdfaebc4a2842ea94742099c4763870d91910338475de730824dc9bf32d",
+    "distinct": 256,
+    "end": 118,
+    "expected": {
+      "max": 254,
+      "min": -256,
+      "values": null
+    },
+    "file": "Stable077.java",
+    "group": "local_write",
+    "id": "Stable077",
+    "matched": 31488,
+    "protection": true,
+    "samples": 65536,
+    "source": "class Stable077 {\n  static int value(byte x, byte y) {\n    int a = x; int b = a; a = y;\n    if (a >= 5) { return b + x; }\n    return 0;\n  }\n}\n",
+    "start": 113,
+    "type": "int"
+  },
+  {
+    "digest": "b6ec0ce9f5b6b349782b87151be0fc916cdf289e3ce4650cfbb73b3050b1416e",
+    "distinct": 251,
+    "end": 144,
+    "expected": {
+      "max": 249,
+      "min": -251,
+      "values": null
+    },
+    "file": "Stable078.java",
+    "group": "shadow_blocks",
+    "id": "Stable078",
+    "matched": 251,
+    "protection": true,
+    "samples": 65536,
+    "source": "class Stable078 {\n  static int value(byte x, byte y) {\n    int b; { int a = x; b = a; } { int a = y; b = a - b; }\n    if (b == 5) { return x + y; }\n    return 0;\n  }\n}\n",
+    "start": 139,
+    "type": "int"
+  },
+  {
+    "digest": "c2e5c87fbc1c82e183894219d8e97e90da96a2f6915b39df1aba0f63c6180a92",
+    "distinct": 123,
+    "end": 110,
+    "expected": {
+      "max": 127,
+      "min": 5,
+      "values": null
+    },
+    "file": "Stable079.java",
+    "group": "wrap_shift",
+    "id": "Stable079",
+    "matched": 123,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable079 {\n  static int value(byte x) {\n    int a = x + 2147483644;\n    if (a < 0 && x >= 5) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 109,
+    "type": "int"
+  },
+  {
+    "digest": "b7f781cb0f3294b86d9765df75f6c8d9e89bd1e006261e234c26c45becadef6a",
+    "distinct": 123,
+    "end": 118,
+    "expected": {
+      "max": 2110065738,
+      "min": -2094967221,
+      "values": null
+    },
+    "file": "Stable080.java",
+    "group": "widen_after",
+    "id": "Stable080",
+    "matched": 123,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable080 {\n  static long value(byte x) {\n    int a = x; long b = a * 100000003;\n    if (x >= 5) { return b + 9L; }\n    return 0;\n  }\n}\n",
+    "start": 112,
+    "type": "long"
+  },
+  {
+    "digest": "2850273d642ff2a4e7907703fe1d02fc1b2085a836bfa7cb9337afcceb3b99f8",
+    "distinct": 134,
+    "end": 119,
+    "expected": {
+      "max": 500000006,
+      "min": -12800000393,
+      "values": null
+    },
+    "file": "Stable081.java",
+    "group": "widen_before",
+    "id": "Stable081",
+    "matched": 134,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable081 {\n  static long value(byte x) {\n    long a = x; long b = a * 100000003;\n    if (x <= 5) { return b - 9L; }\n    return 0;\n  }\n}\n",
+    "start": 113,
+    "type": "long"
+  },
+  {
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "distinct": 0,
+    "end": 110,
+    "expected": {
+      "max": null,
+      "min": null,
+      "values": []
+    },
+    "file": "Stable082.java",
+    "group": "impossible",
+    "id": "Stable082",
+    "matched": 0,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable082 {\n  static int value(byte x) {\n    int a = x + 122; int b = a;\n    if (b < x + 122) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 109,
+    "type": "int"
+  },
+  {
+    "digest": "4847cca56677e21e51f5e253a978cefca6fa9931f040ca4a1cdf7e5910535bd6",
+    "distinct": 506,
+    "end": 109,
+    "expected": {
+      "max": 255,
+      "min": -250,
+      "values": null
+    },
+    "file": "Stable083.java",
+    "group": "parameter_write",
+    "id": "Stable083",
+    "matched": 64256,
+    "protection": true,
+    "samples": 65536,
+    "source": "class Stable083 {\n  static int value(byte x, byte y) {\n    int a = x; x = y;\n    if (a <= 122) { return x - a; }\n    return 0;\n  }\n}\n",
+    "start": 104,
+    "type": "int"
+  },
+  {
+    "digest": "c88bd308d59a7666a6ede618399f599c885930e3d4a0ac2c1f5a4e9fc8b34ec6",
+    "distinct": 256,
+    "end": 120,
+    "expected": {
+      "max": 254,
+      "min": -256,
+      "values": null
+    },
+    "file": "Stable084.java",
+    "group": "local_write",
+    "id": "Stable084",
+    "matched": 1536,
+    "protection": true,
+    "samples": 65536,
+    "source": "class Stable084 {\n  static int value(byte x, byte y) {\n    int a = x; int b = a; a = y;\n    if (a >= 122) { return b + x; }\n    return 0;\n  }\n}\n",
+    "start": 115,
+    "type": "int"
+  },
+  {
+    "digest": "7ee9149b96949485a46abd21c8a4e3717b799914d7e049d360f0c9579fd9ddea",
+    "distinct": 134,
+    "end": 146,
+    "expected": {
+      "max": 132,
+      "min": -134,
+      "values": null
+    },
+    "file": "Stable085.java",
+    "group": "shadow_blocks",
+    "id": "Stable085",
+    "matched": 134,
+    "protection": true,
+    "samples": 65536,
+    "source": "class Stable085 {\n  static int value(byte x, byte y) {\n    int b; { int a = x; b = a; } { int a = y; b = a - b; }\n    if (b == 122) { return x + y; }\n    return 0;\n  }\n}\n",
+    "start": 141,
+    "type": "int"
+  },
+  {
+    "digest": "c0f35ddd1a761b9ab14a81b206551024adc06f276b308639fd6edde836bb01e5",
+    "distinct": 6,
+    "end": 112,
+    "expected": {
+      "max": 127,
+      "min": 122,
+      "values": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ]
+    },
+    "file": "Stable086.java",
+    "group": "wrap_shift",
+    "id": "Stable086",
+    "matched": 6,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable086 {\n  static int value(byte x) {\n    int a = x + 2147483644;\n    if (a < 0 && x >= 122) { return x; }\n    return 0;\n  }\n}\n",
+    "start": 111,
+    "type": "int"
+  },
+  {
+    "digest": "e2b176e945ca4fe1fd5f0a00302d202d9e1b0d20befdfe32b89117ea25ca4beb",
+    "distinct": 6,
+    "end": 120,
+    "expected": {
+      "max": -184901498,
+      "min": -684901513,
+      "values": [
+        -684901513,
+        -584901510,
+        -484901507,
+        -384901504,
+        -284901501,
+        -184901498
+      ]
+    },
+    "file": "Stable087.java",
+    "group": "widen_after",
+    "id": "Stable087",
+    "matched": 6,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable087 {\n  static long value(byte x) {\n    int a = x; long b = a * 100000003;\n    if (x >= 122) { return b + 9L; }\n    return 0;\n  }\n}\n",
+    "start": 114,
+    "type": "long"
+  },
+  {
+    "digest": "5ed30ca76567ae9bf5dd2e5e4f0b6342e39b2e1d2d2e5d7e7c1c4484415962de",
+    "distinct": 251,
+    "end": 121,
+    "expected": {
+      "max": 12200000357,
+      "min": -12800000393,
+      "values": null
+    },
+    "file": "Stable088.java",
+    "group": "widen_before",
+    "id": "Stable088",
+    "matched": 251,
+    "protection": true,
+    "samples": 256,
+    "source": "class Stable088 {\n  static long value(byte x) {\n    long a = x; long b = a * 100000003;\n    if (x <= 122) { return b - 9L; }\n    return 0;\n  }\n}\n",
+    "start": 115,
+    "type": "long"
+  }
+]
