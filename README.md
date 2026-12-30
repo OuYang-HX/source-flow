@@ -1,4 +1,4 @@
-# source-flow 0.48.0
+# source-flow 0.49.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -91,7 +91,7 @@
 | [`transfer_graph`](evaluation/quality/graphs.md) | 调用链反复汇合时，能否保留所有来源关系而不逐一列出路线？ | 和 `input_transfer` 相同的选择与契约，按有向无环图返回步骤与精确的结构路线计数。 |
 | [`local_assertions`](evaluation/quality/assertions.md) | 完整断言在启用、禁用两种模式下，哪些输入失败、通过、提前返回或未抵达？ | Java 和 Python，至多 8 个布尔形参。Java 支持部分局部字符串和整数表达式。 |
 | [`stable_constraints`](evaluation/quality/stable.md) | 局部整数复制、偏移和有符号回绕后，这个表达式有哪些可能取值？ | Java，无环路径，至多四次稳定复制和一次常量偏移。 |
-| [`finite_assertions`](evaluation/quality/branches.md) | 一条断言首次通过后，在循环后续访问中还会失败吗？ | Java，区分两种断言模式，支持有界循环、传统 switch、局部写入、部分私有常量和静态助手。 |
+| [`finite_assertions`](evaluation/quality/branches.md) | 一条断言首次通过后，在循环后续访问中还会失败吗？ | Java，区分两种断言模式，支持有界循环、传统 switch、局部写入、部分私有常量和静态助手。可另选[本类常量、结构化循环和 32 位整数](evaluation/quality/brush.md)。 |
 | [`loop_work`](evaluation/quality/nests.md) | 输入规模改变时，最内层执行多少次？所有层合计的多项式次数是多少？ | 十种过程语法中由单个整数参数界定的 1 至 6 层规则循环。可选具体规模与上限或最高次数约定。保留循环和边界的字节证据 |
 | [`sequence_state`](evaluation/quality/palettes.md) | 这次下标读取对应哪个存储、哪些写入与别名？复制以后值还会变吗？ | 十种过程语法的有界局部整数数组和固定下标，支持元素间复制。SQL 只回答单条整数投影。可加长度或标记数量约定 |
 | [`scoped_symbols`、`allocation_contexts`](evaluation/quality/numeric.md) | 标识符属于哪次声明？新建的具体对象能否确定调用目标？ | Java 传统 switch、异常参数与普通对象分配，区分完整、部分和未决的调用链 |
@@ -517,6 +517,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.47 序列与别名](evaluation/quality/palettes.md)对相同的 330 个课堂数组读点，原 `state` 精确确定 210 个整数，新 `sequence_state` 确定 330 个。另有 36 个 SQL 投影和 41 个保护位置。首次查询更快，重复查询开销上升。三个显式约定为[累计目录](evaluation/quality/results/palette/overview.csv)补充了 15 个条件事实格。有练习的编号为 196/957，其中 7 个有公开教学计分、110 个有条件事实、79 个仅有语法例对。
 
 [0.48 重复查询与 PR 结果隔离](evaluation/quality/isolation.md)在 11 种语法的课堂对照中，单查 `syntax` 时，未改目标因另一文件出错而送审的报告从 33 份降至 0 份，33 份改动全部保留。512 个不同位置的三份报告合计快约 10% 到 17%，但第三份本身慢约 1% 到 20%，独立可变结果也增加内存。不改变 0.47 的目录或规则。
+
+[0.49 Java 断言与整数](evaluation/quality/brush.md)为 `finite_assertions` 增加本类常量、结构化循环和 Java 32 位整数选项。独立课堂题送审从 192 降至 106，首次查询耗时增至约 3.2–3.8 倍。SARD 111 仍有 70/98 个断言未决，送审方法数未变。默认检视不启用这些选项。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
