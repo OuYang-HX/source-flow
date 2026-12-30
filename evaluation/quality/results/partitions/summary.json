@@ -1,0 +1,304 @@
+{
+  "engineSha256": "891416c0da4a4f4f472b075a941159838776bed5d409a50f730457a8bc908a6b",
+  "evidence": {
+    "balance.json": "bfc228066d97ffd2f7a919fe3eea60659b23a2efa61fde3a95476ee973857363",
+    "development-score.json": "978e8723c9ae30a41ea4d9a94ec8214b1654e140dff313be5423c851367ed78d",
+    "development.json": "362ae768844c4c3a7cd86ba70ba6896eccccd9a56db0ccaf2eb8a9a2c51469a8",
+    "edits-score.json": "e6bcf13188fcf8dee47bec476a09213ce121297efd20bd8896bdbd770bd938ee",
+    "edits.json": "07599caabd47585df0972262cfff557ed07b119fa4858c1db8875199a33824c1",
+    "examples.json": "0aef0a38ec0fc04ef9ccfd987976232ef50d9952ec10e152b6aa85167d5ee0ad",
+    "guards.json": "da4547e8098901493c2933b229b698d5a5e038ef9282be5ebf27517cc47741ce",
+    "holdout-score.json": "a2e6e279c98869dd96d828a35ca0371af5b667316234c72941ef262af2888ccf",
+    "holdout.json": "e104b9667f511a35de160d6669920996b622669406e45fab4afdf6d4375716e2",
+    "order.json": "1a1b8c327166a05a33482f9a66f700d45137a5ca66e691bad520bdac8a8658f0",
+    "positions.json": "40ff36d93afc9ff81600c6ec2ea396e764ac6aa1950065d6190579fd97134e3f",
+    "positions.yml": "48fc52bfcadaa6bfa675fd32ff5b7c2e135738b988416758db62f0a9a622e4bb",
+    "storage-development-score.json": "4dfd4e33119dbab16ccce6d98dbe3369e0691769d7f178cc29ee8f401f3ddc14",
+    "storage-development.json": "6580345398cd937cc4579c18a908abb9d2677c0bebfe018018dca4d027247a45",
+    "storage-holdout-score.json": "364927209c7bb1a4c7deaa085d1b22595bbea1931af38022d73542d1cf7d4e2f",
+    "storage-holdout.json": "9d051ea74a75b440c5d2554401017e104338416b14faab2219ec30f98342f6ba"
+  },
+  "lock": "c507638c7873439a96fa6a32c78915500b6f15fdb54f18bca2e6b0b860d668e4",
+  "panels": {
+    "balance": {
+      "conditional": 500,
+      "protected": 110
+    },
+    "development": {
+      "denominators": {
+        "controls": 12,
+        "families": 42,
+        "numerical": 156,
+        "requests": 168,
+        "selections": {
+          "expression": 84,
+          "method": 84
+        },
+        "strata": {
+          "argument-write": 12,
+          "coupled": 12,
+          "derived": 12,
+          "early": 12,
+          "mixed": 12,
+          "nested": 12,
+          "ordered": 12,
+          "overload": 12,
+          "pressure": 12,
+          "repeat": 12,
+          "rewrite": 12,
+          "scope": 12,
+          "unary": 12,
+          "unknown": 12
+        }
+      },
+      "totals": {
+        "constraints": {
+          "deferred": 4,
+          "exact": 144,
+          "overclaim": 8,
+          "unknown": 8,
+          "wide": 4
+        },
+        "joint": {
+          "deferred": 4,
+          "exact": 144,
+          "overclaim": 8,
+          "unknown": 12
+        },
+        "state": {
+          "deferred": 12,
+          "exact": 144,
+          "unknown": 12
+        }
+      },
+      "unstable": 0
+    },
+    "edits": {
+      "comparison": {
+        "equal": 603,
+        "policy-ok": 603
+      },
+      "rechecks": {
+        "afterEvaluated": 1501,
+        "beforeEvaluated": 1962,
+        "reused": 479
+      },
+      "requests": {
+        "conservative": 30,
+        "deferred": 96,
+        "exact": 360,
+        "extra-review": 33,
+        "structure": 84
+      },
+      "total": 603
+    },
+    "examples": {
+      "grades": {
+        "conditional": 912
+      },
+      "positions": {
+        "anchors": 4180,
+        "astGrep": "ast-grep 0.51.4",
+        "files": 912,
+        "inputs": "114eb8603c44fe61c8f1d691ea9ef0b5e314ffafde3ee055f5a5a229d1435b8e",
+        "perExtension": {
+          "c": {
+            "candidates": 939,
+            "complete": 96,
+            "inputs": 96,
+            "reached": 442,
+            "required": 442,
+            "unlabelled": 497
+          },
+          "cpp": {
+            "candidates": 939,
+            "complete": 96,
+            "inputs": 96,
+            "reached": 442,
+            "required": 442,
+            "unlabelled": 497
+          },
+          "ets": {
+            "candidates": 939,
+            "complete": 96,
+            "inputs": 96,
+            "reached": 442,
+            "required": 442,
+            "unlabelled": 497
+          },
+          "go": {
+            "candidates": 939,
+            "complete": 96,
+            "inputs": 96,
+            "reached": 442,
+            "required": 442,
+            "unlabelled": 497
+          },
+          "java": {
+            "candidates": 939,
+            "complete": 96,
+            "inputs": 96,
+            "reached": 442,
+            "required": 442,
+            "unlabelled": 497
+          },
+          "js": {
+            "candidates": 703,
+            "complete": 72,
+            "inputs": 72,
+            "reached": 322,
+            "required": 322,
+            "unlabelled": 381
+          },
+          "py": {
+            "candidates": 939,
+            "complete": 96,
+            "inputs": 96,
+            "reached": 442,
+            "required": 442,
+            "unlabelled": 497
+          },
+          "rs": {
+            "candidates": 847,
+            "complete": 72,
+            "inputs": 72,
+            "reached": 322,
+            "required": 322,
+            "unlabelled": 525
+          },
+          "ts": {
+            "candidates": 939,
+            "complete": 96,
+            "inputs": 96,
+            "reached": 442,
+            "required": 442,
+            "unlabelled": 497
+          },
+          "tsx": {
+            "candidates": 939,
+            "complete": 96,
+            "inputs": 96,
+            "reached": 442,
+            "required": 442,
+            "unlabelled": 497
+          }
+        },
+        "selectors": "48fc52bfcadaa6bfa675fd32ff5b7c2e135738b988416758db62f0a9a622e4bb",
+        "totals": {
+          "candidates": 9062,
+          "complete": 912,
+          "inputs": 912,
+          "reached": 4180,
+          "required": 4180,
+          "unlabelled": 4882
+        }
+      }
+    },
+    "guarded": {
+      "equivalent": 24,
+      "grades": {
+        "exact": 163,
+        "protected": 33
+      },
+      "historyGrades": {
+        "exact": 24,
+        "protected": 8
+      },
+      "unchanged": 32
+    },
+    "holdout": {
+      "denominators": {
+        "controls": 12,
+        "families": 42,
+        "numerical": 156,
+        "requests": 168,
+        "selections": {
+          "expression": 84,
+          "method": 84
+        },
+        "strata": {
+          "argument-write": 12,
+          "coupled": 12,
+          "derived": 12,
+          "early": 12,
+          "mixed": 12,
+          "nested": 12,
+          "ordered": 12,
+          "overload": 12,
+          "pressure": 12,
+          "repeat": 12,
+          "rewrite": 12,
+          "scope": 12,
+          "unary": 12,
+          "unknown": 12
+        }
+      },
+      "totals": {
+        "constraints": {
+          "deferred": 4,
+          "exact": 148,
+          "overclaim": 8,
+          "unknown": 4,
+          "wide": 4
+        },
+        "joint": {
+          "deferred": 4,
+          "exact": 144,
+          "overclaim": 8,
+          "unknown": 12
+        },
+        "state": {
+          "deferred": 12,
+          "exact": 144,
+          "unknown": 12
+        }
+      },
+      "unstable": 0
+    },
+    "order": {
+      "errors": [],
+      "groups": {
+        "byte/exact": 60,
+        "char/exact": 60,
+        "int/exact": 60,
+        "long/exact": 60,
+        "short/exact": 60
+      },
+      "totals": {
+        "exact": 300
+      }
+    },
+    "prior": {
+      "development": {
+        "constraints": {
+          "empty-withheld": 15,
+          "exact": 197,
+          "json-one-sided": 3,
+          "nullness-only": 4
+        },
+        "state": {
+          "empty-withheld": 15,
+          "exact": 184,
+          "json-withheld": 7,
+          "range-withheld": 13
+        }
+      },
+      "holdout": {
+        "constraints": {
+          "empty-withheld": 5,
+          "exact": 65,
+          "json-one-sided": 1,
+          "nullness-only": 2
+        },
+        "state": {
+          "empty-withheld": 5,
+          "exact": 61,
+          "json-withheld": 3,
+          "range-withheld": 4
+        }
+      }
+    }
+  },
+  "reference": false,
+  "schema": 1
+}

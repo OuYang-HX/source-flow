@@ -1,0 +1,139 @@
+id: scope-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_definition
+---
+id: scope-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_definition
+---
+id: scope-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: scope-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: scope-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: method_declaration
+---
+id: scope-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: scope-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_definition
+---
+id: scope-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_item
+---
+id: scope-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: scope-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: step-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: expression_statement
+---
+id: step-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: expression_statement
+---
+id: step-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: expression_statement
+---
+id: step-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: expression_statement
+---
+id: step-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: expression_statement
+---
+id: step-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: expression_statement
+---
+id: step-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: expression_statement
+---
+id: step-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: expression_statement
+---
+id: step-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: expression_statement
+---
+id: step-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: expression_statement

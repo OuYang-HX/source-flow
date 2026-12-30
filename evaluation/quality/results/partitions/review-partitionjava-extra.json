@@ -1,0 +1,2078 @@
+{
+  "pairs": [
+    {
+      "base": {
+        "engine": "1b7f630421b380c75adb90bf5479c019b67be405299dbe5751c729703144f8a9",
+        "observations": [
+          {
+            "case": [
+              "java",
+              "mapped",
+              64
+            ],
+            "evidence": "8e328b98753a9c0cee2aca704e05429ab0fd543dd18150cd8ae3982160e04110",
+            "ns": [
+              28989097,
+              28686621,
+              28647719,
+              28839527
+            ],
+            "peakBytes": 2395071
+          },
+          {
+            "case": [
+              "py",
+              "mapped",
+              64
+            ],
+            "evidence": "d02d162ac48bfde05d4a8b80b5c35d2c07cdacc188632e2678e904e5870f9c80",
+            "ns": [
+              27706409,
+              27704244,
+              27856469,
+              27555736
+            ],
+            "peakBytes": 2015917
+          },
+          {
+            "case": [
+              "java",
+              "paired",
+              128
+            ],
+            "evidence": "fd4edd6df20f2ccd73ce6e06cee478eef0b9961e7a53f6bb7124106609ebb008",
+            "ns": [
+              60021172,
+              58170433,
+              63096582,
+              73832423
+            ],
+            "peakBytes": 4778222
+          },
+          {
+            "case": [
+              "py",
+              "paired",
+              128
+            ],
+            "evidence": "b44fcbe0d0303e7a947f1c31c4d0340f2b29ab65d7c7b4466ed06531ec566820",
+            "ns": [
+              62496470,
+              58835566,
+              62751878,
+              62425177
+            ],
+            "peakBytes": 4020308
+          },
+          {
+            "case": [
+              "java",
+              "units",
+              64
+            ],
+            "evidence": "951b41711d15052899942e4e70b6edd9b50ec75b950a546711e383a0592654d5",
+            "ns": [
+              30812115,
+              33883066,
+              29939793,
+              29478482
+            ],
+            "peakBytes": 2480309
+          },
+          {
+            "case": [
+              "py",
+              "units",
+              64
+            ],
+            "evidence": "16e0bda0617eba0ee3574efd406c91e8a9de7df9a649a336f2fa8d094bd7446a",
+            "ns": [
+              31740481,
+              29450269,
+              28118889,
+              31921589
+            ],
+            "peakBytes": 1991118
+          },
+          {
+            "case": [
+              "java",
+              "local",
+              64
+            ],
+            "evidence": "e6c0ce451f201a6ef5caa905d9519df7483d2db52e1b9a146c10187218bc0331",
+            "ns": [
+              14299062,
+              17413836,
+              14860101,
+              14606677
+            ],
+            "peakBytes": 1678157
+          },
+          {
+            "case": [
+              "py",
+              "local",
+              64
+            ],
+            "evidence": "285322c10d52c446281ce403baf2f78a98f448e76e0bc2b97027374b78fe051e",
+            "ns": [
+              12622399,
+              12659878,
+              15148120,
+              12697979
+            ],
+            "peakBytes": 1415302
+          },
+          {
+            "case": [
+              "java",
+              "all-edited",
+              32
+            ],
+            "evidence": "aac9da3e660a3d6310e3d42f84df559315c0a01a5a105308e31d0a09936fdae2",
+            "ns": [
+              19849469,
+              19458228,
+              19229450,
+              22652931
+            ],
+            "peakBytes": 1542253
+          },
+          {
+            "case": [
+              "py",
+              "all-edited",
+              32
+            ],
+            "evidence": "1ba7ba8b7e7abc9db2eaa52c93c9237cb2573464a30fe21d224ffae666a4db33",
+            "ns": [
+              18992557,
+              18704139,
+              21975013,
+              19852916
+            ],
+            "peakBytes": 1293950
+          }
+        ]
+      },
+      "head": {
+        "engine": "891416c0da4a4f4f472b075a941159838776bed5d409a50f730457a8bc908a6b",
+        "observations": [
+          {
+            "case": [
+              "java",
+              "mapped",
+              64
+            ],
+            "evidence": "8e328b98753a9c0cee2aca704e05429ab0fd543dd18150cd8ae3982160e04110",
+            "ns": [
+              28267047,
+              28281724,
+              28459817,
+              29654751
+            ],
+            "peakBytes": 2395071
+          },
+          {
+            "case": [
+              "py",
+              "mapped",
+              64
+            ],
+            "evidence": "d02d162ac48bfde05d4a8b80b5c35d2c07cdacc188632e2678e904e5870f9c80",
+            "ns": [
+              27893558,
+              29240787,
+              28436323,
+              27986692
+            ],
+            "peakBytes": 2015925
+          },
+          {
+            "case": [
+              "java",
+              "paired",
+              128
+            ],
+            "evidence": "fd4edd6df20f2ccd73ce6e06cee478eef0b9961e7a53f6bb7124106609ebb008",
+            "ns": [
+              75555835,
+              74310767,
+              75916970,
+              66771773
+            ],
+            "peakBytes": 4778230
+          },
+          {
+            "case": [
+              "py",
+              "paired",
+              128
+            ],
+            "evidence": "b44fcbe0d0303e7a947f1c31c4d0340f2b29ab65d7c7b4466ed06531ec566820",
+            "ns": [
+              61803244,
+              63495919,
+              59003770,
+              64918358
+            ],
+            "peakBytes": 4020316
+          },
+          {
+            "case": [
+              "java",
+              "units",
+              64
+            ],
+            "evidence": "951b41711d15052899942e4e70b6edd9b50ec75b950a546711e383a0592654d5",
+            "ns": [
+              32519567,
+              32835568,
+              34357604,
+              31699663
+            ],
+            "peakBytes": 2480317
+          },
+          {
+            "case": [
+              "py",
+              "units",
+              64
+            ],
+            "evidence": "16e0bda0617eba0ee3574efd406c91e8a9de7df9a649a336f2fa8d094bd7446a",
+            "ns": [
+              29127897,
+              33263537,
+              29206563,
+              28803740
+            ],
+            "peakBytes": 1991126
+          },
+          {
+            "case": [
+              "java",
+              "local",
+              64
+            ],
+            "evidence": "e6c0ce451f201a6ef5caa905d9519df7483d2db52e1b9a146c10187218bc0331",
+            "ns": [
+              14831809,
+              14814927,
+              18044626,
+              14914433
+            ],
+            "peakBytes": 1678173
+          },
+          {
+            "case": [
+              "py",
+              "local",
+              64
+            ],
+            "evidence": "285322c10d52c446281ce403baf2f78a98f448e76e0bc2b97027374b78fe051e",
+            "ns": [
+              12788458,
+              12566253,
+              12668645,
+              12561334
+            ],
+            "peakBytes": 1415318
+          },
+          {
+            "case": [
+              "java",
+              "all-edited",
+              32
+            ],
+            "evidence": "aac9da3e660a3d6310e3d42f84df559315c0a01a5a105308e31d0a09936fdae2",
+            "ns": [
+              22456804,
+              19853216,
+              19456515,
+              19610452
+            ],
+            "peakBytes": 1542261
+          },
+          {
+            "case": [
+              "py",
+              "all-edited",
+              32
+            ],
+            "evidence": "1ba7ba8b7e7abc9db2eaa52c93c9237cb2573464a30fe21d224ffae666a4db33",
+            "ns": [
+              18612527,
+              17929891,
+              17854330,
+              18114726
+            ],
+            "peakBytes": 1293958
+          }
+        ]
+      }
+    },
+    {
+      "base": {
+        "engine": "1b7f630421b380c75adb90bf5479c019b67be405299dbe5751c729703144f8a9",
+        "observations": [
+          {
+            "case": [
+              "java",
+              "mapped",
+              64
+            ],
+            "evidence": "8e328b98753a9c0cee2aca704e05429ab0fd543dd18150cd8ae3982160e04110",
+            "ns": [
+              28717399,
+              28381500,
+              30446572,
+              32051822
+            ],
+            "peakBytes": 2395071
+          },
+          {
+            "case": [
+              "py",
+              "mapped",
+              64
+            ],
+            "evidence": "d02d162ac48bfde05d4a8b80b5c35d2c07cdacc188632e2678e904e5870f9c80",
+            "ns": [
+              35590227,
+              35445607,
+              35030171,
+              31687140
+            ],
+            "peakBytes": 2015917
+          },
+          {
+            "case": [
+              "java",
+              "paired",
+              128
+            ],
+            "evidence": "fd4edd6df20f2ccd73ce6e06cee478eef0b9961e7a53f6bb7124106609ebb008",
+            "ns": [
+              65635659,
+              61461645,
+              64736868,
+              65188432
+            ],
+            "peakBytes": 4778222
+          },
+          {
+            "case": [
+              "py",
+              "paired",
+              128
+            ],
+            "evidence": "b44fcbe0d0303e7a947f1c31c4d0340f2b29ab65d7c7b4466ed06531ec566820",
+            "ns": [
+              62365054,
+              66360634,
+              60199425,
+              62871441
+            ],
+            "peakBytes": 4020308
+          },
+          {
+            "case": [
+              "java",
+              "units",
+              64
+            ],
+            "evidence": "951b41711d15052899942e4e70b6edd9b50ec75b950a546711e383a0592654d5",
+            "ns": [
+              33832371,
+              30143635,
+              29508818,
+              33781286
+            ],
+            "peakBytes": 2480309
+          },
+          {
+            "case": [
+              "py",
+              "units",
+              64
+            ],
+            "evidence": "16e0bda0617eba0ee3574efd406c91e8a9de7df9a649a336f2fa8d094bd7446a",
+            "ns": [
+              29302933,
+              29136682,
+              32536288,
+              28793892
+            ],
+            "peakBytes": 1991118
+          },
+          {
+            "case": [
+              "java",
+              "local",
+              64
+            ],
+            "evidence": "e6c0ce451f201a6ef5caa905d9519df7483d2db52e1b9a146c10187218bc0331",
+            "ns": [
+              14763872,
+              14496282,
+              14195569,
+              14043185
+            ],
+            "peakBytes": 1678157
+          },
+          {
+            "case": [
+              "py",
+              "local",
+              64
+            ],
+            "evidence": "285322c10d52c446281ce403baf2f78a98f448e76e0bc2b97027374b78fe051e",
+            "ns": [
+              12163169,
+              12154152,
+              12297380,
+              12270801
+            ],
+            "peakBytes": 1415302
+          },
+          {
+            "case": [
+              "java",
+              "all-edited",
+              32
+            ],
+            "evidence": "aac9da3e660a3d6310e3d42f84df559315c0a01a5a105308e31d0a09936fdae2",
+            "ns": [
+              18997106,
+              18994821,
+              18782936,
+              18925913
+            ],
+            "peakBytes": 1542253
+          },
+          {
+            "case": [
+              "py",
+              "all-edited",
+              32
+            ],
+            "evidence": "1ba7ba8b7e7abc9db2eaa52c93c9237cb2573464a30fe21d224ffae666a4db33",
+            "ns": [
+              18098475,
+              18434674,
+              18298991,
+              18263254
+            ],
+            "peakBytes": 1293950
+          }
+        ]
+      },
+      "head": {
+        "engine": "891416c0da4a4f4f472b075a941159838776bed5d409a50f730457a8bc908a6b",
+        "observations": [
+          {
+            "case": [
+              "java",
+              "mapped",
+              64
+            ],
+            "evidence": "8e328b98753a9c0cee2aca704e05429ab0fd543dd18150cd8ae3982160e04110",
+            "ns": [
+              28304827,
+              28740682,
+              28119881,
+              28143234
+            ],
+            "peakBytes": 2395071
+          },
+          {
+            "case": [
+              "py",
+              "mapped",
+              64
+            ],
+            "evidence": "d02d162ac48bfde05d4a8b80b5c35d2c07cdacc188632e2678e904e5870f9c80",
+            "ns": [
+              28028570,
+              32777909,
+              35450657,
+              36090683
+            ],
+            "peakBytes": 2015925
+          },
+          {
+            "case": [
+              "java",
+              "paired",
+              128
+            ],
+            "evidence": "fd4edd6df20f2ccd73ce6e06cee478eef0b9961e7a53f6bb7124106609ebb008",
+            "ns": [
+              62712965,
+              63928297,
+              63252463,
+              60204996
+            ],
+            "peakBytes": 4778230
+          },
+          {
+            "case": [
+              "py",
+              "paired",
+              128
+            ],
+            "evidence": "b44fcbe0d0303e7a947f1c31c4d0340f2b29ab65d7c7b4466ed06531ec566820",
+            "ns": [
+              61049675,
+              58455264,
+              60658303,
+              62672379
+            ],
+            "peakBytes": 4020316
+          },
+          {
+            "case": [
+              "java",
+              "units",
+              64
+            ],
+            "evidence": "951b41711d15052899942e4e70b6edd9b50ec75b950a546711e383a0592654d5",
+            "ns": [
+              29515811,
+              30033819,
+              29759206,
+              29906902
+            ],
+            "peakBytes": 2480317
+          },
+          {
+            "case": [
+              "py",
+              "units",
+              64
+            ],
+            "evidence": "16e0bda0617eba0ee3574efd406c91e8a9de7df9a649a336f2fa8d094bd7446a",
+            "ns": [
+              28064197,
+              31490363,
+              27976944,
+              27944153
+            ],
+            "peakBytes": 1991126
+          },
+          {
+            "case": [
+              "java",
+              "local",
+              64
+            ],
+            "evidence": "e6c0ce451f201a6ef5caa905d9519df7483d2db52e1b9a146c10187218bc0331",
+            "ns": [
+              14494549,
+              14396876,
+              17480190,
+              14950150
+            ],
+            "peakBytes": 1678173
+          },
+          {
+            "case": [
+              "py",
+              "local",
+              64
+            ],
+            "evidence": "285322c10d52c446281ce403baf2f78a98f448e76e0bc2b97027374b78fe051e",
+            "ns": [
+              12909846,
+              12619072,
+              12388501,
+              13200529
+            ],
+            "peakBytes": 1415318
+          },
+          {
+            "case": [
+              "java",
+              "all-edited",
+              32
+            ],
+            "evidence": "aac9da3e660a3d6310e3d42f84df559315c0a01a5a105308e31d0a09936fdae2",
+            "ns": [
+              18233177,
+              18321323,
+              18341300,
+              18303619
+            ],
+            "peakBytes": 1542261
+          },
+          {
+            "case": [
+              "py",
+              "all-edited",
+              32
+            ],
+            "evidence": "1ba7ba8b7e7abc9db2eaa52c93c9237cb2573464a30fe21d224ffae666a4db33",
+            "ns": [
+              17589935,
+              17651851,
+              17523241,
+              17467677
+            ],
+            "peakBytes": 1293958
+          }
+        ]
+      }
+    },
+    {
+      "base": {
+        "engine": "1b7f630421b380c75adb90bf5479c019b67be405299dbe5751c729703144f8a9",
+        "observations": [
+          {
+            "case": [
+              "java",
+              "mapped",
+              64
+            ],
+            "evidence": "8e328b98753a9c0cee2aca704e05429ab0fd543dd18150cd8ae3982160e04110",
+            "ns": [
+              35202372,
+              37226576,
+              36750687,
+              37382999
+            ],
+            "peakBytes": 2395071
+          },
+          {
+            "case": [
+              "py",
+              "mapped",
+              64
+            ],
+            "evidence": "d02d162ac48bfde05d4a8b80b5c35d2c07cdacc188632e2678e904e5870f9c80",
+            "ns": [
+              28833846,
+              31778822,
+              29209979,
+              29499561
+            ],
+            "peakBytes": 2015917
+          },
+          {
+            "case": [
+              "java",
+              "paired",
+              128
+            ],
+            "evidence": "fd4edd6df20f2ccd73ce6e06cee478eef0b9961e7a53f6bb7124106609ebb008",
+            "ns": [
+              60633426,
+              62361847,
+              64429493,
+              59443202
+            ],
+            "peakBytes": 4778222
+          },
+          {
+            "case": [
+              "py",
+              "paired",
+              128
+            ],
+            "evidence": "b44fcbe0d0303e7a947f1c31c4d0340f2b29ab65d7c7b4466ed06531ec566820",
+            "ns": [
+              63971447,
+              59491071,
+              65332472,
+              63378820
+            ],
+            "peakBytes": 4020308
+          },
+          {
+            "case": [
+              "java",
+              "units",
+              64
+            ],
+            "evidence": "951b41711d15052899942e4e70b6edd9b50ec75b950a546711e383a0592654d5",
+            "ns": [
+              28937821,
+              32794441,
+              29539225,
+              29028740
+            ],
+            "peakBytes": 2480309
+          },
+          {
+            "case": [
+              "py",
+              "units",
+              64
+            ],
+            "evidence": "16e0bda0617eba0ee3574efd406c91e8a9de7df9a649a336f2fa8d094bd7446a",
+            "ns": [
+              27316099,
+              27381090,
+              27700757,
+              27362565
+            ],
+            "peakBytes": 1991118
+          },
+          {
+            "case": [
+              "java",
+              "local",
+              64
+            ],
+            "evidence": "e6c0ce451f201a6ef5caa905d9519df7483d2db52e1b9a146c10187218bc0331",
+            "ns": [
+              14101744,
+              14252826,
+              14405361,
+              14240924
+            ],
+            "peakBytes": 1678157
+          },
+          {
+            "case": [
+              "py",
+              "local",
+              64
+            ],
+            "evidence": "285322c10d52c446281ce403baf2f78a98f448e76e0bc2b97027374b78fe051e",
+            "ns": [
+              12241456,
+              12020052,
+              12080084,
+              12600236
+            ],
+            "peakBytes": 1415302
+          },
+          {
+            "case": [
+              "java",
+              "all-edited",
+              32
+            ],
+            "evidence": "aac9da3e660a3d6310e3d42f84df559315c0a01a5a105308e31d0a09936fdae2",
+            "ns": [
+              18772386,
+              19061907,
+              19879124,
+              18785289
+            ],
+            "peakBytes": 1542253
+          },
+          {
+            "case": [
+              "py",
+              "all-edited",
+              32
+            ],
+            "evidence": "1ba7ba8b7e7abc9db2eaa52c93c9237cb2573464a30fe21d224ffae666a4db33",
+            "ns": [
+              18200347,
+              18266369,
+              18801570,
+              22231693
+            ],
+            "peakBytes": 1293950
+          }
+        ]
+      },
+      "head": {
+        "engine": "891416c0da4a4f4f472b075a941159838776bed5d409a50f730457a8bc908a6b",
+        "observations": [
+          {
+            "case": [
+              "java",
+              "mapped",
+              64
+            ],
+            "evidence": "8e328b98753a9c0cee2aca704e05429ab0fd543dd18150cd8ae3982160e04110",
+            "ns": [
+              30192707,
+              29881064,
+              34231417,
+              32255713
+            ],
+            "peakBytes": 2395071
+          },
+          {
+            "case": [
+              "py",
+              "mapped",
+              64
+            ],
+            "evidence": "d02d162ac48bfde05d4a8b80b5c35d2c07cdacc188632e2678e904e5870f9c80",
+            "ns": [
+              29311589,
+              33369235,
+              29826081,
+              29263128
+            ],
+            "peakBytes": 2015925
+          },
+          {
+            "case": [
+              "java",
+              "paired",
+              128
+            ],
+            "evidence": "fd4edd6df20f2ccd73ce6e06cee478eef0b9961e7a53f6bb7124106609ebb008",
+            "ns": [
+              60839843,
+              63483074,
+              65255096,
+              61822339
+            ],
+            "peakBytes": 4778230
+          },
+          {
+            "case": [
+              "py",
+              "paired",
+              128
+            ],
+            "evidence": "b44fcbe0d0303e7a947f1c31c4d0340f2b29ab65d7c7b4466ed06531ec566820",
+            "ns": [
+              62025860,
+              58437691,
+              63030137,
+              63742188
+            ],
+            "peakBytes": 4020316
+          },
+          {
+            "case": [
+              "java",
+              "units",
+              64
+            ],
+            "evidence": "951b41711d15052899942e4e70b6edd9b50ec75b950a546711e383a0592654d5",
+            "ns": [
+              29852531,
+              29777409,
+              29171537,
+              29109421
+            ],
+            "peakBytes": 2480317
+          },
+          {
+            "case": [
+              "py",
+              "units",
+              64
+            ],
+            "evidence": "16e0bda0617eba0ee3574efd406c91e8a9de7df9a649a336f2fa8d094bd7446a",
+            "ns": [
+              26847382,
+              27122205,
+              26975522,
+              27230247
+            ],
+            "peakBytes": 1991126
+          },
+          {
+            "case": [
+              "java",
+              "local",
+              64
+            ],
+            "evidence": "e6c0ce451f201a6ef5caa905d9519df7483d2db52e1b9a146c10187218bc0331",
+            "ns": [
+              14965228,
+              14359666,
+              13666801,
+              13751128
+            ],
+            "peakBytes": 1678173
+          },
+          {
+            "case": [
+              "py",
+              "local",
+              64
+            ],
+            "evidence": "285322c10d52c446281ce403baf2f78a98f448e76e0bc2b97027374b78fe051e",
+            "ns": [
+              11881663,
+              12144916,
+              12145776,
+              12094792
+            ],
+            "peakBytes": 1415318
+          },
+          {
+            "case": [
+              "java",
+              "all-edited",
+              32
+            ],
+            "evidence": "aac9da3e660a3d6310e3d42f84df559315c0a01a5a105308e31d0a09936fdae2",
+            "ns": [
+              21569204,
+              23840972,
+              27184423,
+              27694506
+            ],
+            "peakBytes": 1542261
+          },
+          {
+            "case": [
+              "py",
+              "all-edited",
+              32
+            ],
+            "evidence": "1ba7ba8b7e7abc9db2eaa52c93c9237cb2573464a30fe21d224ffae666a4db33",
+            "ns": [
+              22308106,
+              26449438,
+              25290531,
+              23840200
+            ],
+            "peakBytes": 1293958
+          }
+        ]
+      }
+    },
+    {
+      "base": {
+        "engine": "1b7f630421b380c75adb90bf5479c019b67be405299dbe5751c729703144f8a9",
+        "observations": [
+          {
+            "case": [
+              "java",
+              "mapped",
+              64
+            ],
+            "evidence": "8e328b98753a9c0cee2aca704e05429ab0fd543dd18150cd8ae3982160e04110",
+            "ns": [
+              33963876,
+              30333159,
+              30951524,
+              33957766
+            ],
+            "peakBytes": 2395071
+          },
+          {
+            "case": [
+              "py",
+              "mapped",
+              64
+            ],
+            "evidence": "d02d162ac48bfde05d4a8b80b5c35d2c07cdacc188632e2678e904e5870f9c80",
+            "ns": [
+              29095004,
+              29680559,
+              34061179,
+              29357234
+            ],
+            "peakBytes": 2015917
+          },
+          {
+            "case": [
+              "java",
+              "paired",
+              128
+            ],
+            "evidence": "fd4edd6df20f2ccd73ce6e06cee478eef0b9961e7a53f6bb7124106609ebb008",
+            "ns": [
+              65589081,
+              65941159,
+              62180829,
+              64725406
+            ],
+            "peakBytes": 4778222
+          },
+          {
+            "case": [
+              "py",
+              "paired",
+              128
+            ],
+            "evidence": "b44fcbe0d0303e7a947f1c31c4d0340f2b29ab65d7c7b4466ed06531ec566820",
+            "ns": [
+              56670527,
+              56267494,
+              56630633,
+              56327537
+            ],
+            "peakBytes": 4020308
+          },
+          {
+            "case": [
+              "java",
+              "units",
+              64
+            ],
+            "evidence": "951b41711d15052899942e4e70b6edd9b50ec75b950a546711e383a0592654d5",
+            "ns": [
+              28765188,
+              28895270,
+              28553231,
+              29130400
+            ],
+            "peakBytes": 2480309
+          },
+          {
+            "case": [
+              "py",
+              "units",
+              64
+            ],
+            "evidence": "16e0bda0617eba0ee3574efd406c91e8a9de7df9a649a336f2fa8d094bd7446a",
+            "ns": [
+              39070774,
+              39539160,
+              39318987,
+              38753451
+            ],
+            "peakBytes": 1991118
+          },
+          {
+            "case": [
+              "java",
+              "local",
+              64
+            ],
+            "evidence": "e6c0ce451f201a6ef5caa905d9519df7483d2db52e1b9a146c10187218bc0331",
+            "ns": [
+              15213873,
+              16035037,
+              15153520,
+              15112373
+            ],
+            "peakBytes": 1678157
+          },
+          {
+            "case": [
+              "py",
+              "local",
+              64
+            ],
+            "evidence": "285322c10d52c446281ce403baf2f78a98f448e76e0bc2b97027374b78fe051e",
+            "ns": [
+              12733045,
+              12687690,
+              12576703,
+              15968774
+            ],
+            "peakBytes": 1415302
+          },
+          {
+            "case": [
+              "java",
+              "all-edited",
+              32
+            ],
+            "evidence": "aac9da3e660a3d6310e3d42f84df559315c0a01a5a105308e31d0a09936fdae2",
+            "ns": [
+              19757577,
+              19437930,
+              19278752,
+              22756524
+            ],
+            "peakBytes": 1542253
+          },
+          {
+            "case": [
+              "py",
+              "all-edited",
+              32
+            ],
+            "evidence": "1ba7ba8b7e7abc9db2eaa52c93c9237cb2573464a30fe21d224ffae666a4db33",
+            "ns": [
+              19024126,
+              18871120,
+              21009648,
+              19229059
+            ],
+            "peakBytes": 1293950
+          }
+        ]
+      },
+      "head": {
+        "engine": "891416c0da4a4f4f472b075a941159838776bed5d409a50f730457a8bc908a6b",
+        "observations": [
+          {
+            "case": [
+              "java",
+              "mapped",
+              64
+            ],
+            "evidence": "8e328b98753a9c0cee2aca704e05429ab0fd543dd18150cd8ae3982160e04110",
+            "ns": [
+              33331334,
+              30844295,
+              30141210,
+              34934792
+            ],
+            "peakBytes": 2395071
+          },
+          {
+            "case": [
+              "py",
+              "mapped",
+              64
+            ],
+            "evidence": "d02d162ac48bfde05d4a8b80b5c35d2c07cdacc188632e2678e904e5870f9c80",
+            "ns": [
+              29199840,
+              29597865,
+              33071288,
+              29648098
+            ],
+            "peakBytes": 2015925
+          },
+          {
+            "case": [
+              "java",
+              "paired",
+              128
+            ],
+            "evidence": "fd4edd6df20f2ccd73ce6e06cee478eef0b9961e7a53f6bb7124106609ebb008",
+            "ns": [
+              66900552,
+              63583362,
+              61926714,
+              66042018
+            ],
+            "peakBytes": 4778230
+          },
+          {
+            "case": [
+              "py",
+              "paired",
+              128
+            ],
+            "evidence": "b44fcbe0d0303e7a947f1c31c4d0340f2b29ab65d7c7b4466ed06531ec566820",
+            "ns": [
+              59194837,
+              63687697,
+              64700811,
+              59852977
+            ],
+            "peakBytes": 4020316
+          },
+          {
+            "case": [
+              "java",
+              "units",
+              64
+            ],
+            "evidence": "951b41711d15052899942e4e70b6edd9b50ec75b950a546711e383a0592654d5",
+            "ns": [
+              29191825,
+              29185934,
+              28978807,
+              28930857
+            ],
+            "peakBytes": 2480317
+          },
+          {
+            "case": [
+              "py",
+              "units",
+              64
+            ],
+            "evidence": "16e0bda0617eba0ee3574efd406c91e8a9de7df9a649a336f2fa8d094bd7446a",
+            "ns": [
+              27632901,
+              27828395,
+              27679909,
+              27935676
+            ],
+            "peakBytes": 1991126
+          },
+          {
+            "case": [
+              "java",
+              "local",
+              64
+            ],
+            "evidence": "e6c0ce451f201a6ef5caa905d9519df7483d2db52e1b9a146c10187218bc0331",
+            "ns": [
+              18451415,
+              18923548,
+              21090930,
+              19975756
+            ],
+            "peakBytes": 1678173
+          },
+          {
+            "case": [
+              "py",
+              "local",
+              64
+            ],
+            "evidence": "285322c10d52c446281ce403baf2f78a98f448e76e0bc2b97027374b78fe051e",
+            "ns": [
+              16646381,
+              17048112,
+              17433232,
+              19620521
+            ],
+            "peakBytes": 1415318
+          },
+          {
+            "case": [
+              "java",
+              "all-edited",
+              32
+            ],
+            "evidence": "aac9da3e660a3d6310e3d42f84df559315c0a01a5a105308e31d0a09936fdae2",
+            "ns": [
+              22118231,
+              20320921,
+              20205354,
+              20053601
+            ],
+            "peakBytes": 1542261
+          },
+          {
+            "case": [
+              "py",
+              "all-edited",
+              32
+            ],
+            "evidence": "1ba7ba8b7e7abc9db2eaa52c93c9237cb2573464a30fe21d224ffae666a4db33",
+            "ns": [
+              19168677,
+              19271448,
+              19827809,
+              24513369
+            ],
+            "peakBytes": 1293958
+          }
+        ]
+      }
+    },
+    {
+      "base": {
+        "engine": "1b7f630421b380c75adb90bf5479c019b67be405299dbe5751c729703144f8a9",
+        "observations": [
+          {
+            "case": [
+              "java",
+              "mapped",
+              64
+            ],
+            "evidence": "8e328b98753a9c0cee2aca704e05429ab0fd543dd18150cd8ae3982160e04110",
+            "ns": [
+              33466236,
+              29850987,
+              30075627,
+              32553359
+            ],
+            "peakBytes": 2395071
+          },
+          {
+            "case": [
+              "py",
+              "mapped",
+              64
+            ],
+            "evidence": "d02d162ac48bfde05d4a8b80b5c35d2c07cdacc188632e2678e904e5870f9c80",
+            "ns": [
+              28784614,
+              28472701,
+              31928111,
+              29072521
+            ],
+            "peakBytes": 2015917
+          },
+          {
+            "case": [
+              "java",
+              "paired",
+              128
+            ],
+            "evidence": "fd4edd6df20f2ccd73ce6e06cee478eef0b9961e7a53f6bb7124106609ebb008",
+            "ns": [
+              64659813,
+              59619891,
+              60722883,
+              63778175
+            ],
+            "peakBytes": 4778222
+          },
+          {
+            "case": [
+              "py",
+              "paired",
+              128
+            ],
+            "evidence": "b44fcbe0d0303e7a947f1c31c4d0340f2b29ab65d7c7b4466ed06531ec566820",
+            "ns": [
+              56143371,
+              55045589,
+              55497614,
+              55834674
+            ],
+            "peakBytes": 4020308
+          },
+          {
+            "case": [
+              "java",
+              "units",
+              64
+            ],
+            "evidence": "951b41711d15052899942e4e70b6edd9b50ec75b950a546711e383a0592654d5",
+            "ns": [
+              33352854,
+              40791200,
+              40959054,
+              41392885
+            ],
+            "peakBytes": 2480309
+          },
+          {
+            "case": [
+              "py",
+              "units",
+              64
+            ],
+            "evidence": "16e0bda0617eba0ee3574efd406c91e8a9de7df9a649a336f2fa8d094bd7446a",
+            "ns": [
+              31001418,
+              31558299,
+              28808008,
+              28492487
+            ],
+            "peakBytes": 1991118
+          },
+          {
+            "case": [
+              "java",
+              "local",
+              64
+            ],
+            "evidence": "e6c0ce451f201a6ef5caa905d9519df7483d2db52e1b9a146c10187218bc0331",
+            "ns": [
+              15119576,
+              14840736,
+              18779869,
+              15330431
+            ],
+            "peakBytes": 1678157
+          },
+          {
+            "case": [
+              "py",
+              "local",
+              64
+            ],
+            "evidence": "285322c10d52c446281ce403baf2f78a98f448e76e0bc2b97027374b78fe051e",
+            "ns": [
+              13328358,
+              12610225,
+              12648286,
+              15150895
+            ],
+            "peakBytes": 1415302
+          },
+          {
+            "case": [
+              "java",
+              "all-edited",
+              32
+            ],
+            "evidence": "aac9da3e660a3d6310e3d42f84df559315c0a01a5a105308e31d0a09936fdae2",
+            "ns": [
+              23118841,
+              20231633,
+              19693627,
+              19565037
+            ],
+            "peakBytes": 1542253
+          },
+          {
+            "case": [
+              "py",
+              "all-edited",
+              32
+            ],
+            "evidence": "1ba7ba8b7e7abc9db2eaa52c93c9237cb2573464a30fe21d224ffae666a4db33",
+            "ns": [
+              19278291,
+              19232976,
+              18681546,
+              23048991
+            ],
+            "peakBytes": 1293950
+          }
+        ]
+      },
+      "head": {
+        "engine": "891416c0da4a4f4f472b075a941159838776bed5d409a50f730457a8bc908a6b",
+        "observations": [
+          {
+            "case": [
+              "java",
+              "mapped",
+              64
+            ],
+            "evidence": "8e328b98753a9c0cee2aca704e05429ab0fd543dd18150cd8ae3982160e04110",
+            "ns": [
+              34374444,
+              30559451,
+              30787298,
+              37230203
+            ],
+            "peakBytes": 2395071
+          },
+          {
+            "case": [
+              "py",
+              "mapped",
+              64
+            ],
+            "evidence": "d02d162ac48bfde05d4a8b80b5c35d2c07cdacc188632e2678e904e5870f9c80",
+            "ns": [
+              29349640,
+              28893597,
+              32703490,
+              29382982
+            ],
+            "peakBytes": 2015925
+          },
+          {
+            "case": [
+              "java",
+              "paired",
+              128
+            ],
+            "evidence": "fd4edd6df20f2ccd73ce6e06cee478eef0b9961e7a53f6bb7124106609ebb008",
+            "ns": [
+              65822317,
+              66059009,
+              62849499,
+              63378157
+            ],
+            "peakBytes": 4778230
+          },
+          {
+            "case": [
+              "py",
+              "paired",
+              128
+            ],
+            "evidence": "b44fcbe0d0303e7a947f1c31c4d0340f2b29ab65d7c7b4466ed06531ec566820",
+            "ns": [
+              58209003,
+              56074453,
+              55958646,
+              67050332
+            ],
+            "peakBytes": 4020316
+          },
+          {
+            "case": [
+              "java",
+              "units",
+              64
+            ],
+            "evidence": "951b41711d15052899942e4e70b6edd9b50ec75b950a546711e383a0592654d5",
+            "ns": [
+              31954170,
+              30410963,
+              31693612,
+              33744345
+            ],
+            "peakBytes": 2480317
+          },
+          {
+            "case": [
+              "py",
+              "units",
+              64
+            ],
+            "evidence": "16e0bda0617eba0ee3574efd406c91e8a9de7df9a649a336f2fa8d094bd7446a",
+            "ns": [
+              28724852,
+              28646124,
+              31556625,
+              28919656
+            ],
+            "peakBytes": 1991126
+          },
+          {
+            "case": [
+              "java",
+              "local",
+              64
+            ],
+            "evidence": "e6c0ce451f201a6ef5caa905d9519df7483d2db52e1b9a146c10187218bc0331",
+            "ns": [
+              14999101,
+              14568867,
+              13972421,
+              14047902
+            ],
+            "peakBytes": 1678173
+          },
+          {
+            "case": [
+              "py",
+              "local",
+              64
+            ],
+            "evidence": "285322c10d52c446281ce403baf2f78a98f448e76e0bc2b97027374b78fe051e",
+            "ns": [
+              15527529,
+              13181083,
+              12530166,
+              12582804
+            ],
+            "peakBytes": 1415318
+          },
+          {
+            "case": [
+              "java",
+              "all-edited",
+              32
+            ],
+            "evidence": "aac9da3e660a3d6310e3d42f84df559315c0a01a5a105308e31d0a09936fdae2",
+            "ns": [
+              19863024,
+              22816145,
+              20271929,
+              19599572
+            ],
+            "peakBytes": 1542261
+          },
+          {
+            "case": [
+              "py",
+              "all-edited",
+              32
+            ],
+            "evidence": "1ba7ba8b7e7abc9db2eaa52c93c9237cb2573464a30fe21d224ffae666a4db33",
+            "ns": [
+              18755303,
+              20876539,
+              19339135,
+              18972890
+            ],
+            "peakBytes": 1293958
+          }
+        ]
+      }
+    },
+    {
+      "base": {
+        "engine": "1b7f630421b380c75adb90bf5479c019b67be405299dbe5751c729703144f8a9",
+        "observations": [
+          {
+            "case": [
+              "java",
+              "mapped",
+              64
+            ],
+            "evidence": "8e328b98753a9c0cee2aca704e05429ab0fd543dd18150cd8ae3982160e04110",
+            "ns": [
+              31419991,
+              30738937,
+              29867207,
+              31089202
+            ],
+            "peakBytes": 2395071
+          },
+          {
+            "case": [
+              "py",
+              "mapped",
+              64
+            ],
+            "evidence": "d02d162ac48bfde05d4a8b80b5c35d2c07cdacc188632e2678e904e5870f9c80",
+            "ns": [
+              28810141,
+              28351093,
+              30412497,
+              29764626
+            ],
+            "peakBytes": 2015917
+          },
+          {
+            "case": [
+              "java",
+              "paired",
+              128
+            ],
+            "evidence": "fd4edd6df20f2ccd73ce6e06cee478eef0b9961e7a53f6bb7124106609ebb008",
+            "ns": [
+              63327792,
+              61009959,
+              70609646,
+              84418803
+            ],
+            "peakBytes": 4778222
+          },
+          {
+            "case": [
+              "py",
+              "paired",
+              128
+            ],
+            "evidence": "b44fcbe0d0303e7a947f1c31c4d0340f2b29ab65d7c7b4466ed06531ec566820",
+            "ns": [
+              63459709,
+              64427057,
+              60090030,
+              63593069
+            ],
+            "peakBytes": 4020308
+          },
+          {
+            "case": [
+              "java",
+              "units",
+              64
+            ],
+            "evidence": "951b41711d15052899942e4e70b6edd9b50ec75b950a546711e383a0592654d5",
+            "ns": [
+              34650660,
+              30700325,
+              29614335,
+              34690415
+            ],
+            "peakBytes": 2480309
+          },
+          {
+            "case": [
+              "py",
+              "units",
+              64
+            ],
+            "evidence": "16e0bda0617eba0ee3574efd406c91e8a9de7df9a649a336f2fa8d094bd7446a",
+            "ns": [
+              29322789,
+              29300949,
+              33324882,
+              29336906
+            ],
+            "peakBytes": 1991118
+          },
+          {
+            "case": [
+              "java",
+              "local",
+              64
+            ],
+            "evidence": "e6c0ce451f201a6ef5caa905d9519df7483d2db52e1b9a146c10187218bc0331",
+            "ns": [
+              15104659,
+              15203644,
+              14909524,
+              14775964
+            ],
+            "peakBytes": 1678157
+          },
+          {
+            "case": [
+              "py",
+              "local",
+              64
+            ],
+            "evidence": "285322c10d52c446281ce403baf2f78a98f448e76e0bc2b97027374b78fe051e",
+            "ns": [
+              13643026,
+              13311266,
+              13283543,
+              12640091
+            ],
+            "peakBytes": 1415302
+          },
+          {
+            "case": [
+              "java",
+              "all-edited",
+              32
+            ],
+            "evidence": "aac9da3e660a3d6310e3d42f84df559315c0a01a5a105308e31d0a09936fdae2",
+            "ns": [
+              22524520,
+              20547464,
+              20033834,
+              19904042
+            ],
+            "peakBytes": 1542253
+          },
+          {
+            "case": [
+              "py",
+              "all-edited",
+              32
+            ],
+            "evidence": "1ba7ba8b7e7abc9db2eaa52c93c9237cb2573464a30fe21d224ffae666a4db33",
+            "ns": [
+              19926633,
+              19403275,
+              19139702,
+              18667739
+            ],
+            "peakBytes": 1293950
+          }
+        ]
+      },
+      "head": {
+        "engine": "891416c0da4a4f4f472b075a941159838776bed5d409a50f730457a8bc908a6b",
+        "observations": [
+          {
+            "case": [
+              "java",
+              "mapped",
+              64
+            ],
+            "evidence": "8e328b98753a9c0cee2aca704e05429ab0fd543dd18150cd8ae3982160e04110",
+            "ns": [
+              31925175,
+              36359836,
+              31301089,
+              31303903
+            ],
+            "peakBytes": 2395071
+          },
+          {
+            "case": [
+              "py",
+              "mapped",
+              64
+            ],
+            "evidence": "d02d162ac48bfde05d4a8b80b5c35d2c07cdacc188632e2678e904e5870f9c80",
+            "ns": [
+              30240104,
+              29749918,
+              30541288,
+              28330414
+            ],
+            "peakBytes": 2015925
+          },
+          {
+            "case": [
+              "java",
+              "paired",
+              128
+            ],
+            "evidence": "fd4edd6df20f2ccd73ce6e06cee478eef0b9961e7a53f6bb7124106609ebb008",
+            "ns": [
+              58654997,
+              58539752,
+              59981778,
+              57920894
+            ],
+            "peakBytes": 4778230
+          },
+          {
+            "case": [
+              "py",
+              "paired",
+              128
+            ],
+            "evidence": "b44fcbe0d0303e7a947f1c31c4d0340f2b29ab65d7c7b4466ed06531ec566820",
+            "ns": [
+              79891920,
+              83230712,
+              70722848,
+              61768838
+            ],
+            "peakBytes": 4020316
+          },
+          {
+            "case": [
+              "java",
+              "units",
+              64
+            ],
+            "evidence": "951b41711d15052899942e4e70b6edd9b50ec75b950a546711e383a0592654d5",
+            "ns": [
+              30113107,
+              29325074,
+              31031134,
+              30005406
+            ],
+            "peakBytes": 2480317
+          },
+          {
+            "case": [
+              "py",
+              "units",
+              64
+            ],
+            "evidence": "16e0bda0617eba0ee3574efd406c91e8a9de7df9a649a336f2fa8d094bd7446a",
+            "ns": [
+              28496284,
+              32731041,
+              28843504,
+              28578779
+            ],
+            "peakBytes": 1991126
+          },
+          {
+            "case": [
+              "java",
+              "local",
+              64
+            ],
+            "evidence": "e6c0ce451f201a6ef5caa905d9519df7483d2db52e1b9a146c10187218bc0331",
+            "ns": [
+              14953987,
+              14756097,
+              18708506,
+              15158519
+            ],
+            "peakBytes": 1678173
+          },
+          {
+            "case": [
+              "py",
+              "local",
+              64
+            ],
+            "evidence": "285322c10d52c446281ce403baf2f78a98f448e76e0bc2b97027374b78fe051e",
+            "ns": [
+              12691066,
+              12945081,
+              12929752,
+              17239219
+            ],
+            "peakBytes": 1415318
+          },
+          {
+            "case": [
+              "java",
+              "all-edited",
+              32
+            ],
+            "evidence": "aac9da3e660a3d6310e3d42f84df559315c0a01a5a105308e31d0a09936fdae2",
+            "ns": [
+              20301304,
+              20228237,
+              19665976,
+              22888781
+            ],
+            "peakBytes": 1542261
+          },
+          {
+            "case": [
+              "py",
+              "all-edited",
+              32
+            ],
+            "evidence": "1ba7ba8b7e7abc9db2eaa52c93c9237cb2573464a30fe21d224ffae666a4db33",
+            "ns": [
+              19303679,
+              18837497,
+              18517709,
+              19749362
+            ],
+            "peakBytes": 1293958
+          }
+        ]
+      }
+    }
+  ],
+  "stats": [
+    {
+      "base": {
+        "medianMs": 30.845,
+        "medianPeakBytes": 2395071.0,
+        "n": 24,
+        "p95Ms": 37.227
+      },
+      "case": [
+        "java",
+        "mapped",
+        64
+      ],
+      "evidence": "8e328b98753a9c0cee2aca704e05429ab0fd543dd18150cd8ae3982160e04110",
+      "head": {
+        "medianMs": 30.673,
+        "medianPeakBytes": 2395071.0,
+        "n": 24,
+        "p95Ms": 36.36
+      }
+    },
+    {
+      "base": {
+        "medianMs": 29.284,
+        "medianPeakBytes": 2015917.0,
+        "n": 24,
+        "p95Ms": 35.446
+      },
+      "case": [
+        "py",
+        "mapped",
+        64
+      ],
+      "evidence": "d02d162ac48bfde05d4a8b80b5c35d2c07cdacc188632e2678e904e5870f9c80",
+      "head": {
+        "medianMs": 29.49,
+        "medianPeakBytes": 2015925.0,
+        "n": 24,
+        "p95Ms": 35.451
+      }
+    },
+    {
+      "base": {
+        "medianMs": 63.553,
+        "medianPeakBytes": 4778222.0,
+        "n": 24,
+        "p95Ms": 73.832
+      },
+      "case": [
+        "java",
+        "paired",
+        128
+      ],
+      "evidence": "fd4edd6df20f2ccd73ce6e06cee478eef0b9961e7a53f6bb7124106609ebb008",
+      "head": {
+        "medianMs": 63.431,
+        "medianPeakBytes": 4778230.0,
+        "n": 24,
+        "p95Ms": 75.556
+      }
+    },
+    {
+      "base": {
+        "medianMs": 61.282,
+        "medianPeakBytes": 4020308.0,
+        "n": 24,
+        "p95Ms": 65.332
+      },
+      "case": [
+        "py",
+        "paired",
+        128
+      ],
+      "evidence": "b44fcbe0d0303e7a947f1c31c4d0340f2b29ab65d7c7b4466ed06531ec566820",
+      "head": {
+        "medianMs": 61.915,
+        "medianPeakBytes": 4020316.0,
+        "n": 24,
+        "p95Ms": 79.892
+      }
+    },
+    {
+      "base": {
+        "medianMs": 30.422,
+        "medianPeakBytes": 2480309.0,
+        "n": 24,
+        "p95Ms": 40.959
+      },
+      "case": [
+        "java",
+        "units",
+        64
+      ],
+      "evidence": "951b41711d15052899942e4e70b6edd9b50ec75b950a546711e383a0592654d5",
+      "head": {
+        "medianMs": 29.956,
+        "medianPeakBytes": 2480317.0,
+        "n": 24,
+        "p95Ms": 33.744
+      }
+    },
+    {
+      "base": {
+        "medianMs": 29.33,
+        "medianPeakBytes": 1991118.0,
+        "n": 24,
+        "p95Ms": 39.319
+      },
+      "case": [
+        "py",
+        "units",
+        64
+      ],
+      "evidence": "16e0bda0617eba0ee3574efd406c91e8a9de7df9a649a336f2fa8d094bd7446a",
+      "head": {
+        "medianMs": 28.538,
+        "medianPeakBytes": 1991126.0,
+        "n": 24,
+        "p95Ms": 32.731
+      }
+    },
+    {
+      "base": {
+        "medianMs": 14.85,
+        "medianPeakBytes": 1678157.0,
+        "n": 24,
+        "p95Ms": 17.414
+      },
+      "case": [
+        "java",
+        "local",
+        64
+      ],
+      "evidence": "e6c0ce451f201a6ef5caa905d9519df7483d2db52e1b9a146c10187218bc0331",
+      "head": {
+        "medianMs": 14.932,
+        "medianPeakBytes": 1678173.0,
+        "n": 24,
+        "p95Ms": 19.976
+      }
+    },
+    {
+      "base": {
+        "medianMs": 12.644,
+        "medianPeakBytes": 1415302.0,
+        "n": 24,
+        "p95Ms": 15.151
+      },
+      "case": [
+        "py",
+        "local",
+        64
+      ],
+      "evidence": "285322c10d52c446281ce403baf2f78a98f448e76e0bc2b97027374b78fe051e",
+      "head": {
+        "medianMs": 12.74,
+        "medianPeakBytes": 1415318.0,
+        "n": 24,
+        "p95Ms": 17.433
+      }
+    },
+    {
+      "base": {
+        "medianMs": 19.629,
+        "medianPeakBytes": 1542253.0,
+        "n": 24,
+        "p95Ms": 22.757
+      },
+      "case": [
+        "java",
+        "all-edited",
+        32
+      ],
+      "evidence": "aac9da3e660a3d6310e3d42f84df559315c0a01a5a105308e31d0a09936fdae2",
+      "head": {
+        "medianMs": 20.217,
+        "medianPeakBytes": 1542261.0,
+        "n": 24,
+        "p95Ms": 27.184
+      }
+    },
+    {
+      "base": {
+        "medianMs": 19.008,
+        "medianPeakBytes": 1293950.0,
+        "n": 24,
+        "p95Ms": 22.232
+      },
+      "case": [
+        "py",
+        "all-edited",
+        32
+      ],
+      "evidence": "1ba7ba8b7e7abc9db2eaa52c93c9237cb2573464a30fe21d224ffae666a4db33",
+      "head": {
+        "medianMs": 19.071,
+        "medianPeakBytes": 1293958.0,
+        "n": 24,
+        "p95Ms": 25.291
+      }
+    }
+  ]
+}

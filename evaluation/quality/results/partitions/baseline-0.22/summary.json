@@ -1,0 +1,130 @@
+{
+  "engineSha256": "1b7f630421b380c75adb90bf5479c019b67be405299dbe5751c729703144f8a9",
+  "evidence": {
+    "development-score.json": "c17b35729ba99c100f82ad6ff5807a9a3dd231d269941b3edb2e82a99e36041e",
+    "development.json": "234c0209cd367cd609f9a9cd3f1f79449a0e32b12df8a77c938986322a14238f",
+    "holdout-score.json": "dadced27709544520ead46e4acd141b38dec4924d35f5ae37edc63497a3a0165",
+    "holdout.json": "80c32fe0de5cd45c84e593ce7631f2f46420340eed8597de785fe440b24662c5",
+    "order.json": "0f27deda4d23158fbf1df48001824cd45ed0e88a48337b3d979953b037ebe089"
+  },
+  "lock": "c507638c7873439a96fa6a32c78915500b6f15fdb54f18bca2e6b0b860d668e4",
+  "panels": {
+    "development": {
+      "denominators": {
+        "controls": 12,
+        "families": 42,
+        "numerical": 156,
+        "requests": 168,
+        "selections": {
+          "expression": 84,
+          "method": 84
+        },
+        "strata": {
+          "argument-write": 12,
+          "coupled": 12,
+          "derived": 12,
+          "early": 12,
+          "mixed": 12,
+          "nested": 12,
+          "ordered": 12,
+          "overload": 12,
+          "pressure": 12,
+          "repeat": 12,
+          "rewrite": 12,
+          "scope": 12,
+          "unary": 12,
+          "unknown": 12
+        }
+      },
+      "totals": {
+        "constraints": {
+          "deferred": 8,
+          "exact": 23,
+          "overclaim": 4,
+          "unknown": 80,
+          "wide": 53
+        },
+        "joint": {
+          "deferred": 8,
+          "exact": 12,
+          "overclaim": 4,
+          "unknown": 84,
+          "wide": 60
+        },
+        "state": {
+          "deferred": 12,
+          "exact": 12,
+          "unknown": 84,
+          "wide": 60
+        }
+      },
+      "unstable": 0
+    },
+    "holdout": {
+      "denominators": {
+        "controls": 12,
+        "families": 42,
+        "numerical": 156,
+        "requests": 168,
+        "selections": {
+          "expression": 84,
+          "method": 84
+        },
+        "strata": {
+          "argument-write": 12,
+          "coupled": 12,
+          "derived": 12,
+          "early": 12,
+          "mixed": 12,
+          "nested": 12,
+          "ordered": 12,
+          "overload": 12,
+          "pressure": 12,
+          "repeat": 12,
+          "rewrite": 12,
+          "scope": 12,
+          "unary": 12,
+          "unknown": 12
+        }
+      },
+      "totals": {
+        "constraints": {
+          "deferred": 8,
+          "exact": 35,
+          "overclaim": 4,
+          "unknown": 72,
+          "wide": 49
+        },
+        "joint": {
+          "deferred": 8,
+          "exact": 24,
+          "overclaim": 4,
+          "unknown": 76,
+          "wide": 56
+        },
+        "state": {
+          "deferred": 12,
+          "exact": 24,
+          "unknown": 76,
+          "wide": 56
+        }
+      },
+      "unstable": 0
+    },
+    "order": {
+      "errors": [],
+      "groups": {
+        "byte/unknown": 60,
+        "char/unknown": 60,
+        "int/unknown": 60,
+        "long/unknown": 60,
+        "short/unknown": 60
+      },
+      "totals": {
+        "unknown": 300
+      }
+    }
+  },
+  "reference": true,
+  "schema": 1
+}
