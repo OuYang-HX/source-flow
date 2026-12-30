@@ -1,0 +1,172 @@
+{
+  "anyExercise": 206,
+  "cells": {
+    "fact": 738,
+    "juliet": 7,
+    "open": 8853,
+    "outside": 263,
+    "pair": 666
+  },
+  "codes": {
+    "fact": 120,
+    "open": 751,
+    "scored": 7,
+    "syntax": 79
+  },
+  "csvSha256": "cb588475584d529e9b02c0435c46c96cf81012abad0fdd01faae0fcf49bf29e6",
+  "current": 957,
+  "evidenceNames": {
+    "concurrency": "时序、共享状态与并发",
+    "config": "配置、依赖、构建或部署",
+    "control": "路径、分支、异常与控制流",
+    "decompose": "先细分抽象概念或复合条件",
+    "design": "架构或开发过程",
+    "flow": "跨语句来源与传播",
+    "hardware": "硬件实现与电路",
+    "lifetime": "所有权或资源生存期",
+    "policy": "业务规则、信任边界或权限契约",
+    "retired": "保留历史编号，不计入现行覆盖",
+    "runtime": "运行环境、平台行为或实测数据",
+    "syntax": "局部声明、语句或可计数的结构",
+    "types": "类型、符号或别名",
+    "unknown": "尚缺判断依据",
+    "value": "数值、长度或区间"
+  },
+  "explicitlyNamed": {
+    "fact": 50,
+    "juliet": 4,
+    "open": 270,
+    "pair": 67
+  },
+  "perGrammar": {
+    "arkts": {
+      "fact": 62,
+      "open": 810,
+      "outside": 18,
+      "pair": 67
+    },
+    "c": {
+      "fact": 67,
+      "open": 805,
+      "outside": 27,
+      "pair": 58
+    },
+    "cpp": {
+      "fact": 66,
+      "open": 806,
+      "outside": 15,
+      "pair": 70
+    },
+    "go": {
+      "fact": 65,
+      "open": 807,
+      "outside": 29,
+      "pair": 56
+    },
+    "java": {
+      "fact": 105,
+      "juliet": 7,
+      "open": 766,
+      "outside": 6,
+      "pair": 73
+    },
+    "javascript": {
+      "fact": 70,
+      "open": 802,
+      "outside": 17,
+      "pair": 68
+    },
+    "python": {
+      "fact": 86,
+      "open": 786,
+      "outside": 19,
+      "pair": 66
+    },
+    "rust": {
+      "fact": 66,
+      "open": 806,
+      "outside": 37,
+      "pair": 48
+    },
+    "sql": {
+      "fact": 14,
+      "open": 858,
+      "outside": 61,
+      "pair": 24
+    },
+    "tsx": {
+      "fact": 67,
+      "open": 805,
+      "outside": 17,
+      "pair": 68
+    },
+    "typescript": {
+      "fact": 70,
+      "open": 802,
+      "outside": 17,
+      "pair": 68
+    }
+  },
+  "priorEvidence": {
+    "concurrency": {
+      "fact": 11,
+      "open": 20
+    },
+    "config": {
+      "fact": 4,
+      "open": 79
+    },
+    "control": {
+      "fact": 16,
+      "open": 21,
+      "scored": 1,
+      "syntax": 9
+    },
+    "decompose": {
+      "fact": 2,
+      "open": 48
+    },
+    "design": {
+      "fact": 14,
+      "open": 30,
+      "syntax": 8
+    },
+    "flow": {
+      "fact": 7,
+      "open": 168,
+      "syntax": 3
+    },
+    "hardware": {
+      "open": 86
+    },
+    "lifetime": {
+      "fact": 14,
+      "open": 19
+    },
+    "policy": {
+      "fact": 15,
+      "open": 160,
+      "syntax": 4
+    },
+    "runtime": {
+      "fact": 8,
+      "open": 75
+    },
+    "syntax": {
+      "syntax": 28
+    },
+    "types": {
+      "fact": 15,
+      "open": 17,
+      "scored": 1,
+      "syntax": 23
+    },
+    "value": {
+      "fact": 14,
+      "open": 28,
+      "scored": 5,
+      "syntax": 4
+    }
+  },
+  "version": "5.1"
+}

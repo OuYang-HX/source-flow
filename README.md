@@ -448,7 +448,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-[当前证据表](evaluation/quality/results/atlas/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。205 个编号至少有一项练习，其中 7 个有公开教学组专项评分，119 个有条件事实，79 个仅有语法例对。其余 752 个保留证据缺口。用 `python -m evaluation.quality.catalog` 查看统计，或 `python -m evaluation.quality.catalog 1051 python` 核对一项的前提与规则。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
+[当前证据表](evaluation/quality/results/paired/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。206 个编号至少有一项练习，其中 7 个有公开教学组专项评分，120 个有条件事实，79 个仅有语法例对。其余 751 个保留证据缺口。用 `python -m evaluation.quality.catalog` 查看统计，或 `python -m evaluation.quality.catalog 1104 python` 核对一项的前提与规则。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
 
 [固定 6 类 Java 场景的同口径对照](evaluation/quality/numeric.md)中，ast-grep 初筛后送审 47,669 项，接入默认数据流后送审 42,385 项，可选位宽与作用域分析进一步减到 39,891 项。后一组依靠场景回退保留 13,592 个原正例。取消回退、只看精确命中会漏掉 25 个，仍有 26,299 个反例进入队列。这是教学样例中的实验配置。不同编号的评分分母和单位各自独立。
 
@@ -577,6 +577,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.69 Java 条件真值](evaluation/quality/umber.md)在 SARD 111 已用回归组的 94 个方法中，把待审从 76 个降至 34 个，保留全部 34 个正例。16 处路径未决仍保留。显式开启后，单独查询公开组条件的复查耗时约为原来的 2.00 至 2.36 倍。
 
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
+
+[0.71 合并测量](evaluation/quality/paired.md)中，180 个普通文本问题有 90 个可变、90 个固定。按“可变或未决就复核”的约定，组合求值将这一组的待审数从 180 降至 90。另有 120 对普通 PR，单看分组会漏掉 36 对变化，按输入逐行比较后都识别出来。这项比较只提供事实，实际队列不变。多组件可达性组的 72 个普通问题有 4 个与预存行号不符。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

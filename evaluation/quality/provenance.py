@@ -12,6 +12,7 @@ STUDIES = (
     ("pastel", "pastel.md", "syntax-check"),
     ("ochre", "ochre.md", "syntax-check"),
     ("atlas", "atlas.md", "syntax-check"),
+    ("paired", "paired.md", "syntax-check"),
 )
 
 

@@ -1,0 +1,59 @@
+{
+  "engineSha256": "14476bbd8d7d1b8dc7583935bcc52b99b78a6fe08165a0289b5773824a19fd41",
+  "evidence": {
+    "checks.json": "a162868d1df5a221439c0744400f85cf60a2ca9ed2ef7892c2da069583af7a1c",
+    "controls.json": "e548eac9085e543078d027308c4eb666b985b1b49b8776ff9ebe345afca87dee",
+    "folio.json.gz": "d23401e271846212896ab1d67eb4b9b55ce41230a295ba274bab5382faf94155",
+    "ports.json.gz": "4dc92ae78519c7f790d48e4b4b02b4c2138f85c4318f63c41377f282e66492ce",
+    "projection.json": "d1b69047de34400a7b2a8d37631373610b8bec37858c93228963d730a288fcb0",
+    "rules/routine-java.yml": "9e400ad6d73341cc92fab19b7f08a1753c7eb31d884e6feb0f451e7cda720001",
+    "rules/routine-py.yml": "5f4f15f1606192ad01c15a07c71872e0f5ee036d452b7d57e6e0c144425d4ec9",
+    "sheets.json.gz": "7b652de2c70f7f5c15cb1259bdefc842662774832951817292ba014b58e0d0b6",
+    "swatches.json.gz": "39330ca700e9ffe905e9885a9f95b548a082bdfd13b613db22a4667d33b5af25"
+  },
+  "panels": {
+    "controls": "e548eac9085e543078d027308c4eb666b985b1b49b8776ff9ebe345afca87dee",
+    "projection": "d1b69047de34400a7b2a8d37631373610b8bec37858c93228963d730a288fcb0",
+    "studies": {
+      "folio": {
+        "raw": "8b921de62b285f7d95820238fb0d5f860e02f50db1d38aaa698ce727af060503",
+        "scores": "2acb4b063ccf455c43e3555688d9cc88ff4e999dc1c17b9496d1e23e0a0dff5f"
+      },
+      "ports": {
+        "raw": "e50a0532d5bad7c406573e0ed44eb8ee28100c12a64d4e932714a4bb9f919abf",
+        "scores": "1889e2eddd1e14ab2a0d50305b8a25e4f1e26c76e4de1c96ca5b4edac63dd7a5"
+      },
+      "sheets": {
+        "raw": "abadb3bcb1c39fa2529939eade13e88129b82dfa0e187c5f44dd61e5aeee4d54",
+        "scores": "505d967eb622887d089d8a357a58126307d6e81198fae357fbcd8bb0a93d6d54"
+      },
+      "swatches": {
+        "raw": "85b18435c8f60460bbfc747e77848d3c3cd1a3944982e48e6347876385f28d6d",
+        "scores": "cb3953f86cf4cde6c139317cd62b12d16658748909e165b4874468922ef653e6"
+      }
+    },
+    "supplemental": [
+      {
+        "contract": "nested-innermost-entry-budget",
+        "cwe": 834,
+        "language": "java",
+        "negative": 96,
+        "negativeRetained": 0,
+        "positive": 18,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "nested-innermost-entry-budget",
+        "cwe": 834,
+        "language": "python",
+        "negative": 96,
+        "negativeRetained": 0,
+        "positive": 18,
+        "positiveMissed": 0,
+        "unknown": 0
+      }
+    ]
+  },
+  "schema": 1
+}
