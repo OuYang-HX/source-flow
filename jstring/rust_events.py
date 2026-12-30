@@ -64,10 +64,19 @@ def _loop(node):
     return body
 
 
-def _let(node):
+def _value(node, ticket_returns):
+    if ticket_returns and node.type == "call_expression":
+        _call(node)
+    else:
+        _require(node.type in _VALUES)
+
+
+def _let(node, ticket_returns):
     _plain_name(_field(node, "pattern"))
-    _require(_field(node, "value").type in _VALUES and not node.child_by_field_name("alternative"))
-    _require(all(c.type in _VALUES | {"mutable_specifier", "primitive_type"} for c in children(node)))
+    value = _field(node, "value")
+    _value(value, ticket_returns)
+    _require(not node.child_by_field_name("alternative"))
+    _require(all(c == value or c.type in _VALUES | {"mutable_specifier", "primitive_type"} for c in children(node)))
 
 
 def _call(node):
@@ -87,7 +96,7 @@ def _return_literal(expr, result):
     return int(item.text) < (1 << (int(result[1:]) - int(result.startswith(b"i"))))
 
 
-def _statements(body, result=None):
+def _statements(body, result=None, *, ticket_returns=False):
     # Store the nesting level and whether an unlabeled loop surrounds the
     # statement. Only the guarded model may allow a primitive return literal.
     pending = [(body, 0, False)]
@@ -110,7 +119,7 @@ def _statements(body, result=None):
             if statement.type == "empty_statement":
                 continue
             if statement.type == "let_declaration":
-                _let(statement)
+                _let(statement, ticket_returns)
                 continue
             wrapped = statement.type == "expression_statement"
             expr = _single(statement) if wrapped else statement
@@ -124,7 +133,8 @@ def _statements(body, result=None):
                 _require(not children(expr) and (expr.type == "return_expression" or loop),
                          "expected a bare Rust transfer")
             elif expr.type == "assignment_expression":
-                _require(wrapped and _field(expr, "right").type in _VALUES)
+                _require(wrapped)
+                _value(_field(expr, "right"), ticket_returns)
                 _plain_name(_field(expr, "left"))
             elif expr.type == "if_expression":
                 pending.append((expr, depth + 1, loop))
@@ -134,7 +144,7 @@ def _statements(body, result=None):
                 raise _Unknown("unsupported Rust statement or tail expression")
 
 
-def validate(function: Node, *, literal_returns=False):
+def validate(function: Node, *, literal_returns=False, ticket_returns=False):
     """Check the whole selected unit before either event contract uses its graph."""
     root = function.parent
     _require(function.type == "function_item" and root and root.type == "source_file"
@@ -163,7 +173,7 @@ def validate(function: Node, *, literal_returns=False):
                  and all(c.type in {"mutable_specifier", "identifier", "primitive_type"} for c in children(param)),
                  "expected a plain Rust scalar parameter")
         _plain_name(_field(param, "pattern"))
-    _statements(_field(function, "body"), value_type)
+    _statements(_field(function, "body"), value_type, ticket_returns=ticket_returns)
 
 
 def anchor(node: Node, owner: Node):

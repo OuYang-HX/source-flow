@@ -480,6 +480,11 @@ def _bind(ev, file, node, fact, obj):
         if fact == "guarded_events":
             from .guarded_events import describe
         extra = ("tickets",) if fact == "alias_events" else ()
+        returns = None
+        if fact == "alias_events" and "returns" in obj:
+            returns = obj["returns"]
+            _require(type(returns) is str and returns == "parameters", "expected parameter returns")
+            extra += ("returns",)
         boolean_inputs = fact in {"guarded_events", "alias_events"} and "booleanInputs" in obj
         if boolean_inputs:
             from functools import partial
@@ -501,7 +506,7 @@ def _bind(ev, file, node, fact, obj):
             from .alias_events import AliasContract, describe
             tickets = tuple(_anchor(ev, file, entry) for entry in _array(obj["tickets"], 4))
             return describe, AliasContract(file, node, tickets, tuple(anchors), tuple(rows),
-                                           _int(obj["initial"], 0, 7), allowed, phase, boolean_inputs)
+                                           _int(obj["initial"], 0, 7), allowed, phase, boolean_inputs, returns)
         return describe, ProtocolContract(file, node, tuple(anchors), tuple(rows),
                                           _int(obj["initial"], 0, 7), allowed, phase)
     if fact == "text_comparison":

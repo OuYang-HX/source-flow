@@ -36,6 +36,7 @@ class AliasContract:
     allowed: tuple[int, ...]
     phase: str
     boolean_inputs: bool = False
+    returns: str | None = None
 
 
 _BINDING = "expected a direct scalar declaration or local copy"
@@ -46,8 +47,10 @@ _INTEGERS = {"decimal_integer_literal", "int_literal", "integer_literal", "integ
 
 def _contract(flow, file, node, unit, spec):
     _check(type(spec) is AliasContract, "explicit ticket event contract required")
+    _check(spec.returns is None or type(spec.returns) is str and spec.returns == "parameters",
+           "expected parameter returns")
     p = ProtocolContract(spec.file, spec.node, spec.events, spec.transitions, spec.initial, spec.allowed, spec.phase)
-    _validate(flow, file, node, unit, p)
+    _validate(flow, file, node, unit, p, ticket_returns=spec.returns == "parameters")
     tickets = spec.tickets
     _check(type(tickets) is tuple and 1 <= len(tickets) <= 4, "expected one to four ticket origins")
     for n in tickets:
@@ -150,6 +153,7 @@ class _Transfer:
     write: int | None = None
     event: int | None = None
     transition: tuple[int, ...] = ()
+    arguments: tuple[int, ...] = ()
 
     def __getitem__(self, state):
         self.work[0] -= 1
@@ -157,6 +161,8 @@ class _Transfer:
         if self.source is None and self.constant is None:
             return state
         env, vector, recent = state
+        if self.arguments:
+            _check(all(env[i] is not None for i in self.arguments), _UNBOUND)
         ticket = env[self.source] if self.source is not None else self.constant
         _check(ticket is not None, _UNBOUND)
         if self.write is not None:
@@ -190,6 +196,10 @@ def _compile(flow, file, unit, graph, sites, contract):
     tickets = [_at(file, n) for n in contract.tickets]
     markers = {site["block"]: i for i, site in enumerate(sites)}
     edges, table, work = [], {}, [8192]
+    projections = None
+    if contract.returns:
+        from .ticket_returns import Projections
+        projections = Projections(flow, file, unit, names)
     for index, block in enumerate(ir.blocks):
         kind, owner = block["kind"], ir.nodes[index]
         out, code = ir.succ[index], ir.code[index]
@@ -225,6 +235,13 @@ def _compile(flow, file, unit, graph, sites, contract):
             tickets[ticket].update(block=index)
             site.update(ticket=ticket)
         else:
+            if projections and rhs.type in {"call", "call_expression", "method_invocation"}:
+                args, selected, link = projections.resolve(rhs)
+                step.arguments = tuple(_local(arg, unit, slots) for arg in args)
+                _check(ins.slot != ins.action.target or step.write not in step.arguments,
+                       "self-initializing ticket")
+                rhs = args[selected]
+                site.update(returnLink=link)
             step.source = _local(rhs, unit, slots)
             _check(ins.slot != ins.action.target or step.source != step.write, "self-initializing ticket")
             site.update(sourceSlot=step.source, read=_at(file, rhs))
@@ -287,6 +304,8 @@ def describe(flow, file, node, unit, *, contract: AliasContract | None = None):
                    "distinct declared ticket origins, reused across visits",
                    "declared standalone markers terminate normally without side effects",
                    "finite visits only"]
+    if contract.returns and any("returnLink" in w for local in slots for w in local["writes"]):
+        assumptions.append("direct same-file parameter returns with stable scalar bindings")
     if unit.lang in _TS | {"python"}:
         assumptions.append("actual arguments satisfy the Boolean annotations")
     if contract.boolean_inputs:
