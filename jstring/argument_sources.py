@@ -10,7 +10,7 @@ from collections import OrderedDict
 
 from tree_sitter import Node
 
-from .callers import Callers
+from .callers import CallerIndexUnavailable, Callers
 from .direct_calls import Unresolved, parameters
 from .scalar import _NUMBER, _parts, scalar
 from .structure import FUNCTIONS, enclosing, position
@@ -25,6 +25,7 @@ _LIMITATIONS = ("explicit snapshot and resolved plain positional calls only",
                 "no heap, control dependence or call return expansion")
 _OPERAND = "expression operands only"
 _STEPS = 48
+_STEP_SITES = {"parameter-argument": 3, "copy": 3, "return-argument": 5}
 
 
 class _Limit(Exception):
@@ -97,7 +98,11 @@ class ArgumentSources:
 
 
 class _Query:
-    def __init__(self, limits):
+    def __init__(self, limits, *, returns=False):
+        self.returns = returns
+        if returns:
+            self.return_scopes = {}
+            self.selectors = {}
         self.limits = limits
         self.callers = limits.callers
         self.work = limits.work
@@ -123,7 +128,7 @@ class _Query:
         # Repeated prefixes appear repeatedly in the public report. Count
         # rendered locations, not just distinct syntax nodes in the graph.
         count = 1 + ("target" in details)
-        count += sum(3 if step["kind"] in {"parameter-argument", "copy"} else 1 for step in trail)
+        count += sum(_STEP_SITES.get(step["kind"], 1) for step in trail)
         if self.sites + count > self.limits.sites:
             raise _Limit("argument source evidence limit exceeded")
         self.spend(1 + len(trail))
@@ -154,8 +159,13 @@ class _Query:
             self.reasons.add("argument source nesting limit exceeded")
             truncated = True
         except ValueError:
+            if self.returns:
+                raise
             self.reasons.add("unsupported argument source context")
         unresolved = self.index.unresolved.total() if self.index is not None else None
+        if self.returns and self.index is not None and self.index.limited:
+            self.reasons.add("argument source binding limit exceeded")
+            truncated = True
         if unresolved:
             # Candidate names alone miss renamed imports and dynamic calls.
             # Never invent an incoming edge for any of those sites.
@@ -210,6 +220,8 @@ class _Query:
             try:
                 self.index = self.callers.index(unit.lang)
             except ValueError as exc:
+                if self.returns and not isinstance(exc, CallerIndexUnavailable):
+                    raise
                 if "limit" in str(exc):
                     raise _Limit("caller index limit exceeded") from None
                 return self.end(trail, file, param, "unknown", "unavailable caller index")
@@ -231,6 +243,8 @@ class _Query:
             step = dict(kind="parameter-argument", call=_at(edge.file, edge.site), index=index,
                         formal=_at(file, param), argument=_at(edge.file, actual))
             route = (*trail, step)
+            if self.returns and len(route) > _STEPS:
+                raise _Limit("argument source step limit exceeded")
             lang = self.callers.ev.language_of(edge.file)
             if lang not in _LANGUAGES or edge.owner.type not in FUNCTIONS:
                 self.end(route, edge.file, actual, "unknown", "unsupported caller scope")
@@ -331,14 +345,28 @@ class _Query:
             return self.end(trail, file, node, "literal", literalKind=literal)
         if node.type in _CALL:
             # Direct binding and a summary of the returned value are
-            # separate questions. Neither case licenses following an input.
+            # separate questions. A binding alone cannot select an input.
             try:
                 target = self.callers.resolver.resolve(file, node)
-            except Unresolved:
+            except Unresolved as exc:
+                if self.returns and "limit" in str(exc):
+                    raise _Limit("argument source binding limit exceeded") from None
                 return self.end(trail, file, node, "opaque-call", "unresolved call result",
                                 resolution="unresolved")
             if len(target.file) > 1024:
                 return self.end(trail, file, node, "opaque-call", "unavailable call target")
+            if self.returns:
+                from .argument_returns import project
+                try:
+                    actual, step = project(self, file, unit, node, target)
+                except Unresolved as exc:
+                    if "limit" in str(exc):
+                        raise _Limit("argument source binding limit exceeded") from None
+                    return self.end(trail, file, node, "opaque-call", str(exc),
+                                    resolution="bound", target=_at(target.file, target.unit))
+                if depth >= self.limits.depth:
+                    raise _Limit("argument source depth limit exceeded")
+                return self.expr(file, unit, actual, (*trail, step), active, depth + 1)
             return self.end(trail, file, node, "opaque-call", "call result not expanded",
                             resolution="bound", target=_at(target.file, target.unit))
         if node.type in {"conditional_expression", "ternary_expression"}:
