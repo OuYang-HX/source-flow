@@ -1,4 +1,4 @@
-# source-flow 0.62.0
+# source-flow 0.63.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -119,7 +119,7 @@
 | [`quotients`](evaluation/quality/quotients.md) | 整数除法、余数和取整如何影响结果？ | Java、Go、Rust、Python 的有界整数子集，除零和商溢出单列 |
 | [`loops`](evaluation/quality/loop_progress.md) | 假设到达入口，计数循环能退出吗？ | Java 和 Python 的单计数器与固定条件，Java 需排除环绕影响 |
 | [`iterations`](evaluation/quality/iterations.md) | 到达循环后进入多少次循环体？ | Java、Python 的有限单计数器及部分 Python `range`。可额外提供上限 |
-| [`sql_logic`](evaluation/quality/sql_logic.md) | 闭合常量查询返回 NULL 还是零行？ | SQLite 风格的整数、三值逻辑和有限单行过滤 |
+| [`sql_logic`](evaluation/quality/sql_logic.md) | 闭合常量查询返回 NULL 还是零行？ | SQLite 风格的整数、三值逻辑和有限单行过滤。显式声明方言与标准函数可查询[闭合标量](evaluation/quality/tint.md) |
 
 支持 Java、JavaScript、TypeScript、TSX、ArkTS、Python、Go、C、C++、Rust 和 SQLite 风格的 SQL。各语言的支持深度不同，SQL 主要支持查询结构、表达式及闭合单行投影。分析不完整时给出 `complete: false` 和原因。工具不判定输入是否外部可控，也不作安全结论。
 
@@ -555,6 +555,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.61 JavaScript 位表达式](evaluation/quality/number.md)增加独立表达式选项。Test262 七个目录的 7,003 个已知整数位置中，61 个正确，6,942 个未决。其中 6,175 个受整文件预算限制。
 
 [0.62 混合查询与类型比较](evaluation/quality/wire.md)支持逐行选择事实、锚点和契约。超长请求或文本不匹配只影响当行。PR 检视在比较列表和对象时也会区分嵌套的布尔值与整数。
+
+[0.63 SQLite 标量](evaluation/quality/tint.md)在 182 道课堂题上由 79 道正确增至 173 道，官方子集由 11/16 增至 12/16。两套解析器有 8 处投影位置不一致，全部计入漏定位。扩展查询单独开启。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
