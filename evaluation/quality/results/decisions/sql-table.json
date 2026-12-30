@@ -1,0 +1,3542 @@
+[
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "NULL",
+      "NULL"
+    ],
+    "name": "x/paint/y/NULL/BLOB",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,NULL,5);",
+    "start": 39,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "NULL",
+      "NULL"
+    ],
+    "name": "x/paint/y/NULL/TEXT",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,NULL,5);",
+    "start": 39,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "NULL",
+      "NULL"
+    ],
+    "name": "x/paint/y/NULL/NUMERIC",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,NULL,5);",
+    "start": 39,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "NULL",
+      "NULL"
+    ],
+    "name": "x/paint/y/NULL/INTEGER",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,NULL,5);",
+    "start": 39,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "NULL",
+      "NULL"
+    ],
+    "name": "x/paint/y/NULL/REAL",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,NULL,5);",
+    "start": 39,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "x/paint/y/9223372036854775807/BLOB",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,9223372036854775807,5);",
+    "start": 39,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "INTEGER",
+      "TEXT"
+    ],
+    "name": "x/paint/y/9223372036854775807/TEXT",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,9223372036854775807,5);",
+    "start": 39,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "x/paint/y/9223372036854775807/NUMERIC",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,9223372036854775807,5);",
+    "start": 39,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "x/paint/y/9223372036854775807/INTEGER",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,9223372036854775807,5);",
+    "start": 39,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "INTEGER",
+      "REAL"
+    ],
+    "name": "x/paint/y/9223372036854775807/REAL",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,9223372036854775807,5);",
+    "start": 39,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/paint/y/'-7'/BLOB",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'-7',5);",
+    "start": 39,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/paint/y/'-7'/TEXT",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'-7',5);",
+    "start": 39,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "INTEGER"
+    ],
+    "name": "x/paint/y/'-7'/NUMERIC",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'-7',5);",
+    "start": 39,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "INTEGER"
+    ],
+    "name": "x/paint/y/'-7'/INTEGER",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'-7',5);",
+    "start": 39,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "REAL"
+    ],
+    "name": "x/paint/y/'-7'/REAL",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'-7',5);",
+    "start": 39,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/paint/y/'cyan'/BLOB",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'cyan',5);",
+    "start": 39,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/paint/y/'cyan'/TEXT",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'cyan',5);",
+    "start": 39,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/paint/y/'cyan'/NUMERIC",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'cyan',5);",
+    "start": 39,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/paint/y/'cyan'/INTEGER",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'cyan',5);",
+    "start": 39,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/paint/y/'cyan'/REAL",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'cyan',5);",
+    "start": 39,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/paint/y/'1.0'/BLOB",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'1.0',5);",
+    "start": 39,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/paint/y/'1.0'/TEXT",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'1.0',5);",
+    "start": 39,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/paint/y/'1.0'/NUMERIC",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'1.0',5);",
+    "start": 39,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/paint/y/'1.0'/INTEGER",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'1.0',5);",
+    "start": 39,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/paint/y/'1.0'/REAL",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,'1.0',5);",
+    "start": 39,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/paint/y/9223372036854775808/BLOB",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,9223372036854775808,5);",
+    "start": 39,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/paint/y/9223372036854775808/TEXT",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,9223372036854775808,5);",
+    "start": 39,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/paint/y/9223372036854775808/NUMERIC",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,9223372036854775808,5);",
+    "start": 39,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/paint/y/9223372036854775808/INTEGER",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,9223372036854775808,5);",
+    "start": 39,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/paint/y/9223372036854775808/REAL",
+    "sql": "INSERT INTO dots (x,paint,y) VALUES (4,9223372036854775808,5);",
+    "start": 39,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "NULL",
+      "NULL"
+    ],
+    "name": "x/y/paint/NULL/BLOB",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,NULL);",
+    "start": 41,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "NULL",
+      "NULL"
+    ],
+    "name": "x/y/paint/NULL/TEXT",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,NULL);",
+    "start": 41,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "NULL",
+      "NULL"
+    ],
+    "name": "x/y/paint/NULL/NUMERIC",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,NULL);",
+    "start": 41,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "NULL",
+      "NULL"
+    ],
+    "name": "x/y/paint/NULL/INTEGER",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,NULL);",
+    "start": 41,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "NULL",
+      "NULL"
+    ],
+    "name": "x/y/paint/NULL/REAL",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,NULL);",
+    "start": 41,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "x/y/paint/9223372036854775807/BLOB",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,9223372036854775807);",
+    "start": 41,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "INTEGER",
+      "TEXT"
+    ],
+    "name": "x/y/paint/9223372036854775807/TEXT",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,9223372036854775807);",
+    "start": 41,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "x/y/paint/9223372036854775807/NUMERIC",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,9223372036854775807);",
+    "start": 41,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "x/y/paint/9223372036854775807/INTEGER",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,9223372036854775807);",
+    "start": 41,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "INTEGER",
+      "REAL"
+    ],
+    "name": "x/y/paint/9223372036854775807/REAL",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,9223372036854775807);",
+    "start": 41,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/y/paint/'-7'/BLOB",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'-7');",
+    "start": 41,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/y/paint/'-7'/TEXT",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'-7');",
+    "start": 41,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "INTEGER"
+    ],
+    "name": "x/y/paint/'-7'/NUMERIC",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'-7');",
+    "start": 41,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "INTEGER"
+    ],
+    "name": "x/y/paint/'-7'/INTEGER",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'-7');",
+    "start": 41,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "REAL"
+    ],
+    "name": "x/y/paint/'-7'/REAL",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'-7');",
+    "start": 41,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/y/paint/'cyan'/BLOB",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'cyan');",
+    "start": 41,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/y/paint/'cyan'/TEXT",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'cyan');",
+    "start": 41,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/y/paint/'cyan'/NUMERIC",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'cyan');",
+    "start": 41,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/y/paint/'cyan'/INTEGER",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'cyan');",
+    "start": 41,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/y/paint/'cyan'/REAL",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'cyan');",
+    "start": 41,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/y/paint/'1.0'/BLOB",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'1.0');",
+    "start": 41,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "x/y/paint/'1.0'/TEXT",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'1.0');",
+    "start": 41,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/y/paint/'1.0'/NUMERIC",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'1.0');",
+    "start": 41,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/y/paint/'1.0'/INTEGER",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'1.0');",
+    "start": 41,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/y/paint/'1.0'/REAL",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,'1.0');",
+    "start": 41,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/y/paint/9223372036854775808/BLOB",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,9223372036854775808);",
+    "start": 41,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/y/paint/9223372036854775808/TEXT",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,9223372036854775808);",
+    "start": 41,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/y/paint/9223372036854775808/NUMERIC",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,9223372036854775808);",
+    "start": 41,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/y/paint/9223372036854775808/INTEGER",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,9223372036854775808);",
+    "start": 41,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "x/y/paint/9223372036854775808/REAL",
+    "sql": "INSERT INTO dots (x,y,paint) VALUES (4,5,9223372036854775808);",
+    "start": 41,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "NULL",
+      "NULL"
+    ],
+    "name": "paint/x/y/NULL/BLOB",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (NULL,4,5);",
+    "start": 37,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "NULL",
+      "NULL"
+    ],
+    "name": "paint/x/y/NULL/TEXT",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (NULL,4,5);",
+    "start": 37,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "NULL",
+      "NULL"
+    ],
+    "name": "paint/x/y/NULL/NUMERIC",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (NULL,4,5);",
+    "start": 37,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "NULL",
+      "NULL"
+    ],
+    "name": "paint/x/y/NULL/INTEGER",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (NULL,4,5);",
+    "start": 37,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "NULL",
+      "NULL"
+    ],
+    "name": "paint/x/y/NULL/REAL",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (NULL,4,5);",
+    "start": 37,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "paint/x/y/9223372036854775807/BLOB",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (9223372036854775807,4,5);",
+    "start": 37,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "INTEGER",
+      "TEXT"
+    ],
+    "name": "paint/x/y/9223372036854775807/TEXT",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (9223372036854775807,4,5);",
+    "start": 37,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "paint/x/y/9223372036854775807/NUMERIC",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (9223372036854775807,4,5);",
+    "start": 37,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "paint/x/y/9223372036854775807/INTEGER",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (9223372036854775807,4,5);",
+    "start": 37,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "INTEGER",
+      "REAL"
+    ],
+    "name": "paint/x/y/9223372036854775807/REAL",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (9223372036854775807,4,5);",
+    "start": 37,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/x/y/'-7'/BLOB",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('-7',4,5);",
+    "start": 37,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/x/y/'-7'/TEXT",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('-7',4,5);",
+    "start": 37,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "INTEGER"
+    ],
+    "name": "paint/x/y/'-7'/NUMERIC",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('-7',4,5);",
+    "start": 37,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "INTEGER"
+    ],
+    "name": "paint/x/y/'-7'/INTEGER",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('-7',4,5);",
+    "start": 37,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "REAL"
+    ],
+    "name": "paint/x/y/'-7'/REAL",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('-7',4,5);",
+    "start": 37,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/x/y/'cyan'/BLOB",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('cyan',4,5);",
+    "start": 37,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/x/y/'cyan'/TEXT",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('cyan',4,5);",
+    "start": 37,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/x/y/'cyan'/NUMERIC",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('cyan',4,5);",
+    "start": 37,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/x/y/'cyan'/INTEGER",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('cyan',4,5);",
+    "start": 37,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/x/y/'cyan'/REAL",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('cyan',4,5);",
+    "start": 37,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/x/y/'1.0'/BLOB",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('1.0',4,5);",
+    "start": 37,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/x/y/'1.0'/TEXT",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('1.0',4,5);",
+    "start": 37,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/x/y/'1.0'/NUMERIC",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('1.0',4,5);",
+    "start": 37,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/x/y/'1.0'/INTEGER",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('1.0',4,5);",
+    "start": 37,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/x/y/'1.0'/REAL",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES ('1.0',4,5);",
+    "start": 37,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/x/y/9223372036854775808/BLOB",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (9223372036854775808,4,5);",
+    "start": 37,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/x/y/9223372036854775808/TEXT",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (9223372036854775808,4,5);",
+    "start": 37,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/x/y/9223372036854775808/NUMERIC",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (9223372036854775808,4,5);",
+    "start": 37,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/x/y/9223372036854775808/INTEGER",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (9223372036854775808,4,5);",
+    "start": 37,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/x/y/9223372036854775808/REAL",
+    "sql": "INSERT INTO dots (paint,x,y) VALUES (9223372036854775808,4,5);",
+    "start": 37,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "NULL",
+      "NULL"
+    ],
+    "name": "paint/y/x/NULL/BLOB",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (NULL,5,4);",
+    "start": 37,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "NULL",
+      "NULL"
+    ],
+    "name": "paint/y/x/NULL/TEXT",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (NULL,5,4);",
+    "start": 37,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "NULL",
+      "NULL"
+    ],
+    "name": "paint/y/x/NULL/NUMERIC",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (NULL,5,4);",
+    "start": 37,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "NULL",
+      "NULL"
+    ],
+    "name": "paint/y/x/NULL/INTEGER",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (NULL,5,4);",
+    "start": 37,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "NULL",
+      "NULL"
+    ],
+    "name": "paint/y/x/NULL/REAL",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (NULL,5,4);",
+    "start": 37,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "paint/y/x/9223372036854775807/BLOB",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (9223372036854775807,5,4);",
+    "start": 37,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "INTEGER",
+      "TEXT"
+    ],
+    "name": "paint/y/x/9223372036854775807/TEXT",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (9223372036854775807,5,4);",
+    "start": 37,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "paint/y/x/9223372036854775807/NUMERIC",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (9223372036854775807,5,4);",
+    "start": 37,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "paint/y/x/9223372036854775807/INTEGER",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (9223372036854775807,5,4);",
+    "start": 37,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "INTEGER",
+      "REAL"
+    ],
+    "name": "paint/y/x/9223372036854775807/REAL",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (9223372036854775807,5,4);",
+    "start": 37,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/y/x/'-7'/BLOB",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('-7',5,4);",
+    "start": 37,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/y/x/'-7'/TEXT",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('-7',5,4);",
+    "start": 37,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "INTEGER"
+    ],
+    "name": "paint/y/x/'-7'/NUMERIC",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('-7',5,4);",
+    "start": 37,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "INTEGER"
+    ],
+    "name": "paint/y/x/'-7'/INTEGER",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('-7',5,4);",
+    "start": 37,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "REAL"
+    ],
+    "name": "paint/y/x/'-7'/REAL",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('-7',5,4);",
+    "start": 37,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/y/x/'cyan'/BLOB",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('cyan',5,4);",
+    "start": 37,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/y/x/'cyan'/TEXT",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('cyan',5,4);",
+    "start": 37,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/y/x/'cyan'/NUMERIC",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('cyan',5,4);",
+    "start": 37,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/y/x/'cyan'/INTEGER",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('cyan',5,4);",
+    "start": 37,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/y/x/'cyan'/REAL",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('cyan',5,4);",
+    "start": 37,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/y/x/'1.0'/BLOB",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('1.0',5,4);",
+    "start": 37,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      1,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "paint/y/x/'1.0'/TEXT",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('1.0',5,4);",
+    "start": 37,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/y/x/'1.0'/NUMERIC",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('1.0',5,4);",
+    "start": 37,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/y/x/'1.0'/INTEGER",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('1.0',5,4);",
+    "start": 37,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/y/x/'1.0'/REAL",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES ('1.0',5,4);",
+    "start": 37,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/y/x/9223372036854775808/BLOB",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (9223372036854775808,5,4);",
+    "start": 37,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/y/x/9223372036854775808/TEXT",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (9223372036854775808,5,4);",
+    "start": 37,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/y/x/9223372036854775808/NUMERIC",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (9223372036854775808,5,4);",
+    "start": 37,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/y/x/9223372036854775808/INTEGER",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (9223372036854775808,5,4);",
+    "start": 37,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "paint/y/x/9223372036854775808/REAL",
+    "sql": "INSERT INTO dots (paint,y,x) VALUES (9223372036854775808,5,4);",
+    "start": 37,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "NULL",
+      "NULL"
+    ],
+    "name": "y/x/paint/NULL/BLOB",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,NULL);",
+    "start": 41,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "NULL",
+      "NULL"
+    ],
+    "name": "y/x/paint/NULL/TEXT",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,NULL);",
+    "start": 41,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "NULL",
+      "NULL"
+    ],
+    "name": "y/x/paint/NULL/NUMERIC",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,NULL);",
+    "start": 41,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "NULL",
+      "NULL"
+    ],
+    "name": "y/x/paint/NULL/INTEGER",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,NULL);",
+    "start": 41,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "NULL",
+      "NULL"
+    ],
+    "name": "y/x/paint/NULL/REAL",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,NULL);",
+    "start": 41,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "y/x/paint/9223372036854775807/BLOB",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,9223372036854775807);",
+    "start": 41,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "INTEGER",
+      "TEXT"
+    ],
+    "name": "y/x/paint/9223372036854775807/TEXT",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,9223372036854775807);",
+    "start": 41,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "y/x/paint/9223372036854775807/NUMERIC",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,9223372036854775807);",
+    "start": 41,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "y/x/paint/9223372036854775807/INTEGER",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,9223372036854775807);",
+    "start": 41,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "INTEGER",
+      "REAL"
+    ],
+    "name": "y/x/paint/9223372036854775807/REAL",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,9223372036854775807);",
+    "start": 41,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/x/paint/'-7'/BLOB",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'-7');",
+    "start": 41,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/x/paint/'-7'/TEXT",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'-7');",
+    "start": 41,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "INTEGER"
+    ],
+    "name": "y/x/paint/'-7'/NUMERIC",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'-7');",
+    "start": 41,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "INTEGER"
+    ],
+    "name": "y/x/paint/'-7'/INTEGER",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'-7');",
+    "start": 41,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "REAL"
+    ],
+    "name": "y/x/paint/'-7'/REAL",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'-7');",
+    "start": 41,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/x/paint/'cyan'/BLOB",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'cyan');",
+    "start": 41,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/x/paint/'cyan'/TEXT",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'cyan');",
+    "start": 41,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/x/paint/'cyan'/NUMERIC",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'cyan');",
+    "start": 41,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/x/paint/'cyan'/INTEGER",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'cyan');",
+    "start": 41,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/x/paint/'cyan'/REAL",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'cyan');",
+    "start": 41,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/x/paint/'1.0'/BLOB",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'1.0');",
+    "start": 41,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      3,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/x/paint/'1.0'/TEXT",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'1.0');",
+    "start": 41,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/x/paint/'1.0'/NUMERIC",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'1.0');",
+    "start": 41,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/x/paint/'1.0'/INTEGER",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'1.0');",
+    "start": 41,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/x/paint/'1.0'/REAL",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,'1.0');",
+    "start": 41,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/x/paint/9223372036854775808/BLOB",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,9223372036854775808);",
+    "start": 41,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/x/paint/9223372036854775808/TEXT",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,9223372036854775808);",
+    "start": 41,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/x/paint/9223372036854775808/NUMERIC",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,9223372036854775808);",
+    "start": 41,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/x/paint/9223372036854775808/INTEGER",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,9223372036854775808);",
+    "start": 41,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/x/paint/9223372036854775808/REAL",
+    "sql": "INSERT INTO dots (y,x,paint) VALUES (5,4,9223372036854775808);",
+    "start": 41,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "NULL",
+      "NULL"
+    ],
+    "name": "y/paint/x/NULL/BLOB",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,NULL,4);",
+    "start": 39,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "NULL",
+      "NULL"
+    ],
+    "name": "y/paint/x/NULL/TEXT",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,NULL,4);",
+    "start": 39,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "NULL",
+      "NULL"
+    ],
+    "name": "y/paint/x/NULL/NUMERIC",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,NULL,4);",
+    "start": 39,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "NULL",
+      "NULL"
+    ],
+    "name": "y/paint/x/NULL/INTEGER",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,NULL,4);",
+    "start": 39,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "NULL",
+      "NULL"
+    ],
+    "name": "y/paint/x/NULL/REAL",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,NULL,4);",
+    "start": 39,
+    "token": "NULL"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "y/paint/x/9223372036854775807/BLOB",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,9223372036854775807,4);",
+    "start": 39,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "INTEGER",
+      "TEXT"
+    ],
+    "name": "y/paint/x/9223372036854775807/TEXT",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,9223372036854775807,4);",
+    "start": 39,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "y/paint/x/9223372036854775807/NUMERIC",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,9223372036854775807,4);",
+    "start": 39,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "INTEGER",
+      "INTEGER"
+    ],
+    "name": "y/paint/x/9223372036854775807/INTEGER",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,9223372036854775807,4);",
+    "start": 39,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "INTEGER",
+      "REAL"
+    ],
+    "name": "y/paint/x/9223372036854775807/REAL",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,9223372036854775807,4);",
+    "start": 39,
+    "token": "9223372036854775807"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/paint/x/'-7'/BLOB",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'-7',4);",
+    "start": 39,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/paint/x/'-7'/TEXT",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'-7',4);",
+    "start": 39,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "INTEGER"
+    ],
+    "name": "y/paint/x/'-7'/NUMERIC",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'-7',4);",
+    "start": 39,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "INTEGER"
+    ],
+    "name": "y/paint/x/'-7'/INTEGER",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'-7',4);",
+    "start": 39,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "REAL"
+    ],
+    "name": "y/paint/x/'-7'/REAL",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'-7',4);",
+    "start": 39,
+    "token": "'-7'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/paint/x/'cyan'/BLOB",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'cyan',4);",
+    "start": 39,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/paint/x/'cyan'/TEXT",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'cyan',4);",
+    "start": 39,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/paint/x/'cyan'/NUMERIC",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'cyan',4);",
+    "start": 39,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/paint/x/'cyan'/INTEGER",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'cyan',4);",
+    "start": 39,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/paint/x/'cyan'/REAL",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'cyan',4);",
+    "start": 39,
+    "token": "'cyan'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/paint/x/'1.0'/BLOB",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'1.0',4);",
+    "start": 39,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": [
+      "paint",
+      2,
+      "TEXT",
+      "TEXT"
+    ],
+    "name": "y/paint/x/'1.0'/TEXT",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'1.0',4);",
+    "start": 39,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/paint/x/'1.0'/NUMERIC",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'1.0',4);",
+    "start": 39,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/paint/x/'1.0'/INTEGER",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'1.0',4);",
+    "start": 39,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/paint/x/'1.0'/REAL",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,'1.0',4);",
+    "start": 39,
+    "token": "'1.0'"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "BLOB",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/paint/x/9223372036854775808/BLOB",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,9223372036854775808,4);",
+    "start": 39,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "TEXT",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/paint/x/9223372036854775808/TEXT",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,9223372036854775808,4);",
+    "start": 39,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "NUMERIC",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/paint/x/9223372036854775808/NUMERIC",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,9223372036854775808,4);",
+    "start": 39,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "INTEGER",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/paint/x/9223372036854775808/INTEGER",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,9223372036854775808,4);",
+    "start": 39,
+    "token": "9223372036854775808"
+  },
+  {
+    "contract": {
+      "columns": {
+        "paint": "REAL",
+        "x": "INTEGER",
+        "y": "INTEGER"
+      },
+      "table": "dots",
+      "write": "sqlite-ordinary-insert"
+    },
+    "expected": null,
+    "name": "y/paint/x/9223372036854775808/REAL",
+    "sql": "INSERT INTO dots (y,paint,x) VALUES (5,9223372036854775808,4);",
+    "start": 39,
+    "token": "9223372036854775808"
+  }
+]

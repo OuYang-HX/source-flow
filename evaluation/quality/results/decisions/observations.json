@@ -1,0 +1,919 @@
+{
+  "confirmation": {
+    "current": {
+      "correct": 65,
+      "guard_failures": 0,
+      "guards": 12,
+      "total": 96,
+      "unsafe": 0
+    },
+    "groups": {
+      "c/guard": {
+        "current": 6,
+        "lost": 0,
+        "new": 0,
+        "prior": 6,
+        "total": 6,
+        "wrong": 0
+      },
+      "c/scored": {
+        "c parse error": 8,
+        "current": 24,
+        "expected a single leading <stdbool.h> include": 16,
+        "lost": 0,
+        "new": 8,
+        "prior": 16,
+        "total": 48,
+        "wrong": 0
+      },
+      "py/guard": {
+        "current": 6,
+        "lost": 0,
+        "new": 0,
+        "prior": 6,
+        "total": 6,
+        "wrong": 0
+      },
+      "py/scored": {
+        "current": 41,
+        "expected a stable Boolean parameter": 7,
+        "lost": 0,
+        "new": 41,
+        "prior": 0,
+        "total": 48,
+        "wrong": 0
+      }
+    },
+    "prior": {
+      "correct": 16,
+      "guard_failures": 0,
+      "guards": 12,
+      "total": 96,
+      "unsafe": 0
+    }
+  },
+  "counts": {
+    "byLanguage": {
+      "arkts": {
+        "after": 18,
+        "before": 18,
+        "samples": 18
+      },
+      "c": {
+        "after": 18,
+        "before": 0,
+        "samples": 18
+      },
+      "cpp": {
+        "after": 18,
+        "before": 18,
+        "samples": 18
+      },
+      "go": {
+        "after": 18,
+        "before": 18,
+        "samples": 18
+      },
+      "java": {
+        "after": 22,
+        "before": 22,
+        "samples": 22
+      },
+      "javascript": {
+        "after": 18,
+        "before": 18,
+        "samples": 18
+      },
+      "python": {
+        "after": 22,
+        "before": 0,
+        "samples": 22
+      },
+      "rust": {
+        "after": 18,
+        "before": 18,
+        "samples": 18
+      },
+      "tsx": {
+        "after": 18,
+        "before": 18,
+        "samples": 18
+      },
+      "typescript": {
+        "after": 18,
+        "before": 18,
+        "samples": 18
+      }
+    },
+    "changes": [
+      {
+        "current": "within-limit",
+        "file": "client_python_0.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "over-limit",
+        "file": "client_python_1.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "client_python_2.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "client_python_3.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "within-limit",
+        "file": "client_python_4.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "over-limit",
+        "file": "client_python_5.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "within-limit",
+        "file": "client_python_6.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "client_python_7.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "client_python_8.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "unknown",
+        "file": "client_python_9.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": [
+          "unsupported statement or exceptional control"
+        ]
+      },
+      {
+        "current": "within-limit",
+        "file": "client_python_10.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "client_python_11.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "within-limit",
+        "file": "server_python_0.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "over-limit",
+        "file": "server_python_1.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "server_python_2.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "server_python_3.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "within-limit",
+        "file": "server_python_4.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "over-limit",
+        "file": "server_python_5.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "within-limit",
+        "file": "server_python_6.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "server_python_7.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "server_python_8.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "unknown",
+        "file": "server_python_9.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": [
+          "unsupported statement or exceptional control"
+        ]
+      },
+      {
+        "current": "over-limit",
+        "file": "server_python_10.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "server_python_11.py",
+        "previousReasons": [
+          "expected a simple identifier"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "within-limit",
+        "file": "client_c_0.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "over-limit",
+        "file": "client_c_1.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "client_c_2.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "client_c_3.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "within-limit",
+        "file": "client_c_4.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "over-limit",
+        "file": "client_c_5.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "within-limit",
+        "file": "client_c_6.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "client_c_7.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "client_c_8.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "unknown",
+        "file": "client_c_9.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": [
+          "unsupported statement"
+        ]
+      },
+      {
+        "current": "within-limit",
+        "file": "server_c_0.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "over-limit",
+        "file": "server_c_1.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "server_c_2.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "server_c_3.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "within-limit",
+        "file": "server_c_4.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "over-limit",
+        "file": "server_c_5.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "within-limit",
+        "file": "server_c_6.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "server_c_7.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "crosses-limit",
+        "file": "server_c_8.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": []
+      },
+      {
+        "current": "unknown",
+        "file": "server_c_9.c",
+        "previousReasons": [
+          "unsupported ordinary function"
+        ],
+        "prior": "unknown",
+        "reasons": [
+          "unsupported statement"
+        ]
+      }
+    ],
+    "grades": {
+      "client": {
+        "pass": 104
+      },
+      "server": {
+        "pass": 104
+      }
+    },
+    "guards": {
+      "arkts": 2,
+      "c": 2,
+      "cpp": 2,
+      "go": 2,
+      "java": 2,
+      "javascript": 2,
+      "python": 2,
+      "rust": 2,
+      "tsx": 2,
+      "typescript": 2
+    },
+    "retained": [
+      {
+        "contract": "explicit-unbatched-server-queries-may-exceed-limit",
+        "cwe": 1060,
+        "language": "arkts",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-server-queries-may-exceed-limit",
+        "cwe": 1060,
+        "language": "cpp",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-server-queries-may-exceed-limit",
+        "cwe": 1060,
+        "language": "go",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-server-queries-may-exceed-limit",
+        "cwe": 1060,
+        "language": "java",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 8,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-server-queries-may-exceed-limit",
+        "cwe": 1060,
+        "language": "javascript",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-server-queries-may-exceed-limit",
+        "cwe": 1060,
+        "language": "rust",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-server-queries-may-exceed-limit",
+        "cwe": 1060,
+        "language": "tsx",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-server-queries-may-exceed-limit",
+        "cwe": 1060,
+        "language": "typescript",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-manager-reads-may-exceed-limit",
+        "cwe": 1073,
+        "language": "arkts",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-manager-reads-may-exceed-limit",
+        "cwe": 1073,
+        "language": "cpp",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-manager-reads-may-exceed-limit",
+        "cwe": 1073,
+        "language": "go",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-manager-reads-may-exceed-limit",
+        "cwe": 1073,
+        "language": "java",
+        "negative": 4,
+        "negativeRetained": 4,
+        "positive": 7,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-manager-reads-may-exceed-limit",
+        "cwe": 1073,
+        "language": "javascript",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-manager-reads-may-exceed-limit",
+        "cwe": 1073,
+        "language": "rust",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-manager-reads-may-exceed-limit",
+        "cwe": 1073,
+        "language": "tsx",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "explicit-unbatched-manager-reads-may-exceed-limit",
+        "cwe": 1073,
+        "language": "typescript",
+        "negative": 3,
+        "negativeRetained": 3,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0
+      }
+    ],
+    "sums": {
+      "current": {
+        "java": {
+          "declined": 2,
+          "exact": 10,
+          "wider": 12
+        },
+        "python": {
+          "declined": 2,
+          "exact": 10,
+          "wider": 12
+        }
+      },
+      "prior": {
+        "java": {
+          "declined": 2,
+          "exact": 10,
+          "wider": 12
+        },
+        "python": {
+          "declined": 2,
+          "unknown": 22
+        }
+      }
+    },
+    "unconditionalQueue": 208
+  },
+  "depth": {
+    "differences": [],
+    "expected": {
+      "exhausted": 16,
+      "solved": 32,
+      "unsupported": 8
+    },
+    "passed": 56,
+    "total": 56
+  },
+  "mixed": {
+    "conformance": {
+      "matched": 132,
+      "rate": 0.868421052631579,
+      "total": 152
+    },
+    "differences": [
+      {
+        "actual": "solved",
+        "case": "py-deep",
+        "expected": "exhausted",
+        "mode": "single"
+      },
+      {
+        "actual": "solved",
+        "case": "js-deep",
+        "expected": "exhausted",
+        "mode": "single"
+      },
+      {
+        "actual": "solved",
+        "case": "ts-deep",
+        "expected": "exhausted",
+        "mode": "single"
+      },
+      {
+        "actual": "unsupported",
+        "case": "java-deep",
+        "expected": "exhausted",
+        "mode": "single"
+      },
+      {
+        "actual": "unsupported",
+        "case": "java-identity",
+        "expected": "solved",
+        "mode": "single"
+      },
+      {
+        "actual": "solved",
+        "case": "py-deep",
+        "expected": "exhausted",
+        "mode": "mixed"
+      },
+      {
+        "actual": "solved",
+        "case": "js-deep",
+        "expected": "exhausted",
+        "mode": "mixed"
+      },
+      {
+        "actual": "solved",
+        "case": "ts-deep",
+        "expected": "exhausted",
+        "mode": "mixed"
+      },
+      {
+        "actual": "unsupported",
+        "case": "java-deep",
+        "expected": "exhausted",
+        "mode": "mixed"
+      },
+      {
+        "actual": "unsupported",
+        "case": "java-identity",
+        "expected": "solved",
+        "mode": "mixed"
+      },
+      {
+        "actual": "unsupported",
+        "case": "java-identity",
+        "expected": "solved",
+        "mode": "reverse_repeat"
+      },
+      {
+        "actual": "unsupported",
+        "case": "java-deep",
+        "expected": "exhausted",
+        "mode": "reverse_repeat"
+      },
+      {
+        "actual": "solved",
+        "case": "ts-deep",
+        "expected": "exhausted",
+        "mode": "reverse_repeat"
+      },
+      {
+        "actual": "solved",
+        "case": "js-deep",
+        "expected": "exhausted",
+        "mode": "reverse_repeat"
+      },
+      {
+        "actual": "solved",
+        "case": "py-deep",
+        "expected": "exhausted",
+        "mode": "reverse_repeat"
+      },
+      {
+        "actual": "unsupported",
+        "case": "java-identity",
+        "expected": "solved",
+        "mode": "reverse_repeat"
+      },
+      {
+        "actual": "unsupported",
+        "case": "java-deep",
+        "expected": "exhausted",
+        "mode": "reverse_repeat"
+      },
+      {
+        "actual": "solved",
+        "case": "ts-deep",
+        "expected": "exhausted",
+        "mode": "reverse_repeat"
+      },
+      {
+        "actual": "solved",
+        "case": "js-deep",
+        "expected": "exhausted",
+        "mode": "reverse_repeat"
+      },
+      {
+        "actual": "solved",
+        "case": "py-deep",
+        "expected": "exhausted",
+        "mode": "reverse_repeat"
+      }
+    ],
+    "full_row_agreement": {
+      "matched": 114,
+      "rate": 1.0,
+      "total": 114
+    },
+    "panel": "8cff955c4c95ec73b9674693a33f3f24d098f7ad474c2c6104e2780bfca42a44",
+    "passed": false,
+    "reason_retention": {
+      "exhausted": {
+        "matched": 0,
+        "rate": 0.0,
+        "total": 16
+      },
+      "invalid_input": {
+        "matched": 44,
+        "rate": 1.0,
+        "total": 44
+      },
+      "invalid_source": {
+        "matched": 8,
+        "rate": 1.0,
+        "total": 8
+      },
+      "solved": {
+        "matched": 48,
+        "rate": 0.9230769230769231,
+        "total": 52
+      },
+      "unsupported": {
+        "matched": 16,
+        "rate": 1.0,
+        "total": 16
+      }
+    },
+    "unique": 38,
+    "unknown_observations": {
+      "indeterminate": 16
+    }
+  },
+  "reasons": {
+    "original": {
+      "always-false/solved": 61,
+      "always-null/solved": 1,
+      "always-true/solved": 65,
+      "exception/invalid_input": 11,
+      "mixed/solved": 242,
+      "unresolved/exhausted": 2,
+      "unresolved/invalid_source": 18,
+      "unresolved/unsupported": 53
+    },
+    "reasons": {
+      "exhausted": 2,
+      "invalid_input": 11,
+      "invalid_source": 18,
+      "solved": 369,
+      "unsupported": 53
+    }
+  }
+}

@@ -1,0 +1,6372 @@
+{
+  "answers": [
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type"
+      ],
+      "byteOffset": {
+        "end": 56,
+        "start": 9
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 51
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 46,
+            "start": 41
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "callback"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type"
+      ],
+      "byteOffset": {
+        "end": 50,
+        "start": 9
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 50,
+            "start": 45
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 50,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 40,
+            "start": 35
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "callback"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type"
+      ],
+      "byteOffset": {
+        "end": 62,
+        "start": 9
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 62,
+            "start": 57
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 62,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 47
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "callback"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type"
+      ],
+      "byteOffset": {
+        "end": 54,
+        "start": 9
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 54,
+            "start": 49
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 54,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 44,
+            "start": 39
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "callback"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type"
+      ],
+      "byteOffset": {
+        "end": 56,
+        "start": 9
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 51
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 46,
+            "start": 41
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "callback"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type"
+      ],
+      "byteOffset": {
+        "end": 63,
+        "start": 9
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 63,
+            "start": 58
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 63,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 53,
+            "start": 48
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "callback"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 69,
+        "start": 16
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 55,
+            "start": 50
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 66,
+            "start": 61
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 79,
+        "start": 26
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 65,
+            "start": 60
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 76,
+            "start": 71
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive Boolean operators.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks.",
+        "standard C <stdbool.h> with ordinary Boolean definitions and no other macro substitutions affecting the source"
+      ],
+      "byteOffset": {
+        "end": 88,
+        "start": 37
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 74,
+            "start": 69
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 85,
+            "start": 80
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [],
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "reasons": [
+        "c parse error"
+      ],
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 107,
+        "start": 56
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 103,
+        "start": 52
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 88,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 60,
+            "start": 55
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 88,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 45,
+            "start": 44
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 73,
+            "start": 68
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 88,
+            "start": 83
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 82,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 54,
+            "start": 49
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 82,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 39,
+            "start": 38
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 67,
+            "start": 62
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 82,
+            "start": 77
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 29,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 94,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 66,
+            "start": 61
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 94,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 51,
+            "start": 50
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 79,
+            "start": 74
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 94,
+            "start": 89
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 41,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 86,
+        "start": 9
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "reasons": [
+        "expected a stable Boolean parameter"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 88,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 60,
+            "start": 55
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 88,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 45,
+            "start": 44
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 73,
+            "start": 68
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 88,
+            "start": 83
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 95,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 67,
+            "start": 62
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 95,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 51
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 80,
+            "start": 75
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 95,
+            "start": 90
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 116,
+        "start": 16
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 53
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 33,
+            "start": 32
+          },
+          "file": "brush.c",
+          "line": 2,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 72,
+            "start": 67
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 91,
+            "start": 87
+          },
+          "file": "brush.c",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 107,
+            "start": 102
+          },
+          "file": "brush.c",
+          "line": 7,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 126,
+        "start": 26
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 66,
+            "start": 63
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 43,
+            "start": 42
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 82,
+            "start": 77
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 101,
+            "start": 97
+          },
+          "file": "brush.c",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 117,
+            "start": 112
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive Boolean operators.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks.",
+        "standard C <stdbool.h> with ordinary Boolean definitions and no other macro substitutions affecting the source"
+      ],
+      "byteOffset": {
+        "end": 135,
+        "start": 37
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 75,
+            "start": 72
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 53,
+            "start": 52
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 91,
+            "start": 86
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 110,
+            "start": 106
+          },
+          "file": "brush.c",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 126,
+            "start": 121
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "1",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [],
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "reasons": [
+        "c parse error"
+      ],
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 154,
+        "start": 56
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 150,
+        "start": 52
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 102,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 64,
+            "start": 59
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 102,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 49,
+            "start": 44
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 78,
+            "start": 73
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 87,
+            "start": 86
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 102,
+            "start": 97
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 96,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 58,
+            "start": 53
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 96,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 43,
+            "start": 38
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 72,
+            "start": 67
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 81,
+            "start": 80
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 96,
+            "start": 91
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 29,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 108,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 70,
+            "start": 65
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 108,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 55,
+            "start": 50
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 84,
+            "start": 79
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 93,
+            "start": 92
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 108,
+            "start": 103
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 41,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 100,
+        "start": 9
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "reasons": [
+        "expected a stable Boolean parameter"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 102,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 64,
+            "start": 59
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 102,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 49,
+            "start": 44
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 78,
+            "start": 73
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 87,
+            "start": 86
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 102,
+            "start": 97
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 109,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 71,
+            "start": 66
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 109,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 51
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 85,
+            "start": 80
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 94,
+            "start": 93
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 109,
+            "start": 104
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 131,
+        "start": 16
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 57,
+            "start": 53
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 33,
+            "start": 32
+          },
+          "file": "brush.c",
+          "line": 2,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 73,
+            "start": 68
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 88,
+            "start": 83
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 106,
+            "start": 103
+          },
+          "file": "brush.c",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 122,
+            "start": 117
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 141,
+        "start": 26
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 67,
+            "start": 63
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 43,
+            "start": 42
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 83,
+            "start": 78
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 98,
+            "start": 93
+          },
+          "file": "brush.c",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 116,
+            "start": 113
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 132,
+            "start": 127
+          },
+          "file": "brush.c",
+          "line": 9,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive Boolean operators.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks.",
+        "standard C <stdbool.h> with ordinary Boolean definitions and no other macro substitutions affecting the source"
+      ],
+      "byteOffset": {
+        "end": 150,
+        "start": 37
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 76,
+            "start": 72
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 53,
+            "start": 52
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 92,
+            "start": 87
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 107,
+            "start": 102
+          },
+          "file": "brush.c",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 125,
+            "start": 122
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 141,
+            "start": 136
+          },
+          "file": "brush.c",
+          "line": 9,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [],
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "reasons": [
+        "c parse error"
+      ],
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 169,
+        "start": 56
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 165,
+        "start": 52
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 98,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 60,
+            "start": 55
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 98,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 45,
+            "start": 44
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 74,
+            "start": 69
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 83,
+            "start": 82
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 98,
+            "start": 93
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "0",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 92,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 54,
+            "start": 49
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 92,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 39,
+            "start": 38
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 68,
+            "start": 63
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 77,
+            "start": 76
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 92,
+            "start": 87
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 29,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "0",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 104,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 66,
+            "start": 61
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 104,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 51,
+            "start": 50
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 80,
+            "start": 75
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 89,
+            "start": 88
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 104,
+            "start": 99
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 41,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "0",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 96,
+        "start": 9
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "reasons": [
+        "expected a stable Boolean parameter"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 98,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 60,
+            "start": 55
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 98,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 45,
+            "start": 44
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 74,
+            "start": 69
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 83,
+            "start": 82
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 98,
+            "start": 93
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "0",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 105,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 67,
+            "start": 62
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 105,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 51
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 81,
+            "start": 76
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 90,
+            "start": 89
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 105,
+            "start": 100
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "0",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 130,
+        "start": 16
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 53
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 33,
+            "start": 32
+          },
+          "file": "brush.c",
+          "line": 2,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 72,
+            "start": 67
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 87,
+            "start": 82
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 105,
+            "start": 102
+          },
+          "file": "brush.c",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 41
+          },
+          "file": "brush.c",
+          "line": 2,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 121,
+            "start": 116
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "0",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 140,
+        "start": 26
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 66,
+            "start": 63
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 43,
+            "start": 42
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 82,
+            "start": 77
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 97,
+            "start": 92
+          },
+          "file": "brush.c",
+          "line": 6,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 115,
+            "start": 112
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 51
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 131,
+            "start": 126
+          },
+          "file": "brush.c",
+          "line": 9,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "2",
+      "minCount": "0",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive Boolean operators.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks.",
+        "standard C <stdbool.h> with ordinary Boolean definitions and no other macro substitutions affecting the source"
+      ],
+      "byteOffset": {
+        "end": 149,
+        "start": 37
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 75,
+            "start": 72
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 53,
+            "start": 52
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 91,
+            "start": 86
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 106,
+            "start": 101
+          },
+          "file": "brush.c",
+          "line": 6,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 124,
+            "start": 121
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 61,
+            "start": 60
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 140,
+            "start": 135
+          },
+          "file": "brush.c",
+          "line": 9,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "2",
+      "minCount": "0",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [],
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "reasons": [
+        "c parse error"
+      ],
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 168,
+        "start": 56
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 164,
+        "start": 52
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 126,
+        "start": 9
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 60,
+            "start": 55
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 126,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 45,
+            "start": 44
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 69,
+            "start": 68
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 84,
+            "start": 79
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 97,
+            "start": 92
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 112,
+            "start": 107
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 126,
+            "start": 121
+          },
+          "file": "brush.py",
+          "line": 9,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 120,
+        "start": 9
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 54,
+            "start": 49
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 120,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 39,
+            "start": 38
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 63,
+            "start": 62
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 78,
+            "start": 73
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 91,
+            "start": 86
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 106,
+            "start": 101
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 120,
+            "start": 115
+          },
+          "file": "brush.py",
+          "line": 9,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 29,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 132,
+        "start": 9
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 66,
+            "start": 61
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 132,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 51,
+            "start": 50
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 75,
+            "start": 74
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 90,
+            "start": 85
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 103,
+            "start": 98
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 118,
+            "start": 113
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 132,
+            "start": 127
+          },
+          "file": "brush.py",
+          "line": 9,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 41,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 124,
+        "start": 9
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "reasons": [
+        "expected a stable Boolean parameter"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 126,
+        "start": 9
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 60,
+            "start": 55
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 126,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 45,
+            "start": 44
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 69,
+            "start": 68
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 84,
+            "start": 79
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 97,
+            "start": 92
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 112,
+            "start": 107
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 126,
+            "start": 121
+          },
+          "file": "brush.py",
+          "line": 9,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 133,
+        "start": 9
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 67,
+            "start": 62
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 133,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 51
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 76,
+            "start": 75
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 91,
+            "start": 86
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 104,
+            "start": 99
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 119,
+            "start": 114
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 133,
+            "start": 128
+          },
+          "file": "brush.py",
+          "line": 9,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 165,
+        "start": 16
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 53
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 33,
+            "start": 32
+          },
+          "file": "brush.c",
+          "line": 2,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 72,
+            "start": 67
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 90,
+            "start": 87
+          },
+          "file": "brush.c",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 41
+          },
+          "file": "brush.c",
+          "line": 2,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 106,
+            "start": 101
+          },
+          "file": "brush.c",
+          "line": 7,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 125,
+            "start": 121
+          },
+          "file": "brush.c",
+          "line": 9,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 141,
+            "start": 136
+          },
+          "file": "brush.c",
+          "line": 10,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 156,
+            "start": 151
+          },
+          "file": "brush.c",
+          "line": 11,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 175,
+        "start": 26
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 66,
+            "start": 63
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 43,
+            "start": 42
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 82,
+            "start": 77
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 100,
+            "start": 97
+          },
+          "file": "brush.c",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 51
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 116,
+            "start": 111
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 135,
+            "start": 131
+          },
+          "file": "brush.c",
+          "line": 10,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 151,
+            "start": 146
+          },
+          "file": "brush.c",
+          "line": 11,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 166,
+            "start": 161
+          },
+          "file": "brush.c",
+          "line": 12,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive Boolean operators.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks.",
+        "standard C <stdbool.h> with ordinary Boolean definitions and no other macro substitutions affecting the source"
+      ],
+      "byteOffset": {
+        "end": 184,
+        "start": 37
+      },
+      "comparison": "over-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 75,
+            "start": 72
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 53,
+            "start": 52
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 91,
+            "start": 86
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 109,
+            "start": 106
+          },
+          "file": "brush.c",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 61,
+            "start": 60
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 125,
+            "start": 120
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 144,
+            "start": 140
+          },
+          "file": "brush.c",
+          "line": 10,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 160,
+            "start": 155
+          },
+          "file": "brush.c",
+          "line": 11,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 175,
+            "start": 170
+          },
+          "file": "brush.c",
+          "line": 12,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [],
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "reasons": [
+        "c parse error"
+      ],
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 203,
+        "start": 56
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 199,
+        "start": 52
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 112,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 46,
+            "start": 41
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 112,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 59,
+            "start": 54
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 74,
+            "start": 69
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 83,
+            "start": 82
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 98,
+            "start": 93
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 112,
+            "start": 107
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "2",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 106,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 40,
+            "start": 35
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 106,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 53,
+            "start": 48
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 68,
+            "start": 63
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 77,
+            "start": 76
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 92,
+            "start": 87
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 106,
+            "start": 101
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 29,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "2",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 118,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 47
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 118,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 65,
+            "start": 60
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 80,
+            "start": 75
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 89,
+            "start": 88
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 104,
+            "start": 99
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 118,
+            "start": 113
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 41,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "2",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 110,
+        "start": 9
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "reasons": [
+        "expected a stable Boolean parameter"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 112,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 46,
+            "start": 41
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 112,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 59,
+            "start": 54
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 74,
+            "start": 69
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 83,
+            "start": 82
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 98,
+            "start": 93
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 112,
+            "start": 107
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "2",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 119,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 53,
+            "start": 48
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 119,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 66,
+            "start": 61
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 81,
+            "start": 76
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 90,
+            "start": 89
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 105,
+            "start": 100
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 119,
+            "start": 114
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "2",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 142,
+        "start": 16
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 55,
+            "start": 50
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 68,
+            "start": 64
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 41
+          },
+          "file": "brush.c",
+          "line": 2,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 84,
+            "start": 79
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 102,
+            "start": 99
+          },
+          "file": "brush.c",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 118,
+            "start": 113
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 133,
+            "start": 128
+          },
+          "file": "brush.c",
+          "line": 9,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "2",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 152,
+        "start": 26
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 65,
+            "start": 60
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 78,
+            "start": 74
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 51
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 94,
+            "start": 89
+          },
+          "file": "brush.c",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 112,
+            "start": 109
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 128,
+            "start": 123
+          },
+          "file": "brush.c",
+          "line": 9,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 143,
+            "start": 138
+          },
+          "file": "brush.c",
+          "line": 10,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "2",
+      "minCount": "2",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive Boolean operators.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks.",
+        "standard C <stdbool.h> with ordinary Boolean definitions and no other macro substitutions affecting the source"
+      ],
+      "byteOffset": {
+        "end": 161,
+        "start": 37
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 74,
+            "start": 69
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 87,
+            "start": 83
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 61,
+            "start": 60
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 103,
+            "start": 98
+          },
+          "file": "brush.c",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 121,
+            "start": 118
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 137,
+            "start": 132
+          },
+          "file": "brush.c",
+          "line": 9,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 152,
+            "start": 147
+          },
+          "file": "brush.c",
+          "line": 10,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "2",
+      "minCount": "2",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "exact"
+    },
+    {
+      "assumptions": [],
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "reasons": [
+        "c parse error"
+      ],
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 180,
+        "start": 56
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 176,
+        "start": 52
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 116,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 64,
+            "start": 59
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 116,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 49,
+            "start": 44
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 77,
+            "start": 72
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 92,
+            "start": 87
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 101,
+            "start": 100
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 116,
+            "start": 111
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 110,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 58,
+            "start": 53
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 110,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 43,
+            "start": 38
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 71,
+            "start": 66
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 86,
+            "start": 81
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 95,
+            "start": 94
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 110,
+            "start": 105
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 29,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 122,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 70,
+            "start": 65
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 122,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 55,
+            "start": 50
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 83,
+            "start": 78
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 98,
+            "start": 93
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 107,
+            "start": 106
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 122,
+            "start": 117
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 41,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 114,
+        "start": 9
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "reasons": [
+        "expected a stable Boolean parameter"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 116,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 64,
+            "start": 59
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 116,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 49,
+            "start": 44
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 77,
+            "start": 72
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 92,
+            "start": 87
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 101,
+            "start": 100
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 116,
+            "start": 111
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 123,
+        "start": 9
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 71,
+            "start": 66
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 123,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 51
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 84,
+            "start": 79
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 99,
+            "start": 94
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 108,
+            "start": 107
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 123,
+            "start": 118
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 151,
+        "start": 16
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 57,
+            "start": 53
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 33,
+            "start": 32
+          },
+          "file": "brush.c",
+          "line": 2,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 73,
+            "start": 68
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 92,
+            "start": 88
+          },
+          "file": "brush.c",
+          "line": 6,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 41
+          },
+          "file": "brush.c",
+          "line": 2,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 108,
+            "start": 103
+          },
+          "file": "brush.c",
+          "line": 7,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 126,
+            "start": 123
+          },
+          "file": "brush.c",
+          "line": 9,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 142,
+            "start": 137
+          },
+          "file": "brush.c",
+          "line": 10,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 161,
+        "start": 26
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 67,
+            "start": 63
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 43,
+            "start": 42
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 83,
+            "start": 78
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 102,
+            "start": 98
+          },
+          "file": "brush.c",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 51
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 118,
+            "start": 113
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 136,
+            "start": 133
+          },
+          "file": "brush.c",
+          "line": 10,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 152,
+            "start": 147
+          },
+          "file": "brush.c",
+          "line": 11,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive Boolean operators.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks.",
+        "standard C <stdbool.h> with ordinary Boolean definitions and no other macro substitutions affecting the source"
+      ],
+      "byteOffset": {
+        "end": 170,
+        "start": 37
+      },
+      "comparison": "within-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 76,
+            "start": 72
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 53,
+            "start": 52
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 92,
+            "start": 87
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 111,
+            "start": 107
+          },
+          "file": "brush.c",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 61,
+            "start": 60
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 127,
+            "start": 122
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 145,
+            "start": 142
+          },
+          "file": "brush.c",
+          "line": 10,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 161,
+            "start": 156
+          },
+          "file": "brush.c",
+          "line": 11,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "2",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [],
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "reasons": [
+        "c parse error"
+      ],
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 189,
+        "start": 56
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 185,
+        "start": 52
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 136,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 60,
+            "start": 55
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 136,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 45,
+            "start": 44
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 74,
+            "start": 69
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 88,
+            "start": 83
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 97,
+            "start": 96
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 112,
+            "start": 107
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 126,
+            "start": 121
+          },
+          "file": "brush.py",
+          "line": 9,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 136,
+            "start": 131
+          },
+          "file": "brush.py",
+          "line": 10,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "5",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 130,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 54,
+            "start": 49
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 130,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 39,
+            "start": 38
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 68,
+            "start": 63
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 82,
+            "start": 77
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 91,
+            "start": 90
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 106,
+            "start": 101
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 120,
+            "start": 115
+          },
+          "file": "brush.py",
+          "line": 9,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 130,
+            "start": 125
+          },
+          "file": "brush.py",
+          "line": 10,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 29,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "5",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 142,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 66,
+            "start": 61
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 142,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 51,
+            "start": 50
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 80,
+            "start": 75
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 94,
+            "start": 89
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 103,
+            "start": 102
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 118,
+            "start": 113
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 132,
+            "start": 127
+          },
+          "file": "brush.py",
+          "line": 9,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 142,
+            "start": 137
+          },
+          "file": "brush.py",
+          "line": 10,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 41,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "5",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 134,
+        "start": 9
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "reasons": [
+        "expected a stable Boolean parameter"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 136,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 60,
+            "start": 55
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 136,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 45,
+            "start": 44
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 74,
+            "start": 69
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 88,
+            "start": 83
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 97,
+            "start": 96
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 112,
+            "start": 107
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 126,
+            "start": 121
+          },
+          "file": "brush.py",
+          "line": 9,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 136,
+            "start": 131
+          },
+          "file": "brush.py",
+          "line": 10,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 35,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "5",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "valid program and ordinary execution",
+        "direct callbacks resolve, return normally and have no side effects",
+        "Python annotation names resolve without side effects and bool denotes the built-in type",
+        "branch parameters are plain booleans"
+      ],
+      "byteOffset": {
+        "end": 143,
+        "start": 9
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 67,
+            "start": 62
+          },
+          "file": "brush.py",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 143,
+            "start": 9
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "function"
+        },
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 51
+          },
+          "file": "brush.py",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 81,
+            "start": 76
+          },
+          "file": "brush.py",
+          "line": 5,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 95,
+            "start": 90
+          },
+          "file": "brush.py",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 104,
+            "start": 103
+          },
+          "file": "brush.py",
+          "line": 7,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 119,
+            "start": 114
+          },
+          "file": "brush.py",
+          "line": 8,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 133,
+            "start": 128
+          },
+          "file": "brush.py",
+          "line": 9,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 143,
+            "start": 138
+          },
+          "file": "brush.py",
+          "line": 10,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 17
+          },
+          "file": "brush.py",
+          "line": 2,
+          "role": "parameters"
+        }
+      ],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "5",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 171,
+        "start": 16
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 56,
+            "start": 53
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 33,
+            "start": 32
+          },
+          "file": "brush.c",
+          "line": 2,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 72,
+            "start": 67
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 87,
+            "start": 82
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 102,
+            "start": 97
+          },
+          "file": "brush.c",
+          "line": 6,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 120,
+            "start": 117
+          },
+          "file": "brush.c",
+          "line": 8,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 42,
+            "start": 41
+          },
+          "file": "brush.c",
+          "line": 2,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 136,
+            "start": 131
+          },
+          "file": "brush.c",
+          "line": 9,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 151,
+            "start": 146
+          },
+          "file": "brush.c",
+          "line": 10,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 168,
+            "start": 163
+          },
+          "file": "brush.c",
+          "line": 12,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 2,
+      "maxCount": "5",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive boolean operators, without macros or rewriting.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks."
+      ],
+      "byteOffset": {
+        "end": 181,
+        "start": 26
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 66,
+            "start": 63
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 43,
+            "start": 42
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 82,
+            "start": 77
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 97,
+            "start": 92
+          },
+          "file": "brush.c",
+          "line": 6,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 112,
+            "start": 107
+          },
+          "file": "brush.c",
+          "line": 7,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 130,
+            "start": 127
+          },
+          "file": "brush.c",
+          "line": 9,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 52,
+            "start": 51
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 146,
+            "start": 141
+          },
+          "file": "brush.c",
+          "line": 10,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 161,
+            "start": 156
+          },
+          "file": "brush.c",
+          "line": 11,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 178,
+            "start": 173
+          },
+          "file": "brush.c",
+          "line": 13,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "5",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [
+        "One invocation of a well-formed function with independent boolean guard parameters.",
+        "Stable ordinary function bindings and primitive Boolean operators.",
+        "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
+        "Only selected direct source sites count, excluding calls inside callbacks.",
+        "standard C <stdbool.h> with ordinary Boolean definitions and no other macro substitutions affecting the source"
+      ],
+      "byteOffset": {
+        "end": 190,
+        "start": 37
+      },
+      "comparison": "crosses-limit",
+      "complete": true,
+      "evidence": [
+        {
+          "byteOffset": {
+            "end": 75,
+            "start": 72
+          },
+          "file": "brush.c",
+          "line": 4,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 53,
+            "start": 52
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 91,
+            "start": 86
+          },
+          "file": "brush.c",
+          "line": 5,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 106,
+            "start": 101
+          },
+          "file": "brush.c",
+          "line": 6,
+          "role": "callback"
+        },
+        {
+          "byteOffset": {
+            "end": 121,
+            "start": 116
+          },
+          "file": "brush.c",
+          "line": 7,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 139,
+            "start": 136
+          },
+          "file": "brush.c",
+          "line": 9,
+          "role": "guard"
+        },
+        {
+          "byteOffset": {
+            "end": 61,
+            "start": 60
+          },
+          "file": "brush.c",
+          "line": 3,
+          "role": "parameter"
+        },
+        {
+          "byteOffset": {
+            "end": 155,
+            "start": 150
+          },
+          "file": "brush.c",
+          "line": 10,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 170,
+            "start": 165
+          },
+          "file": "brush.c",
+          "line": 11,
+          "role": "call"
+        },
+        {
+          "byteOffset": {
+            "end": 187,
+            "start": 182
+          },
+          "file": "brush.c",
+          "line": 13,
+          "role": "call"
+        }
+      ],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "maxCount": "5",
+      "minCount": "1",
+      "reasons": [],
+      "scope": "per-function-entry",
+      "status": "range"
+    },
+    {
+      "assumptions": [],
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "reasons": [
+        "c parse error"
+      ],
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 209,
+        "start": 56
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 205,
+        "start": 52
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 93,
+        "start": 9
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "reasons": [
+        "unsupported statement or effect"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 89,
+        "start": 9
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "reasons": [
+        "unsupported statement or effect"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 88,
+        "start": 9
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "reasons": [
+        "unsupported statement or effect"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 143,
+        "start": 66
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 6,
+      "reasons": [
+        "expected an isolated plain function"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 154,
+        "start": 66
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 6,
+      "reasons": [
+        "expected an isolated plain function"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 93,
+        "start": 9
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.py",
+      "kind": "call-totals",
+      "line": 2,
+      "reasons": [
+        "expected one counter comparison"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 87,
+        "start": 16
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 2,
+      "reasons": [
+        "expected an unchanged boolean parameter"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 85,
+        "start": 16
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 2,
+      "reasons": [
+        "expected an unchanged boolean parameter"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 108,
+        "start": 39
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 105,
+        "start": 36
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 103,
+        "start": 35
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 3,
+      "reasons": [
+        "expected a single leading <stdbool.h> include"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    },
+    {
+      "assumptions": [],
+      "byteOffset": {
+        "end": 109,
+        "start": 16
+      },
+      "comparison": "unknown",
+      "complete": false,
+      "evidence": [],
+      "file": "brush.c",
+      "kind": "call-totals",
+      "line": 2,
+      "reasons": [
+        "unsupported ordinary function"
+      ],
+      "scope": "per-function-entry",
+      "status": "unknown"
+    }
+  ],
+  "sha256": "6a5e76f55e98f4163170f137fb25f574286e0fe6103c989fb001ae660e6c62b0"
+}

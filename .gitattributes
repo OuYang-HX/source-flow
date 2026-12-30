@@ -86,3 +86,15 @@ evaluation/quality/call_totals_plan.md text eol=lf
 evaluation/quality/edit_scale.md text eol=lf
 tests/test_edit_scale.py text eol=lf
 tests/test_call_costs.py text eol=lf
+evaluation/quality/decision_plan.md text eol=lf
+evaluation/quality/decision_panel.md text eol=lf
+evaluation/quality/totals_confirmation.md text eol=lf
+tests/test_decision_panel.py text eol=lf
+tests/test_totals_confirmation.py text eol=lf
+# Preserve the original registration bytes of the typed request panel.
+evaluation/quality/decision_panel.py whitespace=-blank-at-eof
+tests/test_decision_panel.py whitespace=-blank-at-eof
+evaluation/quality/decision_costs.md text eol=lf
+tests/test_decision_costs.py text eol=lf
+evaluation/quality/decision_depth.md text eol=lf
+tests/test_decision_depth.py text eol=lf

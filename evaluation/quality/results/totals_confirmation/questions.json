@@ -1,0 +1,2774 @@
+[
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 56,
+          "start": 51
+        }
+      ]
+    },
+    "end": 56,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 1,
+    "id": 0,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b: bool):\n    ink()\n    ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 50,
+          "start": 45
+        }
+      ]
+    },
+    "end": 50,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 1,
+    "id": 1,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a, b: bool):\n    ink()\n    ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 62,
+          "start": 57
+        }
+      ]
+    },
+    "end": 62,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 1,
+    "id": 2,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b, spare: int):\n    ink()\n    ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 54,
+          "start": 49
+        }
+      ]
+    },
+    "end": 54,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 1,
+    "id": 3,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: int, b: int):\n    ink()\n    ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 56,
+          "start": 51
+        }
+      ]
+    },
+    "end": 56,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 1,
+    "id": 4,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a, b, spare: str):\n    ink()\n    ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 63,
+          "start": 58
+        }
+      ]
+    },
+    "end": 63,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 1,
+    "id": 5,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b: bool, spare):\n    ink()\n    ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 66,
+          "start": 61
+        }
+      ]
+    },
+    "end": 69,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 1,
+    "id": 6,
+    "lo": 1,
+    "source": "void ink(void);\nvoid draw(_Bool a, _Bool b) {\n    ink();\n    ink();\n}\n",
+    "start": 16
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 76,
+          "start": 71
+        }
+      ]
+    },
+    "end": 79,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 1,
+    "id": 7,
+    "lo": 1,
+    "source": "/* 笔 */\nvoid ink(void);\nvoid draw(_Bool a, _Bool b) {\n    ink();\n    ink();\n}\n",
+    "start": 26
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 85,
+          "start": 80
+        }
+      ]
+    },
+    "end": 88,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 1,
+    "id": 8,
+    "lo": 1,
+    "source": "#include <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    ink();\n    ink();\n}\n",
+    "start": 37
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 92,
+          "start": 87
+        }
+      ]
+    },
+    "end": 95,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 1,
+    "id": 9,
+    "lo": 1,
+    "source": "  # include   <stdbool.h>  \nvoid ink(void);\nvoid draw(bool a, bool b) {\n    ink();\n    ink();\n}\n",
+    "start": 44
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 104,
+          "start": 99
+        }
+      ]
+    },
+    "end": 107,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 1,
+    "id": 10,
+    "lo": 1,
+    "source": "/* 笔 */ #include <stdbool.h> // brush\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    ink();\n    ink();\n}\n",
+    "start": 56
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 100,
+          "start": 95
+        }
+      ]
+    },
+    "end": 103,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 1,
+    "id": 11,
+    "lo": 1,
+    "source": "#include /* standard */ <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    ink();\n    ink();\n}\n",
+    "start": 52
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 60,
+          "start": 55
+        },
+        {
+          "end": 88,
+          "start": 83
+        }
+      ]
+    },
+    "end": 88,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 1,
+    "id": 12,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b: bool):\n    if a:\n        ink()\n    if not a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 54,
+          "start": 49
+        },
+        {
+          "end": 82,
+          "start": 77
+        }
+      ]
+    },
+    "end": 82,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 1,
+    "id": 13,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a, b: bool):\n    if a:\n        ink()\n    if not a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 66,
+          "start": 61
+        },
+        {
+          "end": 94,
+          "start": 89
+        }
+      ]
+    },
+    "end": 94,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 1,
+    "id": 14,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b, spare: int):\n    if a:\n        ink()\n    if not a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 58,
+          "start": 53
+        },
+        {
+          "end": 86,
+          "start": 81
+        }
+      ]
+    },
+    "end": 86,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 1,
+    "id": 15,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: int, b: int):\n    if a:\n        ink()\n    if not a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 60,
+          "start": 55
+        },
+        {
+          "end": 88,
+          "start": 83
+        }
+      ]
+    },
+    "end": 88,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 1,
+    "id": 16,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a, b, spare: str):\n    if a:\n        ink()\n    if not a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 67,
+          "start": 62
+        },
+        {
+          "end": 95,
+          "start": 90
+        }
+      ]
+    },
+    "end": 95,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 1,
+    "id": 17,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b: bool, spare):\n    if a:\n        ink()\n    if not a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 72,
+          "start": 67
+        },
+        {
+          "end": 107,
+          "start": 102
+        }
+      ]
+    },
+    "end": 116,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 1,
+    "id": 18,
+    "lo": 1,
+    "source": "void ink(void);\nvoid draw(_Bool a, _Bool b) {\n    if (a) {\n        ink();\n    }\n    if (!a) {\n        ink();\n    }\n}\n",
+    "start": 16
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 82,
+          "start": 77
+        },
+        {
+          "end": 117,
+          "start": 112
+        }
+      ]
+    },
+    "end": 126,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 1,
+    "id": 19,
+    "lo": 1,
+    "source": "/* 笔 */\nvoid ink(void);\nvoid draw(_Bool a, _Bool b) {\n    if (a) {\n        ink();\n    }\n    if (!a) {\n        ink();\n    }\n}\n",
+    "start": 26
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 91,
+          "start": 86
+        },
+        {
+          "end": 126,
+          "start": 121
+        }
+      ]
+    },
+    "end": 135,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 1,
+    "id": 20,
+    "lo": 1,
+    "source": "#include <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n    }\n    if (!a) {\n        ink();\n    }\n}\n",
+    "start": 37
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 98,
+          "start": 93
+        },
+        {
+          "end": 133,
+          "start": 128
+        }
+      ]
+    },
+    "end": 142,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 1,
+    "id": 21,
+    "lo": 1,
+    "source": "  # include   <stdbool.h>  \nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n    }\n    if (!a) {\n        ink();\n    }\n}\n",
+    "start": 44
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 110,
+          "start": 105
+        },
+        {
+          "end": 145,
+          "start": 140
+        }
+      ]
+    },
+    "end": 154,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 1,
+    "id": 22,
+    "lo": 1,
+    "source": "/* 笔 */ #include <stdbool.h> // brush\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n    }\n    if (!a) {\n        ink();\n    }\n}\n",
+    "start": 56
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 106,
+          "start": 101
+        },
+        {
+          "end": 141,
+          "start": 136
+        }
+      ]
+    },
+    "end": 150,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 1,
+    "id": 23,
+    "lo": 1,
+    "source": "#include /* standard */ <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n    }\n    if (!a) {\n        ink();\n    }\n}\n",
+    "start": 52
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 64,
+          "start": 59
+        },
+        {
+          "end": 78,
+          "start": 73
+        },
+        {
+          "end": 102,
+          "start": 97
+        }
+      ]
+    },
+    "end": 102,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 24,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b: bool):\n    if not a:\n        ink()\n        ink()\n    if a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 58,
+          "start": 53
+        },
+        {
+          "end": 72,
+          "start": 67
+        },
+        {
+          "end": 96,
+          "start": 91
+        }
+      ]
+    },
+    "end": 96,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 25,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a, b: bool):\n    if not a:\n        ink()\n        ink()\n    if a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 70,
+          "start": 65
+        },
+        {
+          "end": 84,
+          "start": 79
+        },
+        {
+          "end": 108,
+          "start": 103
+        }
+      ]
+    },
+    "end": 108,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 26,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b, spare: int):\n    if not a:\n        ink()\n        ink()\n    if a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 62,
+          "start": 57
+        },
+        {
+          "end": 76,
+          "start": 71
+        },
+        {
+          "end": 100,
+          "start": 95
+        }
+      ]
+    },
+    "end": 100,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 27,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: int, b: int):\n    if not a:\n        ink()\n        ink()\n    if a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 64,
+          "start": 59
+        },
+        {
+          "end": 78,
+          "start": 73
+        },
+        {
+          "end": 102,
+          "start": 97
+        }
+      ]
+    },
+    "end": 102,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 28,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a, b, spare: str):\n    if not a:\n        ink()\n        ink()\n    if a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 71,
+          "start": 66
+        },
+        {
+          "end": 85,
+          "start": 80
+        },
+        {
+          "end": 109,
+          "start": 104
+        }
+      ]
+    },
+    "end": 109,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 29,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b: bool, spare):\n    if not a:\n        ink()\n        ink()\n    if a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 73,
+          "start": 68
+        },
+        {
+          "end": 88,
+          "start": 83
+        },
+        {
+          "end": 122,
+          "start": 117
+        }
+      ]
+    },
+    "end": 131,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 30,
+    "lo": 1,
+    "source": "void ink(void);\nvoid draw(_Bool a, _Bool b) {\n    if (!a) {\n        ink();\n        ink();\n    }\n    if (a) {\n        ink();\n    }\n}\n",
+    "start": 16
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 83,
+          "start": 78
+        },
+        {
+          "end": 98,
+          "start": 93
+        },
+        {
+          "end": 132,
+          "start": 127
+        }
+      ]
+    },
+    "end": 141,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 31,
+    "lo": 1,
+    "source": "/* 笔 */\nvoid ink(void);\nvoid draw(_Bool a, _Bool b) {\n    if (!a) {\n        ink();\n        ink();\n    }\n    if (a) {\n        ink();\n    }\n}\n",
+    "start": 26
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 92,
+          "start": 87
+        },
+        {
+          "end": 107,
+          "start": 102
+        },
+        {
+          "end": 141,
+          "start": 136
+        }
+      ]
+    },
+    "end": 150,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 32,
+    "lo": 1,
+    "source": "#include <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (!a) {\n        ink();\n        ink();\n    }\n    if (a) {\n        ink();\n    }\n}\n",
+    "start": 37
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 99,
+          "start": 94
+        },
+        {
+          "end": 114,
+          "start": 109
+        },
+        {
+          "end": 148,
+          "start": 143
+        }
+      ]
+    },
+    "end": 157,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 33,
+    "lo": 1,
+    "source": "  # include   <stdbool.h>  \nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (!a) {\n        ink();\n        ink();\n    }\n    if (a) {\n        ink();\n    }\n}\n",
+    "start": 44
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 111,
+          "start": 106
+        },
+        {
+          "end": 126,
+          "start": 121
+        },
+        {
+          "end": 160,
+          "start": 155
+        }
+      ]
+    },
+    "end": 169,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 34,
+    "lo": 1,
+    "source": "/* 笔 */ #include <stdbool.h> // brush\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (!a) {\n        ink();\n        ink();\n    }\n    if (a) {\n        ink();\n    }\n}\n",
+    "start": 56
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 107,
+          "start": 102
+        },
+        {
+          "end": 122,
+          "start": 117
+        },
+        {
+          "end": 156,
+          "start": 151
+        }
+      ]
+    },
+    "end": 165,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 35,
+    "lo": 1,
+    "source": "#include /* standard */ <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (!a) {\n        ink();\n        ink();\n    }\n    if (a) {\n        ink();\n    }\n}\n",
+    "start": 52
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 60,
+          "start": 55
+        },
+        {
+          "end": 98,
+          "start": 93
+        }
+      ]
+    },
+    "end": 98,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 36,
+    "lo": 0,
+    "source": "# 笔画\ndef draw(a: bool, b: bool):\n    if a:\n        ink()\n        ink()\n    if b:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 54,
+          "start": 49
+        },
+        {
+          "end": 92,
+          "start": 87
+        }
+      ]
+    },
+    "end": 92,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 37,
+    "lo": 0,
+    "source": "# 笔画\ndef draw(a, b: bool):\n    if a:\n        ink()\n        ink()\n    if b:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 66,
+          "start": 61
+        },
+        {
+          "end": 104,
+          "start": 99
+        }
+      ]
+    },
+    "end": 104,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 38,
+    "lo": 0,
+    "source": "# 笔画\ndef draw(a: bool, b, spare: int):\n    if a:\n        ink()\n        ink()\n    if b:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 58,
+          "start": 53
+        },
+        {
+          "end": 96,
+          "start": 91
+        }
+      ]
+    },
+    "end": 96,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 39,
+    "lo": 0,
+    "source": "# 笔画\ndef draw(a: int, b: int):\n    if a:\n        ink()\n        ink()\n    if b:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 60,
+          "start": 55
+        },
+        {
+          "end": 98,
+          "start": 93
+        }
+      ]
+    },
+    "end": 98,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 40,
+    "lo": 0,
+    "source": "# 笔画\ndef draw(a, b, spare: str):\n    if a:\n        ink()\n        ink()\n    if b:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 67,
+          "start": 62
+        },
+        {
+          "end": 105,
+          "start": 100
+        }
+      ]
+    },
+    "end": 105,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 41,
+    "lo": 0,
+    "source": "# 笔画\ndef draw(a: bool, b: bool, spare):\n    if a:\n        ink()\n        ink()\n    if b:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 72,
+          "start": 67
+        },
+        {
+          "end": 121,
+          "start": 116
+        }
+      ]
+    },
+    "end": 130,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 42,
+    "lo": 0,
+    "source": "void ink(void);\nvoid draw(_Bool a, _Bool b) {\n    if (a) {\n        ink();\n        ink();\n    }\n    if (b) {\n        ink();\n    }\n}\n",
+    "start": 16
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 82,
+          "start": 77
+        },
+        {
+          "end": 131,
+          "start": 126
+        }
+      ]
+    },
+    "end": 140,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 43,
+    "lo": 0,
+    "source": "/* 笔 */\nvoid ink(void);\nvoid draw(_Bool a, _Bool b) {\n    if (a) {\n        ink();\n        ink();\n    }\n    if (b) {\n        ink();\n    }\n}\n",
+    "start": 26
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 91,
+          "start": 86
+        },
+        {
+          "end": 140,
+          "start": 135
+        }
+      ]
+    },
+    "end": 149,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 44,
+    "lo": 0,
+    "source": "#include <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n        ink();\n    }\n    if (b) {\n        ink();\n    }\n}\n",
+    "start": 37
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 98,
+          "start": 93
+        },
+        {
+          "end": 147,
+          "start": 142
+        }
+      ]
+    },
+    "end": 156,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 45,
+    "lo": 0,
+    "source": "  # include   <stdbool.h>  \nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n        ink();\n    }\n    if (b) {\n        ink();\n    }\n}\n",
+    "start": 44
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 110,
+          "start": 105
+        },
+        {
+          "end": 159,
+          "start": 154
+        }
+      ]
+    },
+    "end": 168,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 46,
+    "lo": 0,
+    "source": "/* 笔 */ #include <stdbool.h> // brush\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n        ink();\n    }\n    if (b) {\n        ink();\n    }\n}\n",
+    "start": 56
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 106,
+          "start": 101
+        },
+        {
+          "end": 155,
+          "start": 150
+        }
+      ]
+    },
+    "end": 164,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 47,
+    "lo": 0,
+    "source": "#include /* standard */ <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n        ink();\n    }\n    if (b) {\n        ink();\n    }\n}\n",
+    "start": 52
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 60,
+          "start": 55
+        },
+        {
+          "end": 112,
+          "start": 107
+        },
+        {
+          "end": 126,
+          "start": 121
+        }
+      ]
+    },
+    "end": 126,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 48,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b: bool):\n    if a:\n        ink()\n    if b:\n        ink()\n    if not a:\n        ink()\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 54,
+          "start": 49
+        },
+        {
+          "end": 106,
+          "start": 101
+        },
+        {
+          "end": 120,
+          "start": 115
+        }
+      ]
+    },
+    "end": 120,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 49,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a, b: bool):\n    if a:\n        ink()\n    if b:\n        ink()\n    if not a:\n        ink()\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 66,
+          "start": 61
+        },
+        {
+          "end": 118,
+          "start": 113
+        },
+        {
+          "end": 132,
+          "start": 127
+        }
+      ]
+    },
+    "end": 132,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 50,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b, spare: int):\n    if a:\n        ink()\n    if b:\n        ink()\n    if not a:\n        ink()\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 58,
+          "start": 53
+        },
+        {
+          "end": 110,
+          "start": 105
+        },
+        {
+          "end": 124,
+          "start": 119
+        }
+      ]
+    },
+    "end": 124,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 51,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: int, b: int):\n    if a:\n        ink()\n    if b:\n        ink()\n    if not a:\n        ink()\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 60,
+          "start": 55
+        },
+        {
+          "end": 112,
+          "start": 107
+        },
+        {
+          "end": 126,
+          "start": 121
+        }
+      ]
+    },
+    "end": 126,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 52,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a, b, spare: str):\n    if a:\n        ink()\n    if b:\n        ink()\n    if not a:\n        ink()\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 67,
+          "start": 62
+        },
+        {
+          "end": 119,
+          "start": 114
+        },
+        {
+          "end": 133,
+          "start": 128
+        }
+      ]
+    },
+    "end": 133,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 53,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b: bool, spare):\n    if a:\n        ink()\n    if b:\n        ink()\n    if not a:\n        ink()\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 72,
+          "start": 67
+        },
+        {
+          "end": 141,
+          "start": 136
+        },
+        {
+          "end": 156,
+          "start": 151
+        }
+      ]
+    },
+    "end": 165,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 54,
+    "lo": 1,
+    "source": "void ink(void);\nvoid draw(_Bool a, _Bool b) {\n    if (a) {\n        ink();\n    }\n    if (b) {\n        ink();\n    }\n    if (!a) {\n        ink();\n        ink();\n    }\n}\n",
+    "start": 16
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 82,
+          "start": 77
+        },
+        {
+          "end": 151,
+          "start": 146
+        },
+        {
+          "end": 166,
+          "start": 161
+        }
+      ]
+    },
+    "end": 175,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 55,
+    "lo": 1,
+    "source": "/* 笔 */\nvoid ink(void);\nvoid draw(_Bool a, _Bool b) {\n    if (a) {\n        ink();\n    }\n    if (b) {\n        ink();\n    }\n    if (!a) {\n        ink();\n        ink();\n    }\n}\n",
+    "start": 26
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 91,
+          "start": 86
+        },
+        {
+          "end": 160,
+          "start": 155
+        },
+        {
+          "end": 175,
+          "start": 170
+        }
+      ]
+    },
+    "end": 184,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 56,
+    "lo": 1,
+    "source": "#include <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n    }\n    if (b) {\n        ink();\n    }\n    if (!a) {\n        ink();\n        ink();\n    }\n}\n",
+    "start": 37
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 98,
+          "start": 93
+        },
+        {
+          "end": 167,
+          "start": 162
+        },
+        {
+          "end": 182,
+          "start": 177
+        }
+      ]
+    },
+    "end": 191,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 57,
+    "lo": 1,
+    "source": "  # include   <stdbool.h>  \nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n    }\n    if (b) {\n        ink();\n    }\n    if (!a) {\n        ink();\n        ink();\n    }\n}\n",
+    "start": 44
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 110,
+          "start": 105
+        },
+        {
+          "end": 179,
+          "start": 174
+        },
+        {
+          "end": 194,
+          "start": 189
+        }
+      ]
+    },
+    "end": 203,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 58,
+    "lo": 1,
+    "source": "/* 笔 */ #include <stdbool.h> // brush\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n    }\n    if (b) {\n        ink();\n    }\n    if (!a) {\n        ink();\n        ink();\n    }\n}\n",
+    "start": 56
+  },
+  {
+    "contract": {
+      "maximum": 0,
+      "sites": [
+        {
+          "end": 106,
+          "start": 101
+        },
+        {
+          "end": 175,
+          "start": 170
+        },
+        {
+          "end": 190,
+          "start": 185
+        }
+      ]
+    },
+    "end": 199,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 59,
+    "lo": 1,
+    "source": "#include /* standard */ <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n    }\n    if (b) {\n        ink();\n    }\n    if (!a) {\n        ink();\n        ink();\n    }\n}\n",
+    "start": 52
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 46,
+          "start": 41
+        },
+        {
+          "end": 74,
+          "start": 69
+        },
+        {
+          "end": 112,
+          "start": 107
+        }
+      ]
+    },
+    "end": 112,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 60,
+    "lo": 2,
+    "source": "# 笔画\ndef draw(a: bool, b: bool):\n    ink()\n    if not b:\n        ink()\n    if b:\n        ink()\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 40,
+          "start": 35
+        },
+        {
+          "end": 68,
+          "start": 63
+        },
+        {
+          "end": 106,
+          "start": 101
+        }
+      ]
+    },
+    "end": 106,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 61,
+    "lo": 2,
+    "source": "# 笔画\ndef draw(a, b: bool):\n    ink()\n    if not b:\n        ink()\n    if b:\n        ink()\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 52,
+          "start": 47
+        },
+        {
+          "end": 80,
+          "start": 75
+        },
+        {
+          "end": 118,
+          "start": 113
+        }
+      ]
+    },
+    "end": 118,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 62,
+    "lo": 2,
+    "source": "# 笔画\ndef draw(a: bool, b, spare: int):\n    ink()\n    if not b:\n        ink()\n    if b:\n        ink()\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 44,
+          "start": 39
+        },
+        {
+          "end": 72,
+          "start": 67
+        },
+        {
+          "end": 110,
+          "start": 105
+        }
+      ]
+    },
+    "end": 110,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 63,
+    "lo": 2,
+    "source": "# 笔画\ndef draw(a: int, b: int):\n    ink()\n    if not b:\n        ink()\n    if b:\n        ink()\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 46,
+          "start": 41
+        },
+        {
+          "end": 74,
+          "start": 69
+        },
+        {
+          "end": 112,
+          "start": 107
+        }
+      ]
+    },
+    "end": 112,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 64,
+    "lo": 2,
+    "source": "# 笔画\ndef draw(a, b, spare: str):\n    ink()\n    if not b:\n        ink()\n    if b:\n        ink()\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 53,
+          "start": 48
+        },
+        {
+          "end": 81,
+          "start": 76
+        },
+        {
+          "end": 119,
+          "start": 114
+        }
+      ]
+    },
+    "end": 119,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 65,
+    "lo": 2,
+    "source": "# 笔画\ndef draw(a: bool, b: bool, spare):\n    ink()\n    if not b:\n        ink()\n    if b:\n        ink()\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 55,
+          "start": 50
+        },
+        {
+          "end": 84,
+          "start": 79
+        },
+        {
+          "end": 133,
+          "start": 128
+        }
+      ]
+    },
+    "end": 142,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 66,
+    "lo": 2,
+    "source": "void ink(void);\nvoid draw(_Bool a, _Bool b) {\n    ink();\n    if (!b) {\n        ink();\n    }\n    if (b) {\n        ink();\n        ink();\n    }\n}\n",
+    "start": 16
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 65,
+          "start": 60
+        },
+        {
+          "end": 94,
+          "start": 89
+        },
+        {
+          "end": 143,
+          "start": 138
+        }
+      ]
+    },
+    "end": 152,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 67,
+    "lo": 2,
+    "source": "/* 笔 */\nvoid ink(void);\nvoid draw(_Bool a, _Bool b) {\n    ink();\n    if (!b) {\n        ink();\n    }\n    if (b) {\n        ink();\n        ink();\n    }\n}\n",
+    "start": 26
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 74,
+          "start": 69
+        },
+        {
+          "end": 103,
+          "start": 98
+        },
+        {
+          "end": 152,
+          "start": 147
+        }
+      ]
+    },
+    "end": 161,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 68,
+    "lo": 2,
+    "source": "#include <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    ink();\n    if (!b) {\n        ink();\n    }\n    if (b) {\n        ink();\n        ink();\n    }\n}\n",
+    "start": 37
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 81,
+          "start": 76
+        },
+        {
+          "end": 110,
+          "start": 105
+        },
+        {
+          "end": 159,
+          "start": 154
+        }
+      ]
+    },
+    "end": 168,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 69,
+    "lo": 2,
+    "source": "  # include   <stdbool.h>  \nvoid ink(void);\nvoid draw(bool a, bool b) {\n    ink();\n    if (!b) {\n        ink();\n    }\n    if (b) {\n        ink();\n        ink();\n    }\n}\n",
+    "start": 44
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 93,
+          "start": 88
+        },
+        {
+          "end": 122,
+          "start": 117
+        },
+        {
+          "end": 171,
+          "start": 166
+        }
+      ]
+    },
+    "end": 180,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 70,
+    "lo": 2,
+    "source": "/* 笔 */ #include <stdbool.h> // brush\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    ink();\n    if (!b) {\n        ink();\n    }\n    if (b) {\n        ink();\n        ink();\n    }\n}\n",
+    "start": 56
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 89,
+          "start": 84
+        },
+        {
+          "end": 118,
+          "start": 113
+        },
+        {
+          "end": 167,
+          "start": 162
+        }
+      ]
+    },
+    "end": 176,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 71,
+    "lo": 2,
+    "source": "#include /* standard */ <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    ink();\n    if (!b) {\n        ink();\n    }\n    if (b) {\n        ink();\n        ink();\n    }\n}\n",
+    "start": 52
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 64,
+          "start": 59
+        },
+        {
+          "end": 92,
+          "start": 87
+        },
+        {
+          "end": 116,
+          "start": 111
+        }
+      ]
+    },
+    "end": 116,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 72,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b: bool):\n    if not a:\n        ink()\n    if not b:\n        ink()\n    if a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 58,
+          "start": 53
+        },
+        {
+          "end": 86,
+          "start": 81
+        },
+        {
+          "end": 110,
+          "start": 105
+        }
+      ]
+    },
+    "end": 110,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 73,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a, b: bool):\n    if not a:\n        ink()\n    if not b:\n        ink()\n    if a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 70,
+          "start": 65
+        },
+        {
+          "end": 98,
+          "start": 93
+        },
+        {
+          "end": 122,
+          "start": 117
+        }
+      ]
+    },
+    "end": 122,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 74,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b, spare: int):\n    if not a:\n        ink()\n    if not b:\n        ink()\n    if a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 62,
+          "start": 57
+        },
+        {
+          "end": 90,
+          "start": 85
+        },
+        {
+          "end": 114,
+          "start": 109
+        }
+      ]
+    },
+    "end": 114,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 75,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: int, b: int):\n    if not a:\n        ink()\n    if not b:\n        ink()\n    if a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 64,
+          "start": 59
+        },
+        {
+          "end": 92,
+          "start": 87
+        },
+        {
+          "end": 116,
+          "start": 111
+        }
+      ]
+    },
+    "end": 116,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 76,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a, b, spare: str):\n    if not a:\n        ink()\n    if not b:\n        ink()\n    if a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 71,
+          "start": 66
+        },
+        {
+          "end": 99,
+          "start": 94
+        },
+        {
+          "end": 123,
+          "start": 118
+        }
+      ]
+    },
+    "end": 123,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 2,
+    "id": 77,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b: bool, spare):\n    if not a:\n        ink()\n    if not b:\n        ink()\n    if a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 73,
+          "start": 68
+        },
+        {
+          "end": 108,
+          "start": 103
+        },
+        {
+          "end": 142,
+          "start": 137
+        }
+      ]
+    },
+    "end": 151,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 78,
+    "lo": 1,
+    "source": "void ink(void);\nvoid draw(_Bool a, _Bool b) {\n    if (!a) {\n        ink();\n    }\n    if (!b) {\n        ink();\n    }\n    if (a) {\n        ink();\n    }\n}\n",
+    "start": 16
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 83,
+          "start": 78
+        },
+        {
+          "end": 118,
+          "start": 113
+        },
+        {
+          "end": 152,
+          "start": 147
+        }
+      ]
+    },
+    "end": 161,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 79,
+    "lo": 1,
+    "source": "/* 笔 */\nvoid ink(void);\nvoid draw(_Bool a, _Bool b) {\n    if (!a) {\n        ink();\n    }\n    if (!b) {\n        ink();\n    }\n    if (a) {\n        ink();\n    }\n}\n",
+    "start": 26
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 92,
+          "start": 87
+        },
+        {
+          "end": 127,
+          "start": 122
+        },
+        {
+          "end": 161,
+          "start": 156
+        }
+      ]
+    },
+    "end": 170,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 80,
+    "lo": 1,
+    "source": "#include <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (!a) {\n        ink();\n    }\n    if (!b) {\n        ink();\n    }\n    if (a) {\n        ink();\n    }\n}\n",
+    "start": 37
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 99,
+          "start": 94
+        },
+        {
+          "end": 134,
+          "start": 129
+        },
+        {
+          "end": 168,
+          "start": 163
+        }
+      ]
+    },
+    "end": 177,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 81,
+    "lo": 1,
+    "source": "  # include   <stdbool.h>  \nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (!a) {\n        ink();\n    }\n    if (!b) {\n        ink();\n    }\n    if (a) {\n        ink();\n    }\n}\n",
+    "start": 44
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 111,
+          "start": 106
+        },
+        {
+          "end": 146,
+          "start": 141
+        },
+        {
+          "end": 180,
+          "start": 175
+        }
+      ]
+    },
+    "end": 189,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 82,
+    "lo": 1,
+    "source": "/* 笔 */ #include <stdbool.h> // brush\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (!a) {\n        ink();\n    }\n    if (!b) {\n        ink();\n    }\n    if (a) {\n        ink();\n    }\n}\n",
+    "start": 56
+  },
+  {
+    "contract": {
+      "maximum": 2,
+      "sites": [
+        {
+          "end": 107,
+          "start": 102
+        },
+        {
+          "end": 142,
+          "start": 137
+        },
+        {
+          "end": 176,
+          "start": 171
+        }
+      ]
+    },
+    "end": 185,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 2,
+    "id": 83,
+    "lo": 1,
+    "source": "#include /* standard */ <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (!a) {\n        ink();\n    }\n    if (!b) {\n        ink();\n    }\n    if (a) {\n        ink();\n    }\n}\n",
+    "start": 52
+  },
+  {
+    "contract": {
+      "maximum": 3,
+      "sites": [
+        {
+          "end": 60,
+          "start": 55
+        },
+        {
+          "end": 88,
+          "start": 83
+        },
+        {
+          "end": 112,
+          "start": 107
+        },
+        {
+          "end": 126,
+          "start": 121
+        },
+        {
+          "end": 136,
+          "start": 131
+        }
+      ]
+    },
+    "end": 136,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 5,
+    "id": 84,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b: bool):\n    if a:\n        ink()\n        ink()\n        ink()\n    if b:\n        ink()\n        ink()\n    ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 3,
+      "sites": [
+        {
+          "end": 54,
+          "start": 49
+        },
+        {
+          "end": 82,
+          "start": 77
+        },
+        {
+          "end": 106,
+          "start": 101
+        },
+        {
+          "end": 120,
+          "start": 115
+        },
+        {
+          "end": 130,
+          "start": 125
+        }
+      ]
+    },
+    "end": 130,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 5,
+    "id": 85,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a, b: bool):\n    if a:\n        ink()\n        ink()\n        ink()\n    if b:\n        ink()\n        ink()\n    ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 3,
+      "sites": [
+        {
+          "end": 66,
+          "start": 61
+        },
+        {
+          "end": 94,
+          "start": 89
+        },
+        {
+          "end": 118,
+          "start": 113
+        },
+        {
+          "end": 132,
+          "start": 127
+        },
+        {
+          "end": 142,
+          "start": 137
+        }
+      ]
+    },
+    "end": 142,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 5,
+    "id": 86,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b, spare: int):\n    if a:\n        ink()\n        ink()\n        ink()\n    if b:\n        ink()\n        ink()\n    ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 3,
+      "sites": [
+        {
+          "end": 58,
+          "start": 53
+        },
+        {
+          "end": 86,
+          "start": 81
+        },
+        {
+          "end": 110,
+          "start": 105
+        },
+        {
+          "end": 124,
+          "start": 119
+        },
+        {
+          "end": 134,
+          "start": 129
+        }
+      ]
+    },
+    "end": 134,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 5,
+    "id": 87,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: int, b: int):\n    if a:\n        ink()\n        ink()\n        ink()\n    if b:\n        ink()\n        ink()\n    ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 3,
+      "sites": [
+        {
+          "end": 60,
+          "start": 55
+        },
+        {
+          "end": 88,
+          "start": 83
+        },
+        {
+          "end": 112,
+          "start": 107
+        },
+        {
+          "end": 126,
+          "start": 121
+        },
+        {
+          "end": 136,
+          "start": 131
+        }
+      ]
+    },
+    "end": 136,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 5,
+    "id": 88,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a, b, spare: str):\n    if a:\n        ink()\n        ink()\n        ink()\n    if b:\n        ink()\n        ink()\n    ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 3,
+      "sites": [
+        {
+          "end": 67,
+          "start": 62
+        },
+        {
+          "end": 95,
+          "start": 90
+        },
+        {
+          "end": 119,
+          "start": 114
+        },
+        {
+          "end": 133,
+          "start": 128
+        },
+        {
+          "end": 143,
+          "start": 138
+        }
+      ]
+    },
+    "end": 143,
+    "file": "brush.py",
+    "guard": false,
+    "hi": 5,
+    "id": 89,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool, b: bool, spare):\n    if a:\n        ink()\n        ink()\n        ink()\n    if b:\n        ink()\n        ink()\n    ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 3,
+      "sites": [
+        {
+          "end": 72,
+          "start": 67
+        },
+        {
+          "end": 102,
+          "start": 97
+        },
+        {
+          "end": 136,
+          "start": 131
+        },
+        {
+          "end": 151,
+          "start": 146
+        },
+        {
+          "end": 168,
+          "start": 163
+        }
+      ]
+    },
+    "end": 171,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 5,
+    "id": 90,
+    "lo": 1,
+    "source": "void ink(void);\nvoid draw(_Bool a, _Bool b) {\n    if (a) {\n        ink();\n        ink();\n        ink();\n    }\n    if (b) {\n        ink();\n        ink();\n    }\n    ink();\n}\n",
+    "start": 16
+  },
+  {
+    "contract": {
+      "maximum": 3,
+      "sites": [
+        {
+          "end": 82,
+          "start": 77
+        },
+        {
+          "end": 112,
+          "start": 107
+        },
+        {
+          "end": 146,
+          "start": 141
+        },
+        {
+          "end": 161,
+          "start": 156
+        },
+        {
+          "end": 178,
+          "start": 173
+        }
+      ]
+    },
+    "end": 181,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 5,
+    "id": 91,
+    "lo": 1,
+    "source": "/* 笔 */\nvoid ink(void);\nvoid draw(_Bool a, _Bool b) {\n    if (a) {\n        ink();\n        ink();\n        ink();\n    }\n    if (b) {\n        ink();\n        ink();\n    }\n    ink();\n}\n",
+    "start": 26
+  },
+  {
+    "contract": {
+      "maximum": 3,
+      "sites": [
+        {
+          "end": 91,
+          "start": 86
+        },
+        {
+          "end": 121,
+          "start": 116
+        },
+        {
+          "end": 155,
+          "start": 150
+        },
+        {
+          "end": 170,
+          "start": 165
+        },
+        {
+          "end": 187,
+          "start": 182
+        }
+      ]
+    },
+    "end": 190,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 5,
+    "id": 92,
+    "lo": 1,
+    "source": "#include <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n        ink();\n        ink();\n    }\n    if (b) {\n        ink();\n        ink();\n    }\n    ink();\n}\n",
+    "start": 37
+  },
+  {
+    "contract": {
+      "maximum": 3,
+      "sites": [
+        {
+          "end": 98,
+          "start": 93
+        },
+        {
+          "end": 128,
+          "start": 123
+        },
+        {
+          "end": 162,
+          "start": 157
+        },
+        {
+          "end": 177,
+          "start": 172
+        },
+        {
+          "end": 194,
+          "start": 189
+        }
+      ]
+    },
+    "end": 197,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 5,
+    "id": 93,
+    "lo": 1,
+    "source": "  # include   <stdbool.h>  \nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n        ink();\n        ink();\n    }\n    if (b) {\n        ink();\n        ink();\n    }\n    ink();\n}\n",
+    "start": 44
+  },
+  {
+    "contract": {
+      "maximum": 3,
+      "sites": [
+        {
+          "end": 110,
+          "start": 105
+        },
+        {
+          "end": 140,
+          "start": 135
+        },
+        {
+          "end": 174,
+          "start": 169
+        },
+        {
+          "end": 189,
+          "start": 184
+        },
+        {
+          "end": 206,
+          "start": 201
+        }
+      ]
+    },
+    "end": 209,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 5,
+    "id": 94,
+    "lo": 1,
+    "source": "/* 笔 */ #include <stdbool.h> // brush\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n        ink();\n        ink();\n    }\n    if (b) {\n        ink();\n        ink();\n    }\n    ink();\n}\n",
+    "start": 56
+  },
+  {
+    "contract": {
+      "maximum": 3,
+      "sites": [
+        {
+          "end": 106,
+          "start": 101
+        },
+        {
+          "end": 136,
+          "start": 131
+        },
+        {
+          "end": 170,
+          "start": 165
+        },
+        {
+          "end": 185,
+          "start": 180
+        },
+        {
+          "end": 202,
+          "start": 197
+        }
+      ]
+    },
+    "end": 205,
+    "file": "brush.c",
+    "guard": false,
+    "hi": 5,
+    "id": 95,
+    "lo": 1,
+    "source": "#include /* standard */ <stdbool.h>\nvoid ink(void);\nvoid draw(bool a, bool b) {\n    if (a) {\n        ink();\n        ink();\n        ink();\n    }\n    if (b) {\n        ink();\n        ink();\n    }\n    ink();\n}\n",
+    "start": 52
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 51,
+          "start": 46
+        },
+        {
+          "end": 93,
+          "start": 88
+        }
+      ]
+    },
+    "end": 93,
+    "file": "brush.py",
+    "guard": true,
+    "hi": 2,
+    "id": 96,
+    "lo": 0,
+    "source": "# 笔画\ndef draw(a: bool):\n    if a:\n        ink()\n    a = not a\n    if not a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 51,
+          "start": 46
+        },
+        {
+          "end": 89,
+          "start": 84
+        }
+      ]
+    },
+    "end": 89,
+    "file": "brush.py",
+    "guard": true,
+    "hi": 1,
+    "id": 97,
+    "lo": 0,
+    "source": "# 笔画\ndef draw(a: bool):\n    if a:\n        ink()\n    a = False\n    if a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 51,
+          "start": 46
+        },
+        {
+          "end": 88,
+          "start": 83
+        }
+      ]
+    },
+    "end": 88,
+    "file": "brush.py",
+    "guard": true,
+    "hi": 2,
+    "id": 98,
+    "lo": 1,
+    "source": "# 笔画\ndef draw(a: bool):\n    if a:\n        ink()\n    a = True\n    if a:\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 110,
+          "start": 105
+        },
+        {
+          "end": 143,
+          "start": 138
+        }
+      ]
+    },
+    "end": 143,
+    "file": "brush.py",
+    "guard": true,
+    "hi": 2,
+    "id": 99,
+    "lo": 0,
+    "source": "# 笔画\nseen = []\ndef mark():\n    seen.append(1)\n    return bool\ndef draw(a: mark()):\n    if a:\n        ink()\n    pass\n    if a:\n        ink()\n",
+    "start": 66
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 117,
+          "start": 112
+        },
+        {
+          "end": 154,
+          "start": 149
+        }
+      ]
+    },
+    "end": 154,
+    "file": "brush.py",
+    "guard": true,
+    "hi": 1,
+    "id": 100,
+    "lo": 1,
+    "source": "# 笔画\nseen = []\ndef mark():\n    seen.append(1)\n    return bool\ndef draw(a, spare: mark()):\n    if a:\n        ink()\n    pass\n    if not a:\n        ink()\n",
+    "start": 66
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 53,
+          "start": 48
+        },
+        {
+          "end": 93,
+          "start": 88
+        }
+      ]
+    },
+    "end": 93,
+    "file": "brush.py",
+    "guard": true,
+    "hi": 2,
+    "id": 101,
+    "lo": 0,
+    "source": "# 笔画\ndef draw(a, choose):\n    if a:\n        ink()\n    pass\n    if choose():\n        ink()\n",
+    "start": 9
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 53,
+          "start": 48
+        },
+        {
+          "end": 84,
+          "start": 79
+        }
+      ]
+    },
+    "end": 87,
+    "file": "brush.c",
+    "guard": true,
+    "hi": 2,
+    "id": 102,
+    "lo": 0,
+    "source": "void ink(void);\nvoid draw(_Bool a) {\n    if (a) ink();\n    a = !a;\n    if (!a) ink();\n}\n",
+    "start": 16
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 53,
+          "start": 48
+        },
+        {
+          "end": 82,
+          "start": 77
+        }
+      ]
+    },
+    "end": 85,
+    "file": "brush.c",
+    "guard": true,
+    "hi": 1,
+    "id": 103,
+    "lo": 0,
+    "source": "void ink(void);\nvoid draw(_Bool a) {\n    if (a) ink();\n    a = 0;\n    if (a) ink();\n}\n",
+    "start": 16
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 76,
+          "start": 71
+        },
+        {
+          "end": 105,
+          "start": 100
+        }
+      ]
+    },
+    "end": 108,
+    "file": "brush.c",
+    "guard": true,
+    "hi": 1,
+    "id": 104,
+    "lo": 1,
+    "source": "#define FLIP(x) (!(x))\nvoid ink(void);\nvoid draw(_Bool a) {\n    if (a) ink();\n    \n    if (FLIP(a)) ink();\n}\n",
+    "start": 39
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 73,
+          "start": 68
+        },
+        {
+          "end": 102,
+          "start": 97
+        }
+      ]
+    },
+    "end": 105,
+    "file": "brush.c",
+    "guard": true,
+    "hi": 2,
+    "id": 105,
+    "lo": 0,
+    "source": "#define SAME(x) (x)\nvoid ink(void);\nvoid draw(_Bool a) {\n    if (a) ink();\n    \n    if (SAME(a)) ink();\n}\n",
+    "start": 36
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 71,
+          "start": 66
+        },
+        {
+          "end": 100,
+          "start": 95
+        }
+      ]
+    },
+    "end": 103,
+    "file": "brush.c",
+    "guard": true,
+    "hi": 2,
+    "id": 106,
+    "lo": 1,
+    "source": "#define bool _Bool\nvoid ink(void);\nvoid draw(bool a) {\n    if (a) ink();\n    a = 1;\n    if (a) ink();\n}\n",
+    "start": 35
+  },
+  {
+    "contract": {
+      "maximum": 1,
+      "sites": [
+        {
+          "end": 76,
+          "start": 71
+        },
+        {
+          "end": 106,
+          "start": 101
+        }
+      ]
+    },
+    "end": 109,
+    "file": "brush.c",
+    "guard": true,
+    "hi": 2,
+    "id": 107,
+    "lo": 0,
+    "source": "void ink(void);\nvoid draw(_Bool a, _Bool (*choose)(void)) {\n    if (a) ink();\n    \n    if (choose()) ink();\n}\n",
+    "start": 16
+  }
+]

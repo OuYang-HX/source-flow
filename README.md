@@ -1,4 +1,4 @@
-# source-flow 0.36.0
+# source-flow 0.37.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -396,6 +396,10 @@ print(value.to_dict())
 
 批量使用 `ev.at_many(file, [(start, end, text), ...])`。预期原文可填 `None`。复用同一个 `Evaluator` 时，每份输入只解析一次。每个实例仅供串行调用。
 
+### 让 PR 检视器判断下一步
+
+用 `Inspector.decide_many` 在同一个快照里混合不同文件、位置和事实。每项返回 `Decision`，只有 `reason == Reason.SOLVED` 表示该问题在给定前提下有完整答案。业务判定还需要检查答案本身。未决项保留在检视队列中。[示例、分类依据与限制](evaluation/quality/decisions.md)给出了输入错误和预算耗尽的处理方式。
+
 ### 只重新解析有变化的文件
 
 ```python
@@ -480,6 +484,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.35 局部修改与分派](evaluation/quality/updates.md)提供 `review --incremental-syntax` 和 `Inspector(..., incremental_syntax=True)`。11 种语法、三台机器每台完成 286 项等价性检查。宽改和小文件常有额外成本。Java 关联分派在独立组同时给准值和位置 72/76，4 项未决。Go 形参分组修正后，已见变体 118/130 → 130/130，保留首次记录。
 
 [0.36 单次进入函数的联合调用次数](evaluation/quality/totals.md)按同一入口条件合并指定位置，支持十种过程语法的不同子集。首次盲测 148/188 个有界问题给出精确范围，40 个未决，另有 20 个保护用例全部拒绝。更新后[逐项矩阵](evaluation/quality/results/totals/overview.csv)含 190/957 个有练习的编号，公开场景评分仍为 6 个。
+
+[0.37 逐项判定](evaluation/quality/decisions.md)提供 `decide` 和 `decide_many`，可区分超限、暂不支持、输入或源码问题，并为缺少分类依据的旧结果保留未决。Python 与 C 调用计数在独立确认组由 16/96 提高到 65/96，31 项仍未决。首次混合判定测试未通过，5 个不同问题的预期与结果不符。密集的 `value` 新接口有额外耗时。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
