@@ -27,20 +27,22 @@ def _collections():
     return [gen["collections"] for gen in gc.get_stats()]
 
 
-def _cases(include_python):
+def _cases(include_python, all_modes=False):
+    if all_modes:
+        return [list(case) for case in review_cost.SETS]
     if not include_python:
         return CASES
     return CASES + [["py", *case[1:]] for case in CASES]
 
 
-def _worker(tree, rounds, index, include_python=False):
+def _worker(tree, rounds, index, include_python=False, all_modes=False):
     import jstring
     from jstring.review import review
     from evaluation.cwe.replay import engine_digest
     _check(Path(jstring.__file__).resolve().parent == (tree / "jstring").resolve(), "wrong worker")
     engine = engine_digest()
     results = []
-    for case in _cases(include_python):
+    for case in _cases(include_python, all_modes):
         _, digest = review_cost.observe(review, case)
         results.append(dict(case=case, evidence=digest, rows=[]))
     for i in range(rounds):
@@ -64,13 +66,13 @@ def _worker(tree, rounds, index, include_python=False):
     return dict(engine=engine, cases=results)
 
 
-def summarize(pairs, *, include_python=False):
+def summarize(pairs, *, include_python=False, all_modes=False):
     _check(len(pairs) >= 2 and len(pairs) % 2 == 0, "unbalanced measurements")
     engines = {k: {p[k]["engine"] for p in pairs} for k in ("base", "head")}
     _check(all(len(v) == 1 for v in engines.values()) and engines["base"] != engines["head"],
            "different engines required")
     work = []
-    expected = _cases(include_python)
+    expected = _cases(include_python, all_modes)
     for n, case in enumerate(expected):
         hashes = set()
         stats = dict(case=case)
@@ -94,7 +96,7 @@ def summarize(pairs, *, include_python=False):
     return work
 
 
-def run(before, after, workers=12, rounds=18, *, include_python=False):
+def run(before, after, workers=12, rounds=18, *, include_python=False, all_modes=False):
     _check(workers % 2 == 0 and workers >= 2 and rounds > 0, "choose even pairs and positive rounds")
     paths = dict(base=before.resolve(), head=after.resolve())
     pairs = []
@@ -105,11 +107,11 @@ def run(before, after, workers=12, rounds=18, *, include_python=False):
                    "import sys;sys.path.insert(0,sys.argv[1]);import jstring;sys.path.pop(0);"
                    "from pathlib import Path;from evaluation.quality.review_variance import _worker;"
                    "import json;print(json.dumps(_worker(Path(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),"
-                   "bool(int(sys.argv[4])))))",
-                   str(paths[key]), str(rounds), str(i), str(int(include_python))]
+                   "bool(int(sys.argv[4])),bool(int(sys.argv[5])))))",
+                   str(paths[key]), str(rounds), str(i), str(int(include_python)), str(int(all_modes))]
             pair[key] = json.loads(subprocess.check_output(cmd, timeout=180))
         pairs.append(pair)
-    return dict(pairs=pairs, stats=summarize(pairs, include_python=include_python))
+    return dict(pairs=pairs, stats=summarize(pairs, include_python=include_python, all_modes=all_modes))
 
 
 if __name__ == "__main__":
@@ -119,4 +121,5 @@ if __name__ == "__main__":
     cli.add_argument("--workers", type=int, default=12)
     cli.add_argument("--rounds", type=int, default=18)
     cli.add_argument("--include-python", action="store_true")
+    cli.add_argument("--all-modes", action="store_true", help="include all ten Java and Python review modes")
     print(_json(run(**vars(cli.parse_args()))).decode().strip())

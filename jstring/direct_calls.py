@@ -75,11 +75,13 @@ def _declarator(node: Node | None) -> Node | None:
     raise Unresolved("declarator nesting limit exceeded")
 
 
-def parameters(unit: Node, lang: str) -> tuple[Node, ...]:
+def parameters(unit: Node, lang: str, *, declaration=False) -> tuple[Node, ...]:
     """Return only the identifier nodes in plain positional signatures."""
     lang = _language(lang)
     _require(isinstance(unit, Node) and unit.type in FUNCTIONS and not unit.has_error
-             and not unit.child_by_field_name("type_parameters") and unit.child_by_field_name("body"),
+             and not unit.child_by_field_name("type_parameters") and
+             (unit.child_by_field_name("body") or
+              declaration and lang == "java" and unit.type == "method_declaration"),
              "unsupported function signature")
     signature = _declarator(unit.child_by_field_name("declarator")) if lang in _C else unit
     _require(signature is not None and signature.child_count <= 256, "unsupported signature")

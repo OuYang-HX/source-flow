@@ -54,6 +54,21 @@ class _Site:
         else:
             data = dict(self.facts)
             if not include_values:
+                if "scoped_symbols" in data and "symbols" in data["scoped_symbols"]:
+                    data["scoped_symbols"] = dict(data["scoped_symbols"], symbols=[
+                        {k: v for k, v in symbol.items() if k != "name"}
+                        for symbol in data["scoped_symbols"]["symbols"]])
+                if "finite_influence" in data:
+                    data["finite_influence"] = {k: v for k, v in data["finite_influence"].items()
+                                                if k not in {"inputs", "parameters"}}
+                if "number_bits" in data:
+                    data["number_bits"] = {k: v for k, v in data["number_bits"].items()
+                                           if k not in {"value", "storedValue", "mathValue", "domain", "operations"}}
+                for name in ("native_updates", "go_updates"):
+                    if name in data:
+                        data[name] = {k: v for k, v in data[name].items()
+                                      if k not in {"before", "mathematical", "operation", "stored",
+                                                   "storedIntervals", "expressionValue"}}
                 if "int_summaries" in data:
                     data["int_summaries"] = {k: v for k, v in data["int_summaries"].items()
                                              if k not in {"inputs", "values", "sites"}}
@@ -72,12 +87,13 @@ class _Site:
                             fact[mode] = {k: v for k, v in fact[mode].items() if k not in {"rows", "witnesses"}}
                 if "object_paths" in data:
                     data["object_paths"] = {k: v for k, v in data["object_paths"].items() if k != "paths"}
-                if "contexts" in data and "contexts" in data["contexts"]:
-                    data["contexts"] = dict(data["contexts"], contexts=[
-                        {k: v for k, v in row.items() if k != "value"}
-                        for row in data["contexts"]["contexts"]])
+                for name in ("contexts", "allocation_contexts"):
+                    if name in data and "contexts" in data[name]:
+                        data[name] = dict(data[name], contexts=[
+                            {k: v for k, v in row.items() if k != "value"}
+                            for row in data[name]["contexts"]])
                 for key in ("value", "interproc", "state", "constraints", "integer_state", "integer_constraints",
-                            "partition_state", "partition_constraints",
+                            "partition_state", "partition_constraints", "inferred_constraints",
                             "relations", "conversions",
                             "shifts", "shift_operands", "quotients", "guards", "truth", "text_units",
                             "sql_logic", "representation", "iterations", "declared_truth", "boxing",

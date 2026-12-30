@@ -27,7 +27,8 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "copy_members", "text_comparison", "return_origins", "call_binding", "size_measure",
                "object_paths", "event_protocol", "declaration_binding", "exception_routes",
                "assertion_paths", "module_bindings", "int_summaries", "completion_order",
-               "guarded_events", "event_balance")
+               "guarded_events", "event_balance", "native_updates", "go_updates",
+               "number_bits", "finite_influence")
 _INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
 _PARTITION_FACTS = {"partition_state": "state", "partition_constraints": "constraints"}
 _RESOLVER_ONLY = frozenset({"arity", "call_binding", "declaration_binding"})
@@ -35,7 +36,7 @@ SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "co
                "identities", "slice", "shifts", "quotients", "loops", "callers", "guards", "binding", "arity",
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
                "use_paths", "truth", "shift_operands", "text_units", "extensions", *_ADDITIONAL, *_INTEGER_FACTS,
-               *_PARTITION_FACTS)
+               *_PARTITION_FACTS, "allocation_contexts", "inferred_constraints", "scoped_symbols")
 _LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic",
                   "representation", "iterations", "uses", "arguments", "promotions", "use_paths", "truth",
                   "shift_operands", "text_units", "extensions", *_ADDITIONAL}
@@ -343,7 +344,8 @@ def _detach_flow(report):
     return result
 
 
-_FLOW_FACTS = frozenset({"state", "constraints", "reachability", *_INTEGER_FACTS, *_PARTITION_FACTS})
+_FLOW_FACTS = frozenset({"state", "constraints", "reachability", *_INTEGER_FACTS, *_PARTITION_FACTS,
+                         "inferred_constraints"})
 
 
 def _detach_facts(data):
@@ -367,9 +369,9 @@ class Inspector:
         self._scopes = _SnapshotScopes()
         self._resolver = self._call_values = self._roles = self._aliases = self._dataflow = None
         self._dependencies = self._callers = None
-        self._contexts = None
+        self._contexts = self._allocation_contexts = None
         self._special = self._python = None
-        self._projections = self._integer_flow = self._partition_flow = None
+        self._projections = self._integer_flow = self._partition_flow = self._inferred_flow = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
         view = Inspector(self.evaluator.updated(sources, languages=languages))
@@ -543,6 +545,14 @@ class Inspector:
             from .declaration_binding import describe
         elif key == "int_summaries":
             from .int_summaries import describe
+        elif key == "finite_influence":
+            from .finite_influence import describe
+        elif key == "native_updates":
+            from .native_updates import describe
+        elif key == "go_updates":
+            from .go_updates import describe
+        elif key == "number_bits":
+            from .number_bits import describe
         elif key == "completion_order":
             from .completion_order import describe
         elif key == "event_protocol":
@@ -612,6 +622,24 @@ class Inspector:
         if key == "dominance":
             from .control_plus import describe
             return describe(unit, node)
+        if key == "scoped_symbols":
+            from .scoped_symbols import describe
+            return describe(unit, node)
+        if key == "allocation_contexts":
+            if unit.lang != "java":
+                return dict(complete=False, reasons=["requires Java allocation contexts"])
+            if self._allocation_contexts is None:
+                from .allocation_contexts import AllocationContexts
+                self._allocation_contexts = AllocationContexts(self.evaluator, self._unit)
+            return self._allocation_contexts.describe(file, node, unit)
+        if key == "inferred_constraints":
+            if unit.lang != "java":
+                return dict(complete=False, reasons=["requires Java integral storage"])
+            if self._inferred_flow is None:
+                from .inferred_constraints import DeclaredCalls, InferredFlow
+                resolver = DeclaredCalls(self.evaluator, unit_for=self._unit)
+                self._inferred_flow = InferredFlow(self.evaluator, resolver, self._unit)
+            return self._inferred_flow.describe("inferred", file, node, unit)
         if key in _INTEGER_FACTS:
             if unit.lang != "java":
                 return dict(complete=False, reasons=["requires Java integral storage"])

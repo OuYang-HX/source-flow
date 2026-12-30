@@ -93,6 +93,20 @@ def _span(ev, file, row):
     return ev.exact_node(file, start, end)
 
 
+def _input_bounds(ev, file, rows):
+    import re
+    result = []
+    for row in _array(rows, 16):
+        _shape(row, "start", "end", "lower", "upper")
+        for key in ("lower", "upper"):
+            token = row[key]
+            _require(type(token) is str and len(token) <= 20 and re.fullmatch(r"0|-?[1-9][0-9]*", token),
+                     "expected a canonical decimal string")
+        _require(int(row["lower"]) <= int(row["upper"]), "expected an ordered interval")
+        result.append((_span(ev, file, row), row["lower"], row["upper"]))
+    return tuple(result)
+
+
 def _api(ev, obj):
     from .api_contracts import Declaration, Platform, Prohibition
 
@@ -118,6 +132,11 @@ def _api(ev, obj):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "allocation_contexts":
+        from .allocation_contexts import describe
+        _shape(obj, "closedParentImports")
+        _require(_flag(obj["closedParentImports"]), "expected a closed superclass import set")
+        return describe, True
     if fact == "path_counts":
         from .path_counts import PathContract, describe
         return describe, PathContract(file, node, _maximum(obj))
@@ -139,8 +158,27 @@ def _bind(ev, file, node, fact, obj):
         inputs = tuple(tuple(_flag(n) for n in _array(row, 8))
                        for row in _array(obj["inputs"], 256))
         return describe, AssertionContract(file, node, inputs)
-    if fact == "int_summaries":
+    if fact == "native_updates":
+        from .native_updates import NativeUpdateContract, describe
+        from .promotions import _MODELS
+        _shape(obj, "model", "inputs")
+        model = obj["model"]
+        _require(type(model) is str and model in _MODELS, "unsupported integer width model")
+        return describe, NativeUpdateContract(file, node, model, _input_bounds(ev, file, obj["inputs"]))
+    if fact == "go_updates":
+        from .go_updates import GoUpdateContract, describe
+        _shape(obj, "inputs")
+        return describe, GoUpdateContract(file, node, _input_bounds(ev, file, obj["inputs"]))
+    if fact == "number_bits":
+        from .number_bits import NumberBitsContract, describe
+        _shape(obj, "required")
+        _require(type(obj["required"]) is str and obj["required"] == "mathematical-integer",
+                 "expected a mathematical-integer requirement")
+        return describe, NumberBitsContract(file, node, obj["required"])
+    if fact in ("int_summaries", "finite_influence"):
         from .int_summaries import IntSummaryContract, describe
+        if fact == "finite_influence":
+            from .finite_influence import describe
         _shape(obj, "intervals")
         pairs = []
         for pair in _array(obj["intervals"], 4):

@@ -116,12 +116,15 @@ class Contexts:
         self.depth, self.paths, self.steps, self.expansions = limits
         self.cache, self.weight = OrderedDict(), 0
 
+    def _query(self):
+        return _Query(self)
+
     def describe(self, file, node, unit):
         key = file, node, unit.node
         if key in self.cache:
             self.cache.move_to_end(key)
             return self.cache[key][0]
-        query = _Query(self)
+        query = self._query()
         try:
             _require(unit.node.type in FUNCTIONS and unit.lang != "sql", "requires a supported function")
             _require(self.flow.ev.exact_node(file, *node.byte_range) == node, "outside query snapshot")
@@ -263,6 +266,9 @@ class _Query:
         self.note(edge.file, "call", edge.site)
         return tuple(v.values[0] for v in constants)
 
+    def parameter_type(self, formal, lang, c_bool):
+        return declared(formal, lang, c_bool=c_bool)
+
     def bind(self, edge, view, constants):
         values = {}
         lang = self.flow.ev.language_of(edge.target.file)
@@ -272,7 +278,7 @@ class _Query:
             self.note(edge.target.file, "formal", formal)
             value = constants[i] if constants is not None else self.value(view, actual)
             c_bool = (lambda key: self.flow.ev._c_bool_context(edge.target.file, key)) if lang == "c" else None
-            storage = declared(formal, lang, c_bool=c_bool)
+            storage = self.parameter_type(formal, lang, c_bool)
             if lang in {"c", "cpp"}:
                 if storage == "boolean":
                     value = bool(value)

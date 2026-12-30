@@ -130,6 +130,7 @@ def _refine(value, op, test, lang):
 
 
 class _Interpreter(Interpreter):
+    apply = staticmethod(_apply)
     assume = staticmethod(partial(assume, refine=_refine))
 
     def _storage(self, owner, key):
@@ -201,7 +202,7 @@ class _Interpreter(Interpreter):
             return UNKNOWN.via(current.steps, value.steps)
         # For integral +, -, *, bitwise operators and division the low
         # storage bits are unchanged if the RHS promoted an int to long.
-        result = _apply(op[:-1], current, value, 64 if storage == "long" else 32)
+        result = self.apply(op[:-1], current, value, 64 if storage == "long" else 32)
         # The normal heap store performs a plain assignment conversion.
         # A compound write first converts back to the cell's declared width.
         return store(result, storage, wrap=True) if location else result
@@ -250,7 +251,7 @@ class _Interpreter(Interpreter):
                 left, op, right = items
                 a, b = self.walk(left), self.walk(right)
                 width = self._width(node) if op.type in _EXTRA else None
-                return _apply(op.type, a, b, width)
+                return self._binary_result(left, op.type, right, a, b, width)
         if kind == "unary_expression" and node.child_count <= 8:
             items = parts(node)
             if len(items) == 2 and items[0].type in {"-", "+", "~"}:
@@ -267,8 +268,11 @@ class _Interpreter(Interpreter):
                     return result
                 if op.type == "+":
                     return value
-                return _apply("^" if op.type == "~" else "*", value, literal(-1), self._width(node))
+                return self.apply("^" if op.type == "~" else "*", value, literal(-1), self._width(node))
         return super()._eval(node)
+
+    def _binary_result(self, left, op, right, a, b, width):
+        return self.apply(op, a, b, width)
 
     def _immutable(self, node, value):
         if self.constants is None:

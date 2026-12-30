@@ -20,7 +20,7 @@ def target(node):
     return children[0] if len(children) == 1 else None
 
 
-def _embedded(node, kind, bindings, *, calls=False):
+def _embedded(node, kind, bindings, *, calls=False, fresh=False):
     # Do not resume an interrupted evaluation with a partial assignment.
     if node.has_error or node.descendant_count > 256 or node.end_byte-node.start_byte > 4096:
         return None
@@ -53,8 +53,17 @@ def _embedded(node, kind, bindings, *, calls=False):
             # silently discard evaluation of a computed receiver.
             receiver = item.child_by_field_name("object")
             args = item.child_by_field_name("arguments")
-            if ((receiver and receiver.type not in {"identifier", "this"})
-                    or item.child_by_field_name("type_arguments") or args is None
+            if fresh and receiver and receiver.type == "object_creation_expression":
+                # This mode is restricted to the allocation-aware flow.
+                # Receiver proof and dispatch still happen at the call.
+                hint = receiver.child_by_field_name("type")
+                values = receiver.child_by_field_name("arguments")
+                if (not hint or hint.type != "type_identifier" or not values or _parts(values)
+                        or _parts(receiver) != [hint, values]):
+                    return None
+            elif receiver and receiver.type not in {"identifier", "this"}:
+                return None
+            if (item.child_by_field_name("type_arguments") or args is None
                     or args.named_child_count > 16 or item.child_count > 12):
                 return None
             work.extend(_parts(args))

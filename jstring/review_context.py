@@ -39,8 +39,8 @@ def _fact_summary(side: dict) -> dict:
             info.update(point=fact["point"], mustAlias=must, mayAlias=len(fact["pairs"]) - must,
                         mutations=len(fact["mutations"]), effects=fact["effects"])
         if name in {"state", "constraints", "integer_state", "integer_constraints", "types",
-                    "partition_state", "partition_constraints"}:
-            for field in ("nullness", "basis", "elementKind", "point", "partitionCount",
+                    "partition_state", "partition_constraints", "inferred_constraints"}:
+            for field in ("nullness", "basis", "elementKind", "point", "partitionCount", "storageType",
                           "partitionFallback", "unresolvedCall"):
                 if field in fact:
                     info[field] = fact[field]
@@ -161,7 +161,7 @@ def _fact_summary(side: dict) -> dict:
             info.update(edges=len(fact["edges"]), openParameters=len(fact["openParameters"]),
                         scope=fact["scope"], indexed=fact["indexUsed"])
             info["depth"] = max((e["depth"] for e in fact["edges"]), default=0)
-        if name == "contexts" and "contexts" in fact:
+        if name in {"contexts", "allocation_contexts"} and "contexts" in fact:
             rows = fact["contexts"]
             info.update(scope=fact["scope"], contexts=len(rows),
                         unresolved=sum(not r["complete"] for r in rows),
@@ -175,9 +175,17 @@ def _fact_summary(side: dict) -> dict:
                 info.update(point=fact["point"], allocations=len(fact["allocations"]),
                             callCount=len(fact["calls"]), fields=len(fact["fields"]),
                             assumptions=fact["assumptions"])
-        if name == "int_summaries" and "status" in fact:
-            info.update(status=fact["status"], parameters=len(fact["parameters"]),
-                        assumptions=fact["assumptions"])
+        if name in {"native_updates", "go_updates"} and "preservation" in fact:
+            info.update(storageType=fact["storageType"], operator=fact["operator"],
+                        preservation=fact["preservation"], assumptions=fact["assumptions"])
+        if name == "number_bits" and "comparison" in fact:
+            info.update(comparison=fact["comparison"], assumptions=fact["assumptions"])
+            if "operations" in fact:
+                info["operations"] = len(fact["operations"])
+        if name in {"int_summaries", "finite_influence"} and "status" in fact:
+            info.update(status=fact["status"], assumptions=fact["assumptions"])
+            if "parameters" in fact:
+                info["parameters"] = len(fact["parameters"])
         if name == "completion_order" and "status" in fact:
             info.update(status=fact["status"], assumptions=fact["assumptions"])
             if fact["complete"]:
@@ -215,7 +223,7 @@ def _fact_summary(side: dict) -> dict:
             info["initialization"] = {key: sum(u["status"] == key for u in uses)
                                       for key in ("assigned", "implicit", "unassigned", "mixed", "unknown")}
         if name in {"state", "constraints", "integer_state", "integer_constraints", "types", "value",
-                    "partition_state", "partition_constraints", "reachability"} and fact.get("evidence"):
+                    "partition_state", "partition_constraints", "inferred_constraints", "reachability"} and fact.get("evidence"):
             # Deduplicate positions and retain a short, source-free explanation.
             sites = list(dict.fromkeys((s["file"], s["line"], s["role"])
                                        for s in fact["evidence"] if s["role"] != "signature"))

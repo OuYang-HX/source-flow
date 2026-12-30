@@ -1,0 +1,428 @@
+{
+  "allocation": {
+    "denominator": {
+      "byMode": {
+        "closed": {
+          "callOccurrences": 828,
+          "chains": 552,
+          "families": 66,
+          "reached": 507,
+          "requests": 396,
+          "skipped": 45,
+          "snapshots": 132
+        },
+        "mixed": {
+          "callOccurrences": 36,
+          "chains": 36,
+          "families": 6,
+          "reached": 36,
+          "requests": 36,
+          "skipped": 0,
+          "snapshots": 12
+        },
+        "open": {
+          "callOccurrences": 0,
+          "chains": 0,
+          "families": 12,
+          "reached": 0,
+          "requests": 72,
+          "skipped": 0,
+          "snapshots": 24
+        },
+        "pressure": {
+          "callOccurrences": 906,
+          "chains": 756,
+          "families": 6,
+          "reached": 756,
+          "requests": 36,
+          "skipped": 0,
+          "snapshots": 12
+        }
+      },
+      "callOccurrences": 1770,
+      "chains": 1344,
+      "families": 90,
+      "reached": 1299,
+      "requests": 540,
+      "selections": {
+        "expression": 180,
+        "first": 180,
+        "second": 180
+      },
+      "skipped": 45,
+      "snapshots": 180,
+      "strata": {
+        "boolean": 36,
+        "direct": 36,
+        "gates": 36,
+        "local": 36,
+        "mixed": 36,
+        "open": 36,
+        "other": 36,
+        "overload": 36,
+        "ownership": 36,
+        "parallel": 36,
+        "parentheses": 36,
+        "pressure": 36,
+        "relay": 36,
+        "static": 36,
+        "transport": 36
+      }
+    },
+    "draw": "4e679e8bef49c3f3a9e371a57503616df9cf41b6a6061e5c9f7bff4f72279efc",
+    "labels": "7fb47f3a779a8cda188c0aaad83aa665a4ee97131367195b732caea8f9deae6d",
+    "questions": "3128401004c55dab07e20cd30af6a96d49639a13bc7a4499d2ccccc8ed34d23c",
+    "script": "d1ab66dcaba8ede0c4a622794e338daab561ee3e951c8f25e29feb1f6bcd4050",
+    "splits": {
+      "development": {
+        "denominator": {
+          "byMode": {
+            "closed": {
+              "callOccurrences": 420,
+              "chains": 276,
+              "families": 33,
+              "reached": 258,
+              "requests": 198,
+              "skipped": 18,
+              "snapshots": 66
+            },
+            "mixed": {
+              "callOccurrences": 18,
+              "chains": 18,
+              "families": 3,
+              "reached": 18,
+              "requests": 18,
+              "skipped": 0,
+              "snapshots": 6
+            },
+            "open": {
+              "callOccurrences": 0,
+              "chains": 0,
+              "families": 6,
+              "reached": 0,
+              "requests": 36,
+              "skipped": 0,
+              "snapshots": 12
+            },
+            "pressure": {
+              "callOccurrences": 582,
+              "chains": 546,
+              "families": 3,
+              "reached": 546,
+              "requests": 18,
+              "skipped": 0,
+              "snapshots": 6
+            }
+          },
+          "callOccurrences": 1020,
+          "chains": 840,
+          "families": 45,
+          "reached": 822,
+          "requests": 270,
+          "selections": {
+            "expression": 90,
+            "first": 90,
+            "second": 90
+          },
+          "skipped": 18,
+          "snapshots": 90,
+          "strata": {
+            "boolean": 18,
+            "direct": 18,
+            "gates": 18,
+            "local": 18,
+            "mixed": 18,
+            "open": 18,
+            "other": 18,
+            "overload": 18,
+            "ownership": 18,
+            "parallel": 18,
+            "parentheses": 18,
+            "pressure": 18,
+            "relay": 18,
+            "static": 18,
+            "transport": 18
+          }
+        },
+        "labels": "f458db40fb643465b449e6818e4c7d23a81e7228186aa8b7303a10c38b2dbaa2",
+        "questions": "81e6238906aa952b5bb8f48a51fddb8a0dcfc5efa14318bb9656bc511de6e9d7"
+      },
+      "holdout": {
+        "denominator": {
+          "byMode": {
+            "closed": {
+              "callOccurrences": 408,
+              "chains": 276,
+              "families": 33,
+              "reached": 249,
+              "requests": 198,
+              "skipped": 27,
+              "snapshots": 66
+            },
+            "mixed": {
+              "callOccurrences": 18,
+              "chains": 18,
+              "families": 3,
+              "reached": 18,
+              "requests": 18,
+              "skipped": 0,
+              "snapshots": 6
+            },
+            "open": {
+              "callOccurrences": 0,
+              "chains": 0,
+              "families": 6,
+              "reached": 0,
+              "requests": 36,
+              "skipped": 0,
+              "snapshots": 12
+            },
+            "pressure": {
+              "callOccurrences": 324,
+              "chains": 210,
+              "families": 3,
+              "reached": 210,
+              "requests": 18,
+              "skipped": 0,
+              "snapshots": 6
+            }
+          },
+          "callOccurrences": 750,
+          "chains": 504,
+          "families": 45,
+          "reached": 477,
+          "requests": 270,
+          "selections": {
+            "expression": 90,
+            "first": 90,
+            "second": 90
+          },
+          "skipped": 27,
+          "snapshots": 90,
+          "strata": {
+            "boolean": 18,
+            "direct": 18,
+            "gates": 18,
+            "local": 18,
+            "mixed": 18,
+            "open": 18,
+            "other": 18,
+            "overload": 18,
+            "ownership": 18,
+            "parallel": 18,
+            "parentheses": 18,
+            "pressure": 18,
+            "relay": 18,
+            "static": 18,
+            "transport": 18
+          }
+        },
+        "labels": "98f82be67fee31e1a45ff7592c7b330f99190202fcb64b4ac6ef83466de649e9",
+        "questions": "601868a228f88db61033770d26814e14ee42036fbf3f2dffab63d40ed6938131"
+      }
+    }
+  },
+  "bounds": {
+    "blind": "414eb13ddb1f6aa93d821dff4dcd5e34499094cb4a9edc229f36b4c5ffbac93e",
+    "dev": "ea64b16c5f13e261158ebb4d816bdb39bfb1404be7e796c59586ab37c9117fe6"
+  },
+  "coercion": {
+    "anchors": {
+      "anchors": 56,
+      "files": 56,
+      "inputs": "1f2b92c6618ad90b279c295a797b1d9a51ffc7b6bca85006c809ed220d411de8",
+      "selectors": "fc4926db7c2c813364249b5c6574723a7d29cdc56688f35dcb71eee7c4788035"
+    },
+    "cases": 88,
+    "inputs": "3f73f6db26ad046e6630741240b51f62f649f614ba76831c964550ead9d594af",
+    "labels": "dc7f16717c5327a8739f71d378fd8cf04ef9f01ef84def18b79f8e77886c665e",
+    "polarities": {
+      "changed": 36,
+      "preserved": 52
+    },
+    "sources": 56,
+    "texts": 20
+  },
+  "draw": "90bcf453bc4935c0bdaf53e436526582084e775d4fb5953aa526973d938c1a51",
+  "first": {
+    "allocation": {
+      "development": {
+        "allocation_contexts": {
+          "observations": "df38842279e147dd80e4d1bca8b3dad8083e3f74beee5f7ac4e74804d763fb94",
+          "score": "c5476ea82dfcb31bba93873278198492982167456d30e6795faffc021653c893"
+        },
+        "contexts": {
+          "observations": "46c9ea5b39a20f212346ce17ae38bc603b96843a622a18a1c2c62c08cab781b0",
+          "score": "9291d99de362dddf0d4731fd04203b16dec437ee4b1f0981bf4eb3276446374d"
+        }
+      },
+      "holdout": {
+        "allocation_contexts": {
+          "observations": "23519ec79cd34dfcc7a5ce9a4324a57340a0ab1e230f4a3544aa60e64c42f785",
+          "score": "84cf10db35d2addf773d7a505bcb943ad57426b7538b71a0127bd58b2170fb9d"
+        },
+        "contexts": {
+          "observations": "e5193186e01e5abab086fa207fd33f7164a487a4d6bf23fdf5558d963164e904",
+          "score": "27deccf8828f6cd4c74bf8537c8ebe793eafbff9849ac2f475ffa320e9fd7a61"
+        }
+      }
+    },
+    "bounds": {
+      "blind": {
+        "candidate": {
+          "observations": "e2aaa69c0da1b94fbf7851834002f1137aff3106f35eaaf1ac4e158394bdaf5e",
+          "raw": "86d83cf737a2590914c243c07bee2319f963f3736f309d7e537c2474bc403fe4",
+          "score": "77a62f4bdf6a39e697341e295c8a84e2ebd1ea5ade7b188bf98a527ea2ba23ad"
+        },
+        "old": {
+          "observations": "26b2693652fe09b8cf506361c8f9c2e24a46b61e93b39628b53cd61e78428d45",
+          "raw": "2e8330e05d96545918f57f4ce9335fbeb42f5183ef506a793ca316b0e8a1dc45",
+          "score": "c381281939e74ab07285ea2f658cd09e787368fc5f7c8b6aac254fb131fac659"
+        }
+      },
+      "dev": {
+        "candidate": {
+          "observations": "3fe65c223e8fe0fc5f48bed2915f977809b8136726ee78add747eb30fd181905",
+          "raw": "7695e75d8a3a42ffbeccc4a8d15df37262cb82399938fe96e756c5cfde47db8a",
+          "score": "16afc46c89d860d7866229d94158ba64ee0a977d775be2d05dfa91a606db6e51"
+        },
+        "old": {
+          "observations": "4a62dc97e0bc713535a5292bdfd8c31eb5665362b42571cde5f33f903d73eef7",
+          "raw": "d183d5099f185e9c6daefce7653297bcce217efd5c065ac94f0c9035dc1768a1",
+          "score": "a13694f3a5185989b9c8c41c99733b45dcf1d35d86a76fecfa636ae25de6518e"
+        }
+      }
+    },
+    "scope": {
+      "development": {
+        "scoped_symbols": {
+          "observations": "2c5b9cf77d90e31c46bb526fc5b20acb882f42a08797bd03b17041884edb2fde",
+          "score": "c914c00b20dd0a26f2b7a04d0d6b5968efde9877f2ecdd3bab18538e7cd7d436"
+        },
+        "symbols": {
+          "observations": "d4b68f39d232f82182c30fb99ed0fd973f84c42ce43a8ba6e275b236b028392b",
+          "score": "15f72895de0311cce77315d3821de604245533da0c7ebde49eb041db20b7ac55"
+        }
+      },
+      "holdout": {
+        "scoped_symbols": {
+          "observations": "07da97eff3647bc0c76dc25ca09d9bcb69a6340160d61624cba7b57d679b2ba0",
+          "score": "79f44f757375c42cae4520e778892447f7351998173ad532d3279e84dfab9fdf"
+        },
+        "symbols": {
+          "observations": "83142062366d01f8d47f0e824f8acb2ade6bddd58f65003f5b417667ee90812b",
+          "score": "da1a0631ef72cef60e6cb69619113c6ae64f7975e3512d326e02fd025e57e3e6"
+        }
+      }
+    }
+  },
+  "frozen": {
+    "blind": {
+      "allocation": "allocation_contexts",
+      "bounds": "inferred_constraints",
+      "scope": "scoped_symbols"
+    },
+    "code": "d63b802ce14d5b370e67da84f5d4e4c412cd30c5",
+    "commitments": {
+      "allocation-oracle/locked.json": "40e7732f305784576d1afd3ffa94b7edcbf5e98c57002799d3f411958524191e",
+      "allocation-oracle/protocol.sha256": "0490dda6098971293e94b86ee77c7e3b4c1c4d81a9b2240f41b8de6b03819df1",
+      "bounds-oracle/blind.sha256": "c231f3650526ff5d19a3ac7077fded3d736dc7c999ed2044a1681eea55cd6446",
+      "bounds-oracle/freeze.sha256": "9f6a3a68d54a8c8f1badccf863d6c25d4def3f62c25d08a9fac6e75bd882c05a",
+      "bounds-oracle/preregistration.md": "e58427d901e29788e49ba4fb583160f5ef10ae029d54ac4e187834995b8f3b1a",
+      "scope-oracle/registration.sha256": "0a4c088dd1858279defa7ef04c2a6528b0ab987d6b45cfc7bd503fd476ef45b2"
+    },
+    "engine": "de993b1ec5f046837862b3aa646e25d1dedf6e8df427a013103db44d2aaeb55a",
+    "exercise": {
+      "arms": [
+        "state,constraints",
+        "integer_state,integer_constraints",
+        "integer_state,integer_constraints + scoped_symbols"
+      ],
+      "cases": 28881,
+      "only": "arithmetic declaration lookup, cache one lexical unit",
+      "profiles": [
+        "basic",
+        "guarded"
+      ]
+    },
+    "files": {
+      "allocation_oracle": "d1ab66dcaba8ede0c4a622794e338daab561ee3e951c8f25e29feb1f6bcd4050",
+      "bounds_oracle": "246fa7a06fbc0342dedb4e47b64fd9e6ca7bb3a5b9f013966d821ba067a783f4",
+      "finite_influence": "e8747102cff9d550557b50a84b18948bd32ab8b8905700c386288a3d4eabb24d",
+      "go_updates": "c7fa311898da1ab269d116dc4ae208ffae23b568d136905bdf83179fd6326d4e",
+      "integer_replay": "ecf999aa389b8d8b4ce8e10924516621e09369c7ba4fb900f5ba395f1e7fd013",
+      "interval_images": "5d7ea10749d738e39c7666ebf675577bbf17d52561d516b27c667169e488dac9",
+      "invocation_order": "1ebdafd92f5e66e2674f1699d581bbf6267445f3b7ff5b7d3eba305d5b8cc634",
+      "native_updates": "aa0b0f52d11e3e442cedf25a7019b46e1f274018c46174643e9dd4bd5af2d325",
+      "number_bits": "543e02d2f6c2014a1172b2e3dd94dbfabfa729f707829eeeb5468f4d064582b9",
+      "scope_oracle": "15dfe87dc968c276b33ed10e86febea51f758df4ad8f840afefcb76c785eeb0c",
+      "scope_replay": "ccdc4dc94749a858eabb4faf9bb5bfa066ec394fd1697bbc6b3b9bcb108993a1"
+    },
+    "prior": "462b7e29c696d2df47c21a8aaa3b91a88325bfd1",
+    "protocol": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21",
+    "rules": "027e1b185566d23c7d3d05ea9e5aa9a96d182b6201a2ad8a1069070330eec68c",
+    "schema": 1,
+    "tree": "fce136aa2d5b954defd73621fd39d43ef2f5f1f5"
+  },
+  "registration": "94e54e6c23bbd52bbd7a0431bfa5e136066e6b0b31991287238d33850edfb4a2",
+  "schema": 1,
+  "scope": {
+    "development": {
+      "controls": 24,
+      "families": 22,
+      "inputs": "581c1d175ca7a374d25ea3b279158914fae7d1abcfccbf78500820ad5a867013",
+      "labels": "6e4c76f8d8ba13e8565ce609fe7bdb693f1917efb31dff7100208b44fbce06de",
+      "local": 111,
+      "read": 59,
+      "requests": 135,
+      "roles": {
+        "blank": 2,
+        "catch": 8,
+        "field": 14,
+        "formal": 11,
+        "initialized": 21,
+        "lambda": 3,
+        "nested": 3,
+        "pattern": 2,
+        "read": 51,
+        "resource": 2,
+        "update": 8,
+        "write": 10
+      },
+      "stable": 21,
+      "write": 39
+    },
+    "holdout": {
+      "controls": 19,
+      "families": 22,
+      "inputs": "cbe9b7c3eeffe839dce8dfe82b2fb15f45e8ea4f701b2ceaf625111d09791c1b",
+      "labels": "ed9765c29483753c9bfe8614447ba1db798cf55f6479605dae57ba82fe01aded",
+      "local": 117,
+      "read": 65,
+      "requests": 136,
+      "roles": {
+        "blank": 2,
+        "catch": 9,
+        "field": 6,
+        "formal": 10,
+        "initialized": 21,
+        "lambda": 2,
+        "method": 2,
+        "nested": 3,
+        "pattern": 2,
+        "read": 56,
+        "resource": 4,
+        "update": 9,
+        "write": 10
+      },
+      "stable": 30,
+      "write": 40
+    }
+  },
+  "supplementaryLocks": {
+    "allocation": "4431d4ab39e7bd7cd1f2a6a6dcb84c09026c3cbdad40862ef81bc1211be287f9",
+    "bounds": "26acde767159980c02aefd15199597732bea4177355bae3d32c2a9633ce4e65f",
+    "coercion": "29fc64a5c762b4012d97d4f0e2244d3123aa51ba24694a4c479e15e5291105eb",
+    "scope": "19dbcaf24777f3a25c409037c898f5b12c0523dfee66c29fc2d3fda057e8da2e"
+  }
+}

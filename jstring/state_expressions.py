@@ -216,10 +216,13 @@ class Interpreter(Objects):
             result = join(result, paths[1][1])
         elif self.lang in {"java", "c", "cpp"} and take is not None:
             # The unchosen arm may still change the expression's static type.
-            other = self.flow.owner.resolver.types.describe(self.file, no if take else yes)
-            if not other["complete"] or other["kind"] != result.kind:
+            if not self._compatible_arm(no if take else yes, result.kind):
                 return UNKNOWN.via(result.steps)
         return result
+
+    def _compatible_arm(self, expr, kind):
+        other = self.flow.owner.resolver.types.describe(self.file, expr)
+        return other["complete"] and other["kind"] == kind
 
     def _compound(self, op, current, value, slot, location):
         if op in {"++", "--"}:
