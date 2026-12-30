@@ -1,0 +1,139 @@
+id: scope-c
+language: C
+severity: info
+message: Classroom source position
+rule:
+  kind: function_definition
+---
+id: step-c
+language: C
+severity: info
+message: Classroom source position
+rule:
+  kind: expression_statement
+---
+id: scope-cpp
+language: Cpp
+severity: info
+message: Classroom source position
+rule:
+  kind: function_definition
+---
+id: step-cpp
+language: Cpp
+severity: info
+message: Classroom source position
+rule:
+  kind: expression_statement
+---
+id: scope-ets
+language: arkts
+severity: info
+message: Classroom source position
+rule:
+  kind: function_declaration
+---
+id: step-ets
+language: arkts
+severity: info
+message: Classroom source position
+rule:
+  kind: expression_statement
+---
+id: scope-go
+language: Go
+severity: info
+message: Classroom source position
+rule:
+  kind: function_declaration
+---
+id: step-go
+language: Go
+severity: info
+message: Classroom source position
+rule:
+  kind: expression_statement
+---
+id: scope-java
+language: Java
+severity: info
+message: Classroom source position
+rule:
+  kind: method_declaration
+---
+id: step-java
+language: Java
+severity: info
+message: Classroom source position
+rule:
+  kind: expression_statement
+---
+id: scope-js
+language: JavaScript
+severity: info
+message: Classroom source position
+rule:
+  kind: function_declaration
+---
+id: step-js
+language: JavaScript
+severity: info
+message: Classroom source position
+rule:
+  kind: expression_statement
+---
+id: scope-py
+language: Python
+severity: info
+message: Classroom source position
+rule:
+  kind: function_definition
+---
+id: step-py
+language: Python
+severity: info
+message: Classroom source position
+rule:
+  kind: expression_statement
+---
+id: scope-ts
+language: TypeScript
+severity: info
+message: Classroom source position
+rule:
+  kind: function_declaration
+---
+id: step-ts
+language: TypeScript
+severity: info
+message: Classroom source position
+rule:
+  kind: expression_statement
+---
+id: scope-tsx
+language: Tsx
+severity: info
+message: Classroom source position
+rule:
+  kind: function_declaration
+---
+id: step-tsx
+language: Tsx
+severity: info
+message: Classroom source position
+rule:
+  kind: expression_statement
+---
+id: transfer-java
+language: Java
+severity: info
+message: Classroom source position
+rule:
+  kind: throw_statement
+---
+id: transfer-py
+language: Python
+severity: info
+message: Classroom source position
+rule:
+  kind: raise_statement

@@ -1,0 +1,67 @@
+{
+  "fingerprint": "bfb20524c54f0a257c17fa25b6e74c16ca7e09a35d26de45f63eb5e484ff4ac7",
+  "inputs": [
+    "e737f4d7a62de6df3550421a92cc106b1ec7ee5af053616da1ed22ec9bc540dc",
+    "4ba5401bdd5e4d1b80572b66ec100fd463718ec9d47badd97bda59b488a93f07",
+    "8c5f0addc9ba1ce8a89b4181ae3515acb962c42df4805c50a0028d8717c164a6",
+    "0c0ef7f6b80371b1cc09f6e889f114e00bed66b0b985bd668bd7e2a4100dddc8",
+    "68f873926a08575a2f50abc88d85b673617f82123e63e5843a56b88625bf2111",
+    "c141c0caf10b327a0c2b91375f05ce51ff3495c5f210d88ee4942089b8f0ddec",
+    "ba37adfa21abcb24bd68833bba1624a5cc8d426e587e9a127c1596412a72637a",
+    "67c2e47170a36d21371fac5f90cb1141208454a85f386f7848467033aa0be13d",
+    "e55f3909352d7ebc9ab49a07471e3b24371f40fc54468e5eb2dcb68ea8c98f86",
+    "913eddb04275590ea3200c038ee4505d3cce910e76a8923d35106b46fbebb985"
+  ],
+  "sets": [
+    [
+      "java",
+      "mapped",
+      64
+    ],
+    [
+      "py",
+      "mapped",
+      64
+    ],
+    [
+      "java",
+      "paired",
+      128
+    ],
+    [
+      "py",
+      "paired",
+      128
+    ],
+    [
+      "java",
+      "units",
+      64
+    ],
+    [
+      "py",
+      "units",
+      64
+    ],
+    [
+      "java",
+      "local",
+      64
+    ],
+    [
+      "py",
+      "local",
+      64
+    ],
+    [
+      "java",
+      "all-edited",
+      32
+    ],
+    [
+      "py",
+      "all-edited",
+      32
+    ]
+  ]
+}

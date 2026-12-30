@@ -1,0 +1,243 @@
+{
+  "engineSha256": "155ae25121c718f2f9a6d940e75f36a3ee3aa4a86efbe9aa4c1e357942d67e7c",
+  "evidence": {
+    "aliases.json": "d5696f4de88b4ed48afbc20c5d83a2c5220642b59a1436ba727e32690b4e3995",
+    "event_protocol.json": "ee08f77e4018f3b3d9fee17b42bb37a4c9e7e1f32fe8e0ea96553d2f233ab1f2",
+    "identities.json": "3e7a6c9731fe24b67a3f599adfbd01e1fd17e2c139e4afc305971496db453cee"
+  },
+  "external": {},
+  "lock": {
+    "protocols": {
+      "assertion_paths": "3778e0b156cdcf5e8bac05e6f67075d996a45c71c8be987ebd2f954d3e1f3c96",
+      "declaration_binding": "8326c756e7d6855342efef5533dbcd64f2c6df721fe6333aae43b57687b9f24d",
+      "event_protocol": "d08ac433377cd97f39fa2ca9fb7778b1ed979161a0a7fae12e0f9afff4580594",
+      "exception_routes": "0cb3d587f53aefd702ddec52f4d81f643fc0e11420498a6db6032cd83a63b03d",
+      "lifecycle": "484e0d05371b437c392add9f08fe581c0c169b84b6cfde13cd88ee9160bcb4aa",
+      "module_bindings": "b68e4fb25ba3011001a11e36d1ae6ffc600a4d0772567bf7ab320f4e6abdb1e7",
+      "object_paths": "3fffd6a77f6d5a6dd49b91d13afc7df266253b1b739b6791ebd1561a45e80199",
+      "route_anchors": "20214b1bdcf0bb7ae4a6f85066367271e13e95a0bba5fde0baccff0d90f9f567"
+    },
+    "registration": {
+      "assertion_paths": {
+        "checks": 4892,
+        "disabled": {
+          "skipped": 446,
+          "unreachable": 46
+        },
+        "enabled": {
+          "always-pass": 124,
+          "always-stop": 78,
+          "mixed": 154,
+          "unreachable": 136
+        },
+        "full": 166,
+        "inputs": "dee3e197a64f96295abb8d37e6c044067ca8f9a6449b5f9c17d486b851c9835f",
+        "labels": "8ad14d5b94b70fd89ab4fc93a5b82cd2e546a6af3eb87680f57e320c5bb19524",
+        "modeled": 492,
+        "sources": 206,
+        "total": 554,
+        "witnesses": 1578
+      },
+      "declaration_binding": {
+        "inputs": "94c5540778c257ba3da109ccec9b904356e16992829fca0deaa3a0988dab42f0",
+        "total": 81
+      },
+      "event_protocol": {
+        "comparison": 152,
+        "expected": {
+          "all": 394,
+          "mixed": 314,
+          "none": 162,
+          "unknown": 252,
+          "unreachable": 43
+        },
+        "inputs": "8834aa5807123719aaf33c3ef5acdf3bbbe49f903b5df49f6a6b86ac8df8c725",
+        "labels": "371843b1ffbbfe29301a36db528afa3610136de6b3bd1a2c433e7395dac3b17f",
+        "modeled": 913,
+        "phases": {
+          "after": 287,
+          "before": 322,
+          "exit": 304
+        },
+        "repeated": 670,
+        "sources": 137,
+        "total": 1165,
+        "witnesses": 2143
+      },
+      "exception_routes": {
+        "inputs": "cbd5702b20549860a97667f8151cbee0c25ae6fc5d9a446fe49a37592074c272",
+        "total": 149
+      },
+      "lifecycle": {
+        "groups": {
+          "1341/all": 36,
+          "1341/mixed": 27,
+          "1341/none": 9,
+          "666/all": 45,
+          "666/mixed": 18,
+          "666/none": 9,
+          "672/all": 45,
+          "672/mixed": 27,
+          "675/all": 36,
+          "675/mixed": 36,
+          "772/all": 27,
+          "772/mixed": 45
+        },
+        "inputs": "261820e5e1fb7ed6c953091372fdb2c751acdcadadde142709080c352a73f5e6",
+        "labels": "337950d0de22b384439d9fa918812e11b51d3522697334f0af241057709d5d21",
+        "sites": 360
+      },
+      "module_bindings": {
+        "groups": {
+          "budget": 6,
+          "fallback": 10,
+          "guard": 25,
+          "imports": 9,
+          "names": 15,
+          "routes": 17
+        },
+        "labels": {
+          "absent": 16,
+          "builtin": 6,
+          "fallback": 2,
+          "guard": 30,
+          "local": 21,
+          "partial": 7
+        },
+        "sha256": "958fae4d050014cf9a4b6a0cf3da66656605e78cb29392bda7309be6390d2334",
+        "sites": 82
+      },
+      "object_paths": {
+        "inputs": "bb9189d79fcd8fabf0bcbe6c1d0980e5177504988fd5e4cd16eb512b8fd0b453",
+        "total": 109
+      }
+    },
+    "selectors": {
+      "rules": "80705a8d82fbf87dfb350b82350007e4da2acb4ee0192896acd7459cf2c06815",
+      "sources": "e6dc3bf1d0eed873fe5e26df78c2ef509530e24ebc4d6164cd909247059a3748"
+    }
+  },
+  "panels": {
+    "aliases": {
+      "engineSha256": "155ae25121c718f2f9a6d940e75f36a3ee3aa4a86efbe9aa4c1e357942d67e7c",
+      "equivalent": 5,
+      "grades": {
+        "broad": 5,
+        "exact": 1,
+        "missed": 86,
+        "overclaim": 2,
+        "protected": 15
+      },
+      "historyGrades": {
+        "missed": 5,
+        "protected": 1
+      },
+      "inputsSha256": "bb9189d79fcd8fabf0bcbe6c1d0980e5177504988fd5e4cd16eb512b8fd0b453",
+      "matrix": {
+        "distinct/may": 2,
+        "distinct/unknown": 20,
+        "may/may": 1,
+        "may/unknown": 16,
+        "must/may": 3,
+        "must/unknown": 50,
+        "unknown/distinct": 1,
+        "unknown/may": 1,
+        "unknown/unknown": 15
+      },
+      "mode": "aliases",
+      "responseSha256": "95bc1a2aeaba7c75260de5dcdf98326200ad5ae40376330a1a9b7ca99a515f17",
+      "unchanged": 6
+    },
+    "event_protocol": {
+      "access": null,
+      "score": {
+        "comparison": {
+          "correct": 152
+        },
+        "groups": {
+          "after/all/outside-comparison": 170,
+          "after/mixed/outside-comparison": 9,
+          "after/none/outside-comparison": 99,
+          "after/unreachable/outside-comparison": 9,
+          "before/all/correct": 62,
+          "before/all/outside-comparison": 18,
+          "before/mixed/correct": 54,
+          "before/mixed/outside-comparison": 125,
+          "before/none/correct": 27,
+          "before/none/outside-comparison": 18,
+          "before/unreachable/correct": 9,
+          "before/unreachable/outside-comparison": 9,
+          "contract/unknown/outside-comparison": 54,
+          "event-limit/unknown/outside-comparison": 9,
+          "exit-tree/unknown/outside-comparison": 9,
+          "exit/all/outside-comparison": 144,
+          "exit/mixed/outside-comparison": 126,
+          "exit/none/outside-comparison": 18,
+          "exit/unreachable/outside-comparison": 16,
+          "foreign-function/unknown/outside-comparison": 9,
+          "graph-limit/unknown/outside-comparison": 9,
+          "partial-event/unknown/outside-comparison": 9,
+          "partial-target/unknown/outside-comparison": 9,
+          "route-limit/unknown/outside-comparison": 9,
+          "shape/unknown/outside-comparison": 117,
+          "source-limit/unknown/outside-comparison": 9,
+          "state-limit/unknown/outside-comparison": 9
+        },
+        "languages": {
+          "c/correct": 17,
+          "c/outside-comparison": 113,
+          "cpp/correct": 17,
+          "cpp/outside-comparison": 113,
+          "ets/correct": 17,
+          "ets/outside-comparison": 113,
+          "go/correct": 17,
+          "go/outside-comparison": 113,
+          "java/correct": 17,
+          "java/outside-comparison": 113,
+          "js/correct": 17,
+          "js/outside-comparison": 113,
+          "py/correct": 16,
+          "py/outside-comparison": 109,
+          "ts/correct": 17,
+          "ts/outside-comparison": 113,
+          "tsx/correct": 17,
+          "tsx/outside-comparison": 113
+        },
+        "misses": [],
+        "outcomes": {
+          "correct": 152,
+          "outside-comparison": 1013
+        }
+      }
+    },
+    "identities": {
+      "engineSha256": "155ae25121c718f2f9a6d940e75f36a3ee3aa4a86efbe9aa4c1e357942d67e7c",
+      "equivalent": 5,
+      "grades": {
+        "broad": 5,
+        "exact": 1,
+        "missed": 86,
+        "protected": 17
+      },
+      "historyGrades": {
+        "missed": 5,
+        "protected": 1
+      },
+      "inputsSha256": "bb9189d79fcd8fabf0bcbe6c1d0980e5177504988fd5e4cd16eb512b8fd0b453",
+      "matrix": {
+        "distinct/may": 2,
+        "distinct/unknown": 20,
+        "may/may": 1,
+        "may/unknown": 16,
+        "must/may": 3,
+        "must/unknown": 50,
+        "unknown/unknown": 17
+      },
+      "mode": "identities",
+      "responseSha256": "0c7098ca4d98a5254d1d5eadfed03c448f2c795970a000089333c178f0f3bd18",
+      "unchanged": 6
+    }
+  },
+  "reference": "0.19",
+  "schema": 1
+}

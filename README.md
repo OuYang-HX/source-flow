@@ -1,4 +1,4 @@
-# source-flow 0.20.0
+# source-flow 0.21.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -58,6 +58,12 @@
 | [`text_comparison`](evaluation/quality/text_comparison.md) | 比较了整段文本还是一个范围？ | Python、Java、Go 已知文本。可要求全文相等并验证匹配结果 |
 | [`return_origins`](evaluation/quality/return_origins.md) | 静态调用返回的是哪个实参的副本？ | Java 基本类型，可逐层代入调用点、合并结构路径。多个候选不当作唯一结论 |
 | [`call_binding`](evaluation/quality/call_binding.md) | Python 的每个实参如何绑定到形参？ | 显式声明、默认值、限定位置或关键字、可变形参、可确定的展开，区分语法、展开与绑定阶段 |
+| [`object_paths`](evaluation/quality/object_paths.md) | Java 两个引用在选中语句后一定、可能还是从不指向同一个对象？ | 在受限布尔输入域内追踪分配、字段更新、别名与调用上下文，按到达情况给出见证 |
+| [`event_protocol`](evaluation/quality/event_protocol.md) | 每条到达路径上的事件顺序都符合给定约定吗？ | 指定事件的字节区间和有限状态转移，查询语句前、后或函数正常出口，单列未达和未知 |
+| [`exception_routes`](evaluation/quality/exception_routes.md) | 抛出的异常如何越过处理和清理代码？ | Java 和 Python 的显式异常，分别报告原异常和最终退出方式 |
+| [`assertion_paths`](evaluation/quality/assertion_paths.md) | 启用或禁用断言时哪些输入抵达、通过或中止？ | Java 和 Python 的有限布尔域，可显式限制输入 |
+| [`module_bindings`](evaluation/quality/module_bindings.md) | 读到的是模块名称还是内建名称？ | Python 模块路径分别计算模块字典与最终名称查找 |
+| [`declaration_binding`](evaluation/quality/declaration_binding.md) | 导入的函数与本地实参如何绑定？ | 仅使用给出的 Python 源文件，保留声明与参数证据 |
 | [`size_measure`](evaluation/quality/size_measure.md) | 选中的 `sizeof` 度量什么对象？ | C、C++ 的局部对象、形参和简单类型。可指定数据模型查询字节数，或显式声明需要整个数组的大小 |
 | [`shift_operands`](evaluation/quality/go_integers.md) | Go 位移左操作数有什么类型与位宽？ | 补充同包声明、别名、上下文转换和复合赋值，沿用已确认的 `shifts` 答案 |
 | [`guards`](evaluation/quality/guard_oracle.md) | 某个完整分支判断可能为真、假还是不可达？ | 至多八个布尔参数的有限域，保留相同变量各次读取的相关性和提前退出。附加假设保留复核 |
@@ -407,7 +413,9 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 [0.19 局部路径、声明与投影](evaluation/quality/selected.md)的 2,119 个教学查询中，450 个不同位置用于新增的 14 个语言组合。[矩阵](evaluation/quality/results/selected/overview.csv)计有 129/957 个编号具备练习。另用五组公开质量测试检查可迁移性。ESLint 的 44 个标注位置从命中 20 个到 22 个，另有 2 个未标位置被提示。计入有条件结论时分别为 39 个和 5 个。默认 PR 检视中位数 21.44 → 21.53 毫秒，未更换筛选规则。
 
-[0.20 调用来源与度量](evaluation/quality/origins.md)统一了 Java 声明访问校验，新增静态调用返回来源和 Python 参数绑定。C、C++ 中 98 个不同的数组位置在明确要求度量整个数组的前提下，为 467 提供正反练习。当前[矩阵](evaluation/quality/results/origins/overview.csv)计有 130/957 个编号具备练习。192 次配对的 PR 中位耗时 21.71 → 20.66 毫秒，P95 为 26.36 → 27.30 毫秒。
+[0.20 调用来源与度量](evaluation/quality/origins.md)统一了 Java 声明访问校验，新增静态调用返回来源和 Python 参数绑定。C、C++ 中 98 个不同的数组位置在明确要求度量整个数组的前提下，为 467 提供正反练习。[当期矩阵](evaluation/quality/results/origins/overview.csv)计有 130/957 个编号具备练习。192 次配对的 PR 中位耗时 21.71 → 20.66 毫秒，P95 为 26.36 → 27.30 毫秒。
+
+[0.21 路径、对象与绑定](evaluation/quality/routes.md)在 PointerBench 74 对可比引用上，将新旧查询的合并答案从 22 对增加到 47 对，保留 27 对未知。在 mypy 78 个目标警告中，绑定复核提示从 32 个增加到 53 个。新增 47 个有明确前提的双向练习，[累计矩阵](evaluation/quality/results/routes/overview.csv)涉及 136/957 个编号。默认 PR 检视中位耗时 20.17 → 20.19 毫秒，64 个跨文件 Java 观察点的改动检视为 35.01 → 29.87 毫秒。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

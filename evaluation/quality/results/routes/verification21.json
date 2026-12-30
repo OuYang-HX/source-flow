@@ -1,0 +1,266 @@
+{
+  "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+  "astGrep": "ast-grep 0.51.4",
+  "currentEngineSha256": "a51880453156d741d4373f638510ba521f94eedca3baef08a105396be43f5b53",
+  "engineCommit": "85ad1d2ddf9c2c71fc36431d38c6e07bbeb948b8",
+  "example": "pass",
+  "files": {
+    "baseline-0.19/aliases.json": "d5696f4de88b4ed48afbc20c5d83a2c5220642b59a1436ba727e32690b4e3995",
+    "baseline-0.19/event_protocol.json": "ee08f77e4018f3b3d9fee17b42bb37a4c9e7e1f32fe8e0ea96553d2f233ab1f2",
+    "baseline-0.19/identities.json": "3e7a6c9731fe24b67a3f599adfbd01e1fd17e2c139e4afc305971496db453cee",
+    "baseline-0.19/summary.json": "d287497b2bba172fe9c3bc6b115c11d55161f0975a07b72c586d1a6d146fb3ab",
+    "baseline-0.20/assertion_paths.json": "89514993fbdacc340f3269dd16c52fa4113f32b6ec0cc3d7f6b4f17d0fa93265",
+    "baseline-0.20/binding.json": "4cc14178243eed7385bca1875705c7300709d09295d5f037082c542b2edb0dec",
+    "baseline-0.20/binding_paths.json": "32710071f66ece8530b96aa046a6e7ad594c9e28c00abc60ab21b5c36e7f0426",
+    "baseline-0.20/call_binding.json": "95ed29c4101a4a21ff15466b6aeb63b839d02782ccb65cb4c968592424f7f904",
+    "baseline-0.20/exception_routes.json": "ce9e686edd8172c584001d0a520e851edb2f6834e9d767a9318349e3235d443c",
+    "baseline-0.20/summary.json": "fa3c6afe91b50fef9dda50f3dc5c8fe2d22fe7e26bd45115b3ce6078d350aefa",
+    "first.json": "006ad5396d753ad4ceb4e702f9ccb4fdecdbb9599aa55aad421d7c0ae10cc914",
+    "life21-lock.json": "512f5f9f4729433e6cf4fdc422abd8b527c8fda63f472d5afc7bda1c1f6582ab",
+    "life21-pre.json": "90643091da6ebf3bc2242cb8fd923d390c3376cfba918ccfdc84b14f0db196f6",
+    "review-registration21.json": "6b117eaaef71dc290c6631263842b08da6a63484163664826dd1224a48025c71",
+    "review-routesengine.json": "eb72842a8f4eafd160312b2e817b0237e0dae2a01a05326b602db259c6b5a24f",
+    "review21-pilot1.json": "ed8cb59c00d95e78eb8e60ee98a9566d156d04eb2ca09cf0f236d4e19f37d09f",
+    "timing-routesengine-pin-a.json": "e5df41f64975031f27947d37381f52fe52e833099bd5dd798ddc91ee76aecd9d",
+    "timing-routesengine-pin-b.json": "6567c02bfc7e07704acf8a9576083af8fe64707c30b2c98b868e92619bffe008"
+  },
+  "julietCCSha256": "ada9d7e1c323d283446df3f55bdee0d00bda1fed786785fe98764d58688f38eb",
+  "manifests": {
+    "evaluation/manifest.json": {
+      "constant": 23,
+      "exact": 37,
+      "exact_rate": 1.0,
+      "finite": 5,
+      "kind_matches": 37,
+      "missing": 0,
+      "total": 37,
+      "unexpected": 0,
+      "unknown": 9,
+      "unknown_rate": 0.24324324324324326,
+      "wrong_constant": 0
+    },
+    "evaluation/paired/manifest.json": {
+      "constant": 0,
+      "exact": 25,
+      "exact_rate": 1.0,
+      "finite": 25,
+      "kind_matches": 25,
+      "missing": 0,
+      "total": 25,
+      "unexpected": 0,
+      "unknown": 0,
+      "unknown_rate": 0.0,
+      "wrong_constant": 0
+    }
+  },
+  "platforms": [
+    {
+      "arch": "x86_64",
+      "git": "git version 2.54.0",
+      "os": "Linux",
+      "packages": {
+        "tree-sitter": "0.25.2",
+        "tree-sitter-java": "0.23.5"
+      },
+      "python": "3.13.18"
+    },
+    {
+      "arch": "x86_64",
+      "git": "git version 2.47.3",
+      "os": "Linux",
+      "packages": {
+        "tree-sitter": "0.25.2",
+        "tree-sitter-java": "0.23.5"
+      },
+      "python": "3.13.5"
+    },
+    {
+      "arch": "AMD64",
+      "git": "git version 2.56.1.windows.2",
+      "os": "Windows",
+      "packages": {
+        "tree-sitter": "0.25.2",
+        "tree-sitter-java": "0.23.5"
+      },
+      "python": "3.13.5"
+    }
+  ],
+  "previous": "a8801979d260d003424816a733c8cef3bfdff48d",
+  "priorPanelsDigest": "beda740571fe34b00ad2b4c730c60994044fbbe0ba95c7388909ae35dcfeea83",
+  "runs": [
+    {
+      "recount": {
+        "cases": 28881,
+        "cwes": 112,
+        "editedCases": 28881,
+        "files": 46177,
+        "ledgerSha256": "a5a4da34c45a889f2992e81c7622b18037994e2ebcfa1cf44c5e583b2209460c",
+        "prLedgerSha256": "87be349b895d20494826466eea5409992402fca751c3c245b76a160550c314e7",
+        "runs": 1
+      },
+      "seconds": {
+        "pr_trial": 131.75,
+        "replay": 397.558
+      },
+      "trace": {
+        "captures": 590494,
+        "engineSha256": "a51880453156d741d4373f638510ba521f94eedca3baef08a105396be43f5b53",
+        "files": 46177,
+        "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+        "ledgerSha256": "a5a4da34c45a889f2992e81c7622b18037994e2ebcfa1cf44c5e583b2209460c",
+        "primitiveFields": true,
+        "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21",
+        "schema": 1
+      }
+    },
+    {
+      "recount": {
+        "cases": 28881,
+        "cwes": 112,
+        "editedCases": 28881,
+        "files": 46177,
+        "ledgerSha256": "a5a4da34c45a889f2992e81c7622b18037994e2ebcfa1cf44c5e583b2209460c",
+        "prLedgerSha256": "87be349b895d20494826466eea5409992402fca751c3c245b76a160550c314e7",
+        "runs": 1
+      },
+      "seconds": {
+        "pr_trial": 242.256,
+        "replay": 711.783
+      },
+      "trace": {
+        "captures": 590494,
+        "engineSha256": "a51880453156d741d4373f638510ba521f94eedca3baef08a105396be43f5b53",
+        "files": 46177,
+        "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+        "ledgerSha256": "a5a4da34c45a889f2992e81c7622b18037994e2ebcfa1cf44c5e583b2209460c",
+        "primitiveFields": true,
+        "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21",
+        "schema": 1
+      }
+    },
+    {
+      "recount": {
+        "cases": 28881,
+        "cwes": 112,
+        "editedCases": 28881,
+        "files": 46177,
+        "ledgerSha256": "a5a4da34c45a889f2992e81c7622b18037994e2ebcfa1cf44c5e583b2209460c",
+        "prLedgerSha256": "87be349b895d20494826466eea5409992402fca751c3c245b76a160550c314e7",
+        "runs": 1
+      },
+      "seconds": {
+        "pr_trial": 517.862,
+        "replay": 1156.103
+      },
+      "trace": {
+        "captures": 590494,
+        "engineSha256": "a51880453156d741d4373f638510ba521f94eedca3baef08a105396be43f5b53",
+        "files": 46177,
+        "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+        "ledgerSha256": "a5a4da34c45a889f2992e81c7622b18037994e2ebcfa1cf44c5e583b2209460c",
+        "primitiveFields": true,
+        "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21",
+        "schema": 1
+      }
+    }
+  ],
+  "sameFiles": {
+    "assertion_paths-access.json": "fa5ea7d48497822ff50a98f09150d3f09beaecbaba10716d5e895cee1c37bd42",
+    "assertion_paths.json": "a0574f6fae15971e68ac2c34f4ff11aa73ea0d9cf1c8c433e48331009288b12b",
+    "census.json": "54737e7c579083c8919243d1f2e8e0cf6dd7fc6755a79da70a537c028ac28931",
+    "coverage.json": "21a63e3e9555a26f578e72f6139298bda86840abab4b580d49e067d9233aabd4",
+    "declaration_binding.json": "e3f3441ec1340f430d6405ba34282994804fd35a07371adaa1dd563c8e1c5319",
+    "event_protocol-access.json": "cc15e37c4e65d153dbc54fb6d1a5d7169e3e0fd269365b5d9b123301e8b48f70",
+    "event_protocol.json": "228c40bf0592572ce3a13510bac76677b4c1f243f91bc7e27102a5a39bcfe395",
+    "exception_routes.json": "f9a35bee0385c830e15775274cd0491a0fb4557ba4f2ea510a4b6fd2120d2ce2",
+    "facts.csv": "9651c172b14ae7e1764c8cc846ed7b22a48129fb25e1a62d377601f1944cdee6",
+    "lifecycle.json": "84605b4e51e7d6fa0a33861f12ced5c4f70c59c7fd985c8a845477f72caa0a2c",
+    "module_bindings.json": "62abd15965a97bdfe137e5ef593d91093cdffbb8ae8f68dddec1afde375a355e",
+    "mypy.json": "750bb8898f5f73c0c7905fa22996cde73f7505aa9a9862b0e4e00b3a624625d8",
+    "object_paths.json": "943c0cd8bd91dc01c2b45526cd26a3f22493de3555c3fa2b7011c707e99e4d52",
+    "overview.csv": "bb1185a0eb09c5f385dd40d32830d6ae2fc29258946ea74b4f9e189cdfa2e93a",
+    "pointer.json": "3d3de38d42bcfd4c53172848f91b4f19afe2a9a5da459a2b58905f8f61772eaf",
+    "route-anchors.json": "4498feb89b854aecd107f64598af5d8b776353a053324f9dd52351b6462ceee3",
+    "route-anchors.yml": "80705a8d82fbf87dfb350b82350007e4da2acb4ee0192896acd7459cf2c06815",
+    "summary.json": "096dfecefd95f624f6b9fb39d4ba0b922354643516abec4154e62ece8b836972",
+    "unchanged21.json": "beda740571fe34b00ad2b4c730c60994044fbbe0ba95c7388909ae35dcfeea83"
+  },
+  "skipped": 0,
+  "sortedSourceSha256": "ec5c7dc8cb21ef334b9b86640209eac2dbbe361eb31f44c0c5569b79526365d7",
+  "success": true,
+  "taxonomySha256": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+  "testsRun": 1775,
+  "timing": {
+    "pr": {
+      "first": {
+        "base": {
+          "medianMs": 20.17,
+          "p95Ms": 25.382,
+          "samples": 48
+        },
+        "head": {
+          "medianMs": 20.189,
+          "p95Ms": 25.568,
+          "samples": 48
+        }
+      }
+    },
+    "reachability": {
+      "first": {
+        "base": {
+          "medianMs": 124.447,
+          "p95Ms": 141.694,
+          "samples": 48
+        },
+        "head": {
+          "medianMs": 124.443,
+          "p95Ms": 146.458,
+          "samples": 48
+        }
+      },
+      "repeat": {
+        "base": {
+          "medianMs": 3.853,
+          "p95Ms": 6.867,
+          "samples": 48
+        },
+        "head": {
+          "medianMs": 3.809,
+          "p95Ms": 5.467,
+          "samples": 48
+        }
+      }
+    },
+    "state,constraints": {
+      "first": {
+        "base": {
+          "medianMs": 136.315,
+          "p95Ms": 153.324,
+          "samples": 48
+        },
+        "head": {
+          "medianMs": 136.971,
+          "p95Ms": 158.8,
+          "samples": 48
+        }
+      },
+      "repeat": {
+        "base": {
+          "medianMs": 6.432,
+          "p95Ms": 8.864,
+          "samples": 48
+        },
+        "head": {
+          "medianMs": 6.393,
+          "p95Ms": 9.292,
+          "samples": 48
+        }
+      }
+    }
+  },
+  "trackedFiles": 1074,
+  "tree": "901ebf406e03ac30c17223b33fe52189ab3f48d5",
+  "verificationTests": [
+    "unittest discover -s tests"
+  ]
+}

@@ -1,0 +1,795 @@
+{
+  "engineSha256": "a51880453156d741d4373f638510ba521f94eedca3baef08a105396be43f5b53",
+  "evidence": {
+    "assertion_paths-access.json": "fa5ea7d48497822ff50a98f09150d3f09beaecbaba10716d5e895cee1c37bd42",
+    "assertion_paths.json": "a0574f6fae15971e68ac2c34f4ff11aa73ea0d9cf1c8c433e48331009288b12b",
+    "declaration_binding.json": "e3f3441ec1340f430d6405ba34282994804fd35a07371adaa1dd563c8e1c5319",
+    "event_protocol-access.json": "cc15e37c4e65d153dbc54fb6d1a5d7169e3e0fd269365b5d9b123301e8b48f70",
+    "event_protocol.json": "228c40bf0592572ce3a13510bac76677b4c1f243f91bc7e27102a5a39bcfe395",
+    "exception_routes.json": "f9a35bee0385c830e15775274cd0491a0fb4557ba4f2ea510a4b6fd2120d2ce2",
+    "lifecycle.json": "84605b4e51e7d6fa0a33861f12ced5c4f70c59c7fd985c8a845477f72caa0a2c",
+    "module_bindings.json": "62abd15965a97bdfe137e5ef593d91093cdffbb8ae8f68dddec1afde375a355e",
+    "mypy.json": "750bb8898f5f73c0c7905fa22996cde73f7505aa9a9862b0e4e00b3a624625d8",
+    "object_paths.json": "943c0cd8bd91dc01c2b45526cd26a3f22493de3555c3fa2b7011c707e99e4d52",
+    "pointer.json": "3d3de38d42bcfd4c53172848f91b4f19afe2a9a5da459a2b58905f8f61772eaf",
+    "route-anchors.json": "4498feb89b854aecd107f64598af5d8b776353a053324f9dd52351b6462ceee3",
+    "route-anchors.yml": "80705a8d82fbf87dfb350b82350007e4da2acb4ee0192896acd7459cf2c06815"
+  },
+  "external": {
+    "mypy": {
+      "combined": {
+        "other-error": {
+          "byScope": {
+            "class_definition": {
+              "unknown": 2
+            },
+            "function_definition": {
+              "missing": 1,
+              "unknown": 1
+            }
+          },
+          "caseOutcomes": {
+            "review": 1,
+            "unknown": 2
+          },
+          "cases": 3,
+          "lines": 4,
+          "status": {
+            "missing": 1,
+            "unknown": 3
+          },
+          "unknown": {
+            "class namespace": 2,
+            "expected an ordinary function local read": 1
+          }
+        },
+        "possibly-undefined": {
+          "byScope": {
+            "class_definition": {
+              "unknown": 1
+            },
+            "function_definition": {
+              "assigned": 8,
+              "missing": 4,
+              "mixed": 17,
+              "unknown": 5
+            },
+            "module": {
+              "assigned": 1,
+              "missing": 1,
+              "mixed": 13,
+              "unknown": 1
+            }
+          },
+          "caseOutcomes": {
+            "assigned": 2,
+            "assigned+review": 2,
+            "assigned+review+unknown": 1,
+            "review": 20,
+            "unknown": 5
+          },
+          "cases": 30,
+          "lines": 51,
+          "status": {
+            "assigned": 9,
+            "missing": 5,
+            "mixed": 30,
+            "unknown": 7
+          },
+          "unknown": {
+            "class namespace": 1,
+            "no reachable selected read": 2,
+            "unsupported binding or control": 4
+          }
+        },
+        "silent": {
+          "byScope": {
+            "function_definition": {
+              "assigned": 6,
+              "mixed": 1,
+              "unknown": 7
+            },
+            "module": {
+              "assigned": 10,
+              "unknown": 2
+            }
+          },
+          "caseOutcomes": {
+            "assigned": 12,
+            "assigned+unknown": 2,
+            "review": 1,
+            "unknown": 5
+          },
+          "cases": 20,
+          "lines": 26,
+          "status": {
+            "assigned": 16,
+            "mixed": 1,
+            "unknown": 9
+          },
+          "unknown": {
+            "expected an ordinary function local read": 4,
+            "no reachable selected read": 4,
+            "unsupported binding or control": 1
+          }
+        },
+        "suppressed": {
+          "byScope": {
+            "function_definition": {
+              "missing": 1,
+              "unknown": 2
+            },
+            "module": {
+              "assigned": 1
+            }
+          },
+          "caseOutcomes": {
+            "assigned": 1,
+            "review+unknown": 1,
+            "unknown": 1
+          },
+          "cases": 3,
+          "lines": 4,
+          "status": {
+            "assigned": 1,
+            "missing": 1,
+            "unknown": 2
+          },
+          "unknown": {
+            "expected an ordinary function local read": 1,
+            "no reachable selected read": 1
+          }
+        },
+        "used-before-def": {
+          "byScope": {
+            "class_definition": {
+              "unknown": 1
+            },
+            "function_definition": {
+              "missing": 11,
+              "unknown": 5
+            },
+            "module": {
+              "missing": 7,
+              "unknown": 3
+            }
+          },
+          "caseOutcomes": {
+            "review": 8,
+            "review+unknown": 5,
+            "unknown": 3
+          },
+          "cases": 16,
+          "lines": 27,
+          "status": {
+            "missing": 18,
+            "unknown": 9
+          },
+          "unknown": {
+            "class namespace": 1,
+            "expected an ordinary function local read": 2,
+            "no reachable selected read": 5,
+            "unverified annotation expression": 1
+          }
+        }
+      },
+      "engineSha256": "a51880453156d741d4373f638510ba521f94eedca3baef08a105396be43f5b53",
+      "legacySha256": {
+        "binding": "3337ddb830586bcc2d380cd6241cfe0992efb047eba9212f4e95314344086381",
+        "initialization": "86b6ee1a41225d47f0a45ab4665e269c544d21b21d11fe40f9615f3753fb6ef1"
+      },
+      "manifestSha256": "4edecdbf4854b11b63ba1422a272d0a0c9082f88f76d11dac37b9a5948ab38d4",
+      "module": {
+        "other-error": {
+          "byScope": {
+            "class_definition": {
+              "unknown": 2
+            },
+            "function_definition": {
+              "unknown": 2
+            }
+          },
+          "caseOutcomes": {
+            "unknown": 3
+          },
+          "cases": 3,
+          "lines": 4,
+          "status": {
+            "unknown": 4
+          },
+          "unknown": {
+            "class namespace": 2,
+            "expected a module-level read": 2
+          }
+        },
+        "possibly-undefined": {
+          "byScope": {
+            "class_definition": {
+              "unknown": 1
+            },
+            "function_definition": {
+              "unknown": 34
+            },
+            "module": {
+              "assigned": 1,
+              "missing": 1,
+              "mixed": 13,
+              "unknown": 1
+            }
+          },
+          "caseOutcomes": {
+            "assigned": 1,
+            "review": 10,
+            "unknown": 19
+          },
+          "cases": 30,
+          "lines": 51,
+          "status": {
+            "assigned": 1,
+            "missing": 1,
+            "mixed": 13,
+            "unknown": 36
+          },
+          "unknown": {
+            "class namespace": 1,
+            "expected a module-level read": 34,
+            "unsupported binding or control": 1
+          }
+        },
+        "silent": {
+          "byScope": {
+            "function_definition": {
+              "unknown": 14
+            },
+            "module": {
+              "assigned": 10,
+              "unknown": 2
+            }
+          },
+          "caseOutcomes": {
+            "assigned": 8,
+            "unknown": 12
+          },
+          "cases": 20,
+          "lines": 26,
+          "status": {
+            "assigned": 10,
+            "unknown": 16
+          },
+          "unknown": {
+            "expected a module-level read": 14,
+            "no reachable selected read": 2
+          }
+        },
+        "suppressed": {
+          "byScope": {
+            "function_definition": {
+              "unknown": 3
+            },
+            "module": {
+              "assigned": 1
+            }
+          },
+          "caseOutcomes": {
+            "assigned": 1,
+            "unknown": 2
+          },
+          "cases": 3,
+          "lines": 4,
+          "status": {
+            "assigned": 1,
+            "unknown": 3
+          },
+          "unknown": {
+            "expected a module-level read": 3
+          }
+        },
+        "used-before-def": {
+          "byScope": {
+            "class_definition": {
+              "unknown": 1
+            },
+            "function_definition": {
+              "unknown": 16
+            },
+            "module": {
+              "missing": 7,
+              "unknown": 3
+            }
+          },
+          "caseOutcomes": {
+            "review": 5,
+            "review+unknown": 2,
+            "unknown": 9
+          },
+          "cases": 16,
+          "lines": 27,
+          "status": {
+            "missing": 7,
+            "unknown": 20
+          },
+          "unknown": {
+            "class namespace": 1,
+            "expected a module-level read": 16,
+            "no reachable selected read": 2,
+            "unverified annotation expression": 1
+          }
+        }
+      },
+      "previousSha256": "457feef0de0d310cb23592e9aa873dc42c4886a3a9cd7a9b45c16119896dd1d0",
+      "rowsSha256": "1013d7b5aace46748d44baf4fc226baa7b290e4393724005ce730f8998c8d501",
+      "targetTransitions": {
+        "assigned -> assigned": 8,
+        "missing -> missing": 15,
+        "mixed -> mixed": 17,
+        "unknown -> assigned": 1,
+        "unknown -> missing": 8,
+        "unknown -> mixed": 13,
+        "unknown -> unknown": 16
+      }
+    },
+    "pointer": {
+      "conflicts": 0,
+      "engineSha256": "a51880453156d741d4373f638510ba521f94eedca3baef08a105396be43f5b53",
+      "gained": 25,
+      "inapplicable": {
+        "conflict": 2,
+        "null": 3,
+        "path": 3,
+        "primitive": 3,
+        "self": 35
+      },
+      "inputsSha256": "12761ce79c90427e1b42c8c1b94bd2e7132f4498f6ce0022a4e77eb271b4899d",
+      "inventorySha256": "0c92d7a6fd6883dcddff6705af61dee8f7a92cd98451c3c13ac759078d852809",
+      "lost": 0,
+      "matrix": {
+        "aliases": {
+          "alias/alias": 11,
+          "alias/unknown": 15,
+          "distinct/distinct": 7,
+          "distinct/unknown": 41
+        },
+        "combined": {
+          "alias/alias": 11,
+          "alias/unknown": 15,
+          "distinct/distinct": 11,
+          "distinct/unknown": 37
+        },
+        "identities": {
+          "alias/alias": 2,
+          "alias/unknown": 24,
+          "distinct/distinct": 5,
+          "distinct/unknown": 43
+        },
+        "object_paths": {
+          "alias/alias": 10,
+          "alias/unknown": 16,
+          "distinct/distinct": 24,
+          "distinct/unknown": 24
+        },
+        "reconciled": {
+          "alias/alias": 17,
+          "alias/unknown": 9,
+          "distinct/distinct": 30,
+          "distinct/unknown": 18
+        }
+      },
+      "responseSha256": "cd0b5d4a8c1e46f108bbba0da41ef51b179dee86ec6f47b6a54a97400dfdacec"
+    }
+  },
+  "lock": {
+    "protocols": {
+      "assertion_paths": "3778e0b156cdcf5e8bac05e6f67075d996a45c71c8be987ebd2f954d3e1f3c96",
+      "declaration_binding": "8326c756e7d6855342efef5533dbcd64f2c6df721fe6333aae43b57687b9f24d",
+      "event_protocol": "d08ac433377cd97f39fa2ca9fb7778b1ed979161a0a7fae12e0f9afff4580594",
+      "exception_routes": "0cb3d587f53aefd702ddec52f4d81f643fc0e11420498a6db6032cd83a63b03d",
+      "lifecycle": "484e0d05371b437c392add9f08fe581c0c169b84b6cfde13cd88ee9160bcb4aa",
+      "module_bindings": "b68e4fb25ba3011001a11e36d1ae6ffc600a4d0772567bf7ab320f4e6abdb1e7",
+      "object_paths": "3fffd6a77f6d5a6dd49b91d13afc7df266253b1b739b6791ebd1561a45e80199",
+      "route_anchors": "20214b1bdcf0bb7ae4a6f85066367271e13e95a0bba5fde0baccff0d90f9f567"
+    },
+    "registration": {
+      "assertion_paths": {
+        "checks": 4892,
+        "disabled": {
+          "skipped": 446,
+          "unreachable": 46
+        },
+        "enabled": {
+          "always-pass": 124,
+          "always-stop": 78,
+          "mixed": 154,
+          "unreachable": 136
+        },
+        "full": 166,
+        "inputs": "dee3e197a64f96295abb8d37e6c044067ca8f9a6449b5f9c17d486b851c9835f",
+        "labels": "8ad14d5b94b70fd89ab4fc93a5b82cd2e546a6af3eb87680f57e320c5bb19524",
+        "modeled": 492,
+        "sources": 206,
+        "total": 554,
+        "witnesses": 1578
+      },
+      "declaration_binding": {
+        "inputs": "94c5540778c257ba3da109ccec9b904356e16992829fca0deaa3a0988dab42f0",
+        "total": 81
+      },
+      "event_protocol": {
+        "comparison": 152,
+        "expected": {
+          "all": 394,
+          "mixed": 314,
+          "none": 162,
+          "unknown": 252,
+          "unreachable": 43
+        },
+        "inputs": "8834aa5807123719aaf33c3ef5acdf3bbbe49f903b5df49f6a6b86ac8df8c725",
+        "labels": "371843b1ffbbfe29301a36db528afa3610136de6b3bd1a2c433e7395dac3b17f",
+        "modeled": 913,
+        "phases": {
+          "after": 287,
+          "before": 322,
+          "exit": 304
+        },
+        "repeated": 670,
+        "sources": 137,
+        "total": 1165,
+        "witnesses": 2143
+      },
+      "exception_routes": {
+        "inputs": "cbd5702b20549860a97667f8151cbee0c25ae6fc5d9a446fe49a37592074c272",
+        "total": 149
+      },
+      "lifecycle": {
+        "groups": {
+          "1341/all": 36,
+          "1341/mixed": 27,
+          "1341/none": 9,
+          "666/all": 45,
+          "666/mixed": 18,
+          "666/none": 9,
+          "672/all": 45,
+          "672/mixed": 27,
+          "675/all": 36,
+          "675/mixed": 36,
+          "772/all": 27,
+          "772/mixed": 45
+        },
+        "inputs": "261820e5e1fb7ed6c953091372fdb2c751acdcadadde142709080c352a73f5e6",
+        "labels": "337950d0de22b384439d9fa918812e11b51d3522697334f0af241057709d5d21",
+        "sites": 360
+      },
+      "module_bindings": {
+        "groups": {
+          "budget": 6,
+          "fallback": 10,
+          "guard": 25,
+          "imports": 9,
+          "names": 15,
+          "routes": 17
+        },
+        "labels": {
+          "absent": 16,
+          "builtin": 6,
+          "fallback": 2,
+          "guard": 30,
+          "local": 21,
+          "partial": 7
+        },
+        "sha256": "958fae4d050014cf9a4b6a0cf3da66656605e78cb29392bda7309be6390d2334",
+        "sites": 82
+      },
+      "object_paths": {
+        "inputs": "bb9189d79fcd8fabf0bcbe6c1d0980e5177504988fd5e4cd16eb512b8fd0b453",
+        "total": 109
+      }
+    },
+    "selectors": {
+      "rules": "80705a8d82fbf87dfb350b82350007e4da2acb4ee0192896acd7459cf2c06815",
+      "sources": "e6dc3bf1d0eed873fe5e26df78c2ef509530e24ebc4d6164cd909247059a3748"
+    }
+  },
+  "panels": {
+    "anchors": {
+      "astGrep": "ast-grep 0.51.4",
+      "inputsSha256": "e6dc3bf1d0eed873fe5e26df78c2ef509530e24ebc4d6164cd909247059a3748",
+      "languages": {
+        "c": {
+          "candidates": 336,
+          "complete": 40,
+          "inputs": 40,
+          "reached": 157,
+          "required": 157,
+          "unlabelled": 179
+        },
+        "cpp": {
+          "candidates": 336,
+          "complete": 40,
+          "inputs": 40,
+          "reached": 157,
+          "required": 157,
+          "unlabelled": 179
+        },
+        "ets": {
+          "candidates": 336,
+          "complete": 40,
+          "inputs": 40,
+          "reached": 157,
+          "required": 157,
+          "unlabelled": 179
+        },
+        "go": {
+          "candidates": 336,
+          "complete": 40,
+          "inputs": 40,
+          "reached": 157,
+          "required": 157,
+          "unlabelled": 179
+        },
+        "java": {
+          "candidates": 553,
+          "complete": 112,
+          "inputs": 112,
+          "reached": 229,
+          "required": 229,
+          "unlabelled": 324
+        },
+        "js": {
+          "candidates": 336,
+          "complete": 40,
+          "inputs": 40,
+          "reached": 157,
+          "required": 157,
+          "unlabelled": 179
+        },
+        "py": {
+          "candidates": 686,
+          "complete": 117,
+          "inputs": 117,
+          "reached": 234,
+          "required": 234,
+          "unlabelled": 452
+        },
+        "ts": {
+          "candidates": 336,
+          "complete": 40,
+          "inputs": 40,
+          "reached": 157,
+          "required": 157,
+          "unlabelled": 179
+        },
+        "tsx": {
+          "candidates": 336,
+          "complete": 40,
+          "inputs": 40,
+          "reached": 157,
+          "required": 157,
+          "unlabelled": 179
+        }
+      },
+      "rulesSha256": "80705a8d82fbf87dfb350b82350007e4da2acb4ee0192896acd7459cf2c06815",
+      "totals": {
+        "candidates": 3591,
+        "complete": 509,
+        "inputs": 509,
+        "reached": 1562,
+        "required": 1562,
+        "unlabelled": 2029
+      }
+    },
+    "assertion_paths": {
+      "access": {
+        "public": 539,
+        "rejected/expected a boolean in contract": 4,
+        "rejected/invalid or excessive contract list": 2,
+        "source-rejected": 1,
+        "typed-only": 8
+      },
+      "score": {
+        "fact": {
+          "comparison": {
+            "correct": 166
+          },
+          "groups": {
+            "java/always-pass/correct": 62,
+            "java/always-stop/correct": 39,
+            "java/array/correct": 1,
+            "java/boxed/correct": 1,
+            "java/call-test/correct": 1,
+            "java/call/correct": 1,
+            "java/contract/correct": 4,
+            "java/earlier-message/correct": 1,
+            "java/evidence-limit/correct": 1,
+            "java/graph-limit/correct": 1,
+            "java/handler/correct": 1,
+            "java/loop/correct": 1,
+            "java/message/correct": 1,
+            "java/missing/correct": 1,
+            "java/mixed/correct": 77,
+            "java/parameter-limit/correct": 1,
+            "java/partial-selection/correct": 1,
+            "java/rows/correct": 7,
+            "java/side-effect/correct": 1,
+            "java/skipped-call/correct": 1,
+            "java/source-limit/correct": 1,
+            "java/unbound/correct": 1,
+            "java/unicode-translation/source-rejected": 1,
+            "java/unproven-boolean/correct": 1,
+            "java/unreachable/correct": 68,
+            "py/always-pass/correct": 62,
+            "py/always-stop/correct": 39,
+            "py/call-test/correct": 1,
+            "py/call/correct": 1,
+            "py/contract/correct": 4,
+            "py/debug/correct": 1,
+            "py/decorator/correct": 1,
+            "py/default/correct": 1,
+            "py/earlier-message/correct": 1,
+            "py/evidence-limit/correct": 1,
+            "py/graph-limit/correct": 1,
+            "py/interpolation/correct": 1,
+            "py/loop/correct": 1,
+            "py/message/correct": 1,
+            "py/missing/correct": 1,
+            "py/mixed/correct": 77,
+            "py/parameter-limit/correct": 1,
+            "py/partial-selection/correct": 1,
+            "py/reserved-name/correct": 1,
+            "py/rows/correct": 7,
+            "py/side-effect/correct": 1,
+            "py/skipped-call/correct": 1,
+            "py/source-limit/correct": 1,
+            "py/tuple/correct": 1,
+            "py/unbound/correct": 1,
+            "py/unproven-boolean/correct": 1,
+            "py/unreachable/correct": 68
+          },
+          "misses": [
+            [
+              111,
+              "source-rejected"
+            ]
+          ],
+          "outcomes": {
+            "correct": 553,
+            "source-rejected": 1
+          }
+        }
+      }
+    },
+    "declaration_binding": {
+      "different": [],
+      "history": {
+        "conditional": 7,
+        "protected": 2
+      },
+      "panel": {
+        "conditional": 40,
+        "protected": 41
+      }
+    },
+    "event_protocol": {
+      "access": {
+        "misaligned-table": 9,
+        "public": 1039,
+        "rejected/integer outside contract bounds": 27,
+        "rejected/invalid event phase": 9,
+        "rejected/invalid or excessive contract list": 18,
+        "typed-only": 63
+      },
+      "score": {
+        "comparison": {
+          "correct": 152
+        },
+        "groups": {
+          "after/all/correct": 170,
+          "after/mixed/correct": 9,
+          "after/none/correct": 99,
+          "after/unreachable/correct": 9,
+          "before/all/correct": 80,
+          "before/mixed/correct": 179,
+          "before/none/correct": 45,
+          "before/unreachable/correct": 18,
+          "contract/unknown/correct": 54,
+          "event-limit/unknown/correct": 9,
+          "exit-tree/unknown/correct": 9,
+          "exit/all/correct": 144,
+          "exit/mixed/correct": 126,
+          "exit/none/correct": 18,
+          "exit/unreachable/correct": 16,
+          "foreign-function/unknown/correct": 9,
+          "graph-limit/unknown/correct": 9,
+          "partial-event/unknown/correct": 9,
+          "partial-target/unknown/correct": 9,
+          "route-limit/unknown/correct": 9,
+          "shape/unknown/correct": 117,
+          "source-limit/unknown/correct": 9,
+          "state-limit/unknown/correct": 9
+        },
+        "languages": {
+          "c/correct": 130,
+          "cpp/correct": 130,
+          "ets/correct": 130,
+          "go/correct": 130,
+          "java/correct": 130,
+          "js/correct": 130,
+          "py/correct": 125,
+          "ts/correct": 130,
+          "tsx/correct": 130
+        },
+        "misses": [],
+        "outcomes": {
+          "correct": 1165
+        }
+      }
+    },
+    "exception_routes": {
+      "baseline": false,
+      "counts": {
+        "java": {
+          "grades": {
+            "exact": 62,
+            "protected": 10
+          },
+          "outcomes": {
+            "fallthrough": 9,
+            "original": 16,
+            "return": 17,
+            "throw": 20
+          }
+        },
+        "python": {
+          "grades": {
+            "exact": 65,
+            "protected": 12
+          },
+          "outcomes": {
+            "fallthrough": 9,
+            "original": 19,
+            "return": 17,
+            "throw": 20
+          }
+        }
+      },
+      "engineSha256": "a51880453156d741d4373f638510ba521f94eedca3baef08a105396be43f5b53",
+      "equivalent": 6,
+      "historyGrades": {
+        "exact": 6,
+        "protected": 2
+      },
+      "inputSha256": "cbd5702b20549860a97667f8151cbee0c25ae6fc5d9a446fe49a37592074c272",
+      "responseSha256": "4f351537961d405a969fdd2a0f335694ee646bb5eaa1665075cc01783ca33792",
+      "unchanged": 8
+    },
+    "lifecycle": {
+      "conditional": 360
+    },
+    "module_bindings": {
+      "conditional": 52,
+      "protected": 30
+    },
+    "object_paths": {
+      "engineSha256": "a51880453156d741d4373f638510ba521f94eedca3baef08a105396be43f5b53",
+      "equivalent": 5,
+      "grades": {
+        "exact": 92,
+        "protected": 17
+      },
+      "historyGrades": {
+        "exact": 5,
+        "protected": 1
+      },
+      "inputsSha256": "bb9189d79fcd8fabf0bcbe6c1d0980e5177504988fd5e4cd16eb512b8fd0b453",
+      "matrix": {
+        "distinct/distinct": 22,
+        "may/may": 17,
+        "must/must": 53,
+        "unknown/unknown": 17
+      },
+      "mode": "object_paths",
+      "responseSha256": "886c8de60e8c4d9ba0d1c2f05697cab93f9ac99c0611f8094b33f2fdef9e543d",
+      "unchanged": 6
+    }
+  },
+  "reference": null,
+  "schema": 1
+}

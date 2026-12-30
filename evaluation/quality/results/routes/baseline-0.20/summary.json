@@ -1,0 +1,1001 @@
+{
+  "engineSha256": "fa453ddea15db7eacdaf96df4e79ebc1a48188e529017a5105bca51a29480e6f",
+  "evidence": {
+    "assertion_paths.json": "89514993fbdacc340f3269dd16c52fa4113f32b6ec0cc3d7f6b4f17d0fa93265",
+    "binding.json": "4cc14178243eed7385bca1875705c7300709d09295d5f037082c542b2edb0dec",
+    "binding_paths.json": "32710071f66ece8530b96aa046a6e7ad594c9e28c00abc60ab21b5c36e7f0426",
+    "call_binding.json": "95ed29c4101a4a21ff15466b6aeb63b839d02782ccb65cb4c968592424f7f904",
+    "exception_routes.json": "ce9e686edd8172c584001d0a520e851edb2f6834e9d767a9318349e3235d443c"
+  },
+  "external": {},
+  "lock": {
+    "protocols": {
+      "assertion_paths": "3778e0b156cdcf5e8bac05e6f67075d996a45c71c8be987ebd2f954d3e1f3c96",
+      "declaration_binding": "8326c756e7d6855342efef5533dbcd64f2c6df721fe6333aae43b57687b9f24d",
+      "event_protocol": "d08ac433377cd97f39fa2ca9fb7778b1ed979161a0a7fae12e0f9afff4580594",
+      "exception_routes": "0cb3d587f53aefd702ddec52f4d81f643fc0e11420498a6db6032cd83a63b03d",
+      "lifecycle": "484e0d05371b437c392add9f08fe581c0c169b84b6cfde13cd88ee9160bcb4aa",
+      "module_bindings": "b68e4fb25ba3011001a11e36d1ae6ffc600a4d0772567bf7ab320f4e6abdb1e7",
+      "object_paths": "3fffd6a77f6d5a6dd49b91d13afc7df266253b1b739b6791ebd1561a45e80199",
+      "route_anchors": "20214b1bdcf0bb7ae4a6f85066367271e13e95a0bba5fde0baccff0d90f9f567"
+    },
+    "registration": {
+      "assertion_paths": {
+        "checks": 4892,
+        "disabled": {
+          "skipped": 446,
+          "unreachable": 46
+        },
+        "enabled": {
+          "always-pass": 124,
+          "always-stop": 78,
+          "mixed": 154,
+          "unreachable": 136
+        },
+        "full": 166,
+        "inputs": "dee3e197a64f96295abb8d37e6c044067ca8f9a6449b5f9c17d486b851c9835f",
+        "labels": "8ad14d5b94b70fd89ab4fc93a5b82cd2e546a6af3eb87680f57e320c5bb19524",
+        "modeled": 492,
+        "sources": 206,
+        "total": 554,
+        "witnesses": 1578
+      },
+      "declaration_binding": {
+        "inputs": "94c5540778c257ba3da109ccec9b904356e16992829fca0deaa3a0988dab42f0",
+        "total": 81
+      },
+      "event_protocol": {
+        "comparison": 152,
+        "expected": {
+          "all": 394,
+          "mixed": 314,
+          "none": 162,
+          "unknown": 252,
+          "unreachable": 43
+        },
+        "inputs": "8834aa5807123719aaf33c3ef5acdf3bbbe49f903b5df49f6a6b86ac8df8c725",
+        "labels": "371843b1ffbbfe29301a36db528afa3610136de6b3bd1a2c433e7395dac3b17f",
+        "modeled": 913,
+        "phases": {
+          "after": 287,
+          "before": 322,
+          "exit": 304
+        },
+        "repeated": 670,
+        "sources": 137,
+        "total": 1165,
+        "witnesses": 2143
+      },
+      "exception_routes": {
+        "inputs": "cbd5702b20549860a97667f8151cbee0c25ae6fc5d9a446fe49a37592074c272",
+        "total": 149
+      },
+      "lifecycle": {
+        "groups": {
+          "1341/all": 36,
+          "1341/mixed": 27,
+          "1341/none": 9,
+          "666/all": 45,
+          "666/mixed": 18,
+          "666/none": 9,
+          "672/all": 45,
+          "672/mixed": 27,
+          "675/all": 36,
+          "675/mixed": 36,
+          "772/all": 27,
+          "772/mixed": 45
+        },
+        "inputs": "261820e5e1fb7ed6c953091372fdb2c751acdcadadde142709080c352a73f5e6",
+        "labels": "337950d0de22b384439d9fa918812e11b51d3522697334f0af241057709d5d21",
+        "sites": 360
+      },
+      "module_bindings": {
+        "groups": {
+          "budget": 6,
+          "fallback": 10,
+          "guard": 25,
+          "imports": 9,
+          "names": 15,
+          "routes": 17
+        },
+        "labels": {
+          "absent": 16,
+          "builtin": 6,
+          "fallback": 2,
+          "guard": 30,
+          "local": 21,
+          "partial": 7
+        },
+        "sha256": "958fae4d050014cf9a4b6a0cf3da66656605e78cb29392bda7309be6390d2334",
+        "sites": 82
+      },
+      "object_paths": {
+        "inputs": "bb9189d79fcd8fabf0bcbe6c1d0980e5177504988fd5e4cd16eb512b8fd0b453",
+        "total": 109
+      }
+    },
+    "selectors": {
+      "rules": "80705a8d82fbf87dfb350b82350007e4da2acb4ee0192896acd7459cf2c06815",
+      "sources": "e6dc3bf1d0eed873fe5e26df78c2ef509530e24ebc4d6164cd909247059a3748"
+    }
+  },
+  "panels": {
+    "assertion_paths": {
+      "access": null,
+      "score": {
+        "direct": {
+          "comparison": {
+            "unresolved": 166
+          },
+          "groups": {
+            "java/always-pass/outside-comparison": 40,
+            "java/always-pass/unresolved": 22,
+            "java/always-stop/outside-comparison": 29,
+            "java/always-stop/unresolved": 10,
+            "java/array/outside-comparison": 1,
+            "java/boxed/outside-comparison": 1,
+            "java/call-test/outside-comparison": 1,
+            "java/call/outside-comparison": 1,
+            "java/contract/outside-comparison": 4,
+            "java/earlier-message/outside-comparison": 1,
+            "java/evidence-limit/outside-comparison": 1,
+            "java/graph-limit/outside-comparison": 1,
+            "java/handler/outside-comparison": 1,
+            "java/loop/outside-comparison": 1,
+            "java/message/outside-comparison": 1,
+            "java/missing/outside-comparison": 1,
+            "java/mixed/outside-comparison": 30,
+            "java/mixed/unresolved": 47,
+            "java/parameter-limit/outside-comparison": 1,
+            "java/partial-selection/outside-comparison": 1,
+            "java/rows/outside-comparison": 7,
+            "java/side-effect/outside-comparison": 1,
+            "java/skipped-call/outside-comparison": 1,
+            "java/source-limit/outside-comparison": 1,
+            "java/unbound/outside-comparison": 1,
+            "java/unicode-translation/outside-comparison": 1,
+            "java/unproven-boolean/outside-comparison": 1,
+            "java/unreachable/outside-comparison": 64,
+            "java/unreachable/unresolved": 4,
+            "py/always-pass/outside-comparison": 40,
+            "py/always-pass/unresolved": 22,
+            "py/always-stop/outside-comparison": 29,
+            "py/always-stop/unresolved": 10,
+            "py/call-test/outside-comparison": 1,
+            "py/call/outside-comparison": 1,
+            "py/contract/outside-comparison": 4,
+            "py/debug/outside-comparison": 1,
+            "py/decorator/outside-comparison": 1,
+            "py/default/outside-comparison": 1,
+            "py/earlier-message/outside-comparison": 1,
+            "py/evidence-limit/outside-comparison": 1,
+            "py/graph-limit/outside-comparison": 1,
+            "py/interpolation/outside-comparison": 1,
+            "py/loop/outside-comparison": 1,
+            "py/message/outside-comparison": 1,
+            "py/missing/outside-comparison": 1,
+            "py/mixed/outside-comparison": 30,
+            "py/mixed/unresolved": 47,
+            "py/parameter-limit/outside-comparison": 1,
+            "py/partial-selection/outside-comparison": 1,
+            "py/reserved-name/outside-comparison": 1,
+            "py/rows/outside-comparison": 7,
+            "py/side-effect/outside-comparison": 1,
+            "py/skipped-call/outside-comparison": 1,
+            "py/source-limit/outside-comparison": 1,
+            "py/tuple/outside-comparison": 1,
+            "py/unbound/outside-comparison": 1,
+            "py/unproven-boolean/outside-comparison": 1,
+            "py/unreachable/outside-comparison": 64,
+            "py/unreachable/unresolved": 4
+          },
+          "misses": [
+            [
+              1,
+              "unresolved"
+            ],
+            [
+              4,
+              "unresolved"
+            ],
+            [
+              6,
+              "unresolved"
+            ],
+            [
+              7,
+              "unresolved"
+            ],
+            [
+              9,
+              "unresolved"
+            ],
+            [
+              10,
+              "unresolved"
+            ],
+            [
+              11,
+              "unresolved"
+            ],
+            [
+              17,
+              "unresolved"
+            ],
+            [
+              22,
+              "unresolved"
+            ],
+            [
+              25,
+              "unresolved"
+            ],
+            [
+              26,
+              "unresolved"
+            ],
+            [
+              30,
+              "unresolved"
+            ],
+            [
+              42,
+              "unresolved"
+            ],
+            [
+              44,
+              "unresolved"
+            ],
+            [
+              47,
+              "unresolved"
+            ],
+            [
+              48,
+              "unresolved"
+            ],
+            [
+              49,
+              "unresolved"
+            ],
+            [
+              50,
+              "unresolved"
+            ],
+            [
+              51,
+              "unresolved"
+            ],
+            [
+              53,
+              "unresolved"
+            ],
+            [
+              54,
+              "unresolved"
+            ],
+            [
+              55,
+              "unresolved"
+            ],
+            [
+              58,
+              "unresolved"
+            ],
+            [
+              61,
+              "unresolved"
+            ],
+            [
+              63,
+              "unresolved"
+            ],
+            [
+              64,
+              "unresolved"
+            ],
+            [
+              65,
+              "unresolved"
+            ],
+            [
+              66,
+              "unresolved"
+            ],
+            [
+              72,
+              "unresolved"
+            ],
+            [
+              74,
+              "unresolved"
+            ],
+            [
+              80,
+              "unresolved"
+            ],
+            [
+              86,
+              "unresolved"
+            ],
+            [
+              88,
+              "unresolved"
+            ],
+            [
+              92,
+              "unresolved"
+            ],
+            [
+              93,
+              "unresolved"
+            ],
+            [
+              96,
+              "unresolved"
+            ],
+            [
+              101,
+              "unresolved"
+            ],
+            [
+              104,
+              "unresolved"
+            ],
+            [
+              117,
+              "unresolved"
+            ],
+            [
+              122,
+              "unresolved"
+            ],
+            [
+              124,
+              "unresolved"
+            ],
+            [
+              127,
+              "unresolved"
+            ],
+            [
+              131,
+              "unresolved"
+            ],
+            [
+              132,
+              "unresolved"
+            ],
+            [
+              136,
+              "unresolved"
+            ],
+            [
+              139,
+              "unresolved"
+            ],
+            [
+              141,
+              "unresolved"
+            ],
+            [
+              142,
+              "unresolved"
+            ],
+            [
+              143,
+              "unresolved"
+            ],
+            [
+              147,
+              "unresolved"
+            ],
+            [
+              148,
+              "unresolved"
+            ],
+            [
+              156,
+              "unresolved"
+            ],
+            [
+              161,
+              "unresolved"
+            ],
+            [
+              162,
+              "unresolved"
+            ],
+            [
+              163,
+              "unresolved"
+            ],
+            [
+              164,
+              "unresolved"
+            ],
+            [
+              170,
+              "unresolved"
+            ],
+            [
+              171,
+              "unresolved"
+            ],
+            [
+              173,
+              "unresolved"
+            ],
+            [
+              175,
+              "unresolved"
+            ],
+            [
+              178,
+              "unresolved"
+            ],
+            [
+              189,
+              "unresolved"
+            ],
+            [
+              192,
+              "unresolved"
+            ],
+            [
+              195,
+              "unresolved"
+            ],
+            [
+              203,
+              "unresolved"
+            ],
+            [
+              212,
+              "unresolved"
+            ],
+            [
+              219,
+              "unresolved"
+            ],
+            [
+              221,
+              "unresolved"
+            ],
+            [
+              222,
+              "unresolved"
+            ],
+            [
+              224,
+              "unresolved"
+            ],
+            [
+              227,
+              "unresolved"
+            ],
+            [
+              229,
+              "unresolved"
+            ],
+            [
+              231,
+              "unresolved"
+            ],
+            [
+              237,
+              "unresolved"
+            ],
+            [
+              239,
+              "unresolved"
+            ],
+            [
+              241,
+              "unresolved"
+            ],
+            [
+              244,
+              "unresolved"
+            ],
+            [
+              248,
+              "unresolved"
+            ],
+            [
+              249,
+              "unresolved"
+            ],
+            [
+              254,
+              "unresolved"
+            ],
+            [
+              256,
+              "unresolved"
+            ],
+            [
+              257,
+              "unresolved"
+            ],
+            [
+              260,
+              "unresolved"
+            ],
+            [
+              262,
+              "unresolved"
+            ],
+            [
+              263,
+              "unresolved"
+            ],
+            [
+              266,
+              "unresolved"
+            ],
+            [
+              270,
+              "unresolved"
+            ],
+            [
+              272,
+              "unresolved"
+            ],
+            [
+              274,
+              "unresolved"
+            ],
+            [
+              279,
+              "unresolved"
+            ],
+            [
+              280,
+              "unresolved"
+            ],
+            [
+              282,
+              "unresolved"
+            ],
+            [
+              289,
+              "unresolved"
+            ],
+            [
+              296,
+              "unresolved"
+            ],
+            [
+              299,
+              "unresolved"
+            ],
+            [
+              305,
+              "unresolved"
+            ],
+            [
+              308,
+              "unresolved"
+            ],
+            [
+              311,
+              "unresolved"
+            ],
+            [
+              321,
+              "unresolved"
+            ],
+            [
+              322,
+              "unresolved"
+            ],
+            [
+              323,
+              "unresolved"
+            ],
+            [
+              325,
+              "unresolved"
+            ],
+            [
+              330,
+              "unresolved"
+            ],
+            [
+              335,
+              "unresolved"
+            ],
+            [
+              336,
+              "unresolved"
+            ],
+            [
+              339,
+              "unresolved"
+            ],
+            [
+              340,
+              "unresolved"
+            ],
+            [
+              344,
+              "unresolved"
+            ],
+            [
+              348,
+              "unresolved"
+            ],
+            [
+              350,
+              "unresolved"
+            ],
+            [
+              356,
+              "unresolved"
+            ],
+            [
+              357,
+              "unresolved"
+            ],
+            [
+              359,
+              "unresolved"
+            ],
+            [
+              361,
+              "unresolved"
+            ],
+            [
+              363,
+              "unresolved"
+            ],
+            [
+              364,
+              "unresolved"
+            ],
+            [
+              366,
+              "unresolved"
+            ],
+            [
+              368,
+              "unresolved"
+            ],
+            [
+              369,
+              "unresolved"
+            ],
+            [
+              370,
+              "unresolved"
+            ],
+            [
+              371,
+              "unresolved"
+            ],
+            [
+              373,
+              "unresolved"
+            ],
+            [
+              379,
+              "unresolved"
+            ],
+            [
+              381,
+              "unresolved"
+            ],
+            [
+              392,
+              "unresolved"
+            ],
+            [
+              396,
+              "unresolved"
+            ],
+            [
+              398,
+              "unresolved"
+            ],
+            [
+              401,
+              "unresolved"
+            ],
+            [
+              406,
+              "unresolved"
+            ],
+            [
+              408,
+              "unresolved"
+            ],
+            [
+              411,
+              "unresolved"
+            ],
+            [
+              412,
+              "unresolved"
+            ],
+            [
+              417,
+              "unresolved"
+            ],
+            [
+              420,
+              "unresolved"
+            ],
+            [
+              431,
+              "unresolved"
+            ],
+            [
+              433,
+              "unresolved"
+            ],
+            [
+              436,
+              "unresolved"
+            ],
+            [
+              439,
+              "unresolved"
+            ],
+            [
+              440,
+              "unresolved"
+            ],
+            [
+              444,
+              "unresolved"
+            ],
+            [
+              451,
+              "unresolved"
+            ],
+            [
+              452,
+              "unresolved"
+            ],
+            [
+              456,
+              "unresolved"
+            ],
+            [
+              459,
+              "unresolved"
+            ],
+            [
+              463,
+              "unresolved"
+            ],
+            [
+              466,
+              "unresolved"
+            ],
+            [
+              468,
+              "unresolved"
+            ],
+            [
+              473,
+              "unresolved"
+            ],
+            [
+              474,
+              "unresolved"
+            ],
+            [
+              475,
+              "unresolved"
+            ],
+            [
+              477,
+              "unresolved"
+            ],
+            [
+              478,
+              "unresolved"
+            ],
+            [
+              491,
+              "unresolved"
+            ],
+            [
+              492,
+              "unresolved"
+            ],
+            [
+              506,
+              "unresolved"
+            ],
+            [
+              507,
+              "unresolved"
+            ],
+            [
+              510,
+              "unresolved"
+            ],
+            [
+              518,
+              "unresolved"
+            ],
+            [
+              520,
+              "unresolved"
+            ],
+            [
+              521,
+              "unresolved"
+            ],
+            [
+              524,
+              "unresolved"
+            ],
+            [
+              531,
+              "unresolved"
+            ],
+            [
+              532,
+              "unresolved"
+            ],
+            [
+              547,
+              "unresolved"
+            ],
+            [
+              551,
+              "unresolved"
+            ],
+            [
+              553,
+              "unresolved"
+            ]
+          ],
+          "outcomes": {
+            "outside-comparison": 388,
+            "unresolved": 166
+          }
+        },
+        "paired": {
+          "comparison": {
+            "correct": 166
+          },
+          "groups": {
+            "java/always-pass/correct": 22,
+            "java/always-pass/outside-comparison": 40,
+            "java/always-stop/correct": 10,
+            "java/always-stop/outside-comparison": 29,
+            "java/array/outside-comparison": 1,
+            "java/boxed/outside-comparison": 1,
+            "java/call-test/outside-comparison": 1,
+            "java/call/outside-comparison": 1,
+            "java/contract/outside-comparison": 4,
+            "java/earlier-message/outside-comparison": 1,
+            "java/evidence-limit/outside-comparison": 1,
+            "java/graph-limit/outside-comparison": 1,
+            "java/handler/outside-comparison": 1,
+            "java/loop/outside-comparison": 1,
+            "java/message/outside-comparison": 1,
+            "java/missing/outside-comparison": 1,
+            "java/mixed/correct": 47,
+            "java/mixed/outside-comparison": 30,
+            "java/parameter-limit/outside-comparison": 1,
+            "java/partial-selection/outside-comparison": 1,
+            "java/rows/outside-comparison": 7,
+            "java/side-effect/outside-comparison": 1,
+            "java/skipped-call/outside-comparison": 1,
+            "java/source-limit/outside-comparison": 1,
+            "java/unbound/outside-comparison": 1,
+            "java/unicode-translation/outside-comparison": 1,
+            "java/unproven-boolean/outside-comparison": 1,
+            "java/unreachable/correct": 4,
+            "java/unreachable/outside-comparison": 64,
+            "py/always-pass/correct": 22,
+            "py/always-pass/outside-comparison": 40,
+            "py/always-stop/correct": 10,
+            "py/always-stop/outside-comparison": 29,
+            "py/call-test/outside-comparison": 1,
+            "py/call/outside-comparison": 1,
+            "py/contract/outside-comparison": 4,
+            "py/debug/outside-comparison": 1,
+            "py/decorator/outside-comparison": 1,
+            "py/default/outside-comparison": 1,
+            "py/earlier-message/outside-comparison": 1,
+            "py/evidence-limit/outside-comparison": 1,
+            "py/graph-limit/outside-comparison": 1,
+            "py/interpolation/outside-comparison": 1,
+            "py/loop/outside-comparison": 1,
+            "py/message/outside-comparison": 1,
+            "py/missing/outside-comparison": 1,
+            "py/mixed/correct": 47,
+            "py/mixed/outside-comparison": 30,
+            "py/parameter-limit/outside-comparison": 1,
+            "py/partial-selection/outside-comparison": 1,
+            "py/reserved-name/outside-comparison": 1,
+            "py/rows/outside-comparison": 7,
+            "py/side-effect/outside-comparison": 1,
+            "py/skipped-call/outside-comparison": 1,
+            "py/source-limit/outside-comparison": 1,
+            "py/tuple/outside-comparison": 1,
+            "py/unbound/outside-comparison": 1,
+            "py/unproven-boolean/outside-comparison": 1,
+            "py/unreachable/correct": 4,
+            "py/unreachable/outside-comparison": 64
+          },
+          "misses": [],
+          "outcomes": {
+            "correct": 166,
+            "outside-comparison": 388
+          }
+        }
+      }
+    },
+    "binding": {
+      "lookup-only": 14,
+      "missed": 38,
+      "outside-new-scope": 8,
+      "protected": 22
+    },
+    "binding_paths": {
+      "missed": 52,
+      "outside-new-scope": 1,
+      "protected": 29
+    },
+    "declaration_binding": {
+      "different": [],
+      "history": {
+        "protected": 2,
+        "unknown": 7
+      },
+      "panel": {
+        "protected": 41,
+        "unknown": 40
+      }
+    },
+    "exception_routes": {
+      "baseline": true,
+      "counts": {
+        "java": {
+          "control": {
+            "complete": 6,
+            "open": 66
+          },
+          "grades": {
+            "observed": 72
+          },
+          "ir": {
+            "complete": 70,
+            "open": 2
+          }
+        },
+        "python": {
+          "control": {
+            "complete": 7,
+            "open": 70
+          },
+          "grades": {
+            "observed": 77
+          },
+          "ir": {
+            "complete": 74,
+            "open": 3
+          }
+        }
+      },
+      "engineSha256": "fa453ddea15db7eacdaf96df4e79ebc1a48188e529017a5105bca51a29480e6f",
+      "equivalent": 6,
+      "historyGrades": {
+        "observed": 8
+      },
+      "inputSha256": "cbd5702b20549860a97667f8151cbee0c25ae6fc5d9a446fe49a37592074c272",
+      "responseSha256": "54445d9ea58d7e30a6f0811c5bb7ef3eb50ff30fc8bbd6de92d22ecfd5c6c406",
+      "unchanged": 8
+    }
+  },
+  "reference": "0.20",
+  "schema": 1
+}

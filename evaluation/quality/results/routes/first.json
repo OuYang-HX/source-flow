@@ -1,0 +1,222 @@
+{
+  "assertion_paths": {
+    "changes": {
+      "rows": {
+        "ids": [
+          295,
+          536
+        ],
+        "old": [
+          "expected a pure local Boolean expression"
+        ]
+      }
+    },
+    "encoding": "ascii-lf",
+    "headers": {
+      "engine": "860272adeb96a5d688dd6fdfbbef39df7bc94fc56d195bee2492a09369d26d0e"
+    },
+    "sha256": "1739d93e887fdcc27243e590f46126e62996cf1db41d3743bd15c7bc8e55e710"
+  },
+  "declaration_binding": {
+    "changes": {},
+    "encoding": "utf8",
+    "headers": {},
+    "sha256": "584c123548aaec64c6c00814e21ad3f7381adf81f90573201c0bd75db2da929f"
+  },
+  "event_protocol": {
+    "changes": {},
+    "encoding": "ascii-lf",
+    "headers": {
+      "engine": "a331b9c15307e3ce43aee6c650a73bf08e19ae0a5659ba5e0e68e85c071f9aea"
+    },
+    "sha256": "db3b8e6f6426a3ce7db0224f99a5c77cf8bb49c97e8a9091fb117641c864eaa9"
+  },
+  "exception_routes": {
+    "changes": {
+      "history": {
+        "ids": [
+          "java-initial",
+          "java-different",
+          "java-restore"
+        ],
+        "old": [
+          "valid supplied source",
+          "normal evaluation of supported statements and constructors",
+          "no implicit or asynchronous exceptions",
+          "standard java.lang hierarchy"
+        ]
+      },
+      "rows": {
+        "ids": [
+          "java-again-none-broad",
+          "java-again-none-narrow",
+          "java-again-replace-broad",
+          "java-again-replace-narrow",
+          "java-again-resume-broad",
+          "java-again-resume-narrow",
+          "java-again-return-broad",
+          "java-again-return-narrow",
+          "java-cleanup-nested",
+          "java-cleanup-site",
+          "java-handled-none-broad",
+          "java-handled-none-narrow",
+          "java-handled-replace-broad",
+          "java-handled-replace-narrow",
+          "java-handled-resume-broad",
+          "java-handled-resume-narrow",
+          "java-handled-return-broad",
+          "java-handled-return-narrow",
+          "java-handler-site",
+          "java-later",
+          "java-miss-none-broad",
+          "java-miss-none-narrow",
+          "java-miss-replace-broad",
+          "java-miss-replace-narrow",
+          "java-miss-resume-broad",
+          "java-miss-resume-narrow",
+          "java-miss-return-broad",
+          "java-miss-return-narrow",
+          "java-multi",
+          "java-nested-restore",
+          "java-normal-final",
+          "java-null",
+          "java-ordered",
+          "java-other-none-broad",
+          "java-other-none-narrow",
+          "java-other-replace-broad",
+          "java-other-replace-narrow",
+          "java-other-resume-broad",
+          "java-other-resume-narrow",
+          "java-other-return-broad",
+          "java-other-return-narrow",
+          "java-outside",
+          "java-plain",
+          "java-replaced-again",
+          "java-rethrow-site",
+          "java-return-covered",
+          "java-return-none-broad",
+          "java-return-none-narrow",
+          "java-return-replace-broad",
+          "java-return-replace-narrow",
+          "java-return-resume-broad",
+          "java-return-resume-narrow",
+          "java-return-return-broad",
+          "java-return-return-narrow",
+          "java-same-none-broad",
+          "java-same-none-narrow",
+          "java-same-replace-broad",
+          "java-same-replace-narrow",
+          "java-same-resume-broad",
+          "java-same-resume-narrow",
+          "java-same-return-broad",
+          "java-same-return-narrow"
+        ],
+        "old": [
+          "valid supplied source",
+          "normal evaluation of supported statements and constructors",
+          "no implicit or asynchronous exceptions",
+          "standard java.lang hierarchy"
+        ]
+      }
+    },
+    "encoding": "pretty",
+    "headers": {
+      "engineSha256": "427f6d83d1c97f87778ff1a17e0c52c95cfddd09089657b6313711eb6a6a9b40",
+      "responseSha256": "bf034c4c6117b5f542f2ac44128968eb190187f9a6e91bc4b4bfd4dbaab37594",
+      "reverse": false,
+      "timesMs": {
+        "cold": 88.23,
+        "cold-repeat": 8.702,
+        "edit-cold": 1.394,
+        "edit-cold-repeat": 0.255,
+        "updated": 0.911,
+        "updated-repeat": 0.168
+      }
+    },
+    "sha256": "307816ea18f2a8e7be8e8acf067bf91dc406474b2dde401665950a2c23fcb4ab"
+  },
+  "lifecycle": {
+    "changes": {},
+    "encoding": "pretty-lf",
+    "headers": {},
+    "sha256": "6f55425eac4d8beeebf362bb61164169215a4c344cd471d7fc65d864799235fc"
+  },
+  "module_bindings": {
+    "changes": {},
+    "encoding": "utf8",
+    "headers": {},
+    "sha256": "2642be6e2a5ea4a7f18ee89849e06604fb428df95e6ebb7b01cbfadf89dcd722"
+  },
+  "object_paths": {
+    "changes": {},
+    "encoding": "pretty",
+    "headers": {
+      "engineSha256": "3d444f4dd2c6b21cf3b2e3eaea1c9e5cacded00ae08d48d2d5ac2cdd1ea1ecf0",
+      "responseSha256": "886c8de60e8c4d9ba0d1c2f05697cab93f9ac99c0611f8094b33f2fdef9e543d",
+      "reverse": false,
+      "times": {
+        "edit-cold": {
+          "ms": 10.229,
+          "n": 6,
+          "p50us": 1863.4,
+          "p95us": 2169.6
+        },
+        "edit-cold-repeat": {
+          "ms": 0.946,
+          "n": 6,
+          "p50us": 157.1,
+          "p95us": 243.6
+        },
+        "independent": {
+          "ms": 295.407,
+          "n": 109,
+          "p50us": 2336.8,
+          "p95us": 3105.2
+        },
+        "independent-repeat": {
+          "ms": 24.93,
+          "n": 109,
+          "p50us": 239.3,
+          "p95us": 384.2
+        },
+        "updated": {
+          "ms": 5.824,
+          "n": 5,
+          "p50us": 1331.2,
+          "p95us": 1436.4
+        },
+        "updated-repeat": {
+          "ms": 0.619,
+          "n": 5,
+          "p50us": 150.3,
+          "p95us": 152.3
+        }
+      }
+    },
+    "sha256": "7d7e7837a9a03d7efac3a320d36855fc6f214babc5b299ab52e98944c4b1b15e"
+  },
+  "pointer": {
+    "changes": {},
+    "encoding": "pretty",
+    "headers": {
+      "engineSha256": "3d444f4dd2c6b21cf3b2e3eaea1c9e5cacded00ae08d48d2d5ac2cdd1ea1ecf0",
+      "responseSha256": "cd0b5d4a8c1e46f108bbba0da41ef51b179dee86ec6f47b6a54a97400dfdacec",
+      "reverse": false,
+      "times": {
+        "first": {
+          "ms": 69.756,
+          "n": 33,
+          "p50us": 978.7,
+          "p95us": 2090.1
+        },
+        "repeat": {
+          "ms": 3.228,
+          "n": 33,
+          "p50us": 39.5,
+          "p95us": 282.9
+        }
+      }
+    },
+    "sha256": "278af2288263041f13c7a2fc6d36c65a7ab0d547b019567549cca11bc19c6b35"
+  }
+}
