@@ -221,11 +221,16 @@ def describe(flow, file, node, unit, *, contract=None):
         scope = SimpleNamespace(node=unit.node, lang=unit.lang, bindings=bindings,
                                 ir=SimpleNamespace(bindings=bindings))
         declared_members, extended = (False, False) if contract is None else contract[:2]
-        scalars = MemberScalars
-        if contract is not None and len(contract) == 3 and contract[2]:
-            from .finite_integers import IntScalars
-            scalars = IntScalars
-        local = scalars(file, scope, flow, budget=32768, declared_members=declared_members)
+        providers = contract[3] if contract is not None and len(contract) == 4 else ()
+        if providers:
+            from .linked_constants import LinkedScalars
+            local = LinkedScalars(file, scope, flow, budget=32768, declared_members=True, providers=providers)
+        else:
+            scalars = MemberScalars
+            if contract is not None and len(contract) == 3 and contract[2]:
+                from .finite_integers import IntScalars
+                scalars = IntScalars
+            local = scalars(file, scope, flow, budget=32768, declared_members=declared_members)
         # The bounded plan replaces the ordinary acyclic CFG signature.
         local.worlds = 1 << len(formals)
         plan, writes, assertions = _plan(local, node, extended=extended)
@@ -241,6 +246,8 @@ def describe(flow, file, node, unit, *, contract=None):
                             "rows and verdict describe first arrival, failureRows covers every visit"])
         if declared_members:
             assumptions.append("fully initialized receiver and same-class constant declarations")
+        if providers:
+            assumptions.append("explicit public class bindings in this snapshot, normal class initialization")
         if local.java_int:
             assumptions.append("Java int operations with signed 32-bit wraparound")
         result.update(complete=True, status="solved", assumptions=assumptions, inputs=local.worlds,

@@ -41,7 +41,7 @@ def parse(text: str) -> dict:
     except (json.JSONDecodeError, RecursionError):
         raise ValueError("invalid contract JSON") from None
     _require(type(data) is dict, "expected a JSON contract object")
-    for name in ("blocked", "rows", "calls"):
+    for name in ("blocked", "rows", "calls", "providers"):
         if type(data.get(name)) is list:
             for entry in data[name]:
                 if type(entry) is dict and type(entry.get("file")) is str:
@@ -239,7 +239,10 @@ def _bind(ev, file, node, fact, obj):
     if fact == "finite_assertions":
         from .finite_assertions import describe
         if "integers" in obj:
-            _shape(obj, "members", "loops", "integers")
+            if "providers" in obj:
+                _shape(obj, "members", "loops", "integers", "providers")
+            else:
+                _shape(obj, "members", "loops", "integers")
             _require(type(obj["integers"]) is str and obj["integers"] == "java32",
                      "expected java32 int semantics")
         else:
@@ -249,6 +252,26 @@ def _bind(ev, file, node, fact, obj):
                  "expected private or declared members")
         _require(type(loops) is str and loops in ("basic", "structured"),
                  "expected basic or structured loops")
+        if "providers" in obj:
+            _require(members == "declared", "providers require declared member semantics")
+            links, files = [], {file}
+            for anchor in _array(obj["providers"], 4):
+                _shape(anchor, "file", "start", "end")
+                source = _file(anchor["file"])
+                _require(source not in files, "expected distinct external Java source files")
+                files.add(source)
+                name = _span(ev, source, anchor)
+                if is_strict() and source in ev._errors and source not in ev._roots:
+                    issue = InvalidSource if source in ev._invalid_sources else Unsupported
+                    raise issue(ev.source_error(source))
+                _require(ev.language_of(source) == "java" and name is not None and
+                         name.type == "identifier" and name.parent is not None and
+                         name.parent.type == "class_declaration" and
+                         name.parent.child_by_field_name("name") == name,
+                         "expected a supplied Java class name")
+                links.append((source, name))
+            _require(links, "expected one to four explicit Java providers")
+            return describe, (True, loops == "structured", True, tuple(links))
         if "integers" in obj:
             return describe, (members == "declared", loops == "structured", True)
         if members == "private" and loops == "basic":

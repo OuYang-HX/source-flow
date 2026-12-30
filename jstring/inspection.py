@@ -601,8 +601,8 @@ class Inspector:
             self._special = OrderedDict()
         token = (key, file, node)
         if assertion_options is not None:
-            # Frozen Boolean switches only. The caller's mutable contract
-            # must never alias a default answer or another set of options.
+            # Immutable choices and snapshot-bound nodes only. Mutable request
+            # dictionaries must never alias cached results for other options.
             token += assertion_options
         if token in self._special:
             self._special.move_to_end(token)

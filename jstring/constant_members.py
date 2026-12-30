@@ -95,6 +95,8 @@ class MemberScalars(_Scalars):
         self.branches = {}
         self.concatenations = {}
         self.constants = {}
+        self._dependencies = {}
+        self._fold_reads = None
         self.names = {self.owner, _name(fn.child_by_field_name("name"))}
         self.declarations = {}
         for item in children(fn.parent):
@@ -281,11 +283,28 @@ class MemberScalars(_Scalars):
         result = self._check(field.expression, {}, stack + (field,), depth + 1)
         expect(result is field.result, "wrong field type")
         if field not in self.constants:
-            values = self.evaluate(field.expression, {}, 1)
+            # Validate all initializers, including unreachable ones. Record
+            # proof only when the outer field is actually read. Child values
+            # are already folded by the recursive type check above.
+            self._fold_reads = {}
+            try:
+                values = self.evaluate(field.expression, {}, 1)
+                self._dependencies[field] = tuple(self._fold_reads)
+            finally:
+                self._fold_reads = None
             expect(len(values) == 1 and next(iter(values))[0] is result, _SHAPE)
             self.constants[field] = next(iter(values))[1]
         self.reads[expr] = field
         return field.result
+
+    def _read_field(self, member):
+        if self._fold_reads is not None:
+            self._fold_reads[member] = None
+        elif ("constant field", member.declaration) not in self.proof:
+            # The dependency graph is acyclic and bounded by the checker.
+            for dependency in self._dependencies[member]:
+                self._read_field(dependency)
+            self.note("constant field", member.declaration)
 
     def evaluate(self, node, env, active, depth=0):
         if not active:
@@ -343,7 +362,7 @@ class MemberScalars(_Scalars):
         if atom in self.reads:
             self.spend()
             member = self.reads[atom]
-            self.note("constant field", member.declaration)
+            self._read_field(member)
             return _constant(self.constants[member], active)
         if atom in self.calls:
             self.spend()
