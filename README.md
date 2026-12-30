@@ -531,6 +531,6 @@ uv run --no-sync python evaluation/bench_dataflow.py
 uv run --no-sync python evaluation/bench_incremental.py
 ```
 
-[自动测试](.github/workflows/tests.yml) 在推送到 `main` 或向其提交拉取请求时运行，覆盖 Linux、macOS 和 Windows 上的 Python 3.12。[评测脚本](evaluate.py) 将三组界面文案与 [37 条独立标注](evaluation/manifest.json) 对照，预期为 23 个单一值、5 组有限候选和 9 个未知。报告单独统计错误单一值、遗漏和额外记录。通过这些样例无法推算真实项目的误报率。见 [评测说明及自定义样例](evaluation/README.md)。
+[自动测试](.github/workflows/tests.yml) 在推送到 `main` 或向其提交拉取请求时运行，覆盖 Linux 和 Windows 上的 Python 3.12。macOS 仅用于开发，不在自动测试或打包范围内。[评测脚本](evaluate.py) 将三组界面文案与 [37 条独立标注](evaluation/manifest.json) 对照，预期为 23 个单一值、5 组有限候选和 9 个未知。报告单独统计错误单一值、遗漏和额外记录。通过这些样例无法推算真实项目的误报率。见 [评测说明及自定义样例](evaluation/README.md)。
 
 [bench.py](bench.py) 默认生成 200 个 Java 小类和 1 个公共类，检查 2,000 个表达式。`--linked` 将多文件示例复制到 50 个独立的内存目录，测量 900 份小文件、800 个表达式。叠加 `--updated` 时每轮仅更改一个文件末尾的换行，重新计算全部查询。预热 1 次后取 7 次的中位数，计时范围覆盖内存中的解析、建索引和求值，不含文件读取、进程启动、ast-grep 或 JSON 处理。实际项目需要用自身的文件大小和命中分布单独测量。
