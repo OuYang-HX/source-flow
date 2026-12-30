@@ -1,0 +1,71 @@
+"""Exercise the CLI output boundary without reading a repository."""
+import argparse
+import io
+import tempfile
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from jstring import review_cli
+from jstring.review_context import context_pages
+
+
+def sample():
+    row = dict(file="例.py", ruleId="demo", capture="X", status="added",
+               reasons=["line\nbreak"], needsReview=True)
+    return dict(base=None, head="demo", summary={"needsReview": 4}, sourceErrors=[],
+                mappingLimited=[], items=[dict(row, file=f"{i}例.py") for i in range(4)])
+
+
+def emit(report, stdout):
+    parser = argparse.ArgumentParser()
+    review_cli.add_review(parser.add_subparsers())
+    args = parser.parse_args(["review", "--units", "--format", "context-pages",
+                              "--context-bytes", "300", "例.py"])
+    pair = SimpleNamespace(after={}, base_id=None, head_id="demo")
+    with patch("jstring.git_snapshot.read_pair", return_value=pair), \
+            patch("jstring.review.review", return_value=report), \
+            patch("sys.stdout", stdout):
+        return args.run(args)
+
+
+class PageOutputTests(unittest.TestCase):
+    def test_binary_and_text_after_rollover(self):
+        report = sample()
+        pages = list(context_pages(report, max_bytes=300))
+        self.assertGreater(len(pages), 1)
+        for binary in (True, False):
+            stream = io.BytesIO() if binary else io.StringIO()
+            out = SimpleNamespace(buffer=stream) if binary else stream
+            spool = tempfile.SpooledTemporaryFile(max_size=1)
+            with spool, patch("tempfile.SpooledTemporaryFile", return_value=spool):
+                self.assertEqual(emit(report, out), 0)
+                self.assertTrue(spool.closed)
+            expected = b"".join(pages)
+            self.assertEqual(stream.getvalue(), expected if binary else expected.decode())
+
+    def test_invalid_last_item_emits_nothing(self):
+        for reason, message in [("x" * 300, "context byte limit too small for a review item"),
+                                (float("nan"), "Out of range float")]:
+            report = sample()
+            report["items"][-1]["reasons"] = [reason]
+            out = io.StringIO()
+            with self.assertRaisesRegex(ValueError, message):
+                emit(report, out)
+            self.assertEqual(out.getvalue(), "")
+
+    def test_spill_failure_emits_nothing(self):
+        out = io.StringIO()
+        with patch("tempfile.SpooledTemporaryFile", return_value=tempfile.SpooledTemporaryFile(1)), \
+                patch("tempfile.TemporaryFile", side_effect=OSError("disk full")), \
+                self.assertRaisesRegex(OSError, "disk full"):
+            emit(sample(), out)
+        self.assertEqual(out.getvalue(), "")
+
+    def test_small_result_never_writes_a_joined_buffer(self):
+        report = sample()
+        chunks = []
+        out = SimpleNamespace(buffer=SimpleNamespace(write=chunks.append))
+        with patch("tempfile.TemporaryFile", side_effect=AssertionError("unexpected spill")):
+            emit(report, out)
+        self.assertEqual(chunks, list(context_pages(report, max_bytes=300)))

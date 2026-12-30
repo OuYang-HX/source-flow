@@ -17,6 +17,7 @@ from .languages import analysis_group, canonical
 from .line_map import LineMap
 from .model import Value
 from .records import _check_bindings, _query
+from .review_baseline import PreparedBase
 from .review_scope import ScopeIndex
 
 Span = tuple[int, int]
@@ -170,7 +171,9 @@ def _units(ev: Evaluator, sources: Sources, remaining: int, *, indexed=None) -> 
         elif sources[file]:
             # Identical tree nodes are shared by Evaluator.updated. Reuse
             # only the bounded function inventory, never a mutable _Site.
-            known = indexed.get(root) if indexed is not None else None
+            # Both snapshots keep their roots alive. Compare identity, not
+            # Tree-sitter subtree equality across incremental edits.
+            known = indexed.get(id(root)) if indexed is not None else None
             start = len(sites)
             for n in known if known is not None else units(root):
                 if len(sites) >= remaining:
@@ -178,7 +181,7 @@ def _units(ev: Evaluator, sources: Sources, remaining: int, *, indexed=None) -> 
                 rule = "function" if n.type in FUNCTIONS else "file"
                 sites.append(_Site(file, rule, "UNIT", n.byte_range, n.byte_range, node=n))
             if indexed is not None and known is None:
-                indexed[root] = tuple(s.node for s in sites[start:])
+                indexed[id(root)] = tuple(s.node for s in sites[start:])
         if len(sites) > remaining:
             raise ValueError("unit record limit exceeded")
     return sites
@@ -481,12 +484,14 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
            include_values: bool = False, max_records: int = 2048,
            facts: str | Iterable[str] | None = None, cache_dir: Path | None = None,
            stats: dict | None = None, java_index: str = "syntax",
-           incremental_syntax: bool = False) -> dict:
+           incremental_syntax: bool = False, prepared_base: PreparedBase | None = None) -> dict:
     """Compare explicit records or, when omitted, functions from the supplied files.
 
     None as the base selects a full snapshot. With only head records, project
     unchanged head ranges. Only paired records can establish disappeared matches.
     An explicit cache_dir enables a bounded, value-free cache for unit reviews.
+    Pass PreparedBase(before) to reuse syntax on repeated comparisons.
+    Different sources or parser options bypass it without replacing it.
     Pass a stats dictionary for evaluation counts outside the returned report.
     """
     if before is None and before_records is not None:
@@ -505,15 +510,26 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
             raise ValueError("capture must be a nonempty string")
         mode = "snapshot" if before is None else "mapped" if before_records is None else "paired"
         selected = () if facts is None else select_facts(facts)
+    base = indexed = None
+    if prepared_base is not None:
+        if not isinstance(prepared_base, PreparedBase):
+            raise TypeError("prepared_base must be a PreparedBase")
+        if before is not None:
+            before = dict(before)
     before = {} if before is None else before
     files = sorted(validate_path(f) for f in set(before) | set(after))
     if any(not isinstance(data, bytes) for sources in (before, after) for data in sources.values()):
         raise ValueError("review sources must be bytes")
     maps = _Maps(before, after)
     changed = [f for f in files if before.get(f) != after.get(f)]
-    base = Evaluator(before, explain=True, java_index=java_index, incremental_syntax=incremental_syntax)
+    if prepared_base is not None:
+        base, indexed = prepared_base._open(before, java_index, incremental_syntax, mode == "units")
+    if base is None:
+        base = Evaluator(before, explain=True, java_index=java_index,
+                         incremental_syntax=incremental_syntax)
     head = base.updated(after) if changed else base
-    indexed = {} if mode == "units" and len(changed) < len(files) else None
+    if indexed is None and mode == "units" and len(changed) < len(files):
+        indexed = {}
     new = (_units(head, after, max_records, indexed=indexed) if mode == "units"
            else _read(after_records, captures, after, head, "after", max_records))
     if mode == "units":

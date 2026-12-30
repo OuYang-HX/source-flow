@@ -4,6 +4,7 @@ from __future__ import annotations
 import io
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 from .engine import JAVA_INDEXES
@@ -125,17 +126,25 @@ def _run(args) -> int:
                     incremental_syntax=args.incremental_syntax)
     report.update(base=pair.base_id, head=pair.head_id)
     if args.format == "context":
-        output = context_json(report, max_bytes=args.context_bytes)
+        _write_output(context_json(report, max_bytes=args.context_bytes))
     elif args.format == "context-pages":
-        # Validate all pages before emitting the first, avoiding partial output.
-        output = b"".join(context_pages(report, max_bytes=args.context_bytes))
+        # Validate every page before writing stdout. Keep small results in memory.
+        with tempfile.SpooledTemporaryFile(max_size=256 * 1024) as spool:
+            for page in context_pages(report, max_bytes=args.context_bytes):
+                spool.write(page)
+            spool.seek(0)
+            for line in spool:
+                _write_output(line)
     else:
-        output = _encode_report(report, args.max_report_bytes)
+        _write_output(_encode_report(report, args.max_report_bytes))
+    if stats is not None:
+        print(json.dumps(stats, separators=(",", ":")), file=sys.stderr)
+    return 0
+
+
+def _write_output(output: bytes) -> None:
     # Keep the size contract on Windows too, where text mode may translate LF.
     if hasattr(sys.stdout, "buffer"):
         sys.stdout.buffer.write(output)
     else:
         sys.stdout.write(output.decode("utf-8"))
-    if stats is not None:
-        print(json.dumps(stats, separators=(",", ":")), file=sys.stderr)
-    return 0
