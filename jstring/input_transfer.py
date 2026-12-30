@@ -41,6 +41,9 @@ def describe(callers, file, node, unit, *, entry_file, entry):
 class _Transfer(_Query):
     """Reuse local reads and their copy evidence. Bound caller expansion separately."""
 
+    def has_result(self):
+        return bool(self.paths)
+
     def signature(self, file, unit):
         owner = unit.node
         if owner not in self.signatures:
@@ -87,7 +90,7 @@ class _Transfer(_Query):
             raise Unsupported("unresolved calls in snapshot language group")
         self.edges = 0
         self.formal(file, unit, node, (), frozenset(), 0)
-        if not self.paths:
+        if not self.has_result():
             raise Unsupported("no route to entry")
         # Entry arguments are external inputs. Inspect incoming edges only
         # to exclude re-entry through a possibly indirect recursive call.

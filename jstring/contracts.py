@@ -151,8 +151,11 @@ def _api(ev, obj):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
-    if fact == "input_transfer":
-        from .input_transfer import describe
+    if fact in ("input_transfer", "transfer_graph"):
+        if fact == "input_transfer":
+            from .input_transfer import describe
+        else:
+            from .transfer_graph import describe
         _shape(obj, "entry")
         anchor = obj["entry"]
         _shape(anchor, "file", "start", "end")
@@ -522,7 +525,7 @@ def assess_node(view, file, node, fact, obj):
 
     lang = ev.language_of(file)
     try:
-        if fact == "input_transfer":
+        if fact in ("input_transfer", "transfer_graph"):
             source, entry = requirement
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
@@ -531,11 +534,12 @@ def assess_node(view, file, node, fact, obj):
             unit = view._unit(enclosing(node), lang)
             answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
     except (ValueError, RecursionError) as ex:
-        if fact == "input_transfer" and not isinstance(ex, (ExpectedIssue, RecursionError)):
+        transfer = fact in ("input_transfer", "transfer_graph")
+        if transfer and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
         reason = legacy_failure(ex)
         answer = _incomplete((fact,), reason)[fact]
-        if fact == "input_transfer" and isinstance(ex, (Exhausted, RecursionError)):
+        if transfer and isinstance(ex, (Exhausted, RecursionError)):
             answer["status"] = "exhausted"
     return dict(file=file, language=lang, scope=list(view._scopes.describe(node, lang).names),
                 facts={fact: _detach(answer)}, **position(node))

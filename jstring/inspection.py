@@ -44,7 +44,7 @@ SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "co
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
                "use_paths", "truth", "shift_operands", "text_units", "extensions", *_ADDITIONAL, *_INTEGER_FACTS,
                *_PARTITION_FACTS, "allocation_contexts", "inferred_constraints", "receiver_constraints", "scoped_symbols",
-               "argument_sources", "correlated_constraints", "input_transfer")
+               "argument_sources", "correlated_constraints", "input_transfer", "transfer_graph")
 _LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic",
                   "representation", "iterations", "uses", "arguments", "promotions", "use_paths", "truth",
                   "shift_operands", "text_units", "extensions", *_ADDITIONAL}
@@ -77,6 +77,9 @@ def _incomplete(facts, reason):
     if "input_transfer" in result:
         result["input_transfer"].update(kind="input-transfer", status="unsupported", comparison="unknown",
                                         routes=[], assumptions=[])
+    if "transfer_graph" in result:
+        result["transfer_graph"].update(kind="transfer-graph", status="unsupported", comparison="unknown",
+                                        nodes=[], assumptions=[])
     if "call_totals" in result:
         result["call_totals"].update(status="unknown", comparison="unknown", evidence=[], assumptions=[])
     return result
@@ -754,7 +757,7 @@ class Inspector:
         return self._dataflow
 
     def _extended(self, key: str, file: str, node: Node, unit: _Unit) -> dict:
-        if key == "input_transfer":
+        if key in ("input_transfer", "transfer_graph"):
             return _incomplete((key,), "expected an explicit entry parameter")[key]
         if key == "query_outline":
             from .query_outline import describe
