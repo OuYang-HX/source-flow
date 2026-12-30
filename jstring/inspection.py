@@ -28,7 +28,8 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "object_paths", "event_protocol", "declaration_binding", "exception_routes",
                "assertion_paths", "module_bindings", "int_summaries", "completion_order",
                "guarded_events", "event_balance", "native_updates", "go_updates",
-               "number_bits", "finite_influence")
+               "number_bits", "finite_influence", "input_contexts", "argument_slots",
+               "class_state", "assignment_pairs", "named_inputs")
 _INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
 _PARTITION_FACTS = {"partition_state": "state", "partition_constraints": "constraints"}
 _RESOLVER_ONLY = frozenset({"arity", "call_binding", "declaration_binding"})
@@ -36,7 +37,8 @@ SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "co
                "identities", "slice", "shifts", "quotients", "loops", "callers", "guards", "binding", "arity",
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
                "use_paths", "truth", "shift_operands", "text_units", "extensions", *_ADDITIONAL, *_INTEGER_FACTS,
-               *_PARTITION_FACTS, "allocation_contexts", "inferred_constraints", "scoped_symbols")
+               *_PARTITION_FACTS, "allocation_contexts", "inferred_constraints", "scoped_symbols",
+               "argument_sources")
 _LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic",
                   "representation", "iterations", "uses", "arguments", "promotions", "use_paths", "truth",
                   "shift_operands", "text_units", "extensions", *_ADDITIONAL}
@@ -350,7 +352,22 @@ _FLOW_FACTS = frozenset({"state", "constraints", "reachability", *_INTEGER_FACTS
 
 def _detach_facts(data):
     return {name: _detach_flow(report) if name in _FLOW_FACTS
+            else _detach_contexts(report) if name in {"contexts", "allocation_contexts"} and "contexts" in report
             else _detach(report) for name, report in data.items()}
+
+
+def _detach_contexts(report):
+    """The only extra nested list in this closed schema contains direct calls."""
+    result = _detach_flow(report)
+    rows = result["contexts"]
+    for i, original in enumerate(rows):
+        row = rows[i] = original.copy()
+        row["reasons"] = row["reasons"].copy()
+        calls = row["calls"] = row["calls"].copy()
+        for j, call in enumerate(calls):
+            copied = calls[j] = call.copy()
+            copied["byteOffset"] = call["byteOffset"].copy()
+    return result
 
 
 class Inspector:
@@ -369,7 +386,7 @@ class Inspector:
         self._scopes = _SnapshotScopes()
         self._resolver = self._call_values = self._roles = self._aliases = self._dataflow = None
         self._dependencies = self._callers = None
-        self._contexts = self._allocation_contexts = None
+        self._contexts = self._allocation_contexts = self._argument_sources = None
         self._special = self._python = None
         self._projections = self._integer_flow = self._partition_flow = self._inferred_flow = None
 
@@ -547,6 +564,16 @@ class Inspector:
             from .int_summaries import describe
         elif key == "finite_influence":
             from .finite_influence import describe
+        elif key == "class_state":
+            from .class_state import describe
+        elif key == "assignment_pairs":
+            from .assignment_pairs import describe
+        elif key == "input_contexts":
+            from .input_contexts import describe
+        elif key == "argument_slots":
+            from .argument_slots import describe
+        elif key == "named_inputs":
+            from .named_inputs import describe
         elif key == "native_updates":
             from .native_updates import describe
         elif key == "go_updates":
@@ -662,12 +689,17 @@ class Inspector:
             return self._resolver.types.describe(file, node)
         if key in _RESOLVER_ONLY:
             return self._local_query(key, file, node, unit)
-        if key in {"callers", "contexts"}:
+        if key in {"callers", "contexts", "argument_sources"}:
             if self._callers is None:
                 from .callers import Callers
                 self._callers = Callers(self.evaluator, self._resolver, self._unit)
             if key == "callers":
                 return self._callers.describe(file, node, unit)
+            if key == "argument_sources":
+                if self._argument_sources is None:
+                    from .argument_sources import ArgumentSources
+                    self._argument_sources = ArgumentSources(self._callers)
+                return self._argument_sources._snapshot(file, node, unit)
         if key == "dependencies":
             if self._dependencies is None:
                 from .dependencies import Dependencies

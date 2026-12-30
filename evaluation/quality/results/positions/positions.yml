@@ -1,0 +1,34 @@
+id: position-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: position-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: position-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call
+---
+id: position-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: position-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression

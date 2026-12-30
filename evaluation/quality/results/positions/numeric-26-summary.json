@@ -1,0 +1,359 @@
+{
+  "engineSha256": "17a8d3b7e4c18bf300a3645cd7a2d4f19bf5259aa375e3435110c02f4313a311",
+  "evidence": {
+    "adapted-development-score.json": "74816c487a480c474ac633d60f0c65a5058cc4029d22100550513543a7cf9dfe",
+    "adapted-development.json": "76ebfe610cc8e4eeb7238e155eb677ab611a9d42d3c63bd92323dd3ae69f0a17",
+    "adapted-holdout-score.json": "11f7025d23e552f33fb2065bb186fa9d0caae8fa76af2abe716844e0932037cf",
+    "adapted-holdout.json": "8093bcbf43fe902598a88a80275070c43435457ff5530c815651803ab326b494",
+    "allocation-development-score.json": "7be646137e179891572251669146506f1c2208b68900f93fb80a6f82de661709",
+    "allocation-development.json": "bf27295b1354f7fd289fbb55f1b809cdf7adbadcf0bc4ddb51c9070907529537",
+    "allocation-holdout-score.json": "34f344c0b7892ee7137434a7af6dbc40828fa17480ae97e7f2c136a547815a07",
+    "allocation-holdout.json": "402a0ca2c6e51bfcf60abfffa50446e2d534a149506930460ad00e6b5f554a4e",
+    "bounds-blind-score.json": "770a4c907b7a7e36c0a2ac504d451e66e65416e572192ec6957b6d33c5c475d1",
+    "bounds-blind.json": "6fc475c9f92982fb9c3f264f379d7efd59e61c34fc6d6f2f70dc92164e0acb4e",
+    "bounds-dev-score.json": "222151f31b99d23dc08deaf86c6459945416e1840683de13a4999b4dea2ddd3b",
+    "bounds-dev.json": "7b001b4201f629a209e44b4f856ad7f76186292a420eb010f3d36ff49699b76e",
+    "examples.json": "c45f1f64ae1fc6ad3f829f4263c4efca9686aa4efa49f735af89886ae235b381",
+    "go-score.json": "468f06a31605177f5eead71691dee65a754b1e7854da90f85c31839fc716554e",
+    "go.json": "af007649fc8b34fe2a8033d616e2d8b394697a7cce77ed195830e8e994b09154",
+    "images-java.json": "1e095aa164e26771842f467e2ba1d32fc5022dac693d26fa58d4a0da164d906c",
+    "images-toy.json": "cd669b37bf49e7c47940abb53c55d8daae417cff25647d11763989fb6c0f0881",
+    "influence.json": "3d669d48d317242c86c324854f799f24b89d8f4ae22697c6957d0c00d155be7e",
+    "invocation.json": "6a04e980d87fd954394e0a77065883d4399b8378d3885f91cd4f18b6611cdd62",
+    "native.json": "175dec2f823e3662b2bc46417d2faf8a3fc7784b07b9de91a62ca6e7421e1a62",
+    "numbers.json": "6d01be830c3316758f558aceb2e07d9d81267e8f5940a874bdcb5be874df8dd6",
+    "positions.json": "7e56fcdab79d8be84528715eb3191e3a4d604b0c4311e70a90da9eb20d7c398d",
+    "positions.yml": "fc4926db7c2c813364249b5c6574723a7d29cdc56688f35dcb71eee7c4788035",
+    "scope-development-score.json": "c914c00b20dd0a26f2b7a04d0d6b5968efde9877f2ecdd3bab18538e7cd7d436",
+    "scope-development.json": "fc1ecaa61c82620a6287acdb6de4d60b03a0c722d4eeeacdc2fb4d9671c9ce01",
+    "scope-holdout-score.json": "79f44f757375c42cae4520e778892447f7351998173ad532d3279e84dfab9fdf",
+    "scope-holdout.json": "07da97eff3647bc0c76dc25ca09d9bcb69a6340160d61624cba7b57d679b2ba0"
+  },
+  "lock": "1f7287cc4409e9eba45563384c3fbf742c8583b204bf824844f51639e38e9f47",
+  "panels": {
+    "adapted-development": {
+      "constraints": {
+        "deferred": 12,
+        "exact": 144,
+        "unknown": 8,
+        "wide": 4
+      },
+      "joint": {
+        "deferred": 12,
+        "exact": 144,
+        "unknown": 12
+      },
+      "state": {
+        "deferred": 12,
+        "exact": 144,
+        "unknown": 12
+      }
+    },
+    "adapted-holdout": {
+      "constraints": {
+        "deferred": 12,
+        "exact": 152,
+        "unknown": 4
+      },
+      "joint": {
+        "deferred": 12,
+        "exact": 144,
+        "unknown": 12
+      },
+      "state": {
+        "deferred": 12,
+        "exact": 144,
+        "unknown": 12
+      }
+    },
+    "allocation-development": {
+      "chains": {
+        "closed": {
+          "duplicate": 0,
+          "incomplete": 0,
+          "matched": 276,
+          "missing": 0,
+          "spurious": 0,
+          "wrong": 0
+        },
+        "mixed": {
+          "duplicate": 0,
+          "incomplete": 6,
+          "matched": 18,
+          "missing": 0,
+          "spurious": 0,
+          "wrong": 0
+        },
+        "open": {
+          "duplicate": 0,
+          "incomplete": 6,
+          "matched": 0,
+          "missing": 0,
+          "spurious": 0,
+          "wrong": 0
+        },
+        "pressure": {
+          "duplicate": 0,
+          "incomplete": 6,
+          "matched": 376,
+          "missing": 170,
+          "spurious": 0,
+          "wrong": 0
+        }
+      },
+      "modes": {
+        "closed": {
+          "exact": 198
+        },
+        "mixed": {
+          "known-subset": 18
+        },
+        "open": {
+          "deferred": 36
+        },
+        "pressure": {
+          "capped": 18
+        }
+      },
+      "totals": {
+        "capped": 18,
+        "deferred": 36,
+        "exact": 198,
+        "known-subset": 18
+      },
+      "unstable": 0
+    },
+    "allocation-holdout": {
+      "chains": {
+        "closed": {
+          "duplicate": 0,
+          "incomplete": 0,
+          "matched": 276,
+          "missing": 0,
+          "spurious": 0,
+          "wrong": 0
+        },
+        "mixed": {
+          "duplicate": 0,
+          "incomplete": 12,
+          "matched": 18,
+          "missing": 0,
+          "spurious": 0,
+          "wrong": 0
+        },
+        "open": {
+          "duplicate": 0,
+          "incomplete": 12,
+          "matched": 0,
+          "missing": 0,
+          "spurious": 0,
+          "wrong": 0
+        },
+        "pressure": {
+          "duplicate": 0,
+          "incomplete": 0,
+          "matched": 192,
+          "missing": 18,
+          "spurious": 0,
+          "wrong": 0
+        }
+      },
+      "modes": {
+        "closed": {
+          "exact": 198
+        },
+        "mixed": {
+          "known-subset": 18
+        },
+        "open": {
+          "deferred": 36
+        },
+        "pressure": {
+          "capped": 18
+        }
+      },
+      "totals": {
+        "capped": 18,
+        "deferred": 36,
+        "exact": 198,
+        "known-subset": 18
+      },
+      "unstable": 0
+    },
+    "bounds-blind": {
+      "count": 62,
+      "extras": [],
+      "grades": {
+        "exact-set": 15,
+        "json-withheld": 2,
+        "missed": 3,
+        "no-enumeration": 1,
+        "tight": 20,
+        "unreachable-withheld": 4,
+        "wire-tight": 2,
+        "withheld": 15
+      },
+      "useful": 37
+    },
+    "bounds-dev": {
+      "count": 85,
+      "extras": [],
+      "grades": {
+        "exact-set": 24,
+        "json-withheld": 3,
+        "tight": 32,
+        "unreachable-withheld": 3,
+        "wire-tight": 2,
+        "withheld": 21
+      },
+      "useful": 58
+    },
+    "examples": {
+      "grades": {
+        "conditional": 88
+      },
+      "positions": {
+        "anchors": 56,
+        "astGrep": "ast-grep 0.51.4",
+        "files": 56,
+        "inputs": "1f2b92c6618ad90b279c295a797b1d9a51ffc7b6bca85006c809ed220d411de8",
+        "perExtension": {
+          "c": {
+            "candidates": 4,
+            "complete": 4,
+            "inputs": 4,
+            "reached": 4,
+            "required": 4,
+            "unlabelled": 0
+          },
+          "cpp": {
+            "candidates": 4,
+            "complete": 4,
+            "inputs": 4,
+            "reached": 4,
+            "required": 4,
+            "unlabelled": 0
+          },
+          "js": {
+            "candidates": 16,
+            "complete": 16,
+            "inputs": 16,
+            "reached": 16,
+            "required": 16,
+            "unlabelled": 0
+          },
+          "ts": {
+            "candidates": 16,
+            "complete": 16,
+            "inputs": 16,
+            "reached": 16,
+            "required": 16,
+            "unlabelled": 0
+          },
+          "tsx": {
+            "candidates": 16,
+            "complete": 16,
+            "inputs": 16,
+            "reached": 16,
+            "required": 16,
+            "unlabelled": 0
+          }
+        },
+        "selectors": "fc4926db7c2c813364249b5c6574723a7d29cdc56688f35dcb71eee7c4788035",
+        "totals": {
+          "candidates": 56,
+          "complete": 56,
+          "inputs": 56,
+          "reached": 56,
+          "required": 56,
+          "unlabelled": 0
+        }
+      }
+    },
+    "go": {
+      "interfaces": {
+        "public": 264,
+        "rejected/expected a canonical decimal string": 5,
+        "rejected/expected an ordered interval": 1,
+        "typed-only": 9
+      },
+      "outcomes": {
+        "deferred": 54,
+        "exact": 225
+      }
+    },
+    "images": {
+      "java": {
+        "main": {
+          "noCounterexample": 80,
+          "refusedEmpty": 60,
+          "tight": 3316
+        },
+        "reduced": {
+          "budget": 261,
+          "noCounterexample": 150,
+          "refusedEmpty": 12,
+          "tight": 161
+        }
+      },
+      "toy": {
+        "main": {
+          "refusedEmpty": 272,
+          "tight": 92208
+        }
+      }
+    },
+    "influence": {
+      "caseExact": 46,
+      "changesExact": 52,
+      "fixedExact": 6,
+      "guardExact": 18,
+      "invariantExact": 24
+    },
+    "invocation": {
+      "exact": 153,
+      "known-subset": 6,
+      "protected": 51,
+      "skipped": 6
+    },
+    "native": {
+      "conditional": 156,
+      "protected": 70,
+      "syntax": 2
+    },
+    "numbers": {
+      "detail": {
+        "changed": 24,
+        "preserved": 112,
+        "unknown": 21
+      },
+      "equivalent": 12,
+      "grades": {
+        "exact": 157,
+        "protected": 73
+      },
+      "historyGrades": {
+        "exact": 12,
+        "protected": 4
+      },
+      "unchanged": 16
+    },
+    "scope-development": {
+      "completeFamilies": 22,
+      "totals": {
+        "exact": 111,
+        "protected": 24
+      },
+      "unstable": 0
+    },
+    "scope-holdout": {
+      "completeFamilies": 22,
+      "totals": {
+        "exact": 117,
+        "protected": 19
+      },
+      "unstable": 0
+    }
+  },
+  "schema": 1
+}

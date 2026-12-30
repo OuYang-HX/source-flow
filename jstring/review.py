@@ -54,6 +54,20 @@ class _Site:
         else:
             data = dict(self.facts)
             if not include_values:
+                if "input_contexts" in data:
+                    answer = data["input_contexts"]
+                    rows = [{k:v for k,v in row.items() if k not in {"arguments","value"}}
+                            for row in answer.get("contexts",())]
+                    data["input_contexts"] = dict(answer,contexts=rows)
+                if "assignment_pairs" in data:
+                    answer = data["assignment_pairs"]
+                    pairs = []
+                    for pair in answer.get("pairs",()):
+                        item = pair.copy()
+                        for key in ("left","right"):
+                            item[key] = {k:v for k,v in pair[key].items() if k!="element"}
+                        pairs.append(item)
+                    data["assignment_pairs"] = dict(answer,pairs=pairs)
                 if "scoped_symbols" in data and "symbols" in data["scoped_symbols"]:
                     data["scoped_symbols"] = dict(data["scoped_symbols"], symbols=[
                         {k: v for k, v in symbol.items() if k != "name"}

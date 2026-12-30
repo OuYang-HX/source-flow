@@ -93,6 +93,10 @@ def _unconditional_root(unit, site):
             op = parent.child_by_field_name("operator")
             if not op or op.type not in {"+", "-", "*", "/", "//", "%", "<<", ">>", ">>>", "&", "|", "^"}:
                 return False
+            # Java evaluates the left operand first. Its abrupt completion
+            # prevents entry into a call in the right operand.
+            if unit.lang == "java" and parent.child_by_field_name("left") != current:
+                return False
             current = parent
             continue
         if (parent is None or parent.type not in {
@@ -220,6 +224,22 @@ class _Query:
             self.expansions -= calls
         if self.expansions < 0:
             raise Limit("context expansion limit exceeded")
+        if unit.lang == "java":
+            # The normal-flow interpreter deliberately overapproximates
+            # exceptional exits. Do not claim an observation past a known
+            # zero divisor. A possible alternate path remains unresolved.
+            for block, row in view.observed.items():
+                if not block:
+                    continue
+                self.charge(len(row))
+                for expr in row:
+                    if expr.type != "binary_expression" or expr.end_byte > node.start_byte:
+                        continue
+                    op = expr.child_by_field_name("operator")
+                    if op and op.type in {"/","%"}:
+                        divisor = row.get(expr.child_by_field_name("right"))
+                        _require(not divisor or divisor.kind != "integer" or divisor.values != (0,),
+                                 "earlier arithmetic may prevent entry")
         observed = any(b and node in row for b, row in view.observed.items())
         if not observed or unit.lang in _JS or unit.lang == "python":
             if proof := _skip_proof(view, node):

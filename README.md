@@ -1,4 +1,4 @@
-# source-flow 0.25.0
+# source-flow 0.26.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -61,6 +61,10 @@
 | [`object_paths`](evaluation/quality/object_paths.md) | Java 两个引用在选中语句后一定、可能还是从不指向同一个对象？ | 在受限布尔输入域内追踪分配、字段更新、别名与调用上下文，按到达情况给出见证 |
 | [`event_protocol`](evaluation/quality/event_protocol.md) | 每条到达路径上的事件顺序都符合给定约定吗？ | 指定事件的字节区间和有限状态转移，查询语句前、后或函数正常出口，单列未达和未知 |
 | [`completion_order`](evaluation/quality/completion_order.md) | 选中的语句之后，还会依次执行哪些语句？ | Java 和 Python 的有限布尔输入，分别查询正常结束、返回、抛出及清理后的出口 |
+| [`argument_sources`](evaluation/quality/positions.md) | 一个形参或局部读取能沿哪些赋值和调用追到实参？ | Java、Python、JavaScript、TypeScript、TSX、ArkTS。区分字面量位置、未展开调用、开放参数、循环和预算截断 |
+| [`input_contexts`](evaluation/quality/input_contexts.md) | 指定 Java 调用链和联合实参后，这个位置能到达吗？值是多少？ | 明确给出最多四次静态调用、32 行输入，不推断所有调用方 |
+| [`argument_slots`、`named_inputs`](evaluation/quality/positions.md) | 展开后传了几个参数？有必需项缺失、同层重名或约定外的键吗？ | JS 系位置参数和普通对象，Python 关键字收集器。ArkTS 限位置形状 |
+| [`class_state`、`assignment_pairs`](evaluation/quality/positions.md) | 哪些字段被哪些方法读写？多重赋值的每对局部位置是否一致？ | Java 类内直接字段访问、Go 局部普通赋值与可确认的固定下标 |
 | [`scoped_symbols`、`allocation_contexts`](evaluation/quality/numeric.md) | 标识符属于哪次声明？新建的具体对象能否确定调用目标？ | Java 传统 switch、异常参数与普通对象分配，区分完整、部分和未决的调用链 |
 | [`inferred_constraints`、`finite_influence`](evaluation/quality/numeric.md) | 结果比静态类型的范围更小吗？只改变一个形参会改变结果吗？ | Java 整数表达式的额外限制。形参影响需要明确给出有限输入区间 |
 | [`native_updates`、`go_updates`、`number_bits`](evaluation/quality/numeric.md) | 一次赋值或位操作保留了数学整数结果吗？ | C、C++ 的数据模型和输入区间，Go 的计数器更新，JavaScript、TypeScript、TSX 的 Number 位操作 |
@@ -432,6 +436,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.24 声明与数值推导](evaluation/quality/numeric.md)另做了只换声明表的对照。相同规则下，位宽实验的负场景送审数由 27,007 降到 26,299，正场景均保留，直接逐点筛选仍漏 25 个。默认检视未切换。增加 5 个有条件的语言组合，[矩阵](evaluation/quality/results/numeric/overview.csv)含 330 个专项事实组合。
 
 [0.25 小型整数关系](evaluation/quality/relations.md)在单独封存的 51 题中，对 38 个有额外信息的位置给出有效约束的数量从 26 个增至 29 个，仍有 9 个未解。对象查询首次耗时下降、重复耗时上升，未增加独立计分类别。
+
+[0.26 位置和参数](evaluation/quality/positions.md)沿调用和局部定义回溯，在 384 条预先标注的结构路径中恢复 372 条，预算下少 12 条。独立 Java 重载组 264 个可判位置的目标、返回类型和值域均相符，73 个仍缺返回表达式位置。[矩阵](evaluation/quality/results/positions/overview.csv)涉及 157/957 个编号。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

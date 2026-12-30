@@ -9,7 +9,7 @@
 ## 先按编号查证据
 
 查询累计的专项事实和语法样例可用 `python -m evaluation.quality.catalog 696 go`。
-单独运行 `python -m evaluation.quality.catalog` 可查看当前统计，[0.24 说明](../quality/numeric.md)列出各分母与保留项。下面的命令仅查询原始语法清单。
+单独运行 `python -m evaluation.quality.catalog` 可查看当前统计，[0.26 说明](../quality/positions.md)列出各分母与保留项。下面的命令仅查询原始语法清单。
 
 在仓库根目录、已安装项目依赖的 Python 环境运行。离线查询无需安装 ast-grep 或下载语料。
 

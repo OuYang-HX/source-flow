@@ -221,6 +221,16 @@ def _unwrap(node):
 
 
 class DeclaredCalls(PartitionCalls):
+    def _select(self, file, node, query, source, choices):
+        # Overload choice uses the source type of the whole conditional.
+        # A reachable constant in either arm is not the argument's type.
+        typed = _ActualInference(query.owner)
+        typed.work = query.work
+        try:
+            return super()._select(file,node,typed,source,choices)
+        finally:
+            query.work = typed.work
+
     def _signature(self, source, unit):
         if not unit.child_by_field_name("body"):
             # Only resolve the signature. check_direct still refuses
@@ -293,6 +303,15 @@ class _StorageInference(_Inference):
                 name = "short" if {a, b} == {"byte", "short"} else "int"
             return _Type(name, ((file, node, "conditional type"),))
         return super().expr(file, node, depth)
+
+
+class _ActualInference(_StorageInference):
+    """Route nested calls through the dispatch stack and its depth limit."""
+
+    def expr(self, file, node, depth=0):
+        if node.type == "method_invocation":
+            return _Inference.expr(self,file,node,depth)
+        return super().expr(file,node,depth)
 
 
 class _NoConditionOutcome(Limit):

@@ -39,7 +39,7 @@ def parse(text: str) -> dict:
     except (json.JSONDecodeError, RecursionError):
         raise ValueError("invalid contract JSON") from None
     _require(type(data) is dict, "expected a JSON contract object")
-    for name in ("blocked", "rows"):
+    for name in ("blocked", "rows", "calls"):
         if type(data.get(name)) is list:
             for entry in data[name]:
                 if type(entry) is dict and type(entry.get("file")) is str:
@@ -93,6 +93,11 @@ def _span(ev, file, row):
     return ev.exact_node(file, start, end)
 
 
+def _anchor(ev, file, row):
+    _shape(row, "start", "end")
+    return _span(ev, file, row)
+
+
 def _input_bounds(ev, file, rows):
     import re
     result = []
@@ -132,6 +137,40 @@ def _api(ev, obj):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "input_contexts":
+        from .input_contexts import InputContextContract, describe
+        _shape(obj, "calls", "inputs")
+        chain, cases = [], []
+        for row in _array(obj["calls"],4):
+            _shape(row, "file", "start", "end")
+            name = _file(row["file"])
+            chain.append((name, _span(ev, name, row)))
+        for vector in _array(obj["inputs"],32):
+            cases.append(tuple(x if x is None or type(x) is bool else _int(x,-_SAFE,_SAFE)
+                               for x in _array(vector,8)))
+        _require(chain and cases, "expected calls and input tuples")
+        return describe, InputContextContract(file, node, tuple(chain), tuple(cases))
+    if fact == "argument_slots":
+        from .argument_slots import SlotContract, describe
+        _shape(obj, "target", "required", "minimum", "maximum")
+        target = _anchor(ev, file, obj["target"])
+        anchors = tuple(_anchor(ev, file, row) for row in _array(obj["required"], 32))
+        lower = _int(obj["minimum"])
+        upper = None if obj["maximum"] is None else _int(obj["maximum"], lower)
+        return describe, SlotContract(file, node, target, anchors, lower, upper)
+    if fact == "named_inputs":
+        from .named_inputs import NamedInputContract, _name_ok, describe
+        _shape(obj, "target", "parameter", "keys", "closed", "unique")
+        target = _anchor(ev, file, obj["target"])
+        parameter = _anchor(ev, file, obj["parameter"])
+        keys = {}
+        for item in _array(obj["keys"], 32):
+            _shape(item, "name", "required")
+            name = item["name"]
+            _require(_name_ok(name) and name not in keys, "expected distinct bounded input keys")
+            keys[name] = _flag(item["required"])
+        return describe, NamedInputContract(file, node, target, parameter, tuple(keys.items()),
+                                            _flag(obj["closed"]), _flag(obj["unique"]))
     if fact == "allocation_contexts":
         from .allocation_contexts import describe
         _shape(obj, "closedParentImports")

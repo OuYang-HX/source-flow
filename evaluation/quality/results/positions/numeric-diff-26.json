@@ -1,0 +1,921 @@
+{
+  "after": "17a8d3b7e4c18bf300a3645cd7a2d4f19bf5259aa375e3435110c02f4313a311",
+  "before": "b33b11742aa967c56fcc7575f2c3776cf9a8bda2ce3d90de521dde24c01d77f1",
+  "changes": {
+    "adapted-development.json": [
+      {
+        "after": {
+          "first": {
+            "byteOffset": {
+              "end": 257,
+              "start": 235
+            },
+            "facts": {
+              "inferred_constraints": {
+                "basis": "finite",
+                "complete": true,
+                "evidence": [
+                  {
+                    "byteOffset": {
+                      "end": 79,
+                      "start": 29
+                    },
+                    "file": "Layout.java",
+                    "line": 3,
+                    "role": "callee"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "input"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "parameter"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 150,
+                      "start": 147
+                    },
+                    "file": "Layout.java",
+                    "line": 6,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 171,
+                      "start": 165
+                    },
+                    "file": "Layout.java",
+                    "line": 7,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 208,
+                      "start": 201
+                    },
+                    "file": "Layout.java",
+                    "line": 9,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 257,
+                      "start": 235
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "call"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 242,
+                      "start": 241
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 256,
+                      "start": 253
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "postfix"
+                  }
+                ],
+                "interval": {
+                  "lower": 48,
+                  "upper": 60
+                },
+                "kind": "integer",
+                "nullness": "non-null",
+                "partitionCount": 2,
+                "partitionFallback": false,
+                "reasons": [],
+                "storageType": "int",
+                "unresolvedCall": false,
+                "values": [
+                  48,
+                  60
+                ]
+              },
+              "partition_state": {
+                "complete": true,
+                "elementKind": "integer",
+                "evidence": [
+                  {
+                    "byteOffset": {
+                      "end": 79,
+                      "start": 29
+                    },
+                    "file": "Layout.java",
+                    "line": 3,
+                    "role": "callee"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "input"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "parameter"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 150,
+                      "start": 147
+                    },
+                    "file": "Layout.java",
+                    "line": 6,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 171,
+                      "start": 165
+                    },
+                    "file": "Layout.java",
+                    "line": 7,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 208,
+                      "start": 201
+                    },
+                    "file": "Layout.java",
+                    "line": 9,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 257,
+                      "start": 235
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "call"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 242,
+                      "start": 241
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 256,
+                      "start": 253
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "postfix"
+                  }
+                ],
+                "kind": "finite",
+                "nullness": "non-null",
+                "partitionCount": 2,
+                "partitionFallback": false,
+                "reasons": [],
+                "unresolvedCall": false,
+                "value": [
+                  48,
+                  60
+                ]
+              }
+            },
+            "file": "Layout.java",
+            "language": "java",
+            "line": 11,
+            "scope": [
+              "Layout",
+              "arrange"
+            ]
+          },
+          "id": "2e6c8a27a0b353376146"
+        },
+        "before": {
+          "first": {
+            "byteOffset": {
+              "end": 257,
+              "start": 235
+            },
+            "facts": {
+              "inferred_constraints": {
+                "basis": "finite",
+                "complete": true,
+                "evidence": [
+                  {
+                    "byteOffset": {
+                      "end": 79,
+                      "start": 29
+                    },
+                    "file": "Layout.java",
+                    "line": 3,
+                    "role": "callee"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "input"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "parameter"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 150,
+                      "start": 147
+                    },
+                    "file": "Layout.java",
+                    "line": 6,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 171,
+                      "start": 165
+                    },
+                    "file": "Layout.java",
+                    "line": 7,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 208,
+                      "start": 201
+                    },
+                    "file": "Layout.java",
+                    "line": 9,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 257,
+                      "start": 235
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "call"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 242,
+                      "start": 241
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 256,
+                      "start": 253
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "postfix"
+                  }
+                ],
+                "interval": {
+                  "lower": 48,
+                  "upper": 60
+                },
+                "kind": "integer",
+                "nullness": "non-null",
+                "partitionCount": 2,
+                "partitionFallback": false,
+                "reasons": [],
+                "storageType": null,
+                "unresolvedCall": false,
+                "values": [
+                  48,
+                  60
+                ]
+              },
+              "partition_state": {
+                "complete": true,
+                "elementKind": "integer",
+                "evidence": [
+                  {
+                    "byteOffset": {
+                      "end": 79,
+                      "start": 29
+                    },
+                    "file": "Layout.java",
+                    "line": 3,
+                    "role": "callee"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "input"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "parameter"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 150,
+                      "start": 147
+                    },
+                    "file": "Layout.java",
+                    "line": 6,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 171,
+                      "start": 165
+                    },
+                    "file": "Layout.java",
+                    "line": 7,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 208,
+                      "start": 201
+                    },
+                    "file": "Layout.java",
+                    "line": 9,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 257,
+                      "start": 235
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "call"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 242,
+                      "start": 241
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 256,
+                      "start": 253
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "postfix"
+                  }
+                ],
+                "kind": "finite",
+                "nullness": "non-null",
+                "partitionCount": 2,
+                "partitionFallback": false,
+                "reasons": [],
+                "unresolvedCall": false,
+                "value": [
+                  48,
+                  60
+                ]
+              }
+            },
+            "file": "Layout.java",
+            "language": "java",
+            "line": 11,
+            "scope": [
+              "Layout",
+              "arrange"
+            ]
+          },
+          "id": "2e6c8a27a0b353376146"
+        },
+        "id": "2e6c8a27a0b353376146"
+      },
+      {
+        "after": {
+          "first": {
+            "byteOffset": {
+              "end": 255,
+              "start": 233
+            },
+            "facts": {
+              "inferred_constraints": {
+                "basis": "finite",
+                "complete": true,
+                "evidence": [
+                  {
+                    "byteOffset": {
+                      "end": 79,
+                      "start": 29
+                    },
+                    "file": "Layout.java",
+                    "line": 3,
+                    "role": "callee"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "input"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "parameter"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 149,
+                      "start": 146
+                    },
+                    "file": "Layout.java",
+                    "line": 6,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 170,
+                      "start": 164
+                    },
+                    "file": "Layout.java",
+                    "line": 7,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 206,
+                      "start": 200
+                    },
+                    "file": "Layout.java",
+                    "line": 9,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 255,
+                      "start": 233
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "call"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 240,
+                      "start": 239
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 254,
+                      "start": 251
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "postfix"
+                  }
+                ],
+                "interval": {
+                  "lower": 36,
+                  "upper": 37
+                },
+                "kind": "integer",
+                "nullness": "non-null",
+                "partitionCount": 2,
+                "partitionFallback": false,
+                "reasons": [],
+                "storageType": "int",
+                "unresolvedCall": false,
+                "values": [
+                  36,
+                  37
+                ]
+              },
+              "partition_state": {
+                "complete": true,
+                "elementKind": "integer",
+                "evidence": [
+                  {
+                    "byteOffset": {
+                      "end": 79,
+                      "start": 29
+                    },
+                    "file": "Layout.java",
+                    "line": 3,
+                    "role": "callee"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "input"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "parameter"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 149,
+                      "start": 146
+                    },
+                    "file": "Layout.java",
+                    "line": 6,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 170,
+                      "start": 164
+                    },
+                    "file": "Layout.java",
+                    "line": 7,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 206,
+                      "start": 200
+                    },
+                    "file": "Layout.java",
+                    "line": 9,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 255,
+                      "start": 233
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "call"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 240,
+                      "start": 239
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 254,
+                      "start": 251
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "postfix"
+                  }
+                ],
+                "kind": "finite",
+                "nullness": "non-null",
+                "partitionCount": 2,
+                "partitionFallback": false,
+                "reasons": [],
+                "unresolvedCall": false,
+                "value": [
+                  36,
+                  37
+                ]
+              }
+            },
+            "file": "Layout.java",
+            "language": "java",
+            "line": 11,
+            "scope": [
+              "Layout",
+              "arrange"
+            ]
+          },
+          "id": "fc119ba1180a54060971"
+        },
+        "before": {
+          "first": {
+            "byteOffset": {
+              "end": 255,
+              "start": 233
+            },
+            "facts": {
+              "inferred_constraints": {
+                "basis": "finite",
+                "complete": true,
+                "evidence": [
+                  {
+                    "byteOffset": {
+                      "end": 79,
+                      "start": 29
+                    },
+                    "file": "Layout.java",
+                    "line": 3,
+                    "role": "callee"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "input"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "parameter"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 149,
+                      "start": 146
+                    },
+                    "file": "Layout.java",
+                    "line": 6,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 170,
+                      "start": 164
+                    },
+                    "file": "Layout.java",
+                    "line": 7,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 206,
+                      "start": 200
+                    },
+                    "file": "Layout.java",
+                    "line": 9,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 255,
+                      "start": 233
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "call"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 240,
+                      "start": 239
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 254,
+                      "start": 251
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "postfix"
+                  }
+                ],
+                "interval": {
+                  "lower": 36,
+                  "upper": 37
+                },
+                "kind": "integer",
+                "nullness": "non-null",
+                "partitionCount": 2,
+                "partitionFallback": false,
+                "reasons": [],
+                "storageType": null,
+                "unresolvedCall": false,
+                "values": [
+                  36,
+                  37
+                ]
+              },
+              "partition_state": {
+                "complete": true,
+                "elementKind": "integer",
+                "evidence": [
+                  {
+                    "byteOffset": {
+                      "end": 79,
+                      "start": 29
+                    },
+                    "file": "Layout.java",
+                    "line": 3,
+                    "role": "callee"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "input"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 112,
+                      "start": 111
+                    },
+                    "file": "Layout.java",
+                    "line": 4,
+                    "role": "parameter"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 149,
+                      "start": 146
+                    },
+                    "file": "Layout.java",
+                    "line": 6,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 170,
+                      "start": 164
+                    },
+                    "file": "Layout.java",
+                    "line": 7,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 206,
+                      "start": 200
+                    },
+                    "file": "Layout.java",
+                    "line": 9,
+                    "role": "definition"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 255,
+                      "start": 233
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "call"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 240,
+                      "start": 239
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "guard"
+                  },
+                  {
+                    "byteOffset": {
+                      "end": 254,
+                      "start": 251
+                    },
+                    "file": "Layout.java",
+                    "line": 11,
+                    "role": "postfix"
+                  }
+                ],
+                "kind": "finite",
+                "nullness": "non-null",
+                "partitionCount": 2,
+                "partitionFallback": false,
+                "reasons": [],
+                "unresolvedCall": false,
+                "value": [
+                  36,
+                  37
+                ]
+              }
+            },
+            "file": "Layout.java",
+            "language": "java",
+            "line": 11,
+            "scope": [
+              "Layout",
+              "arrange"
+            ]
+          },
+          "id": "fc119ba1180a54060971"
+        },
+        "id": "fc119ba1180a54060971"
+      }
+    ]
+  },
+  "headers": {
+    "adapted-development-score.json": [
+      "engine"
+    ],
+    "adapted-holdout-score.json": [
+      "engine"
+    ],
+    "allocation-development-score.json": [
+      "engine"
+    ],
+    "allocation-development.json": [
+      "engine"
+    ],
+    "allocation-holdout-score.json": [
+      "engine"
+    ],
+    "allocation-holdout.json": [
+      "engine"
+    ],
+    "bounds-blind-score.json": [
+      "engine"
+    ],
+    "bounds-blind.json": [
+      "engine"
+    ],
+    "bounds-dev-score.json": [
+      "engine"
+    ],
+    "bounds-dev.json": [
+      "engine"
+    ],
+    "go.json": [
+      "engine"
+    ],
+    "numbers.json": [
+      "engineSha256"
+    ]
+  },
+  "unchanged": 26
+}

@@ -161,6 +161,36 @@ def _fact_summary(side: dict) -> dict:
             info.update(edges=len(fact["edges"]), openParameters=len(fact["openParameters"]),
                         scope=fact["scope"], indexed=fact["indexUsed"])
             info["depth"] = max((e["depth"] for e in fact["edges"]), default=0)
+        if name == "argument_sources" and "paths" in fact:
+            terminals = {}
+            for path in fact["paths"]:
+                key = path["terminal"]["kind"]
+                terminals[key] = terminals.get(key,0)+1
+            info.update(scope=fact["scope"], paths=len(fact["paths"]), terminals=terminals,
+                        unresolvedSites=fact["unresolvedSites"], truncated=fact["truncated"])
+        if name == "input_contexts" and "calls" in fact:
+            rows = fact["contexts"]
+            info.update(scope=fact["scope"], selectedComplete=fact["selectedComplete"],
+                        allCallersCovered=fact["allCallersCovered"], depth=len(fact["calls"]),
+                        contexts=len(rows), unresolved=sum(not item["complete"] for item in rows),
+                        excluded=sum(item["mayReach"] is False for item in rows))
+        if name == "class_state" and "fields" in fact:
+            info.update(scope=fact["scope"], fields=len(fact["fields"]), methods=len(fact["methods"]),
+                        accesses=sum(len(m["accesses"]) for m in fact["methods"]))
+        if name == "assignment_pairs" and "pairs" in fact:
+            info.update(status=fact["status"], pairs=len(fact["pairs"]),
+                        same=sum(p["status"]=="same" for p in fact["pairs"]))
+        if name == "argument_slots" and "shape" in fact:
+            info.update(shape=fact["shape"], written=fact["written"], count=fact["count"],
+                        issues=fact["issues"], parameters=len(fact["parameters"]))
+            if fact.get("comparison"):
+                info["status"] = fact["comparison"]["status"]
+        if name == "named_inputs" and "entries" in fact:
+            info.update(stage=fact["stage"], entries=len(fact["entries"]),
+                        duplicates=len(fact["duplicates"]), collapsed=len(fact["collapsed"]))
+            if check := fact.get("comparison"):
+                info.update(status=check["status"], missing=len(check["missing"]),
+                            unsupported=len(check["unsupported"]))
         if name in {"contexts", "allocation_contexts"} and "contexts" in fact:
             rows = fact["contexts"]
             info.update(scope=fact["scope"], contexts=len(rows),

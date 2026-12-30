@@ -29,21 +29,27 @@ def _identifier(node, lang):
 def _ordinary_module(root, node, lang):
     """Exclude decorators, script-level redirections and mutable signature metadata."""
     _require(root.descendant_count <= 4096 and root.end_byte <= 512 * 1024, "module inspection limit exceeded")
+    web = lang in _WEB
+    if web:
+        from .argument_shape import check_item
     pending = children(root)
     for item in pending:
         _require(item.type == _KINDS[lang] or item.type == "expression_statement" and children(item) == [node],
                  "expected top-level function declarations")
     while pending:
         item = pending.pop()
-        _require(item.type not in {"attribute", "member_expression", "subscript", "subscript_expression",
+        kind = item.type
+        if web and kind in {"arguments", "formal_parameters", "number", "variable_declarator"}:
+            check_item(item)
+        _require(kind not in {"attribute", "member_expression", "subscript", "subscript_expression",
                                    "global_statement", "nonlocal_statement", "with_statement", "import_statement",
                                    "import_from_statement", "decorated_definition", "class_definition",
                                    "class_declaration", "class", "function_expression", "arrow_function", "lambda",
                                    "named_expression", "catch_clause", "except_clause", "match_statement"},
                  "dynamic or nested binding context")
-        if item.type == _KINDS[lang]:
+        if kind == _KINDS[lang]:
             _require(item.parent == root, "nested function binding")
-        if item.type == "identifier" and item.end_byte - item.start_byte <= 256:
+        if kind == "identifier" and item.end_byte - item.start_byte <= 256:
             _require(_name(item, lang) not in {"eval", "exec"}, "dynamic binding context")
         pending.extend(children(item))
 

@@ -3,6 +3,7 @@
 examples/** text eol=lf
 evaluation/paired/** text eol=lf
 evaluation/quality/results/** text eol=lf
+evaluation/quality/results/**/*.gz binary
 evaluation/quality/controls/** text eol=lf
 evaluation/quality/*.py text eol=lf
 # Preregistered manifests are checked byte for byte on every platform.

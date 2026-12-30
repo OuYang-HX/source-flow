@@ -1,0 +1,209 @@
+{
+  "baseline": {
+    "answerHash": "f615434046698e376664960b10bb6ea5639c93a38cf996729e1ac5ae1b4a4fdc",
+    "cold": [
+      2688,
+      760.7,
+      1363.05
+    ],
+    "coldRounds": [
+      [
+        1,
+        722.78,
+        1015.22
+      ],
+      [
+        2,
+        721.25,
+        1075.51
+      ],
+      [
+        3,
+        685.96,
+        997.18
+      ],
+      [
+        4,
+        1011.97,
+        1654.17
+      ],
+      [
+        5,
+        716.42,
+        1092.03
+      ],
+      [
+        6,
+        691.76,
+        981.51
+      ],
+      [
+        7,
+        1024.6,
+        1657.67
+      ],
+      [
+        8,
+        749.03,
+        1080.91
+      ]
+    ],
+    "engineSha256": "b33b11742aa967c56fcc7575f2c3776cf9a8bda2ce3d90de521dde24c01d77f1",
+    "firstProcess": [
+      8,
+      63823.6,
+      69443.37
+    ],
+    "gzipSha256": "d210373d736ef93e97050ae70fd4f8f4eb8aee9d4762583a6b0bb8f903ddd85a",
+    "repeat": [
+      2688,
+      14.87,
+      28.75
+    ],
+    "scoreHash": "d9d3f718f6d50f1a8573e07dfe1a570d0a15b2f0de92e2693629fe306855a6f4",
+    "streamSha256": "7f1b6da42b5711fdaf0982cdd0f39243ef7f794c777c80b4b5549d2e2d336a57",
+    "totals": {
+      "abstained": 216,
+      "answered": 48,
+      "callPosition": 48,
+      "closed": 264,
+      "exactHull": 48,
+      "exactReturn": 48,
+      "exactSet": 48,
+      "linked": 48,
+      "protected": 72,
+      "retained": 72,
+      "returnPosition": 48,
+      "soundBounds": 48,
+      "storage": 48,
+      "strict": 120,
+      "targetPosition": 48,
+      "total": 336
+    }
+  },
+  "candidate": {
+    "answerHash": "df96dbde56ba46c0ba0e3d0f338322bacaf3ca2295f0e3bb17c1c0c6f5ac49f1",
+    "cold": [
+      2688,
+      858.34,
+      1239.84
+    ],
+    "coldRounds": [
+      [
+        1,
+        861.37,
+        1185.14
+      ],
+      [
+        2,
+        872.06,
+        1363.09
+      ],
+      [
+        3,
+        841.53,
+        1126.26
+      ],
+      [
+        4,
+        867.7,
+        1354.82
+      ],
+      [
+        5,
+        884.34,
+        1327.45
+      ],
+      [
+        6,
+        867.92,
+        1292.03
+      ],
+      [
+        7,
+        834.41,
+        1188.89
+      ],
+      [
+        8,
+        854.0,
+        1317.73
+      ]
+    ],
+    "engineSha256": "07739fefcf6302751d70d3697bb10f57594f04a60c6ccd62c4d3dff4d224392a",
+    "firstProcess": [
+      8,
+      62946.38,
+      68308.1
+    ],
+    "gzipSha256": "aab7a59278298a482675a146288d8fe42b3f9d435d5a93cf08c45827a70cb6a8",
+    "repeat": [
+      2688,
+      15.51,
+      24.99
+    ],
+    "scoreHash": "bf6dffcb57a57eda15f7101efa113d5a25b6ea70168bc543edd9ee6cfa6c5ba9",
+    "streamSha256": "dd5040dd48840f91c9c4e4ce6271587fe71864f128ff7100738539fe464febef",
+    "totals": {
+      "answered": 264,
+      "callPosition": 264,
+      "closed": 264,
+      "exactHull": 264,
+      "exactReturn": 264,
+      "exactSet": 264,
+      "linked": 264,
+      "protected": 72,
+      "retained": 72,
+      "returnPosition": 191,
+      "soundBounds": 264,
+      "storage": 264,
+      "strict": 336,
+      "targetPosition": 264,
+      "total": 336
+    }
+  },
+  "generatorSha256": "c8da84a9f836553707d8507d9b2e51bc76436b7168465e949e624f36c13d6b83",
+  "judgeSha256": "581e2ff870f3e362bf27f75d3fa4571037c682a29da799731282b74942c68103",
+  "manifestSha256": "24fb0835b06e0b5feef6353a0483ee02b07c92c281472ca7e714c454f9cdfa56",
+  "paired": {
+    "exactReturn": {
+      "gain": 216,
+      "same": 48
+    },
+    "linked": {
+      "gain": 216,
+      "same": 48
+    },
+    "overstrong": {
+      "same": 336
+    },
+    "retained": {
+      "same": 72
+    },
+    "returnPosition": {
+      "gain": 143,
+      "same": 121
+    },
+    "storage": {
+      "gain": 216,
+      "same": 48
+    },
+    "strict": {
+      "gain": 216,
+      "same": 120
+    }
+  },
+  "returnAbsent": {
+    "noReturn": 73,
+    "wasUnresolved": 73
+  },
+  "rounds": 8,
+  "seedSha256": "5d0d43f09fa278cd06a04292aa48d6f3cc43b37fa68411b1abb39df9930adca7",
+  "timingFields": [
+    "count",
+    "median",
+    "p95"
+  ],
+  "timingUnit": "microseconds",
+  "version": 1
+}
