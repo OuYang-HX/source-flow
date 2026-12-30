@@ -1,0 +1,68 @@
+{
+  "pr": {
+    "first": {
+      "base": {
+        "medianMs": 19.358,
+        "p95Ms": 23.605,
+        "samples": 192
+      },
+      "head": {
+        "medianMs": 19.22,
+        "p95Ms": 23.493,
+        "samples": 192
+      }
+    }
+  },
+  "reachability": {
+    "first": {
+      "base": {
+        "medianMs": 120.032,
+        "p95Ms": 139.066,
+        "samples": 192
+      },
+      "head": {
+        "medianMs": 120.672,
+        "p95Ms": 144.047,
+        "samples": 192
+      }
+    },
+    "repeat": {
+      "base": {
+        "medianMs": 2.567,
+        "p95Ms": 3.51,
+        "samples": 192
+      },
+      "head": {
+        "medianMs": 2.576,
+        "p95Ms": 3.583,
+        "samples": 192
+      }
+    }
+  },
+  "state,constraints": {
+    "first": {
+      "base": {
+        "medianMs": 133.243,
+        "p95Ms": 161.15,
+        "samples": 192
+      },
+      "head": {
+        "medianMs": 133.488,
+        "p95Ms": 158.486,
+        "samples": 192
+      }
+    },
+    "repeat": {
+      "base": {
+        "medianMs": 6.416,
+        "p95Ms": 9.589,
+        "samples": 192
+      },
+      "head": {
+        "medianMs": 6.434,
+        "p95Ms": 9.924,
+        "samples": 192
+      }
+    }
+  }
+}

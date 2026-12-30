@@ -1,4 +1,4 @@
-# source-flow 0.56.0
+# source-flow 0.57.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -541,6 +541,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.55 稀疏修改的作用域配对](evaluation/quality/pair.md)只为未匹配项建立回退索引。512 个表达式改一处，三台设备的 Python 分配峰值各减少约 27 KiB。默认 PR 中位数从 19.212 ms 变为 19.188 ms，尚无普遍加速的证据。
 
 [0.56 跨函数跟踪显式票据](evaluation/quality/badge.md)从指定使用点回看实际返回的参数。十种语法的 240 道课堂题中少送审 80 道，40 项保护仍拒答。启用后首次查询的配对耗时比为 1.58 至 1.70。默认检视不启用这项契约。
+
+[0.57 复用 Java 类头检查结果](evaluation/quality/reuse.md)保留每份快照内最多 9 份成功核对的声明信息。同类 32 个查询、12 个无关方法时，首批耗时的配对中位比在三台设备上为 0.62、0.64、0.41。单个查询和重复查询有变慢的组合。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
