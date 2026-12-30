@@ -282,8 +282,16 @@ class _Batch(cost.Comparison):
         frames = [{k:j["rows"][0][k] for k in ("file", "source", "start", "end")} | {"id":j["id"]}
                   for j in jobs]
         header = super().header(frames, engine)
-        return dict(header, protocol="azurite-two-cli-batches-v1", jobsSha256=cost._digest(jobs),
-                    rows=[len(j["rows"]) for j in jobs])
+        # "rows" is the raw sample array in fact_cost. The workload digest
+        # already commits to every row and its order, including batch sizes.
+        return dict(header, protocol="azurite-two-cli-batches-v1", jobsSha256=cost._digest(jobs))
+
+    def summarize(self, path, jobs, expected, engine, groups):
+        for arm in ("before", "after"):
+            for job in jobs:
+                _check(expected[arm][job["id"]]["count"] == len(job["rows"]),
+                       "different CLI batch size")
+        return super().summarize(path, jobs, expected, engine, groups)
 
     def trial(self, jobs, arm, engine):
         cold, repeat, decisions = [], [], []

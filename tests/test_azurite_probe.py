@@ -74,6 +74,11 @@ class TransportTests(TestCase):
         with patch.object(p, "boards", return_value=rows):
             jobs, expected, groups = p.workload(capture(rows))
         self.assertEqual(set(groups), {"history", "fresh"})
+        self.assertTrue({"rows", "checksum"}.isdisjoint(p.TIMER.header(jobs, "a"*64)))
+        bad = {k: dict(arm) for k, arm in expected.items()}
+        bad["after"]["fresh"] = dict(bad["after"]["fresh"], count=-1)
+        with self.assertRaisesRegex(ValueError, "different CLI batch size"):
+            p.TIMER.summarize(None, jobs, bad, "a"*64, groups)
         for arm in ("before", "after"):
             summary, decisions = p.TIMER.trial(jobs, arm, "a"*64)
             self.assertEqual(dict(decisions), expected[arm])
