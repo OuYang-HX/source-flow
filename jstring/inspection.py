@@ -1127,7 +1127,11 @@ class Inspector:
         for n, data in zip(nodes, self.facts_for(file, nodes, names, probe=probe), strict=True):
             location = position(n) if n else {}
             scope = list(self._scopes.describe(n, lang).names) if n else []
-            output.append(dict(file=file, language=lang, scope=scope, facts=_detach_facts(data), **location))
+            # One explicit sequence query already owns its rendered lists and
+            # positions. Duplicate nodes in a batch still require separate copies.
+            if names != ("sequence_state",) or len(nodes) != 1:
+                data = _detach_facts(data)
+            output.append(dict(file=file, language=lang, scope=scope, facts=data, **location))
         return output
 
     def at(self, file: str, start: int, end: int, *, facts=DEFAULT_FACTS) -> dict:

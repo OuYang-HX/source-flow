@@ -104,29 +104,45 @@ def _prepare(view, items, nodes, answers, valid):
         return
     for file, run in groupby(items, _value_file):
         group = list(run)
-        ready = {}
-        if file and len(group) > 1:
-            try:
-                pending = {}
-                for item in group:
+        if not file or len(group) == 1:
+            ready = {}
+            for item in group:
+                yield item, ready
+            continue
+
+        start = 0
+        while start < len(group):
+            pending = {}
+            stop = start
+            while stop < len(group):
+                item = group[stop]
+                try:
                     _validate(item, valid)
                     key = file, item.start, item.end
-                    if (key, "value") in answers or key in pending:
-                        continue
                     if key not in nodes:
                         nodes[key] = _resolve(view.evaluator, item)
-                    if nodes[key].type in FUNCTIONS:
-                        # Return-site summaries can issue nested string queries.
-                        break
+                except (ExpectedIssue, RecursionError):
+                    break
+                if nodes[key].type in FUNCTIONS:
+                    # Return-site summaries can issue nested string queries.
+                    break
+                if (key, "value") not in answers:
                     pending[key] = nodes[key]
-                else:
-                    if len(pending) > 1:
-                        rows = view._render(file, list(pending.values()), ("value",), probe=True)
-                        ready = dict(zip(pending, rows, strict=True))
-            except (ExpectedIssue, RecursionError):
-                pass
-        for item in group:
-            yield item, ready
+                stop += 1
+
+            ready = {}
+            if len(pending) > 1:
+                try:
+                    rows = view._render(file, list(pending.values()), ("value",), probe=True)
+                    ready = dict(zip(pending, rows, strict=True))
+                except (ExpectedIssue, RecursionError):
+                    pass
+            for index in range(start, stop):
+                yield group[index], ready
+            if stop < len(group):
+                # Finish this boundary individually before probing the next run.
+                yield group[stop], {}
+            start = stop + 1
 
 
 def decide_many(view, requests: Iterable[Request]) -> list[Decision]:

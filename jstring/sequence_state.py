@@ -70,7 +70,16 @@ def _assumptions(lang):
     return common
 
 
-def _render(file, lang, node, solution, requirement):
+def _coordinates(nodes):
+    return tuple((n.start_point.row + 1, n.start_byte, n.end_byte) for n in nodes)
+
+
+def _positions(coordinates):
+    return [{"line": line, "byteOffset": {"start": start, "end": end}}
+            for line, start, end in coordinates]
+
+
+def _render(file, lang, node, solution, requirement, spans=None):
     result = dict(kind="sequence-state", complete=True, status="solved", reasons=[],
                   assumptions=_assumptions(lang), comparison="unrequested")
     if lang == "sql":
@@ -81,12 +90,19 @@ def _render(file, lang, node, solution, requirement):
                       projection=dict(file=file, **position(node)))
     else:
         values = solution.final
+        allocation = dict(file=file, **position(solution.allocation))
+        if spans is None:
+            aliases = [position(n) for n in solution.aliases]
+            origin = [position(n) for n in solution.origin]
+            writes = [position(n) for n in solution.writes]
+        else:
+            aliases, origin, writes = _positions(spans[0]), _positions(spans[1]), _positions(spans[2])
         result.update(storage=solution.storage, initial=list(solution.initial), final=list(values),
                       index=solution.index, value=solution.value,
-                      allocation=dict(file=file, **position(solution.allocation)),
-                      aliasDeclarations=[position(n) for n in solution.aliases],
-                      origin=[position(n) for n in solution.origin],
-                      writes=[position(n) for n in solution.writes])
+                      allocation=allocation,
+                      aliasDeclarations=aliases,
+                      origin=origin,
+                      writes=writes)
     result["length"] = len(values)
     if requirement:
         metric, marker = requirement
@@ -103,17 +119,38 @@ def _render(file, lang, node, solution, requirement):
     return result
 
 
+def _unknown(status, message):
+    return dict(kind="sequence-state", complete=False, status=status,
+                reasons=[message], comparison="unknown", assumptions=[])
+
+
 def describe(flow, file, node, unit, *, contract=None):
+    # One point per unit. Only the query is independent of file and contract.
+    saved = getattr(unit, "_sequence_state", None)
+    lang = unit.lang
+    if saved is None or saved[0] != node:
+        try:
+            solution = _query(lang, unit.node, node)
+        except Unsupported as issue:
+            # Keep only the deterministic diagnostic, never traceback frames.
+            message = str(issue)
+            unit._sequence_state = node, None, message
+            return _unknown(issue.reason.value, message)
+        except Exhausted as issue:
+            return _unknown(issue.reason.value, str(issue))
+        unit._sequence_state = node, solution, None
+        spans = None
+    else:
+        _, solution, spans = saved
+        if solution is None:
+            return _unknown(Unsupported.reason.value, spans)
+        # Delay coordinate storage until the first repeat. Each rendering
+        # still allocates its own lists, positions and byte offsets.
+        if spans is None and lang != "sql":
+            spans = tuple(_coordinates(group) for group in
+                          (solution.aliases, solution.origin, solution.writes))
+            unit._sequence_state = node, solution, spans
     try:
-        # Only a successful storage state is shared on this unit. A later
-        # contract cannot overwrite an earlier result or a different snapshot.
-        saved = getattr(unit, "_sequence_state", None)
-        if saved is None or saved[0] != node:
-            solution = _query(unit.lang, unit.node, node)
-            unit._sequence_state = node, solution
-        else:
-            solution = saved[1]
-        return _render(file, unit.lang, node, solution, contract)
+        return _render(file, lang, node, solution, contract, spans)
     except (Unsupported, Exhausted) as issue:
-        return dict(kind="sequence-state", complete=False, status=issue.reason.value,
-                    reasons=[str(issue)], comparison="unknown", assumptions=[])
+        return _unknown(issue.reason.value, str(issue))

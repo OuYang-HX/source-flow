@@ -10,7 +10,7 @@ from pathlib import Path
 from tree_sitter import Node
 
 from .engine import Evaluator
-from .inspection import Inspector, STRUCTURAL, select_facts
+from .inspection import Inspector, STRUCTURAL, _detach_facts, select_facts
 from .structure import FUNCTIONS, units
 from .git_snapshot import validate_path
 from .languages import analysis_group, canonical
@@ -19,6 +19,7 @@ from .model import Value
 from .records import _check_bindings, _query
 from .review_baseline import PreparedBase
 from .review_scope import ScopeIndex
+from .review_reuse import _LOCAL
 
 Span = tuple[int, int]
 Captures = str | dict[str, str]
@@ -39,6 +40,7 @@ class _Site:
     value: Value | None = None
     node: Node | None = None
     facts: dict | None = None
+    isolate: bool = False
 
     def key(self):
         return self.file, self.rule, self.label
@@ -53,7 +55,7 @@ class _Site:
             if not include_values:
                 del result["values"]
         else:
-            data = dict(self.facts)
+            data = _detach_facts(self.facts) if self.isolate else dict(self.facts)
             if not include_values:
                 if "input_contexts" in data:
                     answer = data["input_contexts"]
@@ -265,6 +267,22 @@ def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex, facts: tupl
     return evaluated
 
 
+def _isolate_facts(old: list[_Site], new: list[_Site]) -> None:
+    # Batch evaluation can reuse a whole answer. Unit reuse can also put
+    # individual reports into a fresh answer. Keep the first owner of each.
+    seen = set()
+    for sites in (old, new):
+        for site in sites:
+            if site.facts is None:
+                continue
+            for report in site.facts.values():
+                key = id(report)
+                if key in seen:
+                    site.isolate = True
+                    break
+                seen.add(key)
+
+
 def _evaluate_pair(base: Evaluator, head: Evaluator, files: list[str], changed: list[str],
                    old: list[_Site], new: list[_Site], facts: tuple[str, ...], *,
                    before: Sources, after: Sources, units: bool, stats: dict | None, cache):
@@ -420,6 +438,13 @@ def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None]):
             yield site, None, "unpaired" if site.key() in new_keys else "removed"
 
 
+def _independent_of_errors(a: _Site, b: _Site, errors: set[str]) -> bool:
+    """Other files cannot affect these syntax-local facts or their grammar."""
+    return (a.file == b.file and a.file not in errors and not a.file.lower().endswith(".h")
+            and a.language == b.language and bool(a.facts) and a.facts.keys() <= _LOCAL
+            and b.facts is not None and a.facts.keys() == b.facts.keys())
+
+
 def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
           include_values: bool, source_errors: set[str], native: bool) -> dict:
     site = b or a
@@ -443,7 +468,7 @@ def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
             reasons.append(name + "-scope-unavailable")
     status = method
     if a and b:
-        if source_errors:
+        if source_errors and not _independent_of_errors(a, b, source_errors):
             reasons.append("source-errors")
         incomplete = bool(reasons)
         if method == "scope":
@@ -459,6 +484,10 @@ def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
             reasons.append("scope-changed")
         if a.facts is not None:
             for key, data in a.facts.items():
+                # Reused structural facts do not reference external files.
+                # Value and call evidence still needs its own position mapping.
+                if data is b.facts[key] and key in _LOCAL:
+                    continue
                 if not maps.equivalent_fact(data, b.facts[key]):
                     reasons.append(key + "-changed")
         else:
@@ -556,6 +585,8 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         cache = ReviewCache(cache_dir, selected, include_values, max_records)
     _evaluate_pair(base, head, files, changed, old, new, selected, before=before, after=after,
                    units=mode == "units", stats=stats, cache=cache)
+    if selected and len(old) + len(new) > 1:
+        _isolate_facts(old, new)
     if incremental_syntax and stats is not None:
         stats["incrementalFiles"] = head.incremental_files
     errors = [{"side": side, "file": file, "reason": error}

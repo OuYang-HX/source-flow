@@ -563,4 +563,4 @@ def assess_node(view, file, node, fact, obj):
         if transfer and isinstance(ex, (Exhausted, RecursionError)):
             answer["status"] = "exhausted"
     return dict(file=file, language=lang, scope=list(view._scopes.describe(node, lang).names),
-                facts={fact: _detach(answer)}, **position(node))
+                facts={fact: answer if fact == "sequence_state" else _detach(answer)}, **position(node))
