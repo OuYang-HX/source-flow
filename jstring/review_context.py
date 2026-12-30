@@ -137,6 +137,21 @@ def _fact_summary(side: dict) -> dict:
                 info.update(conditional=fact["conditional"], evidenceCount=len(fact["evidence"]))
         if name == "arity" and "contract" in fact:
             info.update(contract=fact["contract"], comparison=fact["comparison"], issues=fact["issues"])
+        if name == "call_binding" and "contract" in fact:
+            info.update(contract=fact["contract"], stage=fact["stage"], issues=fact["issues"],
+                        arguments=len(fact["arguments"]), parameters=len(fact["parameters"]),
+                        implicit=fact.get("implicit", 0), assumptions=fact["assumptions"])
+            if "targetKind" in fact:
+                info["targetKind"] = fact["targetKind"]
+        if name == "return_origins" and "status" in fact:
+            info.update(status=fact["status"], scope=fact["scope"], candidates=len(fact["candidates"]),
+                        callCount=len(fact["calls"]), assumptions=fact["assumptions"])
+        if name == "size_measure" and "objectKind" in fact:
+            info.update(objectKind=fact["objectKind"], origin=fact["origin"], baseType=fact["baseType"],
+                        pointerDepth=fact["pointerDepth"], dimensions=len(fact["extents"]),
+                        models=len(fact["values"]), assumptions=fact["assumptions"])
+            if "comparison" in fact:
+                info["comparison"] = fact["comparison"]
         if name == "callers" and "edges" in fact:
             info.update(edges=len(fact["edges"]), openParameters=len(fact["openParameters"]),
                         scope=fact["scope"], indexed=fact["indexUsed"])

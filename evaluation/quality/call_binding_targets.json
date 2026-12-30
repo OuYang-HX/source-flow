@@ -1,0 +1,633 @@
+[
+  {
+    "direction": "compatible",
+    "family": "ordinary",
+    "implicit": 0,
+    "issues": [],
+    "source": "def sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      35,
+      51
+    ],
+    "tag": "ok"
+  },
+  {
+    "direction": "incompatible",
+    "family": "ordinary",
+    "implicit": 0,
+    "issues": [
+      "missingRequired",
+      "positionalOnlyKeyword"
+    ],
+    "source": "def sketch(x, /, *, ink): return x\nsketch(x=2)\n",
+    "span": [
+      35,
+      46
+    ],
+    "tag": "bad"
+  },
+  {
+    "direction": "compatible",
+    "family": "identity",
+    "implicit": 0,
+    "issues": [],
+    "source": "def keep(item): return item\n@keep\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      69,
+      85
+    ],
+    "tag": "ok"
+  },
+  {
+    "direction": "incompatible",
+    "family": "identity",
+    "implicit": 0,
+    "issues": [
+      "missingRequired",
+      "positionalOnlyKeyword"
+    ],
+    "source": "def keep(item): return item\n@keep\ndef sketch(x, /, *, ink): return x\nsketch(x=2)\n",
+    "span": [
+      69,
+      80
+    ],
+    "tag": "bad"
+  },
+  {
+    "direction": "compatible",
+    "family": "identity",
+    "implicit": 0,
+    "issues": [],
+    "source": "def keep(item): return item\n@keep\n@keep\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      75,
+      91
+    ],
+    "tag": "multiple"
+  },
+  {
+    "direction": "incompatible",
+    "family": "identity",
+    "implicit": 0,
+    "issues": [
+      "missingRequired",
+      "tooManyPositional"
+    ],
+    "source": "def keep(item): return item\n@keep\n@keep\ndef sketch(x, /, *, ink): return x\nsketch(2, 3)\n",
+    "span": [
+      75,
+      87
+    ],
+    "tag": "multipleReject"
+  },
+  {
+    "direction": "compatible",
+    "family": "identity",
+    "implicit": 0,
+    "issues": [],
+    "source": "def carry(value):\n    \"same\"\n    return value\n@carry\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      88,
+      104
+    ],
+    "tag": "documented"
+  },
+  {
+    "direction": "compatible",
+    "family": "identity",
+    "implicit": 0,
+    "issues": [],
+    "source": "def carry(value, /): return value\n@carry\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      76,
+      92
+    ],
+    "tag": "positionalOnly"
+  },
+  {
+    "direction": "compatible",
+    "family": "identity",
+    "implicit": 0,
+    "issues": [],
+    "source": "def keep(item): return item\n@keep\ndef sketch(x, /, *, ink): return x\ndef demo(): return sketch(2, ink=5)\n",
+    "span": [
+      88,
+      104
+    ],
+    "tag": "bodyCall"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "def keep(item): return item\n@keep\ndef sketch(x, /, *, ink): return x\ndef demo(sketch): return sketch(2, ink=5)\n",
+    "span": [
+      94,
+      110
+    ],
+    "tag": "shadowedCaller"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "def keep(item):\n    item.__kwdefaults__={\"ink\": 1}\n    return item\n@keep\ndef sketch(x, /, *, ink): return x\nsketch(x=2)\n",
+    "span": [
+      108,
+      119
+    ],
+    "tag": "mutation"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "def dots(y): return y\ndef keep(item): return dots\n@keep\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      91,
+      107
+    ],
+    "tag": "replace"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "def keep(item):\n    def inner(z): return item(z,ink=2)\n    return inner\n@keep\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      113,
+      129
+    ],
+    "tag": "wrapper"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "def keep(item): return lambda x: x\n@keep\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      76,
+      92
+    ],
+    "tag": "replacementClosure"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "def build(): return lambda f:f\n@build()\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      75,
+      91
+    ],
+    "tag": "factory"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "@board.keep\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      47,
+      63
+    ],
+    "tag": "method"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "def keep(item): return item\n@keep\n@paint\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      76,
+      92
+    ],
+    "tag": "extraLayer"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "def keep(item): return item\nalias=keep\n@alias\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      81,
+      97
+    ],
+    "tag": "alias"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "def keep(item): return item\nkeep=other\n@keep\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      80,
+      96
+    ],
+    "tag": "mutationLocal"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "def keep(item): return item if flag else None\n@keep\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      87,
+      103
+    ],
+    "tag": "conditional"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "async def keep(item): return item\n@keep\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      75,
+      91
+    ],
+    "tag": "async"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "def keep(item): yield item\n@keep\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      68,
+      84
+    ],
+    "tag": "yield"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "@keep\ndef sketch(x, /, *, ink): return x\ndef keep(item): return item\nsketch(2, ink=5)\n",
+    "span": [
+      69,
+      85
+    ],
+    "tag": "unboundBefore"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "def keep(item): return item\n@keep\ndef sketch(x, /, *, ink): return x\nsketch=lambda a:a\nsketch(2, ink=5)\n",
+    "span": [
+      87,
+      103
+    ],
+    "tag": "mutatedTarget"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "def keep(*,item): return item\n@keep\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      71,
+      87
+    ],
+    "tag": "wrongArity"
+  },
+  {
+    "direction": "protected",
+    "family": "identity",
+    "implicit": null,
+    "issues": [],
+    "source": "def keep(item):\n    saved.append(item)\n    return item\n@keep\ndef sketch(x, /, *, ink): return x\nsketch(2, ink=5)\n",
+    "span": [
+      96,
+      112
+    ],
+    "tag": "retained"
+  },
+  {
+    "direction": "compatible",
+    "family": "receiver",
+    "implicit": 1,
+    "issues": [],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\nCanvas().point(2)\n",
+    "span": [
+      58,
+      75
+    ],
+    "tag": "inline"
+  },
+  {
+    "direction": "compatible",
+    "family": "receiver",
+    "implicit": 1,
+    "issues": [],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\nview=Canvas()\nview.point(2)\n",
+    "span": [
+      72,
+      85
+    ],
+    "tag": "local"
+  },
+  {
+    "direction": "compatible",
+    "family": "receiver",
+    "implicit": 1,
+    "issues": [],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\ndef demo():\n    view=Canvas()\n    return view.point(2)\n",
+    "span": [
+      99,
+      112
+    ],
+    "tag": "localInBody"
+  },
+  {
+    "direction": "incompatible",
+    "family": "receiver",
+    "implicit": 0,
+    "issues": [
+      "missingRequired"
+    ],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\nCanvas.point(2)\n",
+    "span": [
+      58,
+      73
+    ],
+    "tag": "unbound"
+  },
+  {
+    "direction": "compatible",
+    "family": "receiver",
+    "implicit": 0,
+    "issues": [],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\nview=Canvas()\nCanvas.point(view,2)\n",
+    "span": [
+      72,
+      92
+    ],
+    "tag": "explicit"
+  },
+  {
+    "direction": "incompatible",
+    "family": "receiver",
+    "implicit": 1,
+    "issues": [
+      "tooManyPositional"
+    ],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\nview=Canvas()\nview.point(2, 3)\n",
+    "span": [
+      72,
+      88
+    ],
+    "tag": "extra"
+  },
+  {
+    "direction": "incompatible",
+    "family": "receiver",
+    "implicit": 1,
+    "issues": [
+      "duplicateBinding"
+    ],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\nview=Canvas()\nview.point(2, owner=1)\n",
+    "span": [
+      72,
+      94
+    ],
+    "tag": "duplicateFirst"
+  },
+  {
+    "direction": "compatible",
+    "family": "receiver",
+    "implicit": 1,
+    "issues": [],
+    "source": "class Paint:\n    def pick(frame, /, width): return width\nPaint().pick(width=3)\n",
+    "span": [
+      57,
+      78
+    ],
+    "tag": "notSelf"
+  },
+  {
+    "direction": "incompatible",
+    "family": "receiver",
+    "implicit": 1,
+    "issues": [
+      "missingRequired"
+    ],
+    "source": "class Paint:\n    def pick(frame, *, width): return width\nPaint().pick()\n",
+    "span": [
+      57,
+      71
+    ],
+    "tag": "missing"
+  },
+  {
+    "direction": "incompatible",
+    "family": "receiver",
+    "implicit": 1,
+    "issues": [
+      "tooManyPositional"
+    ],
+    "source": "class Paint:\n    def pick(*, width): return width\nPaint().pick(width=1)\n",
+    "span": [
+      50,
+      71
+    ],
+    "tag": "firstOnlyKeyword"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Paint:\n    @staticmethod\n    def pick(width): return width\nPaint().pick(2)\n",
+    "span": [
+      65,
+      80
+    ],
+    "tag": "static"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Paint:\n    @classmethod\n    def pick(cls, width): return width\nPaint().pick(2)\n",
+    "span": [
+      69,
+      84
+    ],
+    "tag": "classmethod"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Paint:\n    @helper\n    def pick(owner,width): return width\nPaint().pick(2)\n",
+    "span": [
+      65,
+      80
+    ],
+    "tag": "decorated"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\nview=Canvas()\nview=other\nview.point(2)\n",
+    "span": [
+      83,
+      96
+    ],
+    "tag": "rebind"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\nview=Canvas()\nview.point=other\nview.point(2)\n",
+    "span": [
+      89,
+      102
+    ],
+    "tag": "replace"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\nview=Canvas()\nCanvas.point=other\nview.point(2)\n",
+    "span": [
+      91,
+      104
+    ],
+    "tag": "replaceType"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\nview=Canvas()\nremember(view)\nview.point(2)\n",
+    "span": [
+      87,
+      100
+    ],
+    "tag": "escape"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\nview=Canvas()\nalias=view\nalias.point=other\nview.point(2)\n",
+    "span": [
+      101,
+      114
+    ],
+    "tag": "alias"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\nview=Canvas() if flag else other\nview.point(2)\n",
+    "span": [
+      91,
+      104
+    ],
+    "tag": "branch"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\nclass Sketch(Canvas): pass\nview=Sketch()\nview.point(2)\n",
+    "span": [
+      99,
+      112
+    ],
+    "tag": "inherited"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Canvas(metaclass=Custom):\n    def point(owner, x, *, ink=1): return x\nview=Canvas()\nview.point(2)\n",
+    "span": [
+      90,
+      103
+    ],
+    "tag": "metaclass"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\n    def __getattribute__(owner, key): return other\nview=Canvas()\nview.point(2)\n",
+    "span": [
+      123,
+      136
+    ],
+    "tag": "dynamic"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\n    def __new__(cls): return other\nview=Canvas()\nview.point(2)\n",
+    "span": [
+      107,
+      120
+    ],
+    "tag": "new"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Canvas:\n    def point(owner, x, *, ink=1): return x\n    def __init__(owner): owner.point=other\nview=Canvas()\nview.point(2)\n",
+    "span": [
+      115,
+      128
+    ],
+    "tag": "init"
+  },
+  {
+    "direction": "protected",
+    "family": "receiver",
+    "implicit": null,
+    "issues": [],
+    "source": "class Canvas:\n    @property\n    def point(owner): return other\nview=Canvas()\nview.point(2)\n",
+    "span": [
+      77,
+      90
+    ],
+    "tag": "property"
+  }
+]

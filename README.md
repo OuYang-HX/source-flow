@@ -1,4 +1,4 @@
-# source-flow 0.19.0
+# source-flow 0.20.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -56,6 +56,9 @@
 | [`sql_projection`](evaluation/quality/sql_projection.md) | 这个排序或分组引用对应哪一个投影项？ | PostgreSQL 直接序号或独立名称。需要数据库元数据才能判定时保留未知 |
 | [`copy_members`](evaluation/quality/copy_members.md) | 这个类的复制构造与赋值如何声明？ | C++23 顶层无继承类的有限成员，分别给出形式、删除条件和位置 |
 | [`text_comparison`](evaluation/quality/text_comparison.md) | 比较了整段文本还是一个范围？ | Python、Java、Go 已知文本。可要求全文相等并验证匹配结果 |
+| [`return_origins`](evaluation/quality/return_origins.md) | 静态调用返回的是哪个实参的副本？ | Java 基本类型，可逐层代入调用点、合并结构路径。多个候选不当作唯一结论 |
+| [`call_binding`](evaluation/quality/call_binding.md) | Python 的每个实参如何绑定到形参？ | 显式声明、默认值、限定位置或关键字、可变形参、可确定的展开，区分语法、展开与绑定阶段 |
+| [`size_measure`](evaluation/quality/size_measure.md) | 选中的 `sizeof` 度量什么对象？ | C、C++ 的局部对象、形参和简单类型。可指定数据模型查询字节数，或显式声明需要整个数组的大小 |
 | [`shift_operands`](evaluation/quality/go_integers.md) | Go 位移左操作数有什么类型与位宽？ | 补充同包声明、别名、上下文转换和复合赋值，沿用已确认的 `shifts` 答案 |
 | [`guards`](evaluation/quality/guard_oracle.md) | 某个完整分支判断可能为真、假还是不可达？ | 至多八个布尔参数的有限域，保留相同变量各次读取的相关性和提前退出。附加假设保留复核 |
 | [`binding`](evaluation/quality/py_bindings.md) | Python 的读取是否有局部绑定？ | 函数词法作用域、局部删除、分支及部分异常处理 |

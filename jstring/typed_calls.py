@@ -4,7 +4,7 @@ from __future__ import annotations
 from .direct_calls import DirectCalls, Unresolved, _CACHE_LIMIT, _require, arguments
 from .model import children, text
 from .structure import enclosing
-from .symbols import Owner, _modifiers
+from .symbols import Owner
 from .type_facts import TypeCache, TypeFacts, _Inference
 
 
@@ -71,12 +71,6 @@ class TypedCalls(DirectCalls):
                 target, choices = group
             source = self._locations[target.node.parent]
             method = self._select(file, node, query, source, choices)
-            if owner.node != target.node:
-                modifiers = _modifiers(method)
-                same_package = owner.qualified_name.rpartition(".")[0] == target.qualified_name.rpartition(".")[0]
-                _require("private" not in modifiers and
-                         (same_package or "public" in modifiers and "public" in _modifiers(target.node)),
-                         "inaccessible Java method")
             selected = index.check_direct(owner, qualifier, target, method, instance=instance)
             if not isinstance(selected, str) and len(self._results) < _CACHE_LIMIT:
                 self._heights[file, node] = self._levels[-1]

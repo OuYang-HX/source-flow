@@ -127,7 +127,9 @@ class Evaluator:
                     self._languages.pop(file, None)
                     self._errors[file] = "ambiguous .h file: specify c or cpp"
         # Keep the Java symbol table isolated from all other languages.
-        self._java = Java({f: root for f, root in self._roots.items() if self._languages[f] == "java"})
+        missing_java = any(self._languages.get(f) == "java" for f in self._errors)
+        self._java = Java({f: root for f, root in self._roots.items() if self._languages[f] == "java"},
+                          incomplete=missing_java)
         self._project = registry.Project(self._roots, self._languages)
         self._trace_files = {root: file for file, root in self._roots.items()} if explain else None
 

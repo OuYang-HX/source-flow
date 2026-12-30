@@ -190,8 +190,17 @@ def _bind(ev, file, node, fact, obj):
         _shape(obj, "source")
         _shape(obj["source"], "start", "end")
         return describe, IndependentCopy(file, node, _span(ev, file, obj["source"]))
-    if fact == "data_models":
-        from .data_models import DataModelContract, describe
+    if fact == "size_measure" and "required" in obj:
+        _shape(obj, "required")
+        _require(type(obj["required"]) is str and obj["required"] == "whole-array",
+                 "expected a whole-array size requirement")
+        return None, obj["required"]
+    if fact in {"data_models", "size_measure"}:
+        from .data_models import DataModelContract
+        if fact == "size_measure":
+            from .size_measure import describe
+        else:
+            from .data_models import describe
         _shape(obj, "models")
         profiles = _array(obj["models"], 3)
         _require(all(type(name) is str and name in ("ILP32", "LP64", "LLP64") for name in profiles),
@@ -222,6 +231,11 @@ def assess(view, file, start, end, fact, obj):
         elif fact == "extensions" and answer["complete"]:
             from .portable_extensions import compare
             answer["comparison"] = dict(required=requirement, effect=compare(answer, requirement))
+        elif fact == "size_measure" and answer["complete"]:
+            # A pointer can have exactly the same width as a small array.
+            # Compare the measured object, never a coincidence of byte sizes.
+            answer["comparison"] = dict(required=requirement, measured=answer["objectKind"],
+                                        matches=answer["objectKind"] == "array")
         return result
 
     lang = ev.language_of(file)

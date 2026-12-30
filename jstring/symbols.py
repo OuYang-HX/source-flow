@@ -70,8 +70,9 @@ def _bindings(member: Node) -> tuple[set[str], set[str]]:
 
 
 class Symbols:
-    def __init__(self, roots: dict[str, Node]):
+    def __init__(self, roots: dict[str, Node], *, incomplete=False):
         self._roots = roots
+        self._incomplete = incomplete
         self._types = defaultdict(list)
         self._paths = {}
         self._inherited = set()
@@ -84,6 +85,7 @@ class Symbols:
         self._locals = {}
         for root in roots.values():
             if root.has_error:
+                self._incomplete = True
                 continue
             package = ""
             for decl in children(root):
@@ -297,6 +299,22 @@ class Symbols:
             return None
         return value
 
+    def _access(self, owner, target, modifiers):
+        """JLS 6.6 for top-level, non-inheriting owners in the supplied sources."""
+        if owner.node == target.node:
+            return None
+        if self._incomplete and owner.node.parent != target.node.parent:
+            return "incomplete Java declaration context"
+        if "private" in modifiers:
+            return "inaccessible private member"
+        if owner.qualified_name.rpartition(".")[0] == target.qualified_name.rpartition(".")[0]:
+            return None
+        if "public" not in _modifiers(target.node):
+            return "inaccessible Java type"
+        if "public" not in modifiers and target.node.type != "interface_declaration":
+            return "inaccessible Java member"
+        return None
+
     def field(self, owner: Owner, qualifier: str | None, name: str) -> tuple[Owner, Node] | str:
         target = self._resolve(owner, qualifier, name)
         if isinstance(target, str):
@@ -310,7 +328,10 @@ class Symbols:
             return "unresolved or ambiguous field"
         var = fields[0]
         decl = var.parent
-        if decl.type != "constant_declaration" and not {"static", "final"} <= _modifiers(decl):
+        modifiers = _modifiers(decl)
+        if denied := self._access(owner, target, modifiers):
+            return denied
+        if decl.type != "constant_declaration" and not {"static", "final"} <= modifiers:
             return "field is not static final"
         value = var.child_by_field_name("value")
         if not self._string(target, decl) or var.child_by_field_name("dimensions") or value is None:
@@ -352,13 +373,13 @@ class Symbols:
         if method.child_by_field_name("type_parameters") or not method.child_by_field_name("body"):
             return "unsupported Java method declaration"
         modifiers = _modifiers(method)
+        if denied := self._access(owner, target, modifiers):
+            return denied
         if "static" in modifiers:
             return method if qualifier != "this" and not instance else "unsupported static receiver"
         if instance:
             if target.node.type != "class_declaration":
                 return "unsupported instance type"
-            if "private" in modifiers and target.node != owner.node:
-                return "inaccessible private method"
             if not modifiers & {"private", "final"} and "final" not in _modifiers(target.node):
                 return "overridable instance method"
             return method
@@ -383,10 +404,13 @@ class Symbols:
         target, method = match
         # Resolution above is caller-specific. Only the verified declaration
         # and its return expression are reusable across calls in this snapshot.
+        modifiers = _modifiers(method)
+        if denied := self._access(owner, target, modifiers):
+            return denied
         cached = self._signatures.get(method)
         if cached is not None:
             return cached if len(cached[1]) == arity else "unsupported String signature"
-        if "static" not in _modifiers(method) or method.child_by_field_name("type_parameters"):
+        if "static" not in modifiers or method.child_by_field_name("type_parameters"):
             return "expected non-generic static method"
         params = children(method.child_by_field_name("parameters"))
         if len(params) != arity or not self._string(target, method) or any(

@@ -45,8 +45,8 @@ def _context(target: Node) -> Node | str:
 
 
 class Java:
-    def __init__(self, roots: dict[str, Node]):
-        self._symbols = Symbols(roots)
+    def __init__(self, roots: dict[str, Node], *, incomplete=False):
+        self._symbols = Symbols(roots, incomplete=incomplete)
         self._expr = Expressions(self._symbols)
 
     @property

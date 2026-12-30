@@ -24,7 +24,7 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "invocations", "path_counts", "serial_fields", "sql_indexes",
                "number_formats", "array_ownership", "declared_truth", "data_models", "record_comparison",
                "argument_origins", "sql_projection", "comparands", "binding_paths", "event_order",
-               "copy_members", "text_comparison")
+               "copy_members", "text_comparison", "return_origins", "call_binding", "size_measure")
 SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "conversions",
                "identities", "slice", "shifts", "quotients", "loops", "callers", "guards", "binding", "arity",
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
@@ -314,6 +314,33 @@ def _detach(data):
     return data
 
 
+def _detach_flow(report):
+    """Copy only the closed DataFlow report schema at the public boundary.
+
+    State, constraints and reachability render flat scalar lists (e.g.
+    value sets, block numbers, diagnostics) and a scalar interval. Their
+    location records only nest byteOffset, including for branch evidence.
+    Other analyzers can attach arbitrary nested facts and use _detach.
+    """
+    result = report.copy()
+    for key, value in report.items():
+        if key == "evidence":
+            items = []
+            for item in value:
+                location = item.copy()
+                location["byteOffset"] = item["byteOffset"].copy()
+                items.append(location)
+            result[key] = items
+        elif type(value) is list or type(value) is dict:
+            result[key] = value.copy()
+    return result
+
+
+def _detach_facts(data):
+    return {name: _detach_flow(report) if name in {"state", "constraints", "reachability"}
+            else _detach(report) for name, report in data.items()}
+
+
 class Inspector:
     """One source snapshot. Reuse syntax, function indexes and CFGs across queries."""
 
@@ -399,6 +426,11 @@ class Inspector:
         return dict(complete=True, reasons=[], kind="return-sites", value=known, sites=sites)
 
     def _local_query(self, key, file, node, unit):
+        if key == "return_origins":
+            # This query owns a weighted result cache, shared with its direct
+            # API. Do not pin copies of large paths in a second LRU.
+            from .return_origins import _snapshot
+            return _snapshot(self._dataflow, file, node, unit)
         if self._special is None:
             self._special = OrderedDict()
         token = (key, file, node)
@@ -488,11 +520,16 @@ class Inspector:
             from .argument_origins import describe
         elif key == "data_models":
             from .data_models import describe
+        elif key == "size_measure":
+            from .size_measure import describe
+        elif key == "call_binding":
+            from .call_binding import describe
         elif key == "arity":
             from .arity import describe
         else:
             raise ValueError("unknown local query")
-        result = describe(self._resolver if key == "arity" else self._dataflow, file, node, unit)
+        result = describe(self._resolver if key in {"arity", "call_binding"} else self._dataflow,
+                          file, node, unit)
         if key == "iterations" and result.get("proof") == "builtin-range":
             result["assumptions"] = ["standard Python builtins"]
         # Each supported result has its own hard cap on evidence and ranges.
@@ -547,7 +584,7 @@ class Inspector:
         self._ensure_resolver()
         if key == "types":
             return self._resolver.types.describe(file, node)
-        if key == "arity":
+        if key in {"arity", "call_binding"}:
             return self._local_query(key, file, node, unit)
         if key in {"callers", "contexts"}:
             if self._callers is None:
@@ -742,7 +779,7 @@ class Inspector:
         for n, data in zip(nodes, self.facts_for(file, nodes, names), strict=True):
             location = position(n) if n else {}
             scope = list(self._scopes.describe(n, lang).names) if n else []
-            output.append(dict(file=file, language=lang, scope=scope, facts=_detach(data), **location))
+            output.append(dict(file=file, language=lang, scope=scope, facts=_detach_facts(data), **location))
         return output
 
     def at(self, file: str, start: int, end: int, *, facts=DEFAULT_FACTS) -> dict:

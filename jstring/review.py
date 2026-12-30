@@ -62,13 +62,14 @@ class _Site:
                             "shifts", "shift_operands", "quotients", "guards", "truth", "text_units",
                             "sql_logic", "representation", "iterations", "declared_truth", "boxing",
                             "path_counts", "invocations", "api_contracts", "sql_indexes", "number_formats",
-                            "array_ownership", "data_models", "record_comparison"):
+                            "array_ownership", "data_models", "record_comparison", "size_measure"):
                     if key in data:
                         data[key] = {k: v for k, v in data[key].items()
                                      if k not in {"value", "interval", "input", "output", "count",
                                                   "effectiveCount", "numbers", "counts", "verdict",
                                                   "minCount", "maxCount", "returns", "fallthrough",
-                                                  "boxing", "unboxing", "expectedValue", "values"}}
+                                                  "boxing", "unboxing", "expectedValue", "values",
+                                                  "extents", "declaredExtents"}}
             result = {"facts": data}
         return dict(result, language=self.language, line=self.line,
                     byteOffset={"start": start, "end": end}, scope=list(self.names),

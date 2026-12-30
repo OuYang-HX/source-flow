@@ -70,27 +70,32 @@ def _callee(node: Node) -> str | None:
     return _name(target)
 
 
-def _walk(root: Node, limit: int) -> Iterator[tuple[Node, Node]]:
+def _walk(root: Node, limit: int, *, functions_only: bool = False) -> Iterator[tuple[Node, Node]]:
     """Yield declarations and calls, visiting each syntax node at most once."""
     stack = [(root, root)]
     while stack:
         node, owner = stack.pop()
         limit -= 1
-        if node.type in FUNCTIONS:
+        function = node.type in FUNCTIONS
+        if function:
             owner = node
-        if limit < len(stack) + node.named_child_count or node.child_count > 32768:
+        count = node.named_child_count
+        if limit < len(stack) + count or node.child_count > 32768:
             raise ValueError("syntax index node limit exceeded")
-        yield node, owner
-        stack.extend((c, owner) for c in reversed(node.named_children) if not c.is_extra)
+        if function or not functions_only:
+            yield node, owner
+        if count:
+            for child in reversed(node.named_children):
+                if not child.is_extra:
+                    stack.append((child, owner))
 
 
 def units(root: Node, *, max_nodes: int = 200_000) -> Iterator[Node]:
     """Enumerate functions, falling back to a module for files without any."""
     found = False
-    for node, _ in _walk(root, max_nodes):
-        if node.type in FUNCTIONS:
-            found = True
-            yield node
+    for node, _ in _walk(root, max_nodes, functions_only=True):
+        found = True
+        yield node
     if not found:
         yield root
 
