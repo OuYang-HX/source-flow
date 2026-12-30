@@ -1,0 +1,6 @@
+id: palette-cpp
+language: Cpp
+severity: info
+message: Palette element or literal projection
+rule:
+  kind: subscript_expression

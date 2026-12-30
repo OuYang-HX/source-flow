@@ -1,0 +1,2648 @@
+{
+  "byLanguage": {
+    "arkts": {
+      "cases": 30,
+      "exact": 30,
+      "guards": 3,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 10,
+            "TN": 0,
+            "TP": 20,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 10,
+          "positives": 20,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 10,
+            "TP": 20,
+            "queued": 20
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-gain": {
+          "baseline": {
+            "FN": 0,
+            "FP": 20,
+            "TN": 0,
+            "TP": 10,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 20,
+          "positives": 10,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 20,
+            "TP": 10,
+            "queued": 10
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-loss": {
+          "baseline": {
+            "FN": 0,
+            "FP": 26,
+            "TN": 0,
+            "TP": 4,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 26,
+          "positives": 4,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 26,
+            "TP": 4,
+            "queued": 4
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 3,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "c": {
+      "cases": 30,
+      "exact": 30,
+      "guards": 3,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 10,
+            "TN": 0,
+            "TP": 20,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 10,
+          "positives": 20,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 10,
+            "TP": 20,
+            "queued": 20
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-gain": {
+          "baseline": {
+            "FN": 0,
+            "FP": 20,
+            "TN": 0,
+            "TP": 10,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 20,
+          "positives": 10,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 20,
+            "TP": 10,
+            "queued": 10
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-loss": {
+          "baseline": {
+            "FN": 0,
+            "FP": 26,
+            "TN": 0,
+            "TP": 4,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 26,
+          "positives": 4,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 26,
+            "TP": 4,
+            "queued": 4
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 3,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "cpp": {
+      "cases": 30,
+      "exact": 30,
+      "guards": 3,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 10,
+            "TN": 0,
+            "TP": 20,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 10,
+          "positives": 20,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 10,
+            "TP": 20,
+            "queued": 20
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-gain": {
+          "baseline": {
+            "FN": 0,
+            "FP": 20,
+            "TN": 0,
+            "TP": 10,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 20,
+          "positives": 10,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 20,
+            "TP": 10,
+            "queued": 10
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-loss": {
+          "baseline": {
+            "FN": 0,
+            "FP": 26,
+            "TN": 0,
+            "TP": 4,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 26,
+          "positives": 4,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 26,
+            "TP": 4,
+            "queued": 4
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 3,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "go": {
+      "cases": 60,
+      "exact": 60,
+      "guards": 6,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 24,
+            "TN": 0,
+            "TP": 36,
+            "queued": 60
+          },
+          "misses": 0,
+          "negatives": 24,
+          "positives": 36,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 24,
+            "TP": 36,
+            "queued": 36
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-gain": {
+          "baseline": {
+            "FN": 0,
+            "FP": 45,
+            "TN": 0,
+            "TP": 15,
+            "queued": 60
+          },
+          "misses": 0,
+          "negatives": 45,
+          "positives": 15,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 45,
+            "TP": 15,
+            "queued": 15
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-loss": {
+          "baseline": {
+            "FN": 0,
+            "FP": 53,
+            "TN": 0,
+            "TP": 7,
+            "queued": 60
+          },
+          "misses": 0,
+          "negatives": 53,
+          "positives": 7,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 53,
+            "TP": 7,
+            "queued": 7
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 6,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "java": {
+      "cases": 30,
+      "exact": 30,
+      "guards": 3,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 10,
+            "TN": 0,
+            "TP": 20,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 10,
+          "positives": 20,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 10,
+            "TP": 20,
+            "queued": 20
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-gain": {
+          "baseline": {
+            "FN": 0,
+            "FP": 20,
+            "TN": 0,
+            "TP": 10,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 20,
+          "positives": 10,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 20,
+            "TP": 10,
+            "queued": 10
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-loss": {
+          "baseline": {
+            "FN": 0,
+            "FP": 26,
+            "TN": 0,
+            "TP": 4,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 26,
+          "positives": 4,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 26,
+            "TP": 4,
+            "queued": 4
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 3,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "javascript": {
+      "cases": 30,
+      "exact": 30,
+      "guards": 3,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 10,
+            "TN": 0,
+            "TP": 20,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 10,
+          "positives": 20,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 10,
+            "TP": 20,
+            "queued": 20
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-gain": {
+          "baseline": {
+            "FN": 0,
+            "FP": 20,
+            "TN": 0,
+            "TP": 10,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 20,
+          "positives": 10,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 20,
+            "TP": 10,
+            "queued": 10
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-loss": {
+          "baseline": {
+            "FN": 0,
+            "FP": 26,
+            "TN": 0,
+            "TP": 4,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 26,
+          "positives": 4,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 26,
+            "TP": 4,
+            "queued": 4
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 3,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "python": {
+      "cases": 30,
+      "exact": 30,
+      "guards": 3,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 10,
+            "TN": 0,
+            "TP": 20,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 10,
+          "positives": 20,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 10,
+            "TP": 20,
+            "queued": 20
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-gain": {
+          "baseline": {
+            "FN": 0,
+            "FP": 20,
+            "TN": 0,
+            "TP": 10,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 20,
+          "positives": 10,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 20,
+            "TP": 10,
+            "queued": 10
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-loss": {
+          "baseline": {
+            "FN": 0,
+            "FP": 26,
+            "TN": 0,
+            "TP": 4,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 26,
+          "positives": 4,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 26,
+            "TP": 4,
+            "queued": 4
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 3,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "rust": {
+      "cases": 30,
+      "exact": 30,
+      "guards": 3,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 14,
+            "TN": 0,
+            "TP": 16,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 14,
+          "positives": 16,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 14,
+            "TP": 16,
+            "queued": 16
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-gain": {
+          "baseline": {
+            "FN": 0,
+            "FP": 25,
+            "TN": 0,
+            "TP": 5,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 25,
+          "positives": 5,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 25,
+            "TP": 5,
+            "queued": 5
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-loss": {
+          "baseline": {
+            "FN": 0,
+            "FP": 27,
+            "TN": 0,
+            "TP": 3,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 27,
+          "positives": 3,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 27,
+            "TP": 3,
+            "queued": 3
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 3,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "sql": {
+      "cases": 36,
+      "exact": 36,
+      "guards": 8,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 12,
+            "TN": 0,
+            "TP": 24,
+            "queued": 36
+          },
+          "misses": 0,
+          "negatives": 12,
+          "positives": 24,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 12,
+            "TP": 24,
+            "queued": 24
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 8,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "tsx": {
+      "cases": 30,
+      "exact": 30,
+      "guards": 3,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 10,
+            "TN": 0,
+            "TP": 20,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 10,
+          "positives": 20,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 10,
+            "TP": 20,
+            "queued": 20
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-gain": {
+          "baseline": {
+            "FN": 0,
+            "FP": 20,
+            "TN": 0,
+            "TP": 10,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 20,
+          "positives": 10,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 20,
+            "TP": 10,
+            "queued": 10
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-loss": {
+          "baseline": {
+            "FN": 0,
+            "FP": 26,
+            "TN": 0,
+            "TP": 4,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 26,
+          "positives": 4,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 26,
+            "TP": 4,
+            "queued": 4
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 3,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "typescript": {
+      "cases": 30,
+      "exact": 30,
+      "guards": 3,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 10,
+            "TN": 0,
+            "TP": 20,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 10,
+          "positives": 20,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 10,
+            "TP": 20,
+            "queued": 20
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-gain": {
+          "baseline": {
+            "FN": 0,
+            "FP": 20,
+            "TN": 0,
+            "TP": 10,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 20,
+          "positives": 10,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 20,
+            "TP": 10,
+            "queued": 10
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-loss": {
+          "baseline": {
+            "FN": 0,
+            "FP": 26,
+            "TN": 0,
+            "TP": 4,
+            "queued": 30
+          },
+          "misses": 0,
+          "negatives": 26,
+          "positives": 4,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 26,
+            "TP": 4,
+            "queued": 4
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 3,
+      "unknown": 0,
+      "wrong": 0
+    }
+  },
+  "byMode": {
+    "row": {
+      "cases": 36,
+      "exact": 36,
+      "guards": 8,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 12,
+            "TN": 0,
+            "TP": 24,
+            "queued": 36
+          },
+          "misses": 0,
+          "negatives": 12,
+          "positives": 24,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 12,
+            "TP": 24,
+            "queued": 24
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 8,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "shared": {
+      "cases": 270,
+      "exact": 270,
+      "guards": 27,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 90,
+            "TN": 0,
+            "TP": 180,
+            "queued": 270
+          },
+          "misses": 0,
+          "negatives": 90,
+          "positives": 180,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 90,
+            "TP": 180,
+            "queued": 180
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-gain": {
+          "baseline": {
+            "FN": 0,
+            "FP": 180,
+            "TN": 0,
+            "TP": 90,
+            "queued": 270
+          },
+          "misses": 0,
+          "negatives": 180,
+          "positives": 90,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 180,
+            "TP": 90,
+            "queued": 90
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-loss": {
+          "baseline": {
+            "FN": 0,
+            "FP": 234,
+            "TN": 0,
+            "TP": 36,
+            "queued": 270
+          },
+          "misses": 0,
+          "negatives": 234,
+          "positives": 36,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 234,
+            "TP": 36,
+            "queued": 36
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 27,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "value": {
+      "cases": 60,
+      "exact": 60,
+      "guards": 6,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 28,
+            "TN": 0,
+            "TP": 32,
+            "queued": 60
+          },
+          "misses": 0,
+          "negatives": 28,
+          "positives": 32,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 28,
+            "TP": 32,
+            "queued": 32
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-gain": {
+          "baseline": {
+            "FN": 0,
+            "FP": 50,
+            "TN": 0,
+            "TP": 10,
+            "queued": 60
+          },
+          "misses": 0,
+          "negatives": 50,
+          "positives": 10,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 50,
+            "TP": 10,
+            "queued": 10
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-loss": {
+          "baseline": {
+            "FN": 0,
+            "FP": 54,
+            "TN": 0,
+            "TP": 6,
+            "queued": 60
+          },
+          "misses": 0,
+          "negatives": 54,
+          "positives": 6,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 54,
+            "TP": 6,
+            "queued": 6
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 6,
+      "unknown": 0,
+      "wrong": 0
+    }
+  },
+  "issues": [],
+  "protections": [
+    {
+      "group": "protection",
+      "id": "paint-java-shared-30",
+      "language": "java",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-java-shared-31",
+      "language": "java",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-java-shared-32",
+      "language": "java",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-javascript-shared-30",
+      "language": "javascript",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-javascript-shared-31",
+      "language": "javascript",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-javascript-shared-32",
+      "language": "javascript",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-typescript-shared-30",
+      "language": "typescript",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-typescript-shared-31",
+      "language": "typescript",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-typescript-shared-32",
+      "language": "typescript",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-tsx-shared-30",
+      "language": "tsx",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-tsx-shared-31",
+      "language": "tsx",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-tsx-shared-32",
+      "language": "tsx",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-arkts-shared-30",
+      "language": "arkts",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-arkts-shared-31",
+      "language": "arkts",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-arkts-shared-32",
+      "language": "arkts",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-python-shared-30",
+      "language": "python",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-python-shared-31",
+      "language": "python",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-python-shared-32",
+      "language": "python",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-go-shared-30",
+      "language": "go",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-go-shared-31",
+      "language": "go",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-go-shared-32",
+      "language": "go",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-go-value-30",
+      "language": "go",
+      "mode": "value",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-go-value-31",
+      "language": "go",
+      "mode": "value",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-go-value-32",
+      "language": "go",
+      "mode": "value",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-c-shared-30",
+      "language": "c",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-c-shared-31",
+      "language": "c",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-c-shared-32",
+      "language": "c",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-cpp-shared-30",
+      "language": "cpp",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-cpp-shared-31",
+      "language": "cpp",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-cpp-shared-32",
+      "language": "cpp",
+      "mode": "shared",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-rust-value-30",
+      "language": "rust",
+      "mode": "value",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-rust-value-31",
+      "language": "rust",
+      "mode": "value",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "paint-rust-value-32",
+      "language": "rust",
+      "mode": "value",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "palette_37",
+      "language": "sql",
+      "mode": "row",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "palette_38",
+      "language": "sql",
+      "mode": "row",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "palette_39",
+      "language": "sql",
+      "mode": "row",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "palette_40",
+      "language": "sql",
+      "mode": "row",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "palette_41",
+      "language": "sql",
+      "mode": "row",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "palette_42",
+      "language": "sql",
+      "mode": "row",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "palette_43",
+      "language": "sql",
+      "mode": "row",
+      "reason": "unsupported",
+      "status": "passed"
+    },
+    {
+      "group": "protection",
+      "id": "palette_44",
+      "language": "sql",
+      "mode": "row",
+      "reason": "unsupported",
+      "status": "passed"
+    }
+  ],
+  "scalar": {
+    "changes": [
+      {
+        "id": "paint-go-value-00",
+        "new": 12,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 12
+      },
+      {
+        "id": "paint-go-value-01",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-go-value-02",
+        "new": 3,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 3
+      },
+      {
+        "id": "paint-go-value-03",
+        "new": 7,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 7
+      },
+      {
+        "id": "paint-go-value-04",
+        "new": 5,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 5
+      },
+      {
+        "id": "paint-go-value-05",
+        "new": 11,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 11
+      },
+      {
+        "id": "paint-go-value-06",
+        "new": 7,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 7
+      },
+      {
+        "id": "paint-go-value-07",
+        "new": 9,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 9
+      },
+      {
+        "id": "paint-go-value-08",
+        "new": 2,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 2
+      },
+      {
+        "id": "paint-go-value-09",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-go-value-10",
+        "new": 10,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 10
+      },
+      {
+        "id": "paint-go-value-11",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-go-value-12",
+        "new": 12,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 12
+      },
+      {
+        "id": "paint-go-value-13",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-go-value-14",
+        "new": 10,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 10
+      },
+      {
+        "id": "paint-go-value-15",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-go-value-16",
+        "new": 4,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 4
+      },
+      {
+        "id": "paint-go-value-17",
+        "new": 11,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 11
+      },
+      {
+        "id": "paint-go-value-18",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-go-value-19",
+        "new": 9,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 9
+      },
+      {
+        "id": "paint-go-value-20",
+        "new": 7,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 7
+      },
+      {
+        "id": "paint-go-value-21",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-go-value-22",
+        "new": 10,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 10
+      },
+      {
+        "id": "paint-go-value-23",
+        "new": 3,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 3
+      },
+      {
+        "id": "paint-go-value-24",
+        "new": 4,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 4
+      },
+      {
+        "id": "paint-go-value-25",
+        "new": 11,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 11
+      },
+      {
+        "id": "paint-go-value-26",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-go-value-27",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-go-value-28",
+        "new": 12,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 12
+      },
+      {
+        "id": "paint-go-value-29",
+        "new": 11,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 11
+      },
+      {
+        "id": "paint-c-shared-00",
+        "new": 12,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 12
+      },
+      {
+        "id": "paint-c-shared-01",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-c-shared-02",
+        "new": 3,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 3
+      },
+      {
+        "id": "paint-c-shared-03",
+        "new": 9,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 9
+      },
+      {
+        "id": "paint-c-shared-04",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-c-shared-05",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-c-shared-06",
+        "new": 10,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 10
+      },
+      {
+        "id": "paint-c-shared-07",
+        "new": 9,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 9
+      },
+      {
+        "id": "paint-c-shared-08",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-c-shared-09",
+        "new": 11,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 11
+      },
+      {
+        "id": "paint-c-shared-10",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-c-shared-11",
+        "new": 9,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 9
+      },
+      {
+        "id": "paint-c-shared-12",
+        "new": 12,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 12
+      },
+      {
+        "id": "paint-c-shared-13",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-c-shared-14",
+        "new": 10,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 10
+      },
+      {
+        "id": "paint-c-shared-15",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-c-shared-16",
+        "new": 4,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 4
+      },
+      {
+        "id": "paint-c-shared-17",
+        "new": 11,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 11
+      },
+      {
+        "id": "paint-c-shared-18",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-c-shared-19",
+        "new": 9,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 9
+      },
+      {
+        "id": "paint-c-shared-20",
+        "new": 7,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 7
+      },
+      {
+        "id": "paint-c-shared-21",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-c-shared-22",
+        "new": 10,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 10
+      },
+      {
+        "id": "paint-c-shared-23",
+        "new": 3,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 3
+      },
+      {
+        "id": "paint-c-shared-24",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-c-shared-25",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-c-shared-26",
+        "new": 10,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 10
+      },
+      {
+        "id": "paint-c-shared-27",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-c-shared-28",
+        "new": 12,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 12
+      },
+      {
+        "id": "paint-c-shared-29",
+        "new": 11,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 11
+      },
+      {
+        "id": "paint-cpp-shared-00",
+        "new": 12,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 12
+      },
+      {
+        "id": "paint-cpp-shared-01",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-cpp-shared-02",
+        "new": 3,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 3
+      },
+      {
+        "id": "paint-cpp-shared-03",
+        "new": 9,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 9
+      },
+      {
+        "id": "paint-cpp-shared-04",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-cpp-shared-05",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-cpp-shared-06",
+        "new": 10,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 10
+      },
+      {
+        "id": "paint-cpp-shared-07",
+        "new": 9,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 9
+      },
+      {
+        "id": "paint-cpp-shared-08",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-cpp-shared-09",
+        "new": 11,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 11
+      },
+      {
+        "id": "paint-cpp-shared-10",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-cpp-shared-11",
+        "new": 9,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 9
+      },
+      {
+        "id": "paint-cpp-shared-12",
+        "new": 12,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 12
+      },
+      {
+        "id": "paint-cpp-shared-13",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-cpp-shared-14",
+        "new": 10,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 10
+      },
+      {
+        "id": "paint-cpp-shared-15",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-cpp-shared-16",
+        "new": 4,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 4
+      },
+      {
+        "id": "paint-cpp-shared-17",
+        "new": 11,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 11
+      },
+      {
+        "id": "paint-cpp-shared-18",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-cpp-shared-19",
+        "new": 9,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 9
+      },
+      {
+        "id": "paint-cpp-shared-20",
+        "new": 7,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 7
+      },
+      {
+        "id": "paint-cpp-shared-21",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-cpp-shared-22",
+        "new": 10,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 10
+      },
+      {
+        "id": "paint-cpp-shared-23",
+        "new": 3,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 3
+      },
+      {
+        "id": "paint-cpp-shared-24",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-cpp-shared-25",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-cpp-shared-26",
+        "new": 10,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 10
+      },
+      {
+        "id": "paint-cpp-shared-27",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-cpp-shared-28",
+        "new": 12,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 12
+      },
+      {
+        "id": "paint-cpp-shared-29",
+        "new": 11,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 11
+      },
+      {
+        "id": "paint-rust-value-00",
+        "new": 12,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 12
+      },
+      {
+        "id": "paint-rust-value-01",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-rust-value-02",
+        "new": 3,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 3
+      },
+      {
+        "id": "paint-rust-value-03",
+        "new": 7,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 7
+      },
+      {
+        "id": "paint-rust-value-04",
+        "new": 5,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 5
+      },
+      {
+        "id": "paint-rust-value-05",
+        "new": 11,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 11
+      },
+      {
+        "id": "paint-rust-value-06",
+        "new": 7,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 7
+      },
+      {
+        "id": "paint-rust-value-07",
+        "new": 9,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 9
+      },
+      {
+        "id": "paint-rust-value-08",
+        "new": 2,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 2
+      },
+      {
+        "id": "paint-rust-value-09",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-rust-value-10",
+        "new": 10,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 10
+      },
+      {
+        "id": "paint-rust-value-11",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-rust-value-12",
+        "new": 12,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 12
+      },
+      {
+        "id": "paint-rust-value-13",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-rust-value-14",
+        "new": 10,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 10
+      },
+      {
+        "id": "paint-rust-value-15",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-rust-value-16",
+        "new": 4,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 4
+      },
+      {
+        "id": "paint-rust-value-17",
+        "new": 11,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 11
+      },
+      {
+        "id": "paint-rust-value-18",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-rust-value-19",
+        "new": 9,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 9
+      },
+      {
+        "id": "paint-rust-value-20",
+        "new": 7,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 7
+      },
+      {
+        "id": "paint-rust-value-21",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-rust-value-22",
+        "new": 10,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 10
+      },
+      {
+        "id": "paint-rust-value-23",
+        "new": 3,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 3
+      },
+      {
+        "id": "paint-rust-value-24",
+        "new": 4,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 4
+      },
+      {
+        "id": "paint-rust-value-25",
+        "new": 11,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 11
+      },
+      {
+        "id": "paint-rust-value-26",
+        "new": 0,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 0
+      },
+      {
+        "id": "paint-rust-value-27",
+        "new": 1,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 1
+      },
+      {
+        "id": "paint-rust-value-28",
+        "new": 12,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 12
+      },
+      {
+        "id": "paint-rust-value-29",
+        "new": 11,
+        "old": null,
+        "sequence_state": "exact",
+        "state": "unknown",
+        "truth": 11
+      }
+    ],
+    "controls": [
+      {
+        "id": "paint-java-shared-30",
+        "legacyInteger": 12,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-java-shared-31",
+        "legacyInteger": 0,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-java-shared-32",
+        "legacyInteger": 3,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-javascript-shared-30",
+        "legacyInteger": 12,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-javascript-shared-31",
+        "legacyInteger": 0,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-javascript-shared-32",
+        "legacyInteger": 3,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-typescript-shared-30",
+        "legacyInteger": 12,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-typescript-shared-31",
+        "legacyInteger": 0,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-typescript-shared-32",
+        "legacyInteger": 3,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-tsx-shared-30",
+        "legacyInteger": 12,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-tsx-shared-31",
+        "legacyInteger": 0,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-tsx-shared-32",
+        "legacyInteger": 3,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-arkts-shared-30",
+        "legacyInteger": 12,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-arkts-shared-31",
+        "legacyInteger": 0,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-arkts-shared-32",
+        "legacyInteger": 3,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-python-shared-30",
+        "legacyInteger": 12,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-python-shared-31",
+        "legacyInteger": 0,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-python-shared-32",
+        "legacyInteger": 3,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-go-shared-30",
+        "legacyInteger": 12,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-go-shared-31",
+        "legacyInteger": 0,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-go-shared-32",
+        "legacyInteger": 3,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-go-value-30",
+        "legacyInteger": null,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-go-value-31",
+        "legacyInteger": null,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-go-value-32",
+        "legacyInteger": null,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-c-shared-30",
+        "legacyInteger": null,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-c-shared-31",
+        "legacyInteger": null,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-c-shared-32",
+        "legacyInteger": null,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-cpp-shared-30",
+        "legacyInteger": null,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-cpp-shared-31",
+        "legacyInteger": null,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-cpp-shared-32",
+        "legacyInteger": null,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-rust-value-30",
+        "legacyInteger": null,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-rust-value-31",
+        "legacyInteger": null,
+        "sequenceInteger": null
+      },
+      {
+        "id": "paint-rust-value-32",
+        "legacyInteger": null,
+        "sequenceInteger": null
+      }
+    ],
+    "storageErrors": [],
+    "summary": {
+      "all": {
+        "sequence_state": {
+          "exact": 330
+        },
+        "state": {
+          "exact": 210,
+          "unknown": 120
+        },
+        "transitions": {
+          "exact-exact": 210,
+          "unknown-exact": 120
+        }
+      },
+      "arkts": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "c": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "unknown": 30
+        },
+        "transitions": {
+          "unknown-exact": 30
+        }
+      },
+      "cpp": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "unknown": 30
+        },
+        "transitions": {
+          "unknown-exact": 30
+        }
+      },
+      "go": {
+        "sequence_state": {
+          "exact": 60
+        },
+        "state": {
+          "exact": 30,
+          "unknown": 30
+        },
+        "transitions": {
+          "exact-exact": 30,
+          "unknown-exact": 30
+        }
+      },
+      "java": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "javascript": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "python": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "rust": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "unknown": 30
+        },
+        "transitions": {
+          "unknown-exact": 30
+        }
+      },
+      "shared": {
+        "sequence_state": {
+          "exact": 270
+        },
+        "state": {
+          "exact": 210,
+          "unknown": 60
+        },
+        "transitions": {
+          "exact-exact": 210,
+          "unknown-exact": 60
+        }
+      },
+      "tsx": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "typescript": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "value": {
+        "sequence_state": {
+          "exact": 60
+        },
+        "state": {
+          "unknown": 60
+        },
+        "transitions": {
+          "unknown-exact": 60
+        }
+      }
+    }
+  },
+  "sites": 1551,
+  "targets": 407,
+  "total": {
+    "cases": 366,
+    "exact": 366,
+    "guards": 41,
+    "metrics": {
+      "length-prefix": {
+        "baseline": {
+          "FN": 0,
+          "FP": 130,
+          "TN": 0,
+          "TP": 236,
+          "queued": 366
+        },
+        "misses": 0,
+        "negatives": 130,
+        "positives": 236,
+        "refined": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 130,
+          "TP": 236,
+          "queued": 236
+        },
+        "unknown": 0,
+        "wrong": 0
+      },
+      "no-gain": {
+        "baseline": {
+          "FN": 0,
+          "FP": 230,
+          "TN": 0,
+          "TP": 100,
+          "queued": 330
+        },
+        "misses": 0,
+        "negatives": 230,
+        "positives": 100,
+        "refined": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 230,
+          "TP": 100,
+          "queued": 100
+        },
+        "unknown": 0,
+        "wrong": 0
+      },
+      "no-loss": {
+        "baseline": {
+          "FN": 0,
+          "FP": 288,
+          "TN": 0,
+          "TP": 42,
+          "queued": 330
+        },
+        "misses": 0,
+        "negatives": 288,
+        "positives": 42,
+        "refined": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 288,
+          "TP": 42,
+          "queued": 42
+        },
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "misses": 0,
+    "passed": 41,
+    "unknown": 0,
+    "wrong": 0
+  }
+}

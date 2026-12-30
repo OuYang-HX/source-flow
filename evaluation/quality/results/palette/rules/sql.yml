@@ -1,0 +1,6 @@
+id: palette-sql
+language: sql
+severity: info
+message: Palette element or literal projection
+rule:
+  kind: select

@@ -1,0 +1,274 @@
+{
+  "engineSha256": "f3d74c5a07103fbd5a60dd32b0bb96b444bfc8903cbe5a35707f22a8d5596809",
+  "evidence": {
+    "observations.json": "7b5a892114c9275d137d1770e0f1af760849ac266558339618ee641ffdf2d3bb",
+    "rules/arkts.yml": "751f8bb42e54640ba299bc585831b5715850ee8c25b4f7f110933588809735bd",
+    "rules/c.yml": "6ee7c5ab15f6a008ad63fca8e55a3b0aa7923d96a1fd537a27d3ce9ea5176303",
+    "rules/cpp.yml": "252d76bb762233c2422833b42fd9fa6536080ee75a00429c05c3619378a4e899",
+    "rules/go.yml": "e569e96dcf1d1200bce848c7992a80a7775528886eefc74d072a2df7f9727809",
+    "rules/java.yml": "b7e3a561e75418896784ed3f4edefa13ce5aed52038613e94db4d635deee649e",
+    "rules/javascript.yml": "dfb29ba120f195ac83cb1caf5bcb724ea5a45fa039a2f1cd3041f17f38aff0a7",
+    "rules/python.yml": "6093e1c4d2c0ba014e25a99eb31acceb112f62f581dfdb3629b94fb541ca1760",
+    "rules/rust.yml": "8a4f020162c216d9923e86300d38dce8f6201f6cd2bbb5a5b012fe5411d770e9",
+    "rules/sql.yml": "3d0c777345d72debc5ad4f7cfa4d1177f451e9017acf591f70d1b073bc95e90a",
+    "rules/tsx.yml": "067fb898b07ae54a90b17a0e0c5b7469b41f17d29dbcf71e11a07be874e449de",
+    "rules/typescript.yml": "8795e750101bd1be6510319aba7b819bd8fcaf91c7600fd4ff95a650f42472f5"
+  },
+  "panels": {
+    "answers": "b48d236cd9a29541bee602a78e33804b08b04c7c0b6f212e76e0aca5f68b3ebe",
+    "legacy": "f91ce17d786380adc897b2329aa6a35897f2ae1406daad0b1a614acd9770a2d6",
+    "observations": "7b5a892114c9275d137d1770e0f1af760849ac266558339618ee641ffdf2d3bb",
+    "registrations": {
+      "palette_cases": "51f5ad65501aa5bcc49178609732f02ae69cf192579ee1543da2e9033ab3decd",
+      "palette_rows": "7be1b31f9aa80e8f3d4a7e465f7851b8fe1e3e1956c944aa42147ec7f5eb3e06"
+    },
+    "scalar": {
+      "all": {
+        "sequence_state": {
+          "exact": 330
+        },
+        "state": {
+          "exact": 210,
+          "unknown": 120
+        },
+        "transitions": {
+          "exact-exact": 210,
+          "unknown-exact": 120
+        }
+      },
+      "arkts": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "c": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "unknown": 30
+        },
+        "transitions": {
+          "unknown-exact": 30
+        }
+      },
+      "cpp": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "unknown": 30
+        },
+        "transitions": {
+          "unknown-exact": 30
+        }
+      },
+      "go": {
+        "sequence_state": {
+          "exact": 60
+        },
+        "state": {
+          "exact": 30,
+          "unknown": 30
+        },
+        "transitions": {
+          "exact-exact": 30,
+          "unknown-exact": 30
+        }
+      },
+      "java": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "javascript": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "python": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "rust": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "unknown": 30
+        },
+        "transitions": {
+          "unknown-exact": 30
+        }
+      },
+      "shared": {
+        "sequence_state": {
+          "exact": 270
+        },
+        "state": {
+          "exact": 210,
+          "unknown": 60
+        },
+        "transitions": {
+          "exact-exact": 210,
+          "unknown-exact": 60
+        }
+      },
+      "tsx": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "typescript": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "value": {
+        "sequence_state": {
+          "exact": 60
+        },
+        "state": {
+          "unknown": 60
+        },
+        "transitions": {
+          "unknown-exact": 60
+        }
+      }
+    },
+    "summary": {
+      "cases": 366,
+      "exact": 366,
+      "guards": 41,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 130,
+            "TN": 0,
+            "TP": 236,
+            "queued": 366
+          },
+          "misses": 0,
+          "negatives": 130,
+          "positives": 236,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 130,
+            "TP": 236,
+            "queued": 236
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-gain": {
+          "baseline": {
+            "FN": 0,
+            "FP": 230,
+            "TN": 0,
+            "TP": 100,
+            "queued": 330
+          },
+          "misses": 0,
+          "negatives": 230,
+          "positives": 100,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 230,
+            "TP": 100,
+            "queued": 100
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-loss": {
+          "baseline": {
+            "FN": 0,
+            "FP": 288,
+            "TN": 0,
+            "TP": 42,
+            "queued": 330
+          },
+          "misses": 0,
+          "negatives": 288,
+          "positives": 42,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 288,
+            "TP": 42,
+            "queued": 42
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 41,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "supplemental": [
+      {
+        "contract": "nested-innermost-entry-budget",
+        "cwe": 834,
+        "language": "java",
+        "negative": 96,
+        "negativeRetained": 0,
+        "positive": 18,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "nested-innermost-entry-budget",
+        "cwe": 834,
+        "language": "python",
+        "negative": 96,
+        "negativeRetained": 0,
+        "positive": 18,
+        "positiveMissed": 0,
+        "unknown": 0
+      }
+    ]
+  },
+  "schema": 1
+}

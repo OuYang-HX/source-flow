@@ -1,0 +1,6 @@
+id: palette-python
+language: Python
+severity: info
+message: Palette element or literal projection
+rule:
+  kind: subscript

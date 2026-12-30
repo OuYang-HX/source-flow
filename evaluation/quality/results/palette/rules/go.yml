@@ -1,0 +1,6 @@
+id: palette-go
+language: Go
+severity: info
+message: Palette element or literal projection
+rule:
+  kind: index_expression

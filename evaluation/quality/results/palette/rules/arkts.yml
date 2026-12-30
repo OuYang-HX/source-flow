@@ -1,0 +1,6 @@
+id: palette-arkts
+language: arkts
+severity: info
+message: Palette element or literal projection
+rule:
+  kind: subscript_expression

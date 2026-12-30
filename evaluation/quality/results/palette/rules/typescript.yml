@@ -1,0 +1,6 @@
+id: palette-typescript
+language: TypeScript
+severity: info
+message: Palette element or literal projection
+rule:
+  kind: subscript_expression

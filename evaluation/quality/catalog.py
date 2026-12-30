@@ -15,7 +15,7 @@ from jstring.languages import canonical
 from . import evidence
 from .replay import _check, _json
 
-ROOT = evidence.ROOT / "results" / "nest"
+ROOT = evidence.ROOT / "results" / "palette"
 GRAMMARS = tuple(matrix.GRAMMARS)
 OBSERVED = frozenset({"pair", "juliet", "fact"})
 
@@ -144,6 +144,13 @@ def lookup(number, language, folder=ROOT):
     if score or (result["sourceFacts"] or {}).get("contract") == "assertion-enabled-boolean-domain":
         from .assertion_study import rule_docs
         result["pack"], result["rules"] = rule_docs(lang)
+    if number in {130, 463, 464} and result["sourceFacts"]:
+        from . import palette_study
+        _, contract, languages = palette_study.BOARDS[number]
+        if lang in languages and result["sourceFacts"]["contract"] == contract:
+            path, rules = palette_study.rules(palette_study.ROOT, lang)
+            pack = palette_study.ROOT.relative_to(evidence.ROOT.parents[1]).as_posix() + "/" + path
+            result.update(pack=pack, rules=rules)
     if number in {407, 834} and result["sourceFacts"]:
         from . import nest_study
         contract = nest_study.BOARDS[number][1]

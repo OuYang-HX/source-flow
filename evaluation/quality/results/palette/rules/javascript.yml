@@ -1,0 +1,6 @@
+id: palette-javascript
+language: JavaScript
+severity: info
+message: Palette element or literal projection
+rule:
+  kind: subscript_expression

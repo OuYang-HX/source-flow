@@ -1,0 +1,6 @@
+id: palette-c
+language: C
+severity: info
+message: Palette element or literal projection
+rule:
+  kind: subscript_expression

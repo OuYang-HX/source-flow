@@ -1,0 +1,6 @@
+id: palette-java
+language: Java
+severity: info
+message: Palette element or literal projection
+rule:
+  kind: array_access

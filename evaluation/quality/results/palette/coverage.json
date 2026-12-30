@@ -1,0 +1,551 @@
+{
+  "additionalCells": 15,
+  "classroom": {
+    "answers": "b48d236cd9a29541bee602a78e33804b08b04c7c0b6f212e76e0aca5f68b3ebe",
+    "legacy": "f91ce17d786380adc897b2329aa6a35897f2ae1406daad0b1a614acd9770a2d6",
+    "observations": "7b5a892114c9275d137d1770e0f1af760849ac266558339618ee641ffdf2d3bb",
+    "registrations": {
+      "palette_cases": "51f5ad65501aa5bcc49178609732f02ae69cf192579ee1543da2e9033ab3decd",
+      "palette_rows": "7be1b31f9aa80e8f3d4a7e465f7851b8fe1e3e1956c944aa42147ec7f5eb3e06"
+    },
+    "scalar": {
+      "all": {
+        "sequence_state": {
+          "exact": 330
+        },
+        "state": {
+          "exact": 210,
+          "unknown": 120
+        },
+        "transitions": {
+          "exact-exact": 210,
+          "unknown-exact": 120
+        }
+      },
+      "arkts": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "c": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "unknown": 30
+        },
+        "transitions": {
+          "unknown-exact": 30
+        }
+      },
+      "cpp": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "unknown": 30
+        },
+        "transitions": {
+          "unknown-exact": 30
+        }
+      },
+      "go": {
+        "sequence_state": {
+          "exact": 60
+        },
+        "state": {
+          "exact": 30,
+          "unknown": 30
+        },
+        "transitions": {
+          "exact-exact": 30,
+          "unknown-exact": 30
+        }
+      },
+      "java": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "javascript": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "python": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "rust": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "unknown": 30
+        },
+        "transitions": {
+          "unknown-exact": 30
+        }
+      },
+      "shared": {
+        "sequence_state": {
+          "exact": 270
+        },
+        "state": {
+          "exact": 210,
+          "unknown": 60
+        },
+        "transitions": {
+          "exact-exact": 210,
+          "unknown-exact": 60
+        }
+      },
+      "tsx": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "typescript": {
+        "sequence_state": {
+          "exact": 30
+        },
+        "state": {
+          "exact": 30
+        },
+        "transitions": {
+          "exact-exact": 30
+        }
+      },
+      "value": {
+        "sequence_state": {
+          "exact": 60
+        },
+        "state": {
+          "unknown": 60
+        },
+        "transitions": {
+          "unknown-exact": 60
+        }
+      }
+    },
+    "summary": {
+      "cases": 366,
+      "exact": 366,
+      "guards": 41,
+      "metrics": {
+        "length-prefix": {
+          "baseline": {
+            "FN": 0,
+            "FP": 130,
+            "TN": 0,
+            "TP": 236,
+            "queued": 366
+          },
+          "misses": 0,
+          "negatives": 130,
+          "positives": 236,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 130,
+            "TP": 236,
+            "queued": 236
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-gain": {
+          "baseline": {
+            "FN": 0,
+            "FP": 230,
+            "TN": 0,
+            "TP": 100,
+            "queued": 330
+          },
+          "misses": 0,
+          "negatives": 230,
+          "positives": 100,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 230,
+            "TP": 100,
+            "queued": 100
+          },
+          "unknown": 0,
+          "wrong": 0
+        },
+        "no-loss": {
+          "baseline": {
+            "FN": 0,
+            "FP": 288,
+            "TN": 0,
+            "TP": 42,
+            "queued": 330
+          },
+          "misses": 0,
+          "negatives": 288,
+          "positives": 42,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 288,
+            "TP": 42,
+            "queued": 42
+          },
+          "unknown": 0,
+          "wrong": 0
+        }
+      },
+      "misses": 0,
+      "passed": 41,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "supplemental": [
+      {
+        "contract": "nested-innermost-entry-budget",
+        "cwe": 834,
+        "language": "java",
+        "negative": 96,
+        "negativeRetained": 0,
+        "positive": 18,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "nested-innermost-entry-budget",
+        "cwe": 834,
+        "language": "python",
+        "negative": 96,
+        "negativeRetained": 0,
+        "positive": 18,
+        "positiveMissed": 0,
+        "unknown": 0
+      }
+    ]
+  },
+  "coverage": {
+    "additionalScoredCells": 1,
+    "anyExercise": 196,
+    "current": 957,
+    "factCells": 665,
+    "factOnly": [
+      128,
+      130,
+      135,
+      179,
+      180,
+      181,
+      187,
+      192,
+      194,
+      195,
+      196,
+      198,
+      232,
+      235,
+      236,
+      248,
+      253,
+      362,
+      392,
+      393,
+      394,
+      404,
+      407,
+      413,
+      455,
+      456,
+      457,
+      459,
+      460,
+      463,
+      464,
+      467,
+      474,
+      477,
+      495,
+      496,
+      589,
+      666,
+      667,
+      670,
+      672,
+      675,
+      681,
+      683,
+      685,
+      686,
+      687,
+      688,
+      694,
+      696,
+      705,
+      754,
+      755,
+      764,
+      765,
+      771,
+      772,
+      775,
+      820,
+      821,
+      826,
+      832,
+      833,
+      834,
+      835,
+      839,
+      909,
+      911,
+      1023,
+      1025,
+      1044,
+      1047,
+      1049,
+      1050,
+      1054,
+      1057,
+      1058,
+      1059,
+      1060,
+      1066,
+      1068,
+      1070,
+      1073,
+      1083,
+      1084,
+      1089,
+      1092,
+      1097,
+      1098,
+      1100,
+      1102,
+      1105,
+      1112,
+      1120,
+      1164,
+      1177,
+      1235,
+      1250,
+      1284,
+      1285,
+      1287,
+      1288,
+      1335,
+      1339,
+      1341,
+      1389,
+      1419,
+      1474,
+      1475,
+      1478
+    ],
+    "open": 761,
+    "originalExercises": 85
+  },
+  "previous": {
+    "additionalScoredCells": 1,
+    "anyExercise": 193,
+    "current": 957,
+    "factCells": 650,
+    "factOnly": [
+      128,
+      135,
+      179,
+      180,
+      181,
+      187,
+      192,
+      194,
+      195,
+      196,
+      198,
+      232,
+      235,
+      236,
+      248,
+      253,
+      362,
+      392,
+      393,
+      394,
+      404,
+      407,
+      413,
+      455,
+      456,
+      457,
+      459,
+      460,
+      467,
+      474,
+      477,
+      495,
+      496,
+      589,
+      666,
+      667,
+      670,
+      672,
+      675,
+      681,
+      683,
+      685,
+      686,
+      687,
+      688,
+      694,
+      696,
+      705,
+      754,
+      755,
+      764,
+      765,
+      771,
+      772,
+      775,
+      820,
+      821,
+      826,
+      832,
+      833,
+      834,
+      835,
+      839,
+      909,
+      911,
+      1023,
+      1025,
+      1044,
+      1047,
+      1049,
+      1050,
+      1054,
+      1057,
+      1058,
+      1059,
+      1060,
+      1066,
+      1068,
+      1070,
+      1073,
+      1083,
+      1084,
+      1089,
+      1092,
+      1097,
+      1098,
+      1100,
+      1102,
+      1105,
+      1112,
+      1120,
+      1164,
+      1177,
+      1235,
+      1250,
+      1284,
+      1285,
+      1287,
+      1288,
+      1335,
+      1339,
+      1341,
+      1389,
+      1419,
+      1474,
+      1475,
+      1478
+    ],
+    "open": 764,
+    "originalExercises": 85
+  },
+  "publicScores": [
+    {
+      "cwe": 617,
+      "fact": "local_assertions",
+      "language": "java",
+      "methodsWithUnknown": 82,
+      "model": "assertions enabled",
+      "registrationSha256": "856a71ddb1aceb4519197d2ba8bede616306376237f16f935c03759b1f019d00",
+      "report": "evaluation/quality/results/assertions/public-local_assertions.json",
+      "reportSha256": "ba6d6c35669ec32978a239b052ebc0c072852da41e06f150ad3f7fa7362ba918",
+      "results": {
+        "baseline": {
+          "f1": 0.53125,
+          "fn": 0,
+          "fp": 60,
+          "fpr": 1.0,
+          "precision": 0.3617021276595745,
+          "recall": 1.0,
+          "reviews": 94,
+          "sites": 98,
+          "tn": 0,
+          "tp": 34
+        },
+        "combined": {
+          "f1": 0.5573770491803278,
+          "fn": 0,
+          "fp": 54,
+          "fpr": 0.9,
+          "precision": 0.38636363636363635,
+          "recall": 1.0,
+          "reviews": 88,
+          "sites": 92,
+          "tn": 6,
+          "tp": 34
+        },
+        "delta": {
+          "falsePositiveReduction": 0.1,
+          "falsePositivesRemoved": 6,
+          "lostPositives": 0,
+          "precisionGain": 0.024661508704061863,
+          "recallGain": 0.0,
+          "reviewReduction": 0.06382978723404255,
+          "reviewsRemoved": 6,
+          "siteReduction": 0.061224489795918366,
+          "sitesRemoved": 6
+        },
+        "methods": 94,
+        "negatives": 60,
+        "positives": 34
+      },
+      "ruleSha256": "bba687979e92638ac52d9a76cd49c5e276761684900d5884a7c428de977a35ba",
+      "suite": "SARD 111",
+      "unknownSites": 86
+    }
+  ]
+}
