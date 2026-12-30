@@ -1,4 +1,4 @@
-# source-flow 0.35.0
+# source-flow 0.36.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -86,6 +86,7 @@
 | [`storage_values`](evaluation/quality/joins.md) | 给定 SQLite 列亲和性，写入的字面量会以什么类型保存？ | 普通表单行显式 INSERT，可选给出每列允许的存储类，需提供契约 |
 | [`boolean_outcomes`](evaluation/quality/logic.md) | 表达式在给定输入域上会得出几种结果，哪些输入能改变结果？ | 11 种语法，独立布尔输入，最多 65,536 种组合，PostgreSQL 可含 NULL |
 | [`correlated_constraints`](evaluation/quality/updates.md) | 不同分支同时修改接收对象和整数参数时，实际会返回哪些值？ | Java 在有界布尔分区内解释纯整数方法体，附实现和返回点，遇到开放参数可保留未知 |
+| [`call_totals`](evaluation/quality/totals.md) | 一次进入函数后，多个指定调用总共执行几次？ | 同一入口条件下给出上下界和阈值关系。Java、Python 的结构化循环与八种语法的简单分支，须传入精确的 `sites` 和 `maximum` |
 | [`scoped_symbols`、`allocation_contexts`](evaluation/quality/numeric.md) | 标识符属于哪次声明？新建的具体对象能否确定调用目标？ | Java 传统 switch、异常参数与普通对象分配，区分完整、部分和未决的调用链 |
 | [`inferred_constraints`、`finite_influence`](evaluation/quality/numeric.md) | 结果比静态类型的范围更小吗？只改变一个形参会改变结果吗？ | Java 整数表达式的额外限制，含[调用适用性和返回位置](evaluation/quality/calls.md)、[接收者与实现定位](evaluation/quality/projections.md)。形参影响需要明确给出有限输入区间 |
 | [`native_updates`、`go_updates`、`number_bits`](evaluation/quality/numeric.md) | 一次赋值或位操作保留了数学整数结果吗？ | C、C++ 的数据模型和输入区间，Go 的计数器更新，JavaScript、TypeScript、TSX 的 Number 位操作 |
@@ -477,6 +478,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.34 布尔结果和增量解析实验](evaluation/quality/logic.md)按显式输入域计算恒定性、首个见证和真正影响结果的输入。11 种语法的独立组首次通过 423/453。指定教学目标下，741 个来自 ast-grep 的候选保留 499 个，含 306 个无标签位置。定位漏选 6 个恒定表达式，另有 11 个超出契约上限的异常。
 
 [0.35 局部修改与分派](evaluation/quality/updates.md)提供 `review --incremental-syntax` 和 `Inspector(..., incremental_syntax=True)`。11 种语法、三台机器每台完成 286 项等价性检查。宽改和小文件常有额外成本。Java 关联分派在独立组同时给准值和位置 72/76，4 项未决。Go 形参分组修正后，已见变体 118/130 → 130/130，保留首次记录。
+
+[0.36 单次进入函数的联合调用次数](evaluation/quality/totals.md)按同一入口条件合并指定位置，支持十种过程语法的不同子集。首次盲测 148/188 个有界问题给出精确范围，40 个未决，另有 20 个保护用例全部拒绝。更新后[逐项矩阵](evaluation/quality/results/totals/overview.csv)含 190/957 个有练习的编号，公开场景评分仍为 6 个。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

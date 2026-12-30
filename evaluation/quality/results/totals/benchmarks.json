@@ -1,0 +1,96 @@
+{
+  "locators": {
+    "faster": 16,
+    "medianMs": {
+      "batched": 130.0560325,
+      "single": 1432.287986
+    },
+    "medianRatio": 11.156956393948933,
+    "pairs": 16
+  },
+  "queries": {
+    "environment": {
+      "python": "3.13.18",
+      "system": "Linux",
+      "version": "0.36.0"
+    },
+    "groups": {
+      "all": {
+        "bounded": 188,
+        "call_totals": {
+          "complete": 148,
+          "correctComparison": 148,
+          "digest": "a9bdb2b8474867fc3af27f1d37e5cc775603d586431f79ff95072ae7cf4c65e5",
+          "exact": 148,
+          "medianCombinedNs": 46688012.5,
+          "medianQueryNs": 37822844.5,
+          "medianSetupNs": 8865168.0,
+          "unanswered": 60
+        },
+        "functions": 208,
+        "invocations": {
+          "complete": 22,
+          "correctComparison": 16,
+          "digest": "7ff3d4dbde15836c0b4c00848579ddb9a546e4df61cc64ab989fc299ed5e1c4f",
+          "exact": 10,
+          "medianCombinedNs": 50576662.0,
+          "medianQueryNs": 42904690.5,
+          "medianSetupNs": 7788745.0,
+          "unanswered": 186
+        }
+      },
+      "java": {
+        "bounded": 22,
+        "call_totals": {
+          "complete": 22,
+          "correctComparison": 22,
+          "digest": "1d9866b76e9e2032a565c4f3dc5fc4878a4669fadaeac16332740a9b73afdc4d",
+          "exact": 22,
+          "medianCombinedNs": 4390906.5,
+          "medianQueryNs": 3545620.0,
+          "medianSetupNs": 851311.0,
+          "unanswered": 2
+        },
+        "functions": 24,
+        "invocations": {
+          "complete": 22,
+          "correctComparison": 16,
+          "digest": "a0e1bc025c77e1e549469ef301df528169614cd1e540131c4d817ae9bb57ed4a",
+          "exact": 10,
+          "medianCombinedNs": 19643241.5,
+          "medianQueryNs": 18667585.5,
+          "medianSetupNs": 972766.0,
+          "unanswered": 2
+        }
+      },
+      "python": {
+        "bounded": 22,
+        "call_totals": {
+          "complete": 0,
+          "correctComparison": 0,
+          "digest": "dc1d2d19e0858a3cbfd70f4f843d5328e8f7aba427722dda49eba9a698bd7272",
+          "exact": 0,
+          "medianCombinedNs": 2474304.0,
+          "medianQueryNs": 1717255.5,
+          "medianSetupNs": 755879.0,
+          "unanswered": 24
+        },
+        "functions": 24,
+        "invocations": {
+          "complete": 0,
+          "correctComparison": 0,
+          "digest": "1b53a0585084117ddfdb50089f10825512aa132a6f5e46644222372aece03d23",
+          "exact": 0,
+          "medianCombinedNs": 5452282.0,
+          "medianQueryNs": 4665639.5,
+          "medianSetupNs": 798884.0,
+          "unanswered": 24
+        }
+      }
+    },
+    "locatorNs": 1401299647,
+    "locatorProcesses": 208,
+    "pairs": 16,
+    "warmupPairs": 2
+  }
+}

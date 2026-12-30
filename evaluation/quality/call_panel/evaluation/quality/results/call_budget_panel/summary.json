@@ -1,0 +1,30 @@
+{
+  "client": {
+    "cases": 104,
+    "comparison": {
+      "crosses-limit": 42,
+      "over-limit": 20,
+      "unknown": 10,
+      "within-limit": 32
+    },
+    "entries": 104,
+    "exact": 104,
+    "extra": 0,
+    "missing": 0,
+    "sites": 418
+  },
+  "server": {
+    "cases": 104,
+    "comparison": {
+      "crosses-limit": 42,
+      "over-limit": 22,
+      "unknown": 10,
+      "within-limit": 30
+    },
+    "entries": 104,
+    "exact": 104,
+    "extra": 0,
+    "missing": 0,
+    "sites": 1152
+  }
+}
