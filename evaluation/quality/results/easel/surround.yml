@@ -1,0 +1,76 @@
+id: binary-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_operator
+---
+id: binary-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: expression-sql
+language: sql
+severity: info
+message: Observe this syntax node
+rule:
+  kind: term

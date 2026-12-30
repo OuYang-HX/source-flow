@@ -1,0 +1,13 @@
+id: routine-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: method_declaration
+---
+id: routine-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_definition

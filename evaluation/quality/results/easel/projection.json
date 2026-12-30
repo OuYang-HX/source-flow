@@ -1,0 +1,42 @@
+[
+  {
+    "contract": "generated-entry-requires-listed-runtime-on-all-inputs",
+    "cwe": 1101,
+    "language": "java",
+    "negative": 8,
+    "negativeRetained": 0,
+    "positive": 4,
+    "positiveMissed": 0,
+    "unknown": 0
+  },
+  {
+    "contract": "generated-entry-requires-listed-runtime-on-all-inputs",
+    "cwe": 1101,
+    "language": "python",
+    "negative": 8,
+    "negativeRetained": 0,
+    "positive": 4,
+    "positiveMissed": 0,
+    "unknown": 0
+  },
+  {
+    "contract": "listed-platform-differences-on-some-input",
+    "cwe": 1103,
+    "language": "java",
+    "negative": 4,
+    "negativeRetained": 0,
+    "positive": 8,
+    "positiveMissed": 0,
+    "unknown": 0
+  },
+  {
+    "contract": "listed-platform-differences-on-some-input",
+    "cwe": 1103,
+    "language": "python",
+    "negative": 4,
+    "negativeRetained": 0,
+    "positive": 8,
+    "positiveMissed": 0,
+    "unknown": 0
+  }
+]

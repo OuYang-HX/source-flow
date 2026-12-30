@@ -13,6 +13,7 @@ STUDIES = (
     ("ochre", "ochre.md", "syntax-check"),
     ("atlas", "atlas.md", "syntax-check"),
     ("paired", "paired.md", "syntax-check"),
+    ("easel", "easel.md", "syntax-check"),
 )
 
 

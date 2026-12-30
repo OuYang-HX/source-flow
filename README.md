@@ -452,7 +452,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-[当前证据表](evaluation/quality/results/paired/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。206 个编号至少有一项练习，其中 7 个有公开教学组专项评分，120 个有条件事实，79 个仅有语法例对。其余 751 个保留证据缺口。用 `python -m evaluation.quality.catalog` 查看统计，或 `python -m evaluation.quality.catalog 1104 python` 核对一项的前提与规则。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
+[当前证据表](evaluation/quality/results/easel/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。208 个编号至少有一项练习，其中 7 个有公开教学组专项评分，122 个有条件事实，79 个仅有语法例对。其余 749 个保留证据缺口。用 `python -m evaluation.quality.catalog` 查看统计，或 `python -m evaluation.quality.catalog 1104 python` 核对一项的前提与规则。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
 
 [固定 6 类 Java 场景的同口径对照](evaluation/quality/numeric.md)中，ast-grep 初筛后送审 47,669 项，接入默认数据流后送审 42,385 项，可选位宽与作用域分析进一步减到 39,891 项。后一组依靠场景回退保留 13,592 个原正例。取消回退、只看精确命中会漏掉 25 个，仍有 26,299 个反例进入队列。这是教学样例中的实验配置。不同编号的评分分母和单位各自独立。
 
@@ -583,6 +583,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.73 合并测量](evaluation/quality/easel.md)中，明确名称绑定前提后，180 个来源问题的模拟待审从 180 个降到 126 个。18 个 C++ 问题仍未决。上一轮 176 对 PR 的实际待审从 192 条合为 176 条。另一组新题暴露了 SQL 别名下定位范围过宽，初次漏掉 8 个正例，保留原始结果和[单独复查](evaluation/quality/easel_diagnostic.md)。
 
 [0.72 合并测量](evaluation/quality/trellis.md)中，十种过程语言的 420 道普通来源题按“有开放形参或未决就复核”计，待审从 420 降到 240。16 对 SQL 变更未能配对，保留双侧记录。另测单文件 100 个函数改 1 个的 `state` 比较，Linux A 上 192 对中位耗时 19.209 毫秒，不含 Git、扫描器和进程启动。
 

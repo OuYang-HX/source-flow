@@ -1,0 +1,65 @@
+{
+  "engineSha256": "2f47e8dff15563364da8378aa97a1281abd22947031cf6de9bc6f7b92b335fc4",
+  "evidence": {
+    "border-audit.json.gz": "2167db280d38f479280203a8bfba37d3b4015ce3612b90c87afd7c2ffff74bf2",
+    "border.json.gz": "4a250143fa2485b3bf5713b3e3374fb407e05075d9787dccdef583989b30baab",
+    "border.yml": "caec1c0f13f3814cc9e873a1ffe597add2fe981962be189dc0f44c7125914a13",
+    "canvas-audit.json.gz": "74c3a2c5dc953ea83f173019ff3f6cfa5ce40aafa256e37fab90db693446a06d",
+    "canvas.json.gz": "343c950c472294cb531f14c79bcb2debca601e566c5b1b8133a4eaa0a67ecf29",
+    "canvas.yml": "18cc493d0021d14d8b81b9135649a9bd75933c359c252bd52b671ecefb423866",
+    "checks.json": "b37eb3ba4a931625fd59fd300671e6949bb0e3468560c9ac8c5be3ab4181af80",
+    "controls.json": "79f8bbd46fc8d921febb1001524f25539f37a7e7f4f6beb57b54df23029acfc1",
+    "projection.json": "a05b5263be1ee3b862ef637d5bede0090f15475d000996161b99f2a1d281b8af",
+    "revisit.json": "3ef00bfa8b526ef0502cf3446da0bee219ec97e330ac006a7a3351a5b56a5329",
+    "rules/routine-java.yml": "9e400ad6d73341cc92fab19b7f08a1753c7eb31d884e6feb0f451e7cda720001",
+    "rules/routine-py.yml": "5f4f15f1606192ad01c15a07c71872e0f5ee036d452b7d57e6e0c144425d4ec9",
+    "surround.json.gz": "7f20aa92ef8cd70c71f9d42b54d48237a9763c564d76bae6921c4adb91b71df2",
+    "surround.yml": "1d58fa4b93d06f078775158ef1731cd58d64f16f22fb891d8d9ac238735e3a31"
+  },
+  "panels": {
+    "controls": "79f8bbd46fc8d921febb1001524f25539f37a7e7f4f6beb57b54df23029acfc1",
+    "projection": "a05b5263be1ee3b862ef637d5bede0090f15475d000996161b99f2a1d281b8af",
+    "studies": {
+      "border": {
+        "audit": "2be48e61ec9ca84edb592eb0722ecf70d5929916a3af938e671bbcf0dd5df588",
+        "raw": "a31a1d27214f6bd97dfde1e5028c2201efbff0ca15aa1f614f37f843c181a3fa",
+        "rules": "caec1c0f13f3814cc9e873a1ffe597add2fe981962be189dc0f44c7125914a13",
+        "scores": "5d5f53dc2e41ad2f3db37ecb04efe68653700f3f659be184a4ac6f084d655f23"
+      },
+      "canvas": {
+        "audit": "dc52a95e894c35a50b791f8e0de03a575e223af4cae770b33c00615254720bc1",
+        "raw": "5b540b5c4d14fb91a68fe46392f03c877929121a71ac8d69e29d41cb0a2131f7",
+        "rules": "18cc493d0021d14d8b81b9135649a9bd75933c359c252bd52b671ecefb423866",
+        "scores": "365ac34eba548faeb77942f522c199cae7b88738e3bd79520ec0311c520071df"
+      },
+      "surround": {
+        "raw": "bb1594824fc603624604cd3d996a82f1d041415df125ce8a11f72568bfea0719",
+        "rules": "1d58fa4b93d06f078775158ef1731cd58d64f16f22fb891d8d9ac238735e3a31",
+        "scores": "c40e79c1b500f19b75dfa20e625a552d92ce9c2d099f97fef7bd0e25408f2e5d"
+      }
+    },
+    "supplemental": [
+      {
+        "contract": "nested-innermost-entry-budget",
+        "cwe": 834,
+        "language": "java",
+        "negative": 96,
+        "negativeRetained": 0,
+        "positive": 18,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "nested-innermost-entry-budget",
+        "cwe": 834,
+        "language": "python",
+        "negative": 96,
+        "negativeRetained": 0,
+        "positive": 18,
+        "positiveMissed": 0,
+        "unknown": 0
+      }
+    ]
+  },
+  "schema": 1
+}
