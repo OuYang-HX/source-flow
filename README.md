@@ -1,4 +1,4 @@
-# source-flow 0.54.0
+# source-flow 0.55.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -537,6 +537,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.53 直接返回形参](evaluation/quality/picks.md)在六种语法中保留分支里的对象身份。216 个普通题从未决变为精确，按可能共享的条件从 216 个送审点中排除 72 个，24 个保护题仍未决。新选项的首查开销为原查询的 1.35 至 1.39 倍。
 
 [0.54 Java 跨文件常量](evaluation/quality/swatch.md)允许只选择其他类中需要的不可变字段。SARD 111 的 94 个带标签方法里，原规则送审 94 个，上一档送审 80 个，显式提供声明后送审 76 个。34 个正例都保留，仍有 42 个误报。公开组首次查询耗时增加 36% 至 38%，归档读入另计。
+
+[0.55 稀疏修改的作用域配对](evaluation/quality/pair.md)只为未匹配项建立回退索引。512 个表达式改一处，三台设备的 Python 分配峰值各减少约 27 KiB。默认 PR 中位数从 19.212 ms 变为 19.188 ms，尚无普遍加速的证据。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
