@@ -4,6 +4,8 @@ Use after local_assertions._scope. Pass operands(expr) every target expression
 (including skipped branches) during statement validation, then use the normal
 signature and mode traversal. The caller supplies one shared work allowance.
 Assumes java.lang.String and normal completion of class initialization.
+With declared_members enabled, instance reads assume a fully initialized
+receiver. Only the selected instance method may use explicit this.
 """
 from dataclasses import dataclass
 
@@ -16,6 +18,7 @@ from .model import children
 from .predicates import declared, parts
 
 _TYPES = {b"int": int, b"boolean": bool, b"String": str}
+_ACCESS = {"private", "protected", "public"}
 _LOCAL = {"integer": int, "boolean": bool, "string": str}
 _SHAPE = "unsupported Java constant member scope"
 
@@ -42,13 +45,16 @@ class _Member:
     result: type
     expression: object
     parameters: tuple | None  # None for fields, otherwise (slot, type) pairs
+    instance: bool = False
 
 
 class MemberScalars(_Scalars):
-    def __init__(self, file, unit, flow, *, budget=32768, max_depth=24):
+    def __init__(self, file, unit, flow, *, budget=32768, max_depth=24, declared_members=False):
         super().__init__(file, unit, flow)
         _bound(type(budget) is int and budget > 0 and type(max_depth) is int
                and 0 < max_depth <= 32, "invalid member limits")
+        _bound(type(declared_members) is bool, "invalid declared_members flag")
+        self.declared_members = declared_members
         self.remaining = min(self.remaining, budget)
         self.max_depth = max_depth
         fn = unit.node
@@ -76,7 +82,10 @@ class MemberScalars(_Scalars):
         signature = ["void_type", "identifier", "formal_parameters"]
         if any(t.type == "throws" for t in children(fn)):
             signature.append("throws")
-        _ordinary(fn, [*signature, "block"], {"public", "private", "protected", "static", "final"})
+        modifiers = _ordinary(fn, [*signature, "block"], _ACCESS | {"static", "final"})
+        self.instance_method = declared_members and "static" not in modifiers
+        if declared_members:
+            expect(len(_ACCESS.intersection(modifiers)) <= 1, _SHAPE)
         self.members = {}
         self.reads = {}
         self.calls = {}
@@ -114,22 +123,30 @@ class MemberScalars(_Scalars):
             self.members[name] = member
         return self.members[name]
 
-    @staticmethod
-    def _member(item):
+    def _modifiers(self, item, shape, required):
+        if not self.declared_members:
+            expect(set(_ordinary(item, shape, required)) == required, _SHAPE)
+            return required
+        mods = set(_ordinary(item, shape, _ACCESS | {"static", "final"}))
+        expect(len(_ACCESS & mods) <= 1, _SHAPE)
+        return mods
+
+    def _member(self, item):
         kind = item.child_by_field_name("type")
         expect(kind and kind.text in _TYPES, _SHAPE)
         result = _TYPES[kind.text]
         if item.type == "field_declaration":
             required = {"private", "static", "final"}
-            expect(set(_ordinary(item, [kind.type, "variable_declarator"], required)) == required, _SHAPE)
+            mods = self._modifiers(item, [kind.type, "variable_declarator"], required)
+            expect("final" in mods, _SHAPE)
             decl = item.child_by_field_name("declarator")
             value = decl.child_by_field_name("value")
             expect(value and len(children(decl)) == 2, _SHAPE)
-            return _Member(item, result, value, None)
+            return _Member(item, result, value, None, "static" not in mods)
         expect(item.type == "method_declaration" and result in (bool, int), _SHAPE)
         required = {"private", "static"}
-        expect(set(_ordinary(item, [kind.type, "identifier", "formal_parameters", "block"],
-                             required)) == required, _SHAPE)
+        shape = [kind.type, "identifier", "formal_parameters", "block"]
+        expect("static" in self._modifiers(item, shape, required), _SHAPE)
         body = children(item.child_by_field_name("body"))
         expect(len(body) == 1 and body[0].type == "return_statement" and len(children(body[0])) == 1, _SHAPE)
         params = []
@@ -211,6 +228,9 @@ class MemberScalars(_Scalars):
 
         expect(kind in {"identifier", "field_access", "method_invocation"}, _SHAPE)
         obj = expr.child_by_field_name("object")
+        if self.declared_members and obj:
+            # Qualified super can share the owner token with a class access.
+            expect(len(children(expr)) == (3 if kind == "method_invocation" else 2), _SHAPE)
         if kind == "method_invocation":
             name = _name(expr.child_by_field_name("name"))
             args = children(expr.child_by_field_name("arguments"))
@@ -230,8 +250,9 @@ class MemberScalars(_Scalars):
             self.calls[expr] = (helper, args)
             return result
 
+        via_this = self.instance_method and not stack and obj and obj.type == "this"
         if kind == "field_access":
-            expect(_name(obj) == self.owner, "foreign Java field")
+            expect(via_this or _name(obj) == self.owner, "foreign Java field")
             name = _name(expr.child_by_field_name("field"))
         else:
             name = _name(expr)
@@ -245,6 +266,14 @@ class MemberScalars(_Scalars):
                 return _LOCAL[declared(slot, "java")]
         field = self._resolve(name)
         expect(field.parameters is None and field not in stack, "invalid or cyclic Java field")
+        # Check each read in its lexical context, even for cached values.
+        # Helpers are static. An instance initializer may use simple names
+        # of earlier constant variables, but this.x is not a constant name.
+        if field.instance:
+            receiver = stack[-1].instance if stack else self.instance_method
+            expect(receiver and (kind == "identifier" or via_this), "invalid Java instance read")
+        else:
+            expect(not via_this, _SHAPE)
         if stack and stack[-1].parameters is None:
             expect(field.declaration.start_byte < stack[-1].declaration.start_byte, "forward Java field")
         result = self._check(field.expression, {}, stack + (field,), depth + 1)

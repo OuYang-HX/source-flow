@@ -54,7 +54,7 @@ class _Plan:
                     result = walk(body)
                     if result == "break":
                         break
-                    if result:
+                    if result and result != "continue":
                         return result
                     walk(update)
             elif role == "switch":
@@ -72,10 +72,22 @@ class _Plan:
                 passed = target_visit()
                 expect(type(passed) is bool, "expected Java assertion result")
                 return None if passed else "aborted"
-            elif role in {"return", "break"}:
+            elif role in {"return", "break", "continue"}:
                 if jump is not None:
                     jump(role, args[0])
                 return role
+            elif role == "do":
+                body, condition = args
+                for _ in range(8):
+                    result = walk(body)
+                    if result == "break":
+                        break
+                    if result and result != "continue":
+                        return result
+                    if not walk(condition):
+                        break
+                else:
+                    raise Exhausted("Java iteration limit exceeded")
             elif role == "always":
                 return True
             else:
@@ -100,8 +112,12 @@ class _Plan:
             del walk
 
 
-def prepare(body, target, validate):
-    """Build a reusable plan. A break exits the nearest loop or switch."""
+def prepare(body, target, validate, *, extended=False):
+    """Build a reusable plan. A break exits the nearest loop or switch.
+
+    extended=True permits do-while and unlabeled continue to the nearest
+    enclosing loop. The jump callback sees each executed continue once.
+    """
     expect(body.type == "block" and not body.has_error, "expected Java block")
     if body.descendant_count > 4096 or body.end_byte - body.start_byte > 65536:
         raise Exhausted("Java block limit exceeded")
@@ -122,13 +138,13 @@ def prepare(body, target, validate):
                              "update_expression"}, error)
         return checked("statement", node)
 
-    def build(node, depth=0, can_break=False):
+    def build(node, depth=0, context=None):
         nonlocal found
         if depth > 32:
             raise Exhausted("Java control nesting limit exceeded")
 
         def child(item):
-            return build(item, depth + 1, can_break)
+            return build(item, depth + 1, context)
 
         kind = node.type
         items = children(node)
@@ -150,20 +166,26 @@ def prepare(body, target, validate):
                 found = True
                 return ("reached",)
             return step
+        if extended is True and kind == "continue_statement":
+            expect(not items and context == "loop", error)
+            return "continue", node
         if kind in {"break_statement", "return_statement"}:
-            expect(not items and (can_break or kind == "return_statement"), error)
+            expect(not items and (context is not None or kind == "return_statement"), error)
             return kind.split("_")[0], node
         if kind == "if_statement":
             alternative = field("alternative")
             return ("if", checked("condition", field("condition")),
                     child(field("consequence")), child(alternative) if alternative else empty)
+        if extended is True and kind == "do_statement":
+            loop_body = build(field("body"), depth + 1, "loop")
+            return "do", loop_body, checked("condition", field("condition"))
         if kind in {"for_statement", "while_statement"}:
             expect(all(len(node.children_by_field_name(k)) <= 1 for k in ("init", "update")), error)
             init = write(field("init"))
             test = field("condition")
             condition = checked("condition", test) if test else ("always",)
             update = write(field("update"))
-            return "loop", init, condition, build(field("body"), depth + 1, True), update
+            return "loop", init, condition, build(field("body"), depth + 1, "loop"), update
         expect(kind == "switch_expression", error)
         selector = checked("selector", field("condition"))
         labels, groups = {}, []
@@ -180,7 +202,7 @@ def prepare(body, target, validate):
                 key = _integer(validate("case", values[0]))
             expect(key not in labels, "duplicate Java switch label")
             labels[key] = len(groups)
-            groups.append(("block", *(build(s, depth + 1, True) for s in statements)))
+            groups.append(("block", *(build(s, depth + 1, context or "switch") for s in statements)))
         return "switch", selector, labels, groups
 
     try:

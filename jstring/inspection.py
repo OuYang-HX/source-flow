@@ -570,7 +570,7 @@ class Inspector:
             return dict(unknown, reasons=["unresolved return expression"], sites=sites)
         return dict(complete=True, reasons=[], kind="return-sites", value=known, sites=sites)
 
-    def _local_query(self, key, file, node, unit):
+    def _local_query(self, key, file, node, unit, *, assertion_options=None):
         if key in {"invocations", "sql_projection", "sql_predicate"} and is_strict():
             # An earlier legacy cache entry has no typed abstention cause.
             if key == "invocations":
@@ -600,6 +600,10 @@ class Inspector:
         if self._special is None:
             self._special = OrderedDict()
         token = (key, file, node)
+        if assertion_options is not None:
+            # Frozen Boolean switches only. The caller's mutable contract
+            # must never alias a default answer or another set of options.
+            token += assertion_options
         if token in self._special:
             self._special.move_to_end(token)
             return self._special[token]
@@ -772,8 +776,11 @@ class Inspector:
             from .arity import describe
         else:
             raise ValueError("unknown local query")
-        result = describe(self._resolver if key in _RESOLVER_ONLY else self._dataflow,
-                          file, node, unit)
+        if assertion_options is not None:
+            result = describe(self._dataflow, file, node, unit, contract=assertion_options)
+        else:
+            result = describe(self._resolver if key in _RESOLVER_ONLY else self._dataflow,
+                              file, node, unit)
         if key == "iterations" and result.get("proof") == "builtin-range":
             result["assumptions"] = ["standard Python builtins"]
         # Do not pin large path histories in the shared 128-entry cache.

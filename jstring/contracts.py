@@ -236,6 +236,17 @@ def _bind(ev, file, node, fact, obj):
     if fact == "path_counts":
         from .path_counts import PathContract, describe
         return describe, PathContract(file, node, _maximum(obj))
+    if fact == "finite_assertions":
+        from .finite_assertions import describe
+        _shape(obj, "members", "loops")
+        members, loops = obj["members"], obj["loops"]
+        _require(type(members) is str and members in ("private", "declared"),
+                 "expected private or declared members")
+        _require(type(loops) is str and loops in ("basic", "structured"),
+                 "expected basic or structured loops")
+        if members == "private" and loops == "basic":
+            return None, None
+        return describe, (members == "declared", loops == "structured")
     if fact == "sequence_state":
         from .sequence_state import describe
         if "marker" in obj:
@@ -521,7 +532,7 @@ def assess(view, file, start, end, fact, obj):
 
 def assess_node(view, file, node, fact, obj):
     """Reuse the already selected node. Missing selections still validate the contract."""
-    from .inspection import _detach, _incomplete
+    from .inspection import _detach, _detach_visits, _incomplete
     ev = view.evaluator
     describe, requirement = _bind(ev, file, node, fact, obj)
     if node is None or describe is None:
@@ -550,6 +561,10 @@ def assess_node(view, file, node, fact, obj):
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 answer = describe(view._ensure_callers(), file, node, unit, entry_file=source, entry=entry)
+        elif fact == "finite_assertions":
+            unit = view._unit(enclosing(node), lang)
+            view._ensure_flow()
+            answer = view._local_query(fact, file, node, unit, assertion_options=requirement)
         else:
             unit = view._unit(enclosing(node), lang)
             flow = None if fact in {"loop_work", "sequence_state"} else view._ensure_flow()
@@ -562,5 +577,9 @@ def assess_node(view, file, node, fact, obj):
         answer = _incomplete((fact,), reason)[fact]
         if transfer and isinstance(ex, (Exhausted, RecursionError)):
             answer["status"] = "exhausted"
+    if fact == "finite_assertions" and answer.get("complete"):
+        answer = _detach_visits(answer)
+    elif fact != "sequence_state":
+        answer = _detach(answer)
     return dict(file=file, language=lang, scope=list(view._scopes.describe(node, lang).names),
-                facts={fact: answer if fact == "sequence_state" else _detach(answer)}, **position(node))
+                facts={fact: answer}, **position(node))

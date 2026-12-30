@@ -66,7 +66,7 @@ def _write(local, node):
     return slot, expr, operation
 
 
-def _plan(local, target):
+def _plan(local, target, *, extended=False):
     writes = {}
     assertions = {}
 
@@ -94,7 +94,7 @@ def _plan(local, target):
                 pending.extend(children(item))
             return _value(local, expr, {})
 
-    plan = prepare(local.unit.node.child_by_field_name("body"), target, validate)
+    plan = prepare(local.unit.node.child_by_field_name("body"), target, validate, extended=extended)
     return plan, writes, assertions
 
 
@@ -104,7 +104,7 @@ def _mode(local, formals, plan, writes, assertions, target, enabled):
     repeated = False
     parent = target.parent
     while parent and parent != local.unit.node:
-        repeated |= parent.type in {"for_statement", "while_statement"}
+        repeated |= parent.type in {"for_statement", "while_statement", "do_statement"}
         parent = parent.parent
     counts_by_row, failures = [], []
     later = None
@@ -195,7 +195,7 @@ def _mode(local, formals, plan, writes, assertions, target, enabled):
                 witnesses=[examples[key] for key in rows if key in examples])
 
 
-def describe(flow, file, node, unit):
+def describe(flow, file, node, unit, *, contract=None):
     result = dict(kind="finite-assertions", **position(node), complete=False, status="unsupported",
                   reasons=[], assumptions=[], parameters=[], inputs=None, universe=None, domain="unknown",
                   enabled=paths._unknown(), disabled=paths._unknown())
@@ -215,10 +215,11 @@ def describe(flow, file, node, unit):
                                    "unsupported binding construct: switch_block"}, "uncertain Java bindings")
         scope = SimpleNamespace(node=unit.node, lang=unit.lang, bindings=bindings,
                                 ir=SimpleNamespace(bindings=bindings))
-        local = MemberScalars(file, scope, flow, budget=32768)
+        declared_members, extended = (False, False) if contract is None else contract
+        local = MemberScalars(file, scope, flow, budget=32768, declared_members=declared_members)
         # The bounded plan replaces the ordinary acyclic CFG signature.
         local.worlds = 1 << len(formals)
-        plan, writes, assertions = _plan(local, node)
+        plan, writes, assertions = _plan(local, node, extended=extended)
         enabled, disabled = (_mode(local, formals, plan, writes, assertions, node, mode) for mode in (True, False))
     except (Exhausted, RecursionError) as exc:
         result.update(status="exhausted", reasons=[str(exc) if isinstance(exc, Exhausted)
@@ -229,6 +230,8 @@ def describe(flow, file, node, unit):
         assumptions = list(paths._ASSUMPTIONS["java"] + paths._COMMON)
         assumptions.extend(["well-typed Java with java.lang.String", "ordinary method entry after initialization",
                             "rows and verdict describe first arrival, failureRows covers every visit"])
+        if declared_members:
+            assumptions.append("fully initialized receiver and same-class constant declarations")
         result.update(complete=True, status="solved", assumptions=assumptions, inputs=local.worlds,
                       evidence=list(local.proof.values()),
                       parameters=[dict(file=file, **position(p)) for p in formals], universe=local.worlds,
