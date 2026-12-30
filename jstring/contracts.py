@@ -486,6 +486,11 @@ def _bind(ev, file, node, fact, obj):
         if fact == "guarded_events":
             from .guarded_events import describe
         extra = ("tickets",) if fact == "alias_events" else ()
+        if fact == "guarded_events" and "comparison" in obj:
+            from .event_condition import describe
+            _require(type(obj["comparison"]) is str and obj["comparison"] == "condition"
+                     and obj.get("phase") == "before", "expected condition comparison before an if")
+            extra += ("comparison",)
         returns = None
         if fact == "alias_events" and "returns" in obj:
             returns = obj["returns"]
@@ -611,6 +616,9 @@ def assess_node(view, file, node, fact, obj):
     if node is None or describe is None:
         result = view._render(file, [node], (fact,))[0]
         answer = result["facts"][fact]
+        if fact == "guarded_events" and "comparison" in obj:
+            from .event_condition import unknown
+            result["facts"][fact] = unknown("expected a complete if selection")
         if fact == "storage_values" and "expected" in obj:
             answer["comparison"] = "unknown"
         if fact == "invocations" and answer["complete"]:
@@ -628,8 +636,13 @@ def assess_node(view, file, node, fact, obj):
         return result
 
     lang = ev.language_of(file)
+    compare_condition = fact == "guarded_events" and "comparison" in obj
     try:
-        if fact == "argument_sources":
+        if compare_condition:
+            with strict_decisions():
+                unit = view._unit(enclosing(node), lang)
+                answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
+        elif fact == "argument_sources":
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 answer = describe(view._ensure_callers(), file, node, unit)
@@ -648,10 +661,13 @@ def assess_node(view, file, node, fact, obj):
             answer = describe(flow, file, node, unit, contract=requirement)
     except (ValueError, RecursionError) as ex:
         transfer = fact in ("input_transfer", "transfer_graph")
-        if (transfer or fact == "argument_sources") and not isinstance(ex, (ExpectedIssue, RecursionError)):
+        if (transfer or fact == "argument_sources" or compare_condition) and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
         reason = legacy_failure(ex)
         answer = _incomplete((fact,), reason)[fact]
+        if compare_condition:
+            from .event_condition import unknown
+            answer = unknown(reason)
         if transfer and isinstance(ex, (Exhausted, RecursionError)):
             answer["status"] = "exhausted"
     if fact == "finite_assertions" and answer.get("complete"):

@@ -44,13 +44,14 @@ def _condition(node):
     _plain_name(node)
 
 
-def _loop(node):
+def _loop(node, defer_rust_conditions):
     parts = children(node)
     body = _field(node, "body")
     if node.type == "while_expression":
         test = _field(node, "condition")
         _require(parts == [test, body])
-        _condition(test)
+        if not defer_rust_conditions:
+            _condition(test)
     elif node.type == "for_expression":
         pattern, source = _field(node, "pattern"), _field(node, "value")
         _require(parts == [pattern, source, body] and source.type == "range_expression")
@@ -96,7 +97,7 @@ def _return_literal(expr, result):
     return int(item.text) < (1 << (int(result[1:]) - int(result.startswith(b"i"))))
 
 
-def _statements(body, result=None, *, ticket_returns=False):
+def _statements(body, result=None, *, ticket_returns=False, defer_rust_conditions=False):
     # Store the nesting level and whether an unlabeled loop surrounds the
     # statement. Only the guarded model may allow a primitive return literal.
     pending = [(body, 0, False)]
@@ -105,7 +106,8 @@ def _statements(body, result=None, *, ticket_returns=False):
         _require(depth <= 64, "Rust event nesting limit exceeded")
         if item.type == "if_expression":
             test, yes = _field(item, "condition"), _field(item, "consequence")
-            _condition(test)
+            if not defer_rust_conditions:
+                _condition(test)
             other = item.child_by_field_name("alternative")
             _require(children(item) == [test, yes] + ([other] if other else []))
             pending.append((yes, depth + 1, loop))
@@ -139,12 +141,13 @@ def _statements(body, result=None, *, ticket_returns=False):
             elif expr.type == "if_expression":
                 pending.append((expr, depth + 1, loop))
             elif expr.type in _LOOPS:
-                pending.append((_loop(expr), depth + 1, True))
+                pending.append((_loop(expr, defer_rust_conditions), depth + 1, True))
             else:
                 raise _Unknown("unsupported Rust statement or tail expression")
 
 
-def validate(function: Node, *, literal_returns=False, ticket_returns=False):
+def validate(function: Node, *, literal_returns=False, ticket_returns=False,
+             defer_rust_conditions=False):
     """Check the whole selected unit before either event contract uses its graph."""
     root = function.parent
     _require(function.type == "function_item" and root and root.type == "source_file"
@@ -173,7 +176,8 @@ def validate(function: Node, *, literal_returns=False, ticket_returns=False):
                  and all(c.type in {"mutable_specifier", "identifier", "primitive_type"} for c in children(param)),
                  "expected a plain Rust scalar parameter")
         _plain_name(_field(param, "pattern"))
-    _statements(_field(function, "body"), value_type, ticket_returns=ticket_returns)
+    _statements(_field(function, "body"), value_type, ticket_returns=ticket_returns,
+                defer_rust_conditions=defer_rust_conditions)
 
 
 def anchor(node: Node, owner: Node):

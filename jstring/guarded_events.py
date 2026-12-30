@@ -118,6 +118,8 @@ def _condition(expr, unit, masks, full, depth=0):
         return masks[slot]
     if kind in {"true", "false"}:
         return full if kind == "true" else 0
+    if kind == "boolean_literal" and unit.lang == "rust" and expr.text in {b"true", b"false"}:
+        return full if expr.text == b"true" else 0
     if unit.lang == "c" and kind == "number_literal" and expr.text in {b"1", b"0"}:
         return full if expr.text == b"1" else 0
     tokens = parts(expr)
@@ -261,7 +263,7 @@ class _Cache:
         return program
 
 
-def _routes(edges, arity, target, table, initial):
+def _routes(edges, arity, target, table, initial, *, true_mask=None):
     """Breadth first over disjoint input masks at each product vertex.
 
     New bits travel along one concrete predecessor chain. Masks are never
@@ -275,10 +277,18 @@ def _routes(edges, arity, target, table, initial):
     for i, ((block, state, seen), inputs, _) in enumerate(queue):
         following = table[block][state] if block in table else state
         if block == target:
-            visit = state, following, seen
             reached |= inputs
-            support[visit] = support.get(visit, 0) | inputs
-            first.setdefault(visit, i)
+            if true_mask is None:
+                visit = state, following, seen
+                support[visit] = support.get(visit, 0) | inputs
+                first.setdefault(visit, i)
+            else:
+                # Split at the decision even if both arms share a successor.
+                for outcome, part in ((False, inputs & ~true_mask), (True, inputs & true_mask)):
+                    if part:
+                        visit = state, following, seen, outcome
+                        support[visit] = support.get(visit, 0) | part
+                        first.setdefault(visit, i)
         for dst, eligible in edges[block]:
             next_step = dst, following, seen or block == target
             previous = known.get(next_step, 0)
@@ -289,7 +299,7 @@ def _routes(edges, arity, target, table, initial):
                 queue.append((next_step, delta, i))
     witnesses, remaining = [], 8192
     for visit, index in first.items():
-        mask = queue[index][1]
+        mask = queue[index][1] & support[visit]
         choice = (mask & -mask).bit_length() - 1
         route = []
         while index >= 0:
@@ -301,6 +311,8 @@ def _routes(edges, arity, target, table, initial):
                               supportCount=support[visit].bit_count(),
                               inputs=[bool(choice & (1 << bit)) for bit in reversed(range(arity))],
                               blocks=route[::-1]))
+        if true_mask is not None:
+            witnesses[-1]["condition"] = visit[3]
     return witnesses, reached.bit_count()
 
 

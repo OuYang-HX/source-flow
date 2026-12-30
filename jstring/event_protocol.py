@@ -30,7 +30,8 @@ class ProtocolContract:
     phase: str
 
 
-def _validate(flow, file, node, unit, contract, *, literal_returns=False, ticket_returns=False):
+def _validate(flow, file, node, unit, contract, *, literal_returns=False, ticket_returns=False,
+              defer_rust_conditions=False):
     if type(contract) is not ProtocolContract:
         raise _Unknown("explicit event protocol contract required")
     if (type(file) is not str or len(file) > 512 or type(contract.file) is not str
@@ -58,14 +59,15 @@ def _validate(flow, file, node, unit, contract, *, literal_returns=False, ticket
     # The shared function, tree, language, preprocessing and syntax checks
     # need only one walk. Check the remaining anchors by declaration identity.
     _bind(flow, file, node, unit, OrderContract(contract.file, contract.node, events[0]),
-          literal_returns=literal_returns, ticket_returns=ticket_returns)
+          literal_returns=literal_returns, ticket_returns=ticket_returns,
+          defer_rust_conditions=defer_rust_conditions)
     if (contract.phase == "exit") != (node == unit.node):
         raise _Unknown("select the whole function only for its normal exit")
     if any(enclosing(e) != unit.node for e in events[1:]):
         raise _Unknown("events must belong to one function in the selected tree")
 
 
-def _anchors(file, node, unit, contract):
+def _anchors(file, node, unit, contract, *, locate_target=_location):
     cfg = unit.cfg
     report = cfg.describe(node)
     if not report["complete"]:
@@ -84,7 +86,7 @@ def _anchors(file, node, unit, contract):
                 or owners[1] != node or any(blocks[1][k] != target[k] for k in ("line", "byteOffset"))):
             raise _Unknown("unconfirmed function exit")
     else:
-        target = _location(file, node, report, owners)
+        target = locate_target(file, node, report, owners)
     sites = [_location(file, event, cfg.describe(event), owners) for event in contract.events]
     if len({site["block"] for site in sites}) != len(sites):
         raise _Unknown("event locations must identify distinct statement blocks")
