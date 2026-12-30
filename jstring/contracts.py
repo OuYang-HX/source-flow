@@ -149,6 +149,9 @@ def _api(ev, obj):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "boolean_outcomes":
+        from .boolean_outcomes import bind, describe
+        return describe, bind(obj)
     if fact == "storage_values":
         from .storage_contract import bind, describe
         return describe, bind(obj)
@@ -463,7 +466,7 @@ def _bind(ev, file, node, fact, obj):
 
 def assess(view, file, start, end, fact, obj):
     """Validate a closed shape before doing analysis, including for inexact spans."""
-    from .inspection import _detach
+    from .inspection import _detach, _incomplete
     ev = view.evaluator
     node = ev.exact_node(file, start, end)
     describe, requirement = _bind(ev, file, node, fact, obj)
@@ -492,6 +495,6 @@ def assess(view, file, start, end, fact, obj):
         answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
     except (ValueError, RecursionError) as ex:
         reason = str(ex) if isinstance(ex, ValueError) else "nesting limit exceeded"
-        answer = dict(complete=False, reasons=[reason])
+        answer = _incomplete((fact,), reason)[fact]
     return dict(file=file, language=lang, scope=list(view._scopes.describe(node, lang).names),
                 facts={fact: _detach(answer)}, **position(node))

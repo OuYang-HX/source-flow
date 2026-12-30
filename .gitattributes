@@ -66,3 +66,9 @@ evaluation/quality/results/receiver_joins/sanity/*.gz binary
 # Keep the original bytes of these two preregistered experiments.
 evaluation/quality/drawing-slice/protocol.md whitespace=-blank-at-eol
 evaluation/quality/receiver_joins_cases.py whitespace=-blank-at-eof
+evaluation/quality/drawing-pr/** text eol=lf
+evaluation/quality/boolean_locator/** text eol=lf
+evaluation/quality/boolean_plan.md text eol=lf
+evaluation/quality/boolean_expression.md text eol=lf
+evaluation/quality/boolean_locator.md text eol=lf
+tests/test_boolean*.py text eol=lf

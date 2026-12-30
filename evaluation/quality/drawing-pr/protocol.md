@@ -1,0 +1,7 @@
+# Registration
+
+One splice in one Java teaching fragment. Independent cases, each reset to its pre-edit tree. For 2, 12 and 48 methods change one binding read, insert a self-update, delete the first method, replace line endings with CRLF plus Unicode comments, or remove every draw. A separate one-method case exceeds 64 statements. No retries, exclusions or adaptive stopping. Preserve partial output on failure.
+
+Use the pinned public Root::edit on StrDoc versus constructing the new document from supplied final text. Both rerun CombinedScan over the entire file and compute the same straight-line slice per capture. Time from edit construction or fresh parse through canonical JSON bytes. Old snapshot cloning, source preparation, rule compilation, checks, hashing, final document disposal and I/O are outside. For each case warm up once in edit/full order then collect 24 alternating pairs starting edit/full. No batching.
+
+Require exact final source and matching recursive node kinds, byte ranges and row/byte-column points including unnamed nodes, no parse errors, exact result bytes across every arm, and agreement with independent Python template labels for every hit, capture, definition, parameter flag and ordered read edge. An error, missing pair or mismatch invalidates the run. Compare per-case paired full/edit median and strict edit wins. Call a case faster only with median >=1.10 and >=18 wins. No aggregate adoption threshold.

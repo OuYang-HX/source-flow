@@ -1,0 +1,6 @@
+id: ui-width
+language: Java
+rule:
+  pattern: drawWidth($WIDTH)
+message: 检查布局宽度
+severity: info

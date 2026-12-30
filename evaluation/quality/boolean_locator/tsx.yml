@@ -1,0 +1,6 @@
+id: drawing-boolean-tsx
+language: tsx
+rule:
+  any:
+    - kind: if_statement
+    - kind: return_statement

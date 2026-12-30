@@ -1,0 +1,15 @@
+[package]
+name = "drawing-slice"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[dependencies]
+ast-grep-core = "=0.51.4"
+ast-grep-config = "=0.51.4"
+tree-sitter = "0.27"
+tree-sitter-java = "=0.23.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"

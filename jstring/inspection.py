@@ -32,7 +32,7 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "class_state", "assignment_pairs", "named_inputs", "local_uses", "switch_routes",
                "copy_policy", "destructor_dispatch", "serialization_methods", "doc_bindings",
                "projection_names", "local_slots", "predicate_table", "sql_predicate", "storage_values",
-               "interleavings", "alias_events", "byte_order",
+               "interleavings", "alias_events", "byte_order", "boolean_outcomes",
                "query_outline", "object_relations", "guard_effects", "type_partitions", "field_mapping")
 _INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
 _PARTITION_FACTS = {"partition_state": "state", "partition_constraints": "constraints"}
@@ -68,7 +68,11 @@ def select_facts(facts: str | Iterable[str]) -> tuple[str, ...]:
 
 
 def _incomplete(facts, reason):
-    return {key: {"complete": False, "reasons": [reason]} for key in facts}
+    result = {key: {"complete": False, "reasons": [reason]} for key in facts}
+    if "boolean_outcomes" in result:
+        from .boolean_outcomes import unknown
+        result["boolean_outcomes"] = unknown(reason)
+    return result
 
 
 def _compatible(initial: Node, lang: str, result: dict, c_bool=None) -> bool:
@@ -498,6 +502,9 @@ class Inspector:
         return dict(complete=True, reasons=[], kind="return-sites", value=known, sites=sites)
 
     def _local_query(self, key, file, node, unit):
+        if key == "boolean_outcomes":
+            from .boolean_outcomes import unknown
+            return unknown("expected explicit Boolean inputs")
         if key == "storage_values":
             from .storage_values import describe
             return describe(file, node, unit.lang)

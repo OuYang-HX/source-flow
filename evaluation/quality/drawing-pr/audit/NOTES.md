@@ -1,0 +1,2 @@
+Preflight source inspection corrected the Edit generic argument to String (StrDoc::Source) before compiling or measuring the supplement. No protocol change.
+The shared build target initially reused the parent executable (no mode field, rejected by the verifier). preflight.jsonl preserves that parent output separately. Forced recompilation of the unchanged assembled source before the first supplemental measurement.
