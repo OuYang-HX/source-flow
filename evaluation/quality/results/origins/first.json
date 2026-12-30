@@ -1,0 +1,40 @@
+{
+  "call_binding": {
+    "independent": "call_binding.json",
+    "sha256": "af2612328374dfffcb675dda91269fd4b116aa6aa5fcc1ca3d5b9225a0df20cf"
+  },
+  "call_binding_targets": {
+    "replace": {},
+    "reuse": "call_binding_targets.json",
+    "sha256": "b98535e8c72d08e122dc20a073ca57ab7775f58b60b60099f231ec2644bd004a"
+  },
+  "java_access": {
+    "replace": {
+      "engineSha256": "d9e360372525936c25916748c79b58781e4716cc7e9cb07fa9879e343c990aeb"
+    },
+    "reuse": "java_access.json",
+    "sha256": "f55c5cf1c1bc8a5aef8dafbd0a3cc4b02612c4d30902c70b0cb732a66f1f5ed5"
+  },
+  "pre-targets": {
+    "independent": "pre-targets.json",
+    "sha256": "be2d40deba6010d6e062525e1e7d964bf698e1a602c191844d25e46726b4d997"
+  },
+  "public-call_binding": {
+    "independent": "public-call_binding.json",
+    "sha256": "5578aea2cc922e0a10340b57bad5287df9165071578373072521318b3a3816d7"
+  },
+  "return_origins": {
+    "replace": {
+      "engineSha256": "76413a1833ca104b538d81223f57e5b4c88cc207a14bdb5acea7c4793cf75c01"
+    },
+    "reuse": "return_origins.json",
+    "sha256": "e921e52266f77d51f30fc81a5982506dc456daf536616dd9c771ba0399b2e631"
+  },
+  "size_measure": {
+    "replace": {
+      "engine": "aaf883531434fef0ea0fb6695d925f1ed5e06424398d4f16de11deac9a054287"
+    },
+    "reuse": "size_measure.json",
+    "sha256": "036ea30da8489acf395602bfb1d2d2285493cd1c64f7accf575d258709ae8d93"
+  }
+}

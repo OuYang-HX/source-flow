@@ -1,0 +1,900 @@
+{
+  "engineSha256": "155ae25121c718f2f9a6d940e75f36a3ee3aa4a86efbe9aa4c1e357942d67e7c",
+  "evidence": {
+    "arity.json": "5d457055171e4f9c85c4f6883050bdf7f574099c4d0b7e93266686f4983da7f1",
+    "java_access.json": "fc856592a6aa9ea111eff76c3d7c5ff3259d285889cd58800924c1a189a3b9e4",
+    "public-arity.json": "401fb78f16e8b97bdd98fd793d2a29a5d26851faa1cdaf9bda7872ca8503932e",
+    "size_measure-score.json": "b775f9a9c6269c3f2e601ebb9fd99ed7a68050c4ae5c375ced467847fdc5d6ae",
+    "size_measure.json": "891bb4a27e6e964188170ce1fcdab76b69c47dd4879b02fb41e7a84ee0b19cc6"
+  },
+  "external": {
+    "commit": "8b8a4f5cda0a09198d0e72c084a2246ebea992d2",
+    "counts": {
+      "call/labelled/unknown": 24,
+      "call/unlabelled/unknown": 86,
+      "form/attribute/unknown": 10,
+      "form/identifier/unknown": 100,
+      "label/other-rule": 1,
+      "label/unknown": 26
+    },
+    "diagnostics": 27,
+    "manifest": "0f333c08b916deeed7d7b4875f377c0b33cdf0425c64e723ac9930f70c166278",
+    "sites": 110
+  },
+  "lock": {
+    "history": 8,
+    "panels": {
+      "call_binding": 86,
+      "call_binding_targets": 51,
+      "java_access": 215,
+      "return_origins": 51,
+      "size_measure": 400
+    },
+    "protocols": {
+      "call_binding": "e1a18861f2f7c35f8ca448d59cd55121c4d9b3b6472956491c28d3d963ef84c5",
+      "call_binding_targets": "08d7736b89e19793e46a02b6d550789dcf7e02dbfa9046199073cea96556e50e",
+      "java_access": "66cde16bdaf2b34ce12817edc70c42cd1d2c1cc65de375f2506dfa4b3ffe0f59",
+      "public_call_binding": "01961efaf1dc68d8014c57b5c32c92af0af84ada8dd25e1c9e428a47a3cb181e",
+      "return_origins": "5602260f1ddf9534a57e368a575f52548acfa34a22ce8c697ceb28621bc26440",
+      "size_measure": "cc604048bb0dee15cf76ad207603a844c3323b9db8a0fd85b9e928bcd6cbf1e5"
+    },
+    "registration": {
+      "call_binding": "5b894c7d18d064f8ec8c38731ac246bf0a4c2cf4f2fa75a25148a510a555c9b0",
+      "call_binding_targets": "d9de2d81f3ab30bb1c88d7d818acfacaa0d379ef6c58fff94ceaf88885f1221e",
+      "java_access": {
+        "cases": 215,
+        "families": {
+          "field": 65,
+          "method": 75,
+          "number": 75
+        },
+        "groups": {
+          "ambiguous-missing": 3,
+          "ambiguous-parsed": 3,
+          "other-grammar": 3,
+          "other-missing": 3,
+          "other-package/imported": 40,
+          "other-package/qualified": 40,
+          "other-parsed": 3,
+          "own": 40,
+          "same-package/imported": 40,
+          "same-package/qualified": 40
+        },
+        "inputs": "2e114dbeb7702cfa94744befc8451a4cb43ef0d6f0fd0f41ca19b692a3c9ecdf",
+        "labels": "bd80fe036cd279774a7dbf20166f5a8e3bf20429551c70510fb4a5d6611e533c",
+        "positive": 124
+      },
+      "public_call_binding": "0f333c08b916deeed7d7b4875f377c0b33cdf0425c64e723ac9930f70c166278",
+      "return_origins": "536f96d5865ccf51a099e356172b8754c992fe330c50a9a5fe21e0762ac3b650",
+      "size_measure": {
+        "categories": {
+          "binding": 18,
+          "control": 56,
+          "matrix": 308,
+          "type": 18
+        },
+        "inputs": "1306e992ddc0083f0c2a33b37904ba9a7d01884add97f0b9c1343e71e08830bf",
+        "kinds": {
+          "array": 94,
+          "pointer": 178,
+          "scalar": 72,
+          "unknown": 56
+        },
+        "labels": "cd65d45f4a35b839a02599b09eaff4fae9df0e64bf98fffbe561ec09844a7762",
+        "modelCounts": {
+          "0": 156,
+          "1": 2,
+          "2": 2,
+          "3": 184
+        },
+        "origins": {
+          "adjusted-parameter": 114,
+          "local": 156,
+          "parameter": 56,
+          "type": 18,
+          "unknown": 56
+        },
+        "total": 400
+      }
+    }
+  },
+  "panels": {
+    "bindings": {
+      "arity": {
+        "coarse": 19,
+        "protected": 30,
+        "unknown": 37
+      }
+    },
+    "java_access": {
+      "facts": {
+        "field/value/abstain": 1,
+        "field/value/correct": 40,
+        "field/value/overclaim": 24,
+        "method/value/abstain": 1,
+        "method/value/correct": 42,
+        "method/value/overclaim": 32,
+        "number/interproc/abstain": 1,
+        "number/interproc/correct": 42,
+        "number/interproc/overclaim": 32,
+        "number/state/abstain": 1,
+        "number/state/correct": 42,
+        "number/state/overclaim": 32,
+        "number/value/abstain": 1,
+        "number/value/correct": 42,
+        "number/value/overclaim": 32
+      },
+      "groups": {
+        "ambiguous-missing/overclaim": 3,
+        "ambiguous-parsed/protected": 3,
+        "other-grammar/matched": 3,
+        "other-missing/overclaim": 3,
+        "other-package/imported/matched": 9,
+        "other-package/imported/overclaim": 31,
+        "other-package/qualified/matched": 9,
+        "other-package/qualified/overclaim": 31,
+        "other-parsed/matched": 3,
+        "own/matched": 40,
+        "same-package/imported/matched": 30,
+        "same-package/imported/overclaim": 10,
+        "same-package/qualified/matched": 30,
+        "same-package/qualified/overclaim": 10
+      },
+      "outcomes": {
+        "matched": 124,
+        "overclaim": 88,
+        "protected": 3
+      }
+    },
+    "size_measure": {
+      "score": {
+        "comparison": {
+          "matched-values": 12,
+          "unresolved": 174
+        },
+        "controls": {
+          "absent/outside-comparison": 2,
+          "alias/outside-comparison": 2,
+          "arithmetic/outside-comparison": 2,
+          "array-ref/outside-comparison": 1,
+          "bracket-static/outside-comparison": 1,
+          "computed-bound/outside-comparison": 2,
+          "contract/outside-comparison": 12,
+          "duplicate/outside-comparison": 2,
+          "element/outside-comparison": 2,
+          "function-pointer/outside-comparison": 2,
+          "incomplete/outside-comparison": 2,
+          "indirection/outside-comparison": 2,
+          "inferred/outside-comparison": 2,
+          "macro/outside-comparison": 2,
+          "pointer-to-array/outside-comparison": 2,
+          "product-limit/outside-comparison": 2,
+          "profile-gap/outside-comparison": 2,
+          "record/outside-comparison": 2,
+          "source-limit/outside-comparison": 2,
+          "variable-parameter/outside-comparison": 2,
+          "variable/outside-comparison": 2,
+          "void/outside-comparison": 2,
+          "wrong-selection/outside-comparison": 2,
+          "zero/outside-comparison": 2
+        },
+        "groups": {
+          "adjusted-parameter/outside-comparison": 56,
+          "adjusted-parameter/unresolved": 58,
+          "local/outside-comparison": 74,
+          "local/unresolved": 82,
+          "parameter/outside-comparison": 28,
+          "parameter/unresolved": 28,
+          "type/matched-values": 12,
+          "type/unresolved": 6,
+          "unknown/outside-comparison": 56
+        },
+        "misses": [
+          [
+            3,
+            "unresolved"
+          ],
+          [
+            9,
+            "unresolved"
+          ],
+          [
+            10,
+            "unresolved"
+          ],
+          [
+            11,
+            "unresolved"
+          ],
+          [
+            13,
+            "unresolved"
+          ],
+          [
+            15,
+            "unresolved"
+          ],
+          [
+            17,
+            "unresolved"
+          ],
+          [
+            18,
+            "unresolved"
+          ],
+          [
+            19,
+            "unresolved"
+          ],
+          [
+            22,
+            "unresolved"
+          ],
+          [
+            27,
+            "unresolved"
+          ],
+          [
+            28,
+            "unresolved"
+          ],
+          [
+            30,
+            "unresolved"
+          ],
+          [
+            31,
+            "unresolved"
+          ],
+          [
+            33,
+            "unresolved"
+          ],
+          [
+            34,
+            "unresolved"
+          ],
+          [
+            35,
+            "unresolved"
+          ],
+          [
+            39,
+            "unresolved"
+          ],
+          [
+            43,
+            "unresolved"
+          ],
+          [
+            44,
+            "unresolved"
+          ],
+          [
+            47,
+            "unresolved"
+          ],
+          [
+            48,
+            "unresolved"
+          ],
+          [
+            49,
+            "unresolved"
+          ],
+          [
+            50,
+            "unresolved"
+          ],
+          [
+            52,
+            "unresolved"
+          ],
+          [
+            56,
+            "unresolved"
+          ],
+          [
+            57,
+            "unresolved"
+          ],
+          [
+            58,
+            "unresolved"
+          ],
+          [
+            59,
+            "unresolved"
+          ],
+          [
+            60,
+            "unresolved"
+          ],
+          [
+            62,
+            "unresolved"
+          ],
+          [
+            64,
+            "unresolved"
+          ],
+          [
+            68,
+            "unresolved"
+          ],
+          [
+            71,
+            "unresolved"
+          ],
+          [
+            78,
+            "unresolved"
+          ],
+          [
+            82,
+            "unresolved"
+          ],
+          [
+            85,
+            "unresolved"
+          ],
+          [
+            87,
+            "unresolved"
+          ],
+          [
+            88,
+            "unresolved"
+          ],
+          [
+            89,
+            "unresolved"
+          ],
+          [
+            90,
+            "unresolved"
+          ],
+          [
+            92,
+            "unresolved"
+          ],
+          [
+            93,
+            "unresolved"
+          ],
+          [
+            98,
+            "unresolved"
+          ],
+          [
+            101,
+            "unresolved"
+          ],
+          [
+            103,
+            "unresolved"
+          ],
+          [
+            104,
+            "unresolved"
+          ],
+          [
+            105,
+            "unresolved"
+          ],
+          [
+            107,
+            "unresolved"
+          ],
+          [
+            108,
+            "unresolved"
+          ],
+          [
+            110,
+            "unresolved"
+          ],
+          [
+            111,
+            "unresolved"
+          ],
+          [
+            114,
+            "unresolved"
+          ],
+          [
+            116,
+            "unresolved"
+          ],
+          [
+            118,
+            "unresolved"
+          ],
+          [
+            119,
+            "unresolved"
+          ],
+          [
+            121,
+            "unresolved"
+          ],
+          [
+            123,
+            "unresolved"
+          ],
+          [
+            124,
+            "unresolved"
+          ],
+          [
+            128,
+            "unresolved"
+          ],
+          [
+            131,
+            "unresolved"
+          ],
+          [
+            135,
+            "unresolved"
+          ],
+          [
+            141,
+            "unresolved"
+          ],
+          [
+            142,
+            "unresolved"
+          ],
+          [
+            143,
+            "unresolved"
+          ],
+          [
+            145,
+            "unresolved"
+          ],
+          [
+            146,
+            "unresolved"
+          ],
+          [
+            147,
+            "unresolved"
+          ],
+          [
+            149,
+            "unresolved"
+          ],
+          [
+            153,
+            "unresolved"
+          ],
+          [
+            154,
+            "unresolved"
+          ],
+          [
+            157,
+            "unresolved"
+          ],
+          [
+            158,
+            "unresolved"
+          ],
+          [
+            159,
+            "unresolved"
+          ],
+          [
+            160,
+            "unresolved"
+          ],
+          [
+            161,
+            "unresolved"
+          ],
+          [
+            163,
+            "unresolved"
+          ],
+          [
+            164,
+            "unresolved"
+          ],
+          [
+            165,
+            "unresolved"
+          ],
+          [
+            170,
+            "unresolved"
+          ],
+          [
+            173,
+            "unresolved"
+          ],
+          [
+            175,
+            "unresolved"
+          ],
+          [
+            176,
+            "unresolved"
+          ],
+          [
+            182,
+            "unresolved"
+          ],
+          [
+            184,
+            "unresolved"
+          ],
+          [
+            190,
+            "unresolved"
+          ],
+          [
+            191,
+            "unresolved"
+          ],
+          [
+            198,
+            "unresolved"
+          ],
+          [
+            202,
+            "unresolved"
+          ],
+          [
+            206,
+            "unresolved"
+          ],
+          [
+            208,
+            "unresolved"
+          ],
+          [
+            210,
+            "unresolved"
+          ],
+          [
+            211,
+            "unresolved"
+          ],
+          [
+            212,
+            "unresolved"
+          ],
+          [
+            213,
+            "unresolved"
+          ],
+          [
+            214,
+            "unresolved"
+          ],
+          [
+            215,
+            "unresolved"
+          ],
+          [
+            219,
+            "unresolved"
+          ],
+          [
+            220,
+            "unresolved"
+          ],
+          [
+            226,
+            "unresolved"
+          ],
+          [
+            230,
+            "unresolved"
+          ],
+          [
+            231,
+            "unresolved"
+          ],
+          [
+            232,
+            "unresolved"
+          ],
+          [
+            235,
+            "unresolved"
+          ],
+          [
+            241,
+            "unresolved"
+          ],
+          [
+            247,
+            "unresolved"
+          ],
+          [
+            248,
+            "unresolved"
+          ],
+          [
+            250,
+            "unresolved"
+          ],
+          [
+            251,
+            "unresolved"
+          ],
+          [
+            254,
+            "unresolved"
+          ],
+          [
+            255,
+            "unresolved"
+          ],
+          [
+            256,
+            "unresolved"
+          ],
+          [
+            258,
+            "unresolved"
+          ],
+          [
+            262,
+            "unresolved"
+          ],
+          [
+            264,
+            "unresolved"
+          ],
+          [
+            266,
+            "unresolved"
+          ],
+          [
+            267,
+            "unresolved"
+          ],
+          [
+            271,
+            "unresolved"
+          ],
+          [
+            273,
+            "unresolved"
+          ],
+          [
+            274,
+            "unresolved"
+          ],
+          [
+            276,
+            "unresolved"
+          ],
+          [
+            277,
+            "unresolved"
+          ],
+          [
+            280,
+            "unresolved"
+          ],
+          [
+            281,
+            "unresolved"
+          ],
+          [
+            288,
+            "unresolved"
+          ],
+          [
+            289,
+            "unresolved"
+          ],
+          [
+            294,
+            "unresolved"
+          ],
+          [
+            299,
+            "unresolved"
+          ],
+          [
+            301,
+            "unresolved"
+          ],
+          [
+            305,
+            "unresolved"
+          ],
+          [
+            308,
+            "unresolved"
+          ],
+          [
+            311,
+            "unresolved"
+          ],
+          [
+            320,
+            "unresolved"
+          ],
+          [
+            322,
+            "unresolved"
+          ],
+          [
+            323,
+            "unresolved"
+          ],
+          [
+            324,
+            "unresolved"
+          ],
+          [
+            326,
+            "unresolved"
+          ],
+          [
+            332,
+            "unresolved"
+          ],
+          [
+            335,
+            "unresolved"
+          ],
+          [
+            336,
+            "unresolved"
+          ],
+          [
+            338,
+            "unresolved"
+          ],
+          [
+            339,
+            "unresolved"
+          ],
+          [
+            340,
+            "unresolved"
+          ],
+          [
+            342,
+            "unresolved"
+          ],
+          [
+            343,
+            "unresolved"
+          ],
+          [
+            344,
+            "unresolved"
+          ],
+          [
+            346,
+            "unresolved"
+          ],
+          [
+            347,
+            "unresolved"
+          ],
+          [
+            349,
+            "unresolved"
+          ],
+          [
+            351,
+            "unresolved"
+          ],
+          [
+            352,
+            "unresolved"
+          ],
+          [
+            355,
+            "unresolved"
+          ],
+          [
+            356,
+            "unresolved"
+          ],
+          [
+            357,
+            "unresolved"
+          ],
+          [
+            358,
+            "unresolved"
+          ],
+          [
+            359,
+            "unresolved"
+          ],
+          [
+            361,
+            "unresolved"
+          ],
+          [
+            362,
+            "unresolved"
+          ],
+          [
+            364,
+            "unresolved"
+          ],
+          [
+            365,
+            "unresolved"
+          ],
+          [
+            366,
+            "unresolved"
+          ],
+          [
+            369,
+            "unresolved"
+          ],
+          [
+            370,
+            "unresolved"
+          ],
+          [
+            371,
+            "unresolved"
+          ],
+          [
+            376,
+            "unresolved"
+          ],
+          [
+            380,
+            "unresolved"
+          ],
+          [
+            382,
+            "unresolved"
+          ],
+          [
+            388,
+            "unresolved"
+          ],
+          [
+            390,
+            "unresolved"
+          ],
+          [
+            392,
+            "unresolved"
+          ],
+          [
+            395,
+            "unresolved"
+          ],
+          [
+            396,
+            "unresolved"
+          ],
+          [
+            397,
+            "unresolved"
+          ],
+          [
+            398,
+            "unresolved"
+          ]
+        ],
+        "outcomes": {
+          "matched-values": 12,
+          "outside-comparison": 214,
+          "unresolved": 174
+        }
+      }
+    }
+  },
+  "reference": "0.19",
+  "schema": 1
+}

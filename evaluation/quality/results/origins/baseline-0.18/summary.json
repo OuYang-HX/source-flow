@@ -1,0 +1,119 @@
+{
+  "engineSha256": "d1fea9f2ec0d03d371e4334e47861efd8749de62875949b70eeee5071775451c",
+  "evidence": {
+    "return_origins.json": "58ac52f4720380421d552157937fe19d4fea287954830a482bf787e7cfbe8382"
+  },
+  "external": null,
+  "lock": {
+    "history": 8,
+    "panels": {
+      "call_binding": 86,
+      "call_binding_targets": 51,
+      "java_access": 215,
+      "return_origins": 51,
+      "size_measure": 400
+    },
+    "protocols": {
+      "call_binding": "e1a18861f2f7c35f8ca448d59cd55121c4d9b3b6472956491c28d3d963ef84c5",
+      "call_binding_targets": "08d7736b89e19793e46a02b6d550789dcf7e02dbfa9046199073cea96556e50e",
+      "java_access": "66cde16bdaf2b34ce12817edc70c42cd1d2c1cc65de375f2506dfa4b3ffe0f59",
+      "public_call_binding": "01961efaf1dc68d8014c57b5c32c92af0af84ada8dd25e1c9e428a47a3cb181e",
+      "return_origins": "5602260f1ddf9534a57e368a575f52548acfa34a22ce8c697ceb28621bc26440",
+      "size_measure": "cc604048bb0dee15cf76ad207603a844c3323b9db8a0fd85b9e928bcd6cbf1e5"
+    },
+    "registration": {
+      "call_binding": "5b894c7d18d064f8ec8c38731ac246bf0a4c2cf4f2fa75a25148a510a555c9b0",
+      "call_binding_targets": "d9de2d81f3ab30bb1c88d7d818acfacaa0d379ef6c58fff94ceaf88885f1221e",
+      "java_access": {
+        "cases": 215,
+        "families": {
+          "field": 65,
+          "method": 75,
+          "number": 75
+        },
+        "groups": {
+          "ambiguous-missing": 3,
+          "ambiguous-parsed": 3,
+          "other-grammar": 3,
+          "other-missing": 3,
+          "other-package/imported": 40,
+          "other-package/qualified": 40,
+          "other-parsed": 3,
+          "own": 40,
+          "same-package/imported": 40,
+          "same-package/qualified": 40
+        },
+        "inputs": "2e114dbeb7702cfa94744befc8451a4cb43ef0d6f0fd0f41ca19b692a3c9ecdf",
+        "labels": "bd80fe036cd279774a7dbf20166f5a8e3bf20429551c70510fb4a5d6611e533c",
+        "positive": 124
+      },
+      "public_call_binding": "0f333c08b916deeed7d7b4875f377c0b33cdf0425c64e723ac9930f70c166278",
+      "return_origins": "536f96d5865ccf51a099e356172b8754c992fe330c50a9a5fe21e0762ac3b650",
+      "size_measure": {
+        "categories": {
+          "binding": 18,
+          "control": 56,
+          "matrix": 308,
+          "type": 18
+        },
+        "inputs": "1306e992ddc0083f0c2a33b37904ba9a7d01884add97f0b9c1343e71e08830bf",
+        "kinds": {
+          "array": 94,
+          "pointer": 178,
+          "scalar": 72,
+          "unknown": 56
+        },
+        "labels": "cd65d45f4a35b839a02599b09eaff4fae9df0e64bf98fffbe561ec09844a7762",
+        "modelCounts": {
+          "0": 156,
+          "1": 2,
+          "2": 2,
+          "3": 184
+        },
+        "origins": {
+          "adjusted-parameter": 114,
+          "local": 156,
+          "parameter": 56,
+          "type": 18,
+          "unknown": 56
+        },
+        "total": 400
+      }
+    }
+  },
+  "panels": {
+    "return_origins": {
+      "baselineFacts": {
+        "argument_origins": {
+          "open": 51
+        },
+        "direct": {
+          "bound": 56,
+          "unresolved": 4
+        },
+        "interproc": {
+          "complete": 4,
+          "open": 47
+        },
+        "state": {
+          "complete": 7,
+          "open": 44
+        },
+        "value": {
+          "open": 51
+        }
+      },
+      "equivalent": 7,
+      "historyGrades": {
+        "observed": 8
+      },
+      "rowsSha256": "17ba3e6b5e87970b9aa324170c35ff8dc3bf0055d284e8f007279e28703d05dd",
+      "totals": {
+        "observed": 51
+      },
+      "unchanged": 8
+    }
+  },
+  "reference": "0.18",
+  "schema": 1
+}
