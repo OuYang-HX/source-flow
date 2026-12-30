@@ -1,0 +1,536 @@
+{
+  "cases_sha256": "97c0b32b6f1f2329c04bf6a2ade69844ac9e0896ea0634c50a8c5c655188e01f",
+  "count": 165,
+  "inputs_sha256": "f3667330202cbdeec32e758d8194150bd92a836aadd3305566ab6c098ca78f4d",
+  "labels_sha256": "0cee7f9e646fd6d0b578ffd7fb40eafb16e686dd14dd8ad35b3f8290524e6ba1",
+  "strata": [
+    {
+      "count": 1,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "arkts",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "arkts",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "arkts",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 2,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "arkts",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "arkts",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "arkts",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 1,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "javascript",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "javascript",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "javascript",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 2,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "javascript",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "javascript",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "javascript",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 1,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "python",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "python",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "python",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 2,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "python",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "python",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "python",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 1,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "tsx",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "tsx",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "tsx",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 2,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "tsx",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "tsx",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "tsx",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 1,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "typescript",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "typescript",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "typescript",
+      "model": "record-text",
+      "split": "calibration"
+    },
+    {
+      "count": 2,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "typescript",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "typescript",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "typescript",
+      "model": "record-text",
+      "split": "heldout"
+    },
+    {
+      "count": 1,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "arkts",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "arkts",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "arkts",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 2,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "arkts",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "arkts",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "arkts",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 1,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "java",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "java",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "java",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 2,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "java",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "java",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "java",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 1,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "javascript",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "javascript",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "javascript",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 2,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "javascript",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "javascript",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "javascript",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 1,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "python",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "python",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "python",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 2,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "python",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "python",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "python",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 1,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "tsx",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "tsx",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "tsx",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 2,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "tsx",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "tsx",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "tsx",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 1,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "typescript",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "typescript",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "typescript",
+      "model": "return-text",
+      "split": "calibration"
+    },
+    {
+      "count": 2,
+      "expected": "unknown",
+      "group": "protection",
+      "language": "typescript",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "fixed",
+      "group": "regular",
+      "language": "typescript",
+      "model": "return-text",
+      "split": "heldout"
+    },
+    {
+      "count": 3,
+      "expected": "varies",
+      "group": "regular",
+      "language": "typescript",
+      "model": "return-text",
+      "split": "heldout"
+    }
+  ]
+}
