@@ -1,0 +1,1234 @@
+{
+  "entries": {
+    "byLanguage": {
+      "arkts": {
+        "protection": {
+          "cases": 5,
+          "hits": 25,
+          "misses": 0,
+          "passed": 5,
+          "rejected": 25,
+          "rows": 25,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 96,
+            "TN": 0,
+            "TP": 18,
+            "queued": 114
+          },
+          "cases": 24,
+          "comparisonCorrect": 114,
+          "comparisonWrong": 0,
+          "countCorrect": 114,
+          "countWrong": 0,
+          "hits": 114,
+          "misses": 0,
+          "negatives": 96,
+          "positives": 18,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 96,
+            "TP": 18,
+            "queued": 18
+          },
+          "rows": 114,
+          "unknown": 0
+        }
+      },
+      "c": {
+        "protection": {
+          "cases": 5,
+          "hits": 25,
+          "misses": 0,
+          "passed": 5,
+          "rejected": 25,
+          "rows": 25,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 96,
+            "TN": 0,
+            "TP": 18,
+            "queued": 114
+          },
+          "cases": 24,
+          "comparisonCorrect": 114,
+          "comparisonWrong": 0,
+          "countCorrect": 114,
+          "countWrong": 0,
+          "hits": 114,
+          "misses": 0,
+          "negatives": 96,
+          "positives": 18,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 96,
+            "TP": 18,
+            "queued": 18
+          },
+          "rows": 114,
+          "unknown": 0
+        }
+      },
+      "cpp": {
+        "protection": {
+          "cases": 5,
+          "hits": 25,
+          "misses": 0,
+          "passed": 5,
+          "rejected": 25,
+          "rows": 25,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 96,
+            "TN": 0,
+            "TP": 18,
+            "queued": 114
+          },
+          "cases": 24,
+          "comparisonCorrect": 114,
+          "comparisonWrong": 0,
+          "countCorrect": 114,
+          "countWrong": 0,
+          "hits": 114,
+          "misses": 0,
+          "negatives": 96,
+          "positives": 18,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 96,
+            "TP": 18,
+            "queued": 18
+          },
+          "rows": 114,
+          "unknown": 0
+        }
+      },
+      "go": {
+        "protection": {
+          "cases": 5,
+          "hits": 25,
+          "misses": 0,
+          "passed": 5,
+          "rejected": 25,
+          "rows": 25,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 96,
+            "TN": 0,
+            "TP": 18,
+            "queued": 114
+          },
+          "cases": 24,
+          "comparisonCorrect": 114,
+          "comparisonWrong": 0,
+          "countCorrect": 114,
+          "countWrong": 0,
+          "hits": 114,
+          "misses": 0,
+          "negatives": 96,
+          "positives": 18,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 96,
+            "TP": 18,
+            "queued": 18
+          },
+          "rows": 114,
+          "unknown": 0
+        }
+      },
+      "java": {
+        "protection": {
+          "cases": 5,
+          "hits": 25,
+          "misses": 0,
+          "passed": 5,
+          "rejected": 25,
+          "rows": 25,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 96,
+            "TN": 0,
+            "TP": 18,
+            "queued": 114
+          },
+          "cases": 24,
+          "comparisonCorrect": 114,
+          "comparisonWrong": 0,
+          "countCorrect": 114,
+          "countWrong": 0,
+          "hits": 114,
+          "misses": 0,
+          "negatives": 96,
+          "positives": 18,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 96,
+            "TP": 18,
+            "queued": 18
+          },
+          "rows": 114,
+          "unknown": 0
+        }
+      },
+      "javascript": {
+        "protection": {
+          "cases": 5,
+          "hits": 25,
+          "misses": 0,
+          "passed": 5,
+          "rejected": 25,
+          "rows": 25,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 96,
+            "TN": 0,
+            "TP": 18,
+            "queued": 114
+          },
+          "cases": 24,
+          "comparisonCorrect": 114,
+          "comparisonWrong": 0,
+          "countCorrect": 114,
+          "countWrong": 0,
+          "hits": 114,
+          "misses": 0,
+          "negatives": 96,
+          "positives": 18,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 96,
+            "TP": 18,
+            "queued": 18
+          },
+          "rows": 114,
+          "unknown": 0
+        }
+      },
+      "python": {
+        "protection": {
+          "cases": 5,
+          "hits": 25,
+          "misses": 0,
+          "passed": 5,
+          "rejected": 25,
+          "rows": 25,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 96,
+            "TN": 0,
+            "TP": 18,
+            "queued": 114
+          },
+          "cases": 24,
+          "comparisonCorrect": 114,
+          "comparisonWrong": 0,
+          "countCorrect": 114,
+          "countWrong": 0,
+          "hits": 114,
+          "misses": 0,
+          "negatives": 96,
+          "positives": 18,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 96,
+            "TP": 18,
+            "queued": 18
+          },
+          "rows": 114,
+          "unknown": 0
+        }
+      },
+      "rust": {
+        "protection": {
+          "cases": 5,
+          "hits": 25,
+          "misses": 0,
+          "passed": 5,
+          "rejected": 25,
+          "rows": 25,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 96,
+            "TN": 0,
+            "TP": 18,
+            "queued": 114
+          },
+          "cases": 24,
+          "comparisonCorrect": 114,
+          "comparisonWrong": 0,
+          "countCorrect": 114,
+          "countWrong": 0,
+          "hits": 114,
+          "misses": 0,
+          "negatives": 96,
+          "positives": 18,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 96,
+            "TP": 18,
+            "queued": 18
+          },
+          "rows": 114,
+          "unknown": 0
+        }
+      },
+      "tsx": {
+        "protection": {
+          "cases": 5,
+          "hits": 25,
+          "misses": 0,
+          "passed": 5,
+          "rejected": 25,
+          "rows": 25,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 96,
+            "TN": 0,
+            "TP": 18,
+            "queued": 114
+          },
+          "cases": 24,
+          "comparisonCorrect": 114,
+          "comparisonWrong": 0,
+          "countCorrect": 114,
+          "countWrong": 0,
+          "hits": 114,
+          "misses": 0,
+          "negatives": 96,
+          "positives": 18,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 96,
+            "TP": 18,
+            "queued": 18
+          },
+          "rows": 114,
+          "unknown": 0
+        }
+      },
+      "typescript": {
+        "protection": {
+          "cases": 5,
+          "hits": 25,
+          "misses": 0,
+          "passed": 5,
+          "rejected": 25,
+          "rows": 25,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 96,
+            "TN": 0,
+            "TP": 18,
+            "queued": 114
+          },
+          "cases": 24,
+          "comparisonCorrect": 114,
+          "comparisonWrong": 0,
+          "countCorrect": 114,
+          "countWrong": 0,
+          "hits": 114,
+          "misses": 0,
+          "negatives": 96,
+          "positives": 18,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 96,
+            "TP": 18,
+            "queued": 18
+          },
+          "rows": 114,
+          "unknown": 0
+        }
+      }
+    },
+    "issues": [],
+    "protection": [
+      {
+        "id": "canvas-arkts-25",
+        "language": "arkts",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-arkts-26",
+        "language": "arkts",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-arkts-27",
+        "language": "arkts",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-arkts-28",
+        "language": "arkts",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-arkts-29",
+        "language": "arkts",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-c-25",
+        "language": "c",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-c-26",
+        "language": "c",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-c-27",
+        "language": "c",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-c-28",
+        "language": "c",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-c-29",
+        "language": "c",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-cpp-25",
+        "language": "cpp",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-cpp-26",
+        "language": "cpp",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-cpp-27",
+        "language": "cpp",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-cpp-28",
+        "language": "cpp",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-cpp-29",
+        "language": "cpp",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-go-25",
+        "language": "go",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-go-26",
+        "language": "go",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-go-27",
+        "language": "go",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-go-28",
+        "language": "go",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-go-29",
+        "language": "go",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-java-25",
+        "language": "java",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-java-26",
+        "language": "java",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-java-27",
+        "language": "java",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-java-28",
+        "language": "java",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-java-29",
+        "language": "java",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-javascript-25",
+        "language": "javascript",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-javascript-26",
+        "language": "javascript",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-javascript-27",
+        "language": "javascript",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-javascript-28",
+        "language": "javascript",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-javascript-29",
+        "language": "javascript",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-python-25",
+        "language": "python",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-python-26",
+        "language": "python",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-python-27",
+        "language": "python",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-python-28",
+        "language": "python",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-python-29",
+        "language": "python",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-rust-25",
+        "language": "rust",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-rust-26",
+        "language": "rust",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-rust-27",
+        "language": "rust",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-rust-28",
+        "language": "rust",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-rust-29",
+        "language": "rust",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-tsx-25",
+        "language": "tsx",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-tsx-26",
+        "language": "tsx",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-tsx-27",
+        "language": "tsx",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-tsx-28",
+        "language": "tsx",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-tsx-29",
+        "language": "tsx",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-typescript-25",
+        "language": "typescript",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-typescript-26",
+        "language": "typescript",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-typescript-27",
+        "language": "typescript",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-typescript-28",
+        "language": "typescript",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      },
+      {
+        "id": "canvas-typescript-29",
+        "language": "typescript",
+        "passed": true,
+        "rejected": 5,
+        "rows": 5
+      }
+    ],
+    "sites": 700,
+    "targets": 290,
+    "total": {
+      "protection": {
+        "cases": 50,
+        "hits": 250,
+        "misses": 0,
+        "passed": 50,
+        "rejected": 250,
+        "rows": 250,
+        "solved": 0
+      },
+      "regular": {
+        "allCorrect": 240,
+        "baseline": {
+          "FN": 0,
+          "FP": 960,
+          "TN": 0,
+          "TP": 180,
+          "queued": 1140
+        },
+        "cases": 240,
+        "comparisonCorrect": 1140,
+        "comparisonWrong": 0,
+        "countCorrect": 1140,
+        "countWrong": 0,
+        "hits": 1140,
+        "misses": 0,
+        "negatives": 960,
+        "positives": 180,
+        "refined": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 960,
+          "TP": 180,
+          "queued": 180
+        },
+        "rows": 1140,
+        "unknown": 0
+      }
+    }
+  },
+  "growth": {
+    "byLanguage": {
+      "arkts": {
+        "protection": {
+          "cases": 0,
+          "hits": 0,
+          "misses": 0,
+          "passed": 0,
+          "rejected": 0,
+          "rows": 0,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 12,
+            "TN": 0,
+            "TP": 12,
+            "queued": 24
+          },
+          "cases": 24,
+          "comparisonCorrect": 24,
+          "comparisonWrong": 0,
+          "countCorrect": 24,
+          "countWrong": 0,
+          "hits": 24,
+          "misses": 0,
+          "negatives": 12,
+          "positives": 12,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 12,
+            "TP": 12,
+            "queued": 12
+          },
+          "rows": 24,
+          "unknown": 0
+        }
+      },
+      "c": {
+        "protection": {
+          "cases": 0,
+          "hits": 0,
+          "misses": 0,
+          "passed": 0,
+          "rejected": 0,
+          "rows": 0,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 12,
+            "TN": 0,
+            "TP": 12,
+            "queued": 24
+          },
+          "cases": 24,
+          "comparisonCorrect": 24,
+          "comparisonWrong": 0,
+          "countCorrect": 24,
+          "countWrong": 0,
+          "hits": 24,
+          "misses": 0,
+          "negatives": 12,
+          "positives": 12,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 12,
+            "TP": 12,
+            "queued": 12
+          },
+          "rows": 24,
+          "unknown": 0
+        }
+      },
+      "cpp": {
+        "protection": {
+          "cases": 0,
+          "hits": 0,
+          "misses": 0,
+          "passed": 0,
+          "rejected": 0,
+          "rows": 0,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 12,
+            "TN": 0,
+            "TP": 12,
+            "queued": 24
+          },
+          "cases": 24,
+          "comparisonCorrect": 24,
+          "comparisonWrong": 0,
+          "countCorrect": 24,
+          "countWrong": 0,
+          "hits": 24,
+          "misses": 0,
+          "negatives": 12,
+          "positives": 12,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 12,
+            "TP": 12,
+            "queued": 12
+          },
+          "rows": 24,
+          "unknown": 0
+        }
+      },
+      "go": {
+        "protection": {
+          "cases": 0,
+          "hits": 0,
+          "misses": 0,
+          "passed": 0,
+          "rejected": 0,
+          "rows": 0,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 12,
+            "TN": 0,
+            "TP": 12,
+            "queued": 24
+          },
+          "cases": 24,
+          "comparisonCorrect": 24,
+          "comparisonWrong": 0,
+          "countCorrect": 24,
+          "countWrong": 0,
+          "hits": 24,
+          "misses": 0,
+          "negatives": 12,
+          "positives": 12,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 12,
+            "TP": 12,
+            "queued": 12
+          },
+          "rows": 24,
+          "unknown": 0
+        }
+      },
+      "java": {
+        "protection": {
+          "cases": 0,
+          "hits": 0,
+          "misses": 0,
+          "passed": 0,
+          "rejected": 0,
+          "rows": 0,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 12,
+            "TN": 0,
+            "TP": 12,
+            "queued": 24
+          },
+          "cases": 24,
+          "comparisonCorrect": 24,
+          "comparisonWrong": 0,
+          "countCorrect": 24,
+          "countWrong": 0,
+          "hits": 24,
+          "misses": 0,
+          "negatives": 12,
+          "positives": 12,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 12,
+            "TP": 12,
+            "queued": 12
+          },
+          "rows": 24,
+          "unknown": 0
+        }
+      },
+      "javascript": {
+        "protection": {
+          "cases": 0,
+          "hits": 0,
+          "misses": 0,
+          "passed": 0,
+          "rejected": 0,
+          "rows": 0,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 12,
+            "TN": 0,
+            "TP": 12,
+            "queued": 24
+          },
+          "cases": 24,
+          "comparisonCorrect": 24,
+          "comparisonWrong": 0,
+          "countCorrect": 24,
+          "countWrong": 0,
+          "hits": 24,
+          "misses": 0,
+          "negatives": 12,
+          "positives": 12,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 12,
+            "TP": 12,
+            "queued": 12
+          },
+          "rows": 24,
+          "unknown": 0
+        }
+      },
+      "python": {
+        "protection": {
+          "cases": 0,
+          "hits": 0,
+          "misses": 0,
+          "passed": 0,
+          "rejected": 0,
+          "rows": 0,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 12,
+            "TN": 0,
+            "TP": 12,
+            "queued": 24
+          },
+          "cases": 24,
+          "comparisonCorrect": 24,
+          "comparisonWrong": 0,
+          "countCorrect": 24,
+          "countWrong": 0,
+          "hits": 24,
+          "misses": 0,
+          "negatives": 12,
+          "positives": 12,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 12,
+            "TP": 12,
+            "queued": 12
+          },
+          "rows": 24,
+          "unknown": 0
+        }
+      },
+      "rust": {
+        "protection": {
+          "cases": 0,
+          "hits": 0,
+          "misses": 0,
+          "passed": 0,
+          "rejected": 0,
+          "rows": 0,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 12,
+            "TN": 0,
+            "TP": 12,
+            "queued": 24
+          },
+          "cases": 24,
+          "comparisonCorrect": 24,
+          "comparisonWrong": 0,
+          "countCorrect": 24,
+          "countWrong": 0,
+          "hits": 24,
+          "misses": 0,
+          "negatives": 12,
+          "positives": 12,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 12,
+            "TP": 12,
+            "queued": 12
+          },
+          "rows": 24,
+          "unknown": 0
+        }
+      },
+      "tsx": {
+        "protection": {
+          "cases": 0,
+          "hits": 0,
+          "misses": 0,
+          "passed": 0,
+          "rejected": 0,
+          "rows": 0,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 12,
+            "TN": 0,
+            "TP": 12,
+            "queued": 24
+          },
+          "cases": 24,
+          "comparisonCorrect": 24,
+          "comparisonWrong": 0,
+          "countCorrect": 24,
+          "countWrong": 0,
+          "hits": 24,
+          "misses": 0,
+          "negatives": 12,
+          "positives": 12,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 12,
+            "TP": 12,
+            "queued": 12
+          },
+          "rows": 24,
+          "unknown": 0
+        }
+      },
+      "typescript": {
+        "protection": {
+          "cases": 0,
+          "hits": 0,
+          "misses": 0,
+          "passed": 0,
+          "rejected": 0,
+          "rows": 0,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 24,
+          "baseline": {
+            "FN": 0,
+            "FP": 12,
+            "TN": 0,
+            "TP": 12,
+            "queued": 24
+          },
+          "cases": 24,
+          "comparisonCorrect": 24,
+          "comparisonWrong": 0,
+          "countCorrect": 24,
+          "countWrong": 0,
+          "hits": 24,
+          "misses": 0,
+          "negatives": 12,
+          "positives": 12,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 12,
+            "TP": 12,
+            "queued": 12
+          },
+          "rows": 24,
+          "unknown": 0
+        }
+      }
+    },
+    "issues": [],
+    "protection": [],
+    "sites": 850,
+    "targets": 240,
+    "total": {
+      "protection": {
+        "cases": 0,
+        "hits": 0,
+        "misses": 0,
+        "passed": 0,
+        "rejected": 0,
+        "rows": 0,
+        "solved": 0
+      },
+      "regular": {
+        "allCorrect": 240,
+        "baseline": {
+          "FN": 0,
+          "FP": 120,
+          "TN": 0,
+          "TP": 120,
+          "queued": 240
+        },
+        "cases": 240,
+        "comparisonCorrect": 240,
+        "comparisonWrong": 0,
+        "countCorrect": 240,
+        "countWrong": 0,
+        "hits": 240,
+        "misses": 0,
+        "negatives": 120,
+        "positives": 120,
+        "refined": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 120,
+          "TP": 120,
+          "queued": 120
+        },
+        "rows": 240,
+        "unknown": 0
+      }
+    },
+    "totalEntries": {
+      "correct": 1920,
+      "differences": [],
+      "expected": 1920,
+      "located": 1920,
+      "unlocated": 0
+    }
+  }
+}

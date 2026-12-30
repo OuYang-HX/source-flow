@@ -1,4 +1,4 @@
-# source-flow 0.45.0
+# source-flow 0.46.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -92,6 +92,7 @@
 | [`local_assertions`](evaluation/quality/assertions.md) | 完整断言在启用、禁用两种模式下，哪些输入失败、通过、提前返回或未抵达？ | Java 和 Python，至多 8 个布尔形参。Java 支持部分局部字符串和整数表达式。 |
 | [`stable_constraints`](evaluation/quality/stable.md) | 局部整数复制、偏移和有符号回绕后，这个表达式有哪些可能取值？ | Java，无环路径，至多四次稳定复制和一次常量偏移。 |
 | [`finite_assertions`](evaluation/quality/branches.md) | 一条断言首次通过后，在循环后续访问中还会失败吗？ | Java，区分两种断言模式，支持有界循环、传统 switch、局部写入、部分私有常量和静态助手。 |
+| [`loop_work`](evaluation/quality/nests.md) | 输入规模改变时，最内层执行多少次？所有层合计的多项式次数是多少？ | 十种过程语法中由单个整数参数界定的 1 至 6 层规则循环。可选具体规模与上限或最高次数约定。保留循环和边界的字节证据 |
 | [`scoped_symbols`、`allocation_contexts`](evaluation/quality/numeric.md) | 标识符属于哪次声明？新建的具体对象能否确定调用目标？ | Java 传统 switch、异常参数与普通对象分配，区分完整、部分和未决的调用链 |
 | [`inferred_constraints`、`finite_influence`](evaluation/quality/numeric.md) | 结果比静态类型的范围更小吗？只改变一个形参会改变结果吗？ | Java 整数表达式的额外限制，含[调用适用性和返回位置](evaluation/quality/calls.md)、[接收者与实现定位](evaluation/quality/projections.md)。形参影响需要明确给出有限输入区间 |
 | [`native_updates`、`go_updates`、`number_bits`](evaluation/quality/numeric.md) | 一次赋值或位操作保留了数学整数结果吗？ | C、C++ 的数据模型和输入区间，Go 的计数器更新，JavaScript、TypeScript、TSX 的 Number 位操作 |
@@ -509,6 +510,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.44 重复比较与分页](evaluation/quality/prepared.md)在 300 份短文件上用同一基线连续比较四个版本，含准备共节省约 16% 至 19% 的时间。单次比较没有稳定收益。8,192 条报告的默认分页输出分配峰值降低约 42%。[15 个 Java 教学组的独立对照](evaluation/quality/lesson_results.md)只有 38/310 个正例方法获得同号位置，追加可达性判断没有改变队列。
 
 [0.45 有限断言的逐次访问与性能](evaluation/quality/visits.md)用 120 道新题核对 744 行输入，24 道题中有 75 行首次通过、后续失败。新旧答案相同。四个拒答对照按登记通过两个。358 个请求轮换顺序后，三端首次查询累计耗时下降约 23% 至 27%。固定顺序仍有分组变慢。
+
+[0.46 多语言循环计数](evaluation/quality/nests.md)用十种语法各两套独立课堂题，核对最内层次数及全部层次的总次数。在明确预算下，两个送审队列分别从 1,140 行降至 180 行、从 240 题降至 120 题，未漏掉超预算项。50 道范围外题都拒答。[累计目录](evaluation/quality/results/nest/overview.csv)记录有练习的 193/957 个编号，7 个有公开教学计分，107 个有条件事实，79 个仅有语法例对。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

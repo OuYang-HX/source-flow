@@ -1,0 +1,6 @@
+id: classroom-tsx
+language: Tsx
+severity: info
+message: Classroom loop position
+rule:
+  kind: for_statement

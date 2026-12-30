@@ -1,0 +1,6 @@
+id: classroom-cpp
+language: Cpp
+severity: info
+message: Classroom loop position
+rule:
+  kind: for_statement

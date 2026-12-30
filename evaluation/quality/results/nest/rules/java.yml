@@ -1,0 +1,6 @@
+id: classroom-java
+language: Java
+severity: info
+message: Classroom loop position
+rule:
+  kind: for_statement

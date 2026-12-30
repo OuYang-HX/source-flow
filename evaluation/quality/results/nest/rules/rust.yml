@@ -1,0 +1,6 @@
+id: classroom-rust
+language: Rust
+severity: info
+message: Classroom loop position
+rule:
+  kind: for_expression

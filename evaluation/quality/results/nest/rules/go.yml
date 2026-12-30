@@ -1,0 +1,6 @@
+id: classroom-go
+language: Go
+severity: info
+message: Classroom loop position
+rule:
+  kind: for_statement

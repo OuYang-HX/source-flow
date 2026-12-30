@@ -1,0 +1,6 @@
+id: classroom-typescript
+language: TypeScript
+severity: info
+message: Classroom loop position
+rule:
+  kind: for_statement

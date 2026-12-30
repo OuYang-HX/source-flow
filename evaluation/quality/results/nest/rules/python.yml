@@ -1,0 +1,6 @@
+id: classroom-python
+language: Python
+severity: info
+message: Classroom loop position
+rule:
+  kind: for_statement

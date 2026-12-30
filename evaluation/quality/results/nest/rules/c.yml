@@ -1,0 +1,6 @@
+id: classroom-c
+language: C
+severity: info
+message: Classroom loop position
+rule:
+  kind: for_statement

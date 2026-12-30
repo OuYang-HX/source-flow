@@ -1,0 +1,127 @@
+{
+  "engineSha256": "8cebeaa0e1fed12667b37687f487f758ccd96621cb38285aa4a1a24a7afadd40",
+  "evidence": {
+    "observations.json": "a0dbee3a6aca652fa803ae9f21515b1152aae4c3950410192038fbfba81da4f1",
+    "rules/arkts.yml": "9264d1a11772af5e743bf03249a23ea53e50cabcb04e7188b68ab3907f9349b7",
+    "rules/c.yml": "dab54118707557ba791073780d33a30625cd94954e41ba0b7890518304d7b872",
+    "rules/cpp.yml": "8b6976ada3527845a0e7b8b2ca603b6a296e37280ebd3370d9683d65c0e1064f",
+    "rules/go.yml": "7b51fcc04595e1a15ad1d9305df8e30abcb4eb70cd1a743a4ce6fe3c7d645201",
+    "rules/java.yml": "0298940cd14e35c77003bcbfdcbedd56cb08db231f517dfb9334d69000f316f0",
+    "rules/javascript.yml": "eae76f1618652ce6e85a2adfe5c2ac67a9d62c034d16152e0f829d6d050cd87d",
+    "rules/python.yml": "d44b6811000893f3bf0d636d5de2a2c3090e2ddc3dc229ed2176a0ef3778dfd6",
+    "rules/rust.yml": "b06ae2ef8d2aa3ea0727a0140f6572e43bcd64b0d622173927ab774f994f3442",
+    "rules/tsx.yml": "2eac9179a052fb6e35eef056f088960fbb285e52707bb6f4f76750ccc972d3bb",
+    "rules/typescript.yml": "1db270d3f07752300402edb5e43b7e5e2a448c2e1b46493b9d1a7301a497bf9f"
+  },
+  "panels": {
+    "answers": "1cd02d113105f5314437e798184c9b7278dc26e3909f3cef58f73fb460d1e417",
+    "observations": "a0dbee3a6aca652fa803ae9f21515b1152aae4c3950410192038fbfba81da4f1",
+    "registrations": {
+      "entries": "d39284b285d66b7ef3593554d319bdf1c67b06d43feb66422a569da1604ad77c",
+      "growth": "95ffde82e6a83e135bb04993a1a615cd93d6fa1c0946fae19fbb6d71bef0eeac"
+    },
+    "summary": {
+      "entries": {
+        "protection": {
+          "cases": 50,
+          "hits": 250,
+          "misses": 0,
+          "passed": 50,
+          "rejected": 250,
+          "rows": 250,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 240,
+          "baseline": {
+            "FN": 0,
+            "FP": 960,
+            "TN": 0,
+            "TP": 180,
+            "queued": 1140
+          },
+          "cases": 240,
+          "comparisonCorrect": 1140,
+          "comparisonWrong": 0,
+          "countCorrect": 1140,
+          "countWrong": 0,
+          "hits": 1140,
+          "misses": 0,
+          "negatives": 960,
+          "positives": 180,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 960,
+            "TP": 180,
+            "queued": 180
+          },
+          "rows": 1140,
+          "unknown": 0
+        }
+      },
+      "growth": {
+        "protection": {
+          "cases": 0,
+          "hits": 0,
+          "misses": 0,
+          "passed": 0,
+          "rejected": 0,
+          "rows": 0,
+          "solved": 0
+        },
+        "regular": {
+          "allCorrect": 240,
+          "baseline": {
+            "FN": 0,
+            "FP": 120,
+            "TN": 0,
+            "TP": 120,
+            "queued": 240
+          },
+          "cases": 240,
+          "comparisonCorrect": 240,
+          "comparisonWrong": 0,
+          "countCorrect": 240,
+          "countWrong": 0,
+          "hits": 240,
+          "misses": 0,
+          "negatives": 120,
+          "positives": 120,
+          "refined": {
+            "FN": 0,
+            "FP": 0,
+            "TN": 120,
+            "TP": 120,
+            "queued": 120
+          },
+          "rows": 240,
+          "unknown": 0
+        }
+      }
+    },
+    "supplemental": [
+      {
+        "contract": "nested-innermost-entry-budget",
+        "cwe": 834,
+        "language": "java",
+        "negative": 96,
+        "negativeRetained": 0,
+        "positive": 18,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "nested-innermost-entry-budget",
+        "cwe": 834,
+        "language": "python",
+        "negative": 96,
+        "negativeRetained": 0,
+        "positive": 18,
+        "positiveMissed": 0,
+        "unknown": 0
+      }
+    ]
+  },
+  "schema": 1
+}

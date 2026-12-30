@@ -1,0 +1,276 @@
+{
+  "checks": {
+    "changed": "f61aa617b755236c6047198ef9235aff77742b8a00aa4d48bcce76f0a6ff4861",
+    "engine": "8cebeaa0e1fed12667b37687f487f758ccd96621cb38285aa4a1a24a7afadd40",
+    "expected": "bac20c45525f8a740df663184a6f966ae3e2d75ca0c29ca6fa914eb680bd3f4b",
+    "groups": "b610f97ed855eade96957c5ac219499a290b35062c8195625b44a062e1dd71f8",
+    "jobs": "1a533308df56bb92282f865d6465f6403fbfa979e179a6a7c688891814d4cea9",
+    "observations": "a0dbee3a6aca652fa803ae9f21515b1152aae4c3950410192038fbfba81da4f1",
+    "raw": "1cd02d113105f5314437e798184c9b7278dc26e3909f3cef58f73fb460d1e417",
+    "rules": {
+      "arkts": "9264d1a11772af5e743bf03249a23ea53e50cabcb04e7188b68ab3907f9349b7",
+      "c": "dab54118707557ba791073780d33a30625cd94954e41ba0b7890518304d7b872",
+      "cpp": "8b6976ada3527845a0e7b8b2ca603b6a296e37280ebd3370d9683d65c0e1064f",
+      "go": "7b51fcc04595e1a15ad1d9305df8e30abcb4eb70cd1a743a4ce6fe3c7d645201",
+      "java": "0298940cd14e35c77003bcbfdcbedd56cb08db231f517dfb9334d69000f316f0",
+      "javascript": "eae76f1618652ce6e85a2adfe5c2ac67a9d62c034d16152e0f829d6d050cd87d",
+      "python": "d44b6811000893f3bf0d636d5de2a2c3090e2ddc3dc229ed2176a0ef3778dfd6",
+      "rust": "b06ae2ef8d2aa3ea0727a0140f6572e43bcd64b0d622173927ab774f994f3442",
+      "tsx": "2eac9179a052fb6e35eef056f088960fbb285e52707bb6f4f76750ccc972d3bb",
+      "typescript": "1db270d3f07752300402edb5e43b7e5e2a448c2e1b46493b9d1a7301a497bf9f"
+    }
+  },
+  "engineTree": "21d8c28cee1ba457bbc4661835bd32305e7be05f",
+  "experiments": {
+    "evaluation/quality/drawing_degree.md": "4d364fadafa913eda8a5caeddce07a571b639beabf99535dfdf86b33dfa825cb",
+    "evaluation/quality/drawing_degree.py": "ab37986437cb7045d5acf07e363b6bc98550b57a2d8f9a364f2faefd9448015f",
+    "evaluation/quality/nest_anchors.py": "f55479737f022bab09e74788254503a1e0bba03e8a3b85afe81e75fd75ca13e9",
+    "evaluation/quality/nest_cases.md": "076ef1303a5815e24d48e27e1e7b1597955e1981ca63f6ea84d5c144c91bb644",
+    "evaluation/quality/nest_cases.py": "a5bf28f3ce85e5a05aa8b062be8a833ba391c1d9b0a3eab93dd8dd87922fd0c2",
+    "evaluation/quality/nest_cost.py": "cf7963f9279caf8fa5d06638a16c51f70aded2686a15b487776e38d989f96b82",
+    "evaluation/quality/nest_grading.py": "915d9fdd8f61dc7673071a0c30d11bb1e90c1d0e1c100a824701df3b5d485c38",
+    "evaluation/quality/nest_plan.md": "a033d0641e8f924a9c74a77332a445c5fd2b0bf820331e3606c3c083a5f74007",
+    "evaluation/quality/nest_probe.py": "a0648af5eb11681dfeef42531d568e8d782dabc1c9a3131368efdf643ebe400e",
+    "evaluation/quality/nest_study.py": "871ca4b602c4ed6b9179dc99c8c08ae0f70dd7406e2136d1e642dc079c34f62e",
+    "evaluation/quality/results/drawing_degree/registration.json": "95ffde82e6a83e135bb04993a1a615cd93d6fa1c0946fae19fbb6d71bef0eeac",
+    "evaluation/quality/results/nest/answers.json.gz": "ae9ef6b8daf7e43247a52ca523ef97117087bef1b1ed86a4e0335316d487f4d8",
+    "evaluation/quality/results/nest/census.json": "946717b6ada2b0db15417d7c1bc05f1a6596f16981972ee6dd5f06ad1ddd8c5e",
+    "evaluation/quality/results/nest/checks.json": "fc206d2a1ee93907507c8c4cc2cb14705f2ffd0ec56495d3fd8f97757c46f7ae",
+    "evaluation/quality/results/nest/coverage.json": "60aed8eb089a21bbfcb7ab900c1726b86b32f3beb977109ebd65295aba1d1828",
+    "evaluation/quality/results/nest/facts.csv": "3539fa95a6d76bb8fe49755b74b1e8ef2eacf6edc0cbb659cf1b859d25961807",
+    "evaluation/quality/results/nest/linux-a.json.gz": "c0441431d6f34b8a31f48ab4dcc909f9aab8f5b9a150c5353903a26849cb2d36",
+    "evaluation/quality/results/nest/linux-b.json.gz": "93ead292d1c6341be75bc29a16cf03e80c39c7fa8f753ab2fdfbb72e078d876b",
+    "evaluation/quality/results/nest/observations.json": "a0dbee3a6aca652fa803ae9f21515b1152aae4c3950410192038fbfba81da4f1",
+    "evaluation/quality/results/nest/overview.csv": "a78b9e5bae51c5a0ff0437353412acd6d91b08868d22477ecce03ce770c5badd",
+    "evaluation/quality/results/nest/pr47-a.json": "f205878a67534649fb2e414a4af2003cc11226c8644ae0bc8622c822a48dcb69",
+    "evaluation/quality/results/nest/pr47-b.json": "7fa897f8431000da23e8fad599b35f3060f6fe736ec0e8b067d589cf48b1d118",
+    "evaluation/quality/results/nest/pr47-c.json": "86eeffbd94c67f1920987cb16e3552277d96ce9e8eac3a08b77301ed90ab594d",
+    "evaluation/quality/results/nest/pr47-d.json": "5aa63c709e257ad4f35a06b47fc459d8fb6aa51384dc935496a92cf6e9979fe8",
+    "evaluation/quality/results/nest/pr47-e.json": "b39cfbc62bfa6b987f2dd1d33d361b2e25897be5338cf4a9ef24440b2b5802bc",
+    "evaluation/quality/results/nest/pr47-f.json": "537acacc078038e2b24a9deca0997708b2ac85b003420ed9f39dc4bc728acdae",
+    "evaluation/quality/results/nest/pr47-g.json": "33e027f28311f4faa6c2934c2239cd19d2fb66105a687498f5405415f2feebeb",
+    "evaluation/quality/results/nest/pr47-h.json": "2dd8883c8f5396f34a42c74cf7c291543df3974fcaf5c2724909820f89bbea3b",
+    "evaluation/quality/results/nest/prior47.json": "e6fff11687f52a0e582a60184391b5aec687f1c1d424e2654a5825db3db32b54",
+    "evaluation/quality/results/nest/rules/arkts.yml": "9264d1a11772af5e743bf03249a23ea53e50cabcb04e7188b68ab3907f9349b7",
+    "evaluation/quality/results/nest/rules/c.yml": "dab54118707557ba791073780d33a30625cd94954e41ba0b7890518304d7b872",
+    "evaluation/quality/results/nest/rules/cpp.yml": "8b6976ada3527845a0e7b8b2ca603b6a296e37280ebd3370d9683d65c0e1064f",
+    "evaluation/quality/results/nest/rules/go.yml": "7b51fcc04595e1a15ad1d9305df8e30abcb4eb70cd1a743a4ce6fe3c7d645201",
+    "evaluation/quality/results/nest/rules/java.yml": "0298940cd14e35c77003bcbfdcbedd56cb08db231f517dfb9334d69000f316f0",
+    "evaluation/quality/results/nest/rules/javascript.yml": "eae76f1618652ce6e85a2adfe5c2ac67a9d62c034d16152e0f829d6d050cd87d",
+    "evaluation/quality/results/nest/rules/python.yml": "d44b6811000893f3bf0d636d5de2a2c3090e2ddc3dc229ed2176a0ef3778dfd6",
+    "evaluation/quality/results/nest/rules/rust.yml": "b06ae2ef8d2aa3ea0727a0140f6572e43bcd64b0d622173927ab774f994f3442",
+    "evaluation/quality/results/nest/rules/tsx.yml": "2eac9179a052fb6e35eef056f088960fbb285e52707bb6f4f76750ccc972d3bb",
+    "evaluation/quality/results/nest/rules/typescript.yml": "1db270d3f07752300402edb5e43b7e5e2a448c2e1b46493b9d1a7301a497bf9f",
+    "evaluation/quality/results/nest/summary.json": "28b1e65fd12747bca3cb7e69c561ca8f606a808153fba9925b756ec2a2dba509",
+    "evaluation/quality/results/nest/timings.json": "7d52b1366f1892b63ce1c4617bc08f4233cda6608d44fc05a47f55aac0a27ecc",
+    "evaluation/quality/results/nest/windows.json.gz": "ef6f2a032527c95f4f40f0ecf467e1c7a42149752da8535f348cc070d36833c3",
+    "evaluation/quality/results/nest_cases/registration.json": "d39284b285d66b7ef3593554d319bdf1c67b06d43feb66422a569da1604ad77c",
+    "tests/test_counted_headers.py": "d89c1284c0016df0585683a086d8c33c8f645606d4190bcaa8d16724e3f567f9",
+    "tests/test_drawing_degree.py": "471fcf6847548c75bcc3c31c642b52f8ff70e100b59b0d63095d6503fa439bcd",
+    "tests/test_loop_syntax.py": "a57f5076642daf338a8c00452cca58d077885285c25101ff939817f970c81c1f",
+    "tests/test_loop_work.py": "1aa9c7a57eda02471d375d9f0a5ae800e12ca4456bdf736a5a0f6598ad23fd51",
+    "tests/test_nest_anchors.py": "d055d92bb19c85f8f118db3332fb0fde24ef7a0160a213961ce5d677bc7979f2",
+    "tests/test_nest_cases.py": "f24302e42533195791524b329cf9e0a331693780e8a4a41dfbda56f89a813b6d",
+    "tests/test_nest_cost.py": "6da3d8c12f677385b25490eff0427f95692fd8be832d8490f798d30947955d82",
+    "tests/test_nest_counts.py": "e7af4f42353155a05f46c4eb2c01bb62e264892cfb3136cf88956d7175fdc395",
+    "tests/test_nest_grading.py": "550493656aa3c33066dbd498442bef76cf2c67eb96c6c7d6150181dab4224697"
+  },
+  "lockTree": "324ebad1d55578bece448d9e4ffd1594c9a11362",
+  "matchingHashes": {
+    "hash-visits": "43a88d1d03fa995929196f9eef65c48388d15ad9d43ed830a89cb744922a8662",
+    "hash33": "23d464383726b6a7824133d13b238f7ce4543bfe35f7103dff5e1f52efa045e8",
+    "hash37": "8be9bbd7bfdfd8d1d056972d66963f677db87e7ae295372eeb94f423bfdfffa7",
+    "hash39": "e7ec2b83710fce36a9e5c979ffeeea5243197fe6f0fd839c011f14cdf18ef30f",
+    "hash40": "ffefc8b4ae327fe585520858756364397ada48bd7efa75fbbd880d16250c329d",
+    "hash41": "f3df9c867645c61b01043c41bf737a75e57992d3e1c73ef8deaf47bc78429787",
+    "hash42": "5115661edbb0cf3a636c11f680dd895baaf1c684a162bb4207f3bd9c29ae1027",
+    "hash43": "52c74afa98fd1986bbf439360b34a7c421b0fff93a93d867c0acf4478ac69ef6",
+    "hash44": "fe41fc01b6c6454b5d108b64fef5032115b7c93db37b649333a05f46ac3a6480",
+    "hash47": "fc206d2a1ee93907507c8c4cc2cb14705f2ffd0ec56495d3fd8f97757c46f7ae",
+    "prior47": "e6fff11687f52a0e582a60184391b5aec687f1c1d424e2654a5825db3db32b54",
+    "sql-transfer": "818622cb08ee6b3d926d74212ef56a0d2ab27d42ab12246ffeb7874362297446",
+    "updates": "cb05636238c1d8e68839a03ed607dd18d9d9596c8c815091f722714717fb016b"
+  },
+  "pr": {
+    "pr": {
+      "first": {
+        "base": {
+          "medianMs": 20.296,
+          "p95Ms": 26.057,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 20.258,
+          "p95Ms": 25.751,
+          "samples": 192
+        }
+      }
+    },
+    "reachability": {
+      "first": {
+        "base": {
+          "medianMs": 119.878,
+          "p95Ms": 142.174,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 119.713,
+          "p95Ms": 138.581,
+          "samples": 192
+        }
+      },
+      "repeat": {
+        "base": {
+          "medianMs": 2.491,
+          "p95Ms": 3.255,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 2.481,
+          "p95Ms": 3.106,
+          "samples": 192
+        }
+      }
+    },
+    "state,constraints": {
+      "first": {
+        "base": {
+          "medianMs": 131.992,
+          "p95Ms": 159.375,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 132.912,
+          "p95Ms": 153.16,
+          "samples": 192
+        }
+      },
+      "repeat": {
+        "base": {
+          "medianMs": 6.265,
+          "p95Ms": 9.182,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 6.349,
+          "p95Ms": 8.345,
+          "samples": 192
+        }
+      }
+    }
+  },
+  "protected": {
+    "39": {
+      "census.json": "ff0be4b908ab083ea54a5700e59af27db917219f50ed73009481b4b2b2e04b1a",
+      "coverage.json": "3b4969164baacf9d8c20b9af5309ec1d835293e9500ee614cb85fdf93a4f3154",
+      "facts.csv": "445d88aecf836dea1665e8a8e1c4b605e82dd519aea4257429275497c9a18efe",
+      "observations.json": "f67d6c06d21339d5eed7d715ba00c083f4f9d72d82f5d7028dc015c3373513c6",
+      "overview.csv": "c4a4cfc8de890fd32776c9ee5800410b795c8ca1249c5d1f87c79f94004a94b6",
+      "summary.json": "89263eb0a6952fe38a25de2a4218b0f37b9e70cfc970d275ab91b329bbcb9680"
+    },
+    "40": {
+      "observations.json": "57cde4d3ce7c0a7c32a69547ae455d84fca869d834d5b36202fd00c00fb59e23",
+      "summary.json": "c2b1b5cd4abe12a7481ba7152271b49d035379eddca6f31f2c2cba892dc3265c"
+    },
+    "41": {
+      "census.json": "cffd7a059c56b24b4079d594156ca40ca996f28ad797f22b99012e12d44a809f",
+      "coverage.json": "b47e1e96d66944ae45c36ebaed7a00e7fbbe92ff8d557d20d273c9b76a43f20f",
+      "facts.csv": "5db0de91addaac5a6cb3289d11fd96797b03dfc5872f9c799efec6895783f528",
+      "observations.json": "b6faaeeedbe1064fb31429a11d6dcc6dd8f062b2a90581274d9da5cfa41ec41a",
+      "overview.csv": "930b25b270b3101e495b5bf2900313a351f27c50e3998af2c3dcd74dc67281d1",
+      "summary.json": "2fa6bcb3d633c5188301a34a7afa211faacb0601ced0ace69b9def6af87bbd77"
+    },
+    "42": {
+      "observations.json": "a249d397c92957420564ce35bcabb0ced7f4d1fba0ba37c13b80cbe0c0094acb",
+      "summary.json": "6218c5d9c4970647cb58806ee6feccc31af3c67453061c555d1f1a1c740b88e8"
+    },
+    "43": {
+      "observations.json": "c602ad7c73dc86a671bd387fd2070ccc8916f7fe49c1a2c91f79e79fe3b8c7a5",
+      "summary.json": "0d45d76144e11b9973012f0b6956977b2f6bad5b64012331807cf179341661a7"
+    }
+  },
+  "stage": {
+    "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+    "astGrep": "ast-grep 0.51.4",
+    "currentEngineSha256": "8cebeaa0e1fed12667b37687f487f758ccd96621cb38285aa4a1a24a7afadd40",
+    "example": "pass",
+    "julietCCSha256": "ada9d7e1c323d283446df3f55bdee0d00bda1fed786785fe98764d58688f38eb",
+    "manifests": {
+      "evaluation/manifest.json": {
+        "constant": 23,
+        "exact": 37,
+        "exact_rate": 1.0,
+        "finite": 5,
+        "kind_matches": 37,
+        "missing": 0,
+        "total": 37,
+        "unexpected": 0,
+        "unknown": 9,
+        "unknown_rate": 0.24324324324324326,
+        "wrong_constant": 0
+      },
+      "evaluation/paired/manifest.json": {
+        "constant": 0,
+        "exact": 25,
+        "exact_rate": 1.0,
+        "finite": 25,
+        "kind_matches": 25,
+        "missing": 0,
+        "total": 25,
+        "unexpected": 0,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "wrong_constant": 0
+      }
+    },
+    "platforms": [
+      {
+        "arch": "x86_64",
+        "git": "git version 2.54.0",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.18"
+      },
+      {
+        "arch": "x86_64",
+        "git": "git version 2.47.3",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      },
+      {
+        "arch": "AMD64",
+        "git": "git version 2.56.1.windows.2",
+        "os": "Windows",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      }
+    ],
+    "skipped": 0,
+    "sortedSourceSha256": "efb8df4120d00c0ac2f96233fa6f5cae65d602740dee0cb02be6631a931d2b94",
+    "success": true,
+    "taxonomySha256": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+    "testsRun": 3152,
+    "trace": {
+      "captures": 590494,
+      "engineSha256": "e7ffb1e1fc939ba5c91661d858df21f3d8acfe4255449dbf439983c558a18756",
+      "files": 46177,
+      "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+      "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21"
+    },
+    "trackedFiles": 2860,
+    "tree": "0ee0ba9ad2db2b7a3a61fac287f51589d92fc9cc",
+    "verificationTests": [
+      "unittest discover -s tests"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+id: classroom-arkts
+language: arkts
+severity: info
+message: Classroom loop position
+rule:
+  kind: for_statement

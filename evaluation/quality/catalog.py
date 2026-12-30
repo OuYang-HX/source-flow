@@ -15,7 +15,7 @@ from jstring.languages import canonical
 from . import evidence
 from .replay import _check, _json
 
-ROOT = evidence.ROOT / "results" / "assertions"
+ROOT = evidence.ROOT / "results" / "nest"
 GRAMMARS = tuple(matrix.GRAMMARS)
 OBSERVED = frozenset({"pair", "juliet", "fact"})
 
@@ -144,6 +144,25 @@ def lookup(number, language, folder=ROOT):
     if score or (result["sourceFacts"] or {}).get("contract") == "assertion-enabled-boolean-domain":
         from .assertion_study import rule_docs
         result["pack"], result["rules"] = rule_docs(lang)
+    if number in {407, 834} and result["sourceFacts"]:
+        from . import nest_study
+        contract = nest_study.BOARDS[number][1]
+        active = result["sourceFacts"]["contract"] == contract
+        if not active:
+            info = json.loads((folder / "coverage.json").read_bytes())
+            extra = [x for x in info.get("classroom", {}).get("supplemental", [])
+                     if (x.get("cwe"), x.get("language"), x.get("contract")) == (number, lang, contract)]
+            if extra:
+                _check(len(extra) == 1, "duplicate supplemental fact")
+                result["supplementalFacts"] = extra
+                active = True
+        if active:
+            path, rules = nest_study.rules(nest_study.ROOT, lang)
+            pack = nest_study.ROOT.relative_to(evidence.ROOT.parents[1]).as_posix() + "/" + path
+            if "supplementalFacts" in result:
+                result["supplementalLocator"] = dict(pack=pack, rules=rules)
+            else:
+                result.update(pack=pack, rules=rules)
     return result
 
 
