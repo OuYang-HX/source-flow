@@ -1,0 +1,162 @@
+{
+  "candidate": {
+    "blind": {
+      "adapter": "4b164dd869d08e4e07eb229b75a67036c961037c114c191293b2a918a77644f6",
+      "controlsPerArm": 12,
+      "development": {
+        "labels": "a7e4cb690d6330b7439d06e551d5fa7c6b1b49c1be02e010d4ccd1ed887e4e1c",
+        "questions": "0565f390b2edfcb619dc05e8a47010400837516b2b9be8a5d8820e4b0e32da1b",
+        "score": "c17b35729ba99c100f82ad6ff5807a9a3dd231d269941b3edb2e82a99e36041e"
+      },
+      "familiesPerArm": 42,
+      "mathPerArm": 156,
+      "pressurePerArm": 12,
+      "questionsPerArm": 168,
+      "splitCommitment": "1d0396e4563579a8e0787993f842b7b31c526210a96edf44ea8210650a2025dc"
+    },
+    "checks": {
+      "classroom_positions": "a0341d3582de27384941db3b4f6c8128123fc51c99209f60bb1ab18a58fde54c",
+      "evaluation_order": "661bb94c108603917ce3857cb20213b97014359349387d6e6c1bf216e4c95860",
+      "event_balance": "d22ff5c2ff9128503a8a0a6513c874912a93355336f18256de58a723c245a76b",
+      "guarded_events": "ab7f061933eec10f2f5bace8eca172310a76fd116ed3218956a16e192707b09b",
+      "integer_replay": "ecf999aa389b8d8b4ce8e10924516621e09369c7ba4fb900f5ba395f1e7fd013",
+      "ledger_examples": "840fc1bdbceff1629a946e967f416dbb0382107681bb3d0c4059d0b8b6381202",
+      "review_dependencies": "1f4673b05ec4c478a57f5156cabfdabe55fcdd286f7eebec29a5dc9b40d9a48c"
+    },
+    "classroom": {
+      "count": 912,
+      "facts": {
+        "event_balance": 300,
+        "event_protocol": 420,
+        "guarded_events": 192
+      },
+      "groups": {
+        "1419/all": 26,
+        "1419/mixed": 64,
+        "1419/none": 10,
+        "179/all": 28,
+        "179/mixed": 38,
+        "179/none": 10,
+        "180/all": 28,
+        "180/mixed": 46,
+        "180/none": 10,
+        "181/all": 36,
+        "181/mixed": 56,
+        "455/all": 52,
+        "455/mixed": 38,
+        "455/none": 10,
+        "667/all": 20,
+        "667/mixed": 40,
+        "764/all": 30,
+        "764/mixed": 20,
+        "764/none": 10,
+        "765/all": 30,
+        "765/mixed": 20,
+        "765/none": 10,
+        "826/all": 36,
+        "826/mixed": 38,
+        "826/none": 10,
+        "832/all": 20,
+        "832/mixed": 30,
+        "832/none": 10,
+        "909/all": 46,
+        "909/mixed": 20,
+        "909/none": 10,
+        "911/all": 20,
+        "911/mixed": 40
+      },
+      "inputs": "7b12daa71c6bbbc0083c26b1c54c3d734313a3684ecfaab8ee978fef84f1c983",
+      "labels": "248f65e76933f5c5b5aa2a7fea8a4a4b379f0d12acf4cf49a3cc13963ba19b87",
+      "selectors": {
+        "anchors": 4180,
+        "files": 912,
+        "inputs": "114eb8603c44fe61c8f1d691ea9ef0b5e314ffafde3ee055f5a5a229d1435b8e",
+        "selectors": "48fc52bfcadaa6bfa675fd32ff5b7c2e135738b988416758db62f0a9a622e4bb"
+      }
+    },
+    "comparison": "1b7f630421b380c75adb90bf5479c019b67be405299dbe5751c729703144f8a9",
+    "engine": "891416c0da4a4f4f472b075a941159838776bed5d409a50f730457a8bc908a6b",
+    "engineTree": "392c44e8bbad27b7954027af1f0cb548fa9a8f98",
+    "plan": {
+      "performance": "paired PR, timed edits, all #111 including scenarios and line overlap separately",
+      "previous": "previously opened groups are regression only",
+      "primary": "joint score within the complete family-disjoint group, state and bounds also separate",
+      "reruns": "both orders, detached repeats and every historical panel, no changed grades or thresholds",
+      "unknown": "report refusal deviations even if a type interval is valid"
+    },
+    "protocol": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21",
+    "supplemental": [
+      "986b69779015018a6f69288cb2de0fbfdbc9ce95aca5f1599c2e0405ee8a8c02",
+      "926a07dc3007625f0cf3338f8ac02907d3210db2ee457aa64051d4e8cd8c6585"
+    ],
+    "views": [
+      "partition_state",
+      "partition_constraints"
+    ]
+  },
+  "registrationSha256": "327ff90da0f75445b987146e8640fc74a5bb57309ed017210787aad7289eeb4d",
+  "schema": 1,
+  "seed": "d0eba4e031d53bf7ca70f6e6abca395a8bc764d8dd4c2a801eb4012698ff649b",
+  "split": {
+    "commitment": "1d0396e4563579a8e0787993f842b7b31c526210a96edf44ea8210650a2025dc",
+    "script": "4b164dd869d08e4e07eb229b75a67036c961037c114c191293b2a918a77644f6",
+    "splits": {
+      "development": {
+        "controls": 12,
+        "families": 42,
+        "labels": "a7e4cb690d6330b7439d06e551d5fa7c6b1b49c1be02e010d4ccd1ed887e4e1c",
+        "numerical": 156,
+        "questions": "0565f390b2edfcb619dc05e8a47010400837516b2b9be8a5d8820e4b0e32da1b",
+        "requests": 168,
+        "selections": {
+          "expression": 84,
+          "method": 84
+        },
+        "strata": {
+          "argument-write": 12,
+          "coupled": 12,
+          "derived": 12,
+          "early": 12,
+          "mixed": 12,
+          "nested": 12,
+          "ordered": 12,
+          "overload": 12,
+          "pressure": 12,
+          "repeat": 12,
+          "rewrite": 12,
+          "scope": 12,
+          "unary": 12,
+          "unknown": 12
+        }
+      },
+      "holdout": {
+        "controls": 12,
+        "families": 42,
+        "labels": "a60121022737d6f3b0938617372bb0ebe4d8d655b4083ce8ff48f40226dde2a5",
+        "numerical": 156,
+        "questions": "43c8e0dd04d7aa1d8c17d2868ce5fab6c751de0e433aba68b588293928fa098f",
+        "requests": 168,
+        "selections": {
+          "expression": 84,
+          "method": 84
+        },
+        "strata": {
+          "argument-write": 12,
+          "coupled": 12,
+          "derived": 12,
+          "early": 12,
+          "mixed": 12,
+          "nested": 12,
+          "ordered": 12,
+          "overload": 12,
+          "pressure": 12,
+          "repeat": 12,
+          "rewrite": 12,
+          "scope": 12,
+          "unary": 12,
+          "unknown": 12
+        }
+      }
+    }
+  }
+}

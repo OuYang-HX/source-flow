@@ -22,7 +22,7 @@ from .py_bindings import _Scope, _Unknown as _ScopeUnknown
 
 _TS = {"typescript", "tsx", "arkts"}
 _ECMA = _TS | {"javascript"}
-_TYPES = {"java": b"boolean", "python": b"bool", "go": b"bool", "c": b"_Bool", "cpp": b"bool",
+_TYPES = {"java": b"boolean", "python": b"bool", "go": b"bool", "c": b"_Bool", "cpp": b"bool", "rust": b"bool",
           **dict.fromkeys(_TS, b"boolean")}
 _SIMPLE = "expected a pure atomic statement"
 _TEST = "expected a condition over immutable Boolean parameters"
@@ -63,6 +63,11 @@ def _formals(flow, file, unit):
             _check(flow.ev._c_bool_context(file, name), "uncertain C Boolean spelling")
     elif lang == "javascript":
         _check(not slots, "untyped parameters outside the Boolean model")
+    elif lang == "rust" and slots:
+        root = flow.ev.root_of(file)
+        _check(fn.parent == root and all(c.type == "function_item" for c in children(root))
+               and flow.primitive_context(file, lang), "uncertain Rust Boolean spelling")
+    _check(not slots or lang in _TYPES, _SHAPE)
     reserved = {b"bool", b"true", b"false", b"_"} if lang == "go" else set()
     for p in slots:
         _check(_name(p) not in reserved, _SHAPE)
@@ -78,6 +83,9 @@ def _formals(flow, file, unit):
             _check(parent.type == "parameter_declaration" and children(parent) == [annotation, p], _SHAPE)
         elif lang == "java":
             _check(not parent.child_by_field_name("dimensions"), _SHAPE)
+        elif lang == "rust":
+            _check(parent.type == "parameter" and children(parent) == [p, annotation] and
+                   annotation.type == "primitive_type", _SHAPE)
         _check(annotation and annotation.text == _TYPES[lang]
                and unit.bindings.declaration(p) == p, _SHAPE)
     names = {p.text for p in slots}

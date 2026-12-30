@@ -71,6 +71,31 @@ class TestGuardedEvents(unittest.TestCase):
             changed["witnesses"][0][field] = bad
             self.assertNotEqual(oracle.classify(q, label, changed, graph), "exact")
 
+    def test_rust_bool_and_complement(self):
+        code = "fn frame(flag: bool) { if flag {note();} if flag {pose();} }"
+        for text, state in ((code, 1), (code.replace("flag {pose", "!flag {pose"), 0)):
+            report = _read("rs", text)
+            self.assertTrue(report["complete"], report["reasons"])
+            self.assertEqual((report["inputCount"], report["reachedInputs"]), (2, 1))
+            self.assertEqual(report["states"], [state])
+
+    def test_rust_unproved_boolean_declarations_are_unknown(self):
+        code = "fn frame(flag: bool) { note(); pose(); }"
+        for text in ("type bool=u8;" + code, "use surface::bool;" + code, "use surface::*;" + code,
+                     code.replace("bool", "i16"), code.replace("flag", "mut flag"),
+                     code.replace("note()", "note(flag)")):
+            result = _read("rs", text, trigger="note(flag)" if "note(flag)" in text else "note()")
+            self.assertFalse(result["complete"], text)
+            self.assertTrue(result["reasons"])
+
+    def test_rust_public_exit_contract(self):
+        file, text = "frame.rs", "fn frame(x: bool){ if x { note(); } pose(); }"
+        start = text.index("note()")
+        spec = dict(events=[dict(start=start, end=start+6, next=[1, 1])], allowed=[1], initial=0, phase="exit")
+        view = Inspector({file: text})
+        reply = view.assess(file, 0, len(text), fact="guarded_events", contract=spec)
+        self.assertEqual(reply["facts"]["guarded_events"]["status"], "mixed")
+
     def test_realizable_order_and_disjoint_support(self):
         code = ("def draw(solid: bool, small: bool):\n"
                 "    if solid and small: note()\n    if solid or small: pose()\n")
