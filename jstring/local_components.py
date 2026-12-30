@@ -29,17 +29,21 @@ def _isolated(owner, lang):
     return aliased
 
 
-def describe(callers, file, node, unit, *, argument=False):
-    return _describe(callers, file, node, unit, _Local, argument=argument)
+def describe(callers, file, node, unit, *, argument=False, eager=False):
+    return _describe(callers, file, node, unit, _Local, argument=argument, eager=eager)
 
 
-def _describe(callers, file, node, unit, model, *, argument=False):
+def _describe(callers, file, node, unit, model, *, argument=False, eager=False):
     result = dict(kind="argument-sources", scope="function-components", indexUsed=False,
                   complete=False, status="unsupported", comparison="unknown", nodes=[], reasons=[],
                   assumptions=["local structural data only, no control or path feasibility",
                                "ordinary scalar '+' operands, no dynamic or indirect writes",
                                "no value, external control or caller inference"])
     query = model(ArgumentSources(callers), file, unit)
+    if eager:
+        query.eager = True
+        result["operators"] = "eager"
+        result["assumptions"][1] = "primitive eager operators without overloads, dynamic or indirect writes"
     try:
         if argument:
             from .argument_selection import require_argument
@@ -59,6 +63,7 @@ class _Local(_Transfer):
     """Share syntax suffixes. Track both alternative and simultaneous dependencies."""
 
     expand = False
+    eager = False
 
     selected_operand = None
     native_check = None
@@ -142,7 +147,7 @@ class _Local(_Transfer):
             if self.expand:
                 op, refs, child_frame = self.expand_children(node, row, frame)
             else:
-                op, refs = self.children(node)
+                op, refs = self.children(node, row)
             if not refs:
                 raise Unsupported("no complete component")
             self.links += len(refs)
@@ -150,8 +155,8 @@ class _Local(_Transfer):
                 raise Exhausted("local component edge limit exceeded")
             row.update(kind=op, edges=[])
             mask = height = 0
-            # Alternatives take union. Both operands of + are present, so a
-            # parameter-free expansion exists only if each admits one.
+            # Alternatives take union. A parameter-free eager expression
+            # requires a parameter-free expansion of every operand.
             only_literals_possible = True
             for child, write in refs:
                 dest, part, level = self.visit(child, depth+1, child_frame)
@@ -162,19 +167,24 @@ class _Local(_Transfer):
                 height = max(height, level+1)
                 only_literals_possible &= bool(part & _LITERAL)
                 mask |= part
-            if op == "plus" and not only_literals_possible:
+            if op in {"plus", "binary", "scalar-sources"} and not only_literals_possible:
                 mask &= ~_LITERAL
         row["comparison"] = _CLASS[mask]
         self.done[key] = idx, mask, height
         return self.done[key]
 
-    def children(self, node):
+    def children(self, node, row):
         if node.type == "identifier":
             return "read", self.writes(node)
         if node.type == "parenthesized_expression":
             parts = _parts(node)
             if len(parts) == 3:
                 return "group", [(parts[1], None)]
+        if self.eager and node.type in {"binary_operator", "binary_expression", "unary_operator", "unary_expression"}:
+            from .eager_operators import operation
+            symbol, operands = operation(node, self.unit.lang)
+            row["operator"] = symbol
+            return ("unary" if len(operands) == 1 else "binary"), [(item, None) for item in operands]
         if node.type in {"binary_operator", "binary_expression"}:
             parts = _parts(node)
             if len(parts) == 3 and parts[1].type == "+":
@@ -188,6 +198,8 @@ class _Local(_Transfer):
                 arms = [node.child_by_field_name(k) for k in ("consequence", "alternative")]
                 if all(arms):
                     return "alternatives", [(arm, None) for arm in arms]
+        if self.eager:
+            raise Unsupported("expected a literal, local copy, primitive arithmetic or result arms")
         raise Unsupported("expected a literal, local copy, plus expression or result arms")
 
     def writes(self, node):

@@ -211,6 +211,10 @@ def _bind(ev, file, node, fact, obj):
                 _require(type(obj["selection"]) is str and obj["selection"] == "argument",
                          "expected an entire positional argument")
                 extra = ("selection",)
+            if "operators" in obj:
+                _require(type(obj["operators"]) is str and obj["operators"] == "eager",
+                         "expected eager operators")
+                extra += ("operators",)
             if type(obj["boundary"]) is str and obj["boundary"] == "snapshot":
                 from .snapshot_components import describe
                 if "resolution" in obj:
@@ -219,7 +223,7 @@ def _bind(ev, file, node, fact, obj):
                     extra += ("resolution",)
                     if "effects" in obj:
                         _require("selection" in obj and type(obj["effects"]) is str
-                                 and obj["effects"] == "scalar-writes",
+                                 and obj["effects"] in ("scalar-writes", "scalar-aliases"),
                                  "expected a complete C++ argument for scalar writes")
                         extra += ("effects",)
                 _shape(obj, "boundary", "returns", *extra)
@@ -774,10 +778,13 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 service = view._ensure_flow() if "choices" in obj else view._ensure_callers()
-                if "effects" in obj:
-                    answer = describe(service, file, node, unit, argument=True, direct_names=True, scalar_writes=True)
-                elif "resolution" in obj:
-                    answer = describe(service, file, node, unit, argument="selection" in obj, direct_names=True)
+                if obj.get("boundary") == "snapshot":
+                    answer = describe(service, file, node, unit, argument="selection" in obj,
+                                      direct_names="resolution" in obj, eager="operators" in obj,
+                                      scalar_writes=obj.get("effects") == "scalar-writes",
+                                      scalar_aliases=obj.get("effects") == "scalar-aliases")
+                elif "operators" in obj:
+                    answer = describe(service, file, node, unit, argument="selection" in obj, eager=True)
                 elif "selection" in obj:
                     answer = describe(service, file, node, unit, argument=True)
                 else:
@@ -816,9 +823,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             answer["status"] = "exhausted"
     if fact == "finite_assertions" and answer.get("complete"):
         answer = _detach_visits(answer)
-    elif fact == "argument_sources":
+    elif fact in ("argument_sources", "boolean_outcomes"):
         # The selector projection expands private points. The local DAG,
-        # return frames and text partitions are built fresh for each query.
+        # return frames, text partitions and Boolean reports are fresh.
         # No published container belongs to an Inspector or another request.
         pass
     elif fact != "sequence_state":

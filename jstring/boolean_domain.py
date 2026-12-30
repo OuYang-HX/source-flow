@@ -64,8 +64,7 @@ def _evaluate(formula, columns, full):
     return visit(formula, 0)
 
 
-def solve(formula, nullable: tuple[bool, ...]) -> dict:
-    """Use mixed-radix row numbers, with the last input varying fastest."""
+def _domain(nullable):
     if (type(nullable) is not tuple or not 1 <= len(nullable) <= 16
             or any(type(flag) is not bool for flag in nullable)):
         raise ValueError("invalid boolean domain")
@@ -78,14 +77,25 @@ def solve(formula, nullable: tuple[bool, ...]) -> dict:
 
     full = (1 << size) - 1
     strides, columns = zip(*_axes(radices, size))
+    return radices, strides, columns, full
+
+
+def _witness(mask, strides, radices):
+    if not mask:
+        return None
+    row = (mask & -mask).bit_length() - 1
+    return [(False, True, None)[row // s % r] for s, r in zip(strides, radices)]
+
+
+def solve(formula, nullable: tuple[bool, ...]) -> dict:
+    """Use mixed-radix row numbers, with the last input varying fastest."""
+    return _solution(formula, nullable)[0]
+
+
+def _solution(formula, nullable):
+    radices, strides, columns, full = _domain(nullable)
     result = _evaluate(formula, columns, full)
     masks = {"true": result.yes, "false": result.no, "null": full ^ (result.yes | result.no)}
-
-    def witness(mask):
-        if not mask:
-            return None
-        row = (mask & -mask).bit_length() - 1
-        return [(False, True, None)[row // s % r] for s, r in zip(strides, radices)]
 
     # Align every alternative with its False row. A change in either truth
     # bit detects all transitions, including those to or from UNKNOWN.
@@ -97,6 +107,6 @@ def solve(formula, nullable: tuple[bool, ...]) -> dict:
     return {
         "verdict": next(("always-" + key for key, mask in masks.items() if mask == full), "mixed"),
         "counts": {key: mask.bit_count() for key, mask in masks.items()},
-        "witnesses": {key: witness(mask) for key, mask in masks.items()},
+        "witnesses": {key: _witness(mask, strides, radices) for key, mask in masks.items()},
         "essential": essential,
-    }
+    }, (radices, strides, result, full.bit_length())

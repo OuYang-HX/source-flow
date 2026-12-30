@@ -16,15 +16,24 @@ from .local_components import _CLASS, _LINKS, _LITERAL, _PARAM
 from .structure import FUNCTIONS, SyntaxIndexExhausted, function_name
 
 
-def describe(callers, file, node, unit, *, argument=False, direct_names=False, scalar_writes=False):
+def describe(callers, file, node, unit, *, argument=False, direct_names=False, scalar_writes=False,
+             scalar_aliases=False, eager=False):
     """Build a fresh answer. Neither unresolved nor truncated routes certify closure."""
-    query = _Snapshot(ArgumentSources(callers), file, unit)
+    model = _Snapshot
+    if scalar_aliases:
+        from .scalar_components import ScalarSnapshot
+        model = ScalarSnapshot
+    query = model(ArgumentSources(callers), file, unit)
     result = dict(kind="argument-sources", scope="snapshot-return-components",
                   complete=False, status="unsupported", comparison="unknown", nodes=[], reasons=[],
                   assumptions=["resolved direct positional callers in the supplied snapshot only",
                                "a parameter without such callers remains open",
                                "same-file helpers, ordinary scalar operations, no indirect writes",
                                "structural data only, no path, value or external control inference"])
+    if eager:
+        query.eager = True
+        result["operators"] = "eager"
+        result["assumptions"].append("primitive eager arithmetic and bitwise operands, no operator overloads")
     query.direct_names = direct_names
     query.excluded_calls = [] if scalar_writes else None
     if direct_names:
@@ -34,6 +43,12 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
         if argument:
             query.selected_operand = node
     try:
+        if scalar_aliases:
+            if unit.lang != "cpp" or not argument or not direct_names:
+                raise Unsupported("scalar aliases require a name-preserving C++ argument selection")
+            result["effects"] = "scalar-aliases"
+            result["assumptions"][2] = ("straight-line int and bool locals, direct lvalue references, "
+                                        "calls may write any scalar exposed so far, no concurrent writes")
         if scalar_writes:
             if unit.lang != "cpp" or not argument or not direct_names:
                 raise Unsupported("scalar writes require a name-preserving C++ argument selection")
@@ -59,6 +74,8 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
 
 
 class _Snapshot(_Expressions):
+    alias_sites = 0
+
     def trace(self, node, argument):
         self.return_scopes = {}
         self.calls = self.invocations = self.open_parameters = 0
@@ -110,7 +127,7 @@ class _Snapshot(_Expressions):
                 self.excluded_calls.append(_at(file, call))
                 return True
             self.native_check = check_call
-        self.prepare(roots[0], argument=argument)
+        self.prepare_roots(roots, argument)
         self.native_check = None
         start = len(self.nodes)
         ids = tuple(self.visit(node, 0)[0] for node in roots)
@@ -154,6 +171,9 @@ class _Snapshot(_Expressions):
         self.segments[marker] = ids, vectors
         return ids, vectors
 
+    def prepare_roots(self, roots, argument):
+        self.prepare(roots[0], argument=argument)
+
     def incoming(self, file, unit):
         if self.index is None:
             self.indexed = True
@@ -181,10 +201,10 @@ class _Snapshot(_Expressions):
                         masks[idx] = _LITERAL
                     else:
                         parts = [visit(edge["to"]) for edge in row["edges"]]
-                        # A parameter-free sum requires both operands to
+                        # A parameter-free result needs every operand to
                         # admit a literal expansion in the same invocation.
-                        masks[idx] = (_PARAM if row["kind"] == "plus" and _PARAM in parts
-                                      else self.union(parts))
+                        together = row["kind"] in {"plus", "binary", "scalar-sources"}
+                        masks[idx] = _PARAM if together and _PARAM in parts else self.union(parts)
                 return masks[idx]
 
             vectors.add(tuple(visit(i) for i in roots))
@@ -198,7 +218,7 @@ class _Snapshot(_Expressions):
         if len(set(self.signatures).union(owner for _, owner in self.owners)) > self.limits.functions:
             raise Exhausted("snapshot component function limit exceeded")
         heights = {}
-        sites = len(self.excluded_calls or ())
+        sites = len(self.excluded_calls or ()) + self.alias_sites
         for row in self.nodes:
             sites += 1 + sum(k in row for k in ("formal", "argument", "returned", "target"))
             sites += sum("definition" in e or "call" in e for e in row.get("edges", ()))

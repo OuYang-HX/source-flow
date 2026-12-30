@@ -223,6 +223,8 @@ def _fact_summary(side: dict) -> dict:
                         info[key] = [i for i, axis in enumerate(axes) if axis[key]]
         if name == "argument_sources" and "nodes" in fact:
             info["nodes"] = len(fact["nodes"])
+            if fact.get("operators") == "eager":
+                info["operators"] = "eager"
             if fact["complete"] and (fact.get("selection") == "argument"
                                      or fact.get("scope") == "snapshot-return-components"):
                 info["dataLeaves"] = _component_sites(fact["nodes"])
@@ -233,6 +235,11 @@ def _fact_summary(side: dict) -> dict:
                             unresolvedSites=fact["unresolvedSites"])
                 if fact.get("resolution") == "direct-names":
                     info["resolution"] = "direct-names"
+                if fact.get("effects") == "scalar-aliases":
+                    info["effects"] = "scalar-aliases"
+                    if fact["complete"]:
+                        info["aliasEvents"] = sum(e["role"] == "alias" for row in fact["nodes"]
+                                                  for e in row.get("events", ()))
                 if fact.get("effects") == "scalar-writes":
                     info["effects"] = "scalar-writes"
                     if fact["complete"]:
@@ -475,6 +482,9 @@ def context_pages(report: dict, *, max_bytes: int = 65536) -> Iterator[bytes]:
                 or type(pair.get("paired")) is not int or not 0 <= pair["paired"] <= 1024):
             raise ValueError("invalid context pairing summary")
         header["contextPairing"] = dict(paired=pair["paired"], limited=pair["limited"])
+    order = report.get("booleanAlignment")
+    if type(order) is str and order in ("position", "column"):
+        header["booleanAlignment"] = order
     if report.get("textAlignment") == "position":
         header["textAlignment"] = "position"
     header.update(sourceErrorCount=len(report["sourceErrors"]),
@@ -502,6 +512,9 @@ def context_pages(report: dict, *, max_bytes: int = 65536) -> Iterator[bytes]:
         if "difference" in item and "explainDifferences" in header:
             from .review_difference import brief as difference_brief
             data["difference"] = difference_brief(item["difference"])
+        if "booleanDelta" in item and "booleanAlignment" in header:
+            from .review_boolean import brief as boolean_brief
+            data["booleanDelta"] = boolean_brief(item["booleanDelta"])
         if "textDelta" in item and "textAlignment" in header:
             from .review_text import brief
             data["textDelta"] = brief(item["textDelta"])

@@ -16,8 +16,8 @@ _CALLS = 16
 _SHAPE = "expected one same-file scalar return with direct positional arguments"
 
 
-def describe(callers, file, node, unit, *, argument=False):
-    result = _describe(callers, file, node, unit, _Expressions, argument=argument)
+def describe(callers, file, node, unit, *, argument=False, eager=False):
+    result = _describe(callers, file, node, unit, _Expressions, argument=argument, eager=eager)
     result["scope"] = "function-return-components"
     result["assumptions"].append(
         "same-file direct positional calls only, helper parameters substituted by occurrence")
@@ -65,9 +65,10 @@ class _Expressions(_Local):
                 actual = frame.target.arguments[index]
                 row.update(index=index, formal=_at(self.file, formal), argument=_at(self.file, actual))
                 return "return-argument", [(actual, None)], frame.parent
-            _check(node.type in {"parenthesized_expression", "binary_operator", "binary_expression"},
+            _check(node.type in {"parenthesized_expression", "binary_operator", "binary_expression"}
+                   or self.eager and node.type in {"unary_operator", "unary_expression"},
                    _SHAPE)
-        op, refs = self.children(node)
+        op, refs = self.children(node, row)
         return op, refs, frame
 
     def invoke(self, call, row, frame):
@@ -95,8 +96,12 @@ class _Expressions(_Local):
         returned = _return_value(target, lang)
         # Validate all arguments, including ignored ones. Only a formal that
         # occurs in the returned expression can add an actual as a data leaf.
+        check = _actual
+        if self.eager:
+            from .eager_operators import validate_actual
+            check = validate_actual
         for actual in target.arguments:
-            _actual(self, owner, actual)
+            check(self, owner, actual)
         row.update(target=_at(file, target.unit), returned=_at(file, returned))
         child = _Frame(row["id"], callee, target, frame, depth)
         return "call-return", [(returned, None)], child

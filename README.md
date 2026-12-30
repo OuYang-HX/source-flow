@@ -1,4 +1,4 @@
-# source-flow 0.74.0
+# source-flow 0.75.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -15,6 +15,8 @@
 **两边选区本身都改了**，可用 [`--pair-by-context`](docs/paired-positions.zh.md) 试着合并原本无法配对的记录。只有外围字节相同且语法位置能唯一对应时才配对，仍需复核。碰到无关的未解析调用，可在确认名称绑定假设后使用 [`resolution="direct-names"`](docs/paired-positions.zh.md)。Java、Python 小型布尔流程也可查看每个指定组件的第一条调用路径。
 
 **判断其他调用是否可能改变当前读到的值时**，单文件 C++ 的少数直线程序可以显式选择[局部标量写入证明](docs/native-borrows.zh.md)。布尔条件可以从[形参或所读列取得输入顺序](docs/boolean-inputs.zh.md)，也可在 SQLite 无表查询中[核对某一结果列](docs/sql-columns.zh.md)。这些契约都沿用原有的 `decide` 和 `review` 入口。
+
+**实参含计算或引用时**，用 [`operators="eager"`](docs/eager-operators.zh.md) 追溯算术的所有操作数。C++ 可以显式选用[标量引用分析](docs/scalar-aliases.zh.md)，识别共享写入和此前保存的副本。两版布尔表达式的真假计数相同，也可能在不同的输入上为真。用 [`--align-boolean-inputs`](docs/boolean-pair.zh.md) 查看变化行数。三项都按需开启。
 
 **两版都能证明文本固定时**，内容仍可能变了。对布尔输入、局部字段别名和简单同文件辅助函数，可用 [`choices="composed-text"` 和 `--align-text-parameters`](docs/paired-text.zh.md) 按形参位置核对。结果区分文本变化与到达条件变化，只把行号或计数写入报告。
 

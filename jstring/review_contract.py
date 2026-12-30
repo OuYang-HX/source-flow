@@ -6,7 +6,7 @@ from .decisions import Request
 # Only scalar options that do not refer to an anchor in either revision.
 # _bind validates the exact keys, types and alternatives for each fact.
 _FIELDS = {
-    "argument_sources": {"boundary", "returns", "choices", "selection", "resolution", "effects"},
+    "argument_sources": {"boundary", "returns", "choices", "selection", "resolution", "effects", "operators"},
     "boolean_outcomes": {"inputs", "nulls"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
@@ -42,7 +42,7 @@ def evaluate(inspector, file, pending, fact, options, *, alignment=None):
             results = inspector.decide_many(requests)
         else:
             from .decisions import decide_many
-            results = decide_many(inspector, requests, _text_alignment=alignment)
+            results = decide_many(inspector, requests, _alignment=alignment)
         for span, decision in zip(part, results, strict=True):
             if decision.answer is None:
                 # Neither a missing exact node nor an exhausted solver can

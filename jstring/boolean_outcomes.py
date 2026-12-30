@@ -47,7 +47,7 @@ def unknown(reason):
                 essential=None, witnesses=None, reasons=[reason], evidence=[], assumptions=[])
 
 
-def describe(flow, file, node, unit, *, contract=None):
+def describe(flow, file, node, unit, *, contract=None, alignment=None):
     if contract is None:
         if is_strict():
             raise InvalidInput("expected explicit Boolean inputs")
@@ -77,7 +77,11 @@ def describe(flow, file, node, unit, *, contract=None):
             tree, declarations, uses = extract(flow, file, node, unit, names)
             if derived:
                 nullable = (contract.nulls == "possible",) * len(declarations)
-            answer = solve(tree, nullable)
+            if alignment is None:
+                answer = solve(tree, nullable)
+            else:
+                from .boolean_domain import _solution
+                answer, axes = _solution(tree, nullable)
         if derived:
             answer.update(inputOrder=contract.order, inputCount=len(declarations))
             if sql:
@@ -113,5 +117,8 @@ def describe(flow, file, node, unit, *, contract=None):
     else:
         assumptions.extend(["well-formed untransformed source, no external macros or primitive shadowing",
                             "selected expression at function entry, no caller constraints"])
-    return dict(kind="boolean-outcomes", complete=True, reasons=[], evidence=evidence,
+    fact = dict(kind="boolean-outcomes", complete=True, reasons=[], evidence=evidence,
                 assumptions=assumptions, **answer)
+    if alignment is not None:
+        alignment.record(fact, axes, tree, declarations, unit)
+    return fact

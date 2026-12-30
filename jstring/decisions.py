@@ -167,7 +167,7 @@ def _event_decision(view, item, node, previous, plans):
     return decision
 
 
-def decide_many(view, requests: Iterable[Request], *, _text_alignment=None) -> list[Decision]:
+def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[Decision]:
     """Preserve order, validate each contract separately and share only within this call.
 
     Reject a batch longer than 2048 before any analysis. Materialize outside
@@ -209,15 +209,18 @@ def decide_many(view, requests: Iterable[Request], *, _text_alignment=None) -> l
                             if events is None:
                                 events, plans = {}, {}
                             decision = _event_decision(view, item, node, events, plans)
-                        elif _text_alignment is not None:
+                        elif _alignment is not None:
                             from functools import partial
                             from .contracts import _assess_bound, _bind
                             # The paired reviewer uses the very same validation,
                             # solver and budget, with a private equality table.
                             describe, bound = _bind(ev, item.file, node, name, item.contract)
-                            if name != "argument_sources" or item.contract.get("choices") != "composed-text":
+                            if name == "boolean_outcomes":
+                                if item.contract.get("inputs") not in ("parameters", "columns"):
+                                    raise InvalidInput("alignment requires derived Boolean inputs")
+                            elif name != "argument_sources" or item.contract.get("choices") != "composed-text":
                                 raise InvalidInput("alignment requires the composed-text contract")
-                            solver = partial(describe, alignment=_text_alignment)
+                            solver = partial(describe, alignment=_alignment)
                             row = _assess_bound(view, item.file, node, name, item.contract, solver, bound)
                             decision = _answer(row, name)
                         else:
