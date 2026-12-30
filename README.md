@@ -582,6 +582,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
 
+[0.72 合并测量](evaluation/quality/trellis.md)中，十种过程语言的 420 道普通来源题按“有开放形参或未决就复核”计，待审从 420 降到 240。16 对 SQL 变更未能配对，保留双侧记录。另测单文件 100 个函数改 1 个的 `state` 比较，Linux A 上 192 对中位耗时 19.209 毫秒，不含 Git、扫描器和进程启动。
+
 [0.71 合并测量](evaluation/quality/paired.md)中，180 个普通文本问题有 90 个可变、90 个固定。按“可变或未决就复核”的约定，组合求值将这一组的待审数从 180 降至 90。另有 120 对普通 PR，单看分组会漏掉 36 对变化，按输入逐行比较后都识别出来。这项比较只提供事实，实际队列不变。多组件可达性组的 72 个普通问题有 4 个与预存行号不符。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。

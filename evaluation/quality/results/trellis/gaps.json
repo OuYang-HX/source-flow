@@ -1,0 +1,90 @@
+{
+  "cells": {
+    "fact": 738,
+    "juliet": 7,
+    "open": 8853,
+    "outside": 263,
+    "pair": 666
+  },
+  "explicitlyNamed": {
+    "fact": 50,
+    "juliet": 4,
+    "open": 270,
+    "pair": 67
+  },
+  "fullCatalog": {
+    "anyExercise": 206,
+    "cells": {
+      "fact": 738,
+      "juliet": 7,
+      "open": 8853,
+      "outside": 263,
+      "pair": 666
+    },
+    "codes": {
+      "fact": 120,
+      "open": 751,
+      "scored": 7,
+      "syntax": 79
+    },
+    "current": 957
+  },
+  "languageIndependent": {
+    "fact": 630,
+    "juliet": 4,
+    "open": 7190,
+    "outside": 99,
+    "pair": 547
+  },
+  "numberAbstraction": {
+    "Base": 519,
+    "Class": 128,
+    "Compound": 7,
+    "Pillar": 10,
+    "Variant": 293
+  },
+  "numberMappingUsage": {
+    "Allowed": 755,
+    "Allowed-with-Review": 101,
+    "Discouraged": 44,
+    "Prohibited": 57
+  },
+  "openByAbstraction": {
+    "Base": 4707,
+    "Class": 1110,
+    "Compound": 77,
+    "Pillar": 110,
+    "Variant": 2849
+  },
+  "openByNeed": {
+    "concurrency": 240,
+    "config": 899,
+    "control": 304,
+    "decompose": 540,
+    "design": 424,
+    "flow": 1887,
+    "hardware": 946,
+    "lifetime": 239,
+    "policy": 1806,
+    "runtime": 885,
+    "types": 300,
+    "value": 383
+  },
+  "openByReview": {
+    "1 直接核对源码证据": 3353,
+    "2 核对配置或环境": 1784,
+    "3 人工核对契约或设计": 2230,
+    "4 核对硬件资料": 946,
+    "5 先细分或补判断依据": 540
+  },
+  "selected": 10527,
+  "selectedNumbers": 957,
+  "statusNames": {
+    "fact": "条件事实",
+    "juliet": "教学计分",
+    "open": "未验证",
+    "outside": "所选练习范围外",
+    "pair": "语法对照"
+  },
+  "version": "5.1"
+}

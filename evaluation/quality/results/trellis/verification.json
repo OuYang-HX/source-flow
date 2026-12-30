@@ -1,0 +1,162 @@
+{
+  "baseline": "14476bbd8d7d1b8dc7583935bcc52b99b78a6fe08165a0289b5773824a19fd41",
+  "catalogArchive": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+  "commits": {
+    "before": "bba8d9607e575d5acb9085127b17e788280171b6",
+    "collected": "9158ccf40c822299eb90859bd9feeaa0bd08fa0d",
+    "freeze": "7a3f651667f46ea92eeb128fc07840fafd000274"
+  },
+  "engine": "d1908189e014f9ae8e49c7f514d567bbeb4f33363701f0f14491b7fb8c0b42b5",
+  "engineTree": "82f96fb8fd19624f7347feb51e46f33b992d1167",
+  "experiments": {
+    "evaluation/quality/frieze_cases.md": "8bdc72518aeec36b10dd5b35ab61e8c8e4a98bee28093a9170f2cc84928ece3e",
+    "evaluation/quality/frieze_cases.py": "09e700342497bb49256b610251ca0e2ba0d2ac641832c466e14903fa4a3334c9",
+    "evaluation/quality/gaps.md": "a6880c13096f957cec9c625dc5d946148099c950424ca2b67d3c9157ee285ade",
+    "evaluation/quality/gaps.py": "e5a88cfe22ae4b79f57f0747b55763b95636c9af0240dede7d5b63d049c96fe4",
+    "evaluation/quality/results/gaps/levels.csv": "a417dd165ea048d094d3bd7644aa0d22cc9b27b36a1c568ac1dffa53efff5ab0",
+    "evaluation/quality/results/trellis_cases/registration.json": "139615be5ad764f990d246d81b616b132206d1d8b5422abd3051f2cac1273728",
+    "evaluation/quality/snapshot_batches.md": "f82db8cc6f935062d854c58e8fe5c93388c33bcff1dd2f7f6baa198234a090ca",
+    "evaluation/quality/snapshot_batches.py": "a6725dd8a4a133b0d3d1583812a21c483b49194624e5272e5c4b7f8252b1bcd6",
+    "evaluation/quality/sprig_cases.md": "54a15d7f81056e9aa492eada8b4f4775e61c3e7fc1f3670498ead9a5e08a07e3",
+    "evaluation/quality/sprig_cases.py": "549d174d19c1a4541334a0cf1b263e666ecf0ef8a016ab866cf197c7d9256826",
+    "evaluation/quality/trellis_cost.py": "a03fd65e1e5e9ce154004ee4db789b7ac2db1ecedd660939fa70eb38607d01b7",
+    "evaluation/quality/trellis_oracle.py": "29f9405ae587bc6809ef221829158fbd4fcd3a26a39a82763e3e0b71f9acc9b2",
+    "evaluation/quality/trellis_plan.md": "8fa7bb62ecc8b207c34b6f702ca5149931c1a6140f0b9339a565f323632a0b0f",
+    "evaluation/quality/trellis_probe.py": "a04f9b1dc8d1baceec4456fc8c579554a77aad0c8de87cc8c15f8bfe2a2ca253",
+    "evaluation/quality/trellis_study.py": "4714762f9df6411071a191f75ae4d8fe4ed5c8be752c6175cc5f6f07de264d68",
+    "evaluation/quality/vine_cases.md": "1a804797eefe8626d5ea0d25df40f21243a219df4a85eff5914a17bff58455b8",
+    "evaluation/quality/vine_cases.py": "a86ec8460198f6379a073ae21cbf7ab736266fbb8713a8130ef46ac85aaf5fcb",
+    "tests/test_argument_selection.py": "6664f6e46183686286e028c502484813082d48969143b90f8268367d5387149e",
+    "tests/test_difference_cli.py": "dec6e42b7feef8025206863225529ce209969dfc110dddc396e81c96608d0f5f",
+    "tests/test_frieze_cases.py": "7fe0a80a688f413efe901bc3716b498666efd28300bc815af522fe3496733b86",
+    "tests/test_gaps.py": "4b637a7a92695e128b29549fd5c219eee44cdc1994051b5c494db8d55056d6fe",
+    "tests/test_on_demand_index.py": "74834d0a059a083787b39314387ebe1bda9db5e27031b7363c9ac9c25d797af8",
+    "tests/test_review_difference.py": "f80d4bd913ad4d95787e96f5e3fca810af39063bc7e6601f97aa04af604f3a19",
+    "tests/test_review_source_details.py": "d0870e7a4373875f88c4adecc4938c78151ce671260a675e89386595eb52b4a9",
+    "tests/test_snapshot_batches.py": "48c7a86582c2966c522269b2a3a38d8522dd9d5828160f7b1cb98ac46f74aa66",
+    "tests/test_snapshot_components.py": "bc67b93849b803c0cc287fdeea9bc21129c6fd2a86c77093fb1d222dafbcb1f0",
+    "tests/test_snapshot_payloads.py": "c5c98f8d4f1fb1253aaac94acf8c8eee0d33814ea86f961d8d8330ee22f1681b",
+    "tests/test_sprig_cases.py": "c083ef956a98d651ff80e958f422519dbcb5f5ab9d630dd38ddcdd2dbf3b059b",
+    "tests/test_trellis.py": "60223aa8ef99cfd749c2f04ff946f928619838bd020a54c129c18137dcd8c7db",
+    "tests/test_trellis_oracle.py": "9643113a20f925e1e6b700fe53803ced5ad33b220f2797fc415fde00eb8b25eb",
+    "tests/test_vine_cases.py": "e9cb61b40eab15617b916aa7095a7c04b09bd78eb66796e80fe7b9c0653d8e2b"
+  },
+  "files": {
+    "checks.json": "caf9bd125518ca94bfff741c0fb59103e2752f5b766178555b885808b8cb17da",
+    "controls.json": "1904972b6f02d1fa0d788c6a512cc765cfdcebe8747277df80511112a0ca4b7e",
+    "frieze.json.gz": "6d86a4a18fcbaf387fcf67bde1ba3906f5be52a0ba06d5ef74fa19cfd88785db",
+    "frieze.yml": "c4e6fd339d38973e186a010958f85db0941043ec632fbaa57213872104a6318b",
+    "gaps.json": "1cffff6b66a38338e0ff5d5a2a1119857f8da9c56756578ba6f36f10ae4daecf",
+    "linux-a/frieze.json.gz": "a31cec51735fcbf25c1eb527b1059b51c9c53dbd4a106416b930a9c8980efa5b",
+    "linux-a/git.json.gz": "83f781b972689edd8b79d937135c55de1958704ac3569117d994806273490fb7",
+    "linux-a/glaze.json.gz": "9cbd1bfeb4ea30901785071a76ddfc78e89f039fb36d2b76523e8808310199df",
+    "linux-a/line.json.gz": "51f60bf6a47bf8ae43dad8789359c2c34721af39e3dc49d267d639df54e3f741",
+    "linux-a/patina.json.gz": "0e896a015ca884eb178a8cd8848b6edd377593983aae74f13c60c20d83b658ac",
+    "linux-a/pr.json.gz": "6ee14fc200f8f478d4103c86d5d2655bf6879d2a1f4c3d83142a95b0124a0ba7",
+    "linux-a/sprig.json.gz": "f23b541a5c2c4848bf6259be42a598f57e5edb1a940389294ab20547261d0da6",
+    "linux-a/varnish.json.gz": "2763f0109a0391dda2375b0c2ab9321695f5d3cadeb6f08071abfd011bcd3dd5",
+    "linux-a/vine.json.gz": "567ba0c8dd049481b1723b45483dcbcc2f52f393e81b3d40a40c1eddb322913b",
+    "linux-b/frieze.json.gz": "7989c8d9761930033de745052736e0d69c9bb834858bcf4bf5e9943f1c95e43d",
+    "linux-b/git.json.gz": "d77e56bf9a5a86063eaef1ee50cda77f58d996c8efc6954422519fc573e6c429",
+    "linux-b/glaze.json.gz": "ee30d673e7442147c5774ab35ffe9fced50d56e0f4bd290681eb309e61bfe77f",
+    "linux-b/line.json.gz": "2cae362140e7436e417befa8d3eca487aecc321306e1cbd8e3a3b4fcffcf2a55",
+    "linux-b/patina.json.gz": "216c6f52e0b560e598284d3c4df46e0223f05f9194607b4236a97c56e6e4e79d",
+    "linux-b/sprig.json.gz": "2461e422892ddc42813f51e658609575ef2e400a6e8b7ec8328aafe0cdb5bf4b",
+    "linux-b/varnish.json.gz": "39f8ca9ddc3b67b4b143a6bf8a8b7d39c7b2a6f94c7e3ee9a70a804e5923b2aa",
+    "linux-b/vine.json.gz": "85909d6734a9670e19d6c052a5b1c2526f9f739b867cd551cb96c3dd6b26403b",
+    "scores.json": "b480412396ccda92115cf77789496b17715daebf6990f2cbab9aa4d771ae31b4",
+    "sprig-audit.json.gz": "8939555555252d2cc7a2e3c0a7f639f8ed64f38879130847e7b2a13cd918effc",
+    "sprig.json.gz": "3887c0f39948ba2ce8ff34eb6c5f82f19709dd020de93f40b27031437b8a3d61",
+    "sprig.yml": "caec1c0f13f3814cc9e873a1ffe597add2fe981962be189dc0f44c7125914a13",
+    "timings.json": "da5882a0263d07462c65f16e4193ef7fc7c0ca96c49d619e9a25019d587172ac",
+    "vine-audit.json.gz": "fb14c7ca703d0e8185fff85e17020367fe8f6713977d2df58e2852e3da78a047",
+    "vine.json.gz": "9e3bbd696eb1c9d768babcce9e45026444b16cfb21f5ed9f4e2c534900319d2a",
+    "vine.yml": "59b72580d0ecf65af06e3cc8c897f3d4efa7a963cd16ab28c2790bd27f95e20d",
+    "windows/frieze.json.gz": "b1ad040651a3fe006067a81b09443e801b0a147636a100fb39e6997e7df3c961",
+    "windows/git.json.gz": "94e155be2977e16ab3537982673717891f2ee2d60da80548063c08605a2d58a1",
+    "windows/glaze.json.gz": "4a4b993c31b4ba2926d88a748e04cf6fefb019168e9d51dca5966e565b1c953b",
+    "windows/line.json.gz": "a5196d940da8f95cfb6a360b4c5b283ef6bdfc467c4ad3c93aad786dabbb2065",
+    "windows/patina.json.gz": "b5ce7ba3ad1f151f547c926bcee960e9887e3506518e8fee2d0540ec45be7b2a",
+    "windows/sprig.json.gz": "334ed0c3dd3bba025ac84f76a56dc92abed3b153891f43ea4a9f04e4a100e048",
+    "windows/varnish.json.gz": "41e73b7cde2bcd797cb13daf4c7d9f23cab96fe596e47fcc57c05b38feb0956f",
+    "windows/vine.json.gz": "f70b2948f1cfc5443bac1e6b3b616e330571b6b554b969477ddc482600c95a51"
+  },
+  "history": {
+    "folio": {
+      "raw": "8b921de62b285f7d95820238fb0d5f860e02f50db1d38aaa698ce727af060503",
+      "scores": "2acb4b063ccf455c43e3555688d9cc88ff4e999dc1c17b9496d1e23e0a0dff5f"
+    },
+    "ports": {
+      "raw": "e50a0532d5bad7c406573e0ed44eb8ee28100c12a64d4e932714a4bb9f919abf",
+      "scores": "1889e2eddd1e14ab2a0d50305b8a25e4f1e26c76e4de1c96ca5b4edac63dd7a5"
+    },
+    "sheets": {
+      "raw": "abadb3bcb1c39fa2529939eade13e88129b82dfa0e187c5f44dd61e5aeee4d54",
+      "scores": "505d967eb622887d089d8a357a58126307d6e81198fae357fbcd8bb0a93d6d54"
+    },
+    "swatches": {
+      "raw": "85b18435c8f60460bbfc747e77848d3c3cd1a3944982e48e6347876385f28d6d",
+      "scores": "cb3953f86cf4cde6c139317cd62b12d16658748909e165b4874468922ef653e6"
+    }
+  },
+  "schema": 1,
+  "verifiedHosts": {
+    "linux-a": {
+      "answers": "caf9bd125518ca94bfff741c0fb59103e2752f5b766178555b885808b8cb17da",
+      "arch": "x86_64",
+      "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+      "astGrep": "ast-grep 0.51.4",
+      "controls": "1904972b6f02d1fa0d788c6a512cc765cfdcebe8747277df80511112a0ca4b7e",
+      "currentEngineSha256": "d1908189e014f9ae8e49c7f514d567bbeb4f33363701f0f14491b7fb8c0b42b5",
+      "git": "git version 2.54.0",
+      "os": "Linux",
+      "packages": {
+        "tree-sitter": "0.25.2",
+        "tree-sitter-java": "0.23.5"
+      },
+      "python": "3.13.18",
+      "sortedSourceSha256": "ad7810f19e8b79429fa59554db6997a733687ae23d5aec8d03664767bc41ab03",
+      "timings": "4efbfa00108fb5193bed0e4c36ff33f1dda1cff05cf24cc9b36bb430a903edca",
+      "trackedFiles": 4137,
+      "tree": "82f96fb8fd19624f7347feb51e46f33b992d1167"
+    },
+    "linux-b": {
+      "answers": "caf9bd125518ca94bfff741c0fb59103e2752f5b766178555b885808b8cb17da",
+      "arch": "x86_64",
+      "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+      "astGrep": "ast-grep 0.51.4",
+      "controls": "1904972b6f02d1fa0d788c6a512cc765cfdcebe8747277df80511112a0ca4b7e",
+      "currentEngineSha256": "d1908189e014f9ae8e49c7f514d567bbeb4f33363701f0f14491b7fb8c0b42b5",
+      "git": "git version 2.47.3",
+      "os": "Linux",
+      "packages": {
+        "tree-sitter": "0.25.2",
+        "tree-sitter-java": "0.23.5"
+      },
+      "python": "3.13.5",
+      "sortedSourceSha256": "ad7810f19e8b79429fa59554db6997a733687ae23d5aec8d03664767bc41ab03",
+      "timings": "4bcc0f05acc1845e507c495f1a3006fdf461f8df8685da7b0b11eccf16c8c9d6",
+      "trackedFiles": 4137,
+      "tree": "82f96fb8fd19624f7347feb51e46f33b992d1167"
+    },
+    "windows": {
+      "answers": "caf9bd125518ca94bfff741c0fb59103e2752f5b766178555b885808b8cb17da",
+      "arch": "AMD64",
+      "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+      "astGrep": "ast-grep 0.51.4",
+      "controls": "1904972b6f02d1fa0d788c6a512cc765cfdcebe8747277df80511112a0ca4b7e",
+      "currentEngineSha256": "d1908189e014f9ae8e49c7f514d567bbeb4f33363701f0f14491b7fb8c0b42b5",
+      "git": "git version 2.56.1.windows.2",
+      "os": "Windows",
+      "packages": {
+        "tree-sitter": "0.25.2",
+        "tree-sitter-java": "0.23.5"
+      },
+      "python": "3.13.5",
+      "sortedSourceSha256": "ad7810f19e8b79429fa59554db6997a733687ae23d5aec8d03664767bc41ab03",
+      "timings": "7afd53baf78fc0456436930ac4ed1837a15c657989a78c34e5e59794f5b87edf",
+      "trackedFiles": 4137,
+      "tree": "82f96fb8fd19624f7347feb51e46f33b992d1167"
+    }
+  }
+}

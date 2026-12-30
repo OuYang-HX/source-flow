@@ -1,0 +1,349 @@
+id: binary-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_operator
+---
+id: binary-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: binary-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: call-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: call-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: call-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: call-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: call-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: method_invocation
+---
+id: call-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: call-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call
+---
+id: call-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: call-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: call-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: group-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: parenthesized_expression
+---
+id: group-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: parenthesized_expression
+---
+id: group-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: parenthesized_expression
+---
+id: group-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: parenthesized_expression
+---
+id: group-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: parenthesized_expression
+---
+id: group-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: parenthesized_expression
+---
+id: group-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: parenthesized_expression
+---
+id: group-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: parenthesized_expression
+---
+id: group-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: parenthesized_expression
+---
+id: group-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: parenthesized_expression
+---
+id: number-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: number_literal
+---
+id: number-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: number_literal
+---
+id: number-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: number
+---
+id: number-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: int_literal
+---
+id: number-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: decimal_integer_literal
+---
+id: number-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: number
+---
+id: number-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: integer
+---
+id: number-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: integer_literal
+---
+id: number-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: number
+---
+id: number-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: number
+---
+id: read-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: read-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: read-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: read-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: read-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: read-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: read-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: read-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: read-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: read-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
