@@ -1,0 +1,6 @@
+id: call-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression

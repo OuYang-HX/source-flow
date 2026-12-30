@@ -1,4 +1,4 @@
-# source-flow 0.55.0
+# source-flow 0.56.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -76,7 +76,7 @@
 | [`projection_names`](evaluation/quality/projection_names.md) | SQL 投影中哪些结果标签同名？ | PostgreSQL 局部命名约定。缺少星号展开结果时不报告唯一 |
 | [`predicate_table`、`sql_predicate`](evaluation/quality/finite.md) | 在声明的有限输入域上，哪些组合会被额外接受或错误排除？ | 过程语法中的整数与布尔表达式，另支持 PostgreSQL 子集的三值逻辑 |
 | [`byte_order`](evaluation/quality/byte_order.md) | 拼合出的位来自哪个输入字节？ | 十种过程语法中的受限移位、掩码与按位或，要求明确各字节来源及期望顺序 |
-| [`alias_events`、`interleavings`](evaluation/quality/finite.md) | 换了引用后，操作是否仍落在同一个对象上？两条事件序列有哪些可行交错？ | 使用显式声明的课堂协议，分别追踪身份与调度。模型外的真实同步和资源行为仍需检视 |
+| [`alias_events`、`interleavings`](evaluation/quality/finite.md) | 换了引用后，操作是否仍落在同一个对象上？两条事件序列有哪些可行交错？ | 使用显式声明的课堂协议，分别追踪身份与调度。模型外的真实同步和资源行为仍需检视。选择 `returns="parameters"` 可[追踪标量票号的直接返回](evaluation/quality/badge.md) |
 | [`guard_effects`](evaluation/quality/guard_effects.md) | 条件里的短路会跳过哪次写入？ | Java 简单静态方法，少数布尔输入与局部整数。按路径保留求值次序 |
 | [`object_relations`](evaluation/quality/object_relations.md) | 影响对象身份的布尔输入有哪些？ | Java 局部对象的分配和别名，按相关变量分组并保留未决 |
 | [`type_partitions`](evaluation/quality/type_partitions.md) | 哪些原始类型会通过条件？ | Python、JS、TS、TSX、ArkTS，须给出有限类型域。可选传入预期集合 |
@@ -442,7 +442,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-[当前证据表](evaluation/quality/results/tiles/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。199 个编号至少有一项练习，其中 7 个有公开教学组专项评分，113 个有条件事实，79 个仅有语法例对。其余 758 个保留证据缺口。用 `python -m evaluation.quality.catalog` 查看统计，或 `python -m evaluation.quality.catalog 238 python` 核对一项的前提与规则。条件事实依赖显式约定，不能按真实项目的检出率解读。
+[当前证据表](evaluation/quality/results/badge/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。200 个编号至少有一项练习，其中 7 个有公开教学组专项评分，114 个有条件事实，79 个仅有语法例对。其余 757 个保留证据缺口。用 `python -m evaluation.quality.catalog` 查看统计，或 `python -m evaluation.quality.catalog 908 python` 核对一项的前提与规则。条件事实依赖显式约定，不能按真实项目的检出率解读。
 
 [固定 6 类 Java 场景的同口径对照](evaluation/quality/numeric.md)中，ast-grep 初筛后送审 47,669 项，接入默认数据流后送审 42,385 项，可选位宽与作用域分析进一步减到 39,891 项。后一组依靠场景回退保留 13,592 个原正例。取消回退、只看精确命中会漏掉 25 个，仍有 26,299 个反例进入队列。这是教学样例中的实验配置。不同编号的评分分母和单位各自独立。
 
@@ -539,6 +539,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.54 Java 跨文件常量](evaluation/quality/swatch.md)允许只选择其他类中需要的不可变字段。SARD 111 的 94 个带标签方法里，原规则送审 94 个，上一档送审 80 个，显式提供声明后送审 76 个。34 个正例都保留，仍有 42 个误报。公开组首次查询耗时增加 36% 至 38%，归档读入另计。
 
 [0.55 稀疏修改的作用域配对](evaluation/quality/pair.md)只为未匹配项建立回退索引。512 个表达式改一处，三台设备的 Python 分配峰值各减少约 27 KiB。默认 PR 中位数从 19.212 ms 变为 19.188 ms，尚无普遍加速的证据。
+
+[0.56 跨函数跟踪显式票据](evaluation/quality/badge.md)从指定使用点回看实际返回的参数。十种语法的 240 道课堂题中少送审 80 道，40 项保护仍拒答。启用后首次查询的配对耗时比为 1.58 至 1.70。默认检视不启用这项契约。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

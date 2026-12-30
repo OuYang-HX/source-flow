@@ -15,7 +15,7 @@ from jstring.languages import canonical
 from . import evidence
 from .replay import _check, _json
 
-ROOT = evidence.ROOT / "results" / "tiles"
+ROOT = evidence.ROOT / "results" / "badge"
 GRAMMARS = tuple(matrix.GRAMMARS)
 OBSERVED = frozenset({"pair", "juliet", "fact"})
 
@@ -151,6 +151,11 @@ def lookup(number, language, folder=ROOT):
             path, rules = palette_study.rules(palette_study.ROOT, lang)
             pack = palette_study.ROOT.relative_to(evidence.ROOT.parents[1]).as_posix() + "/" + path
             result.update(pack=pack, rules=rules)
+    if number == 908 and (result["sourceFacts"] or {}).get("contract") == "explicit-ticket-use-before-initialization":
+        from . import badge_study
+        path, rules = badge_study.rules(badge_study.ROOT, lang)
+        pack = badge_study.ROOT.relative_to(evidence.ROOT.parents[1]).as_posix() + "/" + path
+        result.update(pack=pack, rules=rules)
     if number in {231, 238, 240} and result["sourceFacts"]:
         from . import palette_study, tiles_probe
         if result["sourceFacts"]["contract"] == tiles_probe.METRICS[number][1]:

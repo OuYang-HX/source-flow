@@ -1,0 +1,6 @@
+id: call-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression

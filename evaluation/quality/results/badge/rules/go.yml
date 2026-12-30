@@ -1,0 +1,6 @@
+id: call-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression

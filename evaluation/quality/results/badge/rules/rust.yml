@@ -1,0 +1,6 @@
+id: call-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
