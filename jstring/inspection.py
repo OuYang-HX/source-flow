@@ -31,7 +31,8 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "number_bits", "finite_influence", "input_contexts", "argument_slots",
                "class_state", "assignment_pairs", "named_inputs", "local_uses", "switch_routes",
                "copy_policy", "destructor_dispatch", "serialization_methods", "doc_bindings",
-               "projection_names", "local_slots")
+               "projection_names", "local_slots", "predicate_table", "sql_predicate",
+               "interleavings", "alias_events", "byte_order")
 _INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
 _PARTITION_FACTS = {"partition_state": "state", "partition_constraints": "constraints"}
 _RESOLVER_ONLY = frozenset({"arity", "call_binding", "declaration_binding"})
@@ -568,6 +569,16 @@ class Inspector:
             from .declaration_binding import describe
         elif key == "int_summaries":
             from .int_summaries import describe
+        elif key == "predicate_table":
+            from .predicate_table import describe
+        elif key == "sql_predicate":
+            from .sql_predicate import describe
+        elif key == "interleavings":
+            from .interleavings import describe
+        elif key == "alias_events":
+            from .alias_events import describe
+        elif key == "byte_order":
+            from .byte_order import describe
         elif key == "finite_influence":
             from .finite_influence import describe
         elif key == "class_state":

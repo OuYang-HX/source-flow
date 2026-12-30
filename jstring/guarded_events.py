@@ -40,11 +40,12 @@ def _name(node):
     return node.text
 
 
-def _formals(flow, file, unit):
+def _formals(flow, file, unit, *, boolean_inputs=False):
     fn, lang = unit.node, unit.lang
     slots = parameters(fn, lang)
     _check(len(slots) <= 6, "Boolean input limit exceeded")
     _check(not unit.bindings.issues, "uncertain local bindings")
+    _check(type(boolean_inputs) is bool and (not boolean_inputs or lang == "javascript"), _SHAPE)
     if lang == "python":
         root = flow.ev.root_of(file)
         _check(fn.parent == root, "expected a top-level function")
@@ -62,15 +63,23 @@ def _formals(flow, file, unit):
         for name in ("true", "false"):
             _check(flow.ev._c_bool_context(file, name), "uncertain C Boolean spelling")
     elif lang == "javascript":
-        _check(not slots, "untyped parameters outside the Boolean model")
-    elif lang == "rust" and slots:
+        _check(not slots or boolean_inputs, "untyped parameters outside the Boolean model")
+        if boolean_inputs:
+            params = fn.child_by_field_name("parameters")
+            _check(fn.type == "function_declaration" and params and slots
+                   and children(params) == list(slots)
+                   and len({p.text for p in slots}) == len(slots), _SHAPE)
+    elif lang == "rust" and (slots or fn.child_by_field_name("return_type")):
         root = flow.ev.root_of(file)
         _check(fn.parent == root and all(c.type == "function_item" for c in children(root))
                and flow.primitive_context(file, lang), "uncertain Rust Boolean spelling")
-    _check(not slots or lang in _TYPES, _SHAPE)
+    _check(not slots or lang in _TYPES or boolean_inputs, _SHAPE)
     reserved = {b"bool", b"true", b"false", b"_"} if lang == "go" else set()
     for p in slots:
         _check(_name(p) not in reserved, _SHAPE)
+        if boolean_inputs:
+            _check(p.text not in {b"eval", b"arguments"} and unit.bindings.declaration(p) == p, _SHAPE)
+            continue
         parent = p.parent
         annotation = parent.child_by_field_name("type")
         if lang in _TS:
@@ -146,6 +155,12 @@ def _atomic(unit, site, names, function):
     """Reject every effect except a fresh literal local or a standalone marker."""
     kind = site.type
     items = children(site)
+    if unit.lang == "go" and kind == "return_statement" and len(items) == 1 and items[0].type == "expression_list":
+        items = children(items[0])
+        _check(len(items) == 1, _SIMPLE)
+    if unit.lang == "rust" and kind == "return_expression":
+        # rust_events.validate has already checked the literal and declared type.
+        return False
     if kind in {"pass_statement", "break_statement", "continue_statement", "return_statement"}:
         _check(not items or kind == "return_statement" and len(items) == 1 and _literal(items[0]), _SIMPLE)
         return False
@@ -173,9 +188,9 @@ def _atomic(unit, site, names, function):
     return True
 
 
-def _compile(flow, file, unit, graph):
+def _compile(flow, file, unit, graph, boolean_inputs=False):
     """Precompute disjoint edge masks once for all contracts on this function."""
-    slots = _formals(flow, file, unit)
+    slots = _formals(flow, file, unit, boolean_inputs=boolean_inputs)
     count = 1 << len(slots)
     full = (1 << count) - 1
     masks = {slot: sum(1 << i for i in range(count) if (i >> bit) & 1)
@@ -215,6 +230,8 @@ def _compile(flow, file, unit, graph):
         assumptions.append("standalone calls terminate normally without side effects")
     if unit.lang in _TS | {"python"}:
         assumptions.append("all actual arguments satisfy the supplied Boolean annotations")
+    if boolean_inputs:
+        assumptions.append("caller supplies a primitive Boolean for every JavaScript parameter")
     if unit.lang in {"c", "cpp"}:
         assumptions.append("no external preprocessing or nonlocal transfers")
     return slots, edges, assumptions
@@ -225,11 +242,11 @@ class _Cache:
         self.results = OrderedDict()
         self.weight = 0
 
-    def get(self, flow, file, unit, graph):
-        key = (file, unit.node)
+    def get(self, flow, file, unit, graph, boolean_inputs):
+        key = (file, unit.node, boolean_inputs)
         if key not in self.results:
             try:
-                program, issue = _compile(flow, file, unit, graph), None
+                program, issue = _compile(flow, file, unit, graph, boolean_inputs), None
             except (_Unknown, Unresolved, _ScopeUnknown) as exc:
                 program, issue = None, str(exc)
             weight = len(graph["blocks"]) if program else 1
@@ -287,15 +304,17 @@ def _routes(edges, arity, target, table, initial):
     return witnesses, reached.bit_count()
 
 
-def describe(flow, file: str, node: Node, unit, *, contract: ProtocolContract | None = None) -> dict:
+def describe(flow, file: str, node: Node, unit, *, contract: ProtocolContract | None = None,
+             boolean_inputs: bool = False) -> dict:
     """Observe a typed event protocol at a statement or the ordinary exit."""
     try:
-        _validate(flow, file, node, unit, contract)
+        _check(type(boolean_inputs) is bool, _SHAPE)
+        _validate(flow, file, node, unit, contract, literal_returns=True)
         graph, target, sites = _anchors(file, node, unit, contract)
         cache = getattr(flow, "_guarded_event_cache", None)
         if cache is None:
             cache = flow._guarded_event_cache = _Cache()
-        slots, edges, assumptions = cache.get(flow, file, unit, graph)
+        slots, edges, assumptions = cache.get(flow, file, unit, graph, boolean_inputs)
         table = {site["block"]: row for site, row in zip(sites, contract.transitions, strict=True)}
         witnesses, reached = _routes(edges, len(slots), target["block"], table, contract.initial)
     except (_Unknown, ValueError, RecursionError, OverflowError) as exc:

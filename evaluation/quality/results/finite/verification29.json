@@ -1,0 +1,413 @@
+{
+  "evidenceTree": "210e3ddceb14f2044a19c23619b9118ac74a5221",
+  "files": {
+    "census.json": "4f94d384d941a93f677aba99c53b89cab839bb631022d7cc1b1575dfe5fbd9e0",
+    "coverage.json": "e54860435064fc32e3b47e44d4e599dd0a5085d342322ba8d354c7039dd80747",
+    "equivalent29.json": "a307792041339134ba08cb9fd46d28468b195a37603baa2202d650c3cabb8ef3",
+    "facts.csv": "0c1460b3b053bd09be4ba668c12d1ac6e6a3b8fb58b3b1d8d77a4dd5be6df0c7",
+    "finite-cost29.json": "fa43c3d56644656cdfcf5719c356b8a477e2df72ceb3fe44175642a1cc1f43c5",
+    "history.json.gz": "15865c5a73b91cb21bbcd62e1d2665d4554513de2828a3058b2bd3a751eb5ea3",
+    "input-lock.json": "834c837d6686a61ce32053090a17a48ae359d278ce8b35b172a0bc5e93cd06d3",
+    "input_exercises.py.gz": "a7ee56f123720897319c41b0a21d3e87d008b1d37ae85d5ae28d455c58bb861f",
+    "inputs.yml": "502af66824dab6f72a1fdb395620cf734ba5069da99cf93c896d01e66d892711",
+    "observations.json.gz": "c9df7ef5a0018f2a062a3de6fd19d7335c3c34ca884fd23b99b6eb7dc07b75f5",
+    "overview.csv": "43d439646ef21bcd86a2d159809edec7b61ffda168815862ac7310697ed8da12",
+    "pr29-a.json": "1fde03d6c7b3c5d9fdd058ed8b1cbd99ec5f92bf1f8e38abda1a08367fe0917d",
+    "pr29-b.json": "33341031bf9298729ceba199a25797b1f86e32d11c0196d19229e4555fe8fc5f",
+    "pr29-c.json": "f7c6f231e76dbace3fc62b515c5d4a18b26c147d5258fdfb226f4f974f2dc406",
+    "pr29-d.json": "8c6329a35785d88f68221bcd4b6836dad4141da431045e2d79faff9333e67ef5",
+    "pr29-e.json": "b27d32503026d52b2124004861334f84960ead781b7e44a0ce6f6ae823e80dca",
+    "pr29-f.json": "2db3886b46c1674a435e4a66d8aad6edc43adfc881542edbe22b92094d09f796",
+    "pr29-g.json": "d496746b2af80f94d71ea45669997e919c6723e1913c93cd5b4d2bc42ce2a755",
+    "pr29-h.json": "de22f68572017f3ee0ca9b328f69a0870752621ef2000e9ea72f2510b4123a46",
+    "queue29.json": "b2d5cf6a57d510f01464dedeb2cb4c7133cdda4961ce9fba137c6a84afc47edb",
+    "summary.json": "d76630b3ac8a3708448c3e7dbfe7d8379cdc965bd614f5ab3268e16789bf1635",
+    "ticket-history.json.gz": "c51e956f75e92cba1d5eaced8e34d7fd329d31d90c8edbcb0b8f7bc7c7c6a513"
+  },
+  "matchingHashes": {
+    "equivalent29-finite29engine": "a307792041339134ba08cb9fd46d28468b195a37603baa2202d650c3cabb8ef3",
+    "hash29-suite29": "1801f7a07224df204c1e31a7b20c07fa270c25a95ccd964236a60b5d5e303304"
+  },
+  "measured": {
+    "census.json": "4f94d384d941a93f677aba99c53b89cab839bb631022d7cc1b1575dfe5fbd9e0",
+    "contract.json": "f4ae5d09d4956242bb6c9b79b4cfbe0e4ff10c89c057c754f2b41b32ae44235f",
+    "coverage.json": "e54860435064fc32e3b47e44d4e599dd0a5085d342322ba8d354c7039dd80747",
+    "decisions.json": "1c54c38ceef1a8ba130f5ca0d2cc1d3ba3face634f9089b64de8cd27d3bcf2c6",
+    "digits-public.json": "42c5e939d13a366b6bcc208eb79af44ae9bb1db67748bfb220c231f215d35632",
+    "digits-typed.json": "42c5e939d13a366b6bcc208eb79af44ae9bb1db67748bfb220c231f215d35632",
+    "facts.csv": "0c1460b3b053bd09be4ba668c12d1ac6e6a3b8fb58b3b1d8d77a4dd5be6df0c7",
+    "input-lock.json": "834c837d6686a61ce32053090a17a48ae359d278ce8b35b172a0bc5e93cd06d3",
+    "inputs.json": "cc90152db70a5b298bcb730192fc644b7e28beaf50ccbb0b8948ac47537940a2",
+    "inputs.yml": "502af66824dab6f72a1fdb395620cf734ba5069da99cf93c896d01e66d892711",
+    "lanes.json": "06354344c6d2990ddc5ce0a49285265cf7d4edcd7fbe6587f6f8cbcdf4babfcc",
+    "order.json": "bdcaeb02874585400381c19ef0bceb4a959af276a7df498af8e82c8d47d4543c",
+    "overview.csv": "43d439646ef21bcd86a2d159809edec7b61ffda168815862ac7310697ed8da12",
+    "schedules.json": "603950f560e551d664aff7ed08719bd7bf2fcb4c9abeb8ef653554123338067c",
+    "semantic.json": "3b6f6f5fc9384658fdeeee905bcfe4d4cd015e6a09eaa664c2f2ad75bd3a6ee9",
+    "sql-module.json": "10e354245074b4d2a1fae0478a2bd69bd777f2bbb1691bff62b8af7efe36841c",
+    "sql-public.json": "57b126a3ce32809f0a8376eee61d2c0622fb50d32bfcda85caf61bb6c3923945",
+    "summary.json": "d76630b3ac8a3708448c3e7dbfe7d8379cdc965bd614f5ab3268e16789bf1635",
+    "tables-public.json": "7002227aea0ec7699c873cbe5130d593cd8cb2a02eb8f72bfe4233343832ca0a",
+    "tables-typed.json": "7002227aea0ec7699c873cbe5130d593cd8cb2a02eb8f72bfe4233343832ca0a",
+    "ticket-rights.json": "ca7d8acda254a7adaaf1bd97f5fc975f75fab48b04f825407cae25d806ed206c",
+    "tickets-event_protocol.json": "a465c113ebc10f8c6bb6cc3f0f2761accc4b363b9a10767843bb111fe163490b",
+    "tickets-guarded_events.json": "90100dbdb46552bbd59fa6ffe16b79ccf71badc13d2ee26e5d309dec54af85e5",
+    "tickets-public.json": "062cdba72a07e851ee374e267db6997a8eb01574670912da02622a500e7cdfb7",
+    "tickets-typed.json": "e7125f5c5d5db4af8925c90ed51408bb1a777468e955f3c2a25fe709dcc1dff3",
+    "transfer-portable.json": "16df9110b8421d0f8b3cc5464858a8fd829ef5c6d83b4a7745ea1cb6d12c5ec5",
+    "transfer-sql.json": "9b3359faf8f2ea2e1c679a22cd4937e13ac3db1853f38106909b9985eedf270f"
+  },
+  "queueSidecars": [
+    {
+      "digests": {
+        "check.json": "1c7da56e2f6a945f41239408ab6f8b4c148d22aed6aa7fd19932692573dff8a1",
+        "report.json": "9f52c32666eb2e0ebdfa4c36d5db0dc14478a8703fc8928026c819da6c7c8cc1"
+      },
+      "sha256": "b2d5cf6a57d510f01464dedeb2cb4c7133cdda4961ce9fba137c6a84afc47edb"
+    },
+    {
+      "digests": {
+        "check.json": "b07438416fb86e430ec7c08733fc276da38daa49bb5d8af9cc96d55f688bda7f",
+        "report.json": "b5cf8ab5bdb8889111fdf9ff7ad33b76c00670bc6622cb844f19ef3532e68dc1"
+      },
+      "sha256": "ea8ac3bf548cabff0bb962b90ffc174224591405f4f3fd84f8ebd24c3d08a0bf"
+    },
+    {
+      "digests": {
+        "check.json": "b646c70b187bdea7dfe9e9f22d7b43fd506721a3b6c660e74725a3edb890325e",
+        "report.json": "4d70aae7550845c0627e7522ed52a861ead4845aba6872f959515bdac0e534d0"
+      },
+      "sha256": "21ce407d30a73d783050d47cd475266b88c6598d5de420d2a7916320a7bfcb5e"
+    }
+  ],
+  "records": {
+    "contract.json": [
+      860604,
+      "f4ae5d09d4956242bb6c9b79b4cfbe0e4ff10c89c057c754f2b41b32ae44235f"
+    ],
+    "decisions.json": [
+      211494,
+      "1c54c38ceef1a8ba130f5ca0d2cc1d3ba3face634f9089b64de8cd27d3bcf2c6"
+    ],
+    "digits-public.json": [
+      315537,
+      "42c5e939d13a366b6bcc208eb79af44ae9bb1db67748bfb220c231f215d35632"
+    ],
+    "digits-typed.json": [
+      315537,
+      "42c5e939d13a366b6bcc208eb79af44ae9bb1db67748bfb220c231f215d35632"
+    ],
+    "inputs.json": [
+      431180,
+      "cc90152db70a5b298bcb730192fc644b7e28beaf50ccbb0b8948ac47537940a2"
+    ],
+    "lanes.json": [
+      302214,
+      "06354344c6d2990ddc5ce0a49285265cf7d4edcd7fbe6587f6f8cbcdf4babfcc"
+    ],
+    "order.json": [
+      640233,
+      "bdcaeb02874585400381c19ef0bceb4a959af276a7df498af8e82c8d47d4543c"
+    ],
+    "schedules.json": [
+      1824368,
+      "603950f560e551d664aff7ed08719bd7bf2fcb4c9abeb8ef653554123338067c"
+    ],
+    "semantic.json": [
+      551869,
+      "3b6f6f5fc9384658fdeeee905bcfe4d4cd015e6a09eaa664c2f2ad75bd3a6ee9"
+    ],
+    "sql-module.json": [
+      77346,
+      "10e354245074b4d2a1fae0478a2bd69bd777f2bbb1691bff62b8af7efe36841c"
+    ],
+    "sql-public.json": [
+      74986,
+      "57b126a3ce32809f0a8376eee61d2c0622fb50d32bfcda85caf61bb6c3923945"
+    ],
+    "tables-public.json": [
+      239264,
+      "7002227aea0ec7699c873cbe5130d593cd8cb2a02eb8f72bfe4233343832ca0a"
+    ],
+    "tables-typed.json": [
+      239264,
+      "7002227aea0ec7699c873cbe5130d593cd8cb2a02eb8f72bfe4233343832ca0a"
+    ],
+    "ticket-rights.json": [
+      2039797,
+      "ca7d8acda254a7adaaf1bd97f5fc975f75fab48b04f825407cae25d806ed206c"
+    ],
+    "tickets-event_protocol.json": [
+      435589,
+      "a465c113ebc10f8c6bb6cc3f0f2761accc4b363b9a10767843bb111fe163490b"
+    ],
+    "tickets-guarded_events.json": [
+      224482,
+      "90100dbdb46552bbd59fa6ffe16b79ccf71badc13d2ee26e5d309dec54af85e5"
+    ],
+    "tickets-public.json": [
+      1518462,
+      "062cdba72a07e851ee374e267db6997a8eb01574670912da02622a500e7cdfb7"
+    ],
+    "tickets-typed.json": [
+      1521321,
+      "e7125f5c5d5db4af8925c90ed51408bb1a777468e955f3c2a25fe709dcc1dff3"
+    ],
+    "transfer-portable.json": [
+      439616,
+      "16df9110b8421d0f8b3cc5464858a8fd829ef5c6d83b4a7745ea1cb6d12c5ec5"
+    ],
+    "transfer-sql.json": [
+      88052,
+      "9b3359faf8f2ea2e1c679a22cd4937e13ac3db1853f38106909b9985eedf270f"
+    ]
+  },
+  "stage": {
+    "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+    "astGrep": "ast-grep 0.51.4",
+    "currentEngineSha256": "b10871d74c2f2bbbff8b7cd5e51feb072be7590c61fa9adfd8848c23243eeb13",
+    "example": "pass",
+    "julietCCSha256": "ada9d7e1c323d283446df3f55bdee0d00bda1fed786785fe98764d58688f38eb",
+    "manifests": {
+      "evaluation/manifest.json": {
+        "constant": 23,
+        "exact": 37,
+        "exact_rate": 1.0,
+        "finite": 5,
+        "kind_matches": 37,
+        "missing": 0,
+        "total": 37,
+        "unexpected": 0,
+        "unknown": 9,
+        "unknown_rate": 0.24324324324324326,
+        "wrong_constant": 0
+      },
+      "evaluation/paired/manifest.json": {
+        "constant": 0,
+        "exact": 25,
+        "exact_rate": 1.0,
+        "finite": 25,
+        "kind_matches": 25,
+        "missing": 0,
+        "total": 25,
+        "unexpected": 0,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "wrong_constant": 0
+      }
+    },
+    "platforms": [
+      {
+        "arch": "x86_64",
+        "git": "git version 2.54.0",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.18"
+      },
+      {
+        "arch": "x86_64",
+        "git": "git version 2.47.3",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      },
+      {
+        "arch": "AMD64",
+        "git": "git version 2.56.1.windows.2",
+        "os": "Windows",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      }
+    ],
+    "skipped": 0,
+    "sortedSourceSha256": "c6038aee5be4103a844a1df6a9649db8d02fc628375ddba27a2b678b9992b92b",
+    "success": true,
+    "taxonomySha256": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+    "testsRun": 2411,
+    "trackedFiles": 1762,
+    "tree": "645a74cfa6c98ad357b50cfec16dfea7551eb3a5",
+    "verificationTests": [
+      "unittest discover -s tests"
+    ]
+  },
+  "timing": {
+    "optional": {
+      "alias_events": {
+        "answers": "e3efb15483b6e6c90eb68dbc29885625f661ddbffcae2805510472ad0a0dd99c",
+        "counts": {
+          "complete": 540,
+          "rejected": 10,
+          "unknown": 100
+        },
+        "first": {
+          "maximumUs": 20996.723,
+          "medianUs": 604.968,
+          "p95Us": 895.404,
+          "totalUs": 490618.079
+        },
+        "n": 650,
+        "repeat": {
+          "maximumUs": 14951.156,
+          "medianUs": 254.591,
+          "p95Us": 371.358,
+          "totalUs": 242834.087
+        }
+      },
+      "byte_order": {
+        "answers": "e999f4597b4a87fd02e7b6e4a74dcad9a5709bb5257464079be61a52470fccc0",
+        "counts": {
+          "complete": 40
+        },
+        "first": {
+          "maximumUs": 337.505,
+          "medianUs": 224.195,
+          "p95Us": 277.757,
+          "totalUs": 9220.606
+        },
+        "n": 40,
+        "repeat": {
+          "maximumUs": 150.252,
+          "medianUs": 117.13,
+          "p95Us": 138.395,
+          "totalUs": 4765.005
+        }
+      },
+      "interleavings": {
+        "answers": "86bbae7219ebc5216d0a1b3e4f1904bb8e3ea620d30aebd41a19e4c5f73a7704",
+        "counts": {
+          "complete": 1262,
+          "rejected": 20,
+          "unknown": 120
+        },
+        "first": {
+          "maximumUs": 98445.004,
+          "medianUs": 292.953,
+          "p95Us": 474.828,
+          "totalUs": 530149.61
+        },
+        "n": 1402,
+        "repeat": {
+          "maximumUs": 561.556,
+          "medianUs": 70.552,
+          "p95Us": 90.85,
+          "totalUs": 101815.319
+        }
+      },
+      "predicate_table": {
+        "answers": "a8afea1a261899a22df642d19cca5d62453bc12e3a2cfbd1271f1809b0d33a4c",
+        "counts": {
+          "complete": 200
+        },
+        "first": {
+          "maximumUs": 1823.083,
+          "medianUs": 411.135,
+          "p95Us": 535.677,
+          "totalUs": 79766.009
+        },
+        "n": 200,
+        "repeat": {
+          "maximumUs": 873.953,
+          "medianUs": 252.878,
+          "p95Us": 334.8,
+          "totalUs": 47741.105
+        }
+      },
+      "sql_predicate": {
+        "answers": "da5e864cd6140b01b8294c17c50f6e32b3ffa9e8a50456e1dc0d00335e65ee75",
+        "counts": {
+          "complete": 20
+        },
+        "first": {
+          "maximumUs": 291.327,
+          "medianUs": 212.956,
+          "p95Us": 261.191,
+          "totalUs": 4285.127
+        },
+        "n": 20,
+        "repeat": {
+          "maximumUs": 195.934,
+          "medianUs": 145.04,
+          "p95Us": 184.632,
+          "totalUs": 2856.959
+        }
+      }
+    },
+    "pr": {
+      "pr": {
+        "first": {
+          "base": {
+            "medianMs": 22.046,
+            "p95Ms": 27.998,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 22.155,
+            "p95Ms": 28.121,
+            "samples": 192
+          }
+        }
+      },
+      "reachability": {
+        "first": {
+          "base": {
+            "medianMs": 132.851,
+            "p95Ms": 157.802,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 133.685,
+            "p95Ms": 165.365,
+            "samples": 192
+          }
+        },
+        "repeat": {
+          "base": {
+            "medianMs": 4.529,
+            "p95Ms": 7.134,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 4.556,
+            "p95Ms": 7.483,
+            "samples": 192
+          }
+        }
+      },
+      "state,constraints": {
+        "first": {
+          "base": {
+            "medianMs": 146.006,
+            "p95Ms": 173.556,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 146.8,
+            "p95Ms": 180.044,
+            "samples": 192
+          }
+        },
+        "repeat": {
+          "base": {
+            "medianMs": 7.174,
+            "p95Ms": 10.351,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 7.226,
+            "p95Ms": 10.469,
+            "samples": 192
+          }
+        }
+      }
+    }
+  }
+}

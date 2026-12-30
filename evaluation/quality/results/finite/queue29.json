@@ -1,0 +1,752 @@
+{
+  "interpretation": [
+    "Scenarios are labeled retrospectively. Each raw, combined and point-only triple counts sites.",
+    "any and all bound retained scenarios with at least one or every retained site in the stated set.",
+    "sites bounds the number of retained sites in the set. All bounds use combined counts only.",
+    "inPureRecords counts retained scenarios in records with all keep reasons inside the set.",
+    "singlePointInPureRecords additionally requires exactly one combined and one point-only site.",
+    "Bounds are marginal, may overlap, and do not estimate removable scenarios or justify filtering.",
+    "Point-only losses describe changes in policy counts. No individual site has been adjudicated.",
+    "The two paired comparisons share an endpoint and must not be added."
+  ],
+  "pairedComparisons": {
+    "marginal": {
+      "afterNegative": 26299,
+      "afterPositive": 13592,
+      "beforeNegative": 27007,
+      "beforePositive": 13592,
+      "changes": {
+        "1->0 combined, 1->0 point": 708,
+        "2->2 combined, 2->0 point": 12,
+        "2->2 combined, 2->1 point": 12
+      },
+      "lostPositive": 0
+    },
+    "paired": {
+      "afterNegative": 26299,
+      "afterPositive": 13592,
+      "beforeNegative": 28793,
+      "beforePositive": 13592,
+      "changes": {
+        "1->0 combined, 1->0 point": 2494,
+        "2->2 combined, 2->0 point": 66,
+        "2->2 combined, 2->1 point": 39
+      },
+      "lostPositive": 0
+    }
+  },
+  "profile": "guarded",
+  "schema": 1,
+  "source": {
+    "digests": {
+      "cases.jsonl": "986569bc5a8a607c037fc23e1b43dad545b9938338c337072af718d2d0d2cd14",
+      "check.json": "1c7da56e2f6a945f41239408ab6f8b4c148d22aed6aa7fd19932692573dff8a1",
+      "marginal.json": "8861e18576e459d0acf179cc810c3e81b5e969bc4730eba4ca7b8e3f5391d6c4",
+      "paired.json": "0cdbdf67b2dbf713034098ed46ad828f19e8891e3b75298e6239d75154826744",
+      "report.json": "9f52c32666eb2e0ebdfa4c36d5db0dc14478a8703fc8928026c819da6c7c8cc1",
+      "trace.json": "d15b8190994f46b25d1ea2de164fcd0d751d7f4a415b322b3b6032e270848062"
+    },
+    "engineSha256": "de993b1ec5f046837862b3aa646e25d1dedf6e8df427a013103db44d2aaeb55a",
+    "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+    "modeled": [
+      129,
+      190,
+      191,
+      197,
+      369,
+      476
+    ],
+    "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21"
+  },
+  "summary": {
+    "actions": {
+      "drop:fits-cast": 1023,
+      "drop:fits-result": 2691,
+      "drop:in-bounds": 1672,
+      "drop:no-wrap": 1334,
+      "drop:non-null": 36,
+      "drop:nonzero": 336,
+      "drop:positive-length": 686,
+      "keep:array-shape": 290,
+      "keep:cast-range": 1650,
+      "keep:floating": 3124,
+      "keep:includes-zero": 506,
+      "keep:index-range": 5939,
+      "keep:length-check": 161,
+      "keep:length-range": 986,
+      "keep:multi-site": 695,
+      "keep:null": 102,
+      "keep:possible-wrap": 4440,
+      "keep:result-range": 11342,
+      "keep:shape": 4505,
+      "keep:unknown": 7484
+    },
+    "groups": {
+      "arithmetic": {
+        "members": [
+          "result-range",
+          "possible-wrap",
+          "cast-range"
+        ],
+        "negative": {
+          "all": {
+            "lower": 10473,
+            "upper": 11239
+          },
+          "any": {
+            "lower": 10639,
+            "upper": 11322
+          },
+          "inPureRecords": 9783,
+          "singlePointInPureRecords": 9783,
+          "sites": {
+            "lower": 10785,
+            "upper": 11634
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 5798,
+            "upper": 6418
+          },
+          "any": {
+            "lower": 5798,
+            "upper": 6418
+          },
+          "inPureRecords": 5798,
+          "singlePointInPureRecords": 5798,
+          "sites": {
+            "lower": 5798,
+            "upper": 6647
+          }
+        }
+      },
+      "indexAndLength": {
+        "members": [
+          "index-range",
+          "length-range",
+          "array-shape"
+        ],
+        "negative": {
+          "all": {
+            "lower": 4480,
+            "upper": 4705
+          },
+          "any": {
+            "lower": 4535,
+            "upper": 4721
+          },
+          "inPureRecords": 4480,
+          "singlePointInPureRecords": 4480,
+          "sites": {
+            "lower": 4590,
+            "upper": 4831
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 2384,
+            "upper": 2554
+          },
+          "any": {
+            "lower": 2384,
+            "upper": 2570
+          },
+          "inPureRecords": 2384,
+          "singlePointInPureRecords": 2384,
+          "sites": {
+            "lower": 2384,
+            "upper": 2625
+          }
+        }
+      },
+      "protection": {
+        "members": [
+          "multi-site",
+          "length-check"
+        ],
+        "negative": {
+          "all": {
+            "lower": 108,
+            "upper": 439
+          },
+          "any": {
+            "lower": 155,
+            "upper": 704
+          },
+          "inPureRecords": 43,
+          "singlePointInPureRecords": 0,
+          "sites": {
+            "lower": 202,
+            "upper": 798
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 25,
+            "upper": 356
+          },
+          "any": {
+            "lower": 38,
+            "upper": 425
+          },
+          "inPureRecords": 25,
+          "singlePointInPureRecords": 0,
+          "sites": {
+            "lower": 58,
+            "upper": 654
+          }
+        }
+      },
+      "unknownAndShape": {
+        "members": [
+          "unknown",
+          "shape"
+        ],
+        "negative": {
+          "all": {
+            "lower": 7269,
+            "upper": 8142
+          },
+          "any": {
+            "lower": 7374,
+            "upper": 8280
+          },
+          "inPureRecords": 6899,
+          "singlePointInPureRecords": 6754,
+          "sites": {
+            "lower": 7540,
+            "upper": 8551
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 3359,
+            "upper": 4246
+          },
+          "any": {
+            "lower": 3366,
+            "upper": 4246
+          },
+          "inPureRecords": 3359,
+          "singlePointInPureRecords": 3287,
+          "sites": {
+            "lower": 3438,
+            "upper": 4449
+          }
+        }
+      }
+    },
+    "pointComparison": {
+      "negativeLossesInThoseRecords": 43,
+      "recordsLosingPositive": 25,
+      "recordsWithMatchingProtectionCount": 13592
+    },
+    "reasons": {
+      "array-shape": {
+        "negative": {
+          "all": {
+            "lower": 232,
+            "upper": 232
+          },
+          "any": {
+            "lower": 232,
+            "upper": 232
+          },
+          "inPureRecords": 232,
+          "singlePointInPureRecords": 232,
+          "sites": {
+            "lower": 232,
+            "upper": 232
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 58,
+            "upper": 58
+          },
+          "any": {
+            "lower": 58,
+            "upper": 58
+          },
+          "inPureRecords": 58,
+          "singlePointInPureRecords": 58,
+          "sites": {
+            "lower": 58,
+            "upper": 58
+          }
+        }
+      },
+      "cast-range": {
+        "negative": {
+          "all": {
+            "lower": 528,
+            "upper": 528
+          },
+          "any": {
+            "lower": 528,
+            "upper": 528
+          },
+          "inPureRecords": 528,
+          "singlePointInPureRecords": 528,
+          "sites": {
+            "lower": 528,
+            "upper": 528
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 1122,
+            "upper": 1122
+          },
+          "any": {
+            "lower": 1122,
+            "upper": 1122
+          },
+          "inPureRecords": 1122,
+          "singlePointInPureRecords": 1122,
+          "sites": {
+            "lower": 1122,
+            "upper": 1122
+          }
+        }
+      },
+      "floating": {
+        "negative": {
+          "all": {
+            "lower": 2244,
+            "upper": 2244
+          },
+          "any": {
+            "lower": 2244,
+            "upper": 2244
+          },
+          "inPureRecords": 2244,
+          "singlePointInPureRecords": 2200,
+          "sites": {
+            "lower": 2288,
+            "upper": 2288
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 814,
+            "upper": 814
+          },
+          "any": {
+            "lower": 814,
+            "upper": 814
+          },
+          "inPureRecords": 814,
+          "singlePointInPureRecords": 792,
+          "sites": {
+            "lower": 836,
+            "upper": 836
+          }
+        }
+      },
+      "includes-zero": {
+        "negative": {
+          "all": {
+            "lower": 252,
+            "upper": 504
+          },
+          "any": {
+            "lower": 252,
+            "upper": 506
+          },
+          "inPureRecords": 0,
+          "singlePointInPureRecords": 0,
+          "sites": {
+            "lower": 252,
+            "upper": 506
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 0,
+            "upper": 254
+          },
+          "any": {
+            "lower": 0,
+            "upper": 254
+          },
+          "inPureRecords": 0,
+          "singlePointInPureRecords": 0,
+          "sites": {
+            "lower": 0,
+            "upper": 254
+          }
+        }
+      },
+      "index-range": {
+        "negative": {
+          "all": {
+            "lower": 3744,
+            "upper": 3878
+          },
+          "any": {
+            "lower": 3799,
+            "upper": 3881
+          },
+          "inPureRecords": 3744,
+          "singlePointInPureRecords": 3744,
+          "sites": {
+            "lower": 3854,
+            "upper": 3991
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 1948,
+            "upper": 2027
+          },
+          "any": {
+            "lower": 1948,
+            "upper": 2030
+          },
+          "inPureRecords": 1948,
+          "singlePointInPureRecords": 1948,
+          "sites": {
+            "lower": 1948,
+            "upper": 2085
+          }
+        }
+      },
+      "length-check": {
+        "negative": {
+          "all": {
+            "lower": 63,
+            "upper": 154
+          },
+          "any": {
+            "lower": 63,
+            "upper": 154
+          },
+          "inPureRecords": 11,
+          "singlePointInPureRecords": 0,
+          "sites": {
+            "lower": 63,
+            "upper": 154
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 7,
+            "upper": 98
+          },
+          "any": {
+            "lower": 7,
+            "upper": 98
+          },
+          "inPureRecords": 7,
+          "singlePointInPureRecords": 0,
+          "sites": {
+            "lower": 7,
+            "upper": 98
+          }
+        }
+      },
+      "length-range": {
+        "negative": {
+          "all": {
+            "lower": 504,
+            "upper": 595
+          },
+          "any": {
+            "lower": 504,
+            "upper": 608
+          },
+          "inPureRecords": 504,
+          "singlePointInPureRecords": 504,
+          "sites": {
+            "lower": 504,
+            "upper": 608
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 378,
+            "upper": 469
+          },
+          "any": {
+            "lower": 378,
+            "upper": 482
+          },
+          "inPureRecords": 378,
+          "singlePointInPureRecords": 378,
+          "sites": {
+            "lower": 378,
+            "upper": 482
+          }
+        }
+      },
+      "multi-site": {
+        "negative": {
+          "all": {
+            "lower": 45,
+            "upper": 285
+          },
+          "any": {
+            "lower": 92,
+            "upper": 550
+          },
+          "inPureRecords": 32,
+          "singlePointInPureRecords": 0,
+          "sites": {
+            "lower": 139,
+            "upper": 644
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 18,
+            "upper": 258
+          },
+          "any": {
+            "lower": 31,
+            "upper": 327
+          },
+          "inPureRecords": 18,
+          "singlePointInPureRecords": 0,
+          "sites": {
+            "lower": 51,
+            "upper": 556
+          }
+        }
+      },
+      "null": {
+        "negative": {
+          "all": {
+            "lower": 0,
+            "upper": 60
+          },
+          "any": {
+            "lower": 0,
+            "upper": 61
+          },
+          "inPureRecords": 0,
+          "singlePointInPureRecords": 0,
+          "sites": {
+            "lower": 0,
+            "upper": 61
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 41,
+            "upper": 101
+          },
+          "any": {
+            "lower": 41,
+            "upper": 102
+          },
+          "inPureRecords": 41,
+          "singlePointInPureRecords": 41,
+          "sites": {
+            "lower": 41,
+            "upper": 102
+          }
+        }
+      },
+      "possible-wrap": {
+        "negative": {
+          "all": {
+            "lower": 2800,
+            "upper": 2900
+          },
+          "any": {
+            "lower": 2860,
+            "upper": 2920
+          },
+          "inPureRecords": 2800,
+          "singlePointInPureRecords": 2800,
+          "sites": {
+            "lower": 2900,
+            "upper": 3020
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 1420,
+            "upper": 1480
+          },
+          "any": {
+            "lower": 1420,
+            "upper": 1480
+          },
+          "inPureRecords": 1420,
+          "singlePointInPureRecords": 1420,
+          "sites": {
+            "lower": 1420,
+            "upper": 1540
+          }
+        }
+      },
+      "result-range": {
+        "negative": {
+          "all": {
+            "lower": 7145,
+            "upper": 7811
+          },
+          "any": {
+            "lower": 7251,
+            "upper": 7874
+          },
+          "inPureRecords": 6455,
+          "singlePointInPureRecords": 6455,
+          "sites": {
+            "lower": 7357,
+            "upper": 8086
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 3256,
+            "upper": 3816
+          },
+          "any": {
+            "lower": 3256,
+            "upper": 3816
+          },
+          "inPureRecords": 3256,
+          "singlePointInPureRecords": 3256,
+          "sites": {
+            "lower": 3256,
+            "upper": 3985
+          }
+        }
+      },
+      "shape": {
+        "negative": {
+          "all": {
+            "lower": 2624,
+            "upper": 3290
+          },
+          "any": {
+            "lower": 2718,
+            "upper": 3433
+          },
+          "inPureRecords": 2216,
+          "singlePointInPureRecords": 2180,
+          "sites": {
+            "lower": 2754,
+            "upper": 3563
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 924,
+            "upper": 1590
+          },
+          "any": {
+            "lower": 924,
+            "upper": 1591
+          },
+          "inPureRecords": 924,
+          "singlePointInPureRecords": 906,
+          "sites": {
+            "lower": 942,
+            "upper": 1751
+          }
+        }
+      },
+      "unknown": {
+        "negative": {
+          "all": {
+            "lower": 4008,
+            "upper": 5424
+          },
+          "any": {
+            "lower": 4078,
+            "upper": 5490
+          },
+          "inPureRecords": 2711,
+          "singlePointInPureRecords": 2710,
+          "sites": {
+            "lower": 4143,
+            "upper": 5625
+          }
+        },
+        "positive": {
+          "all": {
+            "lower": 1857,
+            "upper": 3239
+          },
+          "any": {
+            "lower": 1859,
+            "upper": 3239
+          },
+          "inPureRecords": 1857,
+          "singlePointInPureRecords": 1857,
+          "sites": {
+            "lower": 1859,
+            "upper": 3341
+          }
+        }
+      }
+    },
+    "records": 13592,
+    "scenarios": {
+      "negative": {
+        "counts": {
+          "combined": 26299,
+          "combinedSites": 27196,
+          "lostByCombined": 7778,
+          "lostByPoint": 439,
+          "mixedReasons": 4822,
+          "multiSite": 895,
+          "oneReason": 21477,
+          "oneReasonSinglePoint": 21353,
+          "partiallyRemoved": 69,
+          "pointOnly": 25860,
+          "pointSites": 26401,
+          "raw": 34077,
+          "rawSites": 34974,
+          "scenarios": 35770,
+          "singleSite": 25404
+        },
+        "pointLossBySoleReason": {
+          "length-check": 11,
+          "multi-site": 32
+        },
+        "pointTransitions": {
+          "1->0": 154,
+          "2->0": 284,
+          "2->1": 69,
+          "4->0": 1
+        }
+      },
+      "positive": {
+        "counts": {
+          "combined": 13592,
+          "combinedSites": 14028,
+          "lostByCombined": 0,
+          "lostByPoint": 25,
+          "mixedReasons": 1749,
+          "multiSite": 434,
+          "oneReason": 11843,
+          "oneReasonSinglePoint": 11778,
+          "partiallyRemoved": 16,
+          "pointOnly": 13567,
+          "pointSites": 13967,
+          "raw": 13592,
+          "rawSites": 14028,
+          "scenarios": 13592,
+          "singleSite": 13158
+        },
+        "pointLossBySoleReason": {
+          "length-check": 7,
+          "multi-site": 18
+        },
+        "pointTransitions": {
+          "1->0": 7,
+          "2->0": 17,
+          "2->1": 16,
+          "4->0": 1
+        }
+      }
+    }
+  },
+  "summarySha256": "75e4ac306db72c79d772960b7d917763791cdcc19ea745a0e9ff6ec2eae22903"
+}

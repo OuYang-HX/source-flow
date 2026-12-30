@@ -30,7 +30,7 @@ class ProtocolContract:
     phase: str
 
 
-def _validate(flow, file, node, unit, contract):
+def _validate(flow, file, node, unit, contract, *, literal_returns=False):
     if type(contract) is not ProtocolContract:
         raise _Unknown("explicit event protocol contract required")
     if (type(file) is not str or len(file) > 512 or type(contract.file) is not str
@@ -57,7 +57,8 @@ def _validate(flow, file, node, unit, contract):
 
     # The shared function, tree, language, preprocessing and syntax checks
     # need only one walk. Check the remaining anchors by declaration identity.
-    _bind(flow, file, node, unit, OrderContract(contract.file, contract.node, events[0]))
+    _bind(flow, file, node, unit, OrderContract(contract.file, contract.node, events[0]),
+          literal_returns=literal_returns)
     if (contract.phase == "exit") != (node == unit.node):
         raise _Unknown("select the whole function only for its normal exit")
     if any(enclosing(e) != unit.node for e in events[1:]):

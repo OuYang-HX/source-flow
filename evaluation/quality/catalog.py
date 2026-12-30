@@ -15,7 +15,7 @@ from jstring.languages import canonical
 from . import evidence
 from .replay import _check, _json
 
-ROOT = evidence.ROOT / "results" / "paths"
+ROOT = evidence.ROOT / "results" / "finite"
 GRAMMARS = tuple(matrix.GRAMMARS)
 OBSERVED = frozenset({"pair", "juliet", "fact"})
 

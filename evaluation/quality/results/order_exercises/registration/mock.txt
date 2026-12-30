@@ -1,0 +1,14 @@
+test_all_offsets_are_call_bytes (test_order_exercises.OrderExerciseTests.test_all_offsets_are_call_bytes) ... ok
+test_all_reference_witnesses_replay (test_order_exercises.OrderExerciseTests.test_all_reference_witnesses_replay) ... ok
+test_board_intervals_require_shared_ownership (test_order_exercises.OrderExerciseTests.test_board_intervals_require_shared_ownership) ... ok
+test_illegal_or_incomplete_proof_is_not_a_decision (test_order_exercises.OrderExerciseTests.test_illegal_or_incomplete_proof_is_not_a_decision) ... ok
+test_no_claim_left_on_unknown (test_order_exercises.OrderExerciseTests.test_no_claim_left_on_unknown) ... ok
+test_opposite_orders_are_not_an_overlap_witness (test_order_exercises.OrderExerciseTests.test_opposite_orders_are_not_an_overlap_witness) ... ok
+test_prefix_counts_against_order_words (test_order_exercises.OrderExerciseTests.test_prefix_counts_against_order_words) ... ok
+test_registration_is_reproducible (test_order_exercises.OrderExerciseTests.test_registration_is_reproducible) ... ok
+test_retired_holder_and_temporary_wait_are_distinct (test_order_exercises.OrderExerciseTests.test_retired_holder_and_temporary_wait_are_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.234s
+
+OK

@@ -1,0 +1,405 @@
+{
+  "engine": "aa54cb77aaf3309c4d4dad389d97ccdd45418a6f28ad4c189cdd52b7374b6f9b",
+  "grades": {
+    "conditional": 220,
+    "premise-outside": 30,
+    "unsupported-guarded": 70
+  },
+  "manifest": {
+    "anchors": 1170,
+    "count": 320,
+    "files": 190,
+    "inputs": "df80ed2c15b64436423b71dd7f6c634defdd24b1a16813d7e8ff86050474cd94",
+    "labels": "9a81ec7eb884197ee2fa042168e5b79617b01c9a6357a1443085fee7e1fd87a1",
+    "membership": "cb65c8ad037a9b4601077ac841d4a0cf4a587c13ad35810b7d27e74ad7663bf1",
+    "population": "194e9f11d691b2e086ff1f13434dbb68db25c873904985c0ed11073e76e647dc",
+    "queries": "c67231918defd41c6b3f387e17ca0e866f5961b828356148dbfa67884859a609",
+    "selectors": "cb69643499d0f665c18ec9e412241ca8294fc070858dc06feca0e0394fcda0cf",
+    "syntax": "919751cb71c5c7f59712060486edbd5a162d190dd9256a9a8a697b24bed07cba"
+  },
+  "measurements": {
+    "forward.json.gz": {
+      "changes": 0,
+      "coldNs": {
+        "n": 320,
+        "p50": 348084,
+        "p95": 567186,
+        "total": 161940836
+      },
+      "compressedSha256": "662a166b203fa17263c05e5231d965e3bc71001ff8642c3c1449c763049098b9",
+      "engine": "aa54cb77aaf3309c4d4dad389d97ccdd45418a6f28ad4c189cdd52b7374b6f9b",
+      "hitDigest": "4c2dbda86b5b03ad317b8229423d0f042a443367ba428d0718c42343b1e60354",
+      "rawSha256": "ddcc6c47abfcdfa5b8b6211ae3d1035256761eb039ec9a8d212a152118137088",
+      "repeatNs": {
+        "n": 320,
+        "p50": 108103,
+        "p95": 181231,
+        "total": 35814330
+      },
+      "replyDigest": "f4150045c32eef80b4505182093ceeae3f51c973755f38b4803b3727a4e064a2",
+      "reverse": false,
+      "transportNs": 241495010
+    },
+    "reverse.json.gz": {
+      "changes": 0,
+      "coldNs": {
+        "n": 320,
+        "p50": 364125,
+        "p95": 746835,
+        "total": 170096705
+      },
+      "compressedSha256": "2ae326f45a0a56cebd188e0b44e2fbd293bce56ef021f7280046fe24124d6f30",
+      "engine": "aa54cb77aaf3309c4d4dad389d97ccdd45418a6f28ad4c189cdd52b7374b6f9b",
+      "hitDigest": "4c2dbda86b5b03ad317b8229423d0f042a443367ba428d0718c42343b1e60354",
+      "rawSha256": "00e3bdc32d04431dd5b6c7ed17acc9f61128a98c2b41332a9a845a5dfbe07374",
+      "repeatNs": {
+        "n": 320,
+        "p50": 106881,
+        "p95": 224782,
+        "total": 38292624
+      },
+      "replyDigest": "f4150045c32eef80b4505182093ceeae3f51c973755f38b4803b3727a4e064a2",
+      "reverse": true,
+      "transportNs": 222364401
+    }
+  },
+  "observerSha256": "c6efc5d0b07e917fa27da5049209c80fe47736460b077659b7f95a65449feb43",
+  "quarantined": [],
+  "registration": "1015cb781f36d38316b31c6517f837d6f9664afc3dee5791d80202486de06ea8",
+  "schema": 1,
+  "secondCheck": {
+    "exclusive": 40,
+    "guarded": 70,
+    "mutual": 60,
+    "oneFinished": 20,
+    "overlap": 40,
+    "required": 1170,
+    "temporary": 320,
+    "terminals": 500,
+    "unlabelled": 190,
+    "unlabelledPremises": 30
+  },
+  "stats": {
+    "820": {
+      "arkts": {
+        "conditional": 8,
+        "correctNegative": 4,
+        "correctPositive": 4,
+        "negative": 4,
+        "negativeRetained": 4,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "c": {
+        "conditional": 8,
+        "correctNegative": 4,
+        "correctPositive": 4,
+        "negative": 4,
+        "negativeRetained": 4,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "cpp": {
+        "conditional": 8,
+        "correctNegative": 4,
+        "correctPositive": 4,
+        "negative": 4,
+        "negativeRetained": 4,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "go": {
+        "conditional": 8,
+        "correctNegative": 4,
+        "correctPositive": 4,
+        "negative": 4,
+        "negativeRetained": 4,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "java": {
+        "conditional": 8,
+        "correctNegative": 4,
+        "correctPositive": 4,
+        "negative": 4,
+        "negativeRetained": 4,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "javascript": {
+        "conditional": 8,
+        "correctNegative": 4,
+        "correctPositive": 4,
+        "negative": 4,
+        "negativeRetained": 4,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "python": {
+        "conditional": 8,
+        "correctNegative": 4,
+        "correctPositive": 4,
+        "negative": 4,
+        "negativeRetained": 4,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "rust": {
+        "conditional": 8,
+        "correctNegative": 4,
+        "correctPositive": 4,
+        "negative": 4,
+        "negativeRetained": 4,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "tsx": {
+        "conditional": 8,
+        "correctNegative": 4,
+        "correctPositive": 4,
+        "negative": 4,
+        "negativeRetained": 4,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "typescript": {
+        "conditional": 8,
+        "correctNegative": 4,
+        "correctPositive": 4,
+        "negative": 4,
+        "negativeRetained": 4,
+        "positive": 4,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    "833": {
+      "arkts": {
+        "conditional": 14,
+        "correctNegative": 8,
+        "correctPositive": 6,
+        "negative": 8,
+        "negativeRetained": 8,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "c": {
+        "conditional": 14,
+        "correctNegative": 8,
+        "correctPositive": 6,
+        "negative": 8,
+        "negativeRetained": 8,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "cpp": {
+        "conditional": 14,
+        "correctNegative": 8,
+        "correctPositive": 6,
+        "negative": 8,
+        "negativeRetained": 8,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "go": {
+        "conditional": 14,
+        "correctNegative": 8,
+        "correctPositive": 6,
+        "negative": 8,
+        "negativeRetained": 8,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "java": {
+        "conditional": 14,
+        "correctNegative": 8,
+        "correctPositive": 6,
+        "negative": 8,
+        "negativeRetained": 8,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "javascript": {
+        "conditional": 14,
+        "correctNegative": 8,
+        "correctPositive": 6,
+        "negative": 8,
+        "negativeRetained": 8,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "python": {
+        "conditional": 14,
+        "correctNegative": 8,
+        "correctPositive": 6,
+        "negative": 8,
+        "negativeRetained": 8,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "rust": {
+        "conditional": 14,
+        "correctNegative": 8,
+        "correctPositive": 6,
+        "negative": 8,
+        "negativeRetained": 8,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "tsx": {
+        "conditional": 14,
+        "correctNegative": 8,
+        "correctPositive": 6,
+        "negative": 8,
+        "negativeRetained": 8,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "typescript": {
+        "conditional": 14,
+        "correctNegative": 8,
+        "correctPositive": 6,
+        "negative": 8,
+        "negativeRetained": 8,
+        "positive": 6,
+        "positiveMissed": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "transport": {
+    "anchors": 1170,
+    "astGrep": "ast-grep 0.51.4",
+    "files": 190,
+    "inputs": "df80ed2c15b64436423b71dd7f6c634defdd24b1a16813d7e8ff86050474cd94",
+    "perExtension": {
+      "c": {
+        "candidates": 136,
+        "complete": 19,
+        "inputs": 19,
+        "reached": 117,
+        "required": 117,
+        "unlabelled": 19
+      },
+      "cpp": {
+        "candidates": 136,
+        "complete": 19,
+        "inputs": 19,
+        "reached": 117,
+        "required": 117,
+        "unlabelled": 19
+      },
+      "ets": {
+        "candidates": 136,
+        "complete": 19,
+        "inputs": 19,
+        "reached": 117,
+        "required": 117,
+        "unlabelled": 19
+      },
+      "go": {
+        "candidates": 136,
+        "complete": 19,
+        "inputs": 19,
+        "reached": 117,
+        "required": 117,
+        "unlabelled": 19
+      },
+      "java": {
+        "candidates": 136,
+        "complete": 19,
+        "inputs": 19,
+        "reached": 117,
+        "required": 117,
+        "unlabelled": 19
+      },
+      "js": {
+        "candidates": 136,
+        "complete": 19,
+        "inputs": 19,
+        "reached": 117,
+        "required": 117,
+        "unlabelled": 19
+      },
+      "py": {
+        "candidates": 136,
+        "complete": 19,
+        "inputs": 19,
+        "reached": 117,
+        "required": 117,
+        "unlabelled": 19
+      },
+      "rs": {
+        "candidates": 136,
+        "complete": 19,
+        "inputs": 19,
+        "reached": 117,
+        "required": 117,
+        "unlabelled": 19
+      },
+      "ts": {
+        "candidates": 136,
+        "complete": 19,
+        "inputs": 19,
+        "reached": 117,
+        "required": 117,
+        "unlabelled": 19
+      },
+      "tsx": {
+        "candidates": 136,
+        "complete": 19,
+        "inputs": 19,
+        "reached": 117,
+        "required": 117,
+        "unlabelled": 19
+      }
+    },
+    "selectors": "cb69643499d0f665c18ec9e412241ca8294fc070858dc06feca0e0394fcda0cf",
+    "totals": {
+      "candidates": 1360,
+      "complete": 190,
+      "inputs": 190,
+      "reached": 1170,
+      "required": 1170,
+      "unlabelled": 190
+    }
+  }
+}

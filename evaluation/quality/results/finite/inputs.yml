@@ -1,0 +1,146 @@
+id: digits-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: digits-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: digits-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: digits-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: digits-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: digits-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: digits-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_operator
+---
+id: digits-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: digits-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: digits-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: binary_expression
+---
+id: observe-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_definition
+---
+id: observe-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_definition
+---
+id: observe-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: observe-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: observe-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: method_declaration
+---
+id: observe-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: observe-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_definition
+---
+id: observe-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_item
+---
+id: observe-sql
+language: sql
+severity: info
+message: Observe this syntax node
+rule:
+  kind: where
+---
+id: observe-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: observe-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration

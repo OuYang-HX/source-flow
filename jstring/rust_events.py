@@ -77,9 +77,19 @@ def _call(node):
              and all(c.type in _VALUES for c in children(args)), "expected an independent Rust call")
 
 
-def _statements(body):
+def _return_literal(expr, result):
+    """Only an unsuffixed, in-range decimal or a Boolean, never an effect."""
+    item = _single(expr)
+    if result == b"bool":
+        return item.type == "boolean_literal" and item.text in {b"true", b"false"}
+    if item.type != "integer_literal" or item.end_byte - item.start_byte > 6 or not item.text.isdigit():
+        return False
+    return int(item.text) < (1 << (int(result[1:]) - int(result.startswith(b"i"))))
+
+
+def _statements(body, result=None):
     # Store the nesting level and whether an unlabeled loop surrounds the
-    # statement. A transfer with a value, label or embedded control is excluded.
+    # statement. Only the guarded model may allow a primitive return literal.
     pending = [(body, 0, False)]
     while pending:
         item, depth, loop = pending.pop()
@@ -108,6 +118,8 @@ def _statements(body):
             _require(wrapped or index == len(statements) - 1, "nonterminal Rust expression")
             if expr.type == "call_expression":
                 _call(expr)
+            elif expr.type == "return_expression" and result is not None:
+                _require(_return_literal(expr, result), "expected an in-range Rust return literal")
             elif expr.type in _TRANSFERS:
                 _require(not children(expr) and (expr.type == "return_expression" or loop),
                          "expected a bare Rust transfer")
@@ -122,7 +134,7 @@ def _statements(body):
                 raise _Unknown("unsupported Rust statement or tail expression")
 
 
-def validate(function: Node):
+def validate(function: Node, *, literal_returns=False):
     """Check the whole selected unit before either event contract uses its graph."""
     root = function.parent
     _require(function.type == "function_item" and root and root.type == "source_file"
@@ -133,7 +145,15 @@ def validate(function: Node):
     _require((previous is None or previous.type != "attribute_item")
              and not any(n.type == "inner_attribute_item" for n in root.named_children),
              "attributed Rust declaration")
+    result = function.child_by_field_name("return_type")
+    value_type = None
+    if literal_returns and result and result.type == "primitive_type":
+        value_type = result.text
+        _require(value_type in {b"bool", b"i8", b"u8", b"i16", b"u16", b"i32", b"u32", b"i64", b"u64"},
+                 "expected a supported fixed-width Rust return type")
     for part in children(function):
+        if value_type is not None and part == result:
+            continue
         if part.type == "visibility_modifier" and part.text == b"pub":
             continue
         _require(part.type in {"identifier", "parameters", "unit_type", "block"},
@@ -143,7 +163,7 @@ def validate(function: Node):
                  and all(c.type in {"mutable_specifier", "identifier", "primitive_type"} for c in children(param)),
                  "expected a plain Rust scalar parameter")
         _plain_name(_field(param, "pattern"))
-    _statements(_field(function, "body"))
+    _statements(_field(function, "body"), value_type)
 
 
 def anchor(node: Node, owner: Node):

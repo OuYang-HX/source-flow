@@ -1,0 +1,324 @@
+{
+  "engine": "aa54cb77aaf3309c4d4dad389d97ccdd45418a6f28ad4c189cdd52b7374b6f9b",
+  "groups": {
+    "portable": {
+      "byLanguage": {
+        "arkts": {
+          "correctPoints": 553,
+          "exact": 31,
+          "invalid-request": 4,
+          "points": 553,
+          "queries": 42,
+          "requestRejected": 1,
+          "strict": 31,
+          "unobservedPoints": 0,
+          "unsupported": 7,
+          "withheld": 10
+        },
+        "c": {
+          "correctPoints": 570,
+          "exact": 33,
+          "invalid-request": 4,
+          "points": 570,
+          "queries": 42,
+          "strict": 33,
+          "unobservedPoints": 0,
+          "unsupported": 5,
+          "withheld": 9
+        },
+        "cpp": {
+          "correctPoints": 570,
+          "exact": 33,
+          "invalid-request": 4,
+          "points": 570,
+          "queries": 42,
+          "strict": 33,
+          "unobservedPoints": 0,
+          "unsupported": 5,
+          "withheld": 9
+        },
+        "go": {
+          "correctPoints": 529,
+          "exact": 28,
+          "invalid-request": 4,
+          "points": 529,
+          "queries": 39,
+          "requestRejected": 1,
+          "strict": 28,
+          "unobservedPoints": 0,
+          "unsupported": 7,
+          "withheld": 10
+        },
+        "java": {
+          "correctPoints": 553,
+          "exact": 31,
+          "invalid-request": 4,
+          "points": 553,
+          "queries": 42,
+          "requestRejected": 1,
+          "strict": 31,
+          "unobservedPoints": 0,
+          "unsupported": 7,
+          "withheld": 10
+        },
+        "javascript": {
+          "correctPoints": 553,
+          "exact": 31,
+          "invalid-request": 4,
+          "points": 553,
+          "queries": 42,
+          "requestRejected": 1,
+          "strict": 31,
+          "unobservedPoints": 0,
+          "unsupported": 7,
+          "withheld": 10
+        },
+        "python": {
+          "correctPoints": 553,
+          "exact": 31,
+          "invalid-request": 4,
+          "points": 553,
+          "queries": 42,
+          "requestRejected": 1,
+          "strict": 31,
+          "unobservedPoints": 0,
+          "unsupported": 7,
+          "withheld": 10
+        },
+        "rust": {
+          "correctPoints": 529,
+          "exact": 28,
+          "invalid-request": 4,
+          "points": 529,
+          "queries": 39,
+          "requestRejected": 1,
+          "strict": 28,
+          "unobservedPoints": 0,
+          "unsupported": 7,
+          "withheld": 10
+        },
+        "tsx": {
+          "correctPoints": 553,
+          "exact": 31,
+          "invalid-request": 4,
+          "points": 553,
+          "queries": 42,
+          "requestRejected": 1,
+          "strict": 31,
+          "unobservedPoints": 0,
+          "unsupported": 7,
+          "withheld": 10
+        },
+        "typescript": {
+          "correctPoints": 553,
+          "exact": 31,
+          "invalid-request": 4,
+          "points": 553,
+          "queries": 42,
+          "requestRejected": 1,
+          "strict": 31,
+          "unobservedPoints": 0,
+          "unsupported": 7,
+          "withheld": 10
+        }
+      },
+      "counts": {
+        "correctPoints": 5516,
+        "exact": 308,
+        "invalid-request": 40,
+        "points": 5516,
+        "queries": 414,
+        "requestRejected": 8,
+        "strict": 308,
+        "unobservedPoints": 0,
+        "unsupported": 66,
+        "withheld": 98
+      },
+      "manifest": "21745602d5250e1bcdf934f6b389c1a870dbcfb4d6ab1deb89e8115096a525dd",
+      "pointLabels": {
+        "false": 3800,
+        "true": 1716
+      },
+      "policyResults": {
+        "exact": {
+          "strict": 308
+        },
+        "invalid-request": {
+          "requestRejected": 8,
+          "withheld": 32
+        },
+        "unsupported": {
+          "withheld": 66
+        }
+      },
+      "scenes": 148,
+      "verdicts": {
+        "always-false": 88,
+        "always-true": 110,
+        "mixed": 110
+      }
+    },
+    "sql": {
+      "byLanguage": {
+        "sql": {
+          "correctPoints": 650,
+          "exact": 62,
+          "invalid-request": 6,
+          "points": 650,
+          "queries": 78,
+          "requestRejected": 1,
+          "strict": 62,
+          "unobservedPoints": 0,
+          "unsupported": 10,
+          "withheld": 15
+        }
+      },
+      "counts": {
+        "correctPoints": 650,
+        "exact": 62,
+        "invalid-request": 6,
+        "points": 650,
+        "queries": 78,
+        "requestRejected": 1,
+        "strict": 62,
+        "unobservedPoints": 0,
+        "unsupported": 10,
+        "withheld": 15
+      },
+      "manifest": "b799fc7cbdb82f1a459c8b507125e8f676dfebaa973732ae57fcfd2a35af54a2",
+      "pointLabels": {
+        "false": 256,
+        "true": 158,
+        "unknown": 236
+      },
+      "policyResults": {
+        "exact": {
+          "strict": 62
+        },
+        "invalid-request": {
+          "requestRejected": 1,
+          "withheld": 5
+        },
+        "unsupported": {
+          "withheld": 10
+        }
+      },
+      "scenes": 37,
+      "verdicts": {
+        "always-false": 8,
+        "always-true": 6,
+        "always-unknown": 8,
+        "mixed": 40
+      }
+    }
+  },
+  "measurements": {
+    "portable-forward.json.gz": {
+      "answerDigest": "da8e6f2f309c1995f7607d24bb16f5040e2a2f584330fd7e3c62a5f9d0a93b93",
+      "changes": 0,
+      "coldNs": {
+        "n": 148,
+        "p50": 297730,
+        "p95": 977168,
+        "total": 125386645
+      },
+      "compressedSha256": "db70a5605b09b975b555e4ba0d5024d69a52f2573cc81a6803e0ceaf2f7a18f8",
+      "group": "portable",
+      "rawSha256": "64ee06ed904a72c3e842a4e37ce39ffc1730989ba41ded23b4c90fb6ff16e338",
+      "repeatNs": {
+        "n": 414,
+        "p50": 112272,
+        "p95": 331624,
+        "total": 55844451
+      },
+      "reverse": false,
+      "siblingNs": {
+        "n": 266,
+        "p50": 107092,
+        "p95": 155953,
+        "total": 28772201
+      }
+    },
+    "portable-reverse.json.gz": {
+      "answerDigest": "da8e6f2f309c1995f7607d24bb16f5040e2a2f584330fd7e3c62a5f9d0a93b93",
+      "changes": 0,
+      "coldNs": {
+        "n": 148,
+        "p50": 298722,
+        "p95": 726548,
+        "total": 107931700
+      },
+      "compressedSha256": "26eff513057a4733879005b0b259f3e20cc32ad719d13ebe057a9db9f608a323",
+      "group": "portable",
+      "rawSha256": "111e5a07b1655eddbdd48d3455c728ac1ee90069310c319b9f642df6e9851cde",
+      "repeatNs": {
+        "n": 414,
+        "p50": 111730,
+        "p95": 320384,
+        "total": 55612700
+      },
+      "reverse": true,
+      "siblingNs": {
+        "n": 266,
+        "p50": 107342,
+        "p95": 332676,
+        "total": 37716409
+      }
+    },
+    "sql-forward.json.gz": {
+      "answerDigest": "957d35623bb4da3b6a6933acd7d3d803e195e03542b5dd237c10c31cee03689f",
+      "changes": 0,
+      "coldNs": {
+        "n": 37,
+        "p50": 167936,
+        "p95": 566266,
+        "total": 59323097
+      },
+      "compressedSha256": "b76a3f5ae5561b092e9c2abf898b5d0667a2eedd1b62559db16047527ee98c07",
+      "group": "sql",
+      "rawSha256": "42af560b55fbdf85d84b78a3c7270138023882a44196faaf9cae27ef6cf8ee25",
+      "repeatNs": {
+        "n": 78,
+        "p50": 93145,
+        "p95": 230003,
+        "total": 8204212
+      },
+      "reverse": false,
+      "siblingNs": {
+        "n": 41,
+        "p50": 91703,
+        "p95": 126428,
+        "total": 3680108
+      }
+    },
+    "sql-reverse.json.gz": {
+      "answerDigest": "957d35623bb4da3b6a6933acd7d3d803e195e03542b5dd237c10c31cee03689f",
+      "changes": 0,
+      "coldNs": {
+        "n": 37,
+        "p50": 164891,
+        "p95": 545357,
+        "total": 59638309
+      },
+      "compressedSha256": "c5bf380a9770f2cb9a26a54bfcaaffd24fa324ca7c417c6cf4d14d9ddfe25bb9",
+      "group": "sql",
+      "rawSha256": "5d0abc8aa54f7146daeece547d3e07887fde5cc4c9bd2ea9d1b8dadec9093645",
+      "repeatNs": {
+        "n": 78,
+        "p50": 94358,
+        "p95": 165722,
+        "total": 8179579
+      },
+      "reverse": true,
+      "siblingNs": {
+        "n": 41,
+        "p50": 90540,
+        "p95": 145835,
+        "total": 3844897
+      }
+    }
+  },
+  "registration": "1dd9c4616e3352cddfe39b10a43ad55c30c9ebb1fd5f852be947af3272d9ceb2",
+  "schema": 1,
+  "scoreSha256": "62e91376e97d4a3f90c09b2901b428c5c68799bb73ef61ff13f55197ba4b38e1"
+}

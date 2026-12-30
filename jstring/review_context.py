@@ -246,6 +246,20 @@ def _fact_summary(side: dict) -> dict:
             info.update(status=fact["status"], assumptions=fact["assumptions"])
             if "parameters" in fact:
                 info["parameters"] = len(fact["parameters"])
+        if name in {"predicate_table", "sql_predicate", "byte_order", "interleavings", "alias_events"}:
+            # Input domains, witnesses, event paths and examples may expose
+            # source data. Only include aggregate facts in review prompts.
+            for key in ("status", "assumptions", "verdict", "inputs", "counts", "passed", "clause",
+                        "comparison", "order", "phase", "inputCount", "reachedInputs", "transitions"):
+                if key in fact:
+                    info[key] = fact[key]
+            for key in ("parameters", "columns", "channels", "tickets", "events", "witnesses"):
+                if key in fact:
+                    info[key] = len(fact[key])
+            if "acceptance" in fact:
+                info["acceptance"] = {k: fact["acceptance"][k] for k in ("matches", "extraCount", "missingCount")}
+            if "states" in fact:
+                info["states"] = len(fact["states"]) if isinstance(fact["states"], list) else fact["states"]
         if name == "completion_order" and "status" in fact:
             info.update(status=fact["status"], assumptions=fact["assumptions"])
             if fact["complete"]:

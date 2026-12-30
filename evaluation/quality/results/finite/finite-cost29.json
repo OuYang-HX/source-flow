@@ -1,0 +1,1318 @@
+{
+  "engine": "b10871d74c2f2bbbff8b7cd5e51feb072be7590c61fa9adfd8848c23243eeb13",
+  "samples": [
+    {
+      "alias_events": {
+        "answers": "e3efb15483b6e6c90eb68dbc29885625f661ddbffcae2805510472ad0a0dd99c",
+        "counts": {
+          "complete": 540,
+          "rejected": 10,
+          "unknown": 100
+        },
+        "first": {
+          "maximum": 20705049,
+          "median": 602313.0,
+          "p95": 830662,
+          "total": 481997005
+        },
+        "n": 650,
+        "repeat": {
+          "maximum": 8440811,
+          "median": 253386.0,
+          "p95": 342103,
+          "total": 225964274
+        }
+      },
+      "byte_order": {
+        "answers": "e999f4597b4a87fd02e7b6e4a74dcad9a5709bb5257464079be61a52470fccc0",
+        "counts": {
+          "complete": 40
+        },
+        "first": {
+          "maximum": 337625,
+          "median": 231039.0,
+          "p95": 296438,
+          "total": 9490394
+        },
+        "n": 40,
+        "repeat": {
+          "maximum": 152787,
+          "median": 120606.5,
+          "p95": 139432,
+          "total": 4867802
+        }
+      },
+      "interleavings": {
+        "answers": "86bbae7219ebc5216d0a1b3e4f1904bb8e3ea620d30aebd41a19e4c5f73a7704",
+        "counts": {
+          "complete": 1262,
+          "rejected": 20,
+          "unknown": 120
+        },
+        "first": {
+          "maximum": 100740334,
+          "median": 292304.5,
+          "p95": 481485,
+          "total": 535806497
+        },
+        "n": 1402,
+        "repeat": {
+          "maximum": 314071,
+          "median": 70487.5,
+          "p95": 92494,
+          "total": 101753314
+        }
+      },
+      "predicate_table": {
+        "answers": "a8afea1a261899a22df642d19cca5d62453bc12e3a2cfbd1271f1809b0d33a4c",
+        "counts": {
+          "complete": 200
+        },
+        "first": {
+          "maximum": 1322998,
+          "median": 410591.5,
+          "p95": 539294,
+          "total": 83723479
+        },
+        "n": 200,
+        "repeat": {
+          "maximum": 1032040,
+          "median": 256041.5,
+          "p95": 333737,
+          "total": 48832297
+        }
+      },
+      "sql_predicate": {
+        "answers": "da5e864cd6140b01b8294c17c50f6e32b3ffa9e8a50456e1dc0d00335e65ee75",
+        "counts": {
+          "complete": 20
+        },
+        "first": {
+          "maximum": 271680,
+          "median": 214453.5,
+          "p95": 259658,
+          "total": 4292330
+        },
+        "n": 20,
+        "repeat": {
+          "maximum": 266221,
+          "median": 143354.5,
+          "p95": 199555,
+          "total": 3010691
+        }
+      }
+    },
+    {
+      "alias_events": {
+        "answers": "e3efb15483b6e6c90eb68dbc29885625f661ddbffcae2805510472ad0a0dd99c",
+        "counts": {
+          "complete": 540,
+          "rejected": 10,
+          "unknown": 100
+        },
+        "first": {
+          "maximum": 11637571,
+          "median": 630295.0,
+          "p95": 1130456,
+          "total": 507899901
+        },
+        "n": 650,
+        "repeat": {
+          "maximum": 20370822,
+          "median": 264918.0,
+          "p95": 426812,
+          "total": 265858952
+        }
+      },
+      "byte_order": {
+        "answers": "e999f4597b4a87fd02e7b6e4a74dcad9a5709bb5257464079be61a52470fccc0",
+        "counts": {
+          "complete": 40
+        },
+        "first": {
+          "maximum": 362381,
+          "median": 219367.5,
+          "p95": 280908,
+          "total": 9171356
+        },
+        "n": 40,
+        "repeat": {
+          "maximum": 158938,
+          "median": 117280.0,
+          "p95": 148940,
+          "total": 4825782
+        }
+      },
+      "interleavings": {
+        "answers": "86bbae7219ebc5216d0a1b3e4f1904bb8e3ea620d30aebd41a19e4c5f73a7704",
+        "counts": {
+          "complete": 1262,
+          "rejected": 20,
+          "unknown": 120
+        },
+        "first": {
+          "maximum": 95824932,
+          "median": 283287.5,
+          "p95": 411093,
+          "total": 504924683
+        },
+        "n": 1402,
+        "repeat": {
+          "maximum": 271621,
+          "median": 68349.0,
+          "p95": 83928,
+          "total": 97666596
+        }
+      },
+      "predicate_table": {
+        "answers": "a8afea1a261899a22df642d19cca5d62453bc12e3a2cfbd1271f1809b0d33a4c",
+        "counts": {
+          "complete": 200
+        },
+        "first": {
+          "maximum": 1445138,
+          "median": 413667.5,
+          "p95": 518475,
+          "total": 79675208
+        },
+        "n": 200,
+        "repeat": {
+          "maximum": 1018235,
+          "median": 253321.0,
+          "p95": 333707,
+          "total": 47549504
+        }
+      },
+      "sql_predicate": {
+        "answers": "da5e864cd6140b01b8294c17c50f6e32b3ffa9e8a50456e1dc0d00335e65ee75",
+        "counts": {
+          "complete": 20
+        },
+        "first": {
+          "maximum": 309322,
+          "median": 210190.5,
+          "p95": 271471,
+          "total": 4253368
+        },
+        "n": 20,
+        "repeat": {
+          "maximum": 186120,
+          "median": 145263.0,
+          "p95": 184307,
+          "total": 2805105
+        }
+      }
+    },
+    {
+      "alias_events": {
+        "answers": "e3efb15483b6e6c90eb68dbc29885625f661ddbffcae2805510472ad0a0dd99c",
+        "counts": {
+          "complete": 540,
+          "rejected": 10,
+          "unknown": 100
+        },
+        "first": {
+          "maximum": 22738614,
+          "median": 600614.5,
+          "p95": 848234,
+          "total": 482623853
+        },
+        "n": 650,
+        "repeat": {
+          "maximum": 20393073,
+          "median": 253617.0,
+          "p95": 364936,
+          "total": 242950391
+        }
+      },
+      "byte_order": {
+        "answers": "e999f4597b4a87fd02e7b6e4a74dcad9a5709bb5257464079be61a52470fccc0",
+        "counts": {
+          "complete": 40
+        },
+        "first": {
+          "maximum": 336263,
+          "median": 227407.5,
+          "p95": 269406,
+          "total": 9272575
+        },
+        "n": 40,
+        "repeat": {
+          "maximum": 140414,
+          "median": 119379.5,
+          "p95": 137098,
+          "total": 4758115
+        }
+      },
+      "interleavings": {
+        "answers": "86bbae7219ebc5216d0a1b3e4f1904bb8e3ea620d30aebd41a19e4c5f73a7704",
+        "counts": {
+          "complete": 1262,
+          "rejected": 20,
+          "unknown": 120
+        },
+        "first": {
+          "maximum": 101348097,
+          "median": 293602.0,
+          "p95": 484060,
+          "total": 536867839
+        },
+        "n": 1402,
+        "repeat": {
+          "maximum": 518495,
+          "median": 70617.5,
+          "p95": 90750,
+          "total": 102791738
+        }
+      },
+      "predicate_table": {
+        "answers": "a8afea1a261899a22df642d19cca5d62453bc12e3a2cfbd1271f1809b0d33a4c",
+        "counts": {
+          "complete": 200
+        },
+        "first": {
+          "maximum": 1008216,
+          "median": 392137.0,
+          "p95": 514607,
+          "total": 77408557
+        },
+        "n": 200,
+        "repeat": {
+          "maximum": 1580021,
+          "median": 247159.5,
+          "p95": 330091,
+          "total": 47230298
+        }
+      },
+      "sql_predicate": {
+        "answers": "da5e864cd6140b01b8294c17c50f6e32b3ffa9e8a50456e1dc0d00335e65ee75",
+        "counts": {
+          "complete": 20
+        },
+        "first": {
+          "maximum": 278283,
+          "median": 211457.5,
+          "p95": 269928,
+          "total": 4260649
+        },
+        "n": 20,
+        "repeat": {
+          "maximum": 193965,
+          "median": 145839.5,
+          "p95": 184958,
+          "total": 2821126
+        }
+      }
+    },
+    {
+      "alias_events": {
+        "answers": "e3efb15483b6e6c90eb68dbc29885625f661ddbffcae2805510472ad0a0dd99c",
+        "counts": {
+          "complete": 540,
+          "rejected": 10,
+          "unknown": 100
+        },
+        "first": {
+          "maximum": 21566089,
+          "median": 631297.5,
+          "p95": 1076855,
+          "total": 518006933
+        },
+        "n": 650,
+        "repeat": {
+          "maximum": 10605631,
+          "median": 265879.5,
+          "p95": 405161,
+          "total": 249443449
+        }
+      },
+      "byte_order": {
+        "answers": "e999f4597b4a87fd02e7b6e4a74dcad9a5709bb5257464079be61a52470fccc0",
+        "counts": {
+          "complete": 40
+        },
+        "first": {
+          "maximum": 337385,
+          "median": 221611.5,
+          "p95": 268184,
+          "total": 9130882
+        },
+        "n": 40,
+        "repeat": {
+          "maximum": 149521,
+          "median": 116178.5,
+          "p95": 137949,
+          "total": 4771895
+        }
+      },
+      "interleavings": {
+        "answers": "86bbae7219ebc5216d0a1b3e4f1904bb8e3ea620d30aebd41a19e4c5f73a7704",
+        "counts": {
+          "complete": 1262,
+          "rejected": 20,
+          "unknown": 120
+        },
+        "first": {
+          "maximum": 95927625,
+          "median": 279721.0,
+          "p95": 426121,
+          "total": 502282993
+        },
+        "n": 1402,
+        "repeat": {
+          "maximum": 280277,
+          "median": 68007.5,
+          "p95": 86723,
+          "total": 97472000
+        }
+      },
+      "predicate_table": {
+        "answers": "a8afea1a261899a22df642d19cca5d62453bc12e3a2cfbd1271f1809b0d33a4c",
+        "counts": {
+          "complete": 200
+        },
+        "first": {
+          "maximum": 1672395,
+          "median": 405838.0,
+          "p95": 535877,
+          "total": 79180729
+        },
+        "n": 200,
+        "repeat": {
+          "maximum": 2096652,
+          "median": 252354.0,
+          "p95": 334710,
+          "total": 48371696
+        }
+      },
+      "sql_predicate": {
+        "answers": "da5e864cd6140b01b8294c17c50f6e32b3ffa9e8a50456e1dc0d00335e65ee75",
+        "counts": {
+          "complete": 20
+        },
+        "first": {
+          "maximum": 338566,
+          "median": 210706.5,
+          "p95": 312357,
+          "total": 4436682
+        },
+        "n": 20,
+        "repeat": {
+          "maximum": 197502,
+          "median": 142974.0,
+          "p95": 184026,
+          "total": 2879248
+        }
+      }
+    },
+    {
+      "alias_events": {
+        "answers": "e3efb15483b6e6c90eb68dbc29885625f661ddbffcae2805510472ad0a0dd99c",
+        "counts": {
+          "complete": 540,
+          "rejected": 10,
+          "unknown": 100
+        },
+        "first": {
+          "maximum": 21483244,
+          "median": 601656.0,
+          "p95": 839689,
+          "total": 478394444
+        },
+        "n": 650,
+        "repeat": {
+          "maximum": 10089731,
+          "median": 254573.5,
+          "p95": 348696,
+          "total": 234430601
+        }
+      },
+      "byte_order": {
+        "answers": "e999f4597b4a87fd02e7b6e4a74dcad9a5709bb5257464079be61a52470fccc0",
+        "counts": {
+          "complete": 40
+        },
+        "first": {
+          "maximum": 342093,
+          "median": 216286.5,
+          "p95": 259819,
+          "total": 8812856
+        },
+        "n": 40,
+        "repeat": {
+          "maximum": 145303,
+          "median": 114540.5,
+          "p95": 137097,
+          "total": 4649649
+        }
+      },
+      "interleavings": {
+        "answers": "86bbae7219ebc5216d0a1b3e4f1904bb8e3ea620d30aebd41a19e4c5f73a7704",
+        "counts": {
+          "complete": 1262,
+          "rejected": 20,
+          "unknown": 120
+        },
+        "first": {
+          "maximum": 101281733,
+          "median": 299883.5,
+          "p95": 496584,
+          "total": 544450478
+        },
+        "n": 1402,
+        "repeat": {
+          "maximum": 703483,
+          "median": 71590.0,
+          "p95": 95550,
+          "total": 104872490
+        }
+      },
+      "predicate_table": {
+        "answers": "a8afea1a261899a22df642d19cca5d62453bc12e3a2cfbd1271f1809b0d33a4c",
+        "counts": {
+          "complete": 200
+        },
+        "first": {
+          "maximum": 2461848,
+          "median": 399151.0,
+          "p95": 541749,
+          "total": 79856810
+        },
+        "n": 200,
+        "repeat": {
+          "maximum": 544233,
+          "median": 250015.5,
+          "p95": 339769,
+          "total": 46744183
+        }
+      },
+      "sql_predicate": {
+        "answers": "da5e864cd6140b01b8294c17c50f6e32b3ffa9e8a50456e1dc0d00335e65ee75",
+        "counts": {
+          "complete": 20
+        },
+        "first": {
+          "maximum": 267613,
+          "median": 218736.5,
+          "p95": 260890,
+          "total": 4355090
+        },
+        "n": 20,
+        "repeat": {
+          "maximum": 206158,
+          "median": 149115.5,
+          "p95": 197942,
+          "total": 2894123
+        }
+      }
+    },
+    {
+      "alias_events": {
+        "answers": "e3efb15483b6e6c90eb68dbc29885625f661ddbffcae2805510472ad0a0dd99c",
+        "counts": {
+          "complete": 540,
+          "rejected": 10,
+          "unknown": 100
+        },
+        "first": {
+          "maximum": 30705694,
+          "median": 625671.5,
+          "p95": 1068729,
+          "total": 518388259
+        },
+        "n": 650,
+        "repeat": {
+          "maximum": 10697032,
+          "median": 261471.0,
+          "p95": 415892,
+          "total": 243051498
+        }
+      },
+      "byte_order": {
+        "answers": "e999f4597b4a87fd02e7b6e4a74dcad9a5709bb5257464079be61a52470fccc0",
+        "counts": {
+          "complete": 40
+        },
+        "first": {
+          "maximum": 336843,
+          "median": 226160.5,
+          "p95": 279595,
+          "total": 9269856
+        },
+        "n": 40,
+        "repeat": {
+          "maximum": 144421,
+          "median": 116979.5,
+          "p95": 138841,
+          "total": 4704264
+        }
+      },
+      "interleavings": {
+        "answers": "86bbae7219ebc5216d0a1b3e4f1904bb8e3ea620d30aebd41a19e4c5f73a7704",
+        "counts": {
+          "complete": 1262,
+          "rejected": 20,
+          "unknown": 120
+        },
+        "first": {
+          "maximum": 95920071,
+          "median": 283914.0,
+          "p95": 445207,
+          "total": 510888477
+        },
+        "n": 1402,
+        "repeat": {
+          "maximum": 287540,
+          "median": 68479.0,
+          "p95": 85692,
+          "total": 98254458
+        }
+      },
+      "predicate_table": {
+        "answers": "a8afea1a261899a22df642d19cca5d62453bc12e3a2cfbd1271f1809b0d33a4c",
+        "counts": {
+          "complete": 200
+        },
+        "first": {
+          "maximum": 1540406,
+          "median": 406173.5,
+          "p95": 515770,
+          "total": 78398607
+        },
+        "n": 200,
+        "repeat": {
+          "maximum": 729672,
+          "median": 254989.5,
+          "p95": 336142,
+          "total": 47008597
+        }
+      },
+      "sql_predicate": {
+        "answers": "da5e864cd6140b01b8294c17c50f6e32b3ffa9e8a50456e1dc0d00335e65ee75",
+        "counts": {
+          "complete": 20
+        },
+        "first": {
+          "maximum": 304372,
+          "median": 207870.5,
+          "p95": 253576,
+          "total": 4138032
+        },
+        "n": 20,
+        "repeat": {
+          "maximum": 186490,
+          "median": 141180.0,
+          "p95": 181872,
+          "total": 2802887
+        }
+      }
+    },
+    {
+      "alias_events": {
+        "answers": "e3efb15483b6e6c90eb68dbc29885625f661ddbffcae2805510472ad0a0dd99c",
+        "counts": {
+          "complete": 540,
+          "rejected": 10,
+          "unknown": 100
+        },
+        "first": {
+          "maximum": 10338399,
+          "median": 601336.0,
+          "p95": 856561,
+          "total": 468207717
+        },
+        "n": 650,
+        "repeat": {
+          "maximum": 22842139,
+          "median": 253572.0,
+          "p95": 352252,
+          "total": 242717783
+        }
+      },
+      "byte_order": {
+        "answers": "e999f4597b4a87fd02e7b6e4a74dcad9a5709bb5257464079be61a52470fccc0",
+        "counts": {
+          "complete": 40
+        },
+        "first": {
+          "maximum": 320773,
+          "median": 222228.5,
+          "p95": 268976,
+          "total": 9061568
+        },
+        "n": 40,
+        "repeat": {
+          "maximum": 149030,
+          "median": 116078.0,
+          "p95": 133932,
+          "total": 4692159
+        }
+      },
+      "interleavings": {
+        "answers": "86bbae7219ebc5216d0a1b3e4f1904bb8e3ea620d30aebd41a19e4c5f73a7704",
+        "counts": {
+          "complete": 1262,
+          "rejected": 20,
+          "unknown": 120
+        },
+        "first": {
+          "maximum": 101517625,
+          "median": 295701.0,
+          "p95": 499950,
+          "total": 542188860
+        },
+        "n": 1402,
+        "repeat": {
+          "maximum": 643530,
+          "median": 71439.0,
+          "p95": 92724,
+          "total": 104009922
+        }
+      },
+      "predicate_table": {
+        "answers": "a8afea1a261899a22df642d19cca5d62453bc12e3a2cfbd1271f1809b0d33a4c",
+        "counts": {
+          "complete": 200
+        },
+        "first": {
+          "maximum": 1973771,
+          "median": 411678.5,
+          "p95": 535477,
+          "total": 79882312
+        },
+        "n": 200,
+        "repeat": {
+          "maximum": 1872451,
+          "median": 250881.5,
+          "p95": 330000,
+          "total": 47932705
+        }
+      },
+      "sql_predicate": {
+        "answers": "da5e864cd6140b01b8294c17c50f6e32b3ffa9e8a50456e1dc0d00335e65ee75",
+        "counts": {
+          "complete": 20
+        },
+        "first": {
+          "maximum": 252745,
+          "median": 209423.5,
+          "p95": 248918,
+          "total": 4232396
+        },
+        "n": 20,
+        "repeat": {
+          "maximum": 186832,
+          "median": 144206.0,
+          "p95": 182052,
+          "total": 2834670
+        }
+      }
+    },
+    {
+      "alias_events": {
+        "answers": "e3efb15483b6e6c90eb68dbc29885625f661ddbffcae2805510472ad0a0dd99c",
+        "counts": {
+          "complete": 540,
+          "rejected": 10,
+          "unknown": 100
+        },
+        "first": {
+          "maximum": 11053433,
+          "median": 622570.5,
+          "p95": 1107392,
+          "total": 498612306
+        },
+        "n": 650,
+        "repeat": {
+          "maximum": 23354401,
+          "median": 262208.0,
+          "p95": 438294,
+          "total": 259620985
+        }
+      },
+      "byte_order": {
+        "answers": "e999f4597b4a87fd02e7b6e4a74dcad9a5709bb5257464079be61a52470fccc0",
+        "counts": {
+          "complete": 40
+        },
+        "first": {
+          "maximum": 344057,
+          "median": 226440.5,
+          "p95": 281239,
+          "total": 9303760
+        },
+        "n": 40,
+        "repeat": {
+          "maximum": 155763,
+          "median": 118994.0,
+          "p95": 142848,
+          "total": 4843158
+        }
+      },
+      "interleavings": {
+        "answers": "86bbae7219ebc5216d0a1b3e4f1904bb8e3ea620d30aebd41a19e4c5f73a7704",
+        "counts": {
+          "complete": 1262,
+          "rejected": 20,
+          "unknown": 120
+        },
+        "first": {
+          "maximum": 96149673,
+          "median": 287416.0,
+          "p95": 428345,
+          "total": 514336212
+        },
+        "n": 1402,
+        "repeat": {
+          "maximum": 530718,
+          "median": 68809.0,
+          "p95": 87154,
+          "total": 99343684
+        }
+      },
+      "predicate_table": {
+        "answers": "a8afea1a261899a22df642d19cca5d62453bc12e3a2cfbd1271f1809b0d33a4c",
+        "counts": {
+          "complete": 200
+        },
+        "first": {
+          "maximum": 2060524,
+          "median": 413788.5,
+          "p95": 517233,
+          "total": 79587940
+        },
+        "n": 200,
+        "repeat": {
+          "maximum": 411664,
+          "median": 250395.5,
+          "p95": 335701,
+          "total": 46581603
+        }
+      },
+      "sql_predicate": {
+        "answers": "da5e864cd6140b01b8294c17c50f6e32b3ffa9e8a50456e1dc0d00335e65ee75",
+        "counts": {
+          "complete": 20
+        },
+        "first": {
+          "maximum": 316846,
+          "median": 204835.0,
+          "p95": 261492,
+          "total": 4277923
+        },
+        "n": 20,
+        "repeat": {
+          "maximum": 199105,
+          "median": 141060.0,
+          "p95": 186641,
+          "total": 2805606
+        }
+      }
+    },
+    {
+      "alias_events": {
+        "answers": "e3efb15483b6e6c90eb68dbc29885625f661ddbffcae2805510472ad0a0dd99c",
+        "counts": {
+          "complete": 540,
+          "rejected": 10,
+          "unknown": 100
+        },
+        "first": {
+          "maximum": 11374136,
+          "median": 594708.5,
+          "p95": 855859,
+          "total": 466854320
+        },
+        "n": 650,
+        "repeat": {
+          "maximum": 19927469,
+          "median": 254077.5,
+          "p95": 352883,
+          "total": 247699920
+        }
+      },
+      "byte_order": {
+        "answers": "e999f4597b4a87fd02e7b6e4a74dcad9a5709bb5257464079be61a52470fccc0",
+        "counts": {
+          "complete": 40
+        },
+        "first": {
+          "maximum": 328117,
+          "median": 217949.5,
+          "p95": 275918,
+          "total": 8985496
+        },
+        "n": 40,
+        "repeat": {
+          "maximum": 143600,
+          "median": 114901.0,
+          "p95": 136106,
+          "total": 4721957
+        }
+      },
+      "interleavings": {
+        "answers": "86bbae7219ebc5216d0a1b3e4f1904bb8e3ea620d30aebd41a19e4c5f73a7704",
+        "counts": {
+          "complete": 1262,
+          "rejected": 20,
+          "unknown": 120
+        },
+        "first": {
+          "maximum": 101710468,
+          "median": 295876.0,
+          "p95": 510409,
+          "total": 540970488
+        },
+        "n": 1402,
+        "repeat": {
+          "maximum": 1950758,
+          "median": 70642.5,
+          "p95": 90951,
+          "total": 105264369
+        }
+      },
+      "predicate_table": {
+        "answers": "a8afea1a261899a22df642d19cca5d62453bc12e3a2cfbd1271f1809b0d33a4c",
+        "counts": {
+          "complete": 200
+        },
+        "first": {
+          "maximum": 2200327,
+          "median": 423632.0,
+          "p95": 542480,
+          "total": 81525070
+        },
+        "n": 200,
+        "repeat": {
+          "maximum": 1731316,
+          "median": 255030.0,
+          "p95": 328668,
+          "total": 48448961
+        }
+      },
+      "sql_predicate": {
+        "answers": "da5e864cd6140b01b8294c17c50f6e32b3ffa9e8a50456e1dc0d00335e65ee75",
+        "counts": {
+          "complete": 20
+        },
+        "first": {
+          "maximum": 275287,
+          "median": 219643.5,
+          "p95": 254007,
+          "total": 4436541
+        },
+        "n": 20,
+        "repeat": {
+          "maximum": 194365,
+          "median": 146485.5,
+          "p95": 181130,
+          "total": 2883974
+        }
+      }
+    },
+    {
+      "alias_events": {
+        "answers": "e3efb15483b6e6c90eb68dbc29885625f661ddbffcae2805510472ad0a0dd99c",
+        "counts": {
+          "complete": 540,
+          "rejected": 10,
+          "unknown": 100
+        },
+        "first": {
+          "maximum": 21288397,
+          "median": 608839.0,
+          "p95": 1052820,
+          "total": 499003362
+        },
+        "n": 650,
+        "repeat": {
+          "maximum": 9038885,
+          "median": 254608.5,
+          "p95": 412956,
+          "total": 231646507
+        }
+      },
+      "byte_order": {
+        "answers": "e999f4597b4a87fd02e7b6e4a74dcad9a5709bb5257464079be61a52470fccc0",
+        "counts": {
+          "complete": 40
+        },
+        "first": {
+          "maximum": 575963,
+          "median": 256457.5,
+          "p95": 422945,
+          "total": 11307383
+        },
+        "n": 40,
+        "repeat": {
+          "maximum": 221507,
+          "median": 129844.0,
+          "p95": 186070,
+          "total": 5383933
+        }
+      },
+      "interleavings": {
+        "answers": "86bbae7219ebc5216d0a1b3e4f1904bb8e3ea620d30aebd41a19e4c5f73a7704",
+        "counts": {
+          "complete": 1262,
+          "rejected": 20,
+          "unknown": 120
+        },
+        "first": {
+          "maximum": 96038875,
+          "median": 291934.0,
+          "p95": 468171,
+          "total": 524039733
+        },
+        "n": 1402,
+        "repeat": {
+          "maximum": 592394,
+          "median": 69776.0,
+          "p95": 94197,
+          "total": 101201115
+        }
+      },
+      "predicate_table": {
+        "answers": "a8afea1a261899a22df642d19cca5d62453bc12e3a2cfbd1271f1809b0d33a4c",
+        "counts": {
+          "complete": 200
+        },
+        "first": {
+          "maximum": 1978320,
+          "median": 439596.5,
+          "p95": 643640,
+          "total": 85629900
+        },
+        "n": 200,
+        "repeat": {
+          "maximum": 454254,
+          "median": 260835.5,
+          "p95": 359696,
+          "total": 48597503
+        }
+      },
+      "sql_predicate": {
+        "answers": "da5e864cd6140b01b8294c17c50f6e32b3ffa9e8a50456e1dc0d00335e65ee75",
+        "counts": {
+          "complete": 20
+        },
+        "first": {
+          "maximum": 351732,
+          "median": 248121.0,
+          "p95": 331483,
+          "total": 5040275
+        },
+        "n": 20,
+        "repeat": {
+          "maximum": 246393,
+          "median": 162746.0,
+          "p95": 202030,
+          "total": 3200950
+        }
+      }
+    },
+    {
+      "alias_events": {
+        "answers": "e3efb15483b6e6c90eb68dbc29885625f661ddbffcae2805510472ad0a0dd99c",
+        "counts": {
+          "complete": 540,
+          "rejected": 10,
+          "unknown": 100
+        },
+        "first": {
+          "maximum": 30568305,
+          "median": 607622.5,
+          "p95": 831434,
+          "total": 501852408
+        },
+        "n": 650,
+        "repeat": {
+          "maximum": 9665833,
+          "median": 254749.0,
+          "p95": 350439,
+          "total": 229289734
+        }
+      },
+      "byte_order": {
+        "answers": "e999f4597b4a87fd02e7b6e4a74dcad9a5709bb5257464079be61a52470fccc0",
+        "counts": {
+          "complete": 40
+        },
+        "first": {
+          "maximum": 331904,
+          "median": 220058.5,
+          "p95": 271831,
+          "total": 9002198
+        },
+        "n": 40,
+        "repeat": {
+          "maximum": 150984,
+          "median": 114345.5,
+          "p95": 135224,
+          "total": 4676705
+        }
+      },
+      "interleavings": {
+        "answers": "86bbae7219ebc5216d0a1b3e4f1904bb8e3ea620d30aebd41a19e4c5f73a7704",
+        "counts": {
+          "complete": 1262,
+          "rejected": 20,
+          "unknown": 120
+        },
+        "first": {
+          "maximum": 101246546,
+          "median": 296117.0,
+          "p95": 504910,
+          "total": 538722834
+        },
+        "n": 1402,
+        "repeat": {
+          "maximum": 729823,
+          "median": 71219.0,
+          "p95": 92684,
+          "total": 104676398
+        }
+      },
+      "predicate_table": {
+        "answers": "a8afea1a261899a22df642d19cca5d62453bc12e3a2cfbd1271f1809b0d33a4c",
+        "counts": {
+          "complete": 200
+        },
+        "first": {
+          "maximum": 2033333,
+          "median": 404565.5,
+          "p95": 517112,
+          "total": 78901961
+        },
+        "n": 200,
+        "repeat": {
+          "maximum": 571765,
+          "median": 252434.5,
+          "p95": 334889,
+          "total": 46553344
+        }
+      },
+      "sql_predicate": {
+        "answers": "da5e864cd6140b01b8294c17c50f6e32b3ffa9e8a50456e1dc0d00335e65ee75",
+        "counts": {
+          "complete": 20
+        },
+        "first": {
+          "maximum": 263365,
+          "median": 216406.5,
+          "p95": 254198,
+          "total": 4223159
+        },
+        "n": 20,
+        "repeat": {
+          "maximum": 180399,
+          "median": 146556.0,
+          "p95": 179707,
+          "total": 2804432
+        }
+      }
+    },
+    {
+      "alias_events": {
+        "answers": "e3efb15483b6e6c90eb68dbc29885625f661ddbffcae2805510472ad0a0dd99c",
+        "counts": {
+          "complete": 540,
+          "rejected": 10,
+          "unknown": 100
+        },
+        "first": {
+          "maximum": 10070064,
+          "median": 581849.0,
+          "p95": 934247,
+          "total": 462712844
+        },
+        "n": 650,
+        "repeat": {
+          "maximum": 19205280,
+          "median": 246213.0,
+          "p95": 377781,
+          "total": 240609570
+        }
+      },
+      "byte_order": {
+        "answers": "e999f4597b4a87fd02e7b6e4a74dcad9a5709bb5257464079be61a52470fccc0",
+        "counts": {
+          "complete": 40
+        },
+        "first": {
+          "maximum": 458892,
+          "median": 242976.5,
+          "p95": 445237,
+          "total": 11233549
+        },
+        "n": 40,
+        "repeat": {
+          "maximum": 199906,
+          "median": 126112.0,
+          "p95": 186150,
+          "total": 5441798
+        }
+      },
+      "interleavings": {
+        "answers": "86bbae7219ebc5216d0a1b3e4f1904bb8e3ea620d30aebd41a19e4c5f73a7704",
+        "counts": {
+          "complete": 1262,
+          "rejected": 20,
+          "unknown": 120
+        },
+        "first": {
+          "maximum": 95830573,
+          "median": 294058.0,
+          "p95": 443464,
+          "total": 524492724
+        },
+        "n": 1402,
+        "repeat": {
+          "maximum": 728529,
+          "median": 70723.0,
+          "p95": 89758,
+          "total": 101877325
+        }
+      },
+      "predicate_table": {
+        "answers": "a8afea1a261899a22df642d19cca5d62453bc12e3a2cfbd1271f1809b0d33a4c",
+        "counts": {
+          "complete": 200
+        },
+        "first": {
+          "maximum": 941721,
+          "median": 494470.0,
+          "p95": 741274,
+          "total": 97970531
+        },
+        "n": 200,
+        "repeat": {
+          "maximum": 472979,
+          "median": 280758.0,
+          "p95": 420791,
+          "total": 53935427
+        }
+      },
+      "sql_predicate": {
+        "answers": "da5e864cd6140b01b8294c17c50f6e32b3ffa9e8a50456e1dc0d00335e65ee75",
+        "counts": {
+          "complete": 20
+        },
+        "first": {
+          "maximum": 637048,
+          "median": 219478.0,
+          "p95": 474311,
+          "total": 5873735
+        },
+        "n": 20,
+        "repeat": {
+          "maximum": 274036,
+          "median": 144817.5,
+          "p95": 237768,
+          "total": 3324210
+        }
+      }
+    }
+  ],
+  "stats": {
+    "alias_events": {
+      "answers": "e3efb15483b6e6c90eb68dbc29885625f661ddbffcae2805510472ad0a0dd99c",
+      "counts": {
+        "complete": 540,
+        "rejected": 10,
+        "unknown": 100
+      },
+      "first": {
+        "maximumUs": 20996.723,
+        "medianUs": 604.968,
+        "p95Us": 895.404,
+        "totalUs": 490618.079
+      },
+      "n": 650,
+      "repeat": {
+        "maximumUs": 14951.156,
+        "medianUs": 254.591,
+        "p95Us": 371.358,
+        "totalUs": 242834.087
+      }
+    },
+    "byte_order": {
+      "answers": "e999f4597b4a87fd02e7b6e4a74dcad9a5709bb5257464079be61a52470fccc0",
+      "counts": {
+        "complete": 40
+      },
+      "first": {
+        "maximumUs": 337.505,
+        "medianUs": 224.195,
+        "p95Us": 277.757,
+        "totalUs": 9220.606
+      },
+      "n": 40,
+      "repeat": {
+        "maximumUs": 150.252,
+        "medianUs": 117.13,
+        "p95Us": 138.395,
+        "totalUs": 4765.005
+      }
+    },
+    "interleavings": {
+      "answers": "86bbae7219ebc5216d0a1b3e4f1904bb8e3ea620d30aebd41a19e4c5f73a7704",
+      "counts": {
+        "complete": 1262,
+        "rejected": 20,
+        "unknown": 120
+      },
+      "first": {
+        "maximumUs": 98445.004,
+        "medianUs": 292.953,
+        "p95Us": 474.828,
+        "totalUs": 530149.61
+      },
+      "n": 1402,
+      "repeat": {
+        "maximumUs": 561.556,
+        "medianUs": 70.552,
+        "p95Us": 90.85,
+        "totalUs": 101815.319
+      }
+    },
+    "predicate_table": {
+      "answers": "a8afea1a261899a22df642d19cca5d62453bc12e3a2cfbd1271f1809b0d33a4c",
+      "counts": {
+        "complete": 200
+      },
+      "first": {
+        "maximumUs": 1823.083,
+        "medianUs": 411.135,
+        "p95Us": 535.677,
+        "totalUs": 79766.009
+      },
+      "n": 200,
+      "repeat": {
+        "maximumUs": 873.953,
+        "medianUs": 252.878,
+        "p95Us": 334.8,
+        "totalUs": 47741.105
+      }
+    },
+    "sql_predicate": {
+      "answers": "da5e864cd6140b01b8294c17c50f6e32b3ffa9e8a50456e1dc0d00335e65ee75",
+      "counts": {
+        "complete": 20
+      },
+      "first": {
+        "maximumUs": 291.327,
+        "medianUs": 212.956,
+        "p95Us": 261.191,
+        "totalUs": 4285.127
+      },
+      "n": 20,
+      "repeat": {
+        "maximumUs": 195.934,
+        "medianUs": 145.04,
+        "p95Us": 184.632,
+        "totalUs": 2856.959
+      }
+    }
+  }
+}

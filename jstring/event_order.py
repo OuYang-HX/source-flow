@@ -41,7 +41,7 @@ class _Unknown(Exception):
     pass
 
 
-def _bind(flow, file, node, unit, contract):
+def _bind(flow, file, node, unit, contract, *, literal_returns=False):
     if type(contract) is not OrderContract:
         raise _Unknown("explicit event order contract required")
     if (type(file) is not str or type(contract.file) is not str or file != contract.file
@@ -68,7 +68,7 @@ def _bind(flow, file, node, unit, contract):
         raise _Unknown("event nesting limit exceeded") from exc
     if unit.lang == "rust":
         from .rust_events import validate
-        validate(unit.node)
+        validate(unit.node, literal_returns=literal_returns)
         return
     if unit.lang in {"c", "cpp"} and any(s in data for s in (b"#", b"%:", b"??", b"\\\n", b"\\\r")):
         raise _Unknown("preprocessing outside the statement model")

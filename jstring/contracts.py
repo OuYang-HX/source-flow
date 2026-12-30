@@ -45,9 +45,10 @@ def parse(text: str) -> dict:
                 if type(entry) is dict and type(entry.get("file")) is str:
                     _file(entry["file"])
                     entry["file"] = os.path.abspath(entry["file"])
-    target = data.get("target")
-    if type(target) is dict and type(target.get("file")) is str:
-        target["file"] = os.path.abspath(_file(target["file"]))
+    for name in ("target", "peer"):
+        target = data.get(name)
+        if type(target) is dict and type(target.get("file")) is str:
+            target["file"] = os.path.abspath(_file(target["file"]))
     return data
 
 
@@ -75,6 +76,17 @@ def _flag(value):
 def _array(value, limit):
     _require(type(value) is list and len(value) <= limit, "invalid or excessive contract list")
     return value
+
+
+def _predicate(obj, name):
+    if "accepted" not in obj:
+        _shape(obj, name)
+        return None
+    _shape(obj, name, "accepted")
+    bits = obj["accepted"]
+    _require(type(bits) is str and 1 <= len(bits) <= 256 and set(bits) <= {"0", "1"},
+             "expected one to 256 ordered acceptance bits")
+    return bits
 
 
 def _maximum(obj):
@@ -236,16 +248,62 @@ def _bind(ev, file, node, fact, obj):
         _require(type(obj["required"]) is str and obj["required"] == "mathematical-integer",
                  "expected a mathematical-integer requirement")
         return describe, NumberBitsContract(file, node, obj["required"])
-    if fact in ("int_summaries", "finite_influence"):
+    if fact == "byte_order":
+        from .byte_order import ByteOrderContract, describe
+        numbers = "numberInputs" in obj
+        _shape(obj, "channels", "required", *(("numberInputs",) if numbers else ()))
+        if numbers:
+            _require(_flag(obj["numberInputs"]) and ev.language_of(file) == "javascript",
+                     "only JavaScript supports the explicit Number input assumption")
+        order = obj["required"]
+        _require(type(order) is str and order in ("little", "big"), "expected a byte order")
+        channels = tuple(_anchor(ev, file, ch) for ch in _array(obj["channels"], 4))
+        return describe, ByteOrderContract(file, node, channels, order, numbers)
+    if fact == "sql_predicate":
+        from .sql_predicate import SqlPredicateContract, describe
+        accepted = _predicate(obj, "columns")
+        columns = []
+        for row in _array(obj["columns"], 4):
+            _shape(row, "start", "end", "values")
+            axis = tuple(None if v is None else _int(v, -32767, 32767) for v in _array(row["values"], 256))
+            columns.append((_span(ev, file, row), axis))
+        return describe, SqlPredicateContract(file, node, tuple(columns), accepted)
+    if fact in ("int_summaries", "finite_influence", "predicate_table"):
         from .int_summaries import IntSummaryContract, describe
+        model = IntSummaryContract
         if fact == "finite_influence":
             from .finite_influence import describe
-        _shape(obj, "intervals")
+        elif fact == "predicate_table":
+            from .predicate_table import PredicateContract, describe
+            model = PredicateContract
+        if fact == "predicate_table":
+            accepted = _predicate(obj, "intervals")
+        else:
+            _shape(obj, "intervals")
         pairs = []
         for pair in _array(obj["intervals"], 4):
             _require(len(_array(pair, 2)) == 2, "expected a closed interval")
             pairs.append(tuple(_int(value, -(1 << 31), (1 << 31)-1) for value in pair))
-        return describe, IntSummaryContract(file, node, tuple(pairs))
+        if fact == "predicate_table":
+            return describe, model(file, node, tuple(pairs), accepted)
+        return describe, model(file, node, tuple(pairs))
+    if fact == "interleavings":
+        from .interleavings import InterleavingContract, describe
+        _shape(obj, "peer", "lanes", "initial")
+        peer = obj["peer"]
+        _shape(peer, "file", "start", "end")
+        other = _file(peer["file"])
+        lanes = _array(obj["lanes"], 2)
+        _require(len(lanes) == 2, "expected two lanes")
+        entries = []
+        for source, lane in zip((file, other), lanes, strict=True):
+            steps = []
+            for row in _array(lane, 12):
+                _shape(row, "start", "end", "action")
+                steps.append((_span(ev, source, row), _int(row["action"], -4, 4)))
+            entries.append(tuple(steps))
+        initial = tuple(_int(n, 0, 2) for n in _array(obj["initial"], 4))
+        return describe, InterleavingContract(file, node, other, _span(ev, other, peer), tuple(entries), initial)
     if fact == "completion_order":
         from .completion_order import CompletionContract, describe
         _shape(obj, "following")
@@ -267,11 +325,20 @@ def _bind(ev, file, node, fact, obj):
         bounds = tuple(_int(obj[name], -(1 << 31), (1 << 31)-1)
                        for name in ("initial", "lower", "upper"))
         return describe, BalanceContract(file, node, tuple(anchors), tuple(deltas), *bounds, phase)
-    if fact in ("event_protocol", "guarded_events"):
+    if fact in ("event_protocol", "guarded_events", "alias_events"):
         from .event_protocol import ProtocolContract, describe
         if fact == "guarded_events":
             from .guarded_events import describe
-        _shape(obj, "events", "initial", "allowed", "phase")
+        extra = ("tickets",) if fact == "alias_events" else ()
+        boolean_inputs = fact in {"guarded_events", "alias_events"} and "booleanInputs" in obj
+        if boolean_inputs:
+            from functools import partial
+            _require(_flag(obj["booleanInputs"]) and ev.language_of(file) == "javascript",
+                     "only JavaScript supports the explicit Boolean input assumption")
+            extra += ("booleanInputs",)
+            if fact == "guarded_events":
+                describe = partial(describe, boolean_inputs=True)
+        _shape(obj, "events", "initial", "allowed", "phase", *extra)
         phase = obj["phase"]
         _require(type(phase) is str and phase in ("before", "after", "exit"), "invalid event phase")
         anchors, rows = [], []
@@ -280,6 +347,11 @@ def _bind(ev, file, node, fact, obj):
             anchors.append(_span(ev, file, row))
             rows.append(tuple(_int(n, 0, 7) for n in _array(row["next"], 8)))
         allowed = tuple(_int(n, 0, 7) for n in _array(obj["allowed"], 8))
+        if fact == "alias_events":
+            from .alias_events import AliasContract, describe
+            tickets = tuple(_anchor(ev, file, entry) for entry in _array(obj["tickets"], 4))
+            return describe, AliasContract(file, node, tickets, tuple(anchors), tuple(rows),
+                                           _int(obj["initial"], 0, 7), allowed, phase, boolean_inputs)
         return describe, ProtocolContract(file, node, tuple(anchors), tuple(rows),
                                           _int(obj["initial"], 0, 7), allowed, phase)
     if fact == "text_comparison":

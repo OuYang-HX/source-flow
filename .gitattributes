@@ -13,3 +13,8 @@ evaluation/quality/invocation_applicability.json text eol=lf
 evaluation/quality/dispatch_review.json text eol=lf
 *.dylib binary
 *.whl binary
+evaluation/quality/predicate_transfer_portable.json text eol=lf
+evaluation/quality/predicate_transfer_sql.json text eol=lf
+tests/test_predicate_transfer.py text eol=lf
+evaluation/quality/order_exercises.md text eol=lf
+tests/test_order_exercises.py text eol=lf

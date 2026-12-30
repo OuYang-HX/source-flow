@@ -1,0 +1,270 @@
+{
+  "engineSha256": "b10871d74c2f2bbbff8b7cd5e51feb072be7590c61fa9adfd8848c23243eeb13",
+  "evidence": {
+    "contract.json": "f4ae5d09d4956242bb6c9b79b4cfbe0e4ff10c89c057c754f2b41b32ae44235f",
+    "decisions.json": "1c54c38ceef1a8ba130f5ca0d2cc1d3ba3face634f9089b64de8cd27d3bcf2c6",
+    "digits-public.json": "42c5e939d13a366b6bcc208eb79af44ae9bb1db67748bfb220c231f215d35632",
+    "digits-typed.json": "42c5e939d13a366b6bcc208eb79af44ae9bb1db67748bfb220c231f215d35632",
+    "input-lock.json": "834c837d6686a61ce32053090a17a48ae359d278ce8b35b172a0bc5e93cd06d3",
+    "inputs.json": "cc90152db70a5b298bcb730192fc644b7e28beaf50ccbb0b8948ac47537940a2",
+    "inputs.yml": "502af66824dab6f72a1fdb395620cf734ba5069da99cf93c896d01e66d892711",
+    "lanes.json": "06354344c6d2990ddc5ce0a49285265cf7d4edcd7fbe6587f6f8cbcdf4babfcc",
+    "order.json": "bdcaeb02874585400381c19ef0bceb4a959af276a7df498af8e82c8d47d4543c",
+    "schedules.json": "603950f560e551d664aff7ed08719bd7bf2fcb4c9abeb8ef653554123338067c",
+    "semantic.json": "3b6f6f5fc9384658fdeeee905bcfe4d4cd015e6a09eaa664c2f2ad75bd3a6ee9",
+    "sql-module.json": "10e354245074b4d2a1fae0478a2bd69bd777f2bbb1691bff62b8af7efe36841c",
+    "sql-public.json": "57b126a3ce32809f0a8376eee61d2c0622fb50d32bfcda85caf61bb6c3923945",
+    "tables-public.json": "7002227aea0ec7699c873cbe5130d593cd8cb2a02eb8f72bfe4233343832ca0a",
+    "tables-typed.json": "7002227aea0ec7699c873cbe5130d593cd8cb2a02eb8f72bfe4233343832ca0a",
+    "ticket-rights.json": "ca7d8acda254a7adaaf1bd97f5fc975f75fab48b04f825407cae25d806ed206c",
+    "tickets-event_protocol.json": "a465c113ebc10f8c6bb6cc3f0f2761accc4b363b9a10767843bb111fe163490b",
+    "tickets-guarded_events.json": "90100dbdb46552bbd59fa6ffe16b79ccf71badc13d2ee26e5d309dec54af85e5",
+    "tickets-public.json": "062cdba72a07e851ee374e267db6997a8eb01574670912da02622a500e7cdfb7",
+    "tickets-typed.json": "e7125f5c5d5db4af8925c90ed51408bb1a777468e955f3c2a25fe709dcc1dff3",
+    "transfer-portable.json": "16df9110b8421d0f8b3cc5464858a8fd829ef5c6d83b4a7745ea1cb6d12c5ec5",
+    "transfer-sql.json": "9b3359faf8f2ea2e1c679a22cd4937e13ac3db1853f38106909b9985eedf270f"
+  },
+  "panels": {
+    "contract": {
+      "cells": 18,
+      "grades": {
+        "conditional": 105,
+        "guard-unresolved": 1,
+        "guarded": 54
+      },
+      "transport": {
+        "candidates": 1656,
+        "complete": 134,
+        "inputs": 134,
+        "reached": 876,
+        "required": 876,
+        "unlabelled": 780
+      }
+    },
+    "decisions": {
+      "cells": 3,
+      "grades": {
+        "conditional": 15,
+        "guarded": 9
+      },
+      "transport": {
+        "candidates": 342,
+        "complete": 18,
+        "inputs": 18,
+        "reached": 198,
+        "required": 198,
+        "unlabelled": 144
+      }
+    },
+    "digits-public": {
+      "differentExact": 91,
+      "equivalentExact": 102,
+      "unknownExact": 80
+    },
+    "digits-typed": {
+      "differentExact": 91,
+      "equivalentExact": 102,
+      "unknownExact": 80
+    },
+    "inputs": {
+      "cells": 62,
+      "grades": {
+        "conditional": 260
+      },
+      "transport": {
+        "candidates": 820,
+        "complete": 240,
+        "inputs": 240,
+        "reached": 240,
+        "required": 240,
+        "unlabelled": 580
+      }
+    },
+    "lanes": {
+      "exact": 170,
+      "protected": 120
+    },
+    "order": {
+      "cells": 20,
+      "grades": {
+        "conditional": 220,
+        "premise-outside": 30,
+        "unsupported-guarded": 70
+      },
+      "transport": {
+        "candidates": 1360,
+        "complete": 190,
+        "inputs": 190,
+        "reached": 1170,
+        "required": 1170,
+        "unlabelled": 190
+      }
+    },
+    "schedules": {
+      "guard": 20,
+      "publicRejection": 20,
+      "semanticControlExact": 100,
+      "shapeControlExact": 20,
+      "shapeControlFailed": 20,
+      "supportedExact": 1262,
+      "terminalProofs": 2458,
+      "waitProofs": 1246
+    },
+    "semantic": {
+      "cells": 32,
+      "grades": {
+        "conditional": 154,
+        "guard-unresolved": 30,
+        "guarded": 56,
+        "unknown": 3
+      },
+      "transport": {
+        "candidates": 569,
+        "complete": 212,
+        "inputs": 212,
+        "missed": 0,
+        "reached": 423,
+        "required": 423,
+        "unlabelled": 146
+      }
+    },
+    "sql-module": {
+      "exact": 63,
+      "withheld": 40
+    },
+    "sql-public": {
+      "contract-rejected": 6,
+      "exact": 63,
+      "withheld": 34
+    },
+    "tables-public": {
+      "coveredPoints": 7412,
+      "exact": 209,
+      "protected": 149
+    },
+    "tables-typed": {
+      "coveredPoints": 7412,
+      "exact": 209,
+      "protected": 149
+    },
+    "ticket-rights": {
+      "cells": 30,
+      "grades": {
+        "conditional": 291,
+        "guard-unresolved": 30,
+        "guarded": 60,
+        "unknown": 9
+      },
+      "supplemental": {
+        "413": {
+          "anchored": 2,
+          "conditional": 2,
+          "correctNegative": 1,
+          "correctPositive": 1,
+          "incorrectNegative": 0,
+          "incorrectPositive": 0,
+          "items": 2,
+          "measured": 2,
+          "negative": 1,
+          "negativeRetained": 1,
+          "negativeUnknown": 0,
+          "positive": 1,
+          "positiveMissed": 0,
+          "positiveUnknown": 0,
+          "unknown": 0,
+          "witnesses": 4,
+          "wrong": 0
+        },
+        "771": {
+          "anchored": 4,
+          "conditional": 4,
+          "correctNegative": 1,
+          "correctPositive": 3,
+          "incorrectNegative": 0,
+          "incorrectPositive": 0,
+          "items": 4,
+          "measured": 4,
+          "negative": 1,
+          "negativeRetained": 1,
+          "negativeUnknown": 0,
+          "positive": 3,
+          "positiveMissed": 0,
+          "positiveUnknown": 0,
+          "unknown": 0,
+          "witnesses": 7,
+          "wrong": 0
+        },
+        "775": {
+          "anchored": 3,
+          "conditional": 3,
+          "correctNegative": 2,
+          "correctPositive": 1,
+          "incorrectNegative": 0,
+          "incorrectPositive": 0,
+          "items": 3,
+          "measured": 3,
+          "negative": 2,
+          "negativeRetained": 2,
+          "negativeUnknown": 0,
+          "positive": 1,
+          "positiveMissed": 0,
+          "positiveUnknown": 0,
+          "unknown": 0,
+          "witnesses": 6,
+          "wrong": 0
+        }
+      },
+      "transport": {
+        "candidates": 8092,
+        "complete": 330,
+        "inputs": 330,
+        "reached": 5780,
+        "required": 5780,
+        "unlabelled": 2312
+      }
+    },
+    "tickets-event_protocol": {
+      "different-scalar-status": 211,
+      "outside-baseline": 110,
+      "same-scalar-status": 329
+    },
+    "tickets-guarded_events": {
+      "outside-baseline": 110,
+      "unknown": 540
+    },
+    "tickets-public": {
+      "error": 10,
+      "exact": 540,
+      "protected": 100
+    },
+    "tickets-typed": {
+      "exact": 540,
+      "protected": 110
+    },
+    "transfer-portable": {
+      "correctPoints": 5516,
+      "exact": 308,
+      "invalid-request": 40,
+      "points": 5516,
+      "queries": 414,
+      "requestRejected": 8,
+      "strict": 308,
+      "unobservedPoints": 0,
+      "unsupported": 66,
+      "withheld": 98
+    },
+    "transfer-sql": {
+      "correctPoints": 650,
+      "exact": 62,
+      "invalid-request": 6,
+      "points": 650,
+      "queries": 78,
+      "requestRejected": 1,
+      "strict": 62,
+      "unobservedPoints": 0,
+      "unsupported": 10,
+      "withheld": 15
+    }
+  },
+  "schema": 1
+}
