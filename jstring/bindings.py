@@ -97,7 +97,7 @@ class Bindings:
         if self.lang == "python":
             return normalize("NFKC", name)
         if self.lang == "rust":
-            return name.removeprefix("r#")
+            return normalize("NFC", name.removeprefix("r#"))
         return name
 
     def _declare(self, target, scope, stmt=None, value=None, *, eligible=True, iteration=None):

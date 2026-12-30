@@ -31,7 +31,7 @@ def _pass_by_value(resolver, file, node):
              "possible reference argument")
 
 
-def check(callers, file, unit):
+def check(callers, file, unit, *, components=False):
     """Admit ordinary top-level routines and local integral or boolean slots.
 
     A structural route records written components, not a retained run-time
@@ -55,6 +55,8 @@ def check(callers, file, unit):
                      "indirect Go operand")
         if kind in {"type_qualifier","storage_class_specifier"}:
             _require(node.text==b"const" or node.parent==owner, "nonlocal or observable storage")
+        if components and kind == "call_expression":
+            raise Unresolved("expected an isolated native routine")
         if kind == "call_expression" and unit.lang == "cpp":
             calls += 1
             _require(calls <= 32, "native call limit exceeded")
@@ -64,6 +66,18 @@ def check(callers, file, unit):
         types = TypeFacts(callers.ev, callers.resolver, unit_for=callers.unit_for)
     query = _Inference(types)
     for decl,_,_,_ in unit.bindings.locals_in_order():
+        if components:
+            # No width or conversion is inferred in a local component graph.
+            # Unannotated locals are followed to their written data leaves;
+            # explicit types must still identify ordinary scalar storage.
+            from .type_facts import _parts
+            hint, _ = _parts(decl, unit.lang)
+            if hint is None or (unit.lang == "cpp" and hint.text == b"auto"):
+                continue
+            item = query.declared(file, hint)
+            _require(not item.hint and _KINDS.get(item.token, "integer") in {"integer", "boolean", "string"},
+                     "expected local scalar slots")
+            continue
         item = query.binding(file,decl)
         _require(not item.hint and _KINDS.get(item.token,"integer") in {"integer","boolean"},
                  "expected integral and boolean local slots")

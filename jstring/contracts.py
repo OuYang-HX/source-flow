@@ -185,6 +185,12 @@ def _bind(ev, file, node, fact, obj):
                  "expected SQLite with standard builtins")
         return describe, dict(obj)
     if fact == "argument_sources":
+        if "boundary" in obj:
+            from .local_components import describe
+            _shape(obj, "boundary")
+            _require(type(obj["boundary"]) is str and obj["boundary"] == "function",
+                     "expected a function boundary")
+            return describe, None
         from .argument_returns import _snapshot as describe
         _shape(obj, "returns")
         _require(type(obj["returns"]) is str and obj["returns"] == "parameters",

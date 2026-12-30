@@ -1,0 +1,178 @@
+"""Structural expression components up to a local function's written parameters.
+
+A literal-only answer constrains data leaves, not values or control flow.
+A parameter use need not survive evaluation or come from an external caller.
+"""
+from .argument_sources import ArgumentSources, _LANGUAGES, _Limit, _NATIVE, _STEPS, _at
+from .decision_errors import Exhausted, Unsupported
+from .direct_calls import IndexLimit, Unresolved, parameters
+from .input_transfer import _Transfer
+from .scalar import _parts, scalar
+from .structure import FUNCTIONS, SyntaxIndexExhausted, _walk
+
+_NODES, _LINKS = 96, 128
+_LITERAL, _PARAM = 1, 2
+_CLASS = {_LITERAL: "literal-only", _PARAM: "parameter-component", 3: "mixed"}
+
+
+def describe(callers, file, node, unit):
+    result = dict(kind="argument-sources", scope="function-components", indexUsed=False,
+                  complete=False, status="unsupported", comparison="unknown", nodes=[], reasons=[],
+                  assumptions=["local structural data only, no control or path feasibility",
+                               "ordinary scalar '+' operands, no dynamic or indirect writes",
+                               "no value, external control or caller inference"])
+    query = _Local(ArgumentSources(callers), file, unit)
+    try:
+        mask = query.solve(node)
+    except (Exhausted, IndexLimit, SyntaxIndexExhausted, _Limit, RecursionError) as exc:
+        result.update(status="exhausted", reasons=[str(exc) or "local component nesting limit exceeded"])
+    except (Unsupported, Unresolved) as exc:
+        result.update(reasons=[str(exc) or "unsupported local expression"])
+    else:
+        result.update(complete=True, status="solved", comparison=_CLASS[mask], nodes=query.nodes, root=0)
+    return result
+
+
+class _Local(_Transfer):
+    """Share syntax suffixes. Track both alternative and simultaneous dependencies."""
+
+    def __init__(self, limits, file, unit):
+        super().__init__(limits)
+        self.work = min(self.work, self.callers.max_work)
+        self.file, self.unit = file, unit
+        self.nodes, self.ids, self.done = [], {}, {}
+        self.links = 0
+
+    def solve(self, node):
+        owner, lang = self.unit.node, self.unit.lang
+        if (node.type != "identifier" or len(self.file) > 1024 or lang not in _LANGUAGES
+                or owner.type not in FUNCTIONS or owner.has_error):
+            raise Unsupported("expected a local identifier read in one function")
+        if owner.descendant_count > 4096 or owner.end_byte - owner.start_byte > 262144:
+            raise Exhausted("local component function limit exceeded")
+        # Native signature validation can otherwise follow an implicit C++
+        # reference through a call. This query never resolves another routine.
+        for item, scope in _walk(owner, 4096):
+            if (scope != owner or item.type in {"with_statement", "global_statement", "nonlocal_statement"}
+                    or (lang in {"javascript", "typescript", "tsx", "arkts"}
+                        and item.type == "identifier" and item.text == b"eval")):
+                raise Unsupported("expected an isolated local scope")
+        if lang in _NATIVE:
+            from .argument_native import check
+            self.spend(1 + owner.descendant_count)
+            check(self.callers, self.file, self.unit, components=True)
+            self.formals = parameters(owner, lang)
+        else:
+            self.formals = self.signature(self.file, self.unit)
+        if node in self.formals:
+            raise Unsupported("expected a read, not a parameter declaration")
+        self.local = self.unit.data_slice
+        if self.local.exhausted:
+            raise Exhausted("local definition budget exceeded")
+        if self.local.reasons:
+            raise Unsupported("incomplete local definitions")
+        _, mask, _ = self.visit(node, 0)
+        return mask
+
+    def literal(self, node, lang):
+        if lang == "go" and node.type == "interpreted_string_literal" and node.end_byte - node.start_byte <= 1024:
+            atom = scalar(node, lang)
+            if atom["complete"] and atom["kind"] == "string":
+                return "string"
+        return super().literal(node, lang)
+
+    def visit(self, node, depth):
+        self.spend()
+        if depth > _STEPS:
+            raise Exhausted("local component depth limit exceeded")
+        if node in self.ids:
+            if node not in self.done:
+                raise Unsupported("cyclic local component")
+            known = self.done[node]
+            if depth + known[2] > _STEPS:
+                raise Exhausted("local component depth limit exceeded")
+            return known
+        idx = len(self.nodes)
+        if idx >= _NODES:
+            raise Exhausted("local component node limit exceeded")
+        self.ids[node] = idx
+        row = dict(id=idx, site=_at(self.file, node))
+        self.nodes.append(row)
+        if node in self.formals:
+            row.update(kind="parameter", index=self.formals.index(node))
+            mask, height = _PARAM, 0
+        elif kind := self.literal(node, self.unit.lang):
+            row.update(kind="literal", literalKind=kind)
+            mask, height = _LITERAL, 0
+        else:
+            op, refs = self.children(node)
+            if not refs:
+                raise Unsupported("no complete component")
+            self.links += len(refs)
+            if self.links > _LINKS:
+                raise Exhausted("local component edge limit exceeded")
+            row.update(kind=op, edges=[])
+            mask = height = 0
+            # Alternatives take union. Both operands of + are present, so a
+            # parameter-free expansion exists only if each admits one.
+            only_literals_possible = True
+            for child, write in refs:
+                dest, part, level = self.visit(child, depth+1)
+                edge = dict(to=dest)
+                if write is not None:
+                    edge["definition"] = _at(self.file, write)
+                row["edges"].append(edge)
+                height = max(height, level+1)
+                only_literals_possible &= bool(part & _LITERAL)
+                mask |= part
+            if op == "plus" and not only_literals_possible:
+                mask &= ~_LITERAL
+        row["comparison"] = _CLASS[mask]
+        self.done[node] = idx, mask, height
+        return self.done[node]
+
+    def children(self, node):
+        if node.type == "identifier":
+            return "read", self.writes(node)
+        if node.type == "parenthesized_expression":
+            parts = _parts(node)
+            if len(parts) == 3:
+                return "group", [(parts[1], None)]
+        if node.type in {"binary_operator", "binary_expression"}:
+            parts = _parts(node)
+            if len(parts) == 3 and parts[1].type == "+":
+                return "plus", [(part, None) for part in parts[::2]]
+        if node.type in {"conditional_expression", "ternary_expression"}:
+            if self.unit.lang == "python":
+                parts = _parts(node)
+                if len(parts) == 5:
+                    return "alternatives", [(parts[0], None), (parts[4], None)]
+            else:
+                arms = [node.child_by_field_name(k) for k in ("consequence", "alternative")]
+                if all(arms):
+                    return "alternatives", [(arm, None) for arm in arms]
+        raise Unsupported("expected a literal, local copy, plus expression or result arms")
+
+    def writes(self, node):
+        reads = self.local.index.get(node, ())
+        if len(reads) != 1:
+            raise Unsupported("expected one reachable local read")
+        reaching = self.unit.reaching
+        use = reaching.uses[reads[0]]
+        ids = use["definitions"]
+        if use["mayBeUnassigned"] or not ids:
+            raise Unsupported("missing definite local assignment")
+        self.spend(len(ids))
+        if self.links + len(ids) > _LINKS:
+            raise Exhausted("local component edge limit exceeded")
+        refs = []
+        for i in ids:
+            decl = reaching.def_nodes[i]
+            kind = reaching.defs[i]["kind"]
+            if kind == "parameter" and decl in self.formals:
+                refs.append((decl, None))
+            elif kind == "assignment" and i in self.local.rhs:
+                refs.append((self.local.rhs[i], decl))
+            else:
+                raise Unsupported("expected a plain local assignment or positional parameter")
+        return refs
