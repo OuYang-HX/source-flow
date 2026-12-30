@@ -1,0 +1,475 @@
+{
+  "comparison": {
+    "failures": [
+      {
+        "actual": "exception",
+        "group": "guard",
+        "id": "0033",
+        "label": "guard",
+        "language": "java",
+        "reasons": []
+      },
+      {
+        "actual": "exception",
+        "group": "guard",
+        "id": "0072",
+        "label": "guard",
+        "language": "js",
+        "reasons": []
+      },
+      {
+        "actual": "exception",
+        "group": "guard",
+        "id": "0111",
+        "label": "guard",
+        "language": "ts",
+        "reasons": []
+      },
+      {
+        "actual": "exception",
+        "group": "guard",
+        "id": "0150",
+        "label": "guard",
+        "language": "tsx",
+        "reasons": []
+      },
+      {
+        "actual": "exception",
+        "group": "guard",
+        "id": "0189",
+        "label": "guard",
+        "language": "ets",
+        "reasons": []
+      },
+      {
+        "actual": "exception",
+        "group": "guard",
+        "id": "0228",
+        "label": "guard",
+        "language": "py",
+        "reasons": []
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0235",
+        "label": "mixed",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0237",
+        "label": "constant",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0239",
+        "label": "constant",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0241",
+        "label": "mixed",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0242",
+        "label": "mixed",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0244",
+        "label": "constant",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0246",
+        "label": "mixed",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0248",
+        "label": "mixed",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0250",
+        "label": "constant",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0252",
+        "label": "mixed",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "wide",
+        "id": "0253",
+        "label": "mixed",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0254",
+        "label": "mixed",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0256",
+        "label": "constant",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0258",
+        "label": "mixed",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0260",
+        "label": "mixed",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0262",
+        "label": "constant",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "unresolved",
+        "group": "core",
+        "id": "0264",
+        "label": "mixed",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "exception",
+        "group": "guard",
+        "id": "0267",
+        "label": "guard",
+        "language": "go",
+        "reasons": []
+      },
+      {
+        "actual": "unresolved",
+        "group": "guard",
+        "id": "0272",
+        "label": "guard",
+        "language": "go",
+        "reasons": [
+          "go parse error"
+        ]
+      },
+      {
+        "actual": "exception",
+        "group": "guard",
+        "id": "0306",
+        "label": "guard",
+        "language": "c",
+        "reasons": []
+      },
+      {
+        "actual": "exception",
+        "group": "guard",
+        "id": "0345",
+        "label": "guard",
+        "language": "cpp",
+        "reasons": []
+      },
+      {
+        "actual": "exception",
+        "group": "guard",
+        "id": "0384",
+        "label": "guard",
+        "language": "rs",
+        "reasons": []
+      },
+      {
+        "actual": "unresolved",
+        "group": "boundary",
+        "id": "0446",
+        "label": "mixed",
+        "language": "sql",
+        "reasons": [
+          "SQL predicate budget exceeded"
+        ]
+      },
+      {
+        "actual": "exception",
+        "group": "guard",
+        "id": "0447",
+        "label": "guard",
+        "language": "sql",
+        "reasons": []
+      }
+    ],
+    "kept": 499,
+    "languages": {
+      "c": {
+        "constant/keep": 12,
+        "guard/keep": 6,
+        "mixed/drop": 21,
+        "unlabelled/keep": 34
+      },
+      "cpp": {
+        "constant/keep": 12,
+        "guard/keep": 6,
+        "mixed/drop": 21,
+        "unlabelled/keep": 34
+      },
+      "ets": {
+        "constant/keep": 12,
+        "guard/keep": 6,
+        "mixed/drop": 21,
+        "unlabelled/keep": 34
+      },
+      "go": {
+        "constant/keep": 6,
+        "constant/miss": 6,
+        "guard/keep": 5,
+        "guard/miss": 1,
+        "mixed/drop": 10,
+        "mixed/miss": 11
+      },
+      "java": {
+        "constant/keep": 12,
+        "guard/keep": 6,
+        "mixed/drop": 21,
+        "unlabelled/keep": 34
+      },
+      "js": {
+        "constant/keep": 12,
+        "guard/keep": 6,
+        "mixed/drop": 21,
+        "unlabelled/keep": 34
+      },
+      "py": {
+        "constant/keep": 12,
+        "guard/keep": 6,
+        "mixed/drop": 21,
+        "unlabelled/keep": 34
+      },
+      "rs": {
+        "constant/keep": 12,
+        "guard/keep": 6,
+        "mixed/drop": 21,
+        "unlabelled/keep": 34
+      },
+      "sql": {
+        "constant/keep": 13,
+        "guard/keep": 6,
+        "mixed/drop": 43,
+        "mixed/keep": 1
+      },
+      "ts": {
+        "constant/keep": 12,
+        "guard/keep": 6,
+        "mixed/drop": 21,
+        "unlabelled/keep": 34
+      },
+      "tsx": {
+        "constant/keep": 12,
+        "guard/keep": 6,
+        "mixed/drop": 21,
+        "unlabelled/keep": 34
+      }
+    },
+    "queue": {
+      "constant/keep": 127,
+      "constant/miss": 6,
+      "guard/keep": 65,
+      "guard/miss": 1,
+      "mixed/drop": 242,
+      "mixed/keep": 1,
+      "mixed/miss": 11,
+      "unlabelled/keep": 306
+    },
+    "raw": 741,
+    "sites": 453,
+    "states": {
+      "always-false": 61,
+      "always-null": 1,
+      "always-true": 65,
+      "exception": 11,
+      "mixed": 242,
+      "unresolved": 361
+    }
+  },
+  "registered": {
+    "errors": {
+      "incorrect": 30
+    },
+    "passed": 423,
+    "passes": {
+      "c/boundary": 1,
+      "c/core": 28,
+      "c/guard": 5,
+      "c/wide": 4,
+      "cpp/boundary": 1,
+      "cpp/core": 28,
+      "cpp/guard": 5,
+      "cpp/wide": 4,
+      "ets/boundary": 1,
+      "ets/core": 28,
+      "ets/guard": 5,
+      "ets/wide": 4,
+      "go/boundary": 1,
+      "go/core": 12,
+      "go/guard": 4,
+      "go/wide": 3,
+      "java/boundary": 1,
+      "java/core": 28,
+      "java/guard": 5,
+      "java/wide": 4,
+      "js/boundary": 1,
+      "js/core": 28,
+      "js/guard": 5,
+      "js/wide": 4,
+      "py/boundary": 1,
+      "py/core": 28,
+      "py/guard": 5,
+      "py/wide": 4,
+      "rs/boundary": 1,
+      "rs/core": 28,
+      "rs/guard": 5,
+      "rs/wide": 4,
+      "sql/core": 28,
+      "sql/guard": 5,
+      "sql/nullable": 24,
+      "sql/wide": 4,
+      "ts/boundary": 1,
+      "ts/core": 28,
+      "ts/guard": 5,
+      "ts/wide": 4,
+      "tsx/boundary": 1,
+      "tsx/core": 28,
+      "tsx/guard": 5,
+      "tsx/wide": 4
+    },
+    "total": 453,
+    "totals": {
+      "c/boundary": 1,
+      "c/core": 28,
+      "c/guard": 6,
+      "c/wide": 4,
+      "cpp/boundary": 1,
+      "cpp/core": 28,
+      "cpp/guard": 6,
+      "cpp/wide": 4,
+      "ets/boundary": 1,
+      "ets/core": 28,
+      "ets/guard": 6,
+      "ets/wide": 4,
+      "go/boundary": 1,
+      "go/core": 28,
+      "go/guard": 6,
+      "go/wide": 4,
+      "java/boundary": 1,
+      "java/core": 28,
+      "java/guard": 6,
+      "java/wide": 4,
+      "js/boundary": 1,
+      "js/core": 28,
+      "js/guard": 6,
+      "js/wide": 4,
+      "py/boundary": 1,
+      "py/core": 28,
+      "py/guard": 6,
+      "py/wide": 4,
+      "rs/boundary": 1,
+      "rs/core": 28,
+      "rs/guard": 6,
+      "rs/wide": 4,
+      "sql/boundary": 1,
+      "sql/core": 28,
+      "sql/guard": 6,
+      "sql/nullable": 24,
+      "sql/wide": 4,
+      "ts/boundary": 1,
+      "ts/core": 28,
+      "ts/guard": 6,
+      "ts/wide": 4,
+      "tsx/boundary": 1,
+      "tsx/core": 28,
+      "tsx/guard": 6,
+      "tsx/wide": 4
+    }
+  }
+}

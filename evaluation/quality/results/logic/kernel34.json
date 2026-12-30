@@ -1,0 +1,5630 @@
+{
+  "version": 1,
+  "pairs": 8,
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "system": "Linux",
+  "cases": [
+    {
+      "spec": {
+        "name": "tiny",
+        "nullable": [
+          false
+        ],
+        "formula": [
+          "not",
+          [
+            "input",
+            0
+          ]
+        ],
+        "rows": 2,
+        "batch": 512
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "method": "scalar",
+          "elapsed_ns": 3359732,
+          "result": {
+            "counts": {
+              "false": 1,
+              "true": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                true
+              ],
+              "true": [
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 0,
+          "method": "bitset",
+          "elapsed_ns": 2720852,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1,
+              "false": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false
+              ],
+              "false": [
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 1,
+          "method": "bitset",
+          "elapsed_ns": 2679576,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1,
+              "false": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false
+              ],
+              "false": [
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 1,
+          "method": "scalar",
+          "elapsed_ns": 1178067,
+          "result": {
+            "counts": {
+              "false": 1,
+              "true": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                true
+              ],
+              "true": [
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 2,
+          "method": "scalar",
+          "elapsed_ns": 1137012,
+          "result": {
+            "counts": {
+              "false": 1,
+              "true": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                true
+              ],
+              "true": [
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 2,
+          "method": "bitset",
+          "elapsed_ns": 2757569,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1,
+              "false": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false
+              ],
+              "false": [
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 3,
+          "method": "bitset",
+          "elapsed_ns": 2691449,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1,
+              "false": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false
+              ],
+              "false": [
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 3,
+          "method": "scalar",
+          "elapsed_ns": 1156238,
+          "result": {
+            "counts": {
+              "false": 1,
+              "true": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                true
+              ],
+              "true": [
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 4,
+          "method": "scalar",
+          "elapsed_ns": 1154404,
+          "result": {
+            "counts": {
+              "false": 1,
+              "true": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                true
+              ],
+              "true": [
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 4,
+          "method": "bitset",
+          "elapsed_ns": 2715582,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1,
+              "false": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false
+              ],
+              "false": [
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 5,
+          "method": "bitset",
+          "elapsed_ns": 2694123,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1,
+              "false": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false
+              ],
+              "false": [
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 5,
+          "method": "scalar",
+          "elapsed_ns": 1176193,
+          "result": {
+            "counts": {
+              "false": 1,
+              "true": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                true
+              ],
+              "true": [
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 6,
+          "method": "scalar",
+          "elapsed_ns": 1135019,
+          "result": {
+            "counts": {
+              "false": 1,
+              "true": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                true
+              ],
+              "true": [
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 6,
+          "method": "bitset",
+          "elapsed_ns": 2723096,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1,
+              "false": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false
+              ],
+              "false": [
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 7,
+          "method": "bitset",
+          "elapsed_ns": 2719910,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1,
+              "false": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false
+              ],
+              "false": [
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 7,
+          "method": "scalar",
+          "elapsed_ns": 1197853,
+          "result": {
+            "counts": {
+              "false": 1,
+              "true": 1,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                true
+              ],
+              "true": [
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        }
+      ]
+    },
+    {
+      "spec": {
+        "name": "cancel",
+        "nullable": [
+          false,
+          false
+        ],
+        "formula": [
+          "or",
+          [
+            "and",
+            [
+              "input",
+              0
+            ],
+            [
+              "input",
+              1
+            ]
+          ],
+          [
+            "and",
+            [
+              "input",
+              0
+            ],
+            [
+              "not",
+              [
+                "input",
+                1
+              ]
+            ]
+          ]
+        ],
+        "rows": 4,
+        "batch": 256
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "method": "scalar",
+          "elapsed_ns": 1461486,
+          "result": {
+            "counts": {
+              "false": 2,
+              "true": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false
+              ],
+              "true": [
+                true,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 0,
+          "method": "bitset",
+          "elapsed_ns": 2226757,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 2,
+              "false": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                true,
+                false
+              ],
+              "false": [
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 1,
+          "method": "bitset",
+          "elapsed_ns": 2296906,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 2,
+              "false": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                true,
+                false
+              ],
+              "false": [
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 1,
+          "method": "scalar",
+          "elapsed_ns": 1451207,
+          "result": {
+            "counts": {
+              "false": 2,
+              "true": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false
+              ],
+              "true": [
+                true,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 2,
+          "method": "scalar",
+          "elapsed_ns": 1438243,
+          "result": {
+            "counts": {
+              "false": 2,
+              "true": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false
+              ],
+              "true": [
+                true,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 2,
+          "method": "bitset",
+          "elapsed_ns": 2218462,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 2,
+              "false": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                true,
+                false
+              ],
+              "false": [
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 3,
+          "method": "bitset",
+          "elapsed_ns": 2238839,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 2,
+              "false": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                true,
+                false
+              ],
+              "false": [
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 3,
+          "method": "scalar",
+          "elapsed_ns": 1461236,
+          "result": {
+            "counts": {
+              "false": 2,
+              "true": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false
+              ],
+              "true": [
+                true,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 4,
+          "method": "scalar",
+          "elapsed_ns": 1438834,
+          "result": {
+            "counts": {
+              "false": 2,
+              "true": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false
+              ],
+              "true": [
+                true,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 4,
+          "method": "bitset",
+          "elapsed_ns": 2255580,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 2,
+              "false": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                true,
+                false
+              ],
+              "false": [
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 5,
+          "method": "bitset",
+          "elapsed_ns": 2302075,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 2,
+              "false": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                true,
+                false
+              ],
+              "false": [
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 5,
+          "method": "scalar",
+          "elapsed_ns": 1576577,
+          "result": {
+            "counts": {
+              "false": 2,
+              "true": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false
+              ],
+              "true": [
+                true,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 6,
+          "method": "scalar",
+          "elapsed_ns": 1428786,
+          "result": {
+            "counts": {
+              "false": 2,
+              "true": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false
+              ],
+              "true": [
+                true,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 6,
+          "method": "bitset",
+          "elapsed_ns": 2204456,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 2,
+              "false": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                true,
+                false
+              ],
+              "false": [
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 7,
+          "method": "bitset",
+          "elapsed_ns": 2238549,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 2,
+              "false": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                true,
+                false
+              ],
+              "false": [
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ]
+          }
+        },
+        {
+          "pair": 7,
+          "method": "scalar",
+          "elapsed_ns": 1439085,
+          "result": {
+            "counts": {
+              "false": 2,
+              "true": 2,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false
+              ],
+              "true": [
+                true,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0
+            ],
+            "verdict": "mixed"
+          }
+        }
+      ]
+    },
+    {
+      "spec": {
+        "name": "constant",
+        "nullable": [
+          true,
+          false,
+          true
+        ],
+        "formula": [
+          "or",
+          [
+            "is",
+            [
+              "input",
+              0
+            ],
+            null
+          ],
+          [
+            "or",
+            [
+              "input",
+              0
+            ],
+            [
+              "not",
+              [
+                "input",
+                0
+              ]
+            ]
+          ]
+        ],
+        "rows": 18,
+        "batch": 128
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "method": "scalar",
+          "elapsed_ns": 2257734,
+          "result": {
+            "counts": {
+              "false": 0,
+              "true": 18,
+              "null": 0
+            },
+            "witnesses": {
+              "false": null,
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [],
+            "verdict": "always-true"
+          }
+        },
+        {
+          "pair": 0,
+          "method": "bitset",
+          "elapsed_ns": 1279212,
+          "result": {
+            "verdict": "always-true",
+            "counts": {
+              "true": 18,
+              "false": 0,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "false": null,
+              "null": null
+            },
+            "essential": []
+          }
+        },
+        {
+          "pair": 1,
+          "method": "bitset",
+          "elapsed_ns": 1400094,
+          "result": {
+            "verdict": "always-true",
+            "counts": {
+              "true": 18,
+              "false": 0,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "false": null,
+              "null": null
+            },
+            "essential": []
+          }
+        },
+        {
+          "pair": 1,
+          "method": "scalar",
+          "elapsed_ns": 2193677,
+          "result": {
+            "counts": {
+              "false": 0,
+              "true": 18,
+              "null": 0
+            },
+            "witnesses": {
+              "false": null,
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [],
+            "verdict": "always-true"
+          }
+        },
+        {
+          "pair": 2,
+          "method": "scalar",
+          "elapsed_ns": 2197374,
+          "result": {
+            "counts": {
+              "false": 0,
+              "true": 18,
+              "null": 0
+            },
+            "witnesses": {
+              "false": null,
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [],
+            "verdict": "always-true"
+          }
+        },
+        {
+          "pair": 2,
+          "method": "bitset",
+          "elapsed_ns": 1369448,
+          "result": {
+            "verdict": "always-true",
+            "counts": {
+              "true": 18,
+              "false": 0,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "false": null,
+              "null": null
+            },
+            "essential": []
+          }
+        },
+        {
+          "pair": 3,
+          "method": "bitset",
+          "elapsed_ns": 1232407,
+          "result": {
+            "verdict": "always-true",
+            "counts": {
+              "true": 18,
+              "false": 0,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "false": null,
+              "null": null
+            },
+            "essential": []
+          }
+        },
+        {
+          "pair": 3,
+          "method": "scalar",
+          "elapsed_ns": 2195390,
+          "result": {
+            "counts": {
+              "false": 0,
+              "true": 18,
+              "null": 0
+            },
+            "witnesses": {
+              "false": null,
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [],
+            "verdict": "always-true"
+          }
+        },
+        {
+          "pair": 4,
+          "method": "scalar",
+          "elapsed_ns": 2266360,
+          "result": {
+            "counts": {
+              "false": 0,
+              "true": 18,
+              "null": 0
+            },
+            "witnesses": {
+              "false": null,
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [],
+            "verdict": "always-true"
+          }
+        },
+        {
+          "pair": 4,
+          "method": "bitset",
+          "elapsed_ns": 1401255,
+          "result": {
+            "verdict": "always-true",
+            "counts": {
+              "true": 18,
+              "false": 0,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "false": null,
+              "null": null
+            },
+            "essential": []
+          }
+        },
+        {
+          "pair": 5,
+          "method": "bitset",
+          "elapsed_ns": 1377292,
+          "result": {
+            "verdict": "always-true",
+            "counts": {
+              "true": 18,
+              "false": 0,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "false": null,
+              "null": null
+            },
+            "essential": []
+          }
+        },
+        {
+          "pair": 5,
+          "method": "scalar",
+          "elapsed_ns": 2225806,
+          "result": {
+            "counts": {
+              "false": 0,
+              "true": 18,
+              "null": 0
+            },
+            "witnesses": {
+              "false": null,
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [],
+            "verdict": "always-true"
+          }
+        },
+        {
+          "pair": 6,
+          "method": "scalar",
+          "elapsed_ns": 2214054,
+          "result": {
+            "counts": {
+              "false": 0,
+              "true": 18,
+              "null": 0
+            },
+            "witnesses": {
+              "false": null,
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [],
+            "verdict": "always-true"
+          }
+        },
+        {
+          "pair": 6,
+          "method": "bitset",
+          "elapsed_ns": 1259827,
+          "result": {
+            "verdict": "always-true",
+            "counts": {
+              "true": 18,
+              "false": 0,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "false": null,
+              "null": null
+            },
+            "essential": []
+          }
+        },
+        {
+          "pair": 7,
+          "method": "bitset",
+          "elapsed_ns": 1403259,
+          "result": {
+            "verdict": "always-true",
+            "counts": {
+              "true": 18,
+              "false": 0,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "false": null,
+              "null": null
+            },
+            "essential": []
+          }
+        },
+        {
+          "pair": 7,
+          "method": "scalar",
+          "elapsed_ns": 2230494,
+          "result": {
+            "counts": {
+              "false": 0,
+              "true": 18,
+              "null": 0
+            },
+            "witnesses": {
+              "false": null,
+              "true": [
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [],
+            "verdict": "always-true"
+          }
+        }
+      ]
+    },
+    {
+      "spec": {
+        "name": "binary8",
+        "nullable": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "formula": [
+          "eq",
+          [
+            "ne",
+            [
+              "eq",
+              [
+                "and",
+                [
+                  "input",
+                  0
+                ],
+                [
+                  "not",
+                  [
+                    "input",
+                    1
+                  ]
+                ]
+              ],
+              [
+                "or",
+                [
+                  "input",
+                  2
+                ],
+                [
+                  "not",
+                  [
+                    "input",
+                    3
+                  ]
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "not",
+                [
+                  "input",
+                  4
+                ]
+              ],
+              [
+                "input",
+                5
+              ]
+            ]
+          ],
+          [
+            "or",
+            [
+              "input",
+              6
+            ],
+            [
+              "not",
+              [
+                "input",
+                7
+              ]
+            ]
+          ]
+        ],
+        "rows": 256,
+        "batch": 8
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "method": "scalar",
+          "elapsed_ns": 4359412,
+          "result": {
+            "counts": {
+              "false": 136,
+              "true": 120,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 0,
+          "method": "bitset",
+          "elapsed_ns": 202281,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 120,
+              "false": 136,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "pair": 1,
+          "method": "bitset",
+          "elapsed_ns": 188936,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 120,
+              "false": 136,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "pair": 1,
+          "method": "scalar",
+          "elapsed_ns": 4278193,
+          "result": {
+            "counts": {
+              "false": 136,
+              "true": 120,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 2,
+          "method": "scalar",
+          "elapsed_ns": 4251604,
+          "result": {
+            "counts": {
+              "false": 136,
+              "true": 120,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 2,
+          "method": "bitset",
+          "elapsed_ns": 190269,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 120,
+              "false": 136,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "pair": 3,
+          "method": "bitset",
+          "elapsed_ns": 182945,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 120,
+              "false": 136,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "pair": 3,
+          "method": "scalar",
+          "elapsed_ns": 4284185,
+          "result": {
+            "counts": {
+              "false": 136,
+              "true": 120,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 4,
+          "method": "scalar",
+          "elapsed_ns": 4310702,
+          "result": {
+            "counts": {
+              "false": 136,
+              "true": 120,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 4,
+          "method": "bitset",
+          "elapsed_ns": 211076,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 120,
+              "false": 136,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "pair": 5,
+          "method": "bitset",
+          "elapsed_ns": 203362,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 120,
+              "false": 136,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "pair": 5,
+          "method": "scalar",
+          "elapsed_ns": 4264749,
+          "result": {
+            "counts": {
+              "false": 136,
+              "true": 120,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 6,
+          "method": "scalar",
+          "elapsed_ns": 4278574,
+          "result": {
+            "counts": {
+              "false": 136,
+              "true": 120,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 6,
+          "method": "bitset",
+          "elapsed_ns": 212660,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 120,
+              "false": 136,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "pair": 7,
+          "method": "bitset",
+          "elapsed_ns": 193935,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 120,
+              "false": 136,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "pair": 7,
+          "method": "scalar",
+          "elapsed_ns": 4273876,
+          "result": {
+            "counts": {
+              "false": 136,
+              "true": 120,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "verdict": "mixed"
+          }
+        }
+      ]
+    },
+    {
+      "spec": {
+        "name": "mixed10",
+        "nullable": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "formula": [
+          "ne",
+          [
+            "eq",
+            [
+              "ne",
+              [
+                "eq",
+                [
+                  "and",
+                  [
+                    "input",
+                    0
+                  ],
+                  [
+                    "not",
+                    [
+                      "input",
+                      1
+                    ]
+                  ]
+                ],
+                [
+                  "or",
+                  [
+                    "input",
+                    2
+                  ],
+                  [
+                    "not",
+                    [
+                      "input",
+                      3
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "and",
+                [
+                  "not",
+                  [
+                    "input",
+                    4
+                  ]
+                ],
+                [
+                  "input",
+                  5
+                ]
+              ]
+            ],
+            [
+              "or",
+              [
+                "input",
+                6
+              ],
+              [
+                "not",
+                [
+                  "input",
+                  7
+                ]
+              ]
+            ]
+          ],
+          [
+            "and",
+            [
+              "not",
+              [
+                "input",
+                8
+              ]
+            ],
+            [
+              "input",
+              9
+            ]
+          ]
+        ],
+        "rows": 7776,
+        "batch": 2
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "method": "scalar",
+          "elapsed_ns": 39828016,
+          "result": {
+            "counts": {
+              "false": 1684,
+              "true": 1441,
+              "null": 4651
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 0,
+          "method": "bitset",
+          "elapsed_ns": 129547,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1441,
+              "false": 1684,
+              "null": 4651
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 1,
+          "method": "bitset",
+          "elapsed_ns": 99813,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1441,
+              "false": 1684,
+              "null": 4651
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 1,
+          "method": "scalar",
+          "elapsed_ns": 40344392,
+          "result": {
+            "counts": {
+              "false": 1684,
+              "true": 1441,
+              "null": 4651
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 2,
+          "method": "scalar",
+          "elapsed_ns": 40175072,
+          "result": {
+            "counts": {
+              "false": 1684,
+              "true": 1441,
+              "null": 4651
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 2,
+          "method": "bitset",
+          "elapsed_ns": 127594,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1441,
+              "false": 1684,
+              "null": 4651
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 3,
+          "method": "bitset",
+          "elapsed_ns": 96757,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1441,
+              "false": 1684,
+              "null": 4651
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 3,
+          "method": "scalar",
+          "elapsed_ns": 40226926,
+          "result": {
+            "counts": {
+              "false": 1684,
+              "true": 1441,
+              "null": 4651
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 4,
+          "method": "scalar",
+          "elapsed_ns": 39771904,
+          "result": {
+            "counts": {
+              "false": 1684,
+              "true": 1441,
+              "null": 4651
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 4,
+          "method": "bitset",
+          "elapsed_ns": 126151,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1441,
+              "false": 1684,
+              "null": 4651
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 5,
+          "method": "bitset",
+          "elapsed_ns": 407556,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1441,
+              "false": 1684,
+              "null": 4651
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 5,
+          "method": "scalar",
+          "elapsed_ns": 42020201,
+          "result": {
+            "counts": {
+              "false": 1684,
+              "true": 1441,
+              "null": 4651
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 6,
+          "method": "scalar",
+          "elapsed_ns": 42155178,
+          "result": {
+            "counts": {
+              "false": 1684,
+              "true": 1441,
+              "null": 4651
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 6,
+          "method": "bitset",
+          "elapsed_ns": 153781,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1441,
+              "false": 1684,
+              "null": 4651
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 7,
+          "method": "bitset",
+          "elapsed_ns": 110813,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 1441,
+              "false": 1684,
+              "null": 4651
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 7,
+          "method": "scalar",
+          "elapsed_ns": 41908806,
+          "result": {
+            "counts": {
+              "false": 1684,
+              "true": 1441,
+              "null": 4651
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null,
+                true
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        }
+      ]
+    },
+    {
+      "spec": {
+        "name": "nullable10",
+        "nullable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "formula": [
+          "ne",
+          [
+            "eq",
+            [
+              "ne",
+              [
+                "eq",
+                [
+                  "and",
+                  [
+                    "input",
+                    0
+                  ],
+                  [
+                    "not",
+                    [
+                      "input",
+                      1
+                    ]
+                  ]
+                ],
+                [
+                  "or",
+                  [
+                    "input",
+                    2
+                  ],
+                  [
+                    "not",
+                    [
+                      "input",
+                      3
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "and",
+                [
+                  "not",
+                  [
+                    "input",
+                    4
+                  ]
+                ],
+                [
+                  "input",
+                  5
+                ]
+              ]
+            ],
+            [
+              "or",
+              [
+                "input",
+                6
+              ],
+              [
+                "not",
+                [
+                  "input",
+                  7
+                ]
+              ]
+            ]
+          ],
+          [
+            "and",
+            [
+              "not",
+              [
+                "input",
+                8
+              ]
+            ],
+            [
+              "input",
+              9
+            ]
+          ]
+        ],
+        "rows": 59049,
+        "batch": 1
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "method": "scalar",
+          "elapsed_ns": 155333881,
+          "result": {
+            "counts": {
+              "false": 4400,
+              "true": 3376,
+              "null": 51273
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 0,
+          "method": "bitset",
+          "elapsed_ns": 164722,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 3376,
+              "false": 4400,
+              "null": 51273
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 1,
+          "method": "bitset",
+          "elapsed_ns": 136540,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 3376,
+              "false": 4400,
+              "null": 51273
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 1,
+          "method": "scalar",
+          "elapsed_ns": 153147838,
+          "result": {
+            "counts": {
+              "false": 4400,
+              "true": 3376,
+              "null": 51273
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 2,
+          "method": "scalar",
+          "elapsed_ns": 154606730,
+          "result": {
+            "counts": {
+              "false": 4400,
+              "true": 3376,
+              "null": 51273
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 2,
+          "method": "bitset",
+          "elapsed_ns": 166375,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 3376,
+              "false": 4400,
+              "null": 51273
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 3,
+          "method": "bitset",
+          "elapsed_ns": 139575,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 3376,
+              "false": 4400,
+              "null": 51273
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 3,
+          "method": "scalar",
+          "elapsed_ns": 156120602,
+          "result": {
+            "counts": {
+              "false": 4400,
+              "true": 3376,
+              "null": 51273
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 4,
+          "method": "scalar",
+          "elapsed_ns": 154550106,
+          "result": {
+            "counts": {
+              "false": 4400,
+              "true": 3376,
+              "null": 51273
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 4,
+          "method": "bitset",
+          "elapsed_ns": 162538,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 3376,
+              "false": 4400,
+              "null": 51273
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 5,
+          "method": "bitset",
+          "elapsed_ns": 125590,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 3376,
+              "false": 4400,
+              "null": 51273
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 5,
+          "method": "scalar",
+          "elapsed_ns": 157139828,
+          "result": {
+            "counts": {
+              "false": 4400,
+              "true": 3376,
+              "null": 51273
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 6,
+          "method": "scalar",
+          "elapsed_ns": 155676588,
+          "result": {
+            "counts": {
+              "false": 4400,
+              "true": 3376,
+              "null": 51273
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 6,
+          "method": "bitset",
+          "elapsed_ns": 160053,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 3376,
+              "false": 4400,
+              "null": 51273
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 7,
+          "method": "bitset",
+          "elapsed_ns": 131331,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 3376,
+              "false": 4400,
+              "null": 51273
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "pair": 7,
+          "method": "scalar",
+          "elapsed_ns": 158166678,
+          "result": {
+            "counts": {
+              "false": 4400,
+              "true": 3376,
+              "null": 51273
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                null
+              ]
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "verdict": "mixed"
+          }
+        }
+      ]
+    },
+    {
+      "spec": {
+        "name": "binary16",
+        "nullable": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "formula": [
+          "eq",
+          [
+            "ne",
+            [
+              "eq",
+              [
+                "ne",
+                [
+                  "eq",
+                  [
+                    "ne",
+                    [
+                      "eq",
+                      [
+                        "and",
+                        [
+                          "input",
+                          0
+                        ],
+                        [
+                          "not",
+                          [
+                            "input",
+                            1
+                          ]
+                        ]
+                      ],
+                      [
+                        "or",
+                        [
+                          "input",
+                          2
+                        ],
+                        [
+                          "not",
+                          [
+                            "input",
+                            3
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "and",
+                      [
+                        "not",
+                        [
+                          "input",
+                          4
+                        ]
+                      ],
+                      [
+                        "input",
+                        5
+                      ]
+                    ]
+                  ],
+                  [
+                    "or",
+                    [
+                      "input",
+                      6
+                    ],
+                    [
+                      "not",
+                      [
+                        "input",
+                        7
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "and",
+                  [
+                    "not",
+                    [
+                      "input",
+                      8
+                    ]
+                  ],
+                  [
+                    "input",
+                    9
+                  ]
+                ]
+              ],
+              [
+                "or",
+                [
+                  "input",
+                  10
+                ],
+                [
+                  "not",
+                  [
+                    "input",
+                    11
+                  ]
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "not",
+                [
+                  "input",
+                  12
+                ]
+              ],
+              [
+                "input",
+                13
+              ]
+            ]
+          ],
+          [
+            "or",
+            [
+              "input",
+              14
+            ],
+            [
+              "not",
+              [
+                "input",
+                15
+              ]
+            ]
+          ]
+        ],
+        "rows": 65536,
+        "batch": 1
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "method": "scalar",
+          "elapsed_ns": 291401455,
+          "result": {
+            "counts": {
+              "false": 32896,
+              "true": 32640,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 0,
+          "method": "bitset",
+          "elapsed_ns": 226244,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 32640,
+              "false": 32896,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        },
+        {
+          "pair": 1,
+          "method": "bitset",
+          "elapsed_ns": 246722,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 32640,
+              "false": 32896,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        },
+        {
+          "pair": 1,
+          "method": "scalar",
+          "elapsed_ns": 296204830,
+          "result": {
+            "counts": {
+              "false": 32896,
+              "true": 32640,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 2,
+          "method": "scalar",
+          "elapsed_ns": 280480617,
+          "result": {
+            "counts": {
+              "false": 32896,
+              "true": 32640,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 2,
+          "method": "bitset",
+          "elapsed_ns": 206398,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 32640,
+              "false": 32896,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        },
+        {
+          "pair": 3,
+          "method": "bitset",
+          "elapsed_ns": 241322,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 32640,
+              "false": 32896,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        },
+        {
+          "pair": 3,
+          "method": "scalar",
+          "elapsed_ns": 278134693,
+          "result": {
+            "counts": {
+              "false": 32896,
+              "true": 32640,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 4,
+          "method": "scalar",
+          "elapsed_ns": 274855889,
+          "result": {
+            "counts": {
+              "false": 32896,
+              "true": 32640,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 4,
+          "method": "bitset",
+          "elapsed_ns": 211086,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 32640,
+              "false": 32896,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        },
+        {
+          "pair": 5,
+          "method": "bitset",
+          "elapsed_ns": 251511,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 32640,
+              "false": 32896,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        },
+        {
+          "pair": 5,
+          "method": "scalar",
+          "elapsed_ns": 290281082,
+          "result": {
+            "counts": {
+              "false": 32896,
+              "true": 32640,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 6,
+          "method": "scalar",
+          "elapsed_ns": 294599680,
+          "result": {
+            "counts": {
+              "false": 32896,
+              "true": 32640,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "verdict": "mixed"
+          }
+        },
+        {
+          "pair": 6,
+          "method": "bitset",
+          "elapsed_ns": 219011,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 32640,
+              "false": 32896,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        },
+        {
+          "pair": 7,
+          "method": "bitset",
+          "elapsed_ns": 245419,
+          "result": {
+            "verdict": "mixed",
+            "counts": {
+              "true": 32640,
+              "false": 32896,
+              "null": 0
+            },
+            "witnesses": {
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        },
+        {
+          "pair": 7,
+          "method": "scalar",
+          "elapsed_ns": 290803760,
+          "result": {
+            "counts": {
+              "false": 32896,
+              "true": 32640,
+              "null": 0
+            },
+            "witnesses": {
+              "false": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "true": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "null": null
+            },
+            "essential": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "verdict": "mixed"
+          }
+        }
+      ]
+    }
+  ]
+}

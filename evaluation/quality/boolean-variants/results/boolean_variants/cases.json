@@ -1,0 +1,7600 @@
+[
+  {
+    "id": "go-1-flat-0-all",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a bool) bool {\n    return (a)\n}\n",
+    "start": 55,
+    "end": 58,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 1,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": [
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-1-flat-0-true",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a bool) bool {\n    return (a) || !(a)\n}\n",
+    "start": 55,
+    "end": 66,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 2,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-1-flat-0-false",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a bool) bool {\n    return (a) && !(a)\n}\n",
+    "start": 55,
+    "end": 66,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 2,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-1-flat-1-all",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a bool) bool { if (a) { return true }; return false }\n",
+    "start": 47,
+    "end": 50,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 1,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": [
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-1-flat-1-true",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a bool) bool { if (a) || !(a) { return true }; return false }\n",
+    "start": 47,
+    "end": 58,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 2,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-1-flat-1-false",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a bool) bool { if (a) && !(a) { return true }; return false }\n",
+    "start": 47,
+    "end": 58,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 2,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-1-balanced-0-all",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a bool) bool {\n    return ((a))\n}\n",
+    "start": 55,
+    "end": 60,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 1,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": [
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-1-balanced-0-true",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a bool) bool {\n    return ((a)) || !((a))\n}\n",
+    "start": 55,
+    "end": 70,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 2,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-1-balanced-0-false",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a bool) bool {\n    return ((a)) && !((a))\n}\n",
+    "start": 55,
+    "end": 70,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 2,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-1-balanced-1-all",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a bool) bool { if ((a)) { return true }; return false }\n",
+    "start": 47,
+    "end": 52,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 1,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": [
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-1-balanced-1-true",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a bool) bool { if ((a)) || !((a)) { return true }; return false }\n",
+    "start": 47,
+    "end": 62,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 2,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-1-balanced-1-false",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a bool) bool { if ((a)) && !((a)) { return true }; return false }\n",
+    "start": 47,
+    "end": 62,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 2,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-3-flat-0-all",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c bool) bool {\n    return (a && b && c)\n}\n",
+    "start": 61,
+    "end": 74,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 7,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-3-flat-0-true",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c bool) bool {\n    return (a && b && c) || !(a && b && c)\n}\n",
+    "start": 61,
+    "end": 92,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 8,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-3-flat-0-false",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c bool) bool {\n    return (a && b && c) && !(a && b && c)\n}\n",
+    "start": 61,
+    "end": 92,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 8,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-3-flat-1-all",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c bool) bool { if (a && b && c) { return true }; return false }\n",
+    "start": 53,
+    "end": 66,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 7,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-3-flat-1-true",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c bool) bool { if (a && b && c) || !(a && b && c) { return true }; return false }\n",
+    "start": 53,
+    "end": 84,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 8,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-3-flat-1-false",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c bool) bool { if (a && b && c) && !(a && b && c) { return true }; return false }\n",
+    "start": 53,
+    "end": 84,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 8,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-3-balanced-0-all",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c bool) bool {\n    return (((a && (b && c))))\n}\n",
+    "start": 61,
+    "end": 80,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 7,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-3-balanced-0-true",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c bool) bool {\n    return (((a && (b && c)))) || !(((a && (b && c))))\n}\n",
+    "start": 61,
+    "end": 104,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 8,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-3-balanced-0-false",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c bool) bool {\n    return (((a && (b && c)))) && !(((a && (b && c))))\n}\n",
+    "start": 61,
+    "end": 104,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 8,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-3-balanced-1-all",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c bool) bool { if (((a && (b && c)))) { return true }; return false }\n",
+    "start": 53,
+    "end": 72,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 7,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-3-balanced-1-true",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c bool) bool { if (((a && (b && c)))) || !(((a && (b && c)))) { return true }; return false }\n",
+    "start": 53,
+    "end": 96,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 8,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-3-balanced-1-false",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c bool) bool { if (((a && (b && c)))) && !(((a && (b && c)))) { return true }; return false }\n",
+    "start": 53,
+    "end": 96,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 8,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-8-flat-0-all",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c, d, e, f, g, h bool) bool {\n    return (a && b && c && d && e && f && g && h)\n}\n",
+    "start": 76,
+    "end": 114,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 255,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-8-flat-0-true",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c, d, e, f, g, h bool) bool {\n    return (a && b && c && d && e && f && g && h) || !(a && b && c && d && e && f && g && h)\n}\n",
+    "start": 76,
+    "end": 157,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 256,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-8-flat-0-false",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c, d, e, f, g, h bool) bool {\n    return (a && b && c && d && e && f && g && h) && !(a && b && c && d && e && f && g && h)\n}\n",
+    "start": 76,
+    "end": 157,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 256,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-8-flat-1-all",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c, d, e, f, g, h bool) bool { if (a && b && c && d && e && f && g && h) { return true }; return false }\n",
+    "start": 68,
+    "end": 106,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 255,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-8-flat-1-true",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c, d, e, f, g, h bool) bool { if (a && b && c && d && e && f && g && h) || !(a && b && c && d && e && f && g && h) { return true }; return false }\n",
+    "start": 68,
+    "end": 149,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 256,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-8-flat-1-false",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c, d, e, f, g, h bool) bool { if (a && b && c && d && e && f && g && h) && !(a && b && c && d && e && f && g && h) { return true }; return false }\n",
+    "start": 68,
+    "end": 149,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 256,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-8-balanced-0-all",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c, d, e, f, g, h bool) bool {\n    return (((((a && b) && (c && d)) && ((e && f) && (g && h)))))\n}\n",
+    "start": 76,
+    "end": 130,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 255,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-8-balanced-0-true",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c, d, e, f, g, h bool) bool {\n    return (((((a && b) && (c && d)) && ((e && f) && (g && h))))) || !(((((a && b) && (c && d)) && ((e && f) && (g && h)))))\n}\n",
+    "start": 76,
+    "end": 189,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 256,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-8-balanced-0-false",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c, d, e, f, g, h bool) bool {\n    return (((((a && b) && (c && d)) && ((e && f) && (g && h))))) && !(((((a && b) && (c && d)) && ((e && f) && (g && h)))))\n}\n",
+    "start": 76,
+    "end": 189,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 256,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-8-balanced-1-all",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c, d, e, f, g, h bool) bool { if (((((a && b) && (c && d)) && ((e && f) && (g && h))))) { return true }; return false }\n",
+    "start": 68,
+    "end": 122,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 255,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-8-balanced-1-true",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c, d, e, f, g, h bool) bool { if (((((a && b) && (c && d)) && ((e && f) && (g && h))))) || !(((((a && b) && (c && d)) && ((e && f) && (g && h))))) { return true }; return false }\n",
+    "start": 68,
+    "end": 181,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 256,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-8-balanced-1-false",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c, d, e, f, g, h bool) bool { if (((((a && b) && (c && d)) && ((e && f) && (g && h))))) && !(((((a && b) && (c && d)) && ((e && f) && (g && h))))) { return true }; return false }\n",
+    "start": 68,
+    "end": 181,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 256,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-16-flat-0-all",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p bool) bool {\n    return (a && b && c && d && e && f && g && h && i && j && k && l && m && n && o && p)\n}\n",
+    "start": 100,
+    "end": 178,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 65535,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-16-flat-0-true",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p bool) bool {\n    return (a && b && c && d && e && f && g && h && i && j && k && l && m && n && o && p) || !(a && b && c && d && e && f && g && h && i && j && k && l && m && n && o && p)\n}\n",
+    "start": 100,
+    "end": 261,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 65536,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-16-flat-0-false",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p bool) bool {\n    return (a && b && c && d && e && f && g && h && i && j && k && l && m && n && o && p) && !(a && b && c && d && e && f && g && h && i && j && k && l && m && n && o && p)\n}\n",
+    "start": 100,
+    "end": 261,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 65536,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-16-flat-1-all",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p bool) bool { if (a && b && c && d && e && f && g && h && i && j && k && l && m && n && o && p) { return true }; return false }\n",
+    "start": 92,
+    "end": 170,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 65535,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-16-flat-1-true",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p bool) bool { if (a && b && c && d && e && f && g && h && i && j && k && l && m && n && o && p) || !(a && b && c && d && e && f && g && h && i && j && k && l && m && n && o && p) { return true }; return false }\n",
+    "start": 92,
+    "end": 253,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 65536,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-16-flat-1-false",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p bool) bool { if (a && b && c && d && e && f && g && h && i && j && k && l && m && n && o && p) && !(a && b && c && d && e && f && g && h && i && j && k && l && m && n && o && p) { return true }; return false }\n",
+    "start": 92,
+    "end": 253,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 65536,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-16-balanced-0-all",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p bool) bool {\n    return ((((((a && b) && (c && d)) && ((e && f) && (g && h))) && (((i && j) && (k && l)) && ((m && n) && (o && p))))))\n}\n",
+    "start": 100,
+    "end": 210,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 65535,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-16-balanced-0-true",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p bool) bool {\n    return ((((((a && b) && (c && d)) && ((e && f) && (g && h))) && (((i && j) && (k && l)) && ((m && n) && (o && p)))))) || !((((((a && b) && (c && d)) && ((e && f) && (g && h))) && (((i && j) && (k && l)) && ((m && n) && (o && p))))))\n}\n",
+    "start": 100,
+    "end": 325,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 65536,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-16-balanced-0-false",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p bool) bool {\n    return ((((((a && b) && (c && d)) && ((e && f) && (g && h))) && (((i && j) && (k && l)) && ((m && n) && (o && p)))))) && !((((((a && b) && (c && d)) && ((e && f) && (g && h))) && (((i && j) && (k && l)) && ((m && n) && (o && p))))))\n}\n",
+    "start": 100,
+    "end": 325,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 65536,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-16-balanced-1-all",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p bool) bool { if ((((((a && b) && (c && d)) && ((e && f) && (g && h))) && (((i && j) && (k && l)) && ((m && n) && (o && p)))))) { return true }; return false }\n",
+    "start": 92,
+    "end": 202,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 65535,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-16-balanced-1-true",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p bool) bool { if ((((((a && b) && (c && d)) && ((e && f) && (g && h))) && (((i && j) && (k && l)) && ((m && n) && (o && p)))))) || !((((((a && b) && (c && d)) && ((e && f) && (g && h))) && (((i && j) && (k && l)) && ((m && n) && (o && p)))))) { return true }; return false }\n",
+    "start": 92,
+    "end": 317,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 65536,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-16-balanced-1-false",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p bool) bool { if ((((((a && b) && (c && d)) && ((e && f) && (g && h))) && (((i && j) && (k && l)) && ((m && n) && (o && p)))))) && !((((((a && b) && (c && d)) && ((e && f) && (g && h))) && (((i && j) && (k && l)) && ((m && n) && (o && p)))))) { return true }; return false }\n",
+    "start": 92,
+    "end": 317,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 65536,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-undeclared",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a bool) bool {\n    return a && b\n}\n",
+    "start": 55,
+    "end": 61,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": null,
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "go-dangling",
+    "file": "canvas.go",
+    "src": "package canvas; func Visible(a bool) bool { if a ||  { return true }; return false }\n",
+    "start": 47,
+    "end": 52,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": null,
+    "broken": true,
+    "syntax_ok": false
+  },
+  {
+    "id": "go-unclosed",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a bool) bool {\n    return (a\n}\n",
+    "start": 55,
+    "end": 57,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": null,
+    "broken": true,
+    "syntax_ok": false
+  },
+  {
+    "id": "go-duplicate",
+    "file": "canvas.go",
+    "src": "package canvas\n\nfunc Visible(a bool) bool {\n    return a\n}\n",
+    "start": 55,
+    "end": 56,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": null,
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-flat-0-all",
+    "file": "canvas.sql",
+    "src": "SELECT (a) FROM palette;",
+    "start": 7,
+    "end": 10,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 1,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": [
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-flat-0-all-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT (a) FROM palette;",
+    "start": 7,
+    "end": 10,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 1,
+        "true": 1,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": [
+          true
+        ],
+        "null": [
+          null
+        ]
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-flat-0-true",
+    "file": "canvas.sql",
+    "src": "SELECT (a) OR NOT (a) FROM palette;",
+    "start": 7,
+    "end": 21,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 2,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-flat-0-true-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT (a) OR NOT (a) FROM palette;",
+    "start": 7,
+    "end": 21,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 0,
+        "true": 2,
+        "null": 1
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false
+        ],
+        "null": [
+          null
+        ]
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-flat-0-false",
+    "file": "canvas.sql",
+    "src": "SELECT (a) AND NOT (a) FROM palette;",
+    "start": 7,
+    "end": 22,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 2,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-flat-0-false-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT (a) AND NOT (a) FROM palette;",
+    "start": 7,
+    "end": 22,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 2,
+        "true": 0,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": null,
+        "null": [
+          null
+        ]
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-flat-1-all",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a);",
+    "start": 32,
+    "end": 35,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 1,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": [
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-flat-1-all-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a);",
+    "start": 32,
+    "end": 35,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 1,
+        "true": 1,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": [
+          true
+        ],
+        "null": [
+          null
+        ]
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-flat-1-true",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a) OR NOT (a);",
+    "start": 32,
+    "end": 46,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 2,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-flat-1-true-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a) OR NOT (a);",
+    "start": 32,
+    "end": 46,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 0,
+        "true": 2,
+        "null": 1
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false
+        ],
+        "null": [
+          null
+        ]
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-flat-1-false",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a) AND NOT (a);",
+    "start": 32,
+    "end": 47,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 2,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-flat-1-false-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a) AND NOT (a);",
+    "start": 32,
+    "end": 47,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 2,
+        "true": 0,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": null,
+        "null": [
+          null
+        ]
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-balanced-0-all",
+    "file": "canvas.sql",
+    "src": "SELECT ((a)) FROM palette;",
+    "start": 7,
+    "end": 12,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 1,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": [
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-balanced-0-all-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT ((a)) FROM palette;",
+    "start": 7,
+    "end": 12,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 1,
+        "true": 1,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": [
+          true
+        ],
+        "null": [
+          null
+        ]
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-balanced-0-true",
+    "file": "canvas.sql",
+    "src": "SELECT ((a)) OR NOT ((a)) FROM palette;",
+    "start": 7,
+    "end": 25,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 2,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-balanced-0-true-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT ((a)) OR NOT ((a)) FROM palette;",
+    "start": 7,
+    "end": 25,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 0,
+        "true": 2,
+        "null": 1
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false
+        ],
+        "null": [
+          null
+        ]
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-balanced-0-false",
+    "file": "canvas.sql",
+    "src": "SELECT ((a)) AND NOT ((a)) FROM palette;",
+    "start": 7,
+    "end": 26,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 2,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-balanced-0-false-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT ((a)) AND NOT ((a)) FROM palette;",
+    "start": 7,
+    "end": 26,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 2,
+        "true": 0,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": null,
+        "null": [
+          null
+        ]
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-balanced-1-all",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE ((a));",
+    "start": 32,
+    "end": 37,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 1,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": [
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-balanced-1-all-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE ((a));",
+    "start": 32,
+    "end": 37,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 1,
+        "true": 1,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": [
+          true
+        ],
+        "null": [
+          null
+        ]
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-balanced-1-true",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE ((a)) OR NOT ((a));",
+    "start": 32,
+    "end": 50,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 2,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-balanced-1-true-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE ((a)) OR NOT ((a));",
+    "start": 32,
+    "end": 50,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 0,
+        "true": 2,
+        "null": 1
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false
+        ],
+        "null": [
+          null
+        ]
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-balanced-1-false",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE ((a)) AND NOT ((a));",
+    "start": 32,
+    "end": 51,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 2,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-1-balanced-1-false-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE ((a)) AND NOT ((a));",
+    "start": 32,
+    "end": 51,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 2,
+        "true": 0,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false
+        ],
+        "true": null,
+        "null": [
+          null
+        ]
+      },
+      "essential": [
+        0
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-flat-0-all",
+    "file": "canvas.sql",
+    "src": "SELECT (a AND b AND c) FROM palette;",
+    "start": 7,
+    "end": 22,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 7,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-flat-0-all-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT (a AND b AND c) FROM palette;",
+    "start": 7,
+    "end": 22,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 10,
+        "true": 1,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true
+        ],
+        "null": [
+          null,
+          true,
+          true
+        ]
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-flat-0-true",
+    "file": "canvas.sql",
+    "src": "SELECT (a AND b AND c) OR NOT (a AND b AND c) FROM palette;",
+    "start": 7,
+    "end": 45,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 8,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-flat-0-true-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT (a AND b AND c) OR NOT (a AND b AND c) FROM palette;",
+    "start": 7,
+    "end": 45,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 0,
+        "true": 11,
+        "null": 1
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false
+        ],
+        "null": [
+          null,
+          true,
+          true
+        ]
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-flat-0-false",
+    "file": "canvas.sql",
+    "src": "SELECT (a AND b AND c) AND NOT (a AND b AND c) FROM palette;",
+    "start": 7,
+    "end": 46,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 8,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-flat-0-false-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT (a AND b AND c) AND NOT (a AND b AND c) FROM palette;",
+    "start": 7,
+    "end": 46,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 11,
+        "true": 0,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": [
+          null,
+          true,
+          true
+        ]
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-flat-1-all",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a AND b AND c);",
+    "start": 32,
+    "end": 47,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 7,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-flat-1-all-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a AND b AND c);",
+    "start": 32,
+    "end": 47,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 10,
+        "true": 1,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true
+        ],
+        "null": [
+          null,
+          true,
+          true
+        ]
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-flat-1-true",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a AND b AND c) OR NOT (a AND b AND c);",
+    "start": 32,
+    "end": 70,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 8,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-flat-1-true-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a AND b AND c) OR NOT (a AND b AND c);",
+    "start": 32,
+    "end": 70,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 0,
+        "true": 11,
+        "null": 1
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false
+        ],
+        "null": [
+          null,
+          true,
+          true
+        ]
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-flat-1-false",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a AND b AND c) AND NOT (a AND b AND c);",
+    "start": 32,
+    "end": 71,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 8,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-flat-1-false-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a AND b AND c) AND NOT (a AND b AND c);",
+    "start": 32,
+    "end": 71,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 11,
+        "true": 0,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": [
+          null,
+          true,
+          true
+        ]
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-balanced-0-all",
+    "file": "canvas.sql",
+    "src": "SELECT (((a AND (b AND c)))) FROM palette;",
+    "start": 7,
+    "end": 28,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 7,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-balanced-0-all-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT (((a AND (b AND c)))) FROM palette;",
+    "start": 7,
+    "end": 28,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 10,
+        "true": 1,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true
+        ],
+        "null": [
+          null,
+          true,
+          true
+        ]
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-balanced-0-true",
+    "file": "canvas.sql",
+    "src": "SELECT (((a AND (b AND c)))) OR NOT (((a AND (b AND c)))) FROM palette;",
+    "start": 7,
+    "end": 57,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 8,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-balanced-0-true-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT (((a AND (b AND c)))) OR NOT (((a AND (b AND c)))) FROM palette;",
+    "start": 7,
+    "end": 57,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 0,
+        "true": 11,
+        "null": 1
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false
+        ],
+        "null": [
+          null,
+          true,
+          true
+        ]
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-balanced-0-false",
+    "file": "canvas.sql",
+    "src": "SELECT (((a AND (b AND c)))) AND NOT (((a AND (b AND c)))) FROM palette;",
+    "start": 7,
+    "end": 58,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 8,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-balanced-0-false-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT (((a AND (b AND c)))) AND NOT (((a AND (b AND c)))) FROM palette;",
+    "start": 7,
+    "end": 58,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 11,
+        "true": 0,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": [
+          null,
+          true,
+          true
+        ]
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-balanced-1-all",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (((a AND (b AND c))));",
+    "start": 32,
+    "end": 53,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 7,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-balanced-1-all-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (((a AND (b AND c))));",
+    "start": 32,
+    "end": 53,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 10,
+        "true": 1,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true
+        ],
+        "null": [
+          null,
+          true,
+          true
+        ]
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-balanced-1-true",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (((a AND (b AND c)))) OR NOT (((a AND (b AND c))));",
+    "start": 32,
+    "end": 82,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 8,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-balanced-1-true-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (((a AND (b AND c)))) OR NOT (((a AND (b AND c))));",
+    "start": 32,
+    "end": 82,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 0,
+        "true": 11,
+        "null": 1
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false
+        ],
+        "null": [
+          null,
+          true,
+          true
+        ]
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-balanced-1-false",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (((a AND (b AND c)))) AND NOT (((a AND (b AND c))));",
+    "start": 32,
+    "end": 83,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 8,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-3-balanced-1-false-nullable",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (((a AND (b AND c)))) AND NOT (((a AND (b AND c))));",
+    "start": 32,
+    "end": 83,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": true
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 11,
+        "true": 0,
+        "null": 1
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": [
+          null,
+          true,
+          true
+        ]
+      },
+      "essential": [
+        0,
+        1,
+        2
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-8-flat-0-all",
+    "file": "canvas.sql",
+    "src": "SELECT (a AND b AND c AND d AND e AND f AND g AND h) FROM palette;",
+    "start": 7,
+    "end": 52,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 255,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-8-flat-0-true",
+    "file": "canvas.sql",
+    "src": "SELECT (a AND b AND c AND d AND e AND f AND g AND h) OR NOT (a AND b AND c AND d AND e AND f AND g AND h) FROM palette;",
+    "start": 7,
+    "end": 105,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 256,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-8-flat-0-false",
+    "file": "canvas.sql",
+    "src": "SELECT (a AND b AND c AND d AND e AND f AND g AND h) AND NOT (a AND b AND c AND d AND e AND f AND g AND h) FROM palette;",
+    "start": 7,
+    "end": 106,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 256,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-8-flat-1-all",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a AND b AND c AND d AND e AND f AND g AND h);",
+    "start": 32,
+    "end": 77,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 255,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-8-flat-1-true",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a AND b AND c AND d AND e AND f AND g AND h) OR NOT (a AND b AND c AND d AND e AND f AND g AND h);",
+    "start": 32,
+    "end": 130,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 256,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-8-flat-1-false",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a AND b AND c AND d AND e AND f AND g AND h) AND NOT (a AND b AND c AND d AND e AND f AND g AND h);",
+    "start": 32,
+    "end": 131,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 256,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-8-balanced-0-all",
+    "file": "canvas.sql",
+    "src": "SELECT (((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))))) FROM palette;",
+    "start": 7,
+    "end": 68,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 255,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-8-balanced-0-true",
+    "file": "canvas.sql",
+    "src": "SELECT (((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))))) OR NOT (((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))))) FROM palette;",
+    "start": 7,
+    "end": 137,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 256,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-8-balanced-0-false",
+    "file": "canvas.sql",
+    "src": "SELECT (((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))))) AND NOT (((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))))) FROM palette;",
+    "start": 7,
+    "end": 138,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 256,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-8-balanced-1-all",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h)))));",
+    "start": 32,
+    "end": 93,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 255,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-8-balanced-1-true",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))))) OR NOT (((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h)))));",
+    "start": 32,
+    "end": 162,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 256,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-8-balanced-1-false",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))))) AND NOT (((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h)))));",
+    "start": 32,
+    "end": 163,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 256,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-16-flat-0-all",
+    "file": "canvas.sql",
+    "src": "SELECT (a AND b AND c AND d AND e AND f AND g AND h AND i AND j AND k AND l AND m AND n AND o AND p) FROM palette;",
+    "start": 7,
+    "end": 100,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 65535,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-16-flat-0-true",
+    "file": "canvas.sql",
+    "src": "SELECT (a AND b AND c AND d AND e AND f AND g AND h AND i AND j AND k AND l AND m AND n AND o AND p) OR NOT (a AND b AND c AND d AND e AND f AND g AND h AND i AND j AND k AND l AND m AND n AND o AND p) FROM palette;",
+    "start": 7,
+    "end": 201,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 65536,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-16-flat-0-false",
+    "file": "canvas.sql",
+    "src": "SELECT (a AND b AND c AND d AND e AND f AND g AND h AND i AND j AND k AND l AND m AND n AND o AND p) AND NOT (a AND b AND c AND d AND e AND f AND g AND h AND i AND j AND k AND l AND m AND n AND o AND p) FROM palette;",
+    "start": 7,
+    "end": 202,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 65536,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-16-flat-1-all",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a AND b AND c AND d AND e AND f AND g AND h AND i AND j AND k AND l AND m AND n AND o AND p);",
+    "start": 32,
+    "end": 125,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 65535,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-16-flat-1-true",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a AND b AND c AND d AND e AND f AND g AND h AND i AND j AND k AND l AND m AND n AND o AND p) OR NOT (a AND b AND c AND d AND e AND f AND g AND h AND i AND j AND k AND l AND m AND n AND o AND p);",
+    "start": 32,
+    "end": 226,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 65536,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-16-flat-1-false",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE (a AND b AND c AND d AND e AND f AND g AND h AND i AND j AND k AND l AND m AND n AND o AND p) AND NOT (a AND b AND c AND d AND e AND f AND g AND h AND i AND j AND k AND l AND m AND n AND o AND p);",
+    "start": 32,
+    "end": 227,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 65536,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-16-balanced-0-all",
+    "file": "canvas.sql",
+    "src": "SELECT ((((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))) AND (((i AND j) AND (k AND l)) AND ((m AND n) AND (o AND p)))))) FROM palette;",
+    "start": 7,
+    "end": 132,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 65535,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-16-balanced-0-true",
+    "file": "canvas.sql",
+    "src": "SELECT ((((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))) AND (((i AND j) AND (k AND l)) AND ((m AND n) AND (o AND p)))))) OR NOT ((((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))) AND (((i AND j) AND (k AND l)) AND ((m AND n) AND (o AND p)))))) FROM palette;",
+    "start": 7,
+    "end": 265,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 65536,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-16-balanced-0-false",
+    "file": "canvas.sql",
+    "src": "SELECT ((((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))) AND (((i AND j) AND (k AND l)) AND ((m AND n) AND (o AND p)))))) AND NOT ((((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))) AND (((i AND j) AND (k AND l)) AND ((m AND n) AND (o AND p)))))) FROM palette;",
+    "start": 7,
+    "end": 266,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 65536,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-16-balanced-1-all",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE ((((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))) AND (((i AND j) AND (k AND l)) AND ((m AND n) AND (o AND p))))));",
+    "start": 32,
+    "end": 157,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "mixed",
+      "counts": {
+        "false": 65535,
+        "true": 1,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "null": null
+      },
+      "essential": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-16-balanced-1-true",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE ((((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))) AND (((i AND j) AND (k AND l)) AND ((m AND n) AND (o AND p)))))) OR NOT ((((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))) AND (((i AND j) AND (k AND l)) AND ((m AND n) AND (o AND p))))));",
+    "start": 32,
+    "end": 290,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-true",
+      "counts": {
+        "false": 0,
+        "true": 65536,
+        "null": 0
+      },
+      "witnesses": {
+        "false": null,
+        "true": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-16-balanced-1-false",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE ((((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))) AND (((i AND j) AND (k AND l)) AND ((m AND n) AND (o AND p)))))) AND NOT ((((((a AND b) AND (c AND d)) AND ((e AND f) AND (g AND h))) AND (((i AND j) AND (k AND l)) AND ((m AND n) AND (o AND p))))));",
+    "start": 32,
+    "end": 291,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "b",
+        "nullable": false
+      },
+      {
+        "name": "c",
+        "nullable": false
+      },
+      {
+        "name": "d",
+        "nullable": false
+      },
+      {
+        "name": "e",
+        "nullable": false
+      },
+      {
+        "name": "f",
+        "nullable": false
+      },
+      {
+        "name": "g",
+        "nullable": false
+      },
+      {
+        "name": "h",
+        "nullable": false
+      },
+      {
+        "name": "i",
+        "nullable": false
+      },
+      {
+        "name": "j",
+        "nullable": false
+      },
+      {
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "name": "l",
+        "nullable": false
+      },
+      {
+        "name": "m",
+        "nullable": false
+      },
+      {
+        "name": "n",
+        "nullable": false
+      },
+      {
+        "name": "o",
+        "nullable": false
+      },
+      {
+        "name": "p",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-false",
+      "counts": {
+        "false": 65536,
+        "true": 0,
+        "null": 0
+      },
+      "witnesses": {
+        "false": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "true": null,
+        "null": null
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-null-0",
+    "file": "canvas.sql",
+    "src": "SELECT NULL AND (a OR NOT a) FROM palette;",
+    "start": 7,
+    "end": 28,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-null",
+      "counts": {
+        "false": 0,
+        "true": 0,
+        "null": 2
+      },
+      "witnesses": {
+        "false": null,
+        "true": null,
+        "null": [
+          false
+        ]
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-null-1",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE NULL AND (a OR NOT a);",
+    "start": 32,
+    "end": 53,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": {
+      "verdict": "always-null",
+      "counts": {
+        "false": 0,
+        "true": 0,
+        "null": 2
+      },
+      "witnesses": {
+        "false": null,
+        "true": null,
+        "null": [
+          false
+        ]
+      },
+      "essential": []
+    },
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-undeclared",
+    "file": "canvas.sql",
+    "src": "SELECT a AND b FROM palette;",
+    "start": 7,
+    "end": 14,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": null,
+    "broken": false,
+    "syntax_ok": true
+  },
+  {
+    "id": "sql-dangling",
+    "file": "canvas.sql",
+    "src": "SELECT color FROM palette WHERE a OR ;",
+    "start": 32,
+    "end": 37,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": null,
+    "broken": true,
+    "syntax_ok": false
+  },
+  {
+    "id": "sql-unclosed",
+    "file": "canvas.sql",
+    "src": "SELECT (a FROM palette;",
+    "start": 7,
+    "end": 9,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": null,
+    "broken": true,
+    "syntax_ok": false
+  },
+  {
+    "id": "sql-duplicate",
+    "file": "canvas.sql",
+    "src": "SELECT a FROM palette;",
+    "start": 7,
+    "end": 8,
+    "inputs": [
+      {
+        "name": "a",
+        "nullable": false
+      },
+      {
+        "name": "a",
+        "nullable": false
+      }
+    ],
+    "expected": null,
+    "broken": false,
+    "syntax_ok": true
+  }
+]

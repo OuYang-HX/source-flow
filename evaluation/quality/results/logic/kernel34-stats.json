@@ -1,0 +1,134 @@
+{
+  "scope": "parsed tuple kernel only",
+  "baseline": "naive scalar Python reference",
+  "pairs": 8,
+  "p95": "nearest rank across batches",
+  "cases": {
+    "tiny": {
+      "rows": 2,
+      "batch": 512,
+      "ns_per_call": {
+        "scalar": {
+          "median": 2277.7646484375,
+          "p95": 6561.9765625
+        },
+        "bitset": {
+          "median": 5308.09765625,
+          "p95": 5385.876953125
+        }
+      },
+      "paired_scalar_over_bitset": {
+        "median": 0.433087082877182,
+        "p95": 1.2348088025368524
+      }
+    },
+    "cancel": {
+      "rows": 4,
+      "batch": 256,
+      "ns_per_call": {
+        "scalar": {
+          "median": 5645.1015625,
+          "p95": 6158.50390625
+        },
+        "bitset": {
+          "median": 8744.8984375,
+          "p95": 8992.48046875
+        }
+      },
+      "paired_scalar_over_bitset": {
+        "median": 0.6482208810866438,
+        "p95": 0.6848504066983048
+      }
+    },
+    "constant": {
+      "rows": 18,
+      "batch": 128,
+      "ns_per_call": {
+        "scalar": {
+          "median": 17343.203125,
+          "p95": 17705.9375
+        },
+        "bitset": {
+          "median": 10729.453125,
+          "p95": 10962.9609375
+        }
+      },
+      "paired_scalar_over_bitset": {
+        "median": 1.6167264291252257,
+        "p95": 1.7813839096986628
+      }
+    },
+    "binary8": {
+      "rows": 256,
+      "batch": 8,
+      "ns_per_call": {
+        "scalar": {
+          "median": 534797.9375,
+          "p95": 544926.5
+        },
+        "bitset": {
+          "median": 24763.5,
+          "p95": 26582.5
+        }
+      },
+      "paired_scalar_over_bitset": {
+        "median": 21.79447010343054,
+        "p95": 23.417885156741097
+      }
+    },
+    "mixed10": {
+      "rows": 7776,
+      "batch": 2,
+      "ns_per_call": {
+        "scalar": {
+          "median": 20142829.5,
+          "p95": 21077589.0
+        },
+        "bitset": {
+          "median": 63436.25,
+          "p95": 203778.0
+        }
+      },
+      "paired_scalar_over_bitset": {
+        "median": 315.0693363033603,
+        "p95": 415.7521006232107
+      }
+    },
+    "nullable10": {
+      "rows": 59049,
+      "batch": 1,
+      "ns_per_call": {
+        "scalar": {
+          "median": 155505234.5,
+          "p95": 158166678.0
+        },
+        "bitset": {
+          "median": 149814.0,
+          "p95": 166375.0
+        }
+      },
+      "paired_scalar_over_bitset": {
+        "median": 1045.5996079188344,
+        "p95": 1251.2128991161717
+      }
+    },
+    "binary16": {
+      "rows": 65536,
+      "batch": 1,
+      "ns_per_call": {
+        "scalar": {
+          "median": 290542421.0,
+          "p95": 296204830.0
+        },
+        "bitset": {
+          "median": 233783.0,
+          "p95": 251511.0
+        }
+      },
+      "paired_scalar_over_bitset": {
+        "median": 1244.2787328470154,
+        "p95": 1358.9308859581972
+      }
+    }
+  }
+}
