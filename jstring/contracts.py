@@ -236,6 +236,12 @@ def _bind(ev, file, node, fact, obj):
     if fact == "path_counts":
         from .path_counts import PathContract, describe
         return describe, PathContract(file, node, _maximum(obj))
+    if fact == "identities":
+        from .return_identities import describe
+        _shape(obj, "returns")
+        _require(type(obj["returns"]) is str and obj["returns"] == "parameters",
+                 "expected parameter return semantics")
+        return describe, "parameters"
     if fact == "finite_assertions":
         from .finite_assertions import describe
         if "integers" in obj:
