@@ -1,4 +1,4 @@
-# source-flow 0.61.0
+# source-flow 0.62.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -11,6 +11,8 @@
 **连续检视多个 PR 时**，可以在同一个 Python 进程里为每个版本新建 `Inspector`，用 [`annotate` 接收 ast-grep 记录](evaluation/quality/batches.md)。100 个 Java 小文件合计约 51 KiB，200 个查询，从扫描到输出的中位耗时在两台 Linux 机器上为 140 和 266 毫秒，在 Windows 上为 274 毫秒。每批另起 Python 进程时分别为 278、486、811 毫秒。数据来自受控的双文件示例，未包含 Git 或模型耗时。
 
 **文件多或命中密集时**，用 [`--java-index declarations` 和 `--window 256`](evaluation/quality/scaling.md) 按需扩展直接调用查询，逐行消费 NDJSON。窗口会重新分配局部分析预算。源码和语法树仍保存在内存中，能答出更多问题也会增加总耗时。
+
+**每个位置要查的问题不同时**，可用 [`source-flow decide FILE...`](evaluation/quality/wire.md) 接收 NDJSON。每行指定文件、字节范围、事实和可选契约，逐行返回答案和处理状态。若匹配时的源码片段已过期，可通过 `text` 显式校验。
 
 ## 程序分析能力
 
@@ -551,6 +553,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.60 Java 当前接收者方法](evaluation/quality/pigment.md)在声明可确定且只有一条纯返回语句时展开实例方法。96 道专项题均解出，16 道保护题均拒答。公开教学组仍有 62 个未决位置，未新增排除。
 
 [0.61 JavaScript 位表达式](evaluation/quality/number.md)增加独立表达式选项。Test262 七个目录的 7,003 个已知整数位置中，61 个正确，6,942 个未决。其中 6,175 个受整文件预算限制。
+
+[0.62 混合查询与类型比较](evaluation/quality/wire.md)支持逐行选择事实、锚点和契约。超长请求或文本不匹配只影响当行。PR 检视在比较列表和对象时也会区分嵌套的布尔值与整数。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

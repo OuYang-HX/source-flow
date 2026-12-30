@@ -1,0 +1,215 @@
+{
+  "linux-a": {
+    "controls": [
+      {
+        "answers": "e9563a717a2767bdf7285366f6966b6fb8091219bfbcec15315a09ffc0ae9d48",
+        "inputBytes": 3108,
+        "outputBytes": 12971,
+        "rows": 38,
+        "source": "ab197b3d3ecbd9790a082ade8c46e51a578a8b67c9fc4ed03330f3090198c071"
+      },
+      {
+        "answers": "d18468f98cf6a16a418232559a2a3d652b0a5800b7c9e4c29b8d390e1f75c176",
+        "inputBytes": 99456,
+        "outputBytes": 416685,
+        "rows": 1216,
+        "source": "e81b97939a1fb82f351f1e3cca05ea65c5ea405103938d4df92bc6dac7e7e745"
+      }
+    ],
+    "reasons": {
+      "invalid_input": 3,
+      "solved": 34,
+      "unsupported": 1
+    },
+    "results": [
+      {
+        "medianNs": 4220457.5,
+        "p95Ns": 5218645,
+        "peakBytes": 151138.5,
+        "rows": 38,
+        "window": 1
+      },
+      {
+        "medianNs": 3483478.0,
+        "p95Ns": 5210940,
+        "peakBytes": 180482.5,
+        "rows": 38,
+        "window": 32
+      },
+      {
+        "medianNs": 3635292.5,
+        "p95Ns": 4029920,
+        "peakBytes": 175245.5,
+        "rows": 38,
+        "window": 256
+      },
+      {
+        "medianNs": 79104679.5,
+        "p95Ns": 101224727,
+        "peakBytes": 350114.5,
+        "rows": 1216,
+        "window": 1
+      },
+      {
+        "medianNs": 51694721.0,
+        "p95Ns": 61587944,
+        "peakBytes": 539897.0,
+        "rows": 1216,
+        "window": 32
+      },
+      {
+        "medianNs": 46790586.0,
+        "p95Ns": 56531568,
+        "peakBytes": 530176.5,
+        "rows": 1216,
+        "window": 256
+      }
+    ],
+    "samples": {
+      "ns": 12,
+      "peakBytes": 4
+    }
+  },
+  "linux-b": {
+    "controls": [
+      {
+        "answers": "e9563a717a2767bdf7285366f6966b6fb8091219bfbcec15315a09ffc0ae9d48",
+        "inputBytes": 3108,
+        "outputBytes": 12971,
+        "rows": 38,
+        "source": "ab197b3d3ecbd9790a082ade8c46e51a578a8b67c9fc4ed03330f3090198c071"
+      },
+      {
+        "answers": "d18468f98cf6a16a418232559a2a3d652b0a5800b7c9e4c29b8d390e1f75c176",
+        "inputBytes": 99456,
+        "outputBytes": 416685,
+        "rows": 1216,
+        "source": "e81b97939a1fb82f351f1e3cca05ea65c5ea405103938d4df92bc6dac7e7e745"
+      }
+    ],
+    "reasons": {
+      "invalid_input": 3,
+      "solved": 34,
+      "unsupported": 1
+    },
+    "results": [
+      {
+        "medianNs": 7616012.5,
+        "p95Ns": 8034800,
+        "peakBytes": 151327.5,
+        "rows": 38,
+        "window": 1
+      },
+      {
+        "medianNs": 6209781.5,
+        "p95Ns": 6876462,
+        "peakBytes": 180458.0,
+        "rows": 38,
+        "window": 32
+      },
+      {
+        "medianNs": 6307437.0,
+        "p95Ns": 6783731,
+        "peakBytes": 176092.5,
+        "rows": 38,
+        "window": 256
+      },
+      {
+        "medianNs": 153945829.5,
+        "p95Ns": 170464994,
+        "peakBytes": 350440.5,
+        "rows": 1216,
+        "window": 1
+      },
+      {
+        "medianNs": 96440761.5,
+        "p95Ns": 106671773,
+        "peakBytes": 541219.5,
+        "rows": 1216,
+        "window": 32
+      },
+      {
+        "medianNs": 89427638.0,
+        "p95Ns": 92112753,
+        "peakBytes": 530984.0,
+        "rows": 1216,
+        "window": 256
+      }
+    ],
+    "samples": {
+      "ns": 12,
+      "peakBytes": 4
+    }
+  },
+  "windows": {
+    "controls": [
+      {
+        "answers": "e9563a717a2767bdf7285366f6966b6fb8091219bfbcec15315a09ffc0ae9d48",
+        "inputBytes": 3108,
+        "outputBytes": 12971,
+        "rows": 38,
+        "source": "ab197b3d3ecbd9790a082ade8c46e51a578a8b67c9fc4ed03330f3090198c071"
+      },
+      {
+        "answers": "d18468f98cf6a16a418232559a2a3d652b0a5800b7c9e4c29b8d390e1f75c176",
+        "inputBytes": 99456,
+        "outputBytes": 416685,
+        "rows": 1216,
+        "source": "e81b97939a1fb82f351f1e3cca05ea65c5ea405103938d4df92bc6dac7e7e745"
+      }
+    ],
+    "reasons": {
+      "invalid_input": 3,
+      "solved": 34,
+      "unsupported": 1
+    },
+    "results": [
+      {
+        "medianNs": 7218300.0,
+        "p95Ns": 9539900,
+        "peakBytes": 151700.0,
+        "rows": 38,
+        "window": 1
+      },
+      {
+        "medianNs": 6512700.0,
+        "p95Ns": 10529700,
+        "peakBytes": 181728.0,
+        "rows": 38,
+        "window": 32
+      },
+      {
+        "medianNs": 6100300.0,
+        "p95Ns": 7683300,
+        "peakBytes": 176064.0,
+        "rows": 38,
+        "window": 256
+      },
+      {
+        "medianNs": 113210700.0,
+        "p95Ns": 134609800,
+        "peakBytes": 352443.0,
+        "rows": 1216,
+        "window": 1
+      },
+      {
+        "medianNs": 75335750.0,
+        "p95Ns": 76202600,
+        "peakBytes": 543933.0,
+        "rows": 1216,
+        "window": 32
+      },
+      {
+        "medianNs": 69342600.0,
+        "p95Ns": 76377100,
+        "peakBytes": 533553.5,
+        "rows": 1216,
+        "window": 256
+      }
+    ],
+    "samples": {
+      "ns": 12,
+      "peakBytes": 4
+    }
+  }
+}

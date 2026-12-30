@@ -1,0 +1,245 @@
+{
+  "engineTree": "65e0b947918d6c80011ff01fa956b04b89a77072",
+  "experiments": {
+    "evaluation/quality/decide_examples.py": "bef4860baf3cfef90880668aea71e1bfd9389eeeec3f562544fe27fc702fbd8a",
+    "evaluation/quality/pending_study.py": "b043a3593ee89e95ae5f250305de09ae7bb11665eeb6a14ce95789452d6753f0",
+    "evaluation/quality/results/wire/checks.json": "fa2f9d8112eaf9c5a9ffa7488758cbdacf31f6898d1ee00994527cfdfc3ef7d7",
+    "evaluation/quality/results/wire/incremental.json": "7571a9c6a9ff4d35987bab9f88898114adf447549c3f444b64b9390c0962203b",
+    "evaluation/quality/results/wire/linux-a.json.gz": "e6565ce621ebc7934191e7fb934da05da91ff7e0350f4d1275ba74d9e72e3c9f",
+    "evaluation/quality/results/wire/linux-b.json.gz": "d3a7bdff7b2bb54806a3a2b186d0d31d6ba3c0259a05a0b561ff905552358e92",
+    "evaluation/quality/results/wire/pr63-a.json": "73719c70fe8c788cdd732123e85a697e550314bf6712a4da1abef7c439b98dee",
+    "evaluation/quality/results/wire/pr63-b.json": "0d98e9d364c3e0fad56e29ca7baafb041eba77d4918b7d10ed26790b61660598",
+    "evaluation/quality/results/wire/pr63-c.json": "8ec00fb4cee0bada9894009360f3212cc029ec7f1921fcd102a210c75e3603b4",
+    "evaluation/quality/results/wire/pr63-d.json": "281e6a2ef8eefc0c65d2b8541177f6d99d3bb74cdd16d5eeff87a71aa72fa7ee",
+    "evaluation/quality/results/wire/pr63-e.json": "e2a29caff87d45c06aab4e8f97d1cd2435fd886a20d2c138a17137a4143b434e",
+    "evaluation/quality/results/wire/pr63-f.json": "0265e39a0c6b1ba38e03bff578ef3efddf7eb478f03b4a2b0bc16923dac547f9",
+    "evaluation/quality/results/wire/pr63-g.json": "753b68ac0192ace49120c92dc5e6cf97085ad6562f92efb8d392c61d6d2d5cd6",
+    "evaluation/quality/results/wire/pr63-h.json": "f008c105b8c997c291d68b88782c104365dc330b0c6a65a0d4ac98f81552ed28",
+    "evaluation/quality/results/wire/prior63.json": "7387f2b2ecb77db05b7f66c3ecc923261552c80ff0bdb6927e1983528b6beb69",
+    "evaluation/quality/results/wire/timings.json": "a14babf3c26c082fcc46c62a797b6c7847afc91734a838918081377c5fd835ce",
+    "evaluation/quality/results/wire/windows.json.gz": "00b1d4dacebf6cb8ab471b08d2d9b1ec8ac28990399d2a7fe2da0ff4a4287d98",
+    "evaluation/quality/wire_cost.py": "bcb8ef02567b71d6e6e78bee5376e47c339b4a88d435b0009620077deac04b9c",
+    "evaluation/quality/wire_plan.md": "ad2f0dfd1f8ee3db2a9e847cc31745fc2518fb4ecb8e98cd988e9d665915d6ef",
+    "evaluation/quality/wire_study.py": "0656e388dd4306f19b3db2c4b601cda2b762ac0a86b313d66e70b2ad28a13bd1",
+    "tests/test_decide_cli.py": "8319dadeb6cb95c131748ee6f9fe522d2e9a29def02ed9965efb6c622c949329",
+    "tests/test_decide_examples.py": "1501a9ed090cb0d295c3005a83a31d8ebe858b605f39ebd5b47969359fdb2072",
+    "tests/test_review_literals.py": "7f13777412cef2db41f8b9e6f83368e30c44827ca7275f8869ec2d43eebf5005",
+    "tests/test_wire_cost.py": "5af69a8bda671ce7fec136aa2cf1d1a683bb0affeb44d18ef6e72dcb19854746"
+  },
+  "matchingHashes": {
+    "hash-visits": "3fb6f93afdfb5b2edc6258ee661b99d44e7581e0dbd1f5537cabb56a67cdaf84",
+    "hash33": "fcf9b29b3c482f29b8b1b232f7cb072993e63800897ce55aee270ca273519a3e",
+    "hash37": "ef9bceedd8a4d1b4bf85a66aba3a11193b43e59f6932d2468466a54f61ea74f4",
+    "hash39": "431e9fd573fd55ada2b3852b0d1e9dd6762334ca6073b491a4811a7d935f02e5",
+    "hash40": "15109ab3e38ab309cd53aa928bd5f527663f2ed9866d0d515c7f42eefa1284b7",
+    "hash41": "2cbb6fdd6ea3857745f743319a617b98ad918163774631912b9937a3eb3fd89d",
+    "hash42": "4a60375e701c067816081c9287de8d335d03c51dd74ab46218b1872d106763aa",
+    "hash43": "243539b095de08f03a56b523de2779aa61d6f6f35247d81caa5a84d44613aa4e",
+    "hash44": "fe41fc01b6c6454b5d108b64fef5032115b7c93db37b649333a05f46ac3a6480",
+    "hash47": "d5369a488aec574710f39d957d062b7ef495ef9dfc88f9a52830efccbd5b64d1",
+    "hash48": "37dae107f1ca6e5161899a6fb8247bc0dd69dbbd7579bdc76a9239aba25c4f28",
+    "hash49": "bd39bf36db56feddbddfc7b31277b6b6263fb09650efda5afc62a9915de6b049",
+    "hash50": "576a14bb12d2e3f8c260ba2a6bf7167e85e63b20da64650f462907b31d6bda3c",
+    "hash51": "6a1e91610b1ad9dec28afd6c3df1d190213cf4ccdb1589072fb3eec27ac790cb",
+    "hash52": "e7cb3b626d1f9a6c4b3dda97851c45dd63455f55cfa85f90ca76f450fe9a2421",
+    "hash53": "c86dd2dd76c07b73a32183ab0c7051232327115684b29120103fd280287f3e32",
+    "hash54": "9882a59ef0a353259c36ddd3802dca830b717a93f57995d4522a7f44cf078fae",
+    "hash55": "2bf6de6faaedae321b396a2edd83d14770f1a31bfaa1e3a638d694bb21d9b2ef",
+    "hash56": "6a1e91610b1ad9dec28afd6c3df1d190213cf4ccdb1589072fb3eec27ac790cb",
+    "hash57": "6e97e950f263eb75f3f8c6182dae6d167db6931a67b8df7a3cd3e6ed38e979f1",
+    "hash58": "6a1e91610b1ad9dec28afd6c3df1d190213cf4ccdb1589072fb3eec27ac790cb",
+    "hash59": "176d305458dcf091582a99f6251c7f4dc943887aebcd545406b668280b399082",
+    "hash60": "8487875e789269a3f87f566f338f03320de10cc047b6ee8eb6db5b5dbed665a9",
+    "hash61": "59e965997a996e412d7a9a9895599f7586d233b81014a2f9c27019dfea509297",
+    "hash62": "310b1abf9ff8e31c55f5b878834752ebfa01b97ba439529811893e053ed25bd8",
+    "hash63": "fa2f9d8112eaf9c5a9ffa7488758cbdacf31f6898d1ee00994527cfdfc3ef7d7",
+    "prior63": "7387f2b2ecb77db05b7f66c3ecc923261552c80ff0bdb6927e1983528b6beb69",
+    "sql-transfer": "818622cb08ee6b3d926d74212ef56a0d2ab27d42ab12246ffeb7874362297446",
+    "updates": "cb05636238c1d8e68839a03ed607dd18d9d9596c8c815091f722714717fb016b"
+  },
+  "pilot": "24c3ae39fa29f7d445d46f73ff8f8072bdda03a8",
+  "pr": {
+    "pr": {
+      "first": {
+        "base": {
+          "medianMs": 19.178,
+          "p95Ms": 24.721,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 19.174,
+          "p95Ms": 25.463,
+          "samples": 192
+        }
+      }
+    },
+    "reachability": {
+      "first": {
+        "base": {
+          "medianMs": 120.098,
+          "p95Ms": 141.65,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 120.471,
+          "p95Ms": 139.615,
+          "samples": 192
+        }
+      },
+      "repeat": {
+        "base": {
+          "medianMs": 2.574,
+          "p95Ms": 3.686,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 2.55,
+          "p95Ms": 3.829,
+          "samples": 192
+        }
+      }
+    },
+    "state,constraints": {
+      "first": {
+        "base": {
+          "medianMs": 133.55,
+          "p95Ms": 154.818,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 133.17,
+          "p95Ms": 150.368,
+          "samples": 192
+        }
+      },
+      "repeat": {
+        "base": {
+          "medianMs": 6.44,
+          "p95Ms": 8.966,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 6.532,
+          "p95Ms": 9.571,
+          "samples": 192
+        }
+      }
+    }
+  },
+  "previousTree": "81d014092fef36977a908deb74f929c4cc8abba0",
+  "protected": {
+    "39": {
+      "census.json": "ff0be4b908ab083ea54a5700e59af27db917219f50ed73009481b4b2b2e04b1a",
+      "coverage.json": "3b4969164baacf9d8c20b9af5309ec1d835293e9500ee614cb85fdf93a4f3154",
+      "facts.csv": "445d88aecf836dea1665e8a8e1c4b605e82dd519aea4257429275497c9a18efe",
+      "observations.json": "f67d6c06d21339d5eed7d715ba00c083f4f9d72d82f5d7028dc015c3373513c6",
+      "overview.csv": "c4a4cfc8de890fd32776c9ee5800410b795c8ca1249c5d1f87c79f94004a94b6",
+      "summary.json": "69124dd19a8ddd7bd04d28afe426dbd6dfdc5359fd3518e0df0485ad744dae2b"
+    },
+    "40": {
+      "observations.json": "57cde4d3ce7c0a7c32a69547ae455d84fca869d834d5b36202fd00c00fb59e23",
+      "summary.json": "ea6f2126afec9ab5f3dcab004c2383914fb2b2fa3059d65848e58345e604235c"
+    },
+    "41": {
+      "census.json": "cffd7a059c56b24b4079d594156ca40ca996f28ad797f22b99012e12d44a809f",
+      "coverage.json": "b47e1e96d66944ae45c36ebaed7a00e7fbbe92ff8d557d20d273c9b76a43f20f",
+      "facts.csv": "5db0de91addaac5a6cb3289d11fd96797b03dfc5872f9c799efec6895783f528",
+      "observations.json": "b6faaeeedbe1064fb31429a11d6dcc6dd8f062b2a90581274d9da5cfa41ec41a",
+      "overview.csv": "930b25b270b3101e495b5bf2900313a351f27c50e3998af2c3dcd74dc67281d1",
+      "summary.json": "c608794fcd842f9a41250dbc53353cc680e41917196d9e74a9c01011ca1eed28"
+    },
+    "42": {
+      "observations.json": "a249d397c92957420564ce35bcabb0ced7f4d1fba0ba37c13b80cbe0c0094acb",
+      "summary.json": "63354e35b9036eb76c3b8df1f491907ce2c40ba5efed794933117be33ba259c4"
+    },
+    "43": {
+      "observations.json": "c602ad7c73dc86a671bd387fd2070ccc8916f7fe49c1a2c91f79e79fe3b8c7a5",
+      "summary.json": "5c7e57f1675743e33ff5a17b281981eb5113e8b8a3a5e8dca0cc4ba84bb259fa"
+    }
+  },
+  "stage": {
+    "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+    "astGrep": "ast-grep 0.51.4",
+    "currentEngineSha256": "c94944a0e8fe5a1fede1bdcf1dfc3049569fae580bae90d3c9038414f2fd23a9",
+    "example": "pass",
+    "julietCCSha256": "ada9d7e1c323d283446df3f55bdee0d00bda1fed786785fe98764d58688f38eb",
+    "manifests": {
+      "evaluation/manifest.json": {
+        "constant": 23,
+        "exact": 37,
+        "exact_rate": 1.0,
+        "finite": 5,
+        "kind_matches": 37,
+        "missing": 0,
+        "total": 37,
+        "unexpected": 0,
+        "unknown": 9,
+        "unknown_rate": 0.24324324324324326,
+        "wrong_constant": 0
+      },
+      "evaluation/paired/manifest.json": {
+        "constant": 0,
+        "exact": 25,
+        "exact_rate": 1.0,
+        "finite": 25,
+        "kind_matches": 25,
+        "missing": 0,
+        "total": 25,
+        "unexpected": 0,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "wrong_constant": 0
+      }
+    },
+    "platforms": [
+      {
+        "arch": "x86_64",
+        "git": "git version 2.54.0",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.18"
+      },
+      {
+        "arch": "x86_64",
+        "git": "git version 2.47.3",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      },
+      {
+        "arch": "AMD64",
+        "git": "git version 2.56.1.windows.2",
+        "os": "Windows",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      }
+    ],
+    "skipped": 0,
+    "sortedSourceSha256": "9b7c8f9176feeb36ab416d17d1224ffe3b645650d2fc68080a9965da4895e769",
+    "success": true,
+    "taxonomySha256": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+    "testsRun": 3560,
+    "trace": {
+      "captures": 590494,
+      "engineSha256": "e7ffb1e1fc939ba5c91661d858df21f3d8acfe4255449dbf439983c558a18756",
+      "files": 46177,
+      "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+      "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21"
+    },
+    "trackedFiles": 3546,
+    "tree": "24c3ae39fa29f7d445d46f73ff8f8072bdda03a8",
+    "verificationTests": [
+      "unittest discover -s tests"
+    ]
+  },
+  "timings": "a14babf3c26c082fcc46c62a797b6c7847afc91734a838918081377c5fd835ce"
+}
