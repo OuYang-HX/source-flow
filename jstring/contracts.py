@@ -399,6 +399,11 @@ def _bind(ev, file, node, fact, obj):
         from .go_updates import GoUpdateContract, describe
         _shape(obj, "inputs")
         return describe, GoUpdateContract(file, node, _input_bounds(ev, file, obj["inputs"]))
+    if fact == "truth":
+        from .java_truth import describe
+        _shape(obj, "model")
+        _require(type(obj["model"]) is str and obj["model"] == "java32", "expected java32 expression model")
+        return describe, None
     if fact == "number_bits":
         from .number_bits import NumberBitsContract, describe
         if "scope" in obj:
@@ -678,6 +683,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement):
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
+        elif fact == "truth":
+            with strict_decisions():
+                answer = describe(ev, file, node, lang)
         elif fact == "argument_sources":
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
@@ -697,7 +705,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement):
             answer = describe(flow, file, node, unit, contract=requirement)
     except (ValueError, RecursionError) as ex:
         transfer = fact in ("input_transfer", "transfer_graph")
-        strict_issue = transfer or fact in ("argument_sources", "sql_logic", "stable_constraints") or compare_condition
+        strict_issue = transfer or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth") or compare_condition
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
         reason = legacy_failure(ex)

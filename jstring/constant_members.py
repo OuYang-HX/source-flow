@@ -101,15 +101,7 @@ class MemberScalars(_Scalars):
         self.instance_method = declared_members and "static" not in modifiers
         if declared_members:
             expect(len(_ACCESS.intersection(modifiers)) <= 1, _SHAPE)
-        self.members = {}
-        self.reads = {}
-        self.calls = {}
-        self.binary = {}
-        self.branches = {}
-        self.concatenations = {}
-        self.constants = {}
-        self._dependencies = {}
-        self._fold_reads = None
+        self._value_tables()
         self.names = {self.owner, _name(fn.child_by_field_name("name"))}
         self.declarations = {}
         for item in children(fn.parent):
@@ -129,6 +121,17 @@ class MemberScalars(_Scalars):
             expect(_name(slot) not in self.names, "local shadows Java member")
         for param in children(fn.child_by_field_name("parameters")):
             expect(_name(param.child_by_field_name("name")) not in self.names, "parameter shadows Java member")
+
+    def _value_tables(self):
+        self.members = {}
+        self.reads = {}
+        self.calls = {}
+        self.binary = {}
+        self.branches = {}
+        self.concatenations = {}
+        self.constants = {}
+        self._dependencies = {}
+        self._fold_reads = None
 
     def _resolve(self, name):
         expect(name in self.declarations, "unknown Java member")
