@@ -47,13 +47,16 @@ class PRGuide(TestCase):
         first = json.loads(run(*cli, "decide", "draw.py", "--ast-grep", "argument_sources",
                               "--capture", "X", *opt, data=(work / "after.ndjson").read_bytes()))
         self.assertEqual(first["decision"]["reason"], "solved")
-        self.assertEqual(first["decision"]["answer"]["facts"]["argument_sources"]["comparison"], "mixed")
+        graph = first["decision"]["answer"]["facts"]["argument_sources"]
+        self.assertEqual(graph["comparison"], "parameter-component")
+        self.assertEqual({n["kind"] for n in graph["nodes"] if "edges" not in n},
+                         {"literal", "parameter"})
         page = json.loads(run(*cli, "review", "--base", "HEAD~1", "--head", "HEAD",
                             "--before", "before.ndjson", "--after", "after.ndjson",
                             "--capture", "X", "--facts", "argument_sources", *opt,
                             "--format", "context-pages", "--", "draw.py"))
         item, = page["items"]
-        for side, value in (("before", "literal-only"), ("after", "mixed")):
+        for side, value in (("before", "literal-only"), ("after", "parameter-component")):
             fact = item[side]["facts"]["argument_sources"]
             self.assertEqual(fact["comparison"], value)
             self.assertTrue(fact["conditional"])

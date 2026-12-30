@@ -26,7 +26,7 @@ source-flow decide draw.py --ast-grep argument_sources --capture X \
   --contract '{"boundary":"function"}' < after.ndjson
 ```
 
-`decide` 读取磁盘文件，确保它与扫描版本一致。`--ast-grep` 选一项事实，`--capture X` 只查读取位置，省略时查整条匹配。这里显式限定在函数内，沿赋值查看常量 `8` 和形参 `x` 的参与情况。按输出的 `line` 对回输入，先看 `decision.reason`，再核对 `decision.answer.facts.argument_sources` 的证据。这个例子的 `comparison` 应为 `mixed`，代表既有字面量又有形参。
+`decide` 读取磁盘文件，确保它与扫描版本一致。`--ast-grep` 选一项事实，`--capture X` 只查读取位置，省略时查整条匹配。这里显式限定在函数内，沿赋值查看常量 `8` 和形参 `x` 的参与情况。按输出的 `line` 对回输入，先看 `decision.reason`，再核对 `decision.answer.facts.argument_sources` 的证据。这个例子的 `comparison` 应为 `parameter-component`，因为 `8+x` 的每种展开都带有形参。`nodes` 中同时含有字面量和形参。只有某个分支可仅由字面量组成、另一分支出现形参时才会是 `mixed`，例如 `8 if day else x`。
 
 ## 2. 用两份扫描结果比较提交
 
@@ -39,7 +39,7 @@ source-flow review --base HEAD~1 --head HEAD \
   --format context-pages -- draw.py > pending.ndjson
 ```
 
-`review` 从 Git 读取两版源码。按两边记录涉及的路径补全 `--` 后的文件列表。同一契约分别作用于两版，仅对本次查询生效。这个例子应该看到 `before` 一侧为 `literal-only`，`after` 一侧为 `mixed`。两者都是有条件的判断。只由字面量组成的值也可能受分支选择影响。要核对全部配对和 `needsReview`，去掉 `--format context-pages` 并将输出另存为完整 JSON 报告。
+`review` 从 Git 读取两版源码。按两边记录涉及的路径补全 `--` 后的文件列表。同一契约分别作用于两版，仅对本次查询生效。这个例子应该看到 `before` 一侧为 `literal-only`，`after` 一侧为 `parameter-component`。两者都是有条件的判断。只由字面量组成的值也可能受分支选择影响。要核对全部配对和 `needsReview`，去掉 `--format context-pages` 并将输出另存为完整 JSON 报告。
 
 ## 3. 交给人工或大模型复核
 
