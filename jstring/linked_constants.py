@@ -25,12 +25,16 @@ class _Scope:
 
 
 class LinkedScalars(IntScalars):
-    def __init__(self, file, unit, flow, *, providers, **options):
+    def __init__(self, file, unit, flow, *, providers, parents=None, **options):
         super().__init__(file, unit, flow, **options)
         method = unit.node
-        _ordinary(method.parent.parent, ["identifier", "class_body"], {"final", "public"})
         ev = flow.ev
         local = ev.root_of(file)
+        if parents is None:
+            _ordinary(method.parent.parent, ["identifier", "class_body"], {"final", "public"})
+        else:
+            from .java_projected_constants import projected, verify
+            verify(ev, local, providers, parents, self.spend)
         shadow = set(self.names)
         shadow.update(_name(slot) for slot, *_ in unit.bindings.locals_in_order())
         shadow.update(_name(param.child_by_field_name("name"))
@@ -38,9 +42,12 @@ class LinkedScalars(IntScalars):
         self._links = {}
         self._lexical = {}
         for source, name in providers:
-            # The consumer header is checked once for each supplied class.
-            self.spend(local.descendant_count)
-            link = build(local, ev.root_of(source), name, self.spend)
+            if parents is None:
+                # The consumer header is checked once for each supplied class.
+                self.spend(local.descendant_count)
+                link = build(local, ev.root_of(source), name, self.spend)
+            else:
+                link = projected(name)
             owner = link.owner
             expect(PurePosixPath(source.replace("\\", "/")).name == owner.decode() + ".java",
                    "ambiguous Java provider filename")

@@ -221,10 +221,12 @@ def describe(flow, file, node, unit, *, contract=None):
         scope = SimpleNamespace(node=unit.node, lang=unit.lang, bindings=bindings,
                                 ir=SimpleNamespace(bindings=bindings))
         declared_members, extended = (False, False) if contract is None else contract[:2]
-        providers = contract[3] if contract is not None and len(contract) == 4 else ()
+        providers = contract[3] if contract is not None and len(contract) >= 4 else ()
+        parents = contract[4] if providers and len(contract) == 5 else None
         if providers:
             from .linked_constants import LinkedScalars
-            local = LinkedScalars(file, scope, flow, budget=32768, declared_members=True, providers=providers)
+            local = LinkedScalars(file, scope, flow, budget=32768, declared_members=True,
+                                  providers=providers, parents=parents)
         else:
             scalars = MemberScalars
             if contract is not None and len(contract) == 3 and contract[2]:
@@ -248,6 +250,12 @@ def describe(flow, file, node, unit, *, contract=None):
             assumptions.append("fully initialized receiver and same-class constant declarations")
         if providers:
             assumptions.append("explicit public class bindings in this snapshot, normal class initialization")
+        if parents is not None:
+            assumptions.append("complete type bindings for referenced constants and their parent chain")
+            result["boundClasses"] = [
+                dict(file=source, role=role, **position(name))
+                for role, bound in (("provider", providers), ("parent", parents)) for source, name in bound
+            ]
         if local.java_int:
             assumptions.append("Java int operations with signed 32-bit wraparound")
         result.update(complete=True, status="solved", assumptions=assumptions, inputs=local.worlds,

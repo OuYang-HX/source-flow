@@ -414,6 +414,8 @@ def _detach_visits(report):
     result = point(report)
     result["parameters"] = [point(p) for p in report["parameters"]]
     result["evidence"] = [point(p) for p in report["evidence"]]
+    if "boundClasses" in report:
+        result["boundClasses"] = [point(p) for p in report["boundClasses"]]
     result["assumptions"] = report["assumptions"].copy()
     result["reasons"] = report["reasons"].copy()
     result["enabled"] = mode(report["enabled"])

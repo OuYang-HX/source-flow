@@ -41,7 +41,7 @@ def parse(text: str) -> dict:
     except (json.JSONDecodeError, RecursionError):
         raise ValueError("invalid contract JSON") from None
     _require(type(data) is dict, "expected a JSON contract object")
-    for name in ("blocked", "rows", "calls", "providers"):
+    for name in ("blocked", "rows", "calls", "providers", "parents"):
         if type(data.get(name)) is list:
             for entry in data[name]:
                 if type(entry) is dict and type(entry.get("file")) is str:
@@ -105,6 +105,26 @@ def _span(ev, file, row):
     start = _int(row["start"])
     end = _int(row["end"], low=start + 1)
     return ev.exact_node(file, start, end)
+
+
+def _class_bindings(ev, value, files):
+    links = []
+    for anchor in _array(value, 4):
+        _shape(anchor, "file", "start", "end")
+        source = _file(anchor["file"])
+        _require(source not in files, "expected distinct external Java source files")
+        files.add(source)
+        name = _span(ev, source, anchor)
+        if is_strict() and source in ev._errors and source not in ev._roots:
+            issue = InvalidSource if source in ev._invalid_sources else Unsupported
+            raise issue(ev.source_error(source))
+        _require(ev.language_of(source) == "java" and name is not None and
+                 name.type == "identifier" and name.parent is not None and
+                 name.parent.type == "class_declaration" and
+                 name.parent.child_by_field_name("name") == name,
+                 "expected a supplied Java class name")
+        links.append((source, name))
+    return tuple(links)
 
 
 def _anchor(ev, file, row):
@@ -245,7 +265,9 @@ def _bind(ev, file, node, fact, obj):
     if fact == "finite_assertions":
         from .finite_assertions import describe
         if "integers" in obj:
-            if "providers" in obj:
+            if "projection" in obj or "parents" in obj:
+                _shape(obj, "members", "loops", "integers", "providers", "projection", "parents")
+            elif "providers" in obj:
                 _shape(obj, "members", "loops", "integers", "providers")
             else:
                 _shape(obj, "members", "loops", "integers")
@@ -260,24 +282,15 @@ def _bind(ev, file, node, fact, obj):
                  "expected basic or structured loops")
         if "providers" in obj:
             _require(members == "declared", "providers require declared member semantics")
-            links, files = [], {file}
-            for anchor in _array(obj["providers"], 4):
-                _shape(anchor, "file", "start", "end")
-                source = _file(anchor["file"])
-                _require(source not in files, "expected distinct external Java source files")
-                files.add(source)
-                name = _span(ev, source, anchor)
-                if is_strict() and source in ev._errors and source not in ev._roots:
-                    issue = InvalidSource if source in ev._invalid_sources else Unsupported
-                    raise issue(ev.source_error(source))
-                _require(ev.language_of(source) == "java" and name is not None and
-                         name.type == "identifier" and name.parent is not None and
-                         name.parent.type == "class_declaration" and
-                         name.parent.child_by_field_name("name") == name,
-                         "expected a supplied Java class name")
-                links.append((source, name))
+            files = {file}
+            links = _class_bindings(ev, obj["providers"], files)
             _require(links, "expected one to four explicit Java providers")
-            return describe, (True, loops == "structured", True, tuple(links))
+            switches = True, loops == "structured", True, links
+            if "parents" in obj:
+                _require(type(obj["projection"]) is str and obj["projection"] == "constants",
+                         "expected constants projection")
+                return describe, (*switches, _class_bindings(ev, obj["parents"], files))
+            return describe, switches
         if "integers" in obj:
             return describe, (members == "declared", loops == "structured", True)
         if members == "private" and loops == "basic":
