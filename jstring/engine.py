@@ -16,7 +16,7 @@ from .model import Value, unknown
 from .proof import Evidence, collecting
 
 _UNICODE_ESCAPE = re.compile(rb"\\u+[0-9a-fA-F]{4}")
-_JAVA_CR = re.compile(rb"\r(?!\n)")
+_LONE_CR = re.compile(rb"\r(?!\n)")
 _UNRESOLVED = unknown("unresolved expression")
 JAVA_INDEXES = ("syntax", "declarations")
 _STRINGS = {
@@ -33,10 +33,10 @@ _EXPRESSION_TYPES = _STRINGS | {
 
 
 def _line_data(data: bytes, lang: str) -> bytes:
-    # JLS 3.4 counts a lone CR as a line terminator. The parser otherwise
-    # absorbs following declarations into a // comment. Keep offsets identical
-    # and leave the original bytes available for exact capture comparisons.
-    return _JAVA_CR.sub(b"\n", data) if lang == "java" and b"\r" in data else data
+    # JLS 3.4 and Python lexical analysis 2.1.2 both count a lone CR as
+    # a physical line ending. Otherwise a comment may hide the next write.
+    # Preserve the length, original CRLF pairs and original capture bytes.
+    return _LONE_CR.sub(b"\n", data) if lang in {"java", "python"} and b"\r" in data else data
 
 
 class Evaluator:

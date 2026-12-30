@@ -85,6 +85,8 @@ def _scope(ev, file, node, unit):
                and fn.parent.type == "class_body" and fn.parent.parent.type == "class_declaration"
                and children(fn.parent) == [fn] and children(root) == [fn.parent.parent], _SHAPE)
     else:
+        from .units_of_text import _header
+        expect(_header(root), "unsupported Python source encoding")
         hint = fn.child_by_field_name("return_type")
         expect(fn.type == "function_definition" and children(root) == [fn]
                and (hint is None or hint.text == b"None"), _SHAPE)
@@ -228,7 +230,7 @@ def _witness(file, outcome, count, first, trail):
                 path=steps[::-1])
 
 
-def _mode(paths, owners, target, permitted, initial, *, enabled):
+def _mode(paths, owners, target, permitted, initial, *, enabled, scalar_writes=False):
     ir = paths.ir
     outcomes = dict.fromkeys(_OUTCOMES, 0)
     examples = {}
@@ -297,7 +299,12 @@ def _mode(paths, owners, target, permitted, initial, *, enabled):
             code = ir.code[i]
             expect(len(code) == 1 and code[0].action.kind == "bind", _SHAPE)
             paths.store(code[0], env, active)
-            yes, _ = _split(paths, env[code[0].slot], active)
+            values = env.get(code[0].slot)
+            if scalar_writes and (not values or any(k is not bool for k, _ in values)):
+                # Do not serialize scalar contents or coerce them to Boolean.
+                yes = None
+            else:
+                yes, _ = _split(paths, values, active)
             trail = ("write", owner, yes, trail)
         if active:
             work.append((ir.succ[i][0][0], active, env, trail))

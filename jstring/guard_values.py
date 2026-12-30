@@ -27,9 +27,13 @@ class Collection(Enum):
     NONEMPTY = 1
 
 
+class UnmodeledCondition(ValueError):
+    """Expected rejection by the finite scalar language."""
+
+
 def expect(ok, message):
     if not ok:
-        raise ValueError(message)
+        raise UnmodeledCondition(message)
 
 
 def bounded(x, lang):
@@ -119,4 +123,4 @@ def operation(op, left, right, lang):
         if (left < 0) != (right < 0):
             q = -q
         return bounded(left - q * right if op == "%" else q, lang)
-    raise ValueError("unsupported condition operator")
+    raise UnmodeledCondition("unsupported condition operator")

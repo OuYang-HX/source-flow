@@ -293,7 +293,7 @@ def _fact_summary(side: dict) -> dict:
                 info["currentStatus"] = fact["currentStatus"]
             else:
                 info.update(inputCount=fact["inputCount"], reachedInputs=fact["reachedInputs"])
-        if name == "assertion_paths" and "domain" in fact:
+        if name in {"assertion_paths", "local_assertions"} and "domain" in fact:
             info.update(domain=fact["domain"], inputs=fact["inputs"], universe=fact["universe"],
                         assumptions=fact["assumptions"])
             for mode in ("enabled", "disabled"):

@@ -7,7 +7,7 @@ from tree_sitter import Node
 
 from . import loops
 from .decision_errors import Exhausted, Unsupported, is_strict
-from .invocations import _MAX_COUNT, _Plan, _Summary, _budget, _require
+from .invocations import _MAX_COUNT, _Plan, _Summary, _budget, _original_lines, _require
 from .structure import enclosing, position
 
 
@@ -102,6 +102,8 @@ def describe(flow, file: str, node: Node, unit, *, contract=None) -> dict:
                      and flow.ev.exact_node(file, *s.byte_range) == s for s in sites),
                  "expected calls in the selected snapshot and function")
         if unit.lang in {"python", "java"}:
+            if unit.lang == "python":
+                _original_lines(flow.ev, file)
             result = _analyze(root, unit, sites)
         else:
             from .portable_totals import Unsupported as Outside, analyze

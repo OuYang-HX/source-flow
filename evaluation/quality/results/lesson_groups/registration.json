@@ -1,0 +1,1646 @@
+{
+  "archive_sha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+  "cases": [
+    {
+      "family": "false",
+      "flaw_line": 26,
+      "methods": [
+        {
+          "end_byte": 895,
+          "end_line": 28,
+          "label": true,
+          "name": "bad",
+          "start_byte": 577,
+          "start_line": 22
+        },
+        {
+          "end_byte": 970,
+          "end_line": 33,
+          "label": null,
+          "name": "good",
+          "start_byte": 903,
+          "start_line": 30
+        },
+        {
+          "end_byte": 1293,
+          "end_line": 42,
+          "label": false,
+          "name": "good1",
+          "start_byte": 978,
+          "start_line": 35
+        },
+        {
+          "end_byte": 1789,
+          "end_line": 53,
+          "label": null,
+          "name": "main",
+          "start_byte": 1616,
+          "start_line": 49
+        }
+      ],
+      "number": 21970,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_01.java",
+      "variant": "01"
+    },
+    {
+      "family": "false",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 968,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 605,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1553,
+          "end_line": 47,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1017,
+          "start_line": 32
+        },
+        {
+          "end_byte": 1984,
+          "end_line": 58,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1620,
+          "start_line": 50
+        },
+        {
+          "end_byte": 2077,
+          "end_line": 64,
+          "label": null,
+          "name": "good",
+          "start_byte": 1992,
+          "start_line": 60
+        },
+        {
+          "end_byte": 2573,
+          "end_line": 75,
+          "label": null,
+          "name": "main",
+          "start_byte": 2400,
+          "start_line": 71
+        }
+      ],
+      "number": 21971,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_02.java",
+      "variant": "02"
+    },
+    {
+      "family": "false",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 969,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 604,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1554,
+          "end_line": 47,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1017,
+          "start_line": 32
+        },
+        {
+          "end_byte": 1987,
+          "end_line": 58,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1621,
+          "start_line": 50
+        },
+        {
+          "end_byte": 2080,
+          "end_line": 64,
+          "label": null,
+          "name": "good",
+          "start_byte": 1995,
+          "start_line": 60
+        },
+        {
+          "end_byte": 2576,
+          "end_line": 75,
+          "label": null,
+          "name": "main",
+          "start_byte": 2403,
+          "start_line": 71
+        }
+      ],
+      "number": 21972,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_03.java",
+      "variant": "03"
+    },
+    {
+      "family": "false",
+      "flaw_line": 34,
+      "methods": [
+        {
+          "end_byte": 1352,
+          "end_line": 36,
+          "label": true,
+          "name": "bad",
+          "start_byte": 968,
+          "start_line": 29
+        },
+        {
+          "end_byte": 2000,
+          "end_line": 54,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1443,
+          "start_line": 39
+        },
+        {
+          "end_byte": 2452,
+          "end_line": 65,
+          "label": false,
+          "name": "good2",
+          "start_byte": 2067,
+          "start_line": 57
+        },
+        {
+          "end_byte": 2545,
+          "end_line": 71,
+          "label": null,
+          "name": "good",
+          "start_byte": 2460,
+          "start_line": 67
+        },
+        {
+          "end_byte": 3041,
+          "end_line": 82,
+          "label": null,
+          "name": "main",
+          "start_byte": 2868,
+          "start_line": 78
+        }
+      ],
+      "number": 21973,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_04.java",
+      "variant": "04"
+    },
+    {
+      "family": "false",
+      "flaw_line": 34,
+      "methods": [
+        {
+          "end_byte": 1302,
+          "end_line": 36,
+          "label": true,
+          "name": "bad",
+          "start_byte": 932,
+          "start_line": 29
+        },
+        {
+          "end_byte": 1908,
+          "end_line": 54,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1365,
+          "start_line": 39
+        },
+        {
+          "end_byte": 2346,
+          "end_line": 65,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1975,
+          "start_line": 57
+        },
+        {
+          "end_byte": 2439,
+          "end_line": 71,
+          "label": null,
+          "name": "good",
+          "start_byte": 2354,
+          "start_line": 67
+        },
+        {
+          "end_byte": 2935,
+          "end_line": 82,
+          "label": null,
+          "name": "main",
+          "start_byte": 2762,
+          "start_line": 78
+        }
+      ],
+      "number": 21974,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_05.java",
+      "variant": "05"
+    },
+    {
+      "family": "false",
+      "flaw_line": 33,
+      "methods": [
+        {
+          "end_byte": 1273,
+          "end_line": 35,
+          "label": true,
+          "name": "bad",
+          "start_byte": 884,
+          "start_line": 28
+        },
+        {
+          "end_byte": 1930,
+          "end_line": 53,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1369,
+          "start_line": 38
+        },
+        {
+          "end_byte": 2387,
+          "end_line": 64,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1997,
+          "start_line": 56
+        },
+        {
+          "end_byte": 2480,
+          "end_line": 70,
+          "label": null,
+          "name": "good",
+          "start_byte": 2395,
+          "start_line": 66
+        },
+        {
+          "end_byte": 2976,
+          "end_line": 81,
+          "label": null,
+          "name": "main",
+          "start_byte": 2803,
+          "start_line": 77
+        }
+      ],
+      "number": 21975,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_06.java",
+      "variant": "06"
+    },
+    {
+      "family": "false",
+      "flaw_line": 33,
+      "methods": [
+        {
+          "end_byte": 1246,
+          "end_line": 35,
+          "label": true,
+          "name": "bad",
+          "start_byte": 871,
+          "start_line": 28
+        },
+        {
+          "end_byte": 1861,
+          "end_line": 53,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1314,
+          "start_line": 38
+        },
+        {
+          "end_byte": 2304,
+          "end_line": 64,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1928,
+          "start_line": 56
+        },
+        {
+          "end_byte": 2397,
+          "end_line": 70,
+          "label": null,
+          "name": "good",
+          "start_byte": 2312,
+          "start_line": 66
+        },
+        {
+          "end_byte": 2893,
+          "end_line": 81,
+          "label": null,
+          "name": "main",
+          "start_byte": 2720,
+          "start_line": 77
+        }
+      ],
+      "number": 21976,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_07.java",
+      "variant": "07"
+    },
+    {
+      "family": "false",
+      "flaw_line": 41,
+      "methods": [
+        {
+          "end_byte": 896,
+          "end_line": 29,
+          "label": null,
+          "name": "privateReturnsTrue",
+          "start_byte": 824,
+          "start_line": 26
+        },
+        {
+          "end_byte": 978,
+          "end_line": 34,
+          "label": null,
+          "name": "privateReturnsFalse",
+          "start_byte": 904,
+          "start_line": 31
+        },
+        {
+          "end_byte": 1365,
+          "end_line": 43,
+          "label": true,
+          "name": "bad",
+          "start_byte": 986,
+          "start_line": 36
+        },
+        {
+          "end_byte": 1998,
+          "end_line": 61,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1446,
+          "start_line": 46
+        },
+        {
+          "end_byte": 2445,
+          "end_line": 72,
+          "label": false,
+          "name": "good2",
+          "start_byte": 2065,
+          "start_line": 64
+        },
+        {
+          "end_byte": 2538,
+          "end_line": 78,
+          "label": null,
+          "name": "good",
+          "start_byte": 2453,
+          "start_line": 74
+        },
+        {
+          "end_byte": 3034,
+          "end_line": 89,
+          "label": null,
+          "name": "main",
+          "start_byte": 2861,
+          "start_line": 85
+        }
+      ],
+      "number": 21977,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_08.java",
+      "variant": "08"
+    },
+    {
+      "family": "false",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 1016,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 637,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1649,
+          "end_line": 47,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1097,
+          "start_line": 32
+        },
+        {
+          "end_byte": 2096,
+          "end_line": 58,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1716,
+          "start_line": 50
+        },
+        {
+          "end_byte": 2189,
+          "end_line": 64,
+          "label": null,
+          "name": "good",
+          "start_byte": 2104,
+          "start_line": 60
+        },
+        {
+          "end_byte": 2685,
+          "end_line": 75,
+          "label": null,
+          "name": "main",
+          "start_byte": 2512,
+          "start_line": 71
+        }
+      ],
+      "number": 21978,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_09.java",
+      "variant": "09"
+    },
+    {
+      "family": "false",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 995,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 623,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1607,
+          "end_line": 47,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1062,
+          "start_line": 32
+        },
+        {
+          "end_byte": 2047,
+          "end_line": 58,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1674,
+          "start_line": 50
+        },
+        {
+          "end_byte": 2140,
+          "end_line": 64,
+          "label": null,
+          "name": "good",
+          "start_byte": 2055,
+          "start_line": 60
+        },
+        {
+          "end_byte": 2636,
+          "end_line": 75,
+          "label": null,
+          "name": "main",
+          "start_byte": 2463,
+          "start_line": 71
+        }
+      ],
+      "number": 21979,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_10.java",
+      "variant": "10"
+    },
+    {
+      "family": "false",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 1022,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 641,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1661,
+          "end_line": 47,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1107,
+          "start_line": 32
+        },
+        {
+          "end_byte": 2110,
+          "end_line": 58,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1728,
+          "start_line": 50
+        },
+        {
+          "end_byte": 2203,
+          "end_line": 64,
+          "label": null,
+          "name": "good",
+          "start_byte": 2118,
+          "start_line": 60
+        },
+        {
+          "end_byte": 2699,
+          "end_line": 75,
+          "label": null,
+          "name": "main",
+          "start_byte": 2526,
+          "start_line": 71
+        }
+      ],
+      "number": 21980,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_11.java",
+      "variant": "11"
+    },
+    {
+      "family": "false",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 1316,
+          "end_line": 37,
+          "label": true,
+          "name": "bad",
+          "start_byte": 616,
+          "start_line": 22
+        },
+        {
+          "end_byte": 2100,
+          "end_line": 56,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1399,
+          "start_line": 40
+        },
+        {
+          "end_byte": 2175,
+          "end_line": 61,
+          "label": null,
+          "name": "good",
+          "start_byte": 2108,
+          "start_line": 58
+        },
+        {
+          "end_byte": 2671,
+          "end_line": 72,
+          "label": null,
+          "name": "main",
+          "start_byte": 2498,
+          "start_line": 68
+        }
+      ],
+      "number": 21981,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_12.java",
+      "variant": "12"
+    },
+    {
+      "family": "false",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 1026,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 642,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1668,
+          "end_line": 47,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1112,
+          "start_line": 32
+        },
+        {
+          "end_byte": 2120,
+          "end_line": 58,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1735,
+          "start_line": 50
+        },
+        {
+          "end_byte": 2213,
+          "end_line": 64,
+          "label": null,
+          "name": "good",
+          "start_byte": 2128,
+          "start_line": 60
+        },
+        {
+          "end_byte": 2709,
+          "end_line": 75,
+          "label": null,
+          "name": "main",
+          "start_byte": 2536,
+          "start_line": 71
+        }
+      ],
+      "number": 21982,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_13.java",
+      "variant": "13"
+    },
+    {
+      "family": "false",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 1005,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 628,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1626,
+          "end_line": 47,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1077,
+          "start_line": 32
+        },
+        {
+          "end_byte": 2071,
+          "end_line": 58,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1693,
+          "start_line": 50
+        },
+        {
+          "end_byte": 2164,
+          "end_line": 64,
+          "label": null,
+          "name": "good",
+          "start_byte": 2079,
+          "start_line": 60
+        },
+        {
+          "end_byte": 2660,
+          "end_line": 75,
+          "label": null,
+          "name": "main",
+          "start_byte": 2487,
+          "start_line": 71
+        }
+      ],
+      "number": 21983,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_14.java",
+      "variant": "14"
+    },
+    {
+      "family": "false",
+      "flaw_line": 28,
+      "methods": [
+        {
+          "end_byte": 1162,
+          "end_line": 35,
+          "label": true,
+          "name": "bad",
+          "start_byte": 592,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1791,
+          "end_line": 52,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1220,
+          "start_line": 38
+        },
+        {
+          "end_byte": 2424,
+          "end_line": 69,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1853,
+          "start_line": 55
+        },
+        {
+          "end_byte": 2517,
+          "end_line": 75,
+          "label": null,
+          "name": "good",
+          "start_byte": 2432,
+          "start_line": 71
+        },
+        {
+          "end_byte": 3013,
+          "end_line": 86,
+          "label": null,
+          "name": "main",
+          "start_byte": 2840,
+          "start_line": 82
+        }
+      ],
+      "number": 21984,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_15.java",
+      "variant": "15"
+    },
+    {
+      "family": "false",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 979,
+          "end_line": 30,
+          "label": true,
+          "name": "bad",
+          "start_byte": 594,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1438,
+          "end_line": 42,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1052,
+          "start_line": 33
+        },
+        {
+          "end_byte": 1513,
+          "end_line": 47,
+          "label": null,
+          "name": "good",
+          "start_byte": 1446,
+          "start_line": 44
+        },
+        {
+          "end_byte": 2009,
+          "end_line": 58,
+          "label": null,
+          "name": "main",
+          "start_byte": 1836,
+          "start_line": 54
+        }
+      ],
+      "number": 21985,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_16.java",
+      "variant": "16"
+    },
+    {
+      "family": "false",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 972,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 592,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1422,
+          "end_line": 40,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1041,
+          "start_line": 32
+        },
+        {
+          "end_byte": 1497,
+          "end_line": 45,
+          "label": null,
+          "name": "good",
+          "start_byte": 1430,
+          "start_line": 42
+        },
+        {
+          "end_byte": 1993,
+          "end_line": 56,
+          "label": null,
+          "name": "main",
+          "start_byte": 1820,
+          "start_line": 52
+        }
+      ],
+      "number": 21986,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__false_17.java",
+      "variant": "17"
+    },
+    {
+      "family": "length",
+      "flaw_line": 26,
+      "methods": [
+        {
+          "end_byte": 705,
+          "end_line": 28,
+          "label": true,
+          "name": "bad",
+          "start_byte": 580,
+          "start_line": 22
+        },
+        {
+          "end_byte": 780,
+          "end_line": 33,
+          "label": null,
+          "name": "good",
+          "start_byte": 713,
+          "start_line": 30
+        },
+        {
+          "end_byte": 920,
+          "end_line": 41,
+          "label": false,
+          "name": "good1",
+          "start_byte": 788,
+          "start_line": 35
+        },
+        {
+          "end_byte": 1416,
+          "end_line": 52,
+          "label": null,
+          "name": "main",
+          "start_byte": 1243,
+          "start_line": 48
+        }
+      ],
+      "number": 21987,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_01.java",
+      "variant": "01"
+    },
+    {
+      "family": "length",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 778,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 608,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1176,
+          "end_line": 46,
+          "label": false,
+          "name": "good1",
+          "start_byte": 827,
+          "start_line": 32
+        },
+        {
+          "end_byte": 1420,
+          "end_line": 56,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1243,
+          "start_line": 49
+        },
+        {
+          "end_byte": 1513,
+          "end_line": 62,
+          "label": null,
+          "name": "good",
+          "start_byte": 1428,
+          "start_line": 58
+        },
+        {
+          "end_byte": 2009,
+          "end_line": 73,
+          "label": null,
+          "name": "main",
+          "start_byte": 1836,
+          "start_line": 69
+        }
+      ],
+      "number": 21988,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_02.java",
+      "variant": "02"
+    },
+    {
+      "family": "length",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 779,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 607,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1177,
+          "end_line": 46,
+          "label": false,
+          "name": "good1",
+          "start_byte": 827,
+          "start_line": 32
+        },
+        {
+          "end_byte": 1423,
+          "end_line": 56,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1244,
+          "start_line": 49
+        },
+        {
+          "end_byte": 1516,
+          "end_line": 62,
+          "label": null,
+          "name": "good",
+          "start_byte": 1431,
+          "start_line": 58
+        },
+        {
+          "end_byte": 2012,
+          "end_line": 73,
+          "label": null,
+          "name": "main",
+          "start_byte": 1839,
+          "start_line": 69
+        }
+      ],
+      "number": 21989,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_03.java",
+      "variant": "03"
+    },
+    {
+      "family": "length",
+      "flaw_line": 34,
+      "methods": [
+        {
+          "end_byte": 1162,
+          "end_line": 36,
+          "label": true,
+          "name": "bad",
+          "start_byte": 971,
+          "start_line": 29
+        },
+        {
+          "end_byte": 1623,
+          "end_line": 53,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1253,
+          "start_line": 39
+        },
+        {
+          "end_byte": 1888,
+          "end_line": 63,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1690,
+          "start_line": 56
+        },
+        {
+          "end_byte": 1981,
+          "end_line": 69,
+          "label": null,
+          "name": "good",
+          "start_byte": 1896,
+          "start_line": 65
+        },
+        {
+          "end_byte": 2477,
+          "end_line": 80,
+          "label": null,
+          "name": "main",
+          "start_byte": 2304,
+          "start_line": 76
+        }
+      ],
+      "number": 21990,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_04.java",
+      "variant": "04"
+    },
+    {
+      "family": "length",
+      "flaw_line": 34,
+      "methods": [
+        {
+          "end_byte": 1112,
+          "end_line": 36,
+          "label": true,
+          "name": "bad",
+          "start_byte": 935,
+          "start_line": 29
+        },
+        {
+          "end_byte": 1531,
+          "end_line": 53,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1175,
+          "start_line": 39
+        },
+        {
+          "end_byte": 1782,
+          "end_line": 63,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1598,
+          "start_line": 56
+        },
+        {
+          "end_byte": 1875,
+          "end_line": 69,
+          "label": null,
+          "name": "good",
+          "start_byte": 1790,
+          "start_line": 65
+        },
+        {
+          "end_byte": 2371,
+          "end_line": 80,
+          "label": null,
+          "name": "main",
+          "start_byte": 2198,
+          "start_line": 76
+        }
+      ],
+      "number": 21991,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_05.java",
+      "variant": "05"
+    },
+    {
+      "family": "length",
+      "flaw_line": 33,
+      "methods": [
+        {
+          "end_byte": 1083,
+          "end_line": 35,
+          "label": true,
+          "name": "bad",
+          "start_byte": 887,
+          "start_line": 28
+        },
+        {
+          "end_byte": 1553,
+          "end_line": 52,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1179,
+          "start_line": 38
+        },
+        {
+          "end_byte": 1823,
+          "end_line": 62,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1620,
+          "start_line": 55
+        },
+        {
+          "end_byte": 1916,
+          "end_line": 68,
+          "label": null,
+          "name": "good",
+          "start_byte": 1831,
+          "start_line": 64
+        },
+        {
+          "end_byte": 2412,
+          "end_line": 79,
+          "label": null,
+          "name": "main",
+          "start_byte": 2239,
+          "start_line": 75
+        }
+      ],
+      "number": 21992,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_06.java",
+      "variant": "06"
+    },
+    {
+      "family": "length",
+      "flaw_line": 33,
+      "methods": [
+        {
+          "end_byte": 1056,
+          "end_line": 35,
+          "label": true,
+          "name": "bad",
+          "start_byte": 874,
+          "start_line": 28
+        },
+        {
+          "end_byte": 1484,
+          "end_line": 52,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1124,
+          "start_line": 38
+        },
+        {
+          "end_byte": 1740,
+          "end_line": 62,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1551,
+          "start_line": 55
+        },
+        {
+          "end_byte": 1833,
+          "end_line": 68,
+          "label": null,
+          "name": "good",
+          "start_byte": 1748,
+          "start_line": 64
+        },
+        {
+          "end_byte": 2329,
+          "end_line": 79,
+          "label": null,
+          "name": "main",
+          "start_byte": 2156,
+          "start_line": 75
+        }
+      ],
+      "number": 21993,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_07.java",
+      "variant": "07"
+    },
+    {
+      "family": "length",
+      "flaw_line": 41,
+      "methods": [
+        {
+          "end_byte": 899,
+          "end_line": 29,
+          "label": null,
+          "name": "privateReturnsTrue",
+          "start_byte": 827,
+          "start_line": 26
+        },
+        {
+          "end_byte": 981,
+          "end_line": 34,
+          "label": null,
+          "name": "privateReturnsFalse",
+          "start_byte": 907,
+          "start_line": 31
+        },
+        {
+          "end_byte": 1175,
+          "end_line": 43,
+          "label": true,
+          "name": "bad",
+          "start_byte": 989,
+          "start_line": 36
+        },
+        {
+          "end_byte": 1621,
+          "end_line": 60,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1256,
+          "start_line": 46
+        },
+        {
+          "end_byte": 1881,
+          "end_line": 70,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1688,
+          "start_line": 63
+        },
+        {
+          "end_byte": 1974,
+          "end_line": 76,
+          "label": null,
+          "name": "good",
+          "start_byte": 1889,
+          "start_line": 72
+        },
+        {
+          "end_byte": 2470,
+          "end_line": 87,
+          "label": null,
+          "name": "main",
+          "start_byte": 2297,
+          "start_line": 83
+        }
+      ],
+      "number": 21994,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_08.java",
+      "variant": "08"
+    },
+    {
+      "family": "length",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 826,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 640,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1272,
+          "end_line": 46,
+          "label": false,
+          "name": "good1",
+          "start_byte": 907,
+          "start_line": 32
+        },
+        {
+          "end_byte": 1532,
+          "end_line": 56,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1339,
+          "start_line": 49
+        },
+        {
+          "end_byte": 1625,
+          "end_line": 62,
+          "label": null,
+          "name": "good",
+          "start_byte": 1540,
+          "start_line": 58
+        },
+        {
+          "end_byte": 2121,
+          "end_line": 73,
+          "label": null,
+          "name": "main",
+          "start_byte": 1948,
+          "start_line": 69
+        }
+      ],
+      "number": 21995,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_09.java",
+      "variant": "09"
+    },
+    {
+      "family": "length",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 805,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 626,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1230,
+          "end_line": 46,
+          "label": false,
+          "name": "good1",
+          "start_byte": 872,
+          "start_line": 32
+        },
+        {
+          "end_byte": 1483,
+          "end_line": 56,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1297,
+          "start_line": 49
+        },
+        {
+          "end_byte": 1576,
+          "end_line": 62,
+          "label": null,
+          "name": "good",
+          "start_byte": 1491,
+          "start_line": 58
+        },
+        {
+          "end_byte": 2072,
+          "end_line": 73,
+          "label": null,
+          "name": "main",
+          "start_byte": 1899,
+          "start_line": 69
+        }
+      ],
+      "number": 21996,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_10.java",
+      "variant": "10"
+    },
+    {
+      "family": "length",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 832,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 644,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1284,
+          "end_line": 46,
+          "label": false,
+          "name": "good1",
+          "start_byte": 917,
+          "start_line": 32
+        },
+        {
+          "end_byte": 1546,
+          "end_line": 56,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1351,
+          "start_line": 49
+        },
+        {
+          "end_byte": 1639,
+          "end_line": 62,
+          "label": null,
+          "name": "good",
+          "start_byte": 1554,
+          "start_line": 58
+        },
+        {
+          "end_byte": 2135,
+          "end_line": 73,
+          "label": null,
+          "name": "main",
+          "start_byte": 1962,
+          "start_line": 69
+        }
+      ],
+      "number": 21997,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_11.java",
+      "variant": "11"
+    },
+    {
+      "family": "length",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 939,
+          "end_line": 36,
+          "label": true,
+          "name": "bad",
+          "start_byte": 619,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1349,
+          "end_line": 53,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1022,
+          "start_line": 39
+        },
+        {
+          "end_byte": 1424,
+          "end_line": 58,
+          "label": null,
+          "name": "good",
+          "start_byte": 1357,
+          "start_line": 55
+        },
+        {
+          "end_byte": 1920,
+          "end_line": 69,
+          "label": null,
+          "name": "main",
+          "start_byte": 1747,
+          "start_line": 65
+        }
+      ],
+      "number": 21998,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_12.java",
+      "variant": "12"
+    },
+    {
+      "family": "length",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 836,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 645,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1291,
+          "end_line": 46,
+          "label": false,
+          "name": "good1",
+          "start_byte": 922,
+          "start_line": 32
+        },
+        {
+          "end_byte": 1556,
+          "end_line": 56,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1358,
+          "start_line": 49
+        },
+        {
+          "end_byte": 1649,
+          "end_line": 62,
+          "label": null,
+          "name": "good",
+          "start_byte": 1564,
+          "start_line": 58
+        },
+        {
+          "end_byte": 2145,
+          "end_line": 73,
+          "label": null,
+          "name": "main",
+          "start_byte": 1972,
+          "start_line": 69
+        }
+      ],
+      "number": 21999,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_13.java",
+      "variant": "13"
+    },
+    {
+      "family": "length",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 815,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 631,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1249,
+          "end_line": 46,
+          "label": false,
+          "name": "good1",
+          "start_byte": 887,
+          "start_line": 32
+        },
+        {
+          "end_byte": 1507,
+          "end_line": 56,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1316,
+          "start_line": 49
+        },
+        {
+          "end_byte": 1600,
+          "end_line": 62,
+          "label": null,
+          "name": "good",
+          "start_byte": 1515,
+          "start_line": 58
+        },
+        {
+          "end_byte": 2096,
+          "end_line": 73,
+          "label": null,
+          "name": "main",
+          "start_byte": 1923,
+          "start_line": 69
+        }
+      ],
+      "number": 22000,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_14.java",
+      "variant": "14"
+    },
+    {
+      "family": "length",
+      "flaw_line": 28,
+      "methods": [
+        {
+          "end_byte": 972,
+          "end_line": 35,
+          "label": true,
+          "name": "bad",
+          "start_byte": 595,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1414,
+          "end_line": 51,
+          "label": false,
+          "name": "good1",
+          "start_byte": 1030,
+          "start_line": 38
+        },
+        {
+          "end_byte": 1860,
+          "end_line": 67,
+          "label": false,
+          "name": "good2",
+          "start_byte": 1476,
+          "start_line": 54
+        },
+        {
+          "end_byte": 1953,
+          "end_line": 73,
+          "label": null,
+          "name": "good",
+          "start_byte": 1868,
+          "start_line": 69
+        },
+        {
+          "end_byte": 2449,
+          "end_line": 84,
+          "label": null,
+          "name": "main",
+          "start_byte": 2276,
+          "start_line": 80
+        }
+      ],
+      "number": 22001,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_15.java",
+      "variant": "15"
+    },
+    {
+      "family": "length",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 789,
+          "end_line": 30,
+          "label": true,
+          "name": "bad",
+          "start_byte": 597,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1061,
+          "end_line": 41,
+          "label": false,
+          "name": "good1",
+          "start_byte": 862,
+          "start_line": 33
+        },
+        {
+          "end_byte": 1136,
+          "end_line": 46,
+          "label": null,
+          "name": "good",
+          "start_byte": 1069,
+          "start_line": 43
+        },
+        {
+          "end_byte": 1632,
+          "end_line": 57,
+          "label": null,
+          "name": "main",
+          "start_byte": 1459,
+          "start_line": 53
+        }
+      ],
+      "number": 22002,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_16.java",
+      "variant": "16"
+    },
+    {
+      "family": "length",
+      "flaw_line": 27,
+      "methods": [
+        {
+          "end_byte": 782,
+          "end_line": 29,
+          "label": true,
+          "name": "bad",
+          "start_byte": 595,
+          "start_line": 22
+        },
+        {
+          "end_byte": 1045,
+          "end_line": 39,
+          "label": false,
+          "name": "good1",
+          "start_byte": 851,
+          "start_line": 32
+        },
+        {
+          "end_byte": 1120,
+          "end_line": 44,
+          "label": null,
+          "name": "good",
+          "start_byte": 1053,
+          "start_line": 41
+        },
+        {
+          "end_byte": 1616,
+          "end_line": 55,
+          "label": null,
+          "name": "main",
+          "start_byte": 1443,
+          "start_line": 51
+        }
+      ],
+      "number": 22003,
+      "path": "Java/src/testcases/CWE617_Reachable_Assertion/CWE617_Reachable_Assertion__length_17.java",
+      "variant": "17"
+    }
+  ],
+  "counts": {
+    "negative": 60,
+    "positive": 34,
+    "unlabeled": 72
+  },
+  "cwe": 617,
+  "sard": 111
+}

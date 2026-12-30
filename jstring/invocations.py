@@ -138,6 +138,15 @@ class _Repeat:
     body: list
 
 
+def _original_lines(ev, file):
+    # This counting contract only admits LF and CRLF in the original file.
+    # The parser also accepts normalized CR, so its tree cannot attest to this.
+    from .engine import _LONE_CR
+    data = ev._data[file]
+    _require(len(data) <= 65536 and (b"\r" not in data or not _LONE_CR.search(data)),
+             "unsupported Python line ending or encoding")
+
+
 class _Plan:
     """Validate every statement, even beyond a transfer or on an empty path."""
 
@@ -158,11 +167,9 @@ class _Plan:
             _require(root.descendant_count <= 2048 and root.end_byte <= 65536 and children(root) == [fn]
                      and [s.type for s in parts(fn)] == ["def", "identifier", "parameters", ":", "block"],
                      "expected an isolated plain function")
-            # A bare CR can terminate a Python comment before Tree-sitter sees
-            # the next line. An alternate decoder can introduce lines too.
+            # An alternate decoder can introduce lines too.
             from .units_of_text import _header
-            _require(b"\r" not in root.text.replace(b"\r\n", b"") and _header(root),
-                     "unsupported Python line ending or encoding")
+            _require(_header(root), "unsupported Python line ending or encoding")
         for arg in children(fn.child_by_field_name("parameters")):
             if self.python:
                 if arg.type == "identifier":
@@ -428,6 +435,8 @@ def describe(flow, file: str, node: Node, unit) -> dict:
                  "unsupported invocation selection or snapshot")
         _budget(unit.node.descendant_count <= 2048 and unit.node.end_byte - unit.node.start_byte <= 65536,
                  "invocation syntax limit exceeded")
+        if unit.lang == "python":
+            _original_lines(flow.ev, file)
         plan = _Plan(root, unit, node)
         flags = sorted(plan.flags)
         summary = _Summary()

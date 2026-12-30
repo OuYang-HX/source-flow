@@ -72,11 +72,11 @@ def _answer(row, fact):
     part = row["facts"][fact]
     if type(part["complete"]) is not bool:
         raise TypeError("fact must declare completeness")
-    if fact in _TRANSFERS:
+    if fact in _TRANSFERS or (fact == "local_assertions" and "status" in part):
         status = Reason(part["status"])
         if (status not in {Reason.SOLVED, Reason.UNSUPPORTED, Reason.EXHAUSTED}
                 or part["complete"] != (status == Reason.SOLVED)):
-            raise TypeError("inconsistent input transfer")
+            raise TypeError("inconsistent decision status")
         return Decision(status, row, tuple(part["reasons"]))
     if part["complete"]:
         return Decision(Reason.SOLVED, row)

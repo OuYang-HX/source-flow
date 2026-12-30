@@ -94,8 +94,10 @@ class _Site:
                         data[name] = {k: v for k, v in data[name].items()
                                       if k not in {"events", "before", "after", "states", "balances",
                                                    "witnesses", "parameters", "target"}}
-                if "assertion_paths" in data:
-                    fact = data["assertion_paths"] = dict(data["assertion_paths"])
+                for name in ("assertion_paths", "local_assertions"):
+                    if name not in data:
+                        continue
+                    fact = data[name] = dict(data[name])
                     for mode in ("enabled", "disabled"):
                         if mode in fact:
                             fact[mode] = {k: v for k, v in fact[mode].items() if k not in {"rows", "witnesses"}}

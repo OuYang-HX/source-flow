@@ -28,7 +28,7 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "argument_origins", "sql_projection", "comparands", "binding_paths", "event_order",
                "copy_members", "text_comparison", "return_origins", "call_binding", "size_measure",
                "object_paths", "event_protocol", "declaration_binding", "exception_routes",
-               "assertion_paths", "module_bindings", "int_summaries", "completion_order",
+               "assertion_paths", "local_assertions", "module_bindings", "int_summaries", "completion_order",
                "guarded_events", "event_balance", "native_updates", "go_updates",
                "number_bits", "finite_influence", "input_contexts", "argument_slots",
                "class_state", "assignment_pairs", "named_inputs", "local_uses", "switch_routes",
@@ -710,6 +710,8 @@ class Inspector:
             from .exception_routes import describe
         elif key == "assertion_paths":
             from .assertion_paths import describe
+        elif key == "local_assertions":
+            from .local_assertions import describe
         elif key == "arity":
             from .arity import describe
         else:

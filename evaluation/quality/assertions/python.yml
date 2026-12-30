@@ -1,0 +1,13 @@
+id: classroom-python-assertion
+language: python
+severity: info
+message: Record the assertion boundary in the controlled lesson.
+rule:
+  kind: assert_statement
+---
+id: classroom-python-declaration
+language: python
+severity: info
+message: Audit all teaching function boundaries, including those with no assertion.
+rule:
+  kind: function_definition
