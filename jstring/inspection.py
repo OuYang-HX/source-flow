@@ -510,7 +510,7 @@ class Inspector:
         self._contexts = self._allocation_contexts = self._argument_sources = None
         self._special = self._python = self._packed_relations = None
         self._projections = self._integer_flow = self._partition_flow = self._inferred_flow = None
-        self._receiver_flow = self._correlated_flow = self._stable_flow = None
+        self._receiver_flow = self._correlated_flow = self._stable_flow = self._composed_flow = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
         view = Inspector(self.evaluator.updated(sources, languages=languages),

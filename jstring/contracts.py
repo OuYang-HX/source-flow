@@ -171,6 +171,12 @@ def _api(ev, obj):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "stable_constraints":
+        from .stable_constraints import describe_composed
+        _shape(obj, "copies")
+        _require(type(obj["copies"]) is str and obj["copies"] == "composed",
+                 "expected composed copies")
+        return describe_composed, None
     if fact == "sql_logic":
         from .sqlite_scalar import describe
         _shape(obj, "dialect", "builtins")
@@ -654,7 +660,10 @@ def assess_node(view, file, node, fact, obj):
     lang = ev.language_of(file)
     compare_condition = fact == "guarded_events" and "comparison" in obj
     try:
-        if compare_condition:
+        if fact == "stable_constraints":
+            with strict_decisions():
+                answer = describe(view, file, node, view._unit(enclosing(node), lang))
+        elif compare_condition:
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
@@ -677,7 +686,7 @@ def assess_node(view, file, node, fact, obj):
             answer = describe(flow, file, node, unit, contract=requirement)
     except (ValueError, RecursionError) as ex:
         transfer = fact in ("input_transfer", "transfer_graph")
-        strict_issue = transfer or fact in ("argument_sources", "sql_logic") or compare_condition
+        strict_issue = transfer or fact in ("argument_sources", "sql_logic", "stable_constraints") or compare_condition
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
         reason = legacy_failure(ex)

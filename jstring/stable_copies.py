@@ -53,7 +53,14 @@ def _type(flow, slot):
     return _JAVA.get(token) if flow.storage.get(slot) == token else None
 
 
-def stable_copy(flow, node: Node) -> StableCopy | None:
+@dataclass(frozen=True, slots=True)
+class ComposedCopy:
+    """Multiple arithmetic steps have no single delta or wrap width."""
+    root: Node
+    steps: tuple[CopyStep, ...]
+
+
+def stable_copy(flow, node: Node, *, composed=False) -> StableCopy | ComposedCopy | None:
     """Follow at most four copies to an unchanged parameter or literal local."""
     names = flow.ir.bindings
     if names.lang != "java" or names.issues or node.type != "identifier":
@@ -85,7 +92,7 @@ def stable_copy(flow, node: Node) -> StableCopy | None:
         offset = width = 0
         if expr.type == "binary_expression":
             items = parts(expr)
-            if bits or len(items) != 3 or items[1].type not in {"+", "-"}:
+            if (bits and not composed) or len(items) != 3 or items[1].type not in {"+", "-"}:
                 return None
             expr, rhs = _unwrap(items[0]), _unwrap(items[2])
             if items[1].type == "+" and rhs.type == "identifier":
@@ -110,4 +117,6 @@ def stable_copy(flow, node: Node) -> StableCopy | None:
             return None
         steps.append(CopyStep(slot, init, offset, width, target.bits))
         node, slot, target = expr, source, typ
+    if composed and sum(bool(step.bits) for step in steps) > 1:
+        return ComposedCopy(slot, tuple(reversed(steps)))
     return StableCopy(slot, delta, bits, storage_bits, tuple(reversed(steps)))

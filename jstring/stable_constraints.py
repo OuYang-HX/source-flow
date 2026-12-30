@@ -68,3 +68,24 @@ class _StableObserver(_Observer):
 class StableFlow(ReceiverFlow):
     interpreter = _StableObserver
     typed_stops = True
+
+
+class _ComposedObserver(_StableObserver):
+    def __init__(self, flow, block, frame):
+        flow.composed_copies = True
+        super().__init__(flow, block, frame)
+
+
+class _ComposedFlow(StableFlow):
+    interpreter = _ComposedObserver
+
+
+def describe_composed(view, file, node, unit):
+    """Isolate reports, failed analyses and receiver resolution by mode."""
+    if unit.lang != "java":
+        return dict(complete=False, status="unsupported", reasons=["requires Java integral storage"])
+    if view._composed_flow is None:
+        from .receiver_calls import ReceiverCalls
+        resolver = ReceiverCalls(view.evaluator, unit_for=view._unit)
+        view._composed_flow = _ComposedFlow(view.evaluator, resolver, view._unit)
+    return view._composed_flow.describe("inferred", file, node, unit)

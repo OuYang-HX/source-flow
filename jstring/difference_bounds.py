@@ -46,8 +46,8 @@ def _enabled(flow):
 
 def _link(flow, frame, node, links):
     """Keep a separate slot for the stored value, including its current bounds."""
-    from .stable_copies import stable_copy
-    proof = stable_copy(flow, node)
+    from .stable_copies import ComposedCopy, stable_copy
+    proof = stable_copy(flow, node, composed=getattr(flow, "composed_copies", False))
     if proof is None:
         return None
     for slot in (proof.root, *(step.declaration for step in proof.steps)):
@@ -56,7 +56,14 @@ def _link(flow, frame, node, links):
         if (not datum or datum.kind != "integer" or None in (datum.lower, datum.upper)
                 or not typ.lower <= datum.lower <= datum.upper <= typ.upper):
             return None
-    if proof.steps:
+    if isinstance(proof, ComposedCopy):
+        # The source of each operation is the preceding stored value.
+        # Let _models split each wrap and reject the entire oversized product.
+        source = proof.root
+        for step in proof.steps:
+            links.append(((step.declaration, 0, 0), "==", (source, step.delta, step.bits)))
+            source = step.declaration
+    elif proof.steps:
         target = proof.steps[-1].declaration
         links.append(((target, 0, 0), "==", (proof.root, proof.delta, proof.bits)))
     return proof
@@ -88,7 +95,7 @@ def _term(flow, node, frame=None, links=None):
         if links is None:
             return None
         proof = _link(flow, frame, node, links)
-        if proof is None or (bits and proof.bits):
+        if proof is None or (bits and not getattr(flow, "composed_copies", False) and proof.bits):
             return None
     slot = names.declaration(node)
     typ = _JAVA.get(flow.storage.get(slot))
