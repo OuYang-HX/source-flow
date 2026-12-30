@@ -1,0 +1,122 @@
+{
+  "engineSha256": "2d0fd2c077a9a58f482d9f1014778893aa1d6777e1c0bbca3e06d3f3bc66df82",
+  "evidence": {
+    "guard_effects.json": "acf55674749b557f954126500f7a7f47f63fa9a538bd575301067e44fd5ecd24",
+    "object_relations.json": "d1e906e8af59945421305c6124c7d6ecf23219123389c8d975a86d08704e8d47",
+    "outline.json": "a29dcc5d206cc8ca66268a90e226ca6a8c352edcaee96ebc14306208b3f52c26",
+    "receivers.json": "e5c99e5ad474360d6b94af88747e1b2b4c3ef9ef85619fe265e3614b448b226e",
+    "sanity.json": "e298ac7de8bcdb4d8f1aae869af1e793ccda3fe7a91ffbd30ce423731ec49ff7",
+    "shared.json": "88b74ab1f50287ed274a1f0e0e6ede6d233d96b4cf41582d6bea2e1ff7676b61",
+    "status.json": "cc3f3a001e6d3391e0f7f119df7a31016061a1cc779e4c78125d5873f25f7c16",
+    "type_partitions.json": "41b01b5d849ba07ed49c7a3b7216c7fc12f2c06647b131233134a622f2a1a8de",
+    "types.json": "e28e71a5759b7cd398a0f88825bd5bcc6b492b66be962df745a62a62bf962352"
+  },
+  "panels": {
+    "guard_effects": {
+      "different": 1,
+      "same": 65,
+      "typed-only": 6,
+      "typedCorrect": 70,
+      "typedFailed": 2,
+      "unchanged": 72
+    },
+    "object_relations": {
+      "same": 58,
+      "typed-only": 2,
+      "typedCorrect": 60,
+      "unchanged": 60
+    },
+    "outline": {
+      "changedReasons": 9,
+      "exact": 74,
+      "guarded": 30
+    },
+    "receivers": {
+      "binderExpected": 181,
+      "binderLocated": 143,
+      "controls": 39,
+      "exactValue": 143,
+      "expected": 147,
+      "miss": 4,
+      "queries": 186,
+      "receiverExpected": 186,
+      "receiverLocated": 143,
+      "rightCall": 143,
+      "rightReturn": 143,
+      "rightTarget": 143,
+      "strict": 143,
+      "withheld": 39
+    },
+    "sanity": {
+      "call": 36,
+      "exact": 36,
+      "intType": 36,
+      "location": 36,
+      "method-exact": 36,
+      "queries": 113,
+      "receiver": 36,
+      "result-exact": 36,
+      "unresolved": 77,
+      "withRuntimePositions": 36
+    },
+    "shared": {
+      "cells": 30,
+      "grades": {
+        "conditional": 240,
+        "guard-unresolved": 40,
+        "guarded": 120
+      },
+      "transport": {
+        "candidates": 900,
+        "complete": 80,
+        "inputs": 80,
+        "reached": 820,
+        "required": 820,
+        "unlabelled": 80
+      }
+    },
+    "status": {
+      "cells": 30,
+      "grades": {
+        "conditional": 240,
+        "guard-unresolved": 30,
+        "guarded": 90
+      },
+      "transport": {
+        "candidates": 7422,
+        "complete": 300,
+        "inputs": 300,
+        "reached": 5120,
+        "required": 5120,
+        "unlabelled": 2302
+      }
+    },
+    "type_partitions": {
+      "rejected": 3,
+      "same": 175,
+      "typed-only": 5,
+      "typedCorrect": 183,
+      "unchanged": 183
+    },
+    "types": {
+      "cells": 5,
+      "grades": {
+        "abstained": 10,
+        "conditional": 40,
+        "no-policy": 5,
+        "only-missing": 5,
+        "rejected": 10,
+        "two-sided": 5
+      },
+      "transport": {
+        "candidates": 50,
+        "complete": 50,
+        "inputs": 50,
+        "reached": 50,
+        "required": 50,
+        "unlabelled": 0
+      }
+    }
+  },
+  "schema": 1
+}

@@ -1,4 +1,4 @@
-# source-flow 0.29.0
+# source-flow 0.30.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -73,8 +73,12 @@
 | [`predicate_table`、`sql_predicate`](evaluation/quality/finite.md) | 在声明的有限输入域上，哪些组合会被额外接受或错误排除？ | 过程语法中的整数与布尔表达式，另支持 PostgreSQL 子集的三值逻辑 |
 | [`byte_order`](evaluation/quality/byte_order.md) | 拼合出的位来自哪个输入字节？ | 十种过程语法中的受限移位、掩码与按位或，要求明确各字节来源及期望顺序 |
 | [`alias_events`、`interleavings`](evaluation/quality/finite.md) | 换了引用后，操作是否仍落在同一个对象上？两条事件序列有哪些可行交错？ | 使用显式声明的课堂协议，分别追踪身份与调度。模型外的真实同步和资源行为仍需检视 |
+| [`guard_effects`](evaluation/quality/guard_effects.md) | 条件里的短路会跳过哪次写入？ | Java 简单静态方法，少数布尔输入与局部整数。按路径保留求值次序 |
+| [`object_relations`](evaluation/quality/object_relations.md) | 影响对象身份的布尔输入有哪些？ | Java 局部对象的分配和别名，按相关变量分组并保留未决 |
+| [`type_partitions`](evaluation/quality/type_partitions.md) | 哪些原始类型会通过条件？ | Python、JS、TS、TSX、ArkTS，须给出有限类型域。可选传入预期集合 |
+| [`query_outline`](evaluation/quality/query_outline.md) | 最外层查询直接引用哪些关系、连接与子查询？ | SQL 单条 SELECT 的外层结构，嵌套查询只报告位置 |
 | [`scoped_symbols`、`allocation_contexts`](evaluation/quality/numeric.md) | 标识符属于哪次声明？新建的具体对象能否确定调用目标？ | Java 传统 switch、异常参数与普通对象分配，区分完整、部分和未决的调用链 |
-| [`inferred_constraints`、`finite_influence`](evaluation/quality/numeric.md) | 结果比静态类型的范围更小吗？只改变一个形参会改变结果吗？ | Java 整数表达式的额外限制，含[调用适用性和返回位置](evaluation/quality/calls.md)。形参影响需要明确给出有限输入区间 |
+| [`inferred_constraints`、`finite_influence`](evaluation/quality/numeric.md) | 结果比静态类型的范围更小吗？只改变一个形参会改变结果吗？ | Java 整数表达式的额外限制，含[调用适用性和返回位置](evaluation/quality/calls.md)、[接收者与实现定位](evaluation/quality/projections.md)。形参影响需要明确给出有限输入区间 |
 | [`native_updates`、`go_updates`、`number_bits`](evaluation/quality/numeric.md) | 一次赋值或位操作保留了数学整数结果吗？ | C、C++ 的数据模型和输入区间，Go 的计数器更新，JavaScript、TypeScript、TSX 的 Number 位操作 |
 | [`partition_state`、`partition_constraints`](evaluation/quality/partitions.md) | 多次读取同一布尔参数时，哪些整数结果能一起出现？ | Java，最多按四个布尔形参的入口值分组，给出实际组数、预算回退与未解析调用标记 |
 | [`guarded_events`、`event_balance`](evaluation/quality/partitions.md) | 计入守卫后，约定的顺序是否成立？当前余额和此前每一步是否在界内？ | 传入事件的精确位置与转移表或增减量。按结构路径或受支持的布尔输入给出见证和未知原因 |
@@ -452,6 +456,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.28 调用证据](evaluation/quality/calls.md)核对 Java 调用适用性和返回位置。十种过程语法可选用字面量端点以追溯更多实参路径，首次查询时间和内存开销也会增加。
 
 [0.29 有限契约](evaluation/quality/finite.md)按给定输入域比较条件、字节次序、对象事件和双序列交错。[累计矩阵](evaluation/quality/results/finite/overview.csv)涉及 179/957 个编号，其中 6 个有独立评分，94 个有条件事实，79 个只有语法样例。新增事实不改变默认过滤策略。
+
+[0.30 调用与条件](evaluation/quality/projections.md)区分 Java 声明和实际执行的方法，增加按需的分支写入、对象关系、类型划分和 SQL 外层结构查询。[累计矩阵](evaluation/quality/results/projections/overview.csv)涉及 186/957 个编号。6 个有独立评分，101 个有条件事实，79 个只有语法样例。固定 Java 算术实验证实，换用更复杂的求解器后送审量没有进一步下降。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

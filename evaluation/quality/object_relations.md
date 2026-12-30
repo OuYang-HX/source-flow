@@ -1,6 +1,6 @@
 # Optional Java object relations
 
-A standalone supplementary fact for the state immediately after an exact Java statement or return. It preserves the existing `object_paths` query, five-Boolean row limit, original caches and public response. The module does not register a public fact or change any rule.
+A standalone supplementary fact for the state immediately after an exact Java statement or return. It preserves the existing `object_paths` query, five-Boolean row limit, original caches and public response. Use `view.at(file, start, end, facts="object_relations")` for the [public query](projections.md) as of 0.30. This query changes no rule.
 
 ## Calling the direct API
 

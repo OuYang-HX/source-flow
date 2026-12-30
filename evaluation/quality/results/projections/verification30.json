@@ -1,0 +1,523 @@
+{
+  "files": {
+    "call-cost30.json.gz": "29551da8d3649458f965c289abbc530e45d5b3084c8290a04565d2684ee0ab3a",
+    "census.json": "3fbfab2141996fed73e6aa018a6091ecc6bd853bce0aeef3bd27fd15c444a681",
+    "coverage.json": "ac0a0c9f66fd395e0d7c8c2c39587bc18991c228a55e8882144482bfabe3e502",
+    "facts.csv": "61fca2dbabaf2fed45a00a6875a4fee557711bf07d3ada178b5d34b854d672d8",
+    "history.json.gz": "d66094659ba8bb5814dbc9f581b25bb6fe8ee2f00bff61676166ec6881cc0a73",
+    "lattice-census.tar.gz": "b60aab8b7f38921377bf6a7d65608bcd075aeb836aa22f2797bb1504d62830ec",
+    "lattice-summary.json": "958e1496ae77c8542711d77e97beaf5842b820995e4ad88b365f09671e0e9643",
+    "lattice.md": "5e76e2b1bfca3105d7526b43f5d678c1b39268cded249e7875da462cc788718e",
+    "observation-cost-p30three.json": "f4d5c192073ac46e4b6dd358813d953fba2c42809e601dea1cf55d05b143e100",
+    "observations.json.gz": "161b1f0e35215c7fedd4a7e2f08eac605c0333e4a7b12bc6d47bf2ab3add5076",
+    "overview.csv": "3a211d874adbb78e6879cbdabb611a7f0f0e7da08c6155edd38746399430571c",
+    "pr30-a.json": "37cfa3952cfe074834150cd9a1cb3b7b61acbe0a7aaf02203b6da1fafe007015",
+    "pr30-b.json": "386d884b21651d267aca3c9899fe934f13510a5fb444bbe87115ebcf1e73a20b",
+    "pr30-c.json": "2934da7bfcbd7a04307f3ceb2bc560e1ccba1b75499ce67f3be3b635817b0e33",
+    "pr30-d.json": "dc6056a806048acf06e660db3b670ae72199be251f6ab62c04fc940ad8f48a78",
+    "pr30-e.json": "e187016df29533ee9f3835a0d63c40089836b30cce7c4d375afa3590568697e1",
+    "pr30-f.json": "5a0a1162752a4582b89e31f56488f93d01bdc6c63a75606b89330cccb404a082",
+    "pr30-g.json": "11f65ccacc30d8186fa0e3bf048b5e8bfb8cb5ce72cf2234258b1d71fbbdcb41",
+    "pr30-h.json": "e35f3c7e7a6a744d56992ece199d2292cd8fc9cdf7a42eae7ac89b13cc5b906b",
+    "provider-compare.json.gz": "88ae577d3c8465a836ee748f9582c845f05cc348956629aca447587fc62b0ffe",
+    "providers.json": "2b07e25a481decf9c8f652dea455da51d0e4a72ea34645e80a6cd3082e00e7a5",
+    "summary.json": "e49d4a27ba46f63dcea03cdd8a76e4f18317dba8b8caa5a6657a5f08c0eba5a3",
+    "transitions-first.json.gz": "6dc335b98d077ae887d2c3e11736fe903fec75f214e440613d61c3efbff83f19",
+    "transitions-release.json.gz": "7b6f33d4007c133f34b885f8e188d6cda1cab1afcfd07a3a0e7b8dead9854d9f",
+    "transitions-revised.json.gz": "6bbe65259cfb3a4f7c66d05fcb7567b0afe4c42e4a74ef97f28cd7b1e24944b0",
+    "type-exercises.tar.gz": "aefd11c62d9979d520c13394f05e42dbd7a86bbf8bb5b42a6fcc9791f2242a30"
+  },
+  "matchingHashes": {
+    "changes30-projectionengine": "6d43347bb29a96ebfec66f1220e5cb9db55669d740170d3ee015af7b9cbdc60c",
+    "hash29-projectionengine": "dd44d22931d041cb10337ed7e6b0dd9ed020c32c4ad5b83299beaa68ab1a0b1f",
+    "hash30-projectionengine": "e1103f3045ab0d784426d05d94b6f0506afc415a99208bc2581c22f81625ae30",
+    "tf30init-compare": "b74c5b30828403fd347bbae1164275c9389baec907b93b0663997899fe843170"
+  },
+  "measured": {
+    "census.json": "3fbfab2141996fed73e6aa018a6091ecc6bd853bce0aeef3bd27fd15c444a681",
+    "coverage.json": "ac0a0c9f66fd395e0d7c8c2c39587bc18991c228a55e8882144482bfabe3e502",
+    "facts.csv": "61fca2dbabaf2fed45a00a6875a4fee557711bf07d3ada178b5d34b854d672d8",
+    "guard_effects.json": "acf55674749b557f954126500f7a7f47f63fa9a538bd575301067e44fd5ecd24",
+    "object_relations.json": "d1e906e8af59945421305c6124c7d6ecf23219123389c8d975a86d08704e8d47",
+    "outline.json": "a29dcc5d206cc8ca66268a90e226ca6a8c352edcaee96ebc14306208b3f52c26",
+    "overview.csv": "3a211d874adbb78e6879cbdabb611a7f0f0e7da08c6155edd38746399430571c",
+    "receivers.json": "e5c99e5ad474360d6b94af88747e1b2b4c3ef9ef85619fe265e3614b448b226e",
+    "sanity.json": "e298ac7de8bcdb4d8f1aae869af1e793ccda3fe7a91ffbd30ce423731ec49ff7",
+    "shared.json": "88b74ab1f50287ed274a1f0e0e6ede6d233d96b4cf41582d6bea2e1ff7676b61",
+    "status.json": "cc3f3a001e6d3391e0f7f119df7a31016061a1cc779e4c78125d5873f25f7c16",
+    "summary.json": "e49d4a27ba46f63dcea03cdd8a76e4f18317dba8b8caa5a6657a5f08c0eba5a3",
+    "type_partitions.json": "41b01b5d849ba07ed49c7a3b7216c7fc12f2c06647b131233134a622f2a1a8de",
+    "types.json": "e28e71a5759b7cd398a0f88825bd5bcc6b492b66be962df745a62a62bf962352"
+  },
+  "records": {
+    "guard_effects.json": [
+      167260,
+      "acf55674749b557f954126500f7a7f47f63fa9a538bd575301067e44fd5ecd24"
+    ],
+    "object_relations.json": [
+      338578,
+      "d1e906e8af59945421305c6124c7d6ecf23219123389c8d975a86d08704e8d47"
+    ],
+    "outline.json": [
+      136861,
+      "a29dcc5d206cc8ca66268a90e226ca6a8c352edcaee96ebc14306208b3f52c26"
+    ],
+    "receivers.json": [
+      269671,
+      "e5c99e5ad474360d6b94af88747e1b2b4c3ef9ef85619fe265e3614b448b226e"
+    ],
+    "sanity.json": [
+      115858,
+      "e298ac7de8bcdb4d8f1aae869af1e793ccda3fe7a91ffbd30ce423731ec49ff7"
+    ],
+    "shared.json": [
+      2091627,
+      "88b74ab1f50287ed274a1f0e0e6ede6d233d96b4cf41582d6bea2e1ff7676b61"
+    ],
+    "status.json": [
+      2078770,
+      "cc3f3a001e6d3391e0f7f119df7a31016061a1cc779e4c78125d5873f25f7c16"
+    ],
+    "type_partitions.json": [
+      257583,
+      "41b01b5d849ba07ed49c7a3b7216c7fc12f2c06647b131233134a622f2a1a8de"
+    ],
+    "types.json": [
+      113882,
+      "e28e71a5759b7cd398a0f88825bd5bcc6b492b66be962df745a62a62bf962352"
+    ]
+  },
+  "stage": {
+    "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+    "astGrep": "ast-grep 0.51.4",
+    "currentEngineSha256": "2d0fd2c077a9a58f482d9f1014778893aa1d6777e1c0bbca3e06d3f3bc66df82",
+    "example": "pass",
+    "julietCCSha256": "ada9d7e1c323d283446df3f55bdee0d00bda1fed786785fe98764d58688f38eb",
+    "manifests": {
+      "evaluation/manifest.json": {
+        "constant": 23,
+        "exact": 37,
+        "exact_rate": 1.0,
+        "finite": 5,
+        "kind_matches": 37,
+        "missing": 0,
+        "total": 37,
+        "unexpected": 0,
+        "unknown": 9,
+        "unknown_rate": 0.24324324324324326,
+        "wrong_constant": 0
+      },
+      "evaluation/paired/manifest.json": {
+        "constant": 0,
+        "exact": 25,
+        "exact_rate": 1.0,
+        "finite": 25,
+        "kind_matches": 25,
+        "missing": 0,
+        "total": 25,
+        "unexpected": 0,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "wrong_constant": 0
+      }
+    },
+    "platforms": [
+      {
+        "arch": "x86_64",
+        "git": "git version 2.54.0",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.18"
+      },
+      {
+        "arch": "x86_64",
+        "git": "git version 2.47.3",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      },
+      {
+        "arch": "AMD64",
+        "git": "git version 2.56.1.windows.2",
+        "os": "Windows",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      }
+    ],
+    "skipped": 0,
+    "sortedSourceSha256": "332ff5e3123fd7f569d53f7d62156bf252dfc7c9544026ab5d3b642a42d3c749",
+    "success": true,
+    "taxonomySha256": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+    "testsRun": 2506,
+    "trace": {
+      "captures": 590494,
+      "engineSha256": "e7ffb1e1fc939ba5c91661d858df21f3d8acfe4255449dbf439983c558a18756",
+      "files": 46177,
+      "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+      "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21"
+    },
+    "trackedFiles": 1886,
+    "tree": "80b5aca4a90e6e3e7839fd3f6f501d8a52ed440d",
+    "verificationTests": [
+      "unittest discover -s tests"
+    ]
+  },
+  "timing": {
+    "optional": {
+      "guard_effects": {
+        "excluded": 6,
+        "first": {
+          "medianUs": 390.599,
+          "p95Us": 678.678
+        },
+        "identity": "7241b1f17044e63217372bd5767e1f3dfa1f1a08ccf5ff9784e74c08b04118fa",
+        "memory": {
+          "liveBytes": 2396149,
+          "peakBytes": 2487305,
+          "views": 66
+        },
+        "n": 66,
+        "observed": {
+          "complete": 28,
+          "unknown": 38
+        },
+        "repeat": {
+          "medianUs": 27.014,
+          "p95Us": 71.171
+        }
+      },
+      "inferred_constraints": {
+        "excluded": 6,
+        "first": {
+          "medianUs": 438.06,
+          "p95Us": 678.973
+        },
+        "identity": "90fbd03e08cad4dcde3db328f50e791afee0908ac293c6b49b0b6fae19177cba",
+        "memory": {
+          "liveBytes": 3856127,
+          "peakBytes": 3949696,
+          "views": 66
+        },
+        "n": 66,
+        "observed": {
+          "complete": 5,
+          "unknown": 61
+        },
+        "repeat": {
+          "medianUs": 19.65,
+          "p95Us": 25.574
+        }
+      },
+      "object_paths": {
+        "excluded": 2,
+        "first": {
+          "medianUs": 857.499,
+          "p95Us": 10223.756
+        },
+        "identity": "67d6eac41e1fb93219f135c5a2cb4b52ee56a8d8989bf627c0e5549bbfacce08",
+        "memory": {
+          "liveBytes": 5823122,
+          "peakBytes": 5872169,
+          "views": 58
+        },
+        "n": 58,
+        "observed": {
+          "complete": 28,
+          "unknown": 30
+        },
+        "repeat": {
+          "medianUs": 47.511,
+          "p95Us": 83.008
+        }
+      },
+      "object_relations": {
+        "excluded": 2,
+        "first": {
+          "medianUs": 1060.087,
+          "p95Us": 10627.18
+        },
+        "identity": "a19d73e23de1a87326806b1b87ff8629e3b25e88470fe20ccb9b43f5d110e2cd",
+        "memory": {
+          "liveBytes": 5968119,
+          "peakBytes": 6030365,
+          "views": 58
+        },
+        "n": 58,
+        "observed": {
+          "complete": 40,
+          "unknown": 18
+        },
+        "repeat": {
+          "medianUs": 48.176,
+          "p95Us": 1760.098
+        }
+      },
+      "query_outline": {
+        "excluded": 0,
+        "first": {
+          "medianUs": 135.317,
+          "p95Us": 2234.076
+        },
+        "identity": "aa56826570719ccbb5b2e6091ac8a898de0a5540d12f9b562a5f9ded34d14577",
+        "memory": {
+          "liveBytes": 10449142,
+          "peakBytes": 10462838,
+          "views": 104
+        },
+        "n": 104,
+        "observed": {
+          "complete": 74,
+          "unknown": 30
+        },
+        "repeat": {
+          "medianUs": 53.69,
+          "p95Us": 1326.858
+        }
+      },
+      "syntax": {
+        "excluded": 0,
+        "first": {
+          "medianUs": 183.026,
+          "p95Us": 2758.55
+        },
+        "identity": "fc36661e154802fb8ffedbf26284260efb034122499a19c4f879435a885f6472",
+        "memory": {
+          "liveBytes": 10941070,
+          "peakBytes": 10959294,
+          "views": 104
+        },
+        "n": 104,
+        "observed": {
+          "complete": 66,
+          "unknown": 38
+        },
+        "repeat": {
+          "medianUs": 109.023,
+          "p95Us": 1416.353
+        }
+      }
+    },
+    "pr": {
+      "pr": {
+        "first": {
+          "base": {
+            "medianMs": 22.054,
+            "p95Ms": 26.431,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 22.029,
+            "p95Ms": 27.184,
+            "samples": 192
+          }
+        }
+      },
+      "reachability": {
+        "first": {
+          "base": {
+            "medianMs": 132.589,
+            "p95Ms": 155.145,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 133.117,
+            "p95Ms": 154.86,
+            "samples": 192
+          }
+        },
+        "repeat": {
+          "base": {
+            "medianMs": 4.458,
+            "p95Ms": 7.157,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 4.516,
+            "p95Ms": 6.933,
+            "samples": 192
+          }
+        }
+      },
+      "state,constraints": {
+        "first": {
+          "base": {
+            "medianMs": 146.156,
+            "p95Ms": 166.941,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 146.36,
+            "p95Ms": 168.711,
+            "samples": 192
+          }
+        },
+        "repeat": {
+          "base": {
+            "medianMs": 7.194,
+            "p95Ms": 9.965,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 7.254,
+            "p95Ms": 10.212,
+            "samples": 192
+          }
+        }
+      }
+    },
+    "receivers": {
+      "base": {
+        "engine": "b10871d74c2f2bbbff8b7cd5e51feb072be7590c61fa9adfd8848c23243eeb13",
+        "sanity": {
+          "answers": "9691344e949be6d8a443577b8a5876c8b75885ffafca69e07dda2d01db32cc83",
+          "first": {
+            "maximumUs": 79932.762,
+            "medianUs": 538.265,
+            "p95Us": 1035.497,
+            "perRun": 94
+          },
+          "grades": {
+            "call": 2,
+            "exact": 2,
+            "intType": 2,
+            "location": 2,
+            "method-exact": 2,
+            "queries": 113,
+            "result-exact": 2,
+            "unresolved": 111,
+            "withRuntimePositions": 2
+          },
+          "later": {
+            "maximumUs": 452.332,
+            "medianUs": 124.783,
+            "p95Us": 271.442,
+            "perRun": 19
+          },
+          "repeat": {
+            "maximumUs": 139.075,
+            "medianUs": 15.579,
+            "p95Us": 24.527,
+            "perRun": 113
+          }
+        },
+        "transfer": {
+          "answers": "113a595dc8dea880a49e955aa790a56485e0f60ce6c74758e5a609912f63132f",
+          "first": {
+            "maximumUs": 74095.944,
+            "medianUs": 440.103,
+            "p95Us": 702.513,
+            "perRun": 167
+          },
+          "grades": {
+            "binderExpected": 181,
+            "controls": 39,
+            "exactValue": 23,
+            "expected": 147,
+            "miss": 124,
+            "queries": 186,
+            "receiverExpected": 186,
+            "rightCall": 23,
+            "rightReturn": 23,
+            "rightTarget": 23,
+            "strict": 23,
+            "withheld": 39
+          },
+          "later": {
+            "maximumUs": 482.018,
+            "medianUs": 121.457,
+            "p95Us": 365.366,
+            "perRun": 19
+          },
+          "repeat": {
+            "maximumUs": 163.652,
+            "medianUs": 14.946,
+            "p95Us": 22.363,
+            "perRun": 186
+          }
+        }
+      },
+      "head": {
+        "engine": "2d0fd2c077a9a58f482d9f1014778893aa1d6777e1c0bbca3e06d3f3bc66df82",
+        "sanity": {
+          "answers": "2058c5d66166dccade27da0c3b798a664e87334a2b42701a735feb3a2d4b72c7",
+          "first": {
+            "maximumUs": 76599.502,
+            "medianUs": 681.946,
+            "p95Us": 1134.2,
+            "perRun": 94
+          },
+          "grades": {
+            "call": 36,
+            "exact": 36,
+            "intType": 36,
+            "location": 36,
+            "method-exact": 36,
+            "queries": 113,
+            "receiver": 36,
+            "result-exact": 36,
+            "unresolved": 77,
+            "withRuntimePositions": 36
+          },
+          "later": {
+            "maximumUs": 1734.374,
+            "medianUs": 124.737,
+            "p95Us": 445.283,
+            "perRun": 19
+          },
+          "repeat": {
+            "maximumUs": 218.697,
+            "medianUs": 17.389,
+            "p95Us": 28.945,
+            "perRun": 113
+          }
+        },
+        "transfer": {
+          "answers": "7b1e7136c608135755ae0ae65e8c00abba6be5ac941dc5406d1dc7487b50f241",
+          "first": {
+            "maximumUs": 81460.814,
+            "medianUs": 644.663,
+            "p95Us": 1057.044,
+            "perRun": 167
+          },
+          "grades": {
+            "binderExpected": 181,
+            "binderLocated": 143,
+            "controls": 39,
+            "exactValue": 143,
+            "expected": 147,
+            "miss": 4,
+            "queries": 186,
+            "receiverExpected": 186,
+            "receiverLocated": 143,
+            "rightCall": 143,
+            "rightReturn": 143,
+            "rightTarget": 143,
+            "strict": 143,
+            "withheld": 39
+          },
+          "later": {
+            "maximumUs": 2175.364,
+            "medianUs": 246.049,
+            "p95Us": 513.472,
+            "perRun": 19
+          },
+          "repeat": {
+            "maximumUs": 226.983,
+            "medianUs": 19.472,
+            "p95Us": 31.184,
+            "perRun": 186
+          }
+        }
+      }
+    }
+  }
+}

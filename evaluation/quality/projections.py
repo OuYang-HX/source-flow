@@ -207,6 +207,23 @@ def build(out):
     return summary
 
 
+def records():
+    """Read the nine frozen observation files from their packed byte streams."""
+    info = json.loads((FROZEN/"verification30.json").read_bytes())
+    summary = json.loads((FROZEN/"summary.json").read_bytes())
+    payload = gzip.decompress((FROZEN/"observations.json.gz").read_bytes())
+    offset,rows = 0,{}
+    for filename,(size,digest) in sorted(info["records"].items()):
+        part = payload[offset:offset+size]
+        _check(0<len(part)==size and filename.endswith(".json") and
+               _sha(part)==digest==summary["evidence"][filename],"damaged projection "+filename)
+        rows[filename[:-5]] = json.loads(part)
+        offset += size
+    _check(offset==len(payload) and info["records"].keys()==summary["evidence"].keys()
+           and rows.keys()==summary["panels"].keys(),"different projection archive")
+    return rows
+
+
 if __name__=="__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out",type=Path,required=True)

@@ -1,0 +1,192 @@
+{
+  "control": [
+    {
+      "cache": 1,
+      "hits": 21272,
+      "misses": 50462,
+      "observations": [
+        "state",
+        "constraints"
+      ],
+      "signature": {
+        "captures": 590494,
+        "engineSha256": "b10871d74c2f2bbbff8b7cd5e51feb072be7590c61fa9adfd8848c23243eeb13",
+        "files": 46177,
+        "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+        "ledgerSha256": "986569bc5a8a607c037fc23e1b43dad545b9938338c337072af718d2d0d2cd14",
+        "primitiveFields": true,
+        "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21",
+        "schema": 1
+      },
+      "variant": "scoped"
+    },
+    {
+      "cache": 1,
+      "hits": 21272,
+      "misses": 50462,
+      "observations": [
+        "state",
+        "constraints"
+      ],
+      "signature": {
+        "captures": 590494,
+        "engineSha256": "b10871d74c2f2bbbff8b7cd5e51feb072be7590c61fa9adfd8848c23243eeb13",
+        "files": 46177,
+        "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+        "ledgerSha256": "986569bc5a8a607c037fc23e1b43dad545b9938338c337072af718d2d0d2cd14",
+        "primitiveFields": true,
+        "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21",
+        "schema": 1
+      },
+      "variant": "application"
+    }
+  ],
+  "groups": {
+    "basic": {
+      "baseline": {
+        "f1": 0.43201322229991734,
+        "fn": 0,
+        "fp": 35740,
+        "fpr": 0.99916130835896,
+        "precision": 0.27552096002594667,
+        "recall": 1.0,
+        "reviews": 49332,
+        "sites": 50729,
+        "tn": 30,
+        "tp": 13592
+      },
+      "combined": {
+        "f1": 0.49368904709151334,
+        "fn": 0,
+        "fp": 27879,
+        "fpr": 0.7793961420184512,
+        "precision": 0.32774710038340044,
+        "recall": 1.0,
+        "reviews": 41471,
+        "sites": 42868,
+        "tn": 7891,
+        "tp": 13592
+      },
+      "delta": {
+        "falsePositiveReduction": 0.21994963626189143,
+        "falsePositivesRemoved": 7861,
+        "lostPositives": 0,
+        "precisionGain": 0.052226140357453765,
+        "recallGain": 0.0,
+        "reviewReduction": 0.15934890132165735,
+        "reviewsRemoved": 7861,
+        "siteReduction": 0.15496067338208913,
+        "sitesRemoved": 7861
+      },
+      "methods": 49362,
+      "negatives": 35770,
+      "positives": 13592
+    },
+    "guarded": {
+      "baseline": {
+        "f1": 0.4437407159530533,
+        "fn": 0,
+        "fp": 34077,
+        "fpr": 0.9526698350573106,
+        "precision": 0.2851328955925234,
+        "recall": 1.0,
+        "reviews": 47669,
+        "sites": 49002,
+        "tn": 1693,
+        "tp": 13592
+      },
+      "combined": {
+        "f1": 0.5082736570499037,
+        "fn": 0,
+        "fp": 26299,
+        "fpr": 0.735225048923679,
+        "precision": 0.34072848512195736,
+        "recall": 1.0,
+        "reviews": 39891,
+        "sites": 41224,
+        "tn": 9471,
+        "tp": 13592
+      },
+      "delta": {
+        "falsePositiveReduction": 0.2282477917657071,
+        "falsePositivesRemoved": 7778,
+        "lostPositives": 0,
+        "precisionGain": 0.05559558952943394,
+        "recallGain": 0.0,
+        "reviewReduction": 0.1631668379869517,
+        "reviewsRemoved": 7778,
+        "siteReduction": 0.15872821517489083,
+        "sitesRemoved": 7778
+      },
+      "methods": 49362,
+      "negatives": 35770,
+      "positives": 13592
+    }
+  },
+  "identity": "b74c5b30828403fd347bbae1164275c9389baec907b93b0663997899fe843170",
+  "sources": [
+    {
+      "adapter": "7f5bd72d7a15e31b2483f16d4a27f2c2749ee9ab0ed2c421916f86ec27e8b00f",
+      "control": "986569bc5a8a607c037fc23e1b43dad545b9938338c337072af718d2d0d2cd14",
+      "elapsedNs": {
+        "application": 469957401693,
+        "scoped": 417525049804
+      },
+      "engine": "b10871d74c2f2bbbff8b7cd5e51feb072be7590c61fa9adfd8848c23243eeb13",
+      "order": [
+        "scoped",
+        "application"
+      ],
+      "protocol": {
+        "captures": 590494,
+        "files": 46177,
+        "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+        "primitiveFields": true,
+        "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21",
+        "schema": 1
+      }
+    },
+    {
+      "adapter": "7f5bd72d7a15e31b2483f16d4a27f2c2749ee9ab0ed2c421916f86ec27e8b00f",
+      "control": "986569bc5a8a607c037fc23e1b43dad545b9938338c337072af718d2d0d2cd14",
+      "elapsedNs": {
+        "application": 786019793140,
+        "scoped": 713004621229
+      },
+      "engine": "b10871d74c2f2bbbff8b7cd5e51feb072be7590c61fa9adfd8848c23243eeb13",
+      "order": [
+        "application",
+        "scoped"
+      ],
+      "protocol": {
+        "captures": 590494,
+        "files": 46177,
+        "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+        "primitiveFields": true,
+        "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21",
+        "schema": 1
+      }
+    },
+    {
+      "adapter": "7f5bd72d7a15e31b2483f16d4a27f2c2749ee9ab0ed2c421916f86ec27e8b00f",
+      "control": "986569bc5a8a607c037fc23e1b43dad545b9938338c337072af718d2d0d2cd14",
+      "elapsedNs": {
+        "application": 1381639294100,
+        "scoped": 1148553609100
+      },
+      "engine": "b10871d74c2f2bbbff8b7cd5e51feb072be7590c61fa9adfd8848c23243eeb13",
+      "order": [
+        "scoped",
+        "application"
+      ],
+      "protocol": {
+        "captures": 590494,
+        "files": 46177,
+        "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+        "primitiveFields": true,
+        "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21",
+        "schema": 1
+      }
+    }
+  ]
+}

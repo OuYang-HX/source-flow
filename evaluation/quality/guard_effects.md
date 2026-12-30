@@ -1,6 +1,6 @@
 # Guard effects on small Java methods
 
-An explicitly requested supplementary fact for teaching examples with writes in an `if` guard. The existing `inferred_constraints` answer always stays intact. No default dispatcher, shared analysis code, project benchmarks or default imports changed.
+An explicitly requested supplementary fact for teaching examples with writes in an `if` guard. The existing `inferred_constraints` answer always stays intact. The [public query](projections.md) as of 0.30 is `view.at(file, start, end, facts="guard_effects")`. The direct call below also accepts explicit analysis limits.
 
 ## Call contract
 

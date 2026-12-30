@@ -1,6 +1,6 @@
 # Explicit finite type partitions
 
-An opt-in, direct fact for an isolated function whose only statement returns a Boolean expression of primitive type guards. It reuses the existing predicate signature, declaration and return checks, the lexical binding index, directional acceptance comparison and witness ordering. No entry point, existing rule or default analysis path has changed.
+An opt-in, direct fact for an isolated function whose only statement returns a Boolean expression of primitive type guards. It reuses the existing predicate signature, declaration and return checks, the lexical binding index, directional acceptance comparison and witness ordering. As of 0.30 its [public API](projections.md) is `view.assess(file, start, end, fact="type_partitions", contract={"axes": [["bool", "int", "str", "NoneType"]], "accepted": "0100"})`. The direct interface below uses tuples for the same axes. Existing rules and default queries stay unchanged.
 
 ## Interface
 

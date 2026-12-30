@@ -1,0 +1,90 @@
+{
+  "basic": {
+    "initiallyResolved": 8496,
+    "initiallyResolvedButRetained": 754,
+    "integerObservations": 46876,
+    "resolved": 7742,
+    "resolvedDomain": {
+      "narrower": 7742
+    },
+    "retained": 39134,
+    "retainedCallEvidence": {
+      "absent|full": 8950,
+      "absent|narrower": 5906,
+      "absent|unresolved": 4701,
+      "unresolved|full": 11596,
+      "unresolved|narrower": 6854,
+      "unresolved|unresolved": 1127
+    },
+    "retainedCauses": {
+      "call": 18463,
+      "control": 884,
+      "declaration": 2036,
+      "no-constraint": 711,
+      "no-finite-proof": 14257,
+      "none": 3460,
+      "other": 8011
+    },
+    "retainedDomain": {
+      "full": 20546,
+      "narrower": 12760,
+      "unresolved": 5828
+    },
+    "retainedDominatingMention": {
+      "no|full": 11878,
+      "no|narrower": 2364,
+      "no|unresolved": 2410,
+      "yes|full": 8668,
+      "yes|narrower": 10396,
+      "yes|unresolved": 3418
+    },
+    "retainedOrigin": {
+      "local": 30896,
+      "parameter": 8238
+    }
+  },
+  "guarded": {
+    "initiallyResolved": 8494,
+    "initiallyResolvedButRetained": 752,
+    "integerObservations": 45364,
+    "resolved": 7742,
+    "resolvedDomain": {
+      "narrower": 7742
+    },
+    "retained": 37622,
+    "retainedCallEvidence": {
+      "absent|full": 8558,
+      "absent|narrower": 5906,
+      "absent|unresolved": 4609,
+      "unresolved|full": 10570,
+      "unresolved|narrower": 6852,
+      "unresolved|unresolved": 1127
+    },
+    "retainedCauses": {
+      "call": 17437,
+      "control": 820,
+      "declaration": 2036,
+      "no-constraint": 683,
+      "no-finite-proof": 13837,
+      "none": 3458,
+      "other": 7599
+    },
+    "retainedDomain": {
+      "full": 19128,
+      "narrower": 12758,
+      "unresolved": 5736
+    },
+    "retainedDominatingMention": {
+      "no|full": 11878,
+      "no|narrower": 2364,
+      "no|unresolved": 2410,
+      "yes|full": 7250,
+      "yes|narrower": 10394,
+      "yes|unresolved": 3326
+    },
+    "retainedOrigin": {
+      "local": 29664,
+      "parameter": 7958
+    }
+  }
+}
