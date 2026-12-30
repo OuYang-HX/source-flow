@@ -370,8 +370,43 @@ _FLOW_FACTS = frozenset({"state", "constraints", "reachability", *_INTEGER_FACTS
                          "inferred_constraints", "receiver_constraints", "correlated_constraints", "stable_constraints"})
 
 
+def _detach_visits(report):
+    """Copy the fixed finite-assertion schema. Every published path is independent."""
+    def point(source):
+        item = source.copy()
+        item["byteOffset"] = source["byteOffset"].copy()
+        return item
+
+    def witness(source):
+        item = source.copy()
+        item["arguments"] = source["arguments"].copy()
+        item["path"] = [point(step) for step in source["path"]]
+        return item
+
+    def mode(source):
+        item = source.copy()
+        item["rows"] = {k: v.copy() for k, v in source["rows"].items()}
+        item["counts"] = source["counts"].copy()
+        item["visitCounts"] = source["visitCounts"].copy()
+        item["failureRows"] = source["failureRows"].copy()
+        item["witnesses"] = [witness(w) for w in source["witnesses"]]
+        if source["laterFailureWitness"] is not None:
+            item["laterFailureWitness"] = witness(source["laterFailureWitness"])
+        return item
+
+    result = point(report)
+    result["parameters"] = [point(p) for p in report["parameters"]]
+    result["evidence"] = [point(p) for p in report["evidence"]]
+    result["assumptions"] = report["assumptions"].copy()
+    result["reasons"] = report["reasons"].copy()
+    result["enabled"] = mode(report["enabled"])
+    result["disabled"] = mode(report["disabled"])
+    return result
+
+
 def _detach_facts(data):
     return {name: _detach_flow(report) if name in _FLOW_FACTS
+            else _detach_visits(report) if name == "finite_assertions" and report.get("complete")
             else _detach_contexts(report) if name in {"contexts", "allocation_contexts"} and "contexts" in report
             else _detach(report) for name, report in data.items()}
 

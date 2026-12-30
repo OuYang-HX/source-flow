@@ -92,7 +92,12 @@ class _Plan:
                         return "aborted"
             return None
 
-        return walk(self.root) or "bypass"
+        try:
+            return walk(self.root) or "bypass"
+        finally:
+            # Do not leave every recursive walk holding its callbacks and
+            # analysis until a later cyclic collection.
+            del walk
 
 
 def prepare(body, target, validate):
@@ -178,6 +183,9 @@ def prepare(body, target, validate):
             groups.append(("block", *(build(s, depth + 1, True) for s in statements)))
         return "switch", selector, labels, groups
 
-    plan = _Plan(build(body))
+    try:
+        plan = _Plan(build(body))
+    finally:
+        del build
     expect(found, "target must be a complete Java assertion in this block")
     return plan
