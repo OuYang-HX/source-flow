@@ -454,10 +454,26 @@ def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None]):
         return
     # If there are edits, account for all old and new names, including
     # already paired ones. Otherwise a duplicate can look unambiguous.
-    old_scopes = defaultdict(list)
-    for site in old:
-        old_scopes[site.key(), site.names].append(site)
-    scopes = Counter((s.key(), s.names) for s in new)
+    if 4 * (len(new) - len(pairs)) < len(new):
+        # Sparse edits: restrict both indexes to possible fallback keys.
+        # Two old occurrences already prove ambiguity, even if mapped.
+        old_scopes = {(s.key(), s.names): [] for s in new if s not in pairs
+                      and (s.names or (s.rule == "file" and s.label == "UNIT"))}
+        for site in old:
+            bucket = old_scopes.get((site.key(), site.names))
+            if bucket is not None and len(bucket) < 2:
+                bucket.append(site)
+        scopes = dict.fromkeys(old_scopes, 0)
+        for site in new:
+            key = site.key(), site.names
+            count = scopes.get(key)
+            if count is not None and count < 2:
+                scopes[key] = count + 1
+    else:
+        old_scopes = defaultdict(list)
+        for site in old:
+            old_scopes[site.key(), site.names].append(site)
+        scopes = Counter((s.key(), s.names) for s in new)
     for site in new:
         if site in pairs or (not site.names and not (site.rule == "file" and site.label == "UNIT")):
             continue
