@@ -1,0 +1,347 @@
+{
+  "cells": {
+    "10/called-java": {
+      "base": {
+        "medianMs": 10.179,
+        "n": 42,
+        "p95Ms": 11.509
+      },
+      "faster": 36,
+      "head": {
+        "medianMs": 9.888,
+        "n": 42,
+        "p95Ms": 11.835
+      },
+      "medianRatio": 1.0307
+    },
+    "10/called-py": {
+      "base": {
+        "medianMs": 10.454,
+        "n": 42,
+        "p95Ms": 11.735
+      },
+      "faster": 37,
+      "head": {
+        "medianMs": 10.052,
+        "n": 42,
+        "p95Ms": 11.697
+      },
+      "medianRatio": 1.0372
+    },
+    "10/called-ts": {
+      "base": {
+        "medianMs": 10.566,
+        "n": 42,
+        "p95Ms": 11.775
+      },
+      "faster": 34,
+      "head": {
+        "medianMs": 10.205,
+        "n": 42,
+        "p95Ms": 11.583
+      },
+      "medianRatio": 1.0327
+    },
+    "10/other-java": {
+      "base": {
+        "medianMs": 10.001,
+        "n": 42,
+        "p95Ms": 11.275
+      },
+      "faster": 34,
+      "head": {
+        "medianMs": 9.771,
+        "n": 42,
+        "p95Ms": 12.06
+      },
+      "medianRatio": 1.0262
+    },
+    "10/other-py": {
+      "base": {
+        "medianMs": 10.369,
+        "n": 42,
+        "p95Ms": 11.54
+      },
+      "faster": 36,
+      "head": {
+        "medianMs": 9.917,
+        "n": 42,
+        "p95Ms": 11.609
+      },
+      "medianRatio": 1.0383
+    },
+    "10/other-ts": {
+      "base": {
+        "medianMs": 10.471,
+        "n": 42,
+        "p95Ms": 11.736
+      },
+      "faster": 36,
+      "head": {
+        "medianMs": 10.079,
+        "n": 42,
+        "p95Ms": 11.369
+      },
+      "medianRatio": 1.0359
+    },
+    "10/same": {
+      "base": {
+        "medianMs": 8.5,
+        "n": 42,
+        "p95Ms": 10.159
+      },
+      "faster": 32,
+      "head": {
+        "medianMs": 8.309,
+        "n": 42,
+        "p95Ms": 9.738
+      },
+      "medianRatio": 1.0248
+    },
+    "100/called-java": {
+      "base": {
+        "medianMs": 14.544,
+        "n": 42,
+        "p95Ms": 16.04
+      },
+      "faster": 42,
+      "head": {
+        "medianMs": 12.738,
+        "n": 42,
+        "p95Ms": 13.623
+      },
+      "medianRatio": 1.1411
+    },
+    "100/called-py": {
+      "base": {
+        "medianMs": 15.002,
+        "n": 42,
+        "p95Ms": 17.181
+      },
+      "faster": 42,
+      "head": {
+        "medianMs": 12.967,
+        "n": 42,
+        "p95Ms": 14.601
+      },
+      "medianRatio": 1.1622
+    },
+    "100/called-ts": {
+      "base": {
+        "medianMs": 15.298,
+        "n": 42,
+        "p95Ms": 17.173
+      },
+      "faster": 41,
+      "head": {
+        "medianMs": 13.364,
+        "n": 42,
+        "p95Ms": 15.096
+      },
+      "medianRatio": 1.157
+    },
+    "100/other-java": {
+      "base": {
+        "medianMs": 14.469,
+        "n": 42,
+        "p95Ms": 16.202
+      },
+      "faster": 42,
+      "head": {
+        "medianMs": 12.61,
+        "n": 42,
+        "p95Ms": 13.774
+      },
+      "medianRatio": 1.1571
+    },
+    "100/other-py": {
+      "base": {
+        "medianMs": 14.893,
+        "n": 42,
+        "p95Ms": 16.85
+      },
+      "faster": 42,
+      "head": {
+        "medianMs": 12.845,
+        "n": 42,
+        "p95Ms": 14.308
+      },
+      "medianRatio": 1.1644
+    },
+    "100/other-ts": {
+      "base": {
+        "medianMs": 15.245,
+        "n": 42,
+        "p95Ms": 17.146
+      },
+      "faster": 42,
+      "head": {
+        "medianMs": 13.183,
+        "n": 42,
+        "p95Ms": 14.257
+      },
+      "medianRatio": 1.1627
+    },
+    "100/same": {
+      "base": {
+        "medianMs": 11.846,
+        "n": 42,
+        "p95Ms": 13.072
+      },
+      "faster": 40,
+      "head": {
+        "medianMs": 10.641,
+        "n": 42,
+        "p95Ms": 12.011
+      },
+      "medianRatio": 1.1151
+    },
+    "500/called-java": {
+      "base": {
+        "medianMs": 33.749,
+        "n": 42,
+        "p95Ms": 37.649
+      },
+      "faster": 42,
+      "head": {
+        "medianMs": 25.606,
+        "n": 42,
+        "p95Ms": 28.352
+      },
+      "medianRatio": 1.328
+    },
+    "500/called-py": {
+      "base": {
+        "medianMs": 35.369,
+        "n": 42,
+        "p95Ms": 39.376
+      },
+      "faster": 42,
+      "head": {
+        "medianMs": 25.68,
+        "n": 42,
+        "p95Ms": 27.729
+      },
+      "medianRatio": 1.3702
+    },
+    "500/called-ts": {
+      "base": {
+        "medianMs": 36.796,
+        "n": 42,
+        "p95Ms": 41.265
+      },
+      "faster": 42,
+      "head": {
+        "medianMs": 27.194,
+        "n": 42,
+        "p95Ms": 29.274
+      },
+      "medianRatio": 1.3503
+    },
+    "500/other-java": {
+      "base": {
+        "medianMs": 33.34,
+        "n": 42,
+        "p95Ms": 36.452
+      },
+      "faster": 42,
+      "head": {
+        "medianMs": 25.194,
+        "n": 42,
+        "p95Ms": 27.375
+      },
+      "medianRatio": 1.3298
+    },
+    "500/other-py": {
+      "base": {
+        "medianMs": 35.644,
+        "n": 42,
+        "p95Ms": 40.323
+      },
+      "faster": 42,
+      "head": {
+        "medianMs": 26.098,
+        "n": 42,
+        "p95Ms": 28.56
+      },
+      "medianRatio": 1.3768
+    },
+    "500/other-ts": {
+      "base": {
+        "medianMs": 36.735,
+        "n": 42,
+        "p95Ms": 41.992
+      },
+      "faster": 42,
+      "head": {
+        "medianMs": 26.843,
+        "n": 42,
+        "p95Ms": 30.218
+      },
+      "medianRatio": 1.3643
+    },
+    "500/same": {
+      "base": {
+        "medianMs": 26.767,
+        "n": 42,
+        "p95Ms": 28.722
+      },
+      "faster": 42,
+      "head": {
+        "medianMs": 21.541,
+        "n": 42,
+        "p95Ms": 23.147
+      },
+      "medianRatio": 1.2345
+    }
+  },
+  "engines": {
+    "base": "50f69f18cfe3e2824eaeaf7acba64dadad02a481bd8805e2987661ccd8a661a8",
+    "head": "3555474ade4ce59b67feb3528616b6d500e3689cbc1ef853be189693491be8d2"
+  },
+  "measured": 882,
+  "sevenEdits": {
+    "10": {
+      "base": {
+        "medianMs": 71.517,
+        "n": 42,
+        "p95Ms": 86.64
+      },
+      "faster": 37,
+      "head": {
+        "medianMs": 69.599,
+        "n": 42,
+        "p95Ms": 83.729
+      },
+      "medianRatio": 1.0324
+    },
+    "100": {
+      "base": {
+        "medianMs": 102.69,
+        "n": 42,
+        "p95Ms": 117.954
+      },
+      "faster": 42,
+      "head": {
+        "medianMs": 88.931,
+        "n": 42,
+        "p95Ms": 102.105
+      },
+      "medianRatio": 1.1502
+    },
+    "500": {
+      "base": {
+        "medianMs": 238.982,
+        "n": 42,
+        "p95Ms": 261.692
+      },
+      "faster": 42,
+      "head": {
+        "medianMs": 178.719,
+        "n": 42,
+        "p95Ms": 196.429
+      },
+      "medianRatio": 1.3413
+    }
+  }
+}

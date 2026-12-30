@@ -1,0 +1,721 @@
+{
+  "comparisons": 20232,
+  "rustOverPython": {
+    "kernel/all/all/processNs": {
+      "faster": 24,
+      "median": 3.873313700747958,
+      "n": 24,
+      "p95": 4.368825206446241
+    },
+    "kernel/all/all/wallNs": {
+      "faster": 24,
+      "median": 3.857129155816993,
+      "n": 24,
+      "p95": 4.382116982747245
+    },
+    "kernel/all/c/processNs": {
+      "faster": 24,
+      "median": 3.690375396761317,
+      "n": 24,
+      "p95": 4.355538963049298
+    },
+    "kernel/all/c/wallNs": {
+      "faster": 24,
+      "median": 3.674888629980937,
+      "n": 24,
+      "p95": 4.354703927470023
+    },
+    "kernel/all/go/processNs": {
+      "faster": 24,
+      "median": 4.15368761590058,
+      "n": 24,
+      "p95": 5.0335371493398
+    },
+    "kernel/all/go/wallNs": {
+      "faster": 24,
+      "median": 4.14447731144374,
+      "n": 24,
+      "p95": 5.059057377294582
+    },
+    "kernel/all/java/processNs": {
+      "faster": 24,
+      "median": 4.0128051290066376,
+      "n": 24,
+      "p95": 4.772971799349576
+    },
+    "kernel/all/java/wallNs": {
+      "faster": 24,
+      "median": 4.0137916306019505,
+      "n": 24,
+      "p95": 4.774250175388493
+    },
+    "kernel/all/python/processNs": {
+      "faster": 24,
+      "median": 3.57455585458725,
+      "n": 24,
+      "p95": 4.357758324024796
+    },
+    "kernel/all/python/wallNs": {
+      "faster": 24,
+      "median": 3.562357631910195,
+      "n": 24,
+      "p95": 4.347155453581632
+    },
+    "kernel/all/rust/processNs": {
+      "faster": 24,
+      "median": 4.157869204011402,
+      "n": 24,
+      "p95": 4.820652011811376
+    },
+    "kernel/all/rust/wallNs": {
+      "faster": 24,
+      "median": 4.123913426719906,
+      "n": 24,
+      "p95": 4.832947549322885
+    },
+    "kernel/all/typescript/processNs": {
+      "faster": 24,
+      "median": 4.159893427739939,
+      "n": 24,
+      "p95": 5.037401417743272
+    },
+    "kernel/all/typescript/wallNs": {
+      "faster": 24,
+      "median": 4.148182094698367,
+      "n": 24,
+      "p95": 5.0308238272441095
+    },
+    "kernel/long/all/processNs": {
+      "faster": 24,
+      "median": 5.139675360990351,
+      "n": 24,
+      "p95": 5.664472627300493
+    },
+    "kernel/long/all/wallNs": {
+      "faster": 24,
+      "median": 5.1292499800317835,
+      "n": 24,
+      "p95": 5.667620058384982
+    },
+    "kernel/long/c/processNs": {
+      "faster": 24,
+      "median": 4.9036137923595895,
+      "n": 24,
+      "p95": 5.6522820119110255
+    },
+    "kernel/long/c/wallNs": {
+      "faster": 24,
+      "median": 4.897599701667232,
+      "n": 24,
+      "p95": 5.63659161973175
+    },
+    "kernel/long/go/processNs": {
+      "faster": 24,
+      "median": 5.4554918945353705,
+      "n": 24,
+      "p95": 6.4377200925646445
+    },
+    "kernel/long/go/wallNs": {
+      "faster": 24,
+      "median": 5.445599200219311,
+      "n": 24,
+      "p95": 6.433141751306728
+    },
+    "kernel/long/java/processNs": {
+      "faster": 24,
+      "median": 5.307720810335779,
+      "n": 24,
+      "p95": 5.6051993996569465
+    },
+    "kernel/long/java/wallNs": {
+      "faster": 24,
+      "median": 5.302785898101532,
+      "n": 24,
+      "p95": 5.620207974790935
+    },
+    "kernel/long/python/processNs": {
+      "faster": 24,
+      "median": 4.735587891966402,
+      "n": 24,
+      "p95": 5.61982012637127
+    },
+    "kernel/long/python/wallNs": {
+      "faster": 24,
+      "median": 4.723154144033621,
+      "n": 24,
+      "p95": 5.620384158979226
+    },
+    "kernel/long/rust/processNs": {
+      "faster": 24,
+      "median": 5.425433177940528,
+      "n": 24,
+      "p95": 6.315080521321416
+    },
+    "kernel/long/rust/wallNs": {
+      "faster": 24,
+      "median": 5.422267558144252,
+      "n": 24,
+      "p95": 6.317975644676722
+    },
+    "kernel/long/typescript/processNs": {
+      "faster": 24,
+      "median": 5.4158594286091075,
+      "n": 24,
+      "p95": 6.35902139243612
+    },
+    "kernel/long/typescript/wallNs": {
+      "faster": 24,
+      "median": 5.407407347604499,
+      "n": 24,
+      "p95": 6.361307509525969
+    },
+    "kernel/medium/all/processNs": {
+      "faster": 24,
+      "median": 2.668106878316852,
+      "n": 24,
+      "p95": 3.4995899903211223
+    },
+    "kernel/medium/all/wallNs": {
+      "faster": 24,
+      "median": 2.6624333666260767,
+      "n": 24,
+      "p95": 3.459883515015044
+    },
+    "kernel/medium/c/processNs": {
+      "faster": 24,
+      "median": 2.641364908276079,
+      "n": 24,
+      "p95": 3.4032729989933985
+    },
+    "kernel/medium/c/wallNs": {
+      "faster": 24,
+      "median": 2.6349759864448945,
+      "n": 24,
+      "p95": 3.3989599730499496
+    },
+    "kernel/medium/go/processNs": {
+      "faster": 24,
+      "median": 2.8559650210492626,
+      "n": 24,
+      "p95": 4.750419262583954
+    },
+    "kernel/medium/go/wallNs": {
+      "faster": 24,
+      "median": 2.8418942162401963,
+      "n": 24,
+      "p95": 4.755893140285408
+    },
+    "kernel/medium/java/processNs": {
+      "faster": 24,
+      "median": 2.7409246089264734,
+      "n": 24,
+      "p95": 3.4882640928346804
+    },
+    "kernel/medium/java/wallNs": {
+      "faster": 24,
+      "median": 2.7434623883804274,
+      "n": 24,
+      "p95": 3.498243043489536
+    },
+    "kernel/medium/python/processNs": {
+      "faster": 22,
+      "median": 2.569672298755581,
+      "n": 24,
+      "p95": 2.925684702738811
+    },
+    "kernel/medium/python/wallNs": {
+      "faster": 22,
+      "median": 2.568646243018632,
+      "n": 24,
+      "p95": 2.9176199012564097
+    },
+    "kernel/medium/rust/processNs": {
+      "faster": 24,
+      "median": 2.8676993075913204,
+      "n": 24,
+      "p95": 3.227981085010905
+    },
+    "kernel/medium/rust/wallNs": {
+      "faster": 24,
+      "median": 2.8588581028616873,
+      "n": 24,
+      "p95": 3.2375533139047667
+    },
+    "kernel/medium/typescript/processNs": {
+      "faster": 24,
+      "median": 2.9186175715854104,
+      "n": 24,
+      "p95": 3.6649550579838843
+    },
+    "kernel/medium/typescript/wallNs": {
+      "faster": 24,
+      "median": 2.915330008537407,
+      "n": 24,
+      "p95": 3.6810129893485706
+    },
+    "kernel/short/all/processNs": {
+      "faster": 24,
+      "median": 2.124231084377464,
+      "n": 24,
+      "p95": 3.294956594409505
+    },
+    "kernel/short/all/wallNs": {
+      "faster": 24,
+      "median": 2.110978274862934,
+      "n": 24,
+      "p95": 3.3211003040717886
+    },
+    "kernel/short/c/processNs": {
+      "faster": 24,
+      "median": 1.911304705648738,
+      "n": 24,
+      "p95": 2.792200111475605
+    },
+    "kernel/short/c/wallNs": {
+      "faster": 24,
+      "median": 1.9160900349285221,
+      "n": 24,
+      "p95": 2.74822588455309
+    },
+    "kernel/short/go/processNs": {
+      "faster": 24,
+      "median": 2.4117218395879743,
+      "n": 24,
+      "p95": 2.8048476949273686
+    },
+    "kernel/short/go/wallNs": {
+      "faster": 24,
+      "median": 2.418627572859745,
+      "n": 24,
+      "p95": 2.7581298062134727
+    },
+    "kernel/short/java/processNs": {
+      "faster": 24,
+      "median": 2.0926848978667456,
+      "n": 24,
+      "p95": 3.188859215738639
+    },
+    "kernel/short/java/wallNs": {
+      "faster": 24,
+      "median": 2.0871996274619935,
+      "n": 24,
+      "p95": 3.2014347710565936
+    },
+    "kernel/short/python/processNs": {
+      "faster": 24,
+      "median": 1.9893499025191166,
+      "n": 24,
+      "p95": 2.2846839990796948
+    },
+    "kernel/short/python/wallNs": {
+      "faster": 24,
+      "median": 1.9990217041477616,
+      "n": 24,
+      "p95": 2.2826282113341723
+    },
+    "kernel/short/rust/processNs": {
+      "faster": 24,
+      "median": 2.347278651619625,
+      "n": 24,
+      "p95": 2.878578148098374
+    },
+    "kernel/short/rust/wallNs": {
+      "faster": 24,
+      "median": 2.3416841670406505,
+      "n": 24,
+      "p95": 2.7540345239349557
+    },
+    "kernel/short/typescript/processNs": {
+      "faster": 24,
+      "median": 2.4138174100452523,
+      "n": 24,
+      "p95": 3.8800883298172284
+    },
+    "kernel/short/typescript/wallNs": {
+      "faster": 24,
+      "median": 2.3707276907772954,
+      "n": 24,
+      "p95": 3.9140710136178685
+    },
+    "public/all/all/processNs": {
+      "faster": 24,
+      "median": 1.2759208851598371,
+      "n": 24,
+      "p95": 1.4292744820558085
+    },
+    "public/all/all/wallNs": {
+      "faster": 24,
+      "median": 1.2758723240461027,
+      "n": 24,
+      "p95": 1.430545396700184
+    },
+    "public/all/c/processNs": {
+      "faster": 24,
+      "median": 1.2499528300732796,
+      "n": 24,
+      "p95": 1.4610225166008726
+    },
+    "public/all/c/wallNs": {
+      "faster": 24,
+      "median": 1.2497338527953792,
+      "n": 24,
+      "p95": 1.4625696664641743
+    },
+    "public/all/go/processNs": {
+      "faster": 23,
+      "median": 1.2890625435991634,
+      "n": 24,
+      "p95": 1.4640202441995456
+    },
+    "public/all/go/wallNs": {
+      "faster": 23,
+      "median": 1.2863487474586173,
+      "n": 24,
+      "p95": 1.466573043157289
+    },
+    "public/all/java/processNs": {
+      "faster": 24,
+      "median": 1.2858849867702975,
+      "n": 24,
+      "p95": 1.5079551851930544
+    },
+    "public/all/java/wallNs": {
+      "faster": 24,
+      "median": 1.2913856846248721,
+      "n": 24,
+      "p95": 1.5127111295953635
+    },
+    "public/all/python/processNs": {
+      "faster": 24,
+      "median": 1.267580111929537,
+      "n": 24,
+      "p95": 1.416357477272475
+    },
+    "public/all/python/wallNs": {
+      "faster": 24,
+      "median": 1.265528092912622,
+      "n": 24,
+      "p95": 1.417423772232709
+    },
+    "public/all/rust/processNs": {
+      "faster": 24,
+      "median": 1.246282102417021,
+      "n": 24,
+      "p95": 1.5283074438606257
+    },
+    "public/all/rust/wallNs": {
+      "faster": 24,
+      "median": 1.241775308453709,
+      "n": 24,
+      "p95": 1.5314473314638655
+    },
+    "public/all/typescript/processNs": {
+      "faster": 21,
+      "median": 1.2541342370729749,
+      "n": 24,
+      "p95": 1.4733968360800953
+    },
+    "public/all/typescript/wallNs": {
+      "faster": 21,
+      "median": 1.2535904664556943,
+      "n": 24,
+      "p95": 1.4731442666269658
+    },
+    "public/long/all/processNs": {
+      "faster": 24,
+      "median": 1.426337315371996,
+      "n": 24,
+      "p95": 1.6728913613402814
+    },
+    "public/long/all/wallNs": {
+      "faster": 24,
+      "median": 1.424096480580732,
+      "n": 24,
+      "p95": 1.6756694423700391
+    },
+    "public/long/c/processNs": {
+      "faster": 24,
+      "median": 1.3793635469612586,
+      "n": 24,
+      "p95": 1.669537314923798
+    },
+    "public/long/c/wallNs": {
+      "faster": 24,
+      "median": 1.3795489792423208,
+      "n": 24,
+      "p95": 1.6701654931486554
+    },
+    "public/long/go/processNs": {
+      "faster": 24,
+      "median": 1.4378906648185021,
+      "n": 24,
+      "p95": 1.7435913213888479
+    },
+    "public/long/go/wallNs": {
+      "faster": 24,
+      "median": 1.4306108069860575,
+      "n": 24,
+      "p95": 1.7487547954355338
+    },
+    "public/long/java/processNs": {
+      "faster": 24,
+      "median": 1.4508506682066156,
+      "n": 24,
+      "p95": 1.8309536985903836
+    },
+    "public/long/java/wallNs": {
+      "faster": 24,
+      "median": 1.450070663819383,
+      "n": 24,
+      "p95": 1.8370084328693013
+    },
+    "public/long/python/processNs": {
+      "faster": 24,
+      "median": 1.4029464459556233,
+      "n": 24,
+      "p95": 1.6814734680343524
+    },
+    "public/long/python/wallNs": {
+      "faster": 24,
+      "median": 1.3992883069053184,
+      "n": 24,
+      "p95": 1.6835832724163238
+    },
+    "public/long/rust/processNs": {
+      "faster": 24,
+      "median": 1.451305312212893,
+      "n": 24,
+      "p95": 1.929566733053941
+    },
+    "public/long/rust/wallNs": {
+      "faster": 24,
+      "median": 1.451818696336659,
+      "n": 24,
+      "p95": 1.899835651904171
+    },
+    "public/long/typescript/processNs": {
+      "faster": 24,
+      "median": 1.4314466266659585,
+      "n": 24,
+      "p95": 1.7361860558610591
+    },
+    "public/long/typescript/wallNs": {
+      "faster": 24,
+      "median": 1.4305271950431118,
+      "n": 24,
+      "p95": 1.7411690662624832
+    },
+    "public/medium/all/processNs": {
+      "faster": 20,
+      "median": 1.129393893609462,
+      "n": 24,
+      "p95": 1.382710908232797
+    },
+    "public/medium/all/wallNs": {
+      "faster": 20,
+      "median": 1.1292687547326463,
+      "n": 24,
+      "p95": 1.3842261642090827
+    },
+    "public/medium/c/processNs": {
+      "faster": 21,
+      "median": 1.130246516271833,
+      "n": 24,
+      "p95": 1.4201495848020917
+    },
+    "public/medium/c/wallNs": {
+      "faster": 21,
+      "median": 1.129966738884749,
+      "n": 24,
+      "p95": 1.4261668070100912
+    },
+    "public/medium/go/processNs": {
+      "faster": 19,
+      "median": 1.1341047223768124,
+      "n": 24,
+      "p95": 1.5653848735703015
+    },
+    "public/medium/go/wallNs": {
+      "faster": 19,
+      "median": 1.1321610704230483,
+      "n": 24,
+      "p95": 1.573939727195913
+    },
+    "public/medium/java/processNs": {
+      "faster": 21,
+      "median": 1.143691877393596,
+      "n": 24,
+      "p95": 1.218722536556832
+    },
+    "public/medium/java/wallNs": {
+      "faster": 21,
+      "median": 1.1431799468678543,
+      "n": 24,
+      "p95": 1.2189873649021026
+    },
+    "public/medium/python/processNs": {
+      "faster": 18,
+      "median": 1.1319304320066488,
+      "n": 24,
+      "p95": 1.4427629764248229
+    },
+    "public/medium/python/wallNs": {
+      "faster": 18,
+      "median": 1.1312849115019663,
+      "n": 24,
+      "p95": 1.4487713516415002
+    },
+    "public/medium/rust/processNs": {
+      "faster": 19,
+      "median": 1.1198765179400372,
+      "n": 24,
+      "p95": 1.5434624694832866
+    },
+    "public/medium/rust/wallNs": {
+      "faster": 19,
+      "median": 1.120320837949962,
+      "n": 24,
+      "p95": 1.5523929334948947
+    },
+    "public/medium/typescript/processNs": {
+      "faster": 16,
+      "median": 1.1200454101622843,
+      "n": 24,
+      "p95": 1.406057101206284
+    },
+    "public/medium/typescript/wallNs": {
+      "faster": 16,
+      "median": 1.1197280319354166,
+      "n": 24,
+      "p95": 1.4086311306545714
+    },
+    "public/short/all/processNs": {
+      "faster": 21,
+      "median": 1.095957467387597,
+      "n": 24,
+      "p95": 1.2074515707158362
+    },
+    "public/short/all/wallNs": {
+      "faster": 21,
+      "median": 1.095802176789511,
+      "n": 24,
+      "p95": 1.2050338331971842
+    },
+    "public/short/c/processNs": {
+      "faster": 22,
+      "median": 1.0952804439167538,
+      "n": 24,
+      "p95": 1.2510668736152974
+    },
+    "public/short/c/wallNs": {
+      "faster": 22,
+      "median": 1.093806273928216,
+      "n": 24,
+      "p95": 1.2516780212060319
+    },
+    "public/short/go/processNs": {
+      "faster": 21,
+      "median": 1.1023851236366013,
+      "n": 24,
+      "p95": 1.652083338273619
+    },
+    "public/short/go/wallNs": {
+      "faster": 21,
+      "median": 1.1007921839474233,
+      "n": 24,
+      "p95": 1.6706309524020226
+    },
+    "public/short/java/processNs": {
+      "faster": 21,
+      "median": 1.0787478252553357,
+      "n": 24,
+      "p95": 1.240450244171745
+    },
+    "public/short/java/wallNs": {
+      "faster": 21,
+      "median": 1.0795388263728896,
+      "n": 24,
+      "p95": 1.2440859532557196
+    },
+    "public/short/python/processNs": {
+      "faster": 22,
+      "median": 1.0828760499342591,
+      "n": 24,
+      "p95": 1.1651250721295792
+    },
+    "public/short/python/wallNs": {
+      "faster": 23,
+      "median": 1.0821333895723813,
+      "n": 24,
+      "p95": 1.1650969303429108
+    },
+    "public/short/rust/processNs": {
+      "faster": 24,
+      "median": 1.1124122517166262,
+      "n": 24,
+      "p95": 1.2683101465329483
+    },
+    "public/short/rust/wallNs": {
+      "faster": 24,
+      "median": 1.110983950841649,
+      "n": 24,
+      "p95": 1.270093558709667
+    },
+    "public/short/typescript/processNs": {
+      "faster": 20,
+      "median": 1.1041798439547112,
+      "n": 24,
+      "p95": 1.2017332939477485
+    },
+    "public/short/typescript/wallNs": {
+      "faster": 20,
+      "median": 1.1042227114496992,
+      "n": 24,
+      "p95": 1.2022299816543198
+    }
+  },
+  "slowerTail": [
+    {
+      "baseline": "original",
+      "candidate": "python",
+      "channel": "public",
+      "segment": "short/go"
+    },
+    {
+      "baseline": "original",
+      "candidate": "rust",
+      "channel": "public",
+      "segment": "short/go"
+    },
+    {
+      "baseline": "python",
+      "candidate": "rust",
+      "channel": "public",
+      "segment": "medium/java"
+    },
+    {
+      "baseline": "python",
+      "candidate": "rust",
+      "channel": "public",
+      "segment": "medium/typescript"
+    },
+    {
+      "baseline": "original",
+      "candidate": "python",
+      "channel": "kernel",
+      "segment": "short/java"
+    },
+    {
+      "baseline": "original",
+      "candidate": "python",
+      "channel": "kernel",
+      "segment": "short/typescript"
+    },
+    {
+      "baseline": "python",
+      "candidate": "rust",
+      "channel": "kernel",
+      "segment": "medium/python"
+    }
+  ]
+}

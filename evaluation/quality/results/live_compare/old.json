@@ -1,0 +1,49 @@
+{
+  "ledger": "4754f59e9c4ae5d7e3599598766c22210511df244bc424e0042c283548f63059",
+  "receipt": "f2691454ba5bd5422a6c2eb423de58c5ba085a054a5dc6b61c2353cb8f26a13d",
+  "results": {
+    "original": {
+      "checks": 6744,
+      "equivalent": true,
+      "failures": 0,
+      "milliseconds": {
+        "kernel": {
+          "all/all": [
+            93.24515,
+            98.12162
+          ],
+          "long/all": [
+            68.29771,
+            71.56001
+          ],
+          "medium/all": [
+            20.13642,
+            22.44027
+          ],
+          "short/all": [
+            4.60857,
+            5.45989
+          ]
+        },
+        "public": {
+          "all/all": [
+            222.42732,
+            235.23847
+          ],
+          "long/all": [
+            131.44825,
+            149.48938
+          ],
+          "medium/all": [
+            66.55581,
+            72.0759
+          ],
+          "short/all": [
+            22.14726,
+            25.35505
+          ]
+        }
+      }
+    }
+  }
+}

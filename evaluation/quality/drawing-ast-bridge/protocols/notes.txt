@@ -1,0 +1,2 @@
+Cargo 首次锁依赖时发现祖先目录默认选择非指定镜像，已中止该构建，隔离其数据，改在全新目录只用官方注册表核验。
+The 0.27.3 Node::kind borrow is tree-scoped. The first build of the structure collector caught this at compile time, so the exported capture kind now uses an owned string.

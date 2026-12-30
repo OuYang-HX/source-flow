@@ -1,0 +1,845 @@
+{
+  "elapsedNs": {
+    "100": {
+      "both": {
+        "all-minus-single": {
+          "median": 8745660.5,
+          "n": 24,
+          "p95": 9082368
+        },
+        "cli": {
+          "median": 24922030.5,
+          "n": 24,
+          "p95": 27059865
+        },
+        "cli+reparse": {
+          "median": 35650648.0,
+          "n": 24,
+          "p95": 38934880
+        },
+        "cli-tail": {
+          "median": 10735135.5,
+          "n": 24,
+          "p95": 11794175
+        },
+        "double-all": {
+          "median": 26493112.5,
+          "n": 24,
+          "p95": 26885959
+        },
+        "double-hit": {
+          "median": 23861433.0,
+          "n": 24,
+          "p95": 24803795
+        },
+        "hit-minus-single": {
+          "median": 6113242.5,
+          "n": 24,
+          "p95": 7292647
+        },
+        "match": {
+          "median": 13190315.0,
+          "n": 24,
+          "p95": 15943686
+        },
+        "single": {
+          "median": 17741832.5,
+          "n": 24,
+          "p95": 17957878
+        },
+        "single-minus-match": {
+          "median": 4531765.0,
+          "n": 24,
+          "p95": 5018927
+        },
+        "singleFasterThanHit": 24
+      },
+      "forward": {
+        "all-minus-single": {
+          "median": 8663526.0,
+          "n": 12,
+          "p95": 9082368
+        },
+        "cli": {
+          "median": 24985162.0,
+          "n": 12,
+          "p95": 27059865
+        },
+        "cli+reparse": {
+          "median": 35729066.0,
+          "n": 12,
+          "p95": 38934880
+        },
+        "cli-tail": {
+          "median": 10734080.0,
+          "n": 12,
+          "p95": 13120249
+        },
+        "double-all": {
+          "median": 26474893.0,
+          "n": 12,
+          "p95": 26885959
+        },
+        "double-hit": {
+          "median": 23880054.5,
+          "n": 12,
+          "p95": 24803795
+        },
+        "hit-minus-single": {
+          "median": 6064102.0,
+          "n": 12,
+          "p95": 7292647
+        },
+        "match": {
+          "median": 13242870.0,
+          "n": 12,
+          "p95": 15943686
+        },
+        "single": {
+          "median": 17766518.5,
+          "n": 12,
+          "p95": 22653964
+        },
+        "single-minus-match": {
+          "median": 4507289.5,
+          "n": 12,
+          "p95": 9687964
+        },
+        "singleFasterThanHit": 12
+      },
+      "reverse": {
+        "all-minus-single": {
+          "median": 8803528.5,
+          "n": 12,
+          "p95": 10063623
+        },
+        "cli": {
+          "median": 24770947.0,
+          "n": 12,
+          "p95": 28024081
+        },
+        "cli+reparse": {
+          "median": 35476521.5,
+          "n": 12,
+          "p95": 39302799
+        },
+        "cli-tail": {
+          "median": 10741276.0,
+          "n": 12,
+          "p95": 11278718
+        },
+        "double-all": {
+          "median": 26497617.5,
+          "n": 12,
+          "p95": 27630672
+        },
+        "double-hit": {
+          "median": 23856994.0,
+          "n": 12,
+          "p95": 26039148
+        },
+        "hit-minus-single": {
+          "median": 6146166.0,
+          "n": 12,
+          "p95": 8469550
+        },
+        "match": {
+          "median": 13175754.5,
+          "n": 12,
+          "p95": 16329623
+        },
+        "single": {
+          "median": 17646463.5,
+          "n": 12,
+          "p95": 17937007
+        },
+        "single-minus-match": {
+          "median": 4531765.0,
+          "n": 12,
+          "p95": 4793628
+        },
+        "singleFasterThanHit": 12
+      }
+    },
+    "2": {
+      "both": {
+        "all-minus-single": {
+          "median": 194119.0,
+          "n": 24,
+          "p95": 225259
+        },
+        "cli": {
+          "median": 4478080.0,
+          "n": 24,
+          "p95": 4551128
+        },
+        "cli+reparse": {
+          "median": 4793448.0,
+          "n": 24,
+          "p95": 4887127
+        },
+        "cli-tail": {
+          "median": 312093.5,
+          "n": 24,
+          "p95": 348658
+        },
+        "double-all": {
+          "median": 582427.0,
+          "n": 24,
+          "p95": 593397
+        },
+        "double-hit": {
+          "median": 496523.0,
+          "n": 24,
+          "p95": 582017
+        },
+        "hit-minus-single": {
+          "median": 123039.5,
+          "n": 24,
+          "p95": 181399
+        },
+        "match": {
+          "median": 278119.0,
+          "n": 24,
+          "p95": 310259
+        },
+        "single": {
+          "median": 392738.5,
+          "n": 24,
+          "p95": 422838
+        },
+        "single-minus-match": {
+          "median": 99914.5,
+          "n": 24,
+          "p95": 146399
+        },
+        "singleFasterThanHit": 24
+      },
+      "forward": {
+        "all-minus-single": {
+          "median": 151044.0,
+          "n": 12,
+          "p95": 194679
+        },
+        "cli": {
+          "median": 4511323.5,
+          "n": 12,
+          "p95": 4596999
+        },
+        "cli+reparse": {
+          "median": 4821152.5,
+          "n": 12,
+          "p95": 4926627
+        },
+        "cli-tail": {
+          "median": 312178.5,
+          "n": 12,
+          "p95": 348658
+        },
+        "double-all": {
+          "median": 549102.0,
+          "n": 12,
+          "p95": 589727
+        },
+        "double-hit": {
+          "median": 496523.0,
+          "n": 12,
+          "p95": 594177
+        },
+        "hit-minus-single": {
+          "median": 96635.0,
+          "n": 12,
+          "p95": 184159
+        },
+        "match": {
+          "median": 278753.5,
+          "n": 12,
+          "p95": 314189
+        },
+        "single": {
+          "median": 397798.0,
+          "n": 12,
+          "p95": 431808
+        },
+        "single-minus-match": {
+          "median": 118275.0,
+          "n": 12,
+          "p95": 152940
+        },
+        "singleFasterThanHit": 12
+      },
+      "reverse": {
+        "all-minus-single": {
+          "median": 216984.0,
+          "n": 12,
+          "p95": 227939
+        },
+        "cli": {
+          "median": 4443729.5,
+          "n": 12,
+          "p95": 4551059
+        },
+        "cli+reparse": {
+          "median": 4756433.0,
+          "n": 12,
+          "p95": 4858668
+        },
+        "cli-tail": {
+          "median": 311638.0,
+          "n": 12,
+          "p95": 354379
+        },
+        "double-all": {
+          "median": 585152.0,
+          "n": 12,
+          "p95": 609337
+        },
+        "double-hit": {
+          "median": 497522.5,
+          "n": 12,
+          "p95": 539847
+        },
+        "hit-minus-single": {
+          "median": 133039.5,
+          "n": 12,
+          "p95": 170149
+        },
+        "match": {
+          "median": 276344.0,
+          "n": 12,
+          "p95": 307608
+        },
+        "single": {
+          "median": 367023.0,
+          "n": 12,
+          "p95": 391159
+        },
+        "single-minus-match": {
+          "median": 88669.0,
+          "n": 12,
+          "p95": 118370
+        },
+        "singleFasterThanHit": 12
+      }
+    },
+    "20": {
+      "both": {
+        "all-minus-single": {
+          "median": 1728527.5,
+          "n": 24,
+          "p95": 1877630
+        },
+        "cli": {
+          "median": 8338517.0,
+          "n": 24,
+          "p95": 8674890
+        },
+        "cli+reparse": {
+          "median": 10591166.5,
+          "n": 24,
+          "p95": 10982619
+        },
+        "cli-tail": {
+          "median": 2255904.0,
+          "n": 24,
+          "p95": 2381419
+        },
+        "double-all": {
+          "median": 5344541.0,
+          "n": 24,
+          "p95": 5500284
+        },
+        "double-hit": {
+          "median": 4835982.5,
+          "n": 24,
+          "p95": 5199216
+        },
+        "hit-minus-single": {
+          "median": 1221404.5,
+          "n": 24,
+          "p95": 1576562
+        },
+        "match": {
+          "median": 2678843.0,
+          "n": 24,
+          "p95": 2859337
+        },
+        "single": {
+          "median": 3612043.5,
+          "n": 24,
+          "p95": 3802522
+        },
+        "single-minus-match": {
+          "median": 936015.5,
+          "n": 24,
+          "p95": 1083505
+        },
+        "singleFasterThanHit": 24
+      },
+      "forward": {
+        "all-minus-single": {
+          "median": 1704817.0,
+          "n": 12,
+          "p95": 1877630
+        },
+        "cli": {
+          "median": 8324446.5,
+          "n": 12,
+          "p95": 8674890
+        },
+        "cli+reparse": {
+          "median": 10576671.5,
+          "n": 12,
+          "p95": 10982619
+        },
+        "cli-tail": {
+          "median": 2244200.0,
+          "n": 12,
+          "p95": 2307729
+        },
+        "double-all": {
+          "median": 5323081.0,
+          "n": 12,
+          "p95": 5500284
+        },
+        "double-hit": {
+          "median": 4809358.0,
+          "n": 12,
+          "p95": 5199216
+        },
+        "hit-minus-single": {
+          "median": 1189764.5,
+          "n": 12,
+          "p95": 1576562
+        },
+        "match": {
+          "median": 2685682.5,
+          "n": 12,
+          "p95": 2877116
+        },
+        "single": {
+          "median": 3612043.5,
+          "n": 12,
+          "p95": 3704083
+        },
+        "single-minus-match": {
+          "median": 947040.5,
+          "n": 12,
+          "p95": 1034705
+        },
+        "singleFasterThanHit": 12
+      },
+      "reverse": {
+        "all-minus-single": {
+          "median": 1774447.0,
+          "n": 12,
+          "p95": 1957001
+        },
+        "cli": {
+          "median": 8353261.5,
+          "n": 12,
+          "p95": 8809509
+        },
+        "cli+reparse": {
+          "median": 10612766.0,
+          "n": 12,
+          "p95": 11286808
+        },
+        "cli-tail": {
+          "median": 2257760.0,
+          "n": 12,
+          "p95": 2477299
+        },
+        "double-all": {
+          "median": 5367280.5,
+          "n": 12,
+          "p95": 5805583
+        },
+        "double-hit": {
+          "median": 4847363.0,
+          "n": 12,
+          "p95": 5628955
+        },
+        "hit-minus-single": {
+          "median": 1229485.0,
+          "n": 12,
+          "p95": 1780373
+        },
+        "match": {
+          "median": 2674167.5,
+          "n": 12,
+          "p95": 2719017
+        },
+        "single": {
+          "median": 3607978.0,
+          "n": 12,
+          "p95": 3848582
+        },
+        "single-minus-match": {
+          "median": 933175.0,
+          "n": 12,
+          "p95": 1152105
+        },
+        "singleFasterThanHit": 12
+      }
+    },
+    "500": {
+      "both": {
+        "all-minus-single": {
+          "median": 43984965.0,
+          "n": 24,
+          "p95": 48432978
+        },
+        "cli": {
+          "median": 108017002.0,
+          "n": 24,
+          "p95": 116984888
+        },
+        "cli+reparse": {
+          "median": 161786578.0,
+          "n": 24,
+          "p95": 170333661
+        },
+        "cli-tail": {
+          "median": 53610162.5,
+          "n": 24,
+          "p95": 54742218
+        },
+        "double-all": {
+          "median": 132165321.0,
+          "n": 24,
+          "p95": 136520073
+        },
+        "double-hit": {
+          "median": 118775955.0,
+          "n": 24,
+          "p95": 121120258
+        },
+        "hit-minus-single": {
+          "median": 30580289.5,
+          "n": 24,
+          "p95": 31920566
+        },
+        "match": {
+          "median": 65290016.5,
+          "n": 24,
+          "p95": 65772628
+        },
+        "single": {
+          "median": 88081386.5,
+          "n": 24,
+          "p95": 89778372
+        },
+        "single-minus-match": {
+          "median": 22886365.0,
+          "n": 24,
+          "p95": 24379446
+        },
+        "singleFasterThanHit": 24
+      },
+      "forward": {
+        "all-minus-single": {
+          "median": 43791466.5,
+          "n": 12,
+          "p95": 46099060
+        },
+        "cli": {
+          "median": 108893586.0,
+          "n": 12,
+          "p95": 139501760
+        },
+        "cli+reparse": {
+          "median": 162700112.0,
+          "n": 12,
+          "p95": 192837955
+        },
+        "cli-tail": {
+          "median": 53610162.5,
+          "n": 12,
+          "p95": 54742218
+        },
+        "double-all": {
+          "median": 131942722.0,
+          "n": 12,
+          "p95": 133976598
+        },
+        "double-hit": {
+          "median": 118821848.5,
+          "n": 12,
+          "p95": 121943948
+        },
+        "hit-minus-single": {
+          "median": 30546375.0,
+          "n": 12,
+          "p95": 31920566
+        },
+        "match": {
+          "median": 65337055.0,
+          "n": 12,
+          "p95": 66026998
+        },
+        "single": {
+          "median": 88219385.5,
+          "n": 12,
+          "p95": 90185665
+        },
+        "single-minus-match": {
+          "median": 22910569.5,
+          "n": 12,
+          "p95": 25104475
+        },
+        "singleFasterThanHit": 12
+      },
+      "reverse": {
+        "all-minus-single": {
+          "median": 44573838.0,
+          "n": 12,
+          "p95": 56725640
+        },
+        "cli": {
+          "median": 107905769.5,
+          "n": 12,
+          "p95": 111405862
+        },
+        "cli+reparse": {
+          "median": 161689742.5,
+          "n": 12,
+          "p95": 164714189
+        },
+        "cli-tail": {
+          "median": 53632783.5,
+          "n": 12,
+          "p95": 56702920
+        },
+        "double-all": {
+          "median": 132484086.0,
+          "n": 12,
+          "p95": 144534868
+        },
+        "double-hit": {
+          "median": 118775955.0,
+          "n": 12,
+          "p95": 121120258
+        },
+        "hit-minus-single": {
+          "median": 30672645.0,
+          "n": 12,
+          "p95": 33285416
+        },
+        "match": {
+          "median": 65247087.0,
+          "n": 12,
+          "p95": 65772628
+        },
+        "single": {
+          "median": 88028481.5,
+          "n": 12,
+          "p95": 88810050
+        },
+        "single-minus-match": {
+          "median": 22841269.5,
+          "n": 12,
+          "p95": 23546172
+        },
+        "singleFasterThanHit": 12
+      }
+    }
+  },
+  "errors": [],
+  "ok": true,
+  "runtime": {
+    "grammarAbi": 14,
+    "manifest": "6fd2da76b3e25631b8168b653ddbb2f4267870814f25b621c7364db5489b8ae9",
+    "maximumAbi": 15,
+    "minimumAbi": 13,
+    "plan": "4c622d7023654b7fb80f36f597ae50a491fe5c646d34acf4e12cb5b418c34479",
+    "preloadAndIntegrityNs": 10098112,
+    "rule": "790e12f430de8f0cb9174da7b78630125b072ef0083d3f9e6dd37e9c89a81a5b",
+    "ruleSetupNs": 293449
+  },
+  "samples": {
+    "measured": 480,
+    "warmup": 50
+  },
+  "scores": {
+    "100": {
+      "45c52e44e843dfa186aee322897790e382b9a92e79cc42647565d8cb0a086064": {
+        "details": {
+          "correct": 200,
+          "extra": 0,
+          "missing": 0
+        },
+        "keys": {
+          "correct": 200,
+          "extra": 0,
+          "missing": 0
+        }
+      },
+      "f9123b6deb0a584e05afa5d3cc8820079ae96bfc1bb3116f898b87cf8d16f3f8": {
+        "keys": {
+          "correct": 200,
+          "extra": 0,
+          "missing": 0
+        }
+      }
+    },
+    "2": {
+      "916a725487d9678fbc6da0d268ff06be838c47c34c73b791de80227334e61a28": {
+        "keys": {
+          "correct": 4,
+          "extra": 0,
+          "missing": 0
+        }
+      },
+      "95608e4201b45d0531c825a44bd7897fce06f6b245917aaea0e5dbbb05fa072d": {
+        "details": {
+          "correct": 4,
+          "extra": 0,
+          "missing": 0
+        },
+        "keys": {
+          "correct": 4,
+          "extra": 0,
+          "missing": 0
+        }
+      }
+    },
+    "20": {
+      "2d401c6a57667927eef57bb66f3091d2e6fe1b7b7174218f44d1619425aa7510": {
+        "keys": {
+          "correct": 40,
+          "extra": 0,
+          "missing": 0
+        }
+      },
+      "302714719ba8da75ae9c3f79b5a64538bc9e5514cb4a2fd361f37525a4679337": {
+        "details": {
+          "correct": 40,
+          "extra": 0,
+          "missing": 0
+        },
+        "keys": {
+          "correct": 40,
+          "extra": 0,
+          "missing": 0
+        }
+      }
+    },
+    "500": {
+      "2a9596315dab0651f2daf33e830027acc3bc52a3ac9f887415573ea8c435a37d": {
+        "keys": {
+          "correct": 1000,
+          "extra": 0,
+          "missing": 0
+        }
+      },
+      "609e9a605f793d2fd487d0a33a9efa1ca3f54b0a4547327da8339ec61d22d2f6": {
+        "details": {
+          "correct": 1000,
+          "extra": 0,
+          "missing": 0
+        },
+        "keys": {
+          "correct": 1000,
+          "extra": 0,
+          "missing": 0
+        }
+      }
+    },
+    "controls": {
+      "937d3bbda9e757a6dff0a0f7d5da108c873d7b739eeffa69ef8d0981601bec8f": {
+        "details": {
+          "correct": 7,
+          "extra": 0,
+          "missing": 0
+        },
+        "keys": {
+          "correct": 7,
+          "extra": 0,
+          "missing": 0
+        }
+      },
+      "fc5adbe87957b2562c8bcb98d87be999e48aaf9f5f3ec3117c74e18269b704af": {
+        "keys": {
+          "correct": 7,
+          "extra": 0,
+          "missing": 0
+        }
+      }
+    }
+  },
+  "stability": {
+    "100": {
+      "fullAnswers": 1,
+      "keys": 1,
+      "rawStreams": 1
+    },
+    "2": {
+      "fullAnswers": 1,
+      "keys": 1,
+      "rawStreams": 1
+    },
+    "20": {
+      "fullAnswers": 1,
+      "keys": 1,
+      "rawStreams": 1
+    },
+    "500": {
+      "fullAnswers": 1,
+      "keys": 1,
+      "rawStreams": 1
+    },
+    "controls": {
+      "fullAnswers": 1,
+      "keys": 1,
+      "rawStreams": 1
+    }
+  },
+  "workloads": {
+    "100": {
+      "bytes": 52350,
+      "declarations": 400,
+      "digest": "051cff54759a6722346cfe58013ba2a4d0301aae85b07bf6a34749d8e71d45ae",
+      "expected": "feffe5dabc013fcbdc609edb804e02c36c05f2356788c90e5e5afb5ce70ec04c",
+      "files": 100,
+      "matches": 200,
+      "references": 700
+    },
+    "2": {
+      "bytes": 1047,
+      "declarations": 8,
+      "digest": "57ee90e2678aa217150e1c8ac192b52ace9fea6ce21b5aab7d8be65e7bf3dd04",
+      "expected": "1134506fbe61202c0a7b9dfc77745d745bf7f2480cbd6287d29cbe5fe7cefd0a",
+      "files": 2,
+      "matches": 4,
+      "references": 14
+    },
+    "20": {
+      "bytes": 10470,
+      "declarations": 80,
+      "digest": "18ef796a547087a48413c331753d97a7bf3114103974c8486bf95be95e8ce092",
+      "expected": "c57e582845efe0a1f13bf32477127f30098d6a05338c9e40ad6dd1b31f432d4a",
+      "files": 20,
+      "matches": 40,
+      "references": 140
+    },
+    "500": {
+      "bytes": 261750,
+      "declarations": 2000,
+      "digest": "ca91533906d5e5374bb7dfee099a57890911f2fb5c02d1792f1178ae4be9ccf4",
+      "expected": "a3e1b6db4b4bb8cfb235a42dcf65fe730e0d03f3ccb046e33893441ad34f52fd",
+      "files": 500,
+      "matches": 1000,
+      "references": 3500
+    },
+    "controls": {
+      "bytes": 693,
+      "declarations": 6,
+      "digest": "f41c64661dc36780ea5861f1744aed225381abc4d32501a18bf8494cc165c93e",
+      "expected": "0bd6b2dffd05ce57ba43e2f4b62dfe911ba3ed79f120fa248bf854d1d4cbd7f6",
+      "files": 8,
+      "matches": 7,
+      "references": 9
+    }
+  }
+}

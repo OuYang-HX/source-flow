@@ -24,3 +24,19 @@ tests/test_receiver_transfer.py text eol=lf
 evaluation/quality/receiver_sanity.md text eol=lf
 tests/test_receiver_sanity.py text eol=lf
 evaluation/quality/query_outline.md text eol=lf
+evaluation/quality/rust_flow/** text eol=lf
+evaluation/quality/drawing-ast-bridge/** text eol=lf
+evaluation/quality/live_compare.md text eol=lf
+tests/test_live_compare.py text eol=lf
+# Reproduction uses the exact bytes of independently registered protocols.
+# The original digests include one final empty line in these specific files.
+evaluation/quality/drawing-ast-bridge/README.md whitespace=-blank-at-eof
+evaluation/quality/drawing-ast-bridge/evidence/cargo-tests.txt whitespace=-blank-at-eof
+evaluation/quality/drawing-ast-bridge/protocols/plan.md whitespace=-blank-at-eof
+evaluation/quality/drawing-ast-bridge/register.py whitespace=-blank-at-eof
+evaluation/quality/live_compare.md whitespace=-blank-at-eof
+evaluation/quality/live_compare.py whitespace=-blank-at-eof
+evaluation/quality/live_fixtures.py whitespace=-blank-at-eof
+evaluation/quality/live_truth.py whitespace=-blank-at-eof
+evaluation/quality/live_recount.py whitespace=-blank-at-eof
+tests/test_live_compare.py whitespace=-blank-at-eof

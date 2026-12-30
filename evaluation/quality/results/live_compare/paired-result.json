@@ -1,0 +1,135 @@
+{
+  "ledger": "c0bb5e6c3320d8f04b04df4a25fc963bc33dcb95e30515c0210ce33a39178cef",
+  "receipt": "cebaaf5d05b25744f6100b4f6b976c59efeaffa3f17d546bd64681e95bbdb303",
+  "results": {
+    "original": {
+      "checks": 6744,
+      "equivalent": true,
+      "failures": 0,
+      "milliseconds": {
+        "kernel": {
+          "all/all": [
+            93.94325,
+            98.20332
+          ],
+          "long/all": [
+            68.5045,
+            70.77691
+          ],
+          "medium/all": [
+            20.29942,
+            22.48661
+          ],
+          "short/all": [
+            4.60458,
+            5.46366
+          ]
+        },
+        "public": {
+          "all/all": [
+            217.33175,
+            231.74127
+          ],
+          "long/all": [
+            127.81087,
+            135.05516
+          ],
+          "medium/all": [
+            65.23884,
+            68.68036
+          ],
+          "short/all": [
+            21.82558,
+            24.72708
+          ]
+        }
+      }
+    },
+    "python": {
+      "checks": 6744,
+      "equivalent": true,
+      "failures": 0,
+      "milliseconds": {
+        "kernel": {
+          "all/all": [
+            50.10244,
+            53.5522
+          ],
+          "long/all": [
+            34.8054,
+            37.49696
+          ],
+          "medium/all": [
+            11.6799,
+            14.1089
+          ],
+          "short/all": [
+            3.51885,
+            5.09827
+          ]
+        },
+        "public": {
+          "all/all": [
+            176.9217,
+            193.18607
+          ],
+          "long/all": [
+            98.38166,
+            112.25267
+          ],
+          "medium/all": [
+            55.80385,
+            68.09972
+          ],
+          "short/all": [
+            20.73163,
+            23.47418
+          ]
+        }
+      }
+    },
+    "rust": {
+      "checks": 6744,
+      "equivalent": true,
+      "failures": 0,
+      "milliseconds": {
+        "kernel": {
+          "all/all": [
+            12.73685,
+            14.3055
+          ],
+          "long/all": [
+            6.63077,
+            8.46429
+          ],
+          "medium/all": [
+            4.30248,
+            5.93756
+          ],
+          "short/all": [
+            1.64296,
+            1.88763
+          ]
+        },
+        "public": {
+          "all/all": [
+            137.69858,
+            157.02522
+          ],
+          "long/all": [
+            68.54153,
+            84.96514
+          ],
+          "medium/all": [
+            49.27115,
+            61.29265
+          ],
+          "short/all": [
+            18.87908,
+            21.50135
+          ]
+        }
+      }
+    }
+  }
+}

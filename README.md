@@ -1,4 +1,4 @@
-# source-flow 0.31.0
+# source-flow 0.32.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -9,6 +9,8 @@
 **已有 ast-grep 规则时，建议先用 `--facts state`。** 它沿命中表达式的控制流前驱查找赋值、条件、直接调用和对象写入，输出可核对的证据。需要追问时加 `reaching` 查定义与使用，或加 `constraints` 查区间和空值。见[四条真实匹配的完整示例](evaluation/dataflow.md)和[适用边界](evaluation/dataflow.md#支持范围)。
 
 **连续检视多个 PR 时**，可以在同一个 Python 进程里为每个版本新建 `Inspector`，用 [`annotate` 接收 ast-grep 记录](evaluation/quality/batches.md)。100 个 Java 小文件合计约 51 KiB，200 个查询，从扫描到输出的中位耗时在两台 Linux 机器上为 140 和 266 毫秒，在 Windows 上为 274 毫秒。每批另起 Python 进程时分别为 278、486、811 毫秒。数据来自受控的双文件示例，未包含 Git 或模型耗时。
+
+**文件多或命中密集时**，用 [`--java-index declarations` 和 `--window 256`](evaluation/quality/scaling.md) 按需扩展直接调用查询，逐行消费 NDJSON。窗口会重新分配局部分析预算。源码和语法树仍保存在内存中，能答出更多问题也会增加总耗时。
 
 ## 程序分析能力
 
@@ -463,6 +465,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.30 调用与条件](evaluation/quality/projections.md)区分 Java 声明和实际执行的方法，增加按需的分支写入、对象关系、类型划分和 SQL 外层结构查询。[累计矩阵](evaluation/quality/results/projections/overview.csv)涉及 186/957 个编号。6 个有独立评分，101 个有条件事实，79 个只有语法样例。固定 Java 算术实验证实，换用更复杂的求解器后送审量没有进一步下降。
 
 [0.31 批量检视](evaluation/quality/batches.md)加入进程内 `Inspector.annotate`，复用求解器进程并校验匹配位置，提供三台机器的分项计时和可复现实验。新增字段映射契约后，[累计矩阵](evaluation/quality/results/batches/overview.csv)涉及 187/957 个编号，其中 6 个有独立评分、102 个有条件事实、79 个仅有语法样例。
+
+[0.32 大批量查询和 Rust 实验](evaluation/quality/scaling.md)增加按声明计量的 Java 直接调用索引和 `annotate` 查询窗口。保留同一快照内的完整声明，分批释放局部分析结果。主包使用优化后的 Python 活跃变量求解器，Rust 实验独立复核。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
