@@ -38,7 +38,7 @@ def _fact_summary(side: dict) -> dict:
             must = sum(pair["relation"] == "must" for pair in fact["pairs"])
             info.update(point=fact["point"], mustAlias=must, mayAlias=len(fact["pairs"]) - must,
                         mutations=len(fact["mutations"]), effects=fact["effects"])
-        if name in {"state", "constraints", "types"}:
+        if name in {"state", "constraints", "integer_state", "integer_constraints", "types"}:
             for field in ("nullness", "basis", "elementKind", "point"):
                 if field in fact:
                     info[field] = fact[field]
@@ -173,6 +173,13 @@ def _fact_summary(side: dict) -> dict:
                 info.update(point=fact["point"], allocations=len(fact["allocations"]),
                             callCount=len(fact["calls"]), fields=len(fact["fields"]),
                             assumptions=fact["assumptions"])
+        if name == "int_summaries" and "status" in fact:
+            info.update(status=fact["status"], parameters=len(fact["parameters"]),
+                        assumptions=fact["assumptions"])
+        if name == "completion_order" and "status" in fact:
+            info.update(status=fact["status"], assumptions=fact["assumptions"])
+            if fact["complete"]:
+                info.update(inputCount=fact["inputCount"], entered=fact["entered"], exits=fact["exits"])
         if name == "event_protocol" and "status" in fact:
             info.update(phase=fact["phase"], status=fact["status"], events=len(fact["events"]),
                         states=len(fact["states"]), witnesses=len(fact["witnesses"]),
@@ -196,7 +203,7 @@ def _fact_summary(side: dict) -> dict:
             info["uses"] = len(uses)
             info["initialization"] = {key: sum(u["status"] == key for u in uses)
                                       for key in ("assigned", "implicit", "unassigned", "mixed", "unknown")}
-        if name in {"state", "constraints", "types", "value", "reachability"} and fact.get("evidence"):
+        if name in {"state", "constraints", "integer_state", "integer_constraints", "types", "value", "reachability"} and fact.get("evidence"):
             # Deduplicate positions and retain a short, source-free explanation.
             sites = list(dict.fromkeys((s["file"], s["line"], s["role"])
                                        for s in fact["evidence"] if s["role"] != "signature"))

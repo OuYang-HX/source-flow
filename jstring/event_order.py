@@ -21,8 +21,8 @@ class OrderContract:
     predecessor: Node
 
 
-_LANGUAGES = {"java", "javascript", "typescript", "tsx", "arkts", "python", "go", "c", "cpp"}
-_FUNCTIONS = {"function_definition", "function_declaration", "method_declaration", "method_definition"}
+_LANGUAGES = {"java", "javascript", "typescript", "tsx", "arkts", "python", "go", "c", "cpp", "rust"}
+_FUNCTIONS = {"function_definition", "function_declaration", "method_declaration", "method_definition", "function_item"}
 _STATEMENTS = {
     "expression_statement", "assignment_statement", "short_var_declaration",
     "inc_statement", "dec_statement", "local_variable_declaration", "lexical_declaration",
@@ -66,6 +66,10 @@ def _bind(flow, file, node, unit, contract):
             raise _Unknown("events must belong to one function in the selected tree")
     except ValueError as exc:
         raise _Unknown("event nesting limit exceeded") from exc
+    if unit.lang == "rust":
+        from .rust_events import validate
+        validate(unit.node)
+        return
     if unit.lang in {"c", "cpp"} and any(s in data for s in (b"#", b"%:", b"??", b"\\\n", b"\\\r")):
         raise _Unknown("preprocessing outside the statement model")
     if unit.lang == "java" and b"\\u" in data:
@@ -83,6 +87,10 @@ def _location(file, node, report, owners):
     if index is None or report["blocks"][index]["kind"] not in {"statement", "break", "continue", "return"}:
         raise _Unknown("expected an atomic statement event")
     owner = owners[index]
+    if owners[0].type == "function_item":
+        from .rust_events import anchor
+        anchor(node, owner)
+        return dict(file=file, block=index, **position(node))
     if owner.type not in _STATEMENTS:
         raise _Unknown("unsupported statement event")
     if node != owner:

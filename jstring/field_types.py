@@ -10,7 +10,8 @@ from .symbols import Owner, _modifiers
 class JavaFields:
     """Cache only facts obtained from the supplied snapshot's closed class index."""
 
-    def __init__(self, resolver):
+    def __init__(self, resolver, *, storage_type=declared):
+        self.storage_type = storage_type
         self.resolver = resolver
         self.cache = {}
         self.members = {}
@@ -69,7 +70,7 @@ class JavaFields:
                     if token in fields or _modifiers(member) & {"static", "volatile", "final"}:
                         fields[token] = None
                     else:
-                        kind = declared(name, "java")
+                        kind = self.storage_type(name, "java")
                         fields[token] = (kind, Step(source, member, "field")) if kind != "unknown" else None
             self.members[cls] = fields
         return self.members[cls].get(key)

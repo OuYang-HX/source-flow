@@ -179,7 +179,7 @@ def binary(op, a, b, lang):
     return UNKNOWN.via(steps)
 
 
-def narrow(value, op, test, lang):
+def narrow(value, op, test, lang, *, bound=_integer):
     """Meet a typed value with one simple predicate. None means contradiction."""
     if test is None:
         if not ((lang == "python" and op in {"is", "is not"})
@@ -202,16 +202,16 @@ def narrow(value, op, test, lang):
     lo, hi = value.lower, value.upper
     try:
         if op in {"==", "===", ">", ">="}:
-            floor = _integer(test + int(op == ">"), lang)
+            floor = bound(test + int(op == ">"), lang)
             lo = max(lo, floor) if lo is not None else floor
         if op in {"==", "===", "<", "<="}:
-            ceiling = _integer(test - int(op == "<"), lang)
+            ceiling = bound(test - int(op == "<"), lang)
             hi = min(hi, ceiling) if hi is not None else ceiling
         if op in {"!=", "!=="}:
             if lo == test:
-                lo = _integer(lo + 1, lang)
+                lo = bound(lo + 1, lang)
             if hi == test:
-                hi = _integer(hi - 1, lang)
+                hi = bound(hi - 1, lang)
     except _Unknown:
         return value
     if lo is not None and hi is not None and lo > hi:

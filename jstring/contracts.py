@@ -139,6 +139,22 @@ def _bind(ev, file, node, fact, obj):
         inputs = tuple(tuple(_flag(n) for n in _array(row, 8))
                        for row in _array(obj["inputs"], 256))
         return describe, AssertionContract(file, node, inputs)
+    if fact == "int_summaries":
+        from .int_summaries import IntSummaryContract, describe
+        _shape(obj, "intervals")
+        pairs = []
+        for pair in _array(obj["intervals"], 4):
+            _require(len(_array(pair, 2)) == 2, "expected a closed interval")
+            pairs.append(tuple(_int(value, -(1 << 31), (1 << 31)-1) for value in pair))
+        return describe, IntSummaryContract(file, node, tuple(pairs))
+    if fact == "completion_order":
+        from .completion_order import CompletionContract, describe
+        _shape(obj, "following")
+        following = []
+        for row in _array(obj["following"], 4):
+            _shape(row, "start", "end")
+            following.append(_span(ev, file, row))
+        return describe, CompletionContract(file, node, tuple(following))
     if fact == "event_protocol":
         from .event_protocol import ProtocolContract, describe
         _shape(obj, "events", "initial", "allowed", "phase")

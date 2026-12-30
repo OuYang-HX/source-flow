@@ -54,6 +54,12 @@ class _Site:
         else:
             data = dict(self.facts)
             if not include_values:
+                if "int_summaries" in data:
+                    data["int_summaries"] = {k: v for k, v in data["int_summaries"].items()
+                                             if k not in {"inputs", "values", "sites"}}
+                if "completion_order" in data:
+                    data["completion_order"] = {k: v for k, v in data["completion_order"].items()
+                                                if k not in {"executions", "witnesses"}}
                 if "assertion_paths" in data:
                     fact = data["assertion_paths"] = dict(data["assertion_paths"])
                     for mode in ("enabled", "disabled"):
@@ -65,7 +71,8 @@ class _Site:
                     data["contexts"] = dict(data["contexts"], contexts=[
                         {k: v for k, v in row.items() if k != "value"}
                         for row in data["contexts"]["contexts"]])
-                for key in ("value", "interproc", "state", "constraints", "relations", "conversions",
+                for key in ("value", "interproc", "state", "constraints", "integer_state", "integer_constraints",
+                            "relations", "conversions",
                             "shifts", "shift_operands", "quotients", "guards", "truth", "text_units",
                             "sql_logic", "representation", "iterations", "declared_truth", "boxing",
                             "path_counts", "invocations", "api_contracts", "sql_indexes", "number_formats",

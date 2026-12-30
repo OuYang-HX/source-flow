@@ -4,7 +4,7 @@ from __future__ import annotations
 from . import object_syntax as syntax
 from .direct_calls import Unresolved, arguments
 from .domain import UNKNOWN, Limit, Step, binary, evidence, join, literal
-from .predicates import _BINARY, _NOT, assume, condition_node, converted, java_var_integer_storage, parts, truth
+from .predicates import JAVA_STORAGE, _BINARY, _NOT, assume, condition_node, converted, java_var_integer_storage, parts, truth
 from .scalar import _JS, _NUMBER, scalar
 from .state_objects import Objects
 
@@ -27,6 +27,8 @@ def _operator(target):
 
 
 class Interpreter(Objects):
+    assume = staticmethod(assume)
+
     def __init__(self, flow, block, frame):
         self.flow, self.block, self.frame = flow, block, frame
         self.lang, self.file = flow.ir.lang, flow.file
@@ -156,8 +158,8 @@ class Interpreter(Objects):
     def _arm(self, condition, yes, frame, steps):
         self.frame = frame.copy()
         self.frame.guards = evidence(self.frame.guards, steps, {Step(self.file, condition, "guard")})
-        return assume(condition, yes, self.frame, self.flow.ir,
-                      c_bool=self.flow.c_bool, constants=self.constants)
+        return self.assume(condition, yes, self.frame, self.flow.ir,
+                           c_bool=self.flow.c_bool, constants=self.constants)
 
     def logical(self, left, value, op, right):
         known = truth(value, self.lang)
@@ -219,6 +221,13 @@ class Interpreter(Objects):
                 return UNKNOWN.via(result.steps)
         return result
 
+    def _compound(self, op, current, value, slot, location):
+        if op in {"++", "--"}:
+            return binary(op[0], current, literal(1), self.lang)
+        if op in {"+=", "-=", "*=", "/=", "%=", "//="}:
+            return binary(op[:-1], current, value, self.lang)
+        return UNKNOWN
+
     def transfer(self, ins):
         self.flow.budget.spend()
         a, slot = ins.action, ins.slot
@@ -256,13 +265,7 @@ class Interpreter(Objects):
             if self.lang == "python" and (current.ref is not None or current.kind == "unknown"):
                 # Python in-place operations can mutate a list through any alias.
                 self.frame.forget(self.lang, {Step(self.file, ins.region, "in-place-update")})
-            op = _operator(a.target)
-            if op in {"++", "--"}:
-                value = binary(op[0], current, literal(1), self.lang)
-            elif op in {"+=", "-=", "*=", "/=", "%=", "//="}:
-                value = binary(op[:-1], current, value, self.lang)
-            else:
-                value = UNKNOWN
+            value = self._compound(_operator(a.target), current, value, slot, location)
         role = "field-write" if a.kind == "store" else "definition"
         value = value.via(self.frame.guards, {Step(self.file, ins.region, role)})
         if a.kind == "store":
@@ -274,6 +277,10 @@ class Interpreter(Objects):
                 storage = self.flow.storage[slot]
                 if a.compound and self.lang == "java" and storage == "infer" and current.kind == "integer":
                     storage = java_var_integer_storage(slot, self.flow.ir.bindings, self.flow.storage)
-                value = converted(value, storage)
+                if a.compound and storage in JAVA_STORAGE:
+                    from .integer_storage import store
+                    value = store(value, storage, wrap=True)
+                else:
+                    value = converted(value, storage)
             self.frame.env[slot] = value
         self.record(a.target, value)

@@ -26,12 +26,13 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "argument_origins", "sql_projection", "comparands", "binding_paths", "event_order",
                "copy_members", "text_comparison", "return_origins", "call_binding", "size_measure",
                "object_paths", "event_protocol", "declaration_binding", "exception_routes",
-               "assertion_paths", "module_bindings")
+               "assertion_paths", "module_bindings", "int_summaries", "completion_order")
+_INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
 _RESOLVER_ONLY = frozenset({"arity", "call_binding", "declaration_binding"})
 SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "conversions",
                "identities", "slice", "shifts", "quotients", "loops", "callers", "guards", "binding", "arity",
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
-               "use_paths", "truth", "shift_operands", "text_units", "extensions", *_ADDITIONAL)
+               "use_paths", "truth", "shift_operands", "text_units", "extensions", *_ADDITIONAL, *_INTEGER_FACTS)
 _LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic",
                   "representation", "iterations", "uses", "arguments", "promotions", "use_paths", "truth",
                   "shift_operands", "text_units", "extensions", *_ADDITIONAL}
@@ -339,8 +340,11 @@ def _detach_flow(report):
     return result
 
 
+_FLOW_FACTS = frozenset({"state", "constraints", "reachability", *_INTEGER_FACTS})
+
+
 def _detach_facts(data):
-    return {name: _detach_flow(report) if name in {"state", "constraints", "reachability"}
+    return {name: _detach_flow(report) if name in _FLOW_FACTS
             else _detach(report) for name, report in data.items()}
 
 
@@ -362,7 +366,7 @@ class Inspector:
         self._dependencies = self._callers = None
         self._contexts = None
         self._special = self._python = None
-        self._projections = None
+        self._projections = self._integer_flow = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
         view = Inspector(self.evaluator.updated(sources, languages=languages))
@@ -534,6 +538,10 @@ class Inspector:
             from .call_binding import describe
         elif key == "declaration_binding":
             from .declaration_binding import describe
+        elif key == "int_summaries":
+            from .int_summaries import describe
+        elif key == "completion_order":
+            from .completion_order import describe
         elif key == "event_protocol":
             from .event_protocol import describe
         elif key == "exception_routes":
@@ -597,6 +605,15 @@ class Inspector:
         if key == "dominance":
             from .control_plus import describe
             return describe(unit, node)
+        if key in _INTEGER_FACTS:
+            if unit.lang != "java":
+                return dict(complete=False, reasons=["requires Java integral storage"])
+            if self._integer_flow is None:
+                from .integer_calls import IntegerCalls
+                from .integer_storage import IntegerFlow
+                resolver = IntegerCalls(self.evaluator, unit_for=self._unit)
+                self._integer_flow = IntegerFlow(self.evaluator, resolver, self._unit)
+            return self._integer_flow.describe(_INTEGER_FACTS[key], file, node, unit)
         self._ensure_resolver()
         if key == "types":
             return self._resolver.types.describe(file, node)
@@ -684,13 +701,14 @@ class Inspector:
         if "value" in names:
             # Explicit state requests can also answer an otherwise incomplete
             # expression value. Keep the cheap standalone pass independent of CFGs.
-            if "state" in names:
+            if "state" in names or "integer_state" in names:
+                source = "state" if "state" in names else "integer_state"
                 for node, data in answers.items():
-                    state = data["state"]
+                    state = data[source]
                     if (node is not None and node.type not in FUNCTIONS and not data["value"]["complete"]
                             and state["complete"] and "value" in state):
                         data["value"] = dict(complete=True, reasons=[], kind=state["kind"],
-                                             value=state["value"], basis="state",
+                                             value=state["value"], basis=source,
                                              evidence=state["evidence"])
             # Only pay for the string adapter on expressions the scalar pass
             # could not resolve. Retain cross-file and finite string evidence.

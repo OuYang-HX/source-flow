@@ -206,7 +206,7 @@ class Instruction:
 class Instructions:
     """The same lowering feeds reaching definitions, constraints and scalar state."""
 
-    def __init__(self, unit):
+    def __init__(self, unit, *, embedded=None):
         self.node, self.lang = unit.node, unit.lang
         self.graph = unit.cfg
         layout = self.graph.describe(unit.node, handles_choices=True)
@@ -250,6 +250,13 @@ class Instructions:
                     actions = (Action("catch", target),) if target is not None else ()
                 else:
                     actions = _lower(node, unit.lang, kind)
+                    if embedded is not None and actions == _UNKNOWN and self.graph is unit.cfg:
+                        # Only the specialized interpreter understands nested
+                        # writes. Require explicit accounting for every target.
+                        extra = embedded(node, kind, self.bindings)
+                        if extra is not None:
+                            actions, nested = extra
+                            writes.difference_update(nested)
                 for action in actions:
                     if action.kind == "unknown":
                         problems.add("unsupported instruction: " + node.type)

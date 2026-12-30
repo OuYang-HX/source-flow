@@ -23,6 +23,14 @@ def _normalize(folder, name, digest):
     data = json.loads((folder / name).read_bytes())
     _check(type(data) is dict, "unexpected changed evidence " + name)
     fields = []
+    if name in {"assertion_paths.json", "event_protocol.json"} and "uncompressed" in data:
+        from . import routes
+        module = routes.events if name == "event_protocol.json" else routes.assertions
+        _check(data.get("engine") == digest and all("repeat" not in r for r in data["rows"]),
+               "unexpected repeated observation")
+        routes.expand(module, data)
+        data["uncompressed"] = None
+        fields.append("uncompressed")
     for key in ("engine", "engineSha256"):
         if key in data:
             _check(data[key] == digest, "invalid embedded engine " + name)

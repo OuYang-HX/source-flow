@@ -51,8 +51,7 @@ def _shape(node, lang, owner, file):
     if parent and parent.type == "variable_declarator":
         parent = parent.parent
     hint = parent.child_by_field_name("type") if parent else None
-    element = {b"int": "integer", b"boolean": "boolean", b"String": "string",
-               b"double": "float"}.get(hint.text.removesuffix(b"[]")) if hint else None
+    element = owner.java_elements.get(hint.text.removesuffix(b"[]")) if hint else None
     return "array", element or "unknown"
 
 

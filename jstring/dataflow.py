@@ -15,7 +15,7 @@ from .cycles import cyclic
 from .direct_calls import Unresolved
 from .domain import UNKNOWN, Address, Datum, Limit, Step, evidence, join, literal
 from .field_types import JavaFields
-from .predicates import assume, converted, declared, truth
+from .predicates import converted, declared, truth
 from .review_scope import _CONTAINERS
 from .scalar import scalar
 from .state_expressions import Interpreter
@@ -64,7 +64,7 @@ def _entry(ir, file, storage, args, heap):
 class _Analysis:
     def __init__(self, owner, file, unit, budget, *, args=None, heap=None, context=(), stack=(),
                  repeated=False):
-        self.owner, self.file, self.ir = owner, file, unit.ir
+        self.owner, self.file, self.ir = owner, file, owner.instructions(unit)
         self.context, self.budget = context, budget
         self.stack = (*stack, unit.node)
         self.repeated, self.capture = repeated, not stack
@@ -77,7 +77,9 @@ class _Analysis:
             return
         self.c_bool = partial(owner.ev._c_bool_context, file) if unit.lang == "c" else None
         c_bool = self.c_bool if unit.node.type == "function_definition" else None
-        storage = self.storage = {slot: declared(slot, unit.lang, c_bool=c_bool) for slot in self.ir.slots}
+        # The optional width-aware interpreter shares IR, never flow facts.
+        self.storage_type = owner.storage_type
+        storage = self.storage = {slot: self.storage_type(slot, unit.lang, c_bool=c_bool) for slot in self.ir.slots}
         self.cycles = cyclic(self.ir.edges, [[dst for dst, _ in s] for s in self.ir.succ])
         self.body = unit.node.child_by_field_name("body")
         self.frontier = [None] * len(self.ir.code)
@@ -155,7 +157,7 @@ class _Analysis:
             visits[src] += 1
             start_steps, start_calls = self.budget.remaining, self.budget.calls
             self.budget.spend(1 + len(incoming[src].env) // 8 + len(incoming[src].heap))
-            run = Interpreter(self, src, incoming[src].copy())
+            run = self.owner.interpreter(self, src, incoming[src].copy())
             throwing = any(k == "exception" for _, k in ir.succ[src])
             partial = incoming[src] if throwing else None
             for ins in ir.code[src]:
@@ -182,7 +184,7 @@ class _Analysis:
                     out = run.frame.copy()
                     test = ir.nodes[src]
                     out.guards = evidence(out.guards, run.test.steps, {Step(self.file, test, "guard")})
-                    if not assume(test, yes, out, ir, c_bool=self.c_bool, constants=run.constants):
+                    if not run.assume(test, yes, out, ir, c_bool=self.c_bool, constants=run.constants):
                         continue
                 elif label in {"case", "default", "no-match"}:
                     out = run.frame.copy()
@@ -244,7 +246,8 @@ class _Analysis:
             return value
         lang = self.owner.ev.language_of(target.file)
         unit = self.owner.unit_for(target.unit, lang)
-        if unit.ir.reasons or tuple(unit.ir.params) != target.params:
+        ir = self.owner.instructions(unit)
+        if ir.reasons or tuple(ir.params) != target.params:
             return run.opaque(node, "unsupported-callee")
         c_bool = partial(self.owner.ev._c_bool_context, target.file) if lang == "c" else None
         if lang in {"c", "cpp", "rust"} and any(
@@ -267,7 +270,7 @@ class _Analysis:
                           for address, shape in end.heap.items()}
         if end.result is None:
             return UNKNOWN.via(steps)
-        return converted(end.result, declared(target.unit, lang, result=True, c_bool=c_bool)).via(steps)
+        return converted(end.result, self.storage_type(target.unit, lang, result=True, c_bool=c_bool)).via(steps)
 
     def query(self, node):
         if self.reasons:
@@ -275,7 +278,8 @@ class _Analysis:
         if node == self.ir.node:
             if self.exit is None or self.exit.result is None:
                 return UNKNOWN, ["no modeled return value"]
-            value = converted(self.exit.result, declared(self.ir.node, self.ir.lang, result=True, c_bool=self.c_bool))
+            kind = self.storage_type(self.ir.node, self.ir.lang, result=True, c_bool=self.c_bool)
+            value = converted(self.exit.result, kind)
             return value, []
         values = [row[node] for row in self.observed.values() if node in row]
         if not values:
@@ -345,11 +349,19 @@ def _render(key, value, reasons):
 class DataFlow:
     """Bounded to one Inspector. No query data is shared with an updated snapshot."""
 
+    interpreter = Interpreter
+    storage_type = staticmethod(declared)
+    java_elements = {b"int": "integer", b"boolean": "boolean", b"String": "string", b"double": "float"}
+
+    @staticmethod
+    def instructions(unit):
+        return unit.ir
+
     def __init__(self, evaluator, resolver, unit_for, *, calls=None):
         self.ev, self.resolver, self.unit_for = evaluator, resolver, unit_for
         self.calls = calls or CallValues(evaluator, resolver, unit_for=unit_for)
         self.names = BuiltinNames(evaluator)
-        self.fields = JavaFields(resolver)
+        self.fields = JavaFields(resolver, storage_type=self.storage_type)
         self.cache, self.literals, self.failed = OrderedDict(), {}, OrderedDict()
         self.primitive_files = {}
         self.reports = OrderedDict()

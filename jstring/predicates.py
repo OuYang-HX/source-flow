@@ -61,7 +61,10 @@ def c_bool_context(root):
     return frozenset(clear)
 
 
-def declared(decl, lang, *, result=False, c_bool=None):
+JAVA_STORAGE = frozenset({"byte", "short", "char", "int", "long"})
+
+
+def declared(decl, lang, *, result=False, c_bool=None, storage=False):
     """Closed primitive vocabulary. 'infer' is limited to known inference syntax."""
     if lang in _DYNAMIC:
         return "dynamic"
@@ -98,6 +101,8 @@ def declared(decl, lang, *, result=False, c_bool=None):
         return "boolean" if c_bool and c_bool(typ) else "unknown"
     if lang == "java" and typ == "var" or lang == "cpp" and typ == "auto":
         return "infer"
+    if storage and lang == "java" and typ in JAVA_STORAGE and hint.type == "integral_type":
+        return typ
     if kind := _PLAIN.get(lang, {}).get(typ):
         return kind
     if lang == "java" and hint.type in {"type_identifier", "generic_type", "array_type",
@@ -120,7 +125,7 @@ def java_var_integer_storage(slot, bindings, storage):
         if node.type == "identifier":
             decl = bindings.declaration(node)
             kind = storage.get(decl)
-            if kind == "integer":
+            if kind in {"int", "integer"}:
                 continue
             if kind != "infer" or (parent := decl.parent).type != "variable_declarator":
                 return "unknown"
@@ -143,6 +148,9 @@ def java_var_integer_storage(slot, bindings, storage):
 def converted(value, storage):
     if storage in {"dynamic", "infer"} or value.kind == storage:
         return value
+    if storage in JAVA_STORAGE:
+        from .integer_storage import store
+        return store(value, storage)
     if storage in {"reference", "string"} and value.kind == "null":
         return value
     if value.kind == "unknown":
@@ -163,7 +171,7 @@ def truth(value, lang):
     return None
 
 
-def assume(node, yes, frame, ir, *, depth=0, c_bool=None, constants=None):
+def assume(node, yes, frame, ir, *, depth=0, c_bool=None, constants=None, refine=narrow):
     """Restrict facts true on all paths of one edge, with no call evaluation."""
     if depth >= 12:
         return True
@@ -172,7 +180,7 @@ def assume(node, yes, frame, ir, *, depth=0, c_bool=None, constants=None):
     if node.type == "identifier":
         slot = ir.bindings.declaration(node)
         if slot is not None and frame.env.get(slot, UNKNOWN).kind == "boolean":
-            value = narrow(frame.env[slot], "==", yes, lang)
+            value = refine(frame.env[slot], "==", yes, lang)
             if value is None:
                 return False
             frame.env[slot] = value
@@ -180,7 +188,7 @@ def assume(node, yes, frame, ir, *, depth=0, c_bool=None, constants=None):
     if node.type in _NOT:
         ps = parts(node)
         if len(ps) == 2 and ps[0].type in {"!", "not"}:
-            return assume(ps[1], not yes, frame, ir, depth=depth + 1, c_bool=c_bool, constants=constants)
+            return assume(ps[1], not yes, frame, ir, depth=depth + 1, c_bool=c_bool, constants=constants, refine=refine)
     if node.type not in _BINARY or node.child_count > 16:
         return True
     ps = parts(node)
@@ -191,8 +199,8 @@ def assume(node, yes, frame, ir, *, depth=0, c_bool=None, constants=None):
         # A true AND or a false OR requires both operands. Other outcomes
         # do not, and applying both assumptions would discard valid paths.
         if yes == (op in {"and", "&&"}):
-            return (assume(left, yes, frame, ir, depth=depth + 1, c_bool=c_bool, constants=constants)
-                    and assume(right, yes, frame, ir, depth=depth + 1, c_bool=c_bool, constants=constants))
+            return (assume(left, yes, frame, ir, depth=depth + 1, c_bool=c_bool, constants=constants, refine=refine)
+                    and assume(right, yes, frame, ir, depth=depth + 1, c_bool=c_bool, constants=constants, refine=refine))
         return True
     if op not in _INVERT:
         return True
@@ -214,7 +222,7 @@ def assume(node, yes, frame, ir, *, depth=0, c_bool=None, constants=None):
         if not item["complete"] or item["kind"] not in {"integer", "boolean", "null"}:
             return True
         wanted = item["value"]
-    value = narrow(frame.env.get(slot, UNKNOWN), op if yes else _INVERT[op], wanted, lang)
+    value = refine(frame.env.get(slot, UNKNOWN), op if yes else _INVERT[op], wanted, lang)
     if value is None:
         return False
     frame.env[slot] = value.via(immutable.steps) if immutable is not None else value
