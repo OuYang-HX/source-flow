@@ -30,6 +30,25 @@ def emit(report, stdout):
 
 
 class PageOutputTests(unittest.TestCase):
+    def test_one_page_does_not_construct_a_spool(self):
+        report = sample()
+        report["items"].clear()
+        report["summary"]["needsReview"] = 0
+        expected, = context_pages(report, max_bytes=300)
+        out = io.BytesIO()
+        with patch("tempfile.SpooledTemporaryFile", side_effect=AssertionError("unexpected buffer")):
+            emit(report, SimpleNamespace(buffer=out))
+        self.assertEqual(out.getvalue(), expected)
+
+    def test_invalid_second_page_does_not_emit_first(self):
+        def source():
+            yield b"first\n"
+            raise ValueError("incomplete page")
+        out = io.BytesIO()
+        with patch("sys.stdout", SimpleNamespace(buffer=out)), self.assertRaisesRegex(ValueError, "incomplete page"):
+            review_cli._write_pages(source())
+        self.assertEqual(out.getvalue(), b"")
+
     def test_binary_and_text_after_rollover(self):
         report = sample()
         pages = list(context_pages(report, max_bytes=300))

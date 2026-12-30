@@ -128,18 +128,31 @@ def _run(args) -> int:
     if args.format == "context":
         _write_output(context_json(report, max_bytes=args.context_bytes))
     elif args.format == "context-pages":
-        # Validate every page before writing stdout. Keep small results in memory.
-        with tempfile.SpooledTemporaryFile(max_size=256 * 1024) as spool:
-            for page in context_pages(report, max_bytes=args.context_bytes):
-                spool.write(page)
-            spool.seek(0)
-            for line in spool:
-                _write_output(line)
+        _write_pages(context_pages(report, max_bytes=args.context_bytes))
     else:
         _write_output(_encode_report(report, args.max_report_bytes))
     if stats is not None:
         print(json.dumps(stats, separators=(",", ":")), file=sys.stderr)
     return 0
+
+
+def _write_pages(pages) -> None:
+    # context_pages always yields at least the summary. A single page needs
+    # no extra buffer. Never emit a prefix if later page validation fails.
+    first = next(pages)
+    second = next(pages, None)
+    if second is None:
+        _write_output(first)
+        return
+    with tempfile.SpooledTemporaryFile(max_size=256 * 1024) as spool:
+        spool.write(first)
+        spool.write(second)
+        del first, second
+        for page in pages:
+            spool.write(page)
+        spool.seek(0)
+        for line in spool:
+            _write_output(line)
 
 
 def _write_output(output: bytes) -> None:
