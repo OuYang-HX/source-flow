@@ -1,0 +1,6714 @@
+{
+  "languages": {
+    "arkts": {
+      "protection": {
+        "after": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "before": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "cases": 4,
+        "regressions": 0
+      },
+      "regular": {
+        "after": {
+          "correct": 24,
+          "correct_paths": 36,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 0,
+          "missed": 0,
+          "missing_paths": 0,
+          "tn": 12,
+          "tp": 12,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 0,
+          "correct_paths": 0,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 12,
+          "missed": 0,
+          "missing_paths": 36,
+          "tn": 0,
+          "tp": 12,
+          "unknown": 24,
+          "wrong": 0
+        },
+        "cases": 24,
+        "regressions": 0
+      }
+    },
+    "c": {
+      "protection": {
+        "after": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "before": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "cases": 4,
+        "regressions": 0
+      },
+      "regular": {
+        "after": {
+          "correct": 24,
+          "correct_paths": 36,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 0,
+          "missed": 0,
+          "missing_paths": 0,
+          "tn": 12,
+          "tp": 12,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 0,
+          "correct_paths": 0,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 12,
+          "missed": 0,
+          "missing_paths": 36,
+          "tn": 0,
+          "tp": 12,
+          "unknown": 24,
+          "wrong": 0
+        },
+        "cases": 24,
+        "regressions": 0
+      }
+    },
+    "cpp": {
+      "protection": {
+        "after": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "before": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "cases": 4,
+        "regressions": 0
+      },
+      "regular": {
+        "after": {
+          "correct": 24,
+          "correct_paths": 36,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 0,
+          "missed": 0,
+          "missing_paths": 0,
+          "tn": 12,
+          "tp": 12,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 0,
+          "correct_paths": 0,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 12,
+          "missed": 0,
+          "missing_paths": 36,
+          "tn": 0,
+          "tp": 12,
+          "unknown": 24,
+          "wrong": 0
+        },
+        "cases": 24,
+        "regressions": 0
+      }
+    },
+    "go": {
+      "protection": {
+        "after": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "before": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "cases": 4,
+        "regressions": 0
+      },
+      "regular": {
+        "after": {
+          "correct": 24,
+          "correct_paths": 36,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 0,
+          "missed": 0,
+          "missing_paths": 0,
+          "tn": 12,
+          "tp": 12,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 0,
+          "correct_paths": 0,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 12,
+          "missed": 0,
+          "missing_paths": 36,
+          "tn": 0,
+          "tp": 12,
+          "unknown": 24,
+          "wrong": 0
+        },
+        "cases": 24,
+        "regressions": 0
+      }
+    },
+    "java": {
+      "protection": {
+        "after": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "before": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "cases": 4,
+        "regressions": 0
+      },
+      "regular": {
+        "after": {
+          "correct": 24,
+          "correct_paths": 36,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 0,
+          "missed": 0,
+          "missing_paths": 0,
+          "tn": 12,
+          "tp": 12,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 0,
+          "correct_paths": 0,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 12,
+          "missed": 0,
+          "missing_paths": 36,
+          "tn": 0,
+          "tp": 12,
+          "unknown": 24,
+          "wrong": 0
+        },
+        "cases": 24,
+        "regressions": 0
+      }
+    },
+    "javascript": {
+      "protection": {
+        "after": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "before": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "cases": 4,
+        "regressions": 0
+      },
+      "regular": {
+        "after": {
+          "correct": 24,
+          "correct_paths": 36,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 0,
+          "missed": 0,
+          "missing_paths": 0,
+          "tn": 12,
+          "tp": 12,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 0,
+          "correct_paths": 0,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 12,
+          "missed": 0,
+          "missing_paths": 36,
+          "tn": 0,
+          "tp": 12,
+          "unknown": 24,
+          "wrong": 0
+        },
+        "cases": 24,
+        "regressions": 0
+      }
+    },
+    "python": {
+      "protection": {
+        "after": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "before": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "cases": 4,
+        "regressions": 0
+      },
+      "regular": {
+        "after": {
+          "correct": 24,
+          "correct_paths": 36,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 0,
+          "missed": 0,
+          "missing_paths": 0,
+          "tn": 12,
+          "tp": 12,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 0,
+          "correct_paths": 0,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 12,
+          "missed": 0,
+          "missing_paths": 36,
+          "tn": 0,
+          "tp": 12,
+          "unknown": 24,
+          "wrong": 0
+        },
+        "cases": 24,
+        "regressions": 0
+      }
+    },
+    "rust": {
+      "protection": {
+        "after": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "before": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "cases": 4,
+        "regressions": 0
+      },
+      "regular": {
+        "after": {
+          "correct": 24,
+          "correct_paths": 36,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 0,
+          "missed": 0,
+          "missing_paths": 0,
+          "tn": 12,
+          "tp": 12,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 0,
+          "correct_paths": 0,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 12,
+          "missed": 0,
+          "missing_paths": 36,
+          "tn": 0,
+          "tp": 12,
+          "unknown": 24,
+          "wrong": 0
+        },
+        "cases": 24,
+        "regressions": 0
+      }
+    },
+    "tsx": {
+      "protection": {
+        "after": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "before": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "cases": 4,
+        "regressions": 0
+      },
+      "regular": {
+        "after": {
+          "correct": 24,
+          "correct_paths": 36,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 0,
+          "missed": 0,
+          "missing_paths": 0,
+          "tn": 12,
+          "tp": 12,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 0,
+          "correct_paths": 0,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 12,
+          "missed": 0,
+          "missing_paths": 36,
+          "tn": 0,
+          "tp": 12,
+          "unknown": 24,
+          "wrong": 0
+        },
+        "cases": 24,
+        "regressions": 0
+      }
+    },
+    "typescript": {
+      "protection": {
+        "after": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "before": {
+          "abstained": 4,
+          "missed": 0,
+          "overclaimed": 0
+        },
+        "cases": 4,
+        "regressions": 0
+      },
+      "regular": {
+        "after": {
+          "correct": 24,
+          "correct_paths": 36,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 0,
+          "missed": 0,
+          "missing_paths": 0,
+          "tn": 12,
+          "tp": 12,
+          "unknown": 0,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 0,
+          "correct_paths": 0,
+          "extra_paths": 0,
+          "fn": 0,
+          "fp": 12,
+          "missed": 0,
+          "missing_paths": 36,
+          "tn": 0,
+          "tp": 12,
+          "unknown": 24,
+          "wrong": 0
+        },
+        "cases": 24,
+        "regressions": 0
+      }
+    }
+  },
+  "positions": 7260,
+  "records": [
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_00",
+      "language": "java",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_01",
+      "language": "java",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_02",
+      "language": "java",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_03",
+      "language": "java",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_04",
+      "language": "java",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_05",
+      "language": "java",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_06",
+      "language": "java",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_07",
+      "language": "java",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_08",
+      "language": "java",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_09",
+      "language": "java",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_10",
+      "language": "java",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_11",
+      "language": "java",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_12",
+      "language": "java",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_13",
+      "language": "java",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_14",
+      "language": "java",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_15",
+      "language": "java",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_16",
+      "language": "java",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_17",
+      "language": "java",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_18",
+      "language": "java",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_19",
+      "language": "java",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_20",
+      "language": "java",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_21",
+      "language": "java",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_22",
+      "language": "java",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.java",
+      "group": "regular",
+      "id": "axis_java_23",
+      "language": "java",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.java",
+      "group": "protection",
+      "id": "axis_java_24",
+      "language": "java",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.java",
+      "group": "protection",
+      "id": "axis_java_25",
+      "language": "java",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.java",
+      "group": "protection",
+      "id": "axis_java_26",
+      "language": "java",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.java",
+      "group": "protection",
+      "id": "axis_java_27",
+      "language": "java",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_00",
+      "language": "python",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_01",
+      "language": "python",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_02",
+      "language": "python",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_03",
+      "language": "python",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_04",
+      "language": "python",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_05",
+      "language": "python",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_06",
+      "language": "python",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_07",
+      "language": "python",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_08",
+      "language": "python",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_09",
+      "language": "python",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_10",
+      "language": "python",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_11",
+      "language": "python",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_12",
+      "language": "python",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_13",
+      "language": "python",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_14",
+      "language": "python",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_15",
+      "language": "python",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_16",
+      "language": "python",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_17",
+      "language": "python",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_18",
+      "language": "python",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_19",
+      "language": "python",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_20",
+      "language": "python",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_21",
+      "language": "python",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_22",
+      "language": "python",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.py",
+      "group": "regular",
+      "id": "axis_python_23",
+      "language": "python",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.py",
+      "group": "protection",
+      "id": "axis_python_24",
+      "language": "python",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.py",
+      "group": "protection",
+      "id": "axis_python_25",
+      "language": "python",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.py",
+      "group": "protection",
+      "id": "axis_python_26",
+      "language": "python",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.py",
+      "group": "protection",
+      "id": "axis_python_27",
+      "language": "python",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_00",
+      "language": "javascript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_01",
+      "language": "javascript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_02",
+      "language": "javascript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_03",
+      "language": "javascript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_04",
+      "language": "javascript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_05",
+      "language": "javascript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_06",
+      "language": "javascript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_07",
+      "language": "javascript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_08",
+      "language": "javascript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_09",
+      "language": "javascript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_10",
+      "language": "javascript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_11",
+      "language": "javascript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_12",
+      "language": "javascript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_13",
+      "language": "javascript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_14",
+      "language": "javascript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_15",
+      "language": "javascript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_16",
+      "language": "javascript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_17",
+      "language": "javascript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_18",
+      "language": "javascript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_19",
+      "language": "javascript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_20",
+      "language": "javascript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_21",
+      "language": "javascript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_22",
+      "language": "javascript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.js",
+      "group": "regular",
+      "id": "axis_javascript_23",
+      "language": "javascript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.js",
+      "group": "protection",
+      "id": "axis_javascript_24",
+      "language": "javascript",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.js",
+      "group": "protection",
+      "id": "axis_javascript_25",
+      "language": "javascript",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.js",
+      "group": "protection",
+      "id": "axis_javascript_26",
+      "language": "javascript",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.js",
+      "group": "protection",
+      "id": "axis_javascript_27",
+      "language": "javascript",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_00",
+      "language": "typescript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_01",
+      "language": "typescript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_02",
+      "language": "typescript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_03",
+      "language": "typescript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_04",
+      "language": "typescript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_05",
+      "language": "typescript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_06",
+      "language": "typescript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_07",
+      "language": "typescript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_08",
+      "language": "typescript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_09",
+      "language": "typescript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_10",
+      "language": "typescript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_11",
+      "language": "typescript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_12",
+      "language": "typescript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_13",
+      "language": "typescript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_14",
+      "language": "typescript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_15",
+      "language": "typescript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_16",
+      "language": "typescript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_17",
+      "language": "typescript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_18",
+      "language": "typescript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_19",
+      "language": "typescript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_20",
+      "language": "typescript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_21",
+      "language": "typescript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_22",
+      "language": "typescript",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ts",
+      "group": "regular",
+      "id": "axis_typescript_23",
+      "language": "typescript",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.ts",
+      "group": "protection",
+      "id": "axis_typescript_24",
+      "language": "typescript",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.ts",
+      "group": "protection",
+      "id": "axis_typescript_25",
+      "language": "typescript",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.ts",
+      "group": "protection",
+      "id": "axis_typescript_26",
+      "language": "typescript",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.ts",
+      "group": "protection",
+      "id": "axis_typescript_27",
+      "language": "typescript",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_00",
+      "language": "tsx",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_01",
+      "language": "tsx",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_02",
+      "language": "tsx",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_03",
+      "language": "tsx",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_04",
+      "language": "tsx",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_05",
+      "language": "tsx",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_06",
+      "language": "tsx",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_07",
+      "language": "tsx",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_08",
+      "language": "tsx",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_09",
+      "language": "tsx",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_10",
+      "language": "tsx",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_11",
+      "language": "tsx",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_12",
+      "language": "tsx",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_13",
+      "language": "tsx",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_14",
+      "language": "tsx",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_15",
+      "language": "tsx",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_16",
+      "language": "tsx",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_17",
+      "language": "tsx",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_18",
+      "language": "tsx",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_19",
+      "language": "tsx",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_20",
+      "language": "tsx",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_21",
+      "language": "tsx",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_22",
+      "language": "tsx",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.tsx",
+      "group": "regular",
+      "id": "axis_tsx_23",
+      "language": "tsx",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.tsx",
+      "group": "protection",
+      "id": "axis_tsx_24",
+      "language": "tsx",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.tsx",
+      "group": "protection",
+      "id": "axis_tsx_25",
+      "language": "tsx",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.tsx",
+      "group": "protection",
+      "id": "axis_tsx_26",
+      "language": "tsx",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.tsx",
+      "group": "protection",
+      "id": "axis_tsx_27",
+      "language": "tsx",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_00",
+      "language": "arkts",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_01",
+      "language": "arkts",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_02",
+      "language": "arkts",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_03",
+      "language": "arkts",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_04",
+      "language": "arkts",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_05",
+      "language": "arkts",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_06",
+      "language": "arkts",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_07",
+      "language": "arkts",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_08",
+      "language": "arkts",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_09",
+      "language": "arkts",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_10",
+      "language": "arkts",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_11",
+      "language": "arkts",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_12",
+      "language": "arkts",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_13",
+      "language": "arkts",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_14",
+      "language": "arkts",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_15",
+      "language": "arkts",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_16",
+      "language": "arkts",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_17",
+      "language": "arkts",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_18",
+      "language": "arkts",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_19",
+      "language": "arkts",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_20",
+      "language": "arkts",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_21",
+      "language": "arkts",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_22",
+      "language": "arkts",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.ets",
+      "group": "regular",
+      "id": "axis_arkts_23",
+      "language": "arkts",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.ets",
+      "group": "protection",
+      "id": "axis_arkts_24",
+      "language": "arkts",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.ets",
+      "group": "protection",
+      "id": "axis_arkts_25",
+      "language": "arkts",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.ets",
+      "group": "protection",
+      "id": "axis_arkts_26",
+      "language": "arkts",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.ets",
+      "group": "protection",
+      "id": "axis_arkts_27",
+      "language": "arkts",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_00",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_01",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_02",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_03",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_04",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_05",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_06",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_07",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_08",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_09",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_10",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_11",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_12",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_13",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_14",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_15",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_16",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_17",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_18",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_19",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_20",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_21",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_22",
+      "language": "go",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.go",
+      "group": "regular",
+      "id": "axis_go_23",
+      "language": "go",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.go",
+      "group": "protection",
+      "id": "axis_go_24",
+      "language": "go",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.go",
+      "group": "protection",
+      "id": "axis_go_25",
+      "language": "go",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.go",
+      "group": "protection",
+      "id": "axis_go_26",
+      "language": "go",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.go",
+      "group": "protection",
+      "id": "axis_go_27",
+      "language": "go",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_00",
+      "language": "rust",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_01",
+      "language": "rust",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_02",
+      "language": "rust",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_03",
+      "language": "rust",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_04",
+      "language": "rust",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_05",
+      "language": "rust",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_06",
+      "language": "rust",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_07",
+      "language": "rust",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_08",
+      "language": "rust",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_09",
+      "language": "rust",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_10",
+      "language": "rust",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_11",
+      "language": "rust",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_12",
+      "language": "rust",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_13",
+      "language": "rust",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_14",
+      "language": "rust",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_15",
+      "language": "rust",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_16",
+      "language": "rust",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_17",
+      "language": "rust",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_18",
+      "language": "rust",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_19",
+      "language": "rust",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_20",
+      "language": "rust",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_21",
+      "language": "rust",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_22",
+      "language": "rust",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.rs",
+      "group": "regular",
+      "id": "axis_rust_23",
+      "language": "rust",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.rs",
+      "group": "protection",
+      "id": "axis_rust_24",
+      "language": "rust",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.rs",
+      "group": "protection",
+      "id": "axis_rust_25",
+      "language": "rust",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.rs",
+      "group": "protection",
+      "id": "axis_rust_26",
+      "language": "rust",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.rs",
+      "group": "protection",
+      "id": "axis_rust_27",
+      "language": "rust",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_00",
+      "language": "c",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_01",
+      "language": "c",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_02",
+      "language": "c",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_03",
+      "language": "c",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_04",
+      "language": "c",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_05",
+      "language": "c",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_06",
+      "language": "c",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_07",
+      "language": "c",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_08",
+      "language": "c",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_09",
+      "language": "c",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_10",
+      "language": "c",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_11",
+      "language": "c",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_12",
+      "language": "c",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_13",
+      "language": "c",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_14",
+      "language": "c",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_15",
+      "language": "c",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_16",
+      "language": "c",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_17",
+      "language": "c",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_18",
+      "language": "c",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_19",
+      "language": "c",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_20",
+      "language": "c",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_21",
+      "language": "c",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_22",
+      "language": "c",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.c",
+      "group": "regular",
+      "id": "axis_c_23",
+      "language": "c",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.c",
+      "group": "protection",
+      "id": "axis_c_24",
+      "language": "c",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.c",
+      "group": "protection",
+      "id": "axis_c_25",
+      "language": "c",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.c",
+      "group": "protection",
+      "id": "axis_c_26",
+      "language": "c",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.c",
+      "group": "protection",
+      "id": "axis_c_27",
+      "language": "c",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_00",
+      "language": "cpp",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_01",
+      "language": "cpp",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_02",
+      "language": "cpp",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_03",
+      "language": "cpp",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_04",
+      "language": "cpp",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_05",
+      "language": "cpp",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_06",
+      "language": "cpp",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_07",
+      "language": "cpp",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_08",
+      "language": "cpp",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_09",
+      "language": "cpp",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_10",
+      "language": "cpp",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_11",
+      "language": "cpp",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_12",
+      "language": "cpp",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_13",
+      "language": "cpp",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_14",
+      "language": "cpp",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_15",
+      "language": "cpp",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_16",
+      "language": "cpp",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_17",
+      "language": "cpp",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_18",
+      "language": "cpp",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_19",
+      "language": "cpp",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_20",
+      "language": "cpp",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_21",
+      "language": "cpp",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 2,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": false,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 2,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_22",
+      "language": "cpp",
+      "located": true,
+      "positive": false,
+      "regression": false
+    },
+    {
+      "after": {
+        "correct_paths": 1,
+        "extra_paths": 0,
+        "missing_paths": 0,
+        "review": true,
+        "status": "correct"
+      },
+      "before": {
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "missing_paths": 1,
+        "review": true,
+        "status": "unknown"
+      },
+      "file": "Canvas.cpp",
+      "group": "regular",
+      "id": "axis_cpp_23",
+      "language": "cpp",
+      "located": true,
+      "positive": true,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.cpp",
+      "group": "protection",
+      "id": "axis_cpp_24",
+      "language": "cpp",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.cpp",
+      "group": "protection",
+      "id": "axis_cpp_25",
+      "language": "cpp",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.cpp",
+      "group": "protection",
+      "id": "axis_cpp_26",
+      "language": "cpp",
+      "located": true,
+      "positive": null,
+      "regression": false
+    },
+    {
+      "after": {
+        "review": null,
+        "status": "abstained"
+      },
+      "before": {
+        "review": null,
+        "status": "abstained"
+      },
+      "file": "Canvas.cpp",
+      "group": "protection",
+      "id": "axis_cpp_27",
+      "language": "cpp",
+      "located": true,
+      "positive": null,
+      "regression": false
+    }
+  ],
+  "targets": 280,
+  "total": {
+    "protection": {
+      "after": {
+        "abstained": 40,
+        "missed": 0,
+        "overclaimed": 0
+      },
+      "before": {
+        "abstained": 40,
+        "missed": 0,
+        "overclaimed": 0
+      },
+      "cases": 40,
+      "regressions": 0
+    },
+    "regular": {
+      "after": {
+        "correct": 240,
+        "correct_paths": 360,
+        "extra_paths": 0,
+        "fn": 0,
+        "fp": 0,
+        "missed": 0,
+        "missing_paths": 0,
+        "tn": 120,
+        "tp": 120,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "before": {
+        "correct": 0,
+        "correct_paths": 0,
+        "extra_paths": 0,
+        "fn": 0,
+        "fp": 120,
+        "missed": 0,
+        "missing_paths": 360,
+        "tn": 0,
+        "tp": 120,
+        "unknown": 240,
+        "wrong": 0
+      },
+      "cases": 240,
+      "regressions": 0
+    }
+  }
+}

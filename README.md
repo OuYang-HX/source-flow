@@ -1,4 +1,4 @@
-# source-flow 0.57.0
+# source-flow 0.58.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -65,7 +65,7 @@
 | [`object_paths`](evaluation/quality/object_paths.md) | Java 两个引用在选中语句后一定、可能还是从不指向同一个对象？ | 在受限布尔输入域内追踪分配、字段更新、别名与调用上下文，按到达情况给出见证 |
 | [`event_protocol`](evaluation/quality/event_protocol.md) | 每条到达路径上的事件顺序都符合给定约定吗？ | 指定事件的字节区间和有限状态转移，查询语句前、后或函数正常出口，单列未达和未知 |
 | [`completion_order`](evaluation/quality/completion_order.md) | 选中的语句之后，还会依次执行哪些语句？ | Java 和 Python 的有限布尔输入，分别查询正常结束、返回、抛出及清理后的出口 |
-| [`argument_sources`](evaluation/quality/positions.md) | 一个形参或局部读取能沿哪些赋值和调用追到实参？ | Java、Python、JavaScript、TypeScript、TSX、ArkTS，以及 [C、C++、Go、Rust 的值传递子集](evaluation/quality/native_sources.md)。区分字面量位置、未展开调用、开放参数、循环和预算截断。可选[字面量端点](evaluation/quality/calls.md) |
+| [`argument_sources`](evaluation/quality/positions.md) | 一个形参或局部读取能沿哪些赋值和调用追到实参？ | Java、Python、JavaScript、TypeScript、TSX、ArkTS，以及 [C、C++、Go、Rust 的值传递子集](evaluation/quality/native_sources.md)。区分字面量位置、未展开调用、开放参数、循环和预算截断。可选[字面量端点](evaluation/quality/calls.md)。用 [`returns="parameters"`](evaluation/quality/axis.md) 沿同文件直接返回的形参追到本次调用的实参 |
 | [`input_contexts`](evaluation/quality/input_contexts.md) | 指定 Java 调用链和联合实参后，这个位置能到达吗？值是多少？ | 明确给出最多四次静态调用、32 行输入，不推断所有调用方 |
 | [`argument_slots`、`named_inputs`](evaluation/quality/positions.md) | 展开后传了几个参数？有必需项缺失、同层重名或约定外的键吗？ | JS 系位置参数和普通对象，Python 关键字收集器。ArkTS 限位置形状 |
 | [`class_state`、`assignment_pairs`](evaluation/quality/positions.md) | 哪些字段被哪些方法读写？多重赋值的每对局部位置是否一致？ | Java 类内直接字段访问、Go 局部普通赋值与可确认的固定下标 |
@@ -543,6 +543,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.56 跨函数跟踪显式票据](evaluation/quality/badge.md)从指定使用点回看实际返回的参数。十种语法的 240 道课堂题中少送审 80 道，40 项保护仍拒答。启用后首次查询的配对耗时比为 1.58 至 1.70。默认检视不启用这项契约。
 
 [0.57 复用 Java 类头检查结果](evaluation/quality/reuse.md)保留每份快照内最多 9 份成功核对的声明信息。同类 32 个查询、12 个无关方法时，首批耗时的配对中位比在三台设备上为 0.62、0.64、0.41。单个查询和重复查询有变慢的组合。
+
+[0.58 按调用点追踪返回来源](evaluation/quality/axis.md)在 10 种语法的 240 道绘画题中找回 360 条路径，40 道保护题均拒答。只在需要时开启。相比在调用处停止的默认查询，首查耗时约 1.55–1.61 倍，重复查询约 8.83–9.35 倍。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 
