@@ -56,17 +56,22 @@ class TypedCalls(DirectCalls):
                 self._include(*height)
         return super().resolve(file, node)
 
-    def _java_method(self, file, node, index, owner, receiver, name):
+    def _java_method(self, file, node, index, owner, receiver, name, *, qualified=None):
         qualifier = text(receiver) if receiver else None
-        group = index.method_group(owner, None if qualifier == "this" else qualifier, name)
+        if qualified is None:
+            group = index.method_group(owner, None if qualifier == "this" else qualifier, name)
+        else:
+            # A separately checked type or expression name. Keep the normal
+            # overload, access, depth and dynamic-dispatch checks below.
+            group = qualified.group(name)
         instance = isinstance(group, str)
         if not instance:
             target, choices = group
-            if len(choices) == 1 and not self.require_applicability:
+            if qualified is None and len(choices) == 1 and not self.require_applicability:
                 return index.check_direct(owner, qualifier, target, choices[0])
         elif not receiver or receiver.type not in {"identifier", "object_creation_expression"}:
             raise Unresolved(group)
-        cost = int(instance or len(choices) != 1)
+        cost = int(instance or len(choices) != 1 or bool(qualified and qualified.value))
         self._reserve(1, cost)
         self._levels.append((cost, 1, cost))
         self._searches += cost
@@ -86,7 +91,10 @@ class TypedCalls(DirectCalls):
                 target, choices = group
             source = self._locations[target.node.parent]
             method = self._select(file, node, query, source, choices)
-            selected = index.check_direct(owner, qualifier, target, method, instance=instance)
+            if qualified is not None:
+                selected = qualified.check(method)
+            else:
+                selected = index.check_direct(owner, qualifier, target, method, instance=instance)
             if not isinstance(selected, str) and len(self._results) < _CACHE_LIMIT:
                 self._heights[file, node] = self._levels[-1][1:]
             return selected

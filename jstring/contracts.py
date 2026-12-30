@@ -259,6 +259,16 @@ def _bind(ev, file, node, fact, obj):
         _require(type(order) is str and order in ("little", "big"), "expected a byte order")
         channels = tuple(_anchor(ev, file, ch) for ch in _array(obj["channels"], 4))
         return describe, ByteOrderContract(file, node, channels, order, numbers)
+    if fact == "type_partitions":
+        from .type_partitions import TypePartitionContract, describe
+        accepted = _predicate(obj, "axes")
+        axes = []
+        for axis in _array(obj["axes"], 4):
+            row = _array(axis, 7)
+            _require(all(type(tag) is str and 0 < len(tag) <= 16 for tag in row),
+                     "expected primitive type names")
+            axes.append(tuple(row))
+        return describe, TypePartitionContract(file, node, tuple(axes), accepted)
     if fact == "sql_predicate":
         from .sql_predicate import SqlPredicateContract, describe
         accepted = _predicate(obj, "columns")

@@ -227,14 +227,22 @@ def _fact_summary(side: dict) -> dict:
                         unresolved=sum(not r["complete"] for r in rows),
                         excluded=sum(r["mayReach"] is False for r in rows),
                         depth=max((len(r["calls"]) for r in rows), default=0))
-        if name in {"identities", "object_paths"}:
+        if name == "query_outline" and "counts" in fact:
+            info.update(scope=fact["scope"], counts=fact["counts"])
+        if name == "guard_effects" and "basis" in fact:
+            info.update({k:fact[k] for k in ("basis", "storageType", "inputs", "normal", "abrupt",
+                                            "unreached", "failures", "assumptions")})
+        if name in {"identities", "object_paths", "object_relations"}:
             pairs = fact.get("pairs", ())
             info["identities"] = {key: sum(p["relation"] == key for p in pairs)
                                   for key in ("must", "may", "distinct", "unknown")}
-            if name == "object_paths" and "point" in fact:
+            if name in {"object_paths", "object_relations"} and "point" in fact:
                 info.update(point=fact["point"], allocations=len(fact["allocations"]),
                             callCount=len(fact["calls"]), fields=len(fact["fields"]),
                             assumptions=fact["assumptions"])
+            if name == "object_relations" and "groups" in fact:
+                info.update(groups=len(fact["groups"]), full=fact["fullCombinations"],
+                            projected=fact["projectedCombinations"], reaching=fact["reachingFull"])
         if name in {"native_updates", "go_updates"} and "preservation" in fact:
             info.update(storageType=fact["storageType"], operator=fact["operator"],
                         preservation=fact["preservation"], assumptions=fact["assumptions"])
@@ -246,7 +254,8 @@ def _fact_summary(side: dict) -> dict:
             info.update(status=fact["status"], assumptions=fact["assumptions"])
             if "parameters" in fact:
                 info["parameters"] = len(fact["parameters"])
-        if name in {"predicate_table", "sql_predicate", "byte_order", "interleavings", "alias_events"}:
+        if name in {"predicate_table", "sql_predicate", "byte_order", "interleavings", "alias_events",
+                    "type_partitions"}:
             # Input domains, witnesses, event paths and examples may expose
             # source data. Only include aggregate facts in review prompts.
             for key in ("status", "assumptions", "verdict", "inputs", "counts", "passed", "clause",
@@ -256,8 +265,10 @@ def _fact_summary(side: dict) -> dict:
             for key in ("parameters", "columns", "channels", "tickets", "events", "witnesses"):
                 if key in fact:
                     info[key] = len(fact[key])
-            if "acceptance" in fact:
+            if fact.get("acceptance") is not None:
                 info["acceptance"] = {k: fact["acceptance"][k] for k in ("matches", "extraCount", "missingCount")}
+            if "probes" in fact:
+                info["probes"] = len(fact["probes"])
             if "states" in fact:
                 info["states"] = len(fact["states"]) if isinstance(fact["states"], list) else fact["states"]
         if name == "completion_order" and "status" in fact:

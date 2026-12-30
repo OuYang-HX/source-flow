@@ -282,6 +282,9 @@ class ApplicationCalls(DeclaredCalls):
                 raise
         return self._linear(file,node)
 
+    def _linear_steps(self):
+        return _LinearSteps(self.ev,max_nodes=self._max_nodes,unit_for=self._unit_for)
+
     def _linear(self, file, node):
         _require(node.descendant_count<=4096 and node.end_byte-node.start_byte<=4096,NESTING_LIMIT)
         if (file,node) in self._checked:
@@ -307,7 +310,7 @@ class ApplicationCalls(DeclaredCalls):
             node = actual[0]
         _require(spine and (base or len(spine)>1),NESTING_LIMIT)
         # Keep the snapshot indexes, isolate the results and active heights.
-        steps = _LinearSteps(self.ev,max_nodes=self._max_nodes,unit_for=self._unit_for)
+        steps = self._linear_steps()
         steps._groups,steps._locations = self._groups,self._locations
         steps._signatures,steps._type_cache = self._signatures,self._type_cache
         steps.certified = base

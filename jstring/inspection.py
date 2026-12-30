@@ -32,7 +32,8 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "class_state", "assignment_pairs", "named_inputs", "local_uses", "switch_routes",
                "copy_policy", "destructor_dispatch", "serialization_methods", "doc_bindings",
                "projection_names", "local_slots", "predicate_table", "sql_predicate",
-               "interleavings", "alias_events", "byte_order")
+               "interleavings", "alias_events", "byte_order",
+               "query_outline", "object_relations", "guard_effects", "type_partitions")
 _INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
 _PARTITION_FACTS = {"partition_state": "state", "partition_constraints": "constraints"}
 _RESOLVER_ONLY = frozenset({"arity", "call_binding", "declaration_binding"})
@@ -571,6 +572,8 @@ class Inspector:
             from .int_summaries import describe
         elif key == "predicate_table":
             from .predicate_table import describe
+        elif key == "type_partitions":
+            from .type_partitions import describe
         elif key == "sql_predicate":
             from .sql_predicate import describe
         elif key == "interleavings":
@@ -619,6 +622,10 @@ class Inspector:
             from .event_protocol import describe
         elif key == "guarded_events":
             from .guarded_events import describe
+        elif key == "object_relations":
+            from .object_relations import describe
+        elif key == "guard_effects":
+            from .guard_effects import describe
         elif key == "event_balance":
             from .event_balance import describe
         elif key == "exception_routes":
@@ -633,6 +640,15 @@ class Inspector:
                           file, node, unit)
         if key == "iterations" and result.get("proof") == "builtin-range":
             result["assumptions"] = ["standard Python builtins"]
+        # Do not pin large path histories in the shared 128-entry cache.
+        # These limits constrain retention, never the observation itself.
+        if key == "guard_effects" and sum(len(r["events"]) for r in result["rows"]) > 96:
+            return result
+        if key == "object_relations":
+            weight = (sum(len(result[k]) for k in ("pairs", "fields", "allocations", "calls"))
+                      + len(result["groups"]) * (1 + len(result["variables"])))
+            if weight > 96:
+                return result
         # Each supported result has its own hard cap on evidence and ranges.
         self._special[token] = result
         if len(self._special) > 128:
@@ -653,6 +669,9 @@ class Inspector:
         return self._dataflow
 
     def _extended(self, key: str, file: str, node: Node, unit: _Unit) -> dict:
+        if key == "query_outline":
+            from .query_outline import describe
+            return describe(None, file, node, unit)
         if key == "ir":
             return unit.ir.describe(node)
         if key == "reaching":
@@ -696,9 +715,9 @@ class Inspector:
             if unit.lang != "java":
                 return dict(complete=False, reasons=["requires Java integral storage"])
             if self._inferred_flow is None:
-                from .inferred_constraints import ApplicationCalls, InferredFlow
-                resolver = ApplicationCalls(self.evaluator, unit_for=self._unit)
-                self._inferred_flow = InferredFlow(self.evaluator, resolver, self._unit)
+                from .receiver_calls import ReceiverCalls, ReceiverFlow
+                resolver = ReceiverCalls(self.evaluator, unit_for=self._unit)
+                self._inferred_flow = ReceiverFlow(self.evaluator, resolver, self._unit)
             return self._inferred_flow.describe("inferred", file, node, unit)
         if key in _INTEGER_FACTS:
             if unit.lang != "java":
