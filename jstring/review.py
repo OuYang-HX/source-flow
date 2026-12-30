@@ -366,6 +366,27 @@ def _evaluate_pair(base: Evaluator, head: Evaluator, files: list[str], changed: 
                      cacheWrites=cache.writes if cache else 0)
 
 
+def _same_literal(a, b) -> bool:
+    """Compare literal data without interpreting any object keys as evidence."""
+    if type(a) is not type(b):
+        return False
+    if type(b) is list:
+        if len(a) != len(b):
+            return False
+        for old, new in zip(a, b):
+            if not _same_literal(old, new):
+                return False
+        return True
+    if type(b) is dict:
+        if a.keys() != b.keys():
+            return False
+        for key, value in b.items():
+            if not _same_literal(a[key], value):
+                return False
+        return True
+    return a == b
+
+
 class _Maps:
     """Create a line index only for a queried file or a cited piece of evidence."""
     def __init__(self, before: Sources, after: Sources):
@@ -426,7 +447,11 @@ class _Maps:
                 continue
             old = a[key]
             if key == "value":
-                if not old == value:
+                # Scalar facts carry their own kind. Container members do not.
+                if type(value) is list or type(value) is dict:
+                    if not _same_literal(old, value):
+                        return False
+                elif old != value:
                     return False
             elif old is value and (value is None or type(value) is bool or type(value) is str):
                 continue

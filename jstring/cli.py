@@ -25,6 +25,16 @@ def _render(value: Value, names: dict[str, str] | None) -> dict:
     return data
 
 
+def _source_names(sources):
+    """Keep evidence relocatable without adding absolute host paths."""
+    names = {}
+    cwd = Path.cwd()
+    for index, path in enumerate(sources, 1):
+        p = Path(path)
+        names[path] = p.relative_to(cwd).as_posix() if p.is_relative_to(cwd) else f"@{index}/{p.name}"
+    return names
+
+
 def _local_paths(obj, names):
     """Relocate evidence without rewriting arbitrary keys in literal objects."""
     if isinstance(obj, list):
@@ -122,20 +132,31 @@ def main(argv=None) -> int:
         "--bindings", metavar="MAP.json",
         help='UTF-8 JSON mapping each ruleId to a single capture name, e.g. {"ui-caption":"TITLE"}',
     )
+    decide = commands.add_parser(
+        "decide", help="answer one selected fact per UTF-8 NDJSON line",
+        description="Read file, start and end byte offsets, fact, optional contract and text per line.",
+    )
+    decide.add_argument("files", nargs="+", metavar="FILE")
+    decide.add_argument("--window", type=int, default=256,
+                        help="reset analysis caches every N physical lines (1-2048, default 256)")
     for command in (inspect, annotate):
         command.add_argument("--facts", help=FACTS_HELP)
+    for command in (inspect, annotate, decide):
         command.add_argument("--java-index", choices=JAVA_INDEXES, default="syntax",
                              help="budget Java direct calls by syntax nodes or stored declarations")
     annotate.add_argument("--window", type=int, help="start a fresh analysis cache every N records (1-2048)")
     for command in (at, annotate):
         command.add_argument("--explain", action="store_true",
                              help="include the operations and source positions used to infer each value")
-    for command in (at, inspect, annotate):
+    for command in (at, inspect, annotate, decide):
         command.add_argument("--lang", type=canonical, choices=LANGUAGES,
                              help="override extension detection for the input file(s)")
     from .review_cli import add_review
     add_review(commands)
     args = parser.parse_args(argv)
+    if args.command == "decide":
+        from .decide_cli import run
+        return run(args, parser)
     if args.command in {"at", "inspect"}:
         if args.start is not None:
             if getattr(args, "unit", False):
@@ -176,14 +197,7 @@ def main(argv=None) -> int:
         evaluator = Evaluator(sources, languages=overrides, explain=explain, java_index=java_index)
         if facts:
             inspector = Inspector(evaluator)
-        names = None
-        if explain:
-            names = {}
-            for index, path in enumerate(sources, 1):
-                # Keep evidence relocatable, without adding absolute host paths.
-                p = Path(path)
-                names[path] = (p.relative_to(Path.cwd()).as_posix() if p.is_relative_to(Path.cwd())
-                               else f"@{index}/{p.name}")
+        names = _source_names(sources) if explain else None
         if args.command == "inspect":
             path = os.path.abspath(args.file)
             if args.contract is not None:
