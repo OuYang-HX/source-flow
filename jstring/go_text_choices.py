@@ -43,7 +43,7 @@ def _imports(root):
     return names
 
 
-def check(flow, file, fn, selected, bindings):
+def check(flow, file, fn, selected, bindings, *, composed=False):
     root = flow.ev.root_of(file)
     expect(fn.parent == root and not root.has_error, "expected a top-level Go function")
     if root.descendant_count > 200_000 or root.end_byte > 262144:
@@ -56,7 +56,8 @@ def check(flow, file, fn, selected, bindings):
     imports = _imports(root)
     expect(not imports.intersection(_RESERVED - {b"_"}), "shadowed Go primitive")
     result = fn.child_by_field_name("result")
-    expect(not result or declared(fn, "go", result=True) == "string", "expected a plain Go result")
+    helper = composed and selected == fn.child_by_field_name("name")
+    expect(helper or not result or declared(fn, "go", result=True) == "string", "expected a plain Go result")
     body = fn.child_by_field_name("body")
     lists = _children(body)
     expect(len(lists) == 1 and lists[0].type == "statement_list", "expected Go statements")
@@ -64,7 +65,7 @@ def check(flow, file, fn, selected, bindings):
     expect(statements and statements[-1].type in {"return_statement", "expression_statement"},
            "expected a final Go read")
     tail = statements[-1]
-    expect(tail.start_byte <= selected.start_byte and selected.end_byte <= tail.end_byte,
+    expect(helper or tail.start_byte <= selected.start_byte and selected.end_byte <= tail.end_byte,
            "expected a final Go read")
     calls = []
     for item, _ in _walk(fn, 4096):
@@ -96,6 +97,9 @@ def check(flow, file, fn, selected, bindings):
                    and (not hint or hint.text in {b"bool", b"string"}), "unsupported Go local")
         elif kind == "call_expression":
             calls.append(item)
+    if composed:
+        from .go_composed import check_types
+        return check_types(flow, file, fn, selected, bindings, imports, tail)
     if calls:
         # Never follow the call or use its return value. Resolve the name
         # solely to rule out conversions, function variables and other calls.

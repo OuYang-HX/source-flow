@@ -1,0 +1,65 @@
+"""Scoring invariants use independent, inert fragments instead of the registered population."""
+import unittest
+
+from evaluation.quality import paired_catalog, paired_cost, paired_questions as questions
+from evaluation.quality import paired_study as study, ports_probe, swatches_probe
+
+
+class PairedQuestions(unittest.TestCase):
+    def test_exact_does_not_mean_not_pending(self):
+        def row(prior, current, positive, sent, *, group="regular"):
+            return dict(group=group, positive=positive,
+                        before=dict(outcome=prior, sent=True), after=dict(outcome=current, sent=sent))
+
+        report = questions.summary([
+            row("unknown", "exact", True, True),
+            row("unknown", "exact", False, False),
+            row("exact", "unpaired", True, True),
+            row("wrong", "missed", True, False),
+            row("refused", "failed", False, True, group="protection"),
+        ])
+        new = report["after"]
+        self.assertEqual((new["exact"], new["missed"], new["unpaired"]), (2, 1, 1))
+        self.assertEqual((new["TP"], new["TN"], new["FP"], new["FN"]), (2, 1, 0, 1))
+        self.assertEqual((new["pending"], new["guardFailures"], report["regressions"]), (2, 1, 2))
+
+    def test_unchanged_partitions_can_hide_changes(self):
+        c = dict(inputs=3, oldValues=["a", "b", None, "a", "x", None, None, None],
+                 newValues=["b", "a", "a", None, "x", None, None, None], expected="changed")
+        self.assertEqual(swatches_probe._oracle(c),
+                         dict(complete=True, status="solved", comparison="changed", inputs=8,
+                              same=[4], changed=[0, 1], added=[2], removed=[3], excluded=[5, 6, 7]))
+
+    def test_no_credit_for_one_failed_guard_or_a_missing_split(self):
+        rows = []
+        for i in range(22):
+            outcome = "refused" if i >= 18 else "exact"
+            answer = dict(outcome=outcome, sent=i % 3 != 0)
+            rows.append(dict(model="support", language="python", group="regular" if i < 18 else "protection",
+                             split="heldout" if i < 9 else "calibration", positive=i % 3 != 0,
+                             before=answer, after=answer))
+        result, = ports_probe.project(dict(records=rows))
+        self.assertEqual((result["cwe"], result["positive"], result["negative"]), (1104, 6, 3))
+        self.assertEqual(ports_probe.project(dict(records=rows[1:])), [])
+        rows[-1]["after"] = dict(outcome="failed", sent=True)
+        self.assertEqual(ports_probe.project(dict(records=rows)), [])
+
+    def test_component_roles_do_not_enter_the_query(self):
+        job = dict(id="one", sources={"a.py": ""}, caller=["a.py", 0, 1],
+                   targets=[["a.py", 2, 3], ["a.py", 4, 5]], model="support", rows=[[0], []])
+        query = ports_probe._job(job)
+        self.assertEqual(set(query), {"id", "sources", "caller", "targets"})
+        multi, = ports_probe._queries(query, "after")
+        self.assertEqual(set(multi), {"kind", "version", "caller", "targets"})
+        self.assertEqual(len(ports_probe._queries(query, "before")), 2)
+        self.assertEqual(paired_catalog._location(1103, "java"), paired_catalog._location(1104, "java"))
+        with self.assertRaises(ValueError):
+            paired_catalog._location(1103, "js")
+
+    def test_explicit_studies_only(self):
+        self.assertTrue(set(study.STUDIES).isdisjoint(paired_cost.SHARED))
+        for key in study.STUDIES:
+            probe = study.probe(key)
+            self.assertTrue(all(callable(getattr(probe, n)) for n in ("capture", "score", "workload", "legacy")))
+        with self.assertRaises(ValueError):
+            study.probe("unregistered")

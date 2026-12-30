@@ -1,4 +1,4 @@
-# source-flow 0.70.0
+# source-flow 0.71.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -7,6 +7,8 @@
 主要场景是 PR 增量检视。可以直接比较指定文件中的函数，在编辑器里按源码位置查询，或者沿用现有 ast-grep 规则，只求解命中位置关心的事实。输出中同时保留结论、源码位置和无法确认的原因，供人工或模型继续检视。
 
 **已有 ast-grep 规则时**，可以[直接读命中记录并比较 PR](docs/pr-guide.zh.md)。用 `source-flow capabilities --fact argument_sources` 查看[支持的选项](evaluation/quality/capabilities.md)。单版用 `decide --ast-grep`，对比 Git 提交用 `review --capture` 或 `review --match`。显式契约在两侧分别绑定。依赖外部假设、未求解或无法确认的结果仍需复核。
+
+**两版都能证明文本固定时**，内容仍可能变了。对布尔输入、局部字段别名和简单同文件辅助函数，可用 [`choices="composed-text"` 和 `--align-text-parameters`](docs/paired-text.zh.md) 按形参位置核对。结果区分文本变化与到达条件变化，只把行号或计数写入报告。
 
 **先查看一个表达式的局部状态时**，建议用 `--facts state`。 它沿命中表达式的控制流前驱查找赋值、条件、直接调用和对象写入，输出可核对的证据。需要追问时加 `reaching` 查定义与使用，或加 `constraints` 查区间和空值。见[四条真实匹配的完整示例](evaluation/dataflow.md)和[适用边界](evaluation/dataflow.md#支持范围)。
 

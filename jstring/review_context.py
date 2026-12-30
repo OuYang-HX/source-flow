@@ -181,7 +181,7 @@ def _fact_summary(side: dict) -> dict:
             comparison = fact.get("comparison")
             if type(comparison) is str and comparison in {"over-limit", "within-limit", "crosses-limit"}:
                 info["comparison"] = comparison
-        if name == "argument_sources" and fact.get("scope") == "boolean-text":
+        if name == "argument_sources" and fact.get("scope") in ("boolean-text", "composed-text"):
             info.update(conditional=True, groups=len(fact["groups"]), excluded=len(fact["excluded"]))
             comparison = fact.get("comparison")
             if fact["complete"] and type(comparison) is str and comparison in {"fixed", "varies", "unreachable"}:
@@ -415,6 +415,8 @@ def context_pages(report: dict, *, max_bytes: int = 65536) -> Iterator[bytes]:
               if key in report}
     if report.get("contractApplied") is True:
         header["contractApplied"] = True
+    if report.get("textAlignment") == "position":
+        header["textAlignment"] = "position"
     header.update(sourceErrorCount=len(report["sourceErrors"]),
                   mappingLimitedCount=len(report["mappingLimited"]))
     total = report["summary"]["needsReview"]
@@ -437,6 +439,9 @@ def context_pages(report: dict, *, max_bytes: int = 65536) -> Iterator[bytes]:
         for name in ("before", "after"):
             if name in item:
                 data[name] = _brief(item[name])
+        if "textDelta" in item and "textAlignment" in header:
+            from .review_text import brief
+            data["textDelta"] = brief(item["textDelta"])
         row = _json(data)
         if rows and used + 1 + len(row) > capacity:
             yield page()

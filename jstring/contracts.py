@@ -169,6 +169,16 @@ def _api(ev, obj):
     return Platform(targets, tuple(rows), _flag(obj["complete"]))
 
 
+def _text_model(choice):
+    _require(type(choice) is str and choice in {"boolean-text", "composed-text"},
+             "expected Boolean choices of text")
+    if choice == "composed-text":
+        from . import return_text as model
+    else:
+        from . import text_choices as model
+    return model
+
+
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
     if fact == "stable_constraints":
@@ -190,10 +200,8 @@ def _bind(ev, file, node, fact, obj):
     if fact == "argument_sources":
         if "boundary" in obj:
             if "choices" in obj:
-                from .text_choices import describe
                 _shape(obj, "boundary", "choices")
-                _require(type(obj["choices"]) is str and obj["choices"] == "boolean-text",
-                         "expected Boolean choices of text")
+                describe = _text_model(obj["choices"]).describe
             elif "returns" in obj:
                 from .component_returns import describe
                 _shape(obj, "boundary", "returns")
@@ -697,8 +705,8 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         result = view._render(file, [node], (fact,))[0]
         answer = result["facts"][fact]
         if fact == "argument_sources" and "choices" in obj:
-            from .text_choices import unknown
-            result["facts"][fact] = unknown("expected a complete text read")
+            model = _text_model(obj["choices"])
+            result["facts"][fact] = model.unknown("expected a complete text read")
         if fact == "guarded_events" and "comparison" in obj:
             from .event_condition import unknown
             result["facts"][fact] = unknown("expected a complete if selection")
@@ -768,8 +776,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             from .event_condition import unknown
             answer = unknown(reason)
         if fact == "argument_sources" and "choices" in obj:
-            from .text_choices import unknown
-            answer = unknown(reason)
+            answer = _text_model(obj["choices"]).unknown(reason)
         if (transfer or fact == "argument_sources" and "choices" in obj) and isinstance(ex, (Exhausted, RecursionError)):
             answer["status"] = "exhausted"
     if fact == "finite_assertions" and answer.get("complete"):

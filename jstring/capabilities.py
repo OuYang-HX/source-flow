@@ -14,6 +14,7 @@ _EXAMPLES = {
         {"boundary": "function"},
         {"boundary": "function", "returns": "expressions"},
         {"boundary": "function", "choices": "boolean-text"},
+        {"boundary": "function", "choices": "composed-text"},
     ],
     "stable_constraints": [{"copies": "composed"}, {"copies": "piecewise"}],
     "invocations": [{"maximum": 2}],

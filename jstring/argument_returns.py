@@ -99,7 +99,7 @@ def _snapshot(callers, file, node, unit):
     return report
 
 
-def _scope(query, file, unit, target, key):
+def _scope(query, file, unit, target, key, *, field_targets=frozenset()):
     lang = unit.lang
     if lang == "go":
         query.callers.resolver.types._go_builtin(file, "int")
@@ -139,6 +139,12 @@ def _scope(query, file, unit, target, key):
                            and b"\\" not in n.text and n.text not in {b"eval", b"exec", b"globals"}, _SHAPE)
                 if n.type in {"update_expression", "assignment_expression", "augmented_assignment_expression"}:
                     left = n.child_by_field_name("left") or n.child_by_field_name("argument")
+                    # The local text solver accounts for simple own-field
+                    # stores on each active input row. Such a target cannot
+                    # replace a module binding. Other clients pass no targets.
+                    if (field_targets and left in field_targets and
+                            left.type in {"member_expression", "subscript_expression"}):
+                        continue
                     _check(_name(left) not in names, _SHAPE)
         query.return_scopes[scope] = names
         if len(names) <= 128:

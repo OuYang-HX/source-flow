@@ -36,37 +36,47 @@ def _split(values, active):
     return yes, no
 
 
-def _target(ins, node, ir):
+def _prefix(ins, node, ir, multiple):
+    """Return preceding arguments of a direct call, or None outside this selection."""
     action = ins.action
     if (ins.conditional or action.compound or action.value is None
             or action.kind not in {"return", "bind", "expr"}):
-        return False
+        return None
     expr = _strip(action.value)
     if expr == node:
-        return True
-    # A sole immediate argument has no other arguments preceding the read.
-    # Do not follow the call, accept receivers or accept optional chains.
+        return ()
+    # Never invoke the enclosing call or evaluate arguments following the selection.
+    # The caller must account for the entire prefix before using the read.
     if expr.type not in {"method_invocation", "call_expression", "call"}:
-        return False
+        return None
     name = expr.child_by_field_name("function") or expr.child_by_field_name("name")
     args = expr.child_by_field_name("arguments")
     if not (name and name.type == "identifier" and args and parts(expr) == [name, args]):
-        return False
+        return None
     if ir.lang != "java":
         label = name.text.decode()
         if ir.lang == "python":
             if ir.bindings.declaration(name) is not None:
-                return False  # includes a local written through a class-private spelling
+                return None  # includes a local written through a class-private spelling
             label = normalize("NFKC", label)
         if any(bound == label for _, bound, _, _ in ir.bindings.locals_in_order()):
-            return False
+            return None
+    if multiple:
+        if not args.start_byte < node.start_byte < node.end_byte < args.end_byte:
+            return None
+        from .direct_calls import arguments
+        actuals = arguments(expr, ir.lang)
+        for index, arg in enumerate(actuals):
+            if _strip(arg) == node:
+                return actuals[:index]
+        return None
     arglist = [c for c in args.named_children if not c.is_extra]
-    return len(arglist) == 1 and _strip(arglist[0]) == node
+    return () if len(arglist) == 1 and _strip(arglist[0]) == node else None
 
 
-def _domain(flow, file, node, unit):
+def _domain(flow, file, node, unit, *, expressions=False, composed=False):
     fn, lang = unit.node, unit.lang
-    expect(lang in _TEXT and node.type == "identifier" and len(file) <= 1024
+    expect(lang in _TEXT and (expressions or node.type == "identifier") and len(file) <= 1024
            and fn.type in {"method_declaration", "function_declaration", "function_definition"}
            and not fn.has_error, "expected a local read in an ordinary text function")
     if fn.descendant_count > 4096 or fn.end_byte - fn.start_byte > 262144:
@@ -92,13 +102,14 @@ def _domain(flow, file, node, unit):
     formals = parameters(fn, lang)
     if lang == "go":
         from .go_text_choices import check
-        check(flow, file, fn, node, ir.bindings)
+        check(flow, file, fn, node, ir.bindings, composed=composed)
     expect(not ir.reasons and len(formals) == len(ir.params), "incomplete local instructions")
     return formals
 
 
 class _TextPaths(_Paths):
     expanded = 0
+    multiple = False
 
     def spend(self, amount=1):
         if amount > self.remaining:
@@ -197,12 +208,27 @@ class _TextPaths(_Paths):
         t, f = self._test(rhs, env, take, depth + 1)
         return _merge(_constant(not and_op, skip), _merge(_constant(True, t), _constant(False, f)))
 
+    def preceding(self, node, env, active):
+        self.note("preceding argument", node)
+        literal = _strip(node)
+        if literal.type in {"integer", "decimal_integer_literal", "number"}:
+            # A small decimal token cannot mutate the selected value. Avoid
+            # coercions, integer parsing and any change of the result domain.
+            expect(literal.end_byte - literal.start_byte <= 9 and literal.text.isdigit()
+                   and not (len(literal.text) > 1 and literal.text.startswith(b"0")),
+                   "expected a simple decimal argument")
+            self.spend()
+            return
+        self.evaluate(node, env, active)
+
     def choices(self, node, formals):
         universe, initial = self.signature()
-        sites = [(i, j) for i, code in enumerate(self.ir.code)
-                 for j, ins in enumerate(code) if _target(ins, node, self.ir)]
-        expect(len(sites) == 1, "select a whole local read or a sole direct argument")
-        target, offset = sites[0]
+        sites = [(i, j, prefix) for i, code in enumerate(self.ir.code)
+                 for j, ins in enumerate(code)
+                 if (prefix := _prefix(ins, node, self.ir, self.multiple)) is not None]
+        expect(len(sites) == 1, "select a whole text expression or direct positional argument"
+               if self.multiple else "select a whole local read or a sole direct argument")
+        target, offset, prefix = sites[0]
         self.note("selected read", node)
         reached = exited = 0
         results = {}
@@ -214,6 +240,8 @@ class _TextPaths(_Paths):
             for ins in self.ir.code[target][:offset]:
                 self.spend()
                 self.store(ins, env, active)
+            for actual in prefix:
+                self.preceding(actual, env, active)
             for (sort, value), bits in self.evaluate(node, env, active).items():
                 expect(sort is str and not bits & reached and bits & active == bits,
                        "expected one text value for each arriving input")
@@ -236,6 +264,7 @@ class _TextPaths(_Paths):
                     reach |= (left is None) != (right is None)
                     change |= left is not None and right is not None and left != right
             axes.append(dict(**position(slot), changesValue=change, changesReach=reach))
+        self.text_rows = results
         return dict(parameters=axes, inputs=self.worlds, comparison=comparison,
                     groups=groups, excluded=list(_row_ids(exited)), evidence=list(self.proof.values()),
                     steps=_MAX_STEPS - self.remaining)

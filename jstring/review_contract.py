@@ -30,14 +30,19 @@ def validate(facts, contract):
     return options
 
 
-def evaluate(inspector, file, pending, fact, options):
+def evaluate(inspector, file, pending, fact, options, *, alignment=None):
     """Share one decision per interval under one contract and immutable view."""
     answers = dict.fromkeys(site.span for site, _ in pending)
     spans = list(answers)
     for start in range(0, len(spans), _WINDOW):
         part = spans[start:start + _WINDOW]
         requests = [Request(file, a, b, fact, options) for a, b in part]
-        for span, decision in zip(part, inspector.decide_many(requests), strict=True):
+        if alignment is None:
+            results = inspector.decide_many(requests)
+        else:
+            from .decisions import decide_many
+            results = decide_many(inspector, requests, _text_alignment=alignment)
+        for span, decision in zip(part, results, strict=True):
             if decision.answer is None:
                 # Neither a missing exact node nor an exhausted solver can
                 # fall back to an ordinary fact with different assumptions.

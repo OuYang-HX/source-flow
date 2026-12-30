@@ -27,6 +27,7 @@ _KEYS = {
     "dependencies": {"source", "allowed"},
     "documented-calls": {"caller", "documented"},
     "required-calls": {"caller", "component"},
+    "component-paths": {"caller", "targets"},
     "manager": {"manager", "operations"},
     "resource-sites": {"resource", "caller", "operations", "maximum"},
     "single-layer": {"target", "layers"},
@@ -337,6 +338,9 @@ class Architecture:
                 _require(_number(lo) and _number(hi) and lo <= hi, "invalid layer interval")
                 count = len(set(layers.values()) - {"utility"})
                 deviation = not lo <= count <= hi
+            elif kind == "component-paths":
+                from .component_paths import describe
+                return describe(self, self._ref(contract["caller"]), self._refs(contract["targets"]))
             elif kind == "required-calls":
                 from .required_calls import describe
                 return describe(self, self._ref(contract["caller"]), self._ref(contract["component"]))

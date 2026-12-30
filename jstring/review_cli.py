@@ -28,6 +28,8 @@ def add_review(commands):
     cmd.add_argument("--facts", help=FACTS_HELP)
     cmd.add_argument("--contract", metavar="JSON",
                      help="one scalar contract for a supported fact on explicit matches")
+    cmd.add_argument("--align-text-parameters", action="store_true",
+                     help="compare composed text using positionally aligned Boolean inputs in paired reviews")
     cmd.add_argument("--java-index", choices=JAVA_INDEXES, default="syntax",
                      help="budget Java direct calls by syntax nodes or stored declarations")
     cmd.add_argument("--incremental-syntax", action="store_true",
@@ -138,7 +140,7 @@ def _run(args) -> int:
                     None if args.units else records(args.after), facts=args.facts, contract=contract,
                     before_records=records(args.before) if args.before is not None else None,
                     captures=captures, whole_match=args.match, include_values=args.include_values,
-                    max_records=args.max_records,
+                    max_records=args.max_records, align_text_parameters=args.align_text_parameters,
                     cache_dir=args.cache_dir, stats=stats, java_index=args.java_index,
                     incremental_syntax=args.incremental_syntax, pending_only=args.format != "report")
     report.update(base=pair.base_id, head=pair.head_id)

@@ -56,12 +56,12 @@ def _call(node, ir, target):
 
 
 class _Summary:
-    def __init__(self, scope, component):
-        self.scope, self.component = scope, component
+    def __init__(self, scope, targets):
+        self.scope, self.targets = scope, targets
         edges = scope._edges
         _require(edges is not None, "direct call index unavailable")
         self.by_site = {(caller, site): (i, target) for i, (caller, site, target) in enumerate(edges)}
-        self.boundary = sum(1 << i for i, (_, _, target) in enumerate(edges) if target == component)
+        self.boundary = sum(1 << i for i, (_, _, target) in enumerate(edges) if target in targets)
         self.plans, self.memo = {}, {}
         self.active = set()
         self.remaining = _WORK
@@ -137,7 +137,7 @@ class _Summary:
                 _require(callee is not None, "unresolved reachable call")
                 _require(len(columns) == len(self.formals[callee]), "inconsistent direct-call arity")
                 mask |= 1 << site
-                if callee != self.component:
+                if callee not in self.targets:
                     actual = sum(1 << j for j, column in enumerate(columns) if column & (1 << row))
                     other, level = self.visit(callee, actual, depth+1)
                     height = max(height, 1+level)
@@ -158,7 +158,11 @@ class _Summary:
                 from .units_of_text import _header
                 _require(_header(root), "expected UTF-8 module syntax")
         self.formals = {ref: parameters(node, scope._lang) for ref, node in scope._definitions.items()}
-        terminal = self.formals[self.component]
+        for target in sorted(self.targets):
+            self.check_terminal(self.formals[target])
+
+    def check_terminal(self, terminal):
+        scope = self.scope
         _require(len(terminal) <= 8, "excessive component parameters")
         if scope._lang == "java":
             _require(all(declared(p, "java") == "boolean" for p in terminal),
@@ -168,7 +172,7 @@ class _Summary:
                 annotation = p.parent.child_by_field_name("type")
                 _require(not annotation or annotation.text == b"bool", "non-Boolean component parameter")
 
-    def result(self, caller):
+    def result(self, caller, check, terminal_assumption):
         self.declarations()
         scope = self.scope
         worlds, _ = self.plan(caller)
@@ -176,36 +180,44 @@ class _Summary:
         required = [i for i, mask in enumerate(seen) if mask & self.boundary]
         comparison = "none" if not required else "all" if len(required) == worlds else "some"
         definitions = []
-        refs = set(self.plans) | {self.component}
+        refs = set(self.plans) | self.targets
         for ref in sorted(refs):
-            role = "caller" if ref == caller else "component" if ref == self.component else "helper"
+            role = "caller" if ref == caller else "component" if ref in self.targets else "helper"
             definitions.append(dict(scope._at(ref), role=role))
-        sites = []
+        reached = []
         for j, (owner, node, target) in enumerate(scope._edges):
             rows = [i for i, path in enumerate(seen) if path & (1 << j)]
             if rows:
-                sites.append(dict(position(node), file=owner[0], caller=scope._at(owner),
-                                  target=scope._at(target), rows=rows,
-                                  role="component" if target == self.component else "helper"))
-        return dict(kind="architecture", check="required-calls", complete=True, reasons=[],
-                    status="deviation" if comparison == "all" else "conforms",
-                    observed=len(required), inputs=worlds, comparison=comparison, requiredRows=required,
-                    states=len(self.memo), steps=_WORK-self.remaining,
-                    definitions=definitions, sites=sites,
-                    modules=[dict(file=f, line=1, byteOffset=dict(start=0, end=size))
-                             for f, size in scope._files.items()],
-                    assumptions=["valid source and ordinary direct calls with stable definitions, Boolean positional inputs",
-                                 "first parameter is the low bit, all input vectors included",
-                                 "normal evaluation and return, designated component is a terminal call",
-                                 "counts invocation on each input, no deployment or linkage inference"])
+                site = dict(position(node), file=owner[0], caller=scope._at(owner),
+                            target=scope._at(target), rows=rows)
+                reached.append((target, site))
+        common = dict(
+            kind="architecture", check=check, complete=True, reasons=[],
+            observed=len(required), inputs=worlds, comparison=comparison,
+            states=len(self.memo), steps=_WORK-self.remaining, definitions=definitions,
+            modules=[dict(file=f, line=1, byteOffset=dict(start=0, end=size))
+                     for f, size in scope._files.items()],
+            assumptions=["valid source and ordinary direct calls with stable definitions, Boolean positional inputs",
+                         "first parameter is the low bit, all input vectors included",
+                         terminal_assumption,
+                         "counts invocation on each input, no deployment or linkage inference"])
+        return common, required, reached
 
 
-def describe(scope, caller, component):
-    _require(caller != component, "expected a separate component declaration")
+def _analyze(scope, caller, targets, check, terminal_assumption):
+    _require(targets and caller not in targets, "expected a separate component declaration")
     try:
-        query = _Summary(scope, component)
-        return query.result(caller)
+        query = _Summary(scope, targets)
+        return query.result(caller, check, terminal_assumption)
     except (UnmodeledCondition, Unresolved) as exc:
         raise _Unknown(str(exc)) from None
     except RecursionError:
         raise _Unknown(_LIMIT) from None
+
+
+def describe(scope, caller, component):
+    assumption = "normal evaluation and return, designated component is a terminal call"
+    result, required, reached = _analyze(scope, caller, {component}, "required-calls", assumption)
+    sites = [dict(site, role="component" if target == component else "helper") for target, site in reached]
+    status = "deviation" if result["comparison"] == "all" else "conforms"
+    return dict(result, status=status, requiredRows=required, sites=sites)

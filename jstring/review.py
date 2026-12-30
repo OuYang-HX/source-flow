@@ -242,7 +242,7 @@ def _outside_units(base, head, before, after, old, new, changed, max_records, ma
 
 
 def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex, facts: tuple[str, ...],
-              inspector: Inspector | None = None, contract=None) -> int:
+              inspector: Inspector | None = None, contract=None, alignment=None) -> int:
     if facts and inspector is None:
         inspector = Inspector(ev)
     groups = defaultdict(list)
@@ -270,7 +270,7 @@ def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex, facts: tupl
                     results = inspector.facts_for(file, [n for _, n in pending], facts)
                 else:
                     from .review_contract import evaluate
-                    results = evaluate(inspector, file, pending, facts[0], contract)
+                    results = evaluate(inspector, file, pending, facts[0], contract, alignment=alignment)
                 for (site, _), result in zip(pending, results, strict=True):
                     site.facts = result
                 del results
@@ -311,6 +311,23 @@ _SHARED = {"control": "edges", "ir": "edges", "dominance": "edges",
 _OWNED = frozenset((*STRUCTURAL, "state", *_SHARED))
 
 
+class _RecordOwners(set):
+    """Explicit selections always come from the solver, never the disk cache."""
+
+
+def _copy_control(report):
+    """Copy ControlFlow.describe's closed schema, including selection-local data."""
+    result = report.copy()
+    result["reasons"] = report["reasons"].copy()
+    result["branches"] = [branch.copy() for branch in report["branches"]]
+    result["edges"] = [edge.copy() for edge in report["edges"]]
+    blocks = result["blocks"] = report["blocks"].copy()
+    for i, block in enumerate(blocks):
+        blocks[i] = block.copy()
+        blocks[i]["byteOffset"] = block["byteOffset"].copy()
+    return result
+
+
 def _published(data, seen):
     """Separate escaping reports and keep the first owner of known schemas."""
     result = data.copy()
@@ -324,6 +341,9 @@ def _published(data, seen):
             if owner not in seen:
                 seen.add(owner)
                 continue
+            if name == "control" and "blocks" in report and isinstance(seen, _RecordOwners):
+                result[name] = _copy_control(report)
+                continue
         # Unknown schemas may borrow arbitrarily nested records. A value
         # inferred from another fact also borrows that fact's evidence.
         if copies is None:
@@ -336,7 +356,7 @@ def _published(data, seen):
 
 def _evaluate_pair(base: Evaluator, head: Evaluator, files: list[str], changed: list[str],
                    old: list[_Site], new: list[_Site], facts: tuple[str, ...], *,
-                   before: Sources, after: Sources, units: bool, stats: dict | None, cache, contract=None):
+                   before: Sources, after: Sources, units: bool, stats: dict | None, cache, contract=None, alignment=None):
     # The same bytes can switch between C and C++ as includers change.
     # Invalidate both groups whenever file membership or language changes.
     dirty = set()
@@ -358,7 +378,7 @@ def _evaluate_pair(base: Evaluator, head: Evaluator, files: list[str], changed: 
     previous = Inspector(base) if facts and refresh and old and len(changed) < len(files) else None
     if units and cache:
         cache.load(base, before, old)
-    evaluate = _evaluate if contract is None else partial(_evaluate, contract=contract)
+    evaluate = _evaluate if contract is None else partial(_evaluate, contract=contract, alignment=alignment)
     left = evaluate(base, old if units else old + shared, scopes, facts, previous)
     inspector = Inspector(head) if units or previous is not None else None
     if previous is not None:
@@ -518,7 +538,7 @@ def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None]):
             used.add(prior)
     # Avoid keeping the two position tables alive while yielding the
     # (potentially much larger) independent reports.
-    del by_position, locations
+    del by_position, locations, projected
     if len(pairs) == len(new):
         # With no unpaired new record there can be no scope match or
         # ambiguous leftover. Keep both public output orders unchanged.
@@ -665,7 +685,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
            stats: dict | None = None, java_index: str = "syntax",
            incremental_syntax: bool = False, prepared_base: PreparedBase | None = None,
            pending_only: bool = False, contract: dict | None = None,
-           whole_match: bool = False) -> dict:
+           whole_match: bool = False, align_text_parameters: bool = False) -> dict:
     """Compare explicit records or, when omitted, functions from the supplied files.
 
     None as the base selects a full snapshot. With only head records, project
@@ -678,7 +698,11 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     Set whole_match=True instead of captures to use exact whole matches.
     A record review can apply one scalar contract to every verified span on
     both sides. Explicit assumptions and incomplete facts still need review.
+    align_text_parameters compares text on corresponding Boolean input rows
+    in a paired composed-text review. It never changes the review decision.
     """
+    if type(align_text_parameters) is not bool:
+        raise TypeError("align_text_parameters must be a bool")
     if type(whole_match) is not bool:
         raise TypeError("whole_match must be a bool")
     if whole_match and (captures is not None or after_records is None):
@@ -713,6 +737,10 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
             raise ValueError("review contracts require explicit records without a persistent cache")
         from .review_contract import validate
         contract = validate(selected, contract)
+    alignment = None
+    if align_text_parameters:
+        from .review_text import Alignment
+        alignment = Alignment(mode, selected, contract)
     base = indexed = None
     if prepared_base is not None and not isinstance(prepared_base, PreparedBase):
         raise TypeError("prepared_base must be a PreparedBase")
@@ -747,17 +775,25 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     if cache_dir is not None and mode == "units":
         from .review_cache import ReviewCache
         cache = ReviewCache(cache_dir, selected, include_values, max_records)
-    compare = _evaluate_pair if contract is None else partial(_evaluate_pair, contract=contract)
-    compare(base, head, files, changed, old, new, selected, before=before, after=after,
-            units=mode == "units", stats=stats, cache=cache)
-    published = set() if selected and (len(selected) > 1 or len(old) + len(new) > 1) else None
+    compare = _evaluate_pair if contract is None else partial(_evaluate_pair, contract=contract, alignment=alignment)
+    try:
+        compare(base, head, files, changed, old, new, selected, before=before, after=after,
+                units=mode == "units", stats=stats, cache=cache)
+    finally:
+        if alignment is not None:
+            alignment.finish()
+    published = None
+    if selected and (len(selected) > 1 or len(old) + len(new) > 1):
+        published = set() if mode == "units" else _RecordOwners()
     if incremental_syntax and stats is not None:
         stats["incrementalFiles"] = head.incremental_files
     errors = [{"side": side, "file": file, "reason": error}
               for side, ev, sources in (("before", base, before), ("after", head, after))
               for file in sorted(sources) if (error := ev.source_error(file))]
+    del base, head, cache
     if mode in {"paired", "units"}:
         pairs = _pair(old, new, projected)
+        del projected
     else:
         pairs = ((p, s, "mapped" if p else "added" if s.file not in before else "unpaired")
                  for p, s in zip(projected, new, strict=True))
@@ -772,16 +808,23 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         site = b or a
         item = dict(file=site.file, ruleId=site.rule, capture=site.label, status=status,
                     needsReview=status != "unchanged", reasons=reasons)
+        if alignment is not None:
+            item["textDelta"] = alignment.compare(a, b, bad_files)
         if a is not None:
             item["before"] = a.render(include_values, published)
+            # Pairing consumes each site once. Drop the private wrapper, never
+            # mutate a fact dictionary still borrowed by another selection.
+            a.facts = None
         if b is not None:
             item["after"] = b.render(include_values, published)
+            b.facts = None
         items.append(item)
     total = sum(by_status.values())
     return {
         "schemaVersion": 2 if selected else 1, "mode": mode,
         **({"analyses": list(selected)} if selected else {}),
         **({"contractApplied": True} if contract is not None else {}),
+        **({"textAlignment": "position"} if alignment is not None else {}),
         "changedFiles": changed,
         "sourceErrors": errors,
         "mappingLimited": sorted(f for f, index in maps.cache.items() if index.limited),
