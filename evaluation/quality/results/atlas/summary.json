@@ -1,0 +1,96 @@
+{
+  "engineSha256": "fca76f3e68173429a919312c5d36d10f4d3e6b7a7ec75fcc02ac32ae7e7459c3",
+  "evidence": {
+    "azurite.json.gz": "b2083746f8664eeefbf3bb3bc8e7d1c3b04b082dcd89707da97f754440b4f47e",
+    "chapter.json.gz": "7679478d854b468265872a49105d12d8041097ffeef629d0e2844057c6a76927",
+    "checks.json": "bc97a1cb283fa005918ba4e39e2f13e6f78ed04fd14c1c0fcaeff29355506cf8",
+    "cobalt.json.gz": "e17f281e0d9ad993c4d959a790eb6a5a21430b241e59a61397fc5362f7e6cde0",
+    "controls.json": "e305e17a62c35fb700e42354adc057e1671f491f51010fa23f624eea5a8e6d30",
+    "ivory.json.gz": "ff23251d187e840074ffd2c18dbd161d02950f6f69e57dbdce46652521c67f5f",
+    "mica.json.gz": "fb4415e5724434d677543ba296b897313b475c0fa8fea1aa53e816329e852986",
+    "mosaic.json.gz": "ab8c0c29f479c3a6249112b55477e9c44411547c1b845b6e7454cb3712213c7c",
+    "papyrus.json.gz": "386d25446c39003ec2f91a6a06f1900ed82a50b309fc17f24937b272fe1239c5",
+    "projection.json": "976f52d0081155f6cafdeaf5b473cba6a1ff2c8d9719eee2dff2cafa729d8512",
+    "rules/index-read-sql.yml": "5f249dcacd84f59caaea593e91f70d72ac98178573768c131ce29d31290d6220",
+    "rules/routine-go.yml": "ddc07c721ec33d054e6871600317f2e4c7bc58890e8fe87bef6460f353752ebd",
+    "rules/routine-java.yml": "9e400ad6d73341cc92fab19b7f08a1753c7eb31d884e6feb0f451e7cda720001",
+    "rules/routine-py.yml": "5f4f15f1606192ad01c15a07c71872e0f5ee036d452b7d57e6e0c144425d4ec9",
+    "sienna.json.gz": "98443b602f4251c2f672f765f3f6c8c1f9f2fecd9448512cb3100a7d56e1fa59",
+    "sketch.json.gz": "7ed823c884a0f5335faf53a86c633b6285c5b78344888be3b2ff641b17b3f39d",
+    "tempera.json.gz": "4b35b258e49d7a47a99356a9a721869cd3fb9386a130d14a79434690818f970a",
+    "vellum.json.gz": "03effd627e09d644eaeebfefa9f9d06cfc25d258e9eea83ed6fc5d2be08c3d40"
+  },
+  "panels": {
+    "controls": "e305e17a62c35fb700e42354adc057e1671f491f51010fa23f624eea5a8e6d30",
+    "projection": "976f52d0081155f6cafdeaf5b473cba6a1ff2c8d9719eee2dff2cafa729d8512",
+    "studies": {
+      "azurite": {
+        "raw": "28a0693bc201047c560f66a0c5a5588cf0e766db9bc1ac980111d39b2b4eb3ca",
+        "scores": "800d7b98c0cce88d545f22f01a5be3e90aa1330bcd8ad6814d14940ffb1d658e"
+      },
+      "chapter": {
+        "raw": "5874ee82869e991c83eec9518670c4b3a6c63f4308bd540dedacf3db0d56ef12",
+        "scores": "ac732eb42e38b26cf7f41bfdbed90f6c60c697150546d8003d630835020a19f1"
+      },
+      "cobalt": {
+        "raw": "4e48d8d7f0308bd6d6ee0cb0df651e4eb3999789e9b122086460f9219e99b921",
+        "scores": "42fefa9e866c79dcf3f6dfd20c00d9b07431c0048f69a9541a8cde6857a18253"
+      },
+      "ivory": {
+        "raw": "5ee63648813fc03b454595f2eb81a9f10c646ed26191b20df344772db3c0757e",
+        "scores": "74228709869a285fff8e5d90dc0b88a5b0582d76b3f9c9544403117b5032b472"
+      },
+      "mica": {
+        "raw": "d3b78d5995deefd0a04558b959070c992ad501fd144cbb0225b48f1eba73d0d9",
+        "scores": "e99282aa5018dcd602fd20187258f56aa3535c31b46a45217c07dbb76e2a6541"
+      },
+      "mosaic": {
+        "raw": "ffd0fe19c23a57b582db0899669ba735798b393781a45af65e09a20259288dd0",
+        "scores": "5ea95755971dd36da4e75784cdd3721124f290116de4fb8587af6b5069110a86"
+      },
+      "papyrus": {
+        "raw": "d4bf3355d657a207772a5dcfc5378983763967e12f62de13961bfe9a681b2936",
+        "scores": "8203deaaf56f112f6859241db3d31b1021e8df2222a3be042c433bf2e38558be"
+      },
+      "sienna": {
+        "raw": "9f37df175ee203b841d887eeaeddb67e590de5459e265559943f72be64235899",
+        "scores": "22fc54c5864eea7ca23c5dd45b7b0fc3200fe6db8c37b96e5cc8748023ad720d"
+      },
+      "sketch": {
+        "raw": "e750b6f7af5c60002346cfa9acbf6a7e94940e8314a90faebec05abf253c9150",
+        "scores": "4d944178ebe11bf4e1c795fead7b94a7f92052c7c1e17830988f3d96a9d47fdc"
+      },
+      "tempera": {
+        "raw": "1d71e6760b1d10e6bba73155a140877f569087b43a8cef3759bbfc6491a30907",
+        "scores": "d315fd2236893758f67b0bfcd80f28c8316d89bc186b7e93523f408ec07aabd7"
+      },
+      "vellum": {
+        "raw": "a921da7b0129ff1511c58eae5355e355f0c4e9a428801c99b88d1581eb436095",
+        "scores": "26475612f22936998055da479c27537f2e4a24f2ea97b30fd4de70c8a34aaedb"
+      }
+    },
+    "supplemental": [
+      {
+        "contract": "nested-innermost-entry-budget",
+        "cwe": 834,
+        "language": "java",
+        "negative": 96,
+        "negativeRetained": 0,
+        "positive": 18,
+        "positiveMissed": 0,
+        "unknown": 0
+      },
+      {
+        "contract": "nested-innermost-entry-budget",
+        "cwe": 834,
+        "language": "python",
+        "negative": 96,
+        "negativeRetained": 0,
+        "positive": 18,
+        "positiveMissed": 0,
+        "unknown": 0
+      }
+    ]
+  },
+  "schema": 1
+}

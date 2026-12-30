@@ -11,6 +11,7 @@ from .replay import _check, _json
 STUDIES = (
     ("pastel", "pastel.md", "syntax-check"),
     ("ochre", "ochre.md", "syntax-check"),
+    ("atlas", "atlas.md", "syntax-check"),
 )
 
 

@@ -9,7 +9,7 @@ python -m evaluation.quality.provenance 834 python
 python -m evaluation.quality.provenance --csv > fact-history.csv
 ```
 
-[当前总表](results/ochre/overview.csv)按编号和语法列出证据等级。新命令只为其中的 `fact` 增加溯源信息。单项查询保留 `catalog.lookup` 的全部内容。`factHistory` 是这格首次入表时的完整记录。没有条件事实就返回 `null`。其他级别的证据及已有的规则仍通过原字段查询。补充题保留在 `supplementalFacts`，不替换主记录，也不额外占一格。
+[当前总表](results/atlas/overview.csv)按编号和语法列出证据等级。新命令只为其中的 `fact` 增加溯源信息。单项查询保留 `catalog.lookup` 的全部内容。`factHistory` 是这格首次入表时的完整记录。没有条件事实就返回 `null`。其他级别的证据及已有的规则仍通过原字段查询。补充题保留在 `supplementalFacts`，不替换主记录，也不额外占一格。
 
 例如 `908 js` 最早在 [badge 表](results/badge/facts.csv)第 477 条数据记录中出现，依赖[显式票据和事件约定](badge.md)。`834 python` 的主记录来自 [contexts 表](results/contexts/facts.csv)第 37 条，另有一个嵌套循环的补充问题。这两种问题的分母和条件不同，不能把新题答案填回旧题。
 
@@ -25,6 +25,8 @@ python -m evaluation.quality.provenance --csv > fact-history.csv
 
 0.68 新增 [6 条 CWE-1051 记录](ochre.md)。累计 732 条主记录，涉及 118 个不同编号。其中 616 条含语法选择或独立对照。审查细节见 [证据表](results/ochre/facts.csv)。
 
+0.70 新增 [4 条记录](atlas.md)，涵盖 SQL 有序前缀、Go 局部身份和两种语法的直接调用。累计 736 条主记录，涉及 120 个不同编号。其中 620 条含语法选择或独立对照。见[证据表](results/atlas/facts.csv)。两组保护题仍有失败，未追加记录。
+
 ## 0.59 的 717 个主记录
 
 | selection | 格 | 可复核的依据 |
@@ -39,4 +41,4 @@ python -m evaluation.quality.provenance --csv > fact-history.csv
 
 ## 如何复核
 
-[当前入口](provenance.py)沿用[历史脚本](fact_history.py)的校验，从最早的 [27 格](results/initial/quality13-facts.csv) 逐表检查。相邻阶段必须保留每一条已有的条件及计数，拒绝缺失、重复、回写或没有登记的阶段。导出的顺序固定为编号和语法。汇总只读 29 张历史事实表及其元数据，随历史增长。要查询单一版本的分布可以直接运行 `python -m evaluation.quality.catalog`。原始材料的可信性仍需依据所用提交和[核验记录](results/ochre/verification69.json)判断。
+[当前入口](provenance.py)沿用[历史脚本](fact_history.py)的校验，从最早的 [27 格](results/initial/quality13-facts.csv) 逐表检查。相邻阶段必须保留每一条已有的条件及计数，拒绝缺失、重复、回写或没有登记的阶段。导出的顺序固定为编号和语法。汇总只读 30 张历史事实表及其元数据，随历史增长。要查询单一版本的分布可以直接运行 `python -m evaluation.quality.catalog`。原始材料的可信性仍需依据所用提交和[核验记录](results/atlas/verification.json)判断。

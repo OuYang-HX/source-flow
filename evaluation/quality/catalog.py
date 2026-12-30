@@ -18,7 +18,7 @@ from .replay import _check, _json
 # fact_history.py's 0.59 receipt pins its source and imports ROOT as its
 # default stopping point. New lookups follow CURRENT, including later tables.
 ROOT = evidence.ROOT / "results" / "gouache"
-CURRENT = evidence.ROOT / "results" / "ochre"
+CURRENT = evidence.ROOT / "results" / "atlas"
 GRAMMARS = tuple(matrix.GRAMMARS)
 OBSERVED = frozenset({"pair", "juliet", "fact"})
 
@@ -173,6 +173,13 @@ def lookup(number, language, folder=CURRENT):
         from . import ochre_study
         path, rules = ochre_study.rules(ochre_study.ROOT, lang)
         pack = ochre_study.ROOT.relative_to(evidence.ROOT.parents[1]).as_posix() + "/" + path
+        result.update(pack=pack, rules=rules)
+    if (result["sourceFacts"] or {}).get("contract") in {
+            "assumed-leading-key-search", "explicit-finalization-go-integers",
+            "declared-direct-call-relationships"}:
+        from . import atlas, atlas_catalog
+        path, rules = atlas_catalog.rules(atlas.ROOT, number, lang)
+        pack = atlas.ROOT.relative_to(evidence.ROOT.parents[1]).as_posix() + "/" + path
         result.update(pack=pack, rules=rules)
     if number in {231, 238, 240} and result["sourceFacts"]:
         from . import palette_study, tiles_probe

@@ -1,0 +1,42 @@
+[
+  {
+    "contract": "assumed-leading-key-search",
+    "cwe": 1067,
+    "language": "sql",
+    "negative": 16,
+    "negativeRetained": 0,
+    "positive": 8,
+    "positiveMissed": 0,
+    "unknown": 0
+  },
+  {
+    "contract": "explicit-finalization-go-integers",
+    "cwe": 1091,
+    "language": "go",
+    "negative": 1,
+    "negativeRetained": 0,
+    "positive": 7,
+    "positiveMissed": 0,
+    "unknown": 0
+  },
+  {
+    "contract": "declared-direct-call-relationships",
+    "cwe": 1110,
+    "language": "java",
+    "negative": 8,
+    "negativeRetained": 0,
+    "positive": 8,
+    "positiveMissed": 0,
+    "unknown": 0
+  },
+  {
+    "contract": "declared-direct-call-relationships",
+    "cwe": 1110,
+    "language": "python",
+    "negative": 8,
+    "negativeRetained": 0,
+    "positive": 8,
+    "positiveMissed": 0,
+    "unknown": 0
+  }
+]
