@@ -8,7 +8,7 @@ from evaluation.quality.gouache_cases import frozen, registration
 
 class GouacheTests(unittest.TestCase):
     def test_registration(self):
-        path = Path(__file__).resolve().parents[1] / 'results/gouache_cases/registration.json'
+        path = Path(__file__).resolve().parents[1] / 'evaluation/quality/results/gouache_cases/registration.json'
         self.assertEqual(json.loads(path.read_bytes()), registration())
         cases = frozen()
         self.assertEqual(len(cases), 280)
