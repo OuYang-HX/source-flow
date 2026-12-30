@@ -171,6 +171,13 @@ def _api(ev, obj):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "sql_logic":
+        from .sqlite_scalar import describe
+        _shape(obj, "dialect", "builtins")
+        _require(all(type(v) is str for v in obj.values())
+                 and obj == {"dialect": "sqlite", "builtins": "standard"},
+                 "expected SQLite with standard builtins")
+        return describe, dict(obj)
     if fact == "argument_sources":
         from .argument_returns import describe
         _shape(obj, "returns")
@@ -670,7 +677,8 @@ def assess_node(view, file, node, fact, obj):
             answer = describe(flow, file, node, unit, contract=requirement)
     except (ValueError, RecursionError) as ex:
         transfer = fact in ("input_transfer", "transfer_graph")
-        if (transfer or fact == "argument_sources" or compare_condition) and not isinstance(ex, (ExpectedIssue, RecursionError)):
+        strict_issue = transfer or fact in ("argument_sources", "sql_logic") or compare_condition
+        if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
         reason = legacy_failure(ex)
         answer = _incomplete((fact,), reason)[fact]
