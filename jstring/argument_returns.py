@@ -1,5 +1,5 @@
 """Opt-in same-file selector edges. Never enumerate callers of a selector."""
-from collections import Counter
+from collections import Counter, OrderedDict
 
 from .argument_sources import ArgumentSources, _LANGUAGES, _Limit, _Query, _at, _result
 from .direct_calls import Unresolved
@@ -13,14 +13,65 @@ _SHAPE = "expected a unique direct scalar parameter return"
 _ACTUAL = "expected assigned local reads or small integer arguments"
 
 
+class _Reports:
+    """Only complete projected answers in a single immutable callers index."""
+
+    def __init__(self):
+        self.entries = OrderedDict()
+        self.weight = 0
+
+    def get(self, key):
+        cached = self.entries.get(key)
+        if cached is None:
+            return None
+        answer, checks, weight = cached
+        # Reconfirm every distinct selector. In particular an unexpected
+        # error in the strict return check must remain visible to the caller.
+        try:
+            valid = all(_selection(target, lang) == index for target, lang, index in checks)
+        except _Unknown:
+            valid = False
+        if valid:
+            self.entries.move_to_end(key)
+            return answer
+        del self.entries[key]
+        self.weight -= weight
+        return None
+
+    def put(self, key, report, query):
+        checks = tuple(query.return_checks)
+        weight = 1 + query.sites + len(query.paths) + len(checks)
+        self.entries[key] = report, checks, weight
+        self.weight += weight
+        while len(self.entries) > 16 or self.weight > 512:
+            self.weight -= self.entries.popitem(last=False)[1][2]
+
+
 def describe(callers, file, node, unit):
+    from .inspection import _detach
+    return _detach(_snapshot(callers, file, node, unit))
+
+
+def _snapshot(callers, file, node, unit):
+    """Borrow only until the contract detaches its result."""
     if (len(file) > 1024 or unit.lang not in _LANGUAGES or node.type != "identifier"
             or node.has_error or unit.node.type not in FUNCTIONS):
         return _result([], ["expected a formal or local read in this snapshot"])
-    # Do not populate or borrow ordinary argument report caches.
+    # The contract has one fixed set of budgets, independent of the
+    # direct-literal policy and all ordinary argument-source caches.
+    key = file, node, unit.node
+    reports = callers._projected_reports
+    if reports is not None:
+        cached = reports.get(key)
+        if cached is not None:
+            return cached
     query = _Query(ArgumentSources(callers), returns=True)
     report = query.run(file, node, unit)
     report["limitations"][-1] = "no heap or control dependence; same-file scalar parameter returns only"
+    if report["complete"] and query.return_checks:
+        if reports is None:
+            reports = callers._projected_reports = _Reports()
+        reports.put(key, report, query)
     return report
 
 
@@ -39,6 +90,13 @@ def _scope(query, file, unit, target, key):
         kind = {"java": "method_declaration", "python": "function_definition",
                 "rust": "function_item"}.get(lang, "function_declaration")
         query.spend(scope.descendant_count if lang in _ECMA | {"python"} else scope.child_count)
+        # Charge the full traversal on every new query even when a prior
+        # complete namespace check can be reused inside this snapshot.
+        shared = query.callers._projected_scopes
+        if shared is not None and scope in shared:
+            query.return_scopes[scope] = shared[scope]
+            _check(shared[scope][key] == 1, _SHAPE)
+            return
         members = children(scope)
         _check(lang == "java" or all(c.type == kind for c in members), _SHAPE)
         names = Counter(_name(c.child_by_field_name("name")) for c in members if c.type == kind)
@@ -56,6 +114,11 @@ def _scope(query, file, unit, target, key):
                     left = n.child_by_field_name("left") or n.child_by_field_name("argument")
                     _check(_name(left) not in names, _SHAPE)
         query.return_scopes[scope] = names
+        if len(names) <= 128:
+            if shared is None:
+                shared = query.callers._projected_scopes = {}
+            if len(shared) < 4:
+                shared[scope] = names
     _check(query.return_scopes[scope][key] == 1, _SHAPE)
 
 
@@ -100,6 +163,7 @@ def project(query, file, unit, call, target):
             _check(not callee.bindings.issues and callee.bindings.declaration(read) == formal
                    and callee.bindings.unchanged_parameter(read), _SHAPE)
             query.selectors[target.unit] = index, read, formal
+            query.return_checks.append((target, lang, index))
         index, read, formal = query.selectors[target.unit]
         for actual in target.arguments:
             _actual(query, unit, actual)

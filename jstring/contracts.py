@@ -185,7 +185,7 @@ def _bind(ev, file, node, fact, obj):
                  "expected SQLite with standard builtins")
         return describe, dict(obj)
     if fact == "argument_sources":
-        from .argument_returns import describe
+        from .argument_returns import _snapshot as describe
         _shape(obj, "returns")
         _require(type(obj["returns"]) is str and obj["returns"] == "parameters",
                  "expected parameter returns")

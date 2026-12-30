@@ -102,6 +102,7 @@ class _Query:
         self.returns = returns
         if returns:
             self.return_scopes = {}
+            self.return_checks = []
             self.selectors = {}
         self.limits = limits
         self.callers = limits.callers

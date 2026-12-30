@@ -472,6 +472,10 @@ class _Maps:
 
 def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None]):
     """Pair mapped ranges first. Edited code is comparable only in a unique scope."""
+    if not new and not projected:
+        for site in old:
+            yield site, None, "removed"
+        return
     by_position = {}
     for site in old:
         key = site.location()
@@ -489,10 +493,18 @@ def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None]):
     # Avoid keeping the two position tables alive while yielding the
     # (potentially much larger) independent reports.
     del by_position, locations
-    if len(pairs) == len(new) == len(old):
-        del used
+    if len(pairs) == len(new):
+        # With no unpaired new record there can be no scope match or
+        # ambiguous leftover. Keep both public output orders unchanged.
+        complete = len(new) == len(old)
+        if complete:
+            del used
         for site in new:
             yield pairs[site][0], site, "mapped"
+        if not complete:
+            for site in old:
+                if site not in used:
+                    yield site, None, "removed"
         return
     # If there are edits, account for all old and new names, including
     # already paired ones. Otherwise a duplicate can look unambiguous.
