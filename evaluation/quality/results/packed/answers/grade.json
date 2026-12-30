@@ -1,0 +1,72 @@
+{
+  "differences": {},
+  "equal": true,
+  "failures": [],
+  "input": "d9866ba0abca3824eb0872e3f1798fb3b5cc1507ebfb6725ba73390b33805e61",
+  "status": [
+    {
+      "forward/batch": {
+        "indeterminate": 34,
+        "solved": 26
+      },
+      "forward/single": {
+        "indeterminate": 34,
+        "solved": 26
+      },
+      "invalid/batch": {
+        "invalid_input": 10
+      },
+      "invalid/single": {
+        "invalid_input": 10
+      },
+      "repeat/batch": {
+        "indeterminate": 14,
+        "solved": 8
+      },
+      "repeat/single": {
+        "indeterminate": 14,
+        "solved": 8
+      },
+      "reverse/batch": {
+        "indeterminate": 34,
+        "solved": 26
+      },
+      "reverse/single": {
+        "indeterminate": 34,
+        "solved": 26
+      }
+    },
+    {
+      "forward/batch": {
+        "indeterminate": 34,
+        "solved": 26
+      },
+      "forward/single": {
+        "indeterminate": 34,
+        "solved": 26
+      },
+      "invalid/batch": {
+        "invalid_input": 10
+      },
+      "invalid/single": {
+        "invalid_input": 10
+      },
+      "repeat/batch": {
+        "indeterminate": 14,
+        "solved": 8
+      },
+      "repeat/single": {
+        "indeterminate": 14,
+        "solved": 8
+      },
+      "reverse/batch": {
+        "indeterminate": 34,
+        "solved": 26
+      },
+      "reverse/single": {
+        "indeterminate": 34,
+        "solved": 26
+      }
+    }
+  ]
+}

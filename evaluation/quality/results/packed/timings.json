@@ -1,0 +1,720 @@
+{
+  "engineSha256": "2993c8b1968f06599fc3342595c22cc168a106533305bcc93ffa5ae6f656f049",
+  "hosts": {
+    "linux-a": {
+      "legacy": {
+        "A": {
+          "boolean_outcomes/1/1": {
+            "legacy_ns": 51850.0,
+            "ratio": 1.1339824283945215,
+            "typed_ns": 57382.0,
+            "unresolved": 0
+          },
+          "boolean_outcomes/32/32": {
+            "legacy_ns": 1369660.5,
+            "ratio": 1.0735732539656366,
+            "typed_ns": 1411441.0,
+            "unresolved": 0
+          },
+          "boolean_outcomes/8/8": {
+            "legacy_ns": 336677.5,
+            "ratio": 1.0693566013268008,
+            "typed_ns": 367118.5,
+            "unresolved": 0
+          },
+          "syntax/1/1": {
+            "legacy_ns": 13097.0,
+            "ratio": 1.4041142338651214,
+            "typed_ns": 18174.5,
+            "unresolved": 0
+          },
+          "syntax/2048/2048": {
+            "legacy_ns": 35317925.0,
+            "ratio": 1.094593070674984,
+            "typed_ns": 39473746.5,
+            "unresolved": 0
+          },
+          "syntax/2048/8": {
+            "legacy_ns": 6831745.5,
+            "ratio": 1.0273474918527332,
+            "typed_ns": 6815274.0,
+            "unresolved": 0
+          },
+          "syntax/512/512": {
+            "legacy_ns": 4238320.5,
+            "ratio": 1.2501596344100054,
+            "typed_ns": 5129087.5,
+            "unresolved": 0
+          },
+          "syntax/512/8": {
+            "legacy_ns": 1615704.0,
+            "ratio": 0.9611130423849101,
+            "typed_ns": 1542908.0,
+            "unresolved": 0
+          },
+          "syntax/64/64": {
+            "legacy_ns": 484487.5,
+            "ratio": 1.2790538824573772,
+            "typed_ns": 618411.0,
+            "unresolved": 0
+          },
+          "syntax/64/8": {
+            "legacy_ns": 241966.0,
+            "ratio": 1.061313021784869,
+            "typed_ns": 256846.0,
+            "unresolved": 0
+          },
+          "value/1/1": {
+            "legacy_ns": 79766.5,
+            "ratio": 1.0289186368139316,
+            "typed_ns": 82400.0,
+            "unresolved": 1
+          },
+          "value/2048/2048": {
+            "legacy_ns": 66561688.5,
+            "ratio": 2.2877921167653357,
+            "typed_ns": 150222356.5,
+            "unresolved": 1024
+          },
+          "value/2048/8": {
+            "legacy_ns": 6006224.5,
+            "ratio": 0.9821890934877017,
+            "typed_ns": 5895130.5,
+            "unresolved": 1024
+          },
+          "value/512/512": {
+            "legacy_ns": 11853540.0,
+            "ratio": 2.598366984158953,
+            "typed_ns": 30603709.0,
+            "unresolved": 256
+          },
+          "value/512/8": {
+            "legacy_ns": 1501870.5,
+            "ratio": 1.1217995175484374,
+            "typed_ns": 1681605.5,
+            "unresolved": 256
+          },
+          "value/64/64": {
+            "legacy_ns": 1495035.5,
+            "ratio": 2.539819187420259,
+            "typed_ns": 3795238.0,
+            "unresolved": 32
+          },
+          "value/64/8": {
+            "legacy_ns": 399601.5,
+            "ratio": 1.5351627873566245,
+            "typed_ns": 604455.0,
+            "unresolved": 32
+          }
+        },
+        "B": {
+          "boolean_outcomes/1/1": {
+            "legacy_ns": 51329.5,
+            "ratio": 1.1472781418210842,
+            "typed_ns": 57558.5,
+            "unresolved": 0
+          },
+          "boolean_outcomes/32/32": {
+            "legacy_ns": 1294724.5,
+            "ratio": 1.0673121197965925,
+            "typed_ns": 1383916.0,
+            "unresolved": 0
+          },
+          "boolean_outcomes/8/8": {
+            "legacy_ns": 347982.0,
+            "ratio": 1.1006630881532224,
+            "typed_ns": 372069.5,
+            "unresolved": 0
+          },
+          "syntax/1/1": {
+            "legacy_ns": 12922.5,
+            "ratio": 1.5209236898473777,
+            "typed_ns": 19296.5,
+            "unresolved": 0
+          },
+          "syntax/2048/2048": {
+            "legacy_ns": 35153624.0,
+            "ratio": 1.0495517271878323,
+            "typed_ns": 37352051.5,
+            "unresolved": 0
+          },
+          "syntax/2048/8": {
+            "legacy_ns": 6433429.5,
+            "ratio": 1.018397108677719,
+            "typed_ns": 6458447.5,
+            "unresolved": 0
+          },
+          "syntax/512/512": {
+            "legacy_ns": 4043853.0,
+            "ratio": 1.2986169010029012,
+            "typed_ns": 5294929.0,
+            "unresolved": 0
+          },
+          "syntax/512/8": {
+            "legacy_ns": 1602583.0,
+            "ratio": 0.99008365182311,
+            "typed_ns": 1603629.5,
+            "unresolved": 0
+          },
+          "syntax/64/64": {
+            "legacy_ns": 481561.5,
+            "ratio": 1.3187025593506885,
+            "typed_ns": 637501.5,
+            "unresolved": 0
+          },
+          "syntax/64/8": {
+            "legacy_ns": 234174.5,
+            "ratio": 1.0688607037819615,
+            "typed_ns": 249340.0,
+            "unresolved": 0
+          },
+          "value/1/1": {
+            "legacy_ns": 72062.0,
+            "ratio": 1.120733599991453,
+            "typed_ns": 82907.0,
+            "unresolved": 1
+          },
+          "value/2048/2048": {
+            "legacy_ns": 65166972.5,
+            "ratio": 1.1205649565381748,
+            "typed_ns": 74185907.5,
+            "unresolved": 1024
+          },
+          "value/2048/8": {
+            "legacy_ns": 6173027.0,
+            "ratio": 1.015172098972097,
+            "typed_ns": 6534211.0,
+            "unresolved": 1024
+          },
+          "value/512/512": {
+            "legacy_ns": 11090114.0,
+            "ratio": 1.093506121979936,
+            "typed_ns": 12070033.5,
+            "unresolved": 256
+          },
+          "value/512/8": {
+            "legacy_ns": 1466187.0,
+            "ratio": 1.1365896150184782,
+            "typed_ns": 1662417.5,
+            "unresolved": 256
+          },
+          "value/64/64": {
+            "legacy_ns": 1440886.5,
+            "ratio": 1.0823241095890035,
+            "typed_ns": 1562370.5,
+            "unresolved": 32
+          },
+          "value/64/8": {
+            "legacy_ns": 380788.0,
+            "ratio": 1.0677396844508449,
+            "typed_ns": 407934.5,
+            "unresolved": 32
+          }
+        }
+      },
+      "paired": {
+        "decisions": "3c0d8b043fae25bd7bf70cfcea411664c4e94ed0bc1ac4e99dd192f115b1576f",
+        "favorable": 4,
+        "groups": {
+          "concat": 1.165817524398102,
+          "files": 1.0370914060577734,
+          "literal": 1.1233251079781308,
+          "local": 1.1248414928093105,
+          "mixed": 1.0343562576790957,
+          "number": 1.1545140173606028,
+          "open": 1.2348403317608,
+          "repeat": 1.1046605128952958
+        },
+        "medianNs": {
+          "A": 5268036.5,
+          "B": 4889613.0
+        },
+        "ratio": 1.0555394606692057,
+        "statuses": {
+          "indeterminate": 27,
+          "solved": 105
+        }
+      }
+    },
+    "linux-b": {
+      "legacy": {
+        "A": {
+          "boolean_outcomes/1/1": {
+            "legacy_ns": 91071.0,
+            "ratio": 1.1303950308122022,
+            "typed_ns": 101451.0,
+            "unresolved": 0
+          },
+          "boolean_outcomes/32/32": {
+            "legacy_ns": 2801048.0,
+            "ratio": 1.0717847361619182,
+            "typed_ns": 2931634.0,
+            "unresolved": 0
+          },
+          "boolean_outcomes/8/8": {
+            "legacy_ns": 652801.5,
+            "ratio": 1.0799297920758448,
+            "typed_ns": 733858.0,
+            "unresolved": 0
+          },
+          "syntax/1/1": {
+            "legacy_ns": 48970.5,
+            "ratio": 1.4887512483867118,
+            "typed_ns": 72901.0,
+            "unresolved": 0
+          },
+          "syntax/2048/2048": {
+            "legacy_ns": 84293633.0,
+            "ratio": 1.2304035902710664,
+            "typed_ns": 80866754.0,
+            "unresolved": 0
+          },
+          "syntax/2048/8": {
+            "legacy_ns": 12089350.5,
+            "ratio": 0.997497830372594,
+            "typed_ns": 12084665.0,
+            "unresolved": 0
+          },
+          "syntax/512/512": {
+            "legacy_ns": 10403323.5,
+            "ratio": 1.3513002546988537,
+            "typed_ns": 14356832.5,
+            "unresolved": 0
+          },
+          "syntax/512/8": {
+            "legacy_ns": 5381993.5,
+            "ratio": 1.002801472825336,
+            "typed_ns": 5382953.5,
+            "unresolved": 0
+          },
+          "syntax/64/64": {
+            "legacy_ns": 1544855.0,
+            "ratio": 1.5351468955177034,
+            "typed_ns": 2365338.5,
+            "unresolved": 0
+          },
+          "syntax/64/8": {
+            "legacy_ns": 718347.0,
+            "ratio": 1.2038799001687346,
+            "typed_ns": 872524.0,
+            "unresolved": 0
+          },
+          "value/1/1": {
+            "legacy_ns": 139241.5,
+            "ratio": 1.0817209978714986,
+            "typed_ns": 148857.0,
+            "unresolved": 1
+          },
+          "value/2048/2048": {
+            "legacy_ns": 126250271.5,
+            "ratio": 2.318259129437509,
+            "typed_ns": 292717287.5,
+            "unresolved": 1024
+          },
+          "value/2048/8": {
+            "legacy_ns": 10154951.0,
+            "ratio": 1.090818362038283,
+            "typed_ns": 11074735.5,
+            "unresolved": 1024
+          },
+          "value/512/512": {
+            "legacy_ns": 22557915.0,
+            "ratio": 2.66722915605928,
+            "typed_ns": 60312210.0,
+            "unresolved": 256
+          },
+          "value/512/8": {
+            "legacy_ns": 2753137.0,
+            "ratio": 1.2047581344059726,
+            "typed_ns": 3369843.5,
+            "unresolved": 256
+          },
+          "value/64/64": {
+            "legacy_ns": 2739412.5,
+            "ratio": 2.705355768373555,
+            "typed_ns": 7440484.0,
+            "unresolved": 32
+          },
+          "value/64/8": {
+            "legacy_ns": 654516.5,
+            "ratio": 1.613764253404482,
+            "typed_ns": 1059170.5,
+            "unresolved": 32
+          }
+        },
+        "B": {
+          "boolean_outcomes/1/1": {
+            "legacy_ns": 92781.0,
+            "ratio": 1.1584816516238308,
+            "typed_ns": 104996.0,
+            "unresolved": 0
+          },
+          "boolean_outcomes/32/32": {
+            "legacy_ns": 2695142.0,
+            "ratio": 1.0353040192518264,
+            "typed_ns": 2777118.0,
+            "unresolved": 0
+          },
+          "boolean_outcomes/8/8": {
+            "legacy_ns": 662772.0,
+            "ratio": 1.0483988502349604,
+            "typed_ns": 696917.0,
+            "unresolved": 0
+          },
+          "syntax/1/1": {
+            "legacy_ns": 27891.0,
+            "ratio": 1.4107329716488124,
+            "typed_ns": 39590.5,
+            "unresolved": 0
+          },
+          "syntax/2048/2048": {
+            "legacy_ns": 64616268.0,
+            "ratio": 1.2632241283356649,
+            "typed_ns": 81180973.5,
+            "unresolved": 0
+          },
+          "syntax/2048/8": {
+            "legacy_ns": 12917279.0,
+            "ratio": 1.0430722252862714,
+            "typed_ns": 12560404.5,
+            "unresolved": 0
+          },
+          "syntax/512/512": {
+            "legacy_ns": 7239587.0,
+            "ratio": 1.4681925603579074,
+            "typed_ns": 10641341.0,
+            "unresolved": 0
+          },
+          "syntax/512/8": {
+            "legacy_ns": 2914164.0,
+            "ratio": 1.0721564920493285,
+            "typed_ns": 3108876.0,
+            "unresolved": 0
+          },
+          "syntax/64/64": {
+            "legacy_ns": 816733.0,
+            "ratio": 1.548358613640207,
+            "typed_ns": 1265087.5,
+            "unresolved": 0
+          },
+          "syntax/64/8": {
+            "legacy_ns": 412604.0,
+            "ratio": 1.1655877075694243,
+            "typed_ns": 480865.0,
+            "unresolved": 0
+          },
+          "value/1/1": {
+            "legacy_ns": 135316.0,
+            "ratio": 1.0710224721763673,
+            "typed_ns": 143117.0,
+            "unresolved": 1
+          },
+          "value/2048/2048": {
+            "legacy_ns": 120325264.5,
+            "ratio": 1.0880857431349584,
+            "typed_ns": 131359555.0,
+            "unresolved": 1024
+          },
+          "value/2048/8": {
+            "legacy_ns": 10957664.0,
+            "ratio": 1.1285603818109569,
+            "typed_ns": 11925839.0,
+            "unresolved": 1024
+          },
+          "value/512/512": {
+            "legacy_ns": 22048699.5,
+            "ratio": 1.077456665557563,
+            "typed_ns": 23827373.0,
+            "unresolved": 256
+          },
+          "value/512/8": {
+            "legacy_ns": 2749102.5,
+            "ratio": 1.178448933407769,
+            "typed_ns": 3228852.0,
+            "unresolved": 256
+          },
+          "value/64/64": {
+            "legacy_ns": 2725102.5,
+            "ratio": 1.0773958852630374,
+            "typed_ns": 2912844.5,
+            "unresolved": 32
+          },
+          "value/64/8": {
+            "legacy_ns": 651931.5,
+            "ratio": 1.1326571009537272,
+            "typed_ns": 738322.5,
+            "unresolved": 32
+          }
+        }
+      },
+      "paired": {
+        "decisions": "3c0d8b043fae25bd7bf70cfcea411664c4e94ed0bc1ac4e99dd192f115b1576f",
+        "favorable": 7,
+        "groups": {
+          "concat": 1.2234113490024545,
+          "files": 1.0069094446480493,
+          "literal": 1.2312703822557924,
+          "local": 1.1097148340163325,
+          "mixed": 1.0303110172255066,
+          "number": 1.171807255697526,
+          "open": 1.2938267894631517,
+          "repeat": 1.0509565504648126
+        },
+        "medianNs": {
+          "A": 13430804.5,
+          "B": 12387212.0
+        },
+        "ratio": 1.0636558799071678,
+        "statuses": {
+          "indeterminate": 27,
+          "solved": 105
+        }
+      }
+    },
+    "windows": {
+      "legacy": {
+        "A": {
+          "boolean_outcomes/1/1": {
+            "legacy_ns": 87500.0,
+            "ratio": 1.1397203297236738,
+            "typed_ns": 100400.0,
+            "unresolved": 0
+          },
+          "boolean_outcomes/32/32": {
+            "legacy_ns": 2295350.0,
+            "ratio": 1.0538043184535981,
+            "typed_ns": 2439200.0,
+            "unresolved": 0
+          },
+          "boolean_outcomes/8/8": {
+            "legacy_ns": 577850.0,
+            "ratio": 1.0718802452634426,
+            "typed_ns": 630600.0,
+            "unresolved": 0
+          },
+          "syntax/1/1": {
+            "legacy_ns": 29800.0,
+            "ratio": 1.2665039035559602,
+            "typed_ns": 37200.0,
+            "unresolved": 0
+          },
+          "syntax/2048/2048": {
+            "legacy_ns": 82467750.0,
+            "ratio": 1.0545133613905768,
+            "typed_ns": 87258800.0,
+            "unresolved": 0
+          },
+          "syntax/2048/8": {
+            "legacy_ns": 12451400.0,
+            "ratio": 0.8972685541764355,
+            "typed_ns": 10995050.0,
+            "unresolved": 0
+          },
+          "syntax/512/512": {
+            "legacy_ns": 10509650.0,
+            "ratio": 1.121168395622655,
+            "typed_ns": 11838300.0,
+            "unresolved": 0
+          },
+          "syntax/512/8": {
+            "legacy_ns": 3157500.0,
+            "ratio": 0.8525521527422082,
+            "typed_ns": 2715350.0,
+            "unresolved": 0
+          },
+          "syntax/64/64": {
+            "legacy_ns": 1254550.0,
+            "ratio": 1.1658450310751132,
+            "typed_ns": 1456750.0,
+            "unresolved": 0
+          },
+          "syntax/64/8": {
+            "legacy_ns": 493500.0,
+            "ratio": 0.9475882234934683,
+            "typed_ns": 466900.0,
+            "unresolved": 0
+          },
+          "value/1/1": {
+            "legacy_ns": 163850.0,
+            "ratio": 1.0505111976630963,
+            "typed_ns": 176550.0,
+            "unresolved": 1
+          },
+          "value/2048/2048": {
+            "legacy_ns": 158032000.0,
+            "ratio": 2.1214838551338575,
+            "typed_ns": 334216600.0,
+            "unresolved": 1024
+          },
+          "value/2048/8": {
+            "legacy_ns": 11883800.0,
+            "ratio": 0.8125519857854443,
+            "typed_ns": 9739500.0,
+            "unresolved": 1024
+          },
+          "value/512/512": {
+            "legacy_ns": 28806350.0,
+            "ratio": 2.383719186506686,
+            "typed_ns": 68817450.0,
+            "unresolved": 256
+          },
+          "value/512/8": {
+            "legacy_ns": 3123700.0,
+            "ratio": 0.9894066967721855,
+            "typed_ns": 3103250.0,
+            "unresolved": 256
+          },
+          "value/64/64": {
+            "legacy_ns": 3563750.0,
+            "ratio": 2.3477233503060173,
+            "typed_ns": 8442200.0,
+            "unresolved": 32
+          },
+          "value/64/8": {
+            "legacy_ns": 806400.0,
+            "ratio": 1.428256790821746,
+            "typed_ns": 1144350.0,
+            "unresolved": 32
+          }
+        },
+        "B": {
+          "boolean_outcomes/1/1": {
+            "legacy_ns": 84500.0,
+            "ratio": 1.209732373991168,
+            "typed_ns": 101750.0,
+            "unresolved": 0
+          },
+          "boolean_outcomes/32/32": {
+            "legacy_ns": 2240950.0,
+            "ratio": 1.036874418568524,
+            "typed_ns": 2333250.0,
+            "unresolved": 0
+          },
+          "boolean_outcomes/8/8": {
+            "legacy_ns": 578300.0,
+            "ratio": 1.082704131544519,
+            "typed_ns": 614250.0,
+            "unresolved": 0
+          },
+          "syntax/1/1": {
+            "legacy_ns": 31050.0,
+            "ratio": 1.3333395813808187,
+            "typed_ns": 40900.0,
+            "unresolved": 0
+          },
+          "syntax/2048/2048": {
+            "legacy_ns": 80576450.0,
+            "ratio": 1.0836431970891982,
+            "typed_ns": 87243400.0,
+            "unresolved": 0
+          },
+          "syntax/2048/8": {
+            "legacy_ns": 12595150.0,
+            "ratio": 0.9139721964229968,
+            "typed_ns": 10992750.0,
+            "unresolved": 0
+          },
+          "syntax/512/512": {
+            "legacy_ns": 10420300.0,
+            "ratio": 1.1444218517297429,
+            "typed_ns": 11955500.0,
+            "unresolved": 0
+          },
+          "syntax/512/8": {
+            "legacy_ns": 3090350.0,
+            "ratio": 0.8677736418170706,
+            "typed_ns": 2688250.0,
+            "unresolved": 0
+          },
+          "syntax/64/64": {
+            "legacy_ns": 1230900.0,
+            "ratio": 1.169961056993413,
+            "typed_ns": 1447000.0,
+            "unresolved": 0
+          },
+          "syntax/64/8": {
+            "legacy_ns": 484050.0,
+            "ratio": 0.9748022314433192,
+            "typed_ns": 464850.0,
+            "unresolved": 0
+          },
+          "value/1/1": {
+            "legacy_ns": 165500.0,
+            "ratio": 1.045308968619102,
+            "typed_ns": 171050.0,
+            "unresolved": 1
+          },
+          "value/2048/2048": {
+            "legacy_ns": 152496150.0,
+            "ratio": 1.0391870747738698,
+            "typed_ns": 159190950.0,
+            "unresolved": 1024
+          },
+          "value/2048/8": {
+            "legacy_ns": 11676600.0,
+            "ratio": 0.8712647449703422,
+            "typed_ns": 10167100.0,
+            "unresolved": 1024
+          },
+          "value/512/512": {
+            "legacy_ns": 28464100.0,
+            "ratio": 1.0475741585311815,
+            "typed_ns": 29743650.0,
+            "unresolved": 256
+          },
+          "value/512/8": {
+            "legacy_ns": 3057500.0,
+            "ratio": 0.9539238560261775,
+            "typed_ns": 2931150.0,
+            "unresolved": 256
+          },
+          "value/64/64": {
+            "legacy_ns": 3527550.0,
+            "ratio": 1.0508843580432443,
+            "typed_ns": 3711650.0,
+            "unresolved": 32
+          },
+          "value/64/8": {
+            "legacy_ns": 798000.0,
+            "ratio": 1.011866752627411,
+            "typed_ns": 811050.0,
+            "unresolved": 32
+          }
+        }
+      },
+      "paired": {
+        "decisions": "3c0d8b043fae25bd7bf70cfcea411664c4e94ed0bc1ac4e99dd192f115b1576f",
+        "favorable": 6,
+        "groups": {
+          "concat": 1.178664140807356,
+          "files": 0.9198871070433494,
+          "literal": 0.9316511583756963,
+          "local": 1.0091791769062546,
+          "mixed": 0.942432622184483,
+          "number": 1.0159968483658517,
+          "open": 1.9602436779299819,
+          "repeat": 0.9955792136867261
+        },
+        "medianNs": {
+          "A": 8540800.0,
+          "B": 7486900.0
+        },
+        "ratio": 1.0976367361898198,
+        "statuses": {
+          "indeterminate": 27,
+          "solved": 105
+        }
+      }
+    }
+  },
+  "parity": {
+    "differences": 0,
+    "input": "d9866ba0abca3824eb0872e3f1798fb3b5cc1507ebfb6725ba73390b33805e61",
+    "positions": 152,
+    "reasons": {
+      "indeterminate": 82,
+      "invalid_input": 10,
+      "solved": 60
+    }
+  }
+}

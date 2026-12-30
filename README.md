@@ -1,4 +1,4 @@
-# source-flow 0.37.0
+# source-flow 0.38.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -486,6 +486,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.36 单次进入函数的联合调用次数](evaluation/quality/totals.md)按同一入口条件合并指定位置，支持十种过程语法的不同子集。首次盲测 148/188 个有界问题给出精确范围，40 个未决，另有 20 个保护用例全部拒绝。更新后[逐项矩阵](evaluation/quality/results/totals/overview.csv)含 190/957 个有练习的编号，公开场景评分仍为 6 个。
 
 [0.37 逐项判定](evaluation/quality/decisions.md)提供 `decide` 和 `decide_many`，可区分超限、暂不支持、输入或源码问题，并为缺少分类依据的旧结果保留未决。Python 与 C 调用计数在独立确认组由 16/96 提高到 65/96，31 项仍未决。首次混合判定测试未通过，5 个不同问题的预期与结果不符。密集的 `value` 新接口有额外耗时。
+
+[0.38 批量位置复用](evaluation/quality/packed.md)在同一文件的连续 `value` 问题间共享局部遍历。与 0.37 对照，三端各 152 个请求的完整返回一致。64 到 2,048 个不同位置的类型化接口耗时约为原 `at_many` 的 1.04 至 1.12 倍，另有小批次退步。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

@@ -1,0 +1,80 @@
+{
+  "hashes": {
+    "pr38idle-a.json": "8fcf47d9cceb35c29339b3a2237b8965c9b4c604b7fd9aed910edb844c3dce85",
+    "pr38idle-b.json": "4a4aa24ef3f994db704fc45d7fd0c17aa26500ba7c3da3afa26f6c7272167365",
+    "pr38idle-c.json": "4b12709f3c4f9f4a6653fe698e182395ed39347393dc4723623a70893905bb8c",
+    "pr38idle-d.json": "b829229f50e0742e096aa272e6f50737f887e163b05bdd290559173e51339c3f",
+    "pr38idle-e.json": "819ee8329adcc83f8ced33123f871a6b4e78ae881f3287b8cc67cebcd09fd053",
+    "pr38idle-f.json": "986683582e06ee356f155bd5c84f8f956e4f939b2d216e3a6891a3fc3ca4f8dc",
+    "pr38idle-g.json": "cd69c8588c19ed00a461e89d3db1e9cc2b6cbd1ac52e7df3b5b16aec60d31dcc",
+    "pr38idle-h.json": "505f33c7c39d303174e23c899836f3a9c29c0cf6bd23b897950c8b2f4fdae553"
+  },
+  "results": {
+    "pr": {
+      "first": {
+        "base": {
+          "medianMs": 20.579,
+          "p95Ms": 24.424,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 20.566,
+          "p95Ms": 24.694,
+          "samples": 192
+        }
+      }
+    },
+    "reachability": {
+      "first": {
+        "base": {
+          "medianMs": 124.704,
+          "p95Ms": 142.698,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 124.65,
+          "p95Ms": 144.259,
+          "samples": 192
+        }
+      },
+      "repeat": {
+        "base": {
+          "medianMs": 2.565,
+          "p95Ms": 3.09,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 2.545,
+          "p95Ms": 3.387,
+          "samples": 192
+        }
+      }
+    },
+    "state,constraints": {
+      "first": {
+        "base": {
+          "medianMs": 137.596,
+          "p95Ms": 157.888,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 138.527,
+          "p95Ms": 157.921,
+          "samples": 192
+        }
+      },
+      "repeat": {
+        "base": {
+          "medianMs": 6.458,
+          "p95Ms": 9.439,
+          "samples": 192
+        },
+        "head": {
+          "medianMs": 6.455,
+          "p95Ms": 9.548,
+          "samples": 192
+        }
+      }
+    }
+  }
+}
