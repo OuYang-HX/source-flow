@@ -92,7 +92,11 @@ def _fact_summary(side: dict) -> dict:
             info["operands"] = [{k: row[k] for k in ("sourceType", "convertedType", "signednessChanged",
                                                       "rangePreserved", "constantPreserved")}
                                 for row in fact["operands"]]
-        if name == "iterations" and fact.get("assumptions"):
+        if name == "loop_work":
+            for key in ("status", "depth", "degree", "totalDegree", "metric", "comparison"):
+                if key in fact:
+                    info[key] = fact[key]
+        if name in {"iterations", "loop_work"} and fact.get("assumptions"):
             info["assumptions"] = fact["assumptions"]
         if name == "representation":
             for key in ("format", "exact", "reasonCode", "radix"):

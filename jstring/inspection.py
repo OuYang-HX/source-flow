@@ -46,7 +46,7 @@ SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "co
                "use_paths", "truth", "shift_operands", "text_units", "extensions", *_ADDITIONAL, *_INTEGER_FACTS,
                *_PARTITION_FACTS, "allocation_contexts", "inferred_constraints", "receiver_constraints", "scoped_symbols",
                "argument_sources", "correlated_constraints", "input_transfer", "transfer_graph",
-               "stable_constraints")
+               "stable_constraints", "loop_work")
 _LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic",
                   "representation", "iterations", "uses", "arguments", "promotions", "use_paths", "truth",
                   "shift_operands", "text_units", "extensions", *_ADDITIONAL}
@@ -802,6 +802,9 @@ class Inspector:
             return _incomplete((key,), "expected an explicit entry parameter")[key]
         if key == "query_outline":
             from .query_outline import describe
+            return describe(None, file, node, unit)
+        if key == "loop_work":
+            from .loop_work import describe
             return describe(None, file, node, unit)
         if key == "ir":
             return unit.ir.describe(node)

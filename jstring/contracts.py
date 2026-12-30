@@ -236,6 +236,14 @@ def _bind(ev, file, node, fact, obj):
     if fact == "path_counts":
         from .path_counts import PathContract, describe
         return describe, PathContract(file, node, _maximum(obj))
+    if fact == "loop_work":
+        from .loop_work import describe, size_limit
+        if "maxDegree" in obj:
+            _shape(obj, "maxDegree")
+            return describe, (None, _int(obj["maxDegree"], high=6))
+        _shape(obj, "size", "maximum")
+        size = _int(obj["size"], high=size_limit(ev.language_of(file)))
+        return describe, (size, _maximum({"maximum": obj["maximum"]}))
     if fact == "invocations":
         return None, _maximum(obj)
     if fact == "call_totals":
@@ -532,7 +540,8 @@ def assess_node(view, file, node, fact, obj):
                 answer = describe(view._ensure_callers(), file, node, unit, entry_file=source, entry=entry)
         else:
             unit = view._unit(enclosing(node), lang)
-            answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
+            flow = None if fact == "loop_work" else view._ensure_flow()
+            answer = describe(flow, file, node, unit, contract=requirement)
     except (ValueError, RecursionError) as ex:
         transfer = fact in ("input_transfer", "transfer_graph")
         if transfer and not isinstance(ex, (ExpectedIssue, RecursionError)):

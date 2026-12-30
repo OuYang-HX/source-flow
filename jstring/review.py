@@ -116,7 +116,7 @@ class _Site:
                             "receiver_constraints", "correlated_constraints", "stable_constraints",
                             "relations", "conversions",
                             "shifts", "shift_operands", "quotients", "guards", "truth", "text_units",
-                            "sql_logic", "representation", "iterations", "declared_truth", "boxing",
+                            "sql_logic", "representation", "iterations", "loop_work", "declared_truth", "boxing",
                             "path_counts", "invocations", "call_totals", "api_contracts", "sql_indexes", "number_formats",
                             "array_ownership", "data_models", "record_comparison", "size_measure"):
                     if key in data:
@@ -125,7 +125,8 @@ class _Site:
                                                   "effectiveCount", "numbers", "counts", "verdict",
                                                   "minCount", "maxCount", "returns", "fallthrough",
                                                   "boxing", "unboxing", "expectedValue", "values",
-                                                  "extents", "declaredExtents"}}
+                                                  "extents", "declaredExtents", "coefficients",
+                                                  "totalCoefficients", "totalCount"}}
             result = {"facts": data}
         return dict(result, language=self.language, line=self.line,
                     byteOffset={"start": start, "end": end}, scope=list(self.names),
