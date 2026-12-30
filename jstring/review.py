@@ -257,13 +257,21 @@ def _evaluate(ev: Evaluator, sites: list[_Site], scopes: ScopeIndex, facts: tupl
             results = ev.at_many(file, [(*s.span, None) for s in group])
             for site, result in zip(group, results, strict=True):
                 site.value = result
-        # Even reused answers need the current coordinates and scope budget.
+        # Describe a selected node once per file and snapshot. The same
+        # syntax node can be selected under different rule labels.
+        language = ev.language_of(file)
+        located = {}
         for site, node in zip(group, nodes, strict=True):
-            site.language = ev.language_of(file)
+            site.language = language
             if node is not None:
-                site.line = node.start_point.row + 1
-                scope = scopes.describe(node, site.language)
-                site.names, site.digest = scope.names, scope.digest
+                first = located.get(node)
+                if first is None:
+                    located[node] = site
+                    site.line = node.start_point.row + 1
+                    scope = scopes.describe(node, language)
+                    site.names, site.digest = scope.names, scope.digest
+                else:
+                    site.line, site.names, site.digest = first.line, first.names, first.digest
     return evaluated
 
 
@@ -404,18 +412,30 @@ class _Maps:
 
 def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None]):
     """Pair mapped ranges first. Edited code is comparable only in a unique scope."""
-    by_position = defaultdict(list)
-    old_scopes = defaultdict(list)
+    by_position = {}
     for site in old:
-        by_position[site.location()].append(site)
-        old_scopes[site.key(), site.names].append(site)
+        key = site.location()
+        by_position[key] = None if key in by_position else site
     locations = Counter(p.location() for p in projected if p)
-    scopes = Counter((s.key(), s.names) for s in new)
     pairs, used = {}, set()
     for site, p in zip(new, projected, strict=True):
-        if p and locations[p.location()] == 1 and len(matches := by_position[p.location()]) == 1:
-            pairs[site] = matches[0], "mapped"
-            used.add(matches[0])
+        if p is None:
+            continue
+        key = p.location()
+        prior = by_position.get(key)
+        if prior is not None and locations[key] == 1:
+            pairs[site] = prior, "mapped"
+            used.add(prior)
+    if len(pairs) == len(new) == len(old):
+        for site in new:
+            yield pairs[site][0], site, "mapped"
+        return
+    # If there are edits, account for all old and new names, including
+    # already paired ones. Otherwise a duplicate can look unambiguous.
+    old_scopes = defaultdict(list)
+    for site in old:
+        old_scopes[site.key(), site.names].append(site)
+    scopes = Counter((s.key(), s.names) for s in new)
     for site in new:
         if site in pairs or (not site.names and not (site.rule == "file" and site.label == "UNIT")):
             continue

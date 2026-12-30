@@ -77,3 +77,31 @@ class ReviewIsolationTests(unittest.TestCase):
         header, = [i for i in result["items"] if i["file"] == "note.h"]
         self.assertIn("source-errors", header["reasons"])
         self.assertTrue(header["needsReview"])
+
+    def test_same_node_has_one_scope_description_with_all_labels_intact(self):
+        from jstring.review_scope import ScopeIndex
+
+        code = b"def lesson():\n    total = 5 + 2\n    return total\n"
+        files = {"lesson.py": code}
+        rows = selections(code)
+        calls = []
+        original = ScopeIndex.describe
+
+        def describe(scopes, node, language):
+            calls.append(node)
+            return original(scopes, node, language)
+
+        with patch.object(ScopeIndex, "describe", describe):
+            report = review(files, files, rows, captures="X", before_records=rows, facts="syntax")
+        self.assertEqual(len(calls), 1)
+        self.assertEqual([r["ruleId"] for r in report["items"]], ["sum", "difference"])
+        self.assertTrue(all(r["status"] == "unchanged" for r in report["items"]))
+
+    def test_ambiguous_positions_still_block_scope_pairing(self):
+        code = b"def lesson():\n    total = 5 + 2\n    return total\n"
+        files = {"lesson.py": code}
+        pair = selections(code)[:1]
+        for count1, count2 in ((2, 1), (1, 2), (2, 2)):
+            report = review(files, files, pair * count2, before_records=pair * count1,
+                            captures="X", facts="syntax")
+            self.assertEqual(report["summary"]["byStatus"], {"unpaired": count1 + count2})
