@@ -9,6 +9,7 @@ import re
 from tree_sitter import Node
 
 from . import iterations, loops
+from .decision_errors import Exhausted, Unsupported, is_strict, legacy_failure
 from .model import children
 from .predicates import parts
 from .structure import enclosing, position
@@ -22,6 +23,13 @@ _MAX_DEPTH = 16
 
 def _require(check, reason):
     if not check:
+        raise loops._Unknown(reason)
+
+
+def _budget(check, reason):
+    if not check:
+        if is_strict():
+            raise Exhausted(reason)
         raise loops._Unknown(reason)
 
 
@@ -139,6 +147,7 @@ class _Plan:
         self.found = self.uses_range = False
         self.flags, self.params, self.booleans = set(), set(), set()
         self.callbacks, self.bindings = set(), set()
+        self.annotation_assumption = None
         self.active = {}
         self.evidence = []
         fn = unit.node
@@ -156,7 +165,16 @@ class _Plan:
                      "unsupported Python line ending or encoding")
         for arg in children(fn.child_by_field_name("parameters")):
             if self.python:
-                name, boolean = self.name(arg), True
+                if arg.type == "identifier":
+                    name, boolean = self.name(arg), True
+                else:
+                    from .calling_forms import Unsupported, python_formal
+                    try:
+                        ident, boolean, assumption = python_formal(arg)
+                    except Unsupported as exc:
+                        raise loops._Unknown(str(exc)) from exc
+                    self.annotation_assumption = assumption or self.annotation_assumption
+                    name = self.name(ident)
             else:
                 terms = parts(arg)
                 _require(arg.type == "formal_parameter" and len(terms) == 2
@@ -180,7 +198,7 @@ class _Plan:
         return name
 
     def note(self, role, site):
-        _require(len(self.evidence) < 64, "invocation evidence limit exceeded")
+        _budget(len(self.evidence) < 64, "invocation evidence limit exceeded")
         self.evidence.append(dict(role=role, **position(site)))
 
     def call(self, node):
@@ -210,7 +228,7 @@ class _Plan:
         return "next"
 
     def test(self, node, depth=0):
-        _require(depth <= _MAX_DEPTH, "condition depth limit exceeded")
+        _budget(depth <= _MAX_DEPTH, "condition depth limit exceeded")
         node = loops._plain(node)
         if node.type in {"true", "false"}:
             truth = node.type == "true"
@@ -219,7 +237,7 @@ class _Plan:
             name = self.name(node)
             _require(name in self.booleans, "expected a stable Boolean parameter")
             self.flags.add(name)
-            _require(len(self.flags) <= _MAX_FLAGS, "Boolean decision limit exceeded")
+            _budget(len(self.flags) <= _MAX_FLAGS, "Boolean decision limit exceeded")
             return lambda env: env[name]
         terms = parts(node)
         if len(terms) == 2 and terms[0].type in {"!", "not"}:
@@ -270,7 +288,7 @@ class _Plan:
         return _Counter(self.name(loop.child_by_field_name("left")), start, step, length)
 
     def repeat(self, loop, depth, prior=None):
-        _require(len(self.active) < _MAX_LOOPS, "loop nesting limit exceeded")
+        _budget(len(self.active) < _MAX_LOOPS, "loop nesting limit exceeded")
         _require(not loop.child_by_field_name("alternative"), "unsupported loop exit")
         self.note("loop", loop)
         body = _suite(loop.child_by_field_name("body"))
@@ -309,7 +327,7 @@ class _Plan:
         return _Repeat(counter, plan)
 
     def block(self, statements, depth, target):
-        _require(depth <= _MAX_DEPTH, "statement depth limit exceeded")
+        _budget(depth <= _MAX_DEPTH, "statement depth limit exceeded")
         plan = []
         i = 0
         while i < len(statements):
@@ -357,7 +375,7 @@ class _Summary:
         total = 0
         for stage in plan:
             self.remaining -= 1
-            _require(self.remaining >= 0, "invocation work limit exceeded")
+            _budget(self.remaining >= 0, "invocation work limit exceeded")
             if isinstance(stage, _Branch):
                 count, outcome = self.block(stage.yes if stage.test(env) else stage.no, env)
             elif isinstance(stage, _Repeat):
@@ -367,7 +385,7 @@ class _Summary:
             else:
                 return total, stage
             total += count
-            _require(total < _MAX_COUNT, "invocation count limit exceeded")
+            _budget(total < _MAX_COUNT, "invocation count limit exceeded")
             if outcome != "next":
                 return total, outcome
         return total, "next"
@@ -390,7 +408,7 @@ class _Summary:
             if outcome == "break_statement":
                 return total + count, "next"
             total += (end - begin) * count
-            _require(total < _MAX_COUNT, "invocation count limit exceeded")
+            _budget(total < _MAX_COUNT, "invocation count limit exceeded")
         return total, "next"
 
 
@@ -408,7 +426,7 @@ def describe(flow, file: str, node: Node, unit) -> dict:
                  and flow.ev.exact_node(file, *node.byte_range) == node and enclosing(node) == unit.node
                  and unit.node.type in {"function_definition", "method_declaration"},
                  "unsupported invocation selection or snapshot")
-        _require(unit.node.descendant_count <= 2048 and unit.node.end_byte - unit.node.start_byte <= 65536,
+        _budget(unit.node.descendant_count <= 2048 and unit.node.end_byte - unit.node.start_byte <= 65536,
                  "invocation syntax limit exceeded")
         plan = _Plan(root, unit, node)
         flags = sorted(plan.flags)
@@ -420,6 +438,8 @@ def describe(flow, file: str, node: Node, unit) -> dict:
                        "direct callbacks resolve, return normally and have no side effects"]
         if plan.uses_range:
             assumptions.append("standard Python builtins")
+        if plan.annotation_assumption:
+            assumptions.append(plan.annotation_assumption)
         if flags and plan.python:
             assumptions.append("branch parameters are plain booleans")
         result = dict(base, complete=True, reasons=[], status="exact" if lo == hi else "range",
@@ -428,7 +448,11 @@ def describe(flow, file: str, node: Node, unit) -> dict:
             result["count"] = str(lo)
         return result
     except loops._Unknown as exc:
+        if is_strict():
+            raise Unsupported(str(exc)) from exc
         reason = str(exc)
-    except (ValueError, RecursionError):
+    except (ValueError, RecursionError) as exc:
+        if is_strict():
+            legacy_failure(exc)
         reason = "unsupported invocation structure"
     return dict(base, complete=False, status="unknown", reasons=[reason], assumptions=[], evidence=[])

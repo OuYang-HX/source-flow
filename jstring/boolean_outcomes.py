@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from .boolean_domain import solve
 from .contracts import _array, _flag, _require, _shape
+from .decision_errors import Exhausted, InvalidInput, Unsupported, is_strict
 from .structure import position
 
 
@@ -28,6 +29,8 @@ def unknown(reason):
 
 def describe(flow, file, node, unit, *, contract=None):
     if contract is None:
+        if is_strict():
+            raise InvalidInput("expected explicit Boolean inputs")
         return unknown("expected explicit Boolean inputs")
     names, nullable = contract
     sql = unit.lang == "sql"
@@ -35,14 +38,20 @@ def describe(flow, file, node, unit, *, contract=None):
         from .boolean_sql import extract
     else:
         if any(nullable):
+            if is_strict():
+                raise Unsupported("nullable Boolean inputs require SQL")
             return unknown("nullable Boolean inputs require SQL")
         from .boolean_expression import extract
     try:
         tree, declarations, uses = extract(flow, file, node, unit, names)
         answer = solve(tree, nullable)
     except ValueError as exc:
+        if is_strict():
+            raise
         return unknown(str(exc))
     except RecursionError:
+        if is_strict():
+            raise Exhausted("Boolean nesting limit exceeded")
         return unknown("Boolean nesting limit exceeded")
 
     # Never return the contract names or raw source in a fact. For SQL the

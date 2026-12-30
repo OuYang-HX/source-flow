@@ -1,6 +1,7 @@
 """Conditional SQLite storage classes for one explicitly contracted INSERT."""
 import re
 
+from .decision_errors import Unsupported, is_strict
 from .structure import position
 
 _AFFINITIES = ("INTEGER", "NUMERIC", "REAL", "TEXT", "BLOB")
@@ -9,9 +10,13 @@ _NUMBER = re.compile(r"-?[0-9]{1,19}")
 _SPACE = b" \n\r\t\f"
 
 
+class _Rejected(ValueError):
+    pass
+
+
 def _need(ok, reason="unsupported INSERT syntax"):
     if not ok:
-        raise ValueError(reason)
+        raise (_Rejected if is_strict() else ValueError)(reason)
 
 
 def _key(raw):
@@ -114,5 +119,9 @@ def describe(file, node, lang, contract=None):
                       affinity=affinities[key], inputClass=initial, storageClass=stored,
                       evidence=evidence, assumptions=["sqlite-ordinary-insert", "successful write"])
     except ValueError as exc:
+        if is_strict():
+            if isinstance(exc, _Rejected):
+                raise Unsupported(str(exc)) from exc
+            raise
         report["reasons"].append(str(exc))
     return report

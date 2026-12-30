@@ -10,8 +10,9 @@ import re
 from tree_sitter import Parser
 
 from . import languages
+from .decision_errors import Exhausted, Unsupported, is_strict, legacy_failure
 from .sql_projection import (_answer, _bind, _kinds, _need, _parts, _tokens,
-                             _unresolved, _Unknown, _LIMIT)
+                             _unresolved, _Unknown, _Budget, _budget, _LIMIT)
 
 _SOURCE = b" FROM _sf_input_ "
 _DIRECTION = b" ASC "
@@ -59,11 +60,12 @@ def _lex(data):
 
 
 def _edits(data, tokens):
-    _need(len(tokens) <= 4096 and b"\0" not in data, _LIMIT)
+    _budget(len(tokens) <= 4096, _LIMIT)
+    _need(b"\0" not in data, _LIMIT)
     scopes, edits = [None], []
     for n, (start, _, word) in enumerate(tokens):
         if word == b"(":
-            _need(len(scopes) <= 48, _LIMIT)
+            _budget(len(scopes) <= 48, _LIMIT)
             scopes.append(None)
         elif word == b")":
             _need(len(scopes) > 1)
@@ -87,7 +89,7 @@ def _edits(data, tokens):
                   and tokens[n-1][2] not in (b"asc", b"desc")):
                 _need(tokens[n-1][1] < start or tokens[n-1][2] == b")")
                 edits.append((start, _DIRECTION))
-        _need(len(edits) <= 16, _LIMIT)
+        _budget(len(edits) <= 16, _LIMIT)
     _need(len(scopes) == 1)
     return edits
 
@@ -104,7 +106,8 @@ def _quoted(data, tokens):
     if not ranges:
         return data, None, ()
     marker = next((bytes([c, c]) for c in b"~!^@#&?%" if c not in data), None)
-    _need(marker and len(ranges) <= 64, _LIMIT)
+    _need(marker, _LIMIT)
+    _budget(len(ranges) <= 64, _LIMIT)
     masked = bytearray(data)
     for i, j in ranges:
         masked[i+1:j-1] = data[i+1:j-1].replace(b'""', marker)
@@ -113,7 +116,7 @@ def _quoted(data, tokens):
 
 class _ProjectionView:
     def __init__(self, data):
-        _need(len(data) <= 32768, _LIMIT)
+        _budget(len(data) <= 32768, _LIMIT)
         self.data = data
         tokens = list(_lex(data))
         self.edits = _edits(data, tokens)
@@ -130,7 +133,7 @@ class _ProjectionView:
         parse = bytes(buf)
         self.root = Parser(languages.grammar("sql")).parse(parse).root_node
         _need(self.root.type == "program" and not self.root.has_error)
-        _need(self.root.descendant_count <= 4096, _LIMIT)
+        _budget(self.root.descendant_count <= 4096, _LIMIT)
         _tokens(self.root, parse)
         for start, end in quoted:
             item = self._exact(start, end)
@@ -194,6 +197,8 @@ class _ProjectionView:
             answer = _answer(file, site, kind, via, index, self._original(term))
             answer["assumptions"].append("local SELECT parse with PostgreSQL defaults and identifier quoting")
         except _Unknown as exc:
+            if is_strict():
+                raise (Exhausted if isinstance(exc, _Budget) else Unsupported)(str(exc)) from exc
             answer = _unresolved(site, str(exc))
         return site, answer
 
@@ -201,5 +206,13 @@ class _ProjectionView:
 def project(data):
     try:
         return _ProjectionView(data)
-    except (_Unknown, ImportError, ValueError, RecursionError):
+    except _Budget as exc:
+        if is_strict():
+            raise Exhausted(str(exc)) from exc
+        return None
+    except (_Unknown, ImportError):
+        return None
+    except (ValueError, RecursionError) as exc:
+        if is_strict():
+            legacy_failure(exc)
         return None

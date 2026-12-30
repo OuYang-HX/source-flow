@@ -10,6 +10,7 @@ import re
 
 from tree_sitter import Node
 
+from .decision_errors import Exhausted, Unsupported, is_strict
 from .sql_indexes import _EXCLUDED
 from .structure import position
 
@@ -27,6 +28,15 @@ class _Unknown(Exception):
     pass
 
 
+class _Budget(_Unknown):
+    pass
+
+
+def _budget(ok, reason):
+    if not ok:
+        raise _Budget(reason)
+
+
 def _need(ok, reason="unsupported PostgreSQL projection syntax"):
     if not ok:
         raise _Unknown(reason)
@@ -41,7 +51,7 @@ def _kinds(nodes):
 
 
 def _items(parts, kind=None):
-    _need(len(parts) <= 255, _LIMIT)
+    _budget(len(parts) <= 255, _LIMIT)
     _need(len(parts) % 2 and all(n.type == "," for n in parts[1::2]))
     if kind is not None:
         _need(all(n.type == kind for n in parts[::2]))
@@ -68,7 +78,7 @@ def _tokens(root, data):
     end, word = 0, False
     while pending:
         node, level = pending.pop()
-        _need(level <= 64, _LIMIT)
+        _budget(level <= 64, _LIMIT)
         _need(not node.is_missing)
         if node.child_count:
             pending.extend((child, level + 1) for child in reversed(node.children))
@@ -292,7 +302,7 @@ def _sources(source, ctes, group_name):
             child = relations[0]
         _need(child.type == "relation", "unsupported table expression")
         count += 1
-        _need(count <= 32, _LIMIT)
+        _budget(count <= 32, _LIMIT)
         labels = _relation(child, common)
         if group_name is not None:
             _need(labels is not None and None not in labels, _INPUT)
@@ -351,11 +361,13 @@ def describe(flow, file, node, unit):
         _need(root and root.type == "program" and not root.has_error and getattr(unit, "node", None) == root
               and unit.lang == ev.language_of(file) == "sql", "expected a parsed SQL snapshot")
         data = ev._data[file]
-        _need(len(data) <= 32768 and root.descendant_count <= 4096, _LIMIT)
+        _budget(len(data) <= 32768 and root.descendant_count <= 4096, _LIMIT)
         _need(ev.exact_node(file, *node.byte_range) == node, "SQL selection outside snapshot")
         _need(b"\0" not in data)
         _tokens(root, data)
         kind, via, index, term = _bind(node)
         return _answer(file, site, kind, via, index, position(term))
     except _Unknown as exc:
+        if is_strict():
+            raise (Exhausted if isinstance(exc, _Budget) else Unsupported)(str(exc)) from exc
         return _unresolved(site, str(exc))

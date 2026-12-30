@@ -1,11 +1,19 @@
 """Closed Inspector contract for SQLite storage facts."""
 from . import storage_values
+from .decision_errors import InvalidInput
 from .contracts import _array, _require, _shape
 
 _CLASSES = ("NULL", "INTEGER", "REAL", "TEXT", "BLOB")
 
 
 def bind(obj):
+    try:
+        return _bind(obj)
+    except storage_values._Rejected as exc:
+        raise InvalidInput(str(exc)) from exc
+
+
+def _bind(obj):
     fields = ("table", "columns", "write")
     _require(len(obj) <= 4 and all(type(k) is str for k in obj))
     if "expected" in obj:

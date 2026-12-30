@@ -1,5 +1,7 @@
 """Demand-only Boolean syntax over primitive inputs. No evaluation or call lookup."""
 
+from .decision_errors import Exhausted, Unsupported, is_strict
+
 _TS = {"typescript", "tsx", "arkts"}
 _ROOT = {
     "java": ("method_declaration", "class_body"),
@@ -17,7 +19,12 @@ _OPS = {b"&&": "and", b"and": "and", b"||": "or", b"or": "or",
 
 def _require(ok, reason="unsupported boolean declaration"):
     if not ok:
-        raise ValueError(reason)
+        raise (Unsupported if is_strict() else ValueError)(reason)
+
+
+def _budget(ok, reason):
+    if not ok:
+        raise (Exhausted if is_strict() else ValueError)(reason)
 
 
 def _context(flow, file, fn, lang):
@@ -26,8 +33,8 @@ def _context(flow, file, fn, lang):
     kind, container = _ROOT[lang]
     parent = fn.parent
     _require(fn.type == kind and parent is not None and parent.type == container)
-    _require(fn.end_byte - fn.start_byte <= 32768 and fn.descendant_count <= 4096,
-             "boolean function limit exceeded")
+    _budget(fn.end_byte - fn.start_byte <= 32768 and fn.descendant_count <= 4096,
+            "boolean function limit exceeded")
     _require(not fn.has_error, "invalid boolean syntax")
     if lang == "java":
         cls = parent.parent
@@ -42,8 +49,9 @@ def _context(flow, file, fn, lang):
     # Bounded file context only for languages with macros or shadowable
     # primitive spellings. Never ask the resolver for a package index.
     if lang in {"go", "rust", "c", "cpp"}:
-        _require(root.end_byte <= 65536 and root.descendant_count <= 32768
-                 and not root.has_error, "uncertain boolean context")
+        _budget(root.end_byte <= 65536 and root.descendant_count <= 32768,
+                "uncertain boolean context")
+        _require(not root.has_error, "uncertain boolean context")
         if lang in {"c", "cpp"}:
             _require(not any(mark in root.text for mark in (b"#", b"%:", b"??", b"\\"))
                      and all(part.type in {kind, "comment"} for part in root.named_children),
@@ -196,7 +204,7 @@ def extract(flow, file, node, unit, names):
     def parse(part, depth):
         nonlocal remaining
         remaining -= 1
-        _require(depth <= 64 and remaining >= 0, "boolean expression limit exceeded")
+        _budget(depth <= 64 and remaining >= 0, "boolean expression limit exceeded")
         kind = part.type
         if kind == "identifier":
             ordinal = index.get(part.text)

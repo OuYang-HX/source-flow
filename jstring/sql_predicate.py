@@ -9,7 +9,8 @@ import re
 from tree_sitter import Node
 
 from . import acceptance
-from .sql_projection import _Unknown, _items, _kinds, _name, _need, _parts, _reference
+from .decision_errors import Exhausted, Unsupported, is_strict
+from .sql_projection import _Budget, _Unknown, _budget, _items, _kinds, _name, _need, _parts, _reference
 from .structure import position
 
 
@@ -45,7 +46,7 @@ def _lexical(root, data):
     end, word = 0, False
     while pending:
         node, depth = pending.pop()
-        _need(depth <= 64, _LIMIT)
+        _budget(depth <= 64, _LIMIT)
         _need(not node.is_missing, _SYNTAX)
         if node.child_count and node.type != "literal":
             pending.extend((n, depth + 1) for n in reversed(node.children))
@@ -141,7 +142,7 @@ def _box(ev, file, expr, contract):
               and all(v is None or type(v) is int and -32767 <= v <= 32767 for v in values)
               and len(set(values)) == len(values), _DOMAIN)
         size *= len(values)
-        _need(size <= 256, _LIMIT)
+        _budget(size <= 256, _LIMIT)
         anchors[key] = slot
         domains.append(values)
         columns.append(dict(index=index, reference=position(slot), sort="integer", values=list(values)))
@@ -177,7 +178,7 @@ def _tokens(expr):
     pending, tokens = [(expr, 0)], []
     while pending:
         node, depth = pending.pop()
-        _need(depth <= 24 and len(tokens) < 256, _LIMIT)
+        _budget(depth <= 24 and len(tokens) < 256, _LIMIT)
         if node.type in {"field", "literal"} or not node.child_count:
             tokens.append(node)
             continue
@@ -269,7 +270,7 @@ class _Predicate:
             length = 1
             while self._take(","):
                 length += 1
-                _need(length <= 64, _LIMIT)
+                _budget(length <= 64, _LIMIT)
                 result = result | self._compare(value, "=", self._atom())
             _need(self._take(")"), _SYNTAX)
         elif self._take("keyword_between"):
@@ -306,7 +307,7 @@ class _Predicate:
         times = 0
         while self._take("keyword_not"):
             times += 1
-            _need(times <= 24, _LIMIT)
+            _budget(times <= 24, _LIMIT)
         v = self._is()
         if not times:
             return v
@@ -359,7 +360,7 @@ def describe(flow, file, node, unit, *, contract: SqlPredicateContract | None = 
               and unit.lang == ev.language_of(file) == "sql"
               and ev.exact_node(file, *node.byte_range) == node, _SITE)
         source = ev._data[file]
-        _need(len(source) <= 16384 and root.descendant_count <= 1024, _LIMIT)
+        _budget(len(source) <= 16384 and root.descendant_count <= 1024, _LIMIT)
         _need(b"\0" not in source, _SYNTAX)
         _lexical(root, source)
         expr, clause, visible = _query(root, node)
@@ -371,6 +372,10 @@ def describe(flow, file, node, unit, *, contract: SqlPredicateContract | None = 
             data["acceptance"] = acceptance.compare(points, result.yes, contract.accepted)
     except (_Unknown, RecursionError) as exc:
         reason = str(exc) if isinstance(exc, _Unknown) else _LIMIT
+        if is_strict():
+            if isinstance(exc, (RecursionError, _Budget)):
+                raise Exhausted(reason) from exc
+            raise Unsupported(reason) from exc
         return dict(data, complete=False, status="unknown", verdict="unknown", reasons=[reason],
                     assumptions=[], inputs=None, counts=None, clause=None, passed=None, columns=[],
                     trueBits=None, falseBits=None, unknownBits=None,

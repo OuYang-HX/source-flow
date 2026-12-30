@@ -74,6 +74,7 @@ class Evaluator:
         self._edited: set[str] | None = set() if self._incremental_syntax else None
         self._languages: dict[str, str] = {}
         self._errors: dict[str, str] = {}
+        self._invalid_sources: set[str] = set()
         self._sql_fragments: dict[str, bytes] = {}
         self._c_bool_files: dict[str, frozenset[str]] = {}
         overrides = dict(languages or {})
@@ -96,6 +97,7 @@ class Evaluator:
                     return
                 data.decode("utf-8")
             except UnicodeError:
+                self._invalid_sources.add(file)
                 self._errors[file] = "invalid UTF-8"
                 return
             # Java rewrites Unicode escapes before tokenization, even inside comments.
@@ -126,6 +128,7 @@ class Evaluator:
                 tree = parsers[lang].parse(source)
             root = tree.root_node
             if root.has_error:
+                self._invalid_sources.add(file)
                 self._errors[file] = ("Java" if lang == "java" else lang) + " parse error"
                 if lang == "sql" and len(data) <= 32768:
                     # Retain at most 512 KiB for the opt-in projection adapter.
@@ -160,6 +163,7 @@ class Evaluator:
                         self._trees.pop(file, None)
                         self._edited.discard(file)
                     self._languages.pop(file, None)
+                    self._invalid_sources.discard(file)
                     self._errors[file] = "ambiguous .h file: specify c or cpp"
         self._project = registry.Project(self._roots, self._languages)
         self._trace_files = {root: file for file, root in self._roots.items()} if explain else None

@@ -1,0 +1,128 @@
+"""Opt-in single-fact decisions with per-item failures and bounded local sharing."""
+from __future__ import annotations
+
+from collections.abc import Iterable
+from dataclasses import dataclass
+from itertools import islice
+
+from .decision_errors import (Exhausted, ExpectedIssue, InvalidInput, InvalidSource,
+                              Reason, Unsupported, strict_decisions)
+
+
+@dataclass(frozen=True, slots=True, repr=False)
+class Request:
+    """One fact, one half-open UTF-8 byte selection and an optional JSON contract."""
+
+    file: str
+    start: int
+    end: int
+    fact: str
+    contract: dict | None = None
+
+
+@dataclass(frozen=True, slots=True, repr=False)
+class Decision:
+    """A complete answer may still be conditional or a negative conclusion."""
+
+    reason: Reason
+    answer: dict | None = None
+    diagnostics: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict:
+        """Return detached, JSON-compatible output without serializing a request."""
+        from .inspection import _detach
+        return dict(reason=self.reason.value, answer=_detach(self.answer), diagnostics=list(self.diagnostics))
+
+
+_LIMIT = 2048
+_REQUIRED = frozenset({"boolean_outcomes", "call_totals"})
+
+
+def _validate(item, valid):
+    if not isinstance(item, Request):
+        raise InvalidInput("expected Request")
+    if (type(item.file) is not str or not item.file or type(item.start) is not int
+            or type(item.end) is not int or not 0 <= item.start < item.end):
+        raise InvalidInput("expected a nonempty byte selection")
+    if type(item.fact) is not str or item.fact not in valid:
+        raise InvalidInput("expected one supported fact name")
+    if item.contract is None:
+        if item.fact in _REQUIRED:
+            raise InvalidInput("expected a contract for this fact")
+    elif type(item.contract) is not dict:
+        raise InvalidInput("expected a contract object")
+
+
+def _resolve(ev, item):
+    file = item.file
+    if file not in ev._roots:
+        if file not in ev._errors:
+            raise InvalidInput("source not provided")
+        if file in ev._invalid_sources:
+            raise InvalidSource(ev._errors[file])
+        raise Unsupported(ev._errors[file])
+    node = ev.exact_node(file, item.start, item.end)
+    if node is None:
+        raise InvalidInput("no exact node")
+    return node
+
+
+def _answer(row, fact):
+    part = row["facts"][fact]
+    if type(part["complete"]) is not bool:
+        raise TypeError("fact must declare completeness")
+    if part["complete"]:
+        return Decision(Reason.SOLVED, row)
+    # A legacy abstention does not encode the cause in a machine-readable way.
+    # It is never upgraded to a proof, classified by text or silently omitted.
+    return Decision(Reason.INDETERMINATE, row, tuple(part.get("reasons", ())))
+
+
+def decide_many(view, requests: Iterable[Request]) -> list[Decision]:
+    """Preserve order, validate each contract separately and share only within this call.
+
+    Reject a batch longer than 2048 before any analysis. Materialize outside
+    the strict context so exceptions from the caller's iterator stay visible.
+    """
+    from .contracts import assess_node
+    from .inspection import FACTS, _detach
+
+    items = list(islice(requests, _LIMIT + 1))
+    if len(items) > _LIMIT:
+        raise Exhausted("inspection query limit exceeded")
+    ev = view.evaluator
+    nodes = {}
+    answers = {}
+    decisions = []
+    with strict_decisions():
+        for item in items:
+            try:
+                _validate(item, FACTS)
+                name, key = item.fact, (item.file, item.start, item.end)
+                memo = key, name
+                if item.contract is None and memo in answers:
+                    previous = answers[memo]
+                    decision = Decision(previous.reason, _detach(previous.answer), previous.diagnostics)
+                elif name == "sql_projection" and item.file in ev._sql_fragments:
+                    if item.contract is not None:
+                        raise InvalidInput("this fact does not take a contract")
+                    result = view.at(*key, facts=name)
+                    if "byteOffset" not in result:
+                        raise InvalidSource(ev.source_error(item.file))
+                    answers[memo] = decision = _answer(result, name)
+                else:
+                    if key not in nodes:
+                        nodes[key] = _resolve(ev, item)
+                    node = nodes[key]
+                    if item.contract is not None:
+                        row = assess_node(view, item.file, node, name, item.contract)
+                        decision = _answer(row, name)
+                    else:
+                        row = view._render(item.file, [node], (name,))[0]
+                        answers[memo] = decision = _answer(row, name)
+            except ExpectedIssue as problem:
+                decision = Decision(problem.reason, diagnostics=(str(problem),))
+            except RecursionError:
+                decision = Decision(Reason.EXHAUSTED, diagnostics=("nesting limit exceeded",))
+            decisions.append(decision)
+    return decisions

@@ -7,6 +7,7 @@ from collections.abc import Iterator
 from tree_sitter import Node
 
 from .engine import Evaluator
+from .decision_errors import Exhausted, is_strict
 from .languages import analysis_group
 from .review_scope import _FUNCTIONS, _IDENTIFIERS, _names
 
@@ -29,7 +30,7 @@ def enclosing(node: Node) -> Node:
         if parent is None:
             return node
         node = parent
-    raise ValueError("enclosing scope depth exceeded")
+    raise (Exhausted if is_strict() else ValueError)("enclosing scope depth exceeded")
 
 
 def _name(node: Node | None) -> str | None:

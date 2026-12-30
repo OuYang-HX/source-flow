@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
+from .decision_errors import Unsupported, is_strict
+
 
 _KEYWORDS = frozenset(b"""
     break default func interface select case defer go map struct chan else
@@ -13,7 +15,7 @@ _KEYWORDS = frozenset(b"""
 
 def _require(ok):
     if not ok:
-        raise ValueError("unsupported Go named parameter list")
+        raise (Unsupported if is_strict() else ValueError)("unsupported Go named parameter list")
 
 
 def _tokens(node):

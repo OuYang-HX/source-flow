@@ -8,6 +8,8 @@ from functools import cached_property, partial
 from tree_sitter import Node
 
 from .engine import Evaluator
+from .decision_errors import Exhausted, is_strict, legacy_failure
+from .decisions import Decision, Request, decide_many
 from .languages import analysis_group
 from .liveness import liveness
 from .review_scope import ScopeIndex
@@ -196,7 +198,7 @@ class _Unit:
             if expr in computed:
                 return computed[expr]
             if depth > 16 or work <= 0:
-                raise ValueError("local value budget exceeded")
+                raise (Exhausted if is_strict() else ValueError)("local value budget exceeded")
             result = scalar(expr, self.lang, c_bool=c_bool)
             if not result["complete"]:
                 stack = [expr]
@@ -205,7 +207,7 @@ class _Unit:
                     name = stack.pop()
                     work -= 1
                     if work < len(stack) + name.named_child_count or name.child_count > 2048:
-                        raise ValueError("local value budget exceeded")
+                        raise (Exhausted if is_strict() else ValueError)("local value budget exceeded")
                     if name.type != "identifier":
                         stack.extend(reversed(name.named_children))
                         continue
@@ -226,10 +228,10 @@ class _Unit:
         try:
             value = fold(node, 0)
             if len(evidence) > 64:
-                raise ValueError("local value evidence limit exceeded")
+                raise (Exhausted if is_strict() else ValueError)("local value evidence limit exceeded")
             return dict(value, definitions=evidence)
         except ValueError as exc:
-            return {"complete": False, "kind": "unknown", "reasons": [str(exc)]}
+            return {"complete": False, "kind": "unknown", "reasons": [legacy_failure(exc)]}
         finally:
             # Break the recursive closure's link to its unit and expression cache.
             fold = None
@@ -277,7 +279,7 @@ class _UnitIndex:
     def __call__(self, anchor: Node, lang: str) -> _Unit:
         if anchor not in self.units:
             if len(self.units) >= 2048:
-                raise ValueError("analysis unit limit exceeded")
+                raise (Exhausted if is_strict() else ValueError)("analysis unit limit exceeded")
             shared = self._local.pop(anchor, None)
             self.units[anchor] = shared if shared is not None and shared.lang == lang else _Unit(anchor, lang)
         return self.units[anchor]
@@ -509,6 +511,15 @@ class Inspector:
         return dict(complete=True, reasons=[], kind="return-sites", value=known, sites=sites)
 
     def _local_query(self, key, file, node, unit):
+        if key in {"invocations", "sql_projection", "sql_predicate"} and is_strict():
+            # An earlier legacy cache entry has no typed abstention cause.
+            if key == "invocations":
+                from .invocations import describe
+            elif key == "sql_projection":
+                from .sql_projection import describe
+            else:
+                from .sql_predicate import describe
+            return describe(self._dataflow, file, node, unit)
         if key == "call_totals":
             from .call_totals import unknown
             return unknown(file, node, "expected explicit call sites and maximum")
@@ -886,7 +897,7 @@ class Inspector:
                     try:
                         part = self._extended(key, file, node, unit)
                     except (ValueError, RecursionError) as exc:
-                        reason = str(exc) if isinstance(exc, ValueError) else "nesting limit exceeded"
+                        reason = legacy_failure(exc)
                         part = {"complete": False, "reasons": [reason]}
                 elif node.type in FUNCTIONS:
                     part = self._returns(file, node)
@@ -896,7 +907,7 @@ class Inspector:
                 result[key] = part
             return result
         except (ValueError, RecursionError) as exc:
-            return _incomplete(names, str(exc) if isinstance(exc, ValueError) else "nesting limit exceeded")
+            return _incomplete(names, legacy_failure(exc))
 
     def facts_for(self, file: str, nodes: list[Node | None], names: tuple[str, ...]) -> list[dict]:
         """Internal batch. All nodes must belong to the given source file."""
@@ -969,7 +980,7 @@ class Inspector:
         from .sql_fragments import project
         if self._projections is None:
             self._projections = OrderedDict()
-        if file not in self._projections:
+        if file not in self._projections or (self._projections[file] is None and is_strict()):
             self._projections[file] = project(self.evaluator._sql_fragments[file])
             if len(self._projections) > 4:
                 self._projections.popitem(last=False)
@@ -1041,6 +1052,14 @@ class Inspector:
 
     def at(self, file: str, start: int, end: int, *, facts=DEFAULT_FACTS) -> dict:
         return self.at_many(file, [(start, end)], facts=facts)[0]
+
+    def decide(self, request: Request) -> Decision:
+        """Inspect a single Request, separating expected issues from faults."""
+        return decide_many(self, (request,))[0]
+
+    def decide_many(self, requests: Iterable[Request]) -> list[Decision]:
+        """Return ordered Decisions for up to 2048 single-fact Requests."""
+        return decide_many(self, requests)
 
     def assess(self, file: str, start: int, end: int, *, fact: str, contract: dict) -> dict:
         """Evaluate one explicit contract over exact byte ranges in this snapshot."""

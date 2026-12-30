@@ -1,4 +1,5 @@
 """Exact Boolean and SQL truth tables represented by integer bit sets."""
+from .decision_errors import Exhausted, Unsupported, is_strict
 from .sql_predicate import _Truth
 
 
@@ -29,7 +30,7 @@ def _evaluate(formula, columns, full):
         nonlocal remaining
         remaining -= 1
         if remaining < 0 or depth > 256:
-            raise ValueError("boolean formula limit")
+            raise (Exhausted if is_strict() else ValueError)("boolean formula limit")
         if type(node) is not tuple or len(node) not in (2, 3) or type(node[0]) is not str:
             raise ValueError("invalid boolean formula")
         op, arg = node[:2]
@@ -58,7 +59,7 @@ def _evaluate(formula, columns, full):
             equal = _Truth((left.yes & right.yes) | (left.no & right.no),
                            (left.yes & right.no) | (left.no & right.yes))
             return equal if op == "eq" else ~equal
-        raise ValueError("unsupported boolean formula")
+        raise (Unsupported if is_strict() else ValueError)("unsupported boolean formula")
 
     return visit(formula, 0)
 
@@ -73,7 +74,7 @@ def solve(formula, nullable: tuple[bool, ...]) -> dict:
     for radix in radices:
         size *= radix
     if size > 65536:
-        raise ValueError("boolean domain limit")
+        raise (Exhausted if is_strict() else ValueError)("boolean domain limit")
 
     full = (1 << size) - 1
     strides, columns = zip(*_axes(radices, size))

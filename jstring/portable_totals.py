@@ -5,6 +5,7 @@ import re
 
 from tree_sitter import Node
 
+from .decision_errors import Exhausted, is_strict
 from .ecma_links import WRITES
 from .model import children
 from .predicates import parts
@@ -28,16 +29,23 @@ def _need(test, reason="unsupported ordinary function"):
         raise Unsupported(reason)
 
 
+def _budget(ok):
+    if not ok:
+        raise (Exhausted if is_strict() else Unsupported)(_LIMIT)
+
+
 def _identifier(node):
     return node.type == "identifier" and _NAME.fullmatch(node.text) and node.text != b"_"
 
 
-def _context(root, node, lang):
+def _context(root, node, lang, *, standard_boolean_header=False):
     # Function-local Bindings cannot see sibling attributes or assignments
     # to external callback names. Admit only simple file-level declarations.
-    _need(root.descendant_count <= 4096 and root.end_byte <= 262144, _LIMIT)
+    _budget(root.descendant_count <= 4096 and root.end_byte <= 262144)
     seen = set()
     for item in children(root):
+        if lang == "c" and standard_boolean_header and item.type == "preproc_include":
+            continue
         if lang == "go" and item.type == "package_clause":
             continue
         if lang in _ECMA and item.type in {"export_statement", "ambient_declaration"}:
@@ -66,17 +74,25 @@ def _signature(ev, file, node, unit):
     lang = unit.lang
     root = ev.root_of(file)
     _need(root and not root.has_error and ev.language_of(file) == lang and unit.node == node)
-    _need(node.descendant_count <= 2048 and node.end_byte - node.start_byte <= 65536, _LIMIT)
+    _budget(node.descendant_count <= 2048 and node.end_byte - node.start_byte <= 65536)
     parent = node.parent
     if lang in _ECMA and parent and parent.type == "export_statement":
         parent = parent.parent
     _need(parent == root and ev.exact_node(file, *node.byte_range) == node)
-    _context(root, node, lang)
+    environment = None
+    if lang == "c":
+        from .calling_forms import Unsupported as UnsupportedForm, c_environment
+        try:
+            environment = c_environment(ev._data[file], root)
+        except UnsupportedForm as exc:
+            raise Unsupported(str(exc)) from exc
+    _context(root, node, lang, standard_boolean_header=environment is not None)
     items = parts(node)
     if lang in {"c", "cpp"}:
-        data = ev._data[file]
-        _need(len(data) <= 262144 and not any(s in data for s in (b"#", b"%:", b"??", b"\\", b"\0")),
-              "unsupported preprocessing")
+        if lang == "cpp":
+            data = ev._data[file]
+            _need(len(data) <= 262144 and not any(s in data for s in (b"#", b"%:", b"??", b"\\", b"\0")),
+                  "unsupported preprocessing")
         if items and items[0].text == b"static":
             items = items[1:]
         _need(node.type == "function_definition" and len(items) == 3 and items[0].text == b"void"
@@ -120,7 +136,7 @@ def _signature(ev, file, node, unit):
             if ident not in callbacks:
                 flags.add(ident)
     _need(not unit.bindings.issues and not unit.bindings.external_writes(), "uncertain local bindings")
-    return name, flags, callbacks
+    return name, flags, callbacks, environment
 
 
 def analyze(flow, file, node: Node, unit, sites: tuple[Node, ...]):
@@ -128,7 +144,7 @@ def analyze(flow, file, node: Node, unit, sites: tuple[Node, ...]):
     _need(type(sites) is tuple and 1 <= len(sites) <= 16
           and all(isinstance(s, Node) and s.type == "call_expression" for s in sites)
           and len(set(sites)) == len(sites), "expected distinct direct call sites")
-    name, flags, callbacks = _signature(flow.ev, file, node, unit)
+    name, flags, callbacks, environment = _signature(flow.ev, file, node, unit)
     bindings = unit.bindings
     pending = set(sites)
     columns = {}
@@ -137,11 +153,11 @@ def analyze(flow, file, node: Node, unit, sites: tuple[Node, ...]):
     work = flow.ev.root_of(file).descendant_count
 
     def record(part, role):
-        _need(len(evidence) < 64, _LIMIT)
+        _budget(len(evidence) < 64)
         evidence.append(dict(position(part), file=file, role=role))
 
     def condition(expr, depth):
-        _need(depth <= 16, _LIMIT)
+        _budget(depth <= 16)
         tokens = parts(expr)
         if expr.type in {"parenthesized_expression", "condition_clause"} and len(tokens) == 3:
             _need(tokens[0].type == "(" and tokens[-1].type == ")")
@@ -156,7 +172,7 @@ def analyze(flow, file, node: Node, unit, sites: tuple[Node, ...]):
         _need(_identifier(expr) and decl in flags and decl not in callbacks
               and bindings.unchanged_parameter(expr), "expected an unchanged boolean parameter")
         if decl not in columns:
-            _need(len(columns) < 4, _LIMIT)
+            _budget(len(columns) < 4)
             columns[decl] = _COLUMNS[len(columns)]
             record(decl, "parameter")
         return columns[decl]
@@ -187,7 +203,7 @@ def analyze(flow, file, node: Node, unit, sites: tuple[Node, ...]):
         # Validate unreachable code too. Only live assignments contribute.
         nonlocal work
         work += 16
-        _need(depth <= 16 and work <= 4096, _LIMIT)
+        _budget(depth <= 16 and work <= 4096)
         if stmt.type in {"block", "compound_statement", "statement_block", "statement_list"}:
             for child in children(stmt):
                 live = visit(child, live, depth + (child.type != "statement_list"))
@@ -226,4 +242,7 @@ def analyze(flow, file, node: Node, unit, sites: tuple[Node, ...]):
         "All calls return normally without writes, reentry, exceptions or nonlocal control transfer.",
         "Only selected direct source sites count, excluding calls inside callbacks.",
     ]
+    if environment:
+        assumptions[1] = "Stable ordinary function bindings and primitive Boolean operators."
+        assumptions.append(environment)
     return min(totals), max(totals), evidence, assumptions

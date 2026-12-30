@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 
+from .decision_errors import InvalidInput, is_strict, legacy_failure
 from .structure import enclosing, position
 
 _LIMIT = 65536
@@ -16,7 +17,7 @@ _SAFE = 2 ** 53 - 1
 
 def _require(test, reason="invalid contract"):
     if not test:
-        raise ValueError(reason)
+        raise (InvalidInput if is_strict() else ValueError)(reason)
 
 
 def _pairs(items):
@@ -228,6 +229,8 @@ def _bind(ev, file, node, fact, obj):
         _require(rows, "expected at least one call site")
         maximum = _maximum({"maximum": obj["maximum"]})
         sites = tuple(_anchor(ev, file, row) for row in rows)
+        if is_strict() and any(site is None for site in sites):
+            raise InvalidInput("expected exact call-site selections")
         _require(len({(row["start"], row["end"]) for row in rows}) == len(rows),
                  "expected distinct call sites")
         return describe, (sites, maximum)
@@ -471,17 +474,22 @@ def _bind(ev, file, node, fact, obj):
         _shape(obj["record"], "start", "end")
         return describe, RecordContract(file, node, _span(ev, file, obj["record"]),
                                         _flag(obj["allComponents"]), _flag(obj["nonNull"]))
-    raise ValueError("this fact does not take a contract")
+    raise (InvalidInput if is_strict() else ValueError)("this fact does not take a contract")
 
 
 def assess(view, file, start, end, fact, obj):
     """Validate a closed shape before doing analysis, including for inexact spans."""
+    node = view.evaluator.exact_node(file, start, end)
+    return assess_node(view, file, node, fact, obj)
+
+
+def assess_node(view, file, node, fact, obj):
+    """Reuse the already selected node. Missing selections still validate the contract."""
     from .inspection import _detach, _incomplete
     ev = view.evaluator
-    node = ev.exact_node(file, start, end)
     describe, requirement = _bind(ev, file, node, fact, obj)
     if node is None or describe is None:
-        result = view.at(file, start, end, facts=fact)
+        result = view._render(file, [node], (fact,))[0]
         answer = result["facts"][fact]
         if fact == "storage_values" and "expected" in obj:
             answer["comparison"] = "unknown"
@@ -504,7 +512,7 @@ def assess(view, file, start, end, fact, obj):
         unit = view._unit(enclosing(node), lang)
         answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
     except (ValueError, RecursionError) as ex:
-        reason = str(ex) if isinstance(ex, ValueError) else "nesting limit exceeded"
+        reason = legacy_failure(ex)
         answer = _incomplete((fact,), reason)[fact]
     return dict(file=file, language=lang, scope=list(view._scopes.describe(node, lang).names),
                 facts={fact: _detach(answer)}, **position(node))

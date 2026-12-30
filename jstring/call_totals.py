@@ -6,7 +6,8 @@ from itertools import product
 from tree_sitter import Node
 
 from . import loops
-from .invocations import _MAX_COUNT, _Plan, _Summary, _require
+from .decision_errors import Exhausted, Unsupported, is_strict
+from .invocations import _MAX_COUNT, _Plan, _Summary, _budget, _require
 from .structure import enclosing, position
 
 
@@ -72,6 +73,8 @@ def _analyze(root, unit, sites):
                    "direct callbacks resolve, return normally and have no side effects"]
     if plan.uses_range:
         assumptions.append("standard Python builtins")
+    if plan.annotation_assumption:
+        assumptions.append(plan.annotation_assumption)
     if python and flags:
         assumptions.append("branch parameters are plain booleans")
     return min(counts), max(counts), plan.evidence, assumptions
@@ -93,7 +96,7 @@ def describe(flow, file: str, node: Node, unit, *, contract=None) -> dict:
                  and unit.lang == flow.ev.language_of(file) and unit.lang != "sql"
                  and unit.node == node and flow.ev.exact_node(file, *node.byte_range) == node,
                  "unsupported function selection or snapshot")
-        _require(node.descendant_count <= 2048 and node.end_byte - node.start_byte <= 65536,
+        _budget(node.descendant_count <= 2048 and node.end_byte - node.start_byte <= 65536,
                  "call totals syntax limit exceeded")
         _require(all(node.start_byte <= s.start_byte < s.end_byte <= node.end_byte
                      and flow.ev.exact_node(file, *s.byte_range) == s for s in sites),
@@ -101,13 +104,19 @@ def describe(flow, file: str, node: Node, unit, *, contract=None) -> dict:
         if unit.lang in {"python", "java"}:
             result = _analyze(root, unit, sites)
         else:
-            from .portable_totals import Unsupported, analyze
+            from .portable_totals import Unsupported as Outside, analyze
             try:
                 result = analyze(flow, file, node, unit, sites)
-            except Unsupported as exc:
+            except Outside as exc:
+                if is_strict():
+                    raise Unsupported(str(exc)) from exc
                 return unknown(file, node, str(exc))
         return report(file, node, maximum, *result)
     except loops._Unknown as exc:
+        if is_strict():
+            raise Unsupported(str(exc)) from exc
         return unknown(file, node, str(exc))
-    except RecursionError:
+    except RecursionError as exc:
+        if is_strict():
+            raise Exhausted("call totals nesting limit exceeded") from exc
         return unknown(file, node, "call totals nesting limit exceeded")

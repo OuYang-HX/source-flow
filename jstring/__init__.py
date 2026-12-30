@@ -2,7 +2,9 @@
 from .engine import Evaluator
 from .inspection import Inspector
 from .model import Value
+from .decision_errors import Reason
+from .decisions import Decision, Request
 
-__version__ = "0.36.0"
+__version__ = "0.37.0"
 
-__all__ = ["Evaluator", "Inspector", "Value", "__version__"]
+__all__ = ["Evaluator", "Inspector", "Value", "Decision", "Reason", "Request", "__version__"]

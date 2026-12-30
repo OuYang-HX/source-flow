@@ -5,8 +5,9 @@ import re
 
 from tree_sitter import Node
 
+from .decision_errors import Exhausted, Unsupported, is_strict
 from .sql_predicate import _field, _lexical, _query, _tokens
-from .sql_projection import _Unknown, _name, _need
+from .sql_projection import _Budget, _Unknown, _name, _need
 
 _SITE = "expected a complete SQL Boolean projection or WHERE condition"
 _SYNTAX = "unsupported SQL Boolean expression"
@@ -112,7 +113,8 @@ def extract(flow, file: str, node: Node, unit, names: tuple[str, ...]):
               and getattr(unit, "node", None) == root and getattr(unit, "lang", None) == "sql"
               and ev.language_of(file) == "sql", _SITE)
         source = ev._data[file]
-        _need(len(source) <= 16384 and root.descendant_count <= 1024, _LIMIT)
+        if len(source) > 16384 or root.descendant_count > 1024:
+            raise (Exhausted if is_strict() else ValueError)(_LIMIT)
         _need(b"\0" not in source and ev.exact_node(file, *node.byte_range) == node, _SITE)
         _lexical(root, source)
         # A bare column has a nested identifier at exactly the same span.
@@ -122,7 +124,9 @@ def extract(flow, file: str, node: Node, unit, names: tuple[str, ...]):
         expr, _, visible = _query(root, node)
         _need(expr == node, _SITE)
         return _Formula(expr, visible, names).extract()
+    except _Budget as exc:
+        raise (Exhausted if is_strict() else ValueError)(str(exc)) from None
     except _Unknown as exc:
-        raise ValueError(str(exc)) from None
+        raise (Unsupported if is_strict() else ValueError)(str(exc)) from None
     except RecursionError:
-        raise ValueError(_LIMIT) from None
+        raise (Exhausted if is_strict() else ValueError)(_LIMIT) from None
