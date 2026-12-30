@@ -103,19 +103,19 @@ class _Analysis:
         stmt = self.ir.nodes[block]
         return stmt.parent == self.body and stmt.type != "expression_statement"
 
-    def request(self, owner, node):
+    def request(self, owner, node, *, budget=None):
         """Expand only the predecessor closure of this point, including loop back edges.
 
         A closed region cannot have a predecessor outside itself. Its exits can
         seed later requests without running any of its instructions again.
         """
-        if self.reasons or len(self.done) == len(self.ir.code):
+        if self.reasons or budget is None and len(self.done) == len(self.ir.code):
             return
         if node == self.ir.node:
             required = set(range(len(self.ir.code)))
         else:
             work = list(self.ir.selected(node))
-            if not work or all(block in self.done for block in work):
+            if not work or budget is None and all(block in self.done for block in work):
                 return
             if self.predecessors is None:
                 self.predecessors = [[] for _ in self.ir.code]
@@ -127,7 +127,8 @@ class _Analysis:
                 if block not in required:
                     required.add(block)
                     work.extend(self.predecessors[block])
-        self.budget = _Budget()
+        # Shared budgets must count a warm partition exactly as a cold one.
+        self.budget = _Budget() if budget is None else budget
         # Charge prior work only if this query depends on it. Cache warmth
         # must neither bypass a limit nor let an unrelated branch exhaust it.
         for block in self.done & required:

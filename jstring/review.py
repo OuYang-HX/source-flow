@@ -60,6 +60,11 @@ class _Site:
                 if "completion_order" in data:
                     data["completion_order"] = {k: v for k, v in data["completion_order"].items()
                                                 if k not in {"executions", "witnesses"}}
+                for name in ("guarded_events", "event_balance"):
+                    if name in data:
+                        data[name] = {k: v for k, v in data[name].items()
+                                      if k not in {"events", "before", "after", "states", "balances",
+                                                   "witnesses", "parameters", "target"}}
                 if "assertion_paths" in data:
                     fact = data["assertion_paths"] = dict(data["assertion_paths"])
                     for mode in ("enabled", "disabled"):
@@ -72,6 +77,7 @@ class _Site:
                         {k: v for k, v in row.items() if k != "value"}
                         for row in data["contexts"]["contexts"]])
                 for key in ("value", "interproc", "state", "constraints", "integer_state", "integer_constraints",
+                            "partition_state", "partition_constraints",
                             "relations", "conversions",
                             "shifts", "shift_operands", "quotients", "guards", "truth", "text_units",
                             "sql_logic", "representation", "iterations", "declared_truth", "boxing",

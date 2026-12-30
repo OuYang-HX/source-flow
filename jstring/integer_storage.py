@@ -318,7 +318,10 @@ class IntegerFlow(DataFlow):
         return super().constant(node, lang, c_bool)
 
     def _evaluate(self, key, file, node, unit):
-        report = super()._evaluate(key, file, node, unit)
+        return self._transport(key, super()._evaluate(key, file, node, unit))
+
+    @staticmethod
+    def _transport(key, report):
         if key == "state" and report.get("elementKind", report.get("kind")) == "integer" and "value" in report:
             values = report["value"]
             if any(abs(n) > _SAFE for n in (values if type(values) is list else (values,))):

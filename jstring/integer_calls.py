@@ -17,11 +17,18 @@ _TO = {"byte": {"byte", "short", "int", "long"}, "short": {"short", "int", "long
        "boolean": {"boolean"}}
 
 
-def _argument(query, file, node, depth=0):
+def _argument(query, file, node, depth=0, *, updates=False):
     kind = node.type
     _require(node.child_count <= 32 and node.end_byte-node.start_byte <= 4096,
              "large Java invocation argument")
     query._step(depth)
+    if updates and kind in {"assignment_expression", "update_expression"}:
+        from .integer_writes import target
+        left = target(node)
+        _require(left and left.type == "identifier", "expected local integer target")
+        token = query.expr(file, left, depth+1).token
+        _require(token in JAVA_STORAGE, "expected integral target")
+        return token
     if kind == "cast_expression":
         hint = node.child_by_field_name("type")
         _require(hint and hint.type == "integral_type", "unsupported cast")
@@ -29,7 +36,7 @@ def _argument(query, file, node, depth=0):
     if kind == "parenthesized_expression":
         items = children(node)
         _require(len(items) == 1, "expected a single parenthesized argument")
-        return _argument(query, file, items[0], depth+1)
+        return _argument(query, file, items[0], depth+1, updates=updates)
     if kind == "unary_expression":
         items = parts(node)
         _require(len(items) == 2 and items[0].type in {"+", "-", "~"}, "unsupported unary operator")
@@ -38,14 +45,14 @@ def _argument(query, file, node, depth=0):
                 return _literal("java", items[1], True).typ.name
             except ValueError:
                 raise Unresolved("out of range unary argument") from None
-        operand = _argument(query, file, items[1], depth+1)
+        operand = _argument(query, file, items[1], depth+1, updates=updates)
         _require(operand in JAVA_STORAGE, "not an integral operand")
         return "long" if operand == "long" else "int"
     if kind == "binary_expression":
         items = parts(node)
         _require(len(items) == 3, "unsupported Java binary expression")
         op = items[1].type
-        a, b = (_argument(query, file, n, depth+1) for n in (items[0], items[2]))
+        a, b = (_argument(query, file, n, depth+1, updates=updates) for n in (items[0], items[2]))
         _require(a in JAVA_STORAGE and b in JAVA_STORAGE, "not an integral pair")
         if op in {"==", "!=", "<", "<=", ">", ">="}:
             return "boolean"
@@ -61,6 +68,8 @@ def _fits(src, dst):
 
 
 class IntegerCalls(TypedCalls):
+    updates = False
+
     def _select(self, file, node, query, source, choices):
         _require(0 < len(choices) <= 32, "unresolved or excessive Java overloads")
         actual = arguments(node, "java")
@@ -82,7 +91,7 @@ class IntegerCalls(TypedCalls):
                 types.append(query.declared(source, hint).token)
             signatures.append((method, tuple(types)))
         _require(signatures, "argument count mismatch")
-        supplied = tuple(_argument(query, file, n) for n in actual)
+        supplied = tuple(_argument(query, file, n, updates=self.updates) for n in actual)
         possible = [(m, t) for m, t in signatures if _fits(supplied, t)]
         winners = [m for m, t in possible if all(_fits(t, other) for _, other in possible)]
         _require(len(winners) == 1, "no unique most specific integral overload")

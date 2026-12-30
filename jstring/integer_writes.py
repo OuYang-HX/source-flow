@@ -20,7 +20,7 @@ def target(node):
     return children[0] if len(children) == 1 else None
 
 
-def _embedded(node, kind, bindings):
+def _embedded(node, kind, bindings, *, calls=False):
     # Do not resume an interrupted evaluation with a partial assignment.
     if node.has_error or node.descendant_count > 256 or node.end_byte-node.start_byte > 4096:
         return None
@@ -35,7 +35,8 @@ def _embedded(node, kind, bindings):
             return None
     elif kind == "statement" and node.type == "expression_statement":
         parts = _parts(node)
-        if len(parts) != 1 or parts[0].type != "assignment_expression":
+        if len(parts) != 1 or (parts[0].type != "assignment_expression"
+                               and not (calls and parts[0].type == "method_invocation")):
             return None
         actions = (Action("expr", value=parts[0]),)
     else:
@@ -46,6 +47,17 @@ def _embedded(node, kind, bindings):
         item = work.pop()
         form = item.type
         if form in _LEAVES:
+            continue
+        if calls and form == "method_invocation":
+            # Only simple names may precede the argument list. Do not
+            # silently discard evaluation of a computed receiver.
+            receiver = item.child_by_field_name("object")
+            args = item.child_by_field_name("arguments")
+            if ((receiver and receiver.type not in {"identifier", "this"})
+                    or item.child_by_field_name("type_arguments") or args is None
+                    or args.named_child_count > 16 or item.child_count > 12):
+                return None
+            work.extend(_parts(args))
             continue
         if form not in _NODES or item.child_count > 16:
             return None

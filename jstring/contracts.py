@@ -155,8 +155,23 @@ def _bind(ev, file, node, fact, obj):
             _shape(row, "start", "end")
             following.append(_span(ev, file, row))
         return describe, CompletionContract(file, node, tuple(following))
-    if fact == "event_protocol":
+    if fact == "event_balance":
+        from .event_balance import BalanceContract, describe
+        _shape(obj, "events", "initial", "lower", "upper", "phase")
+        phase = obj["phase"]
+        _require(type(phase) is str and phase in ("before", "after", "exit"), "invalid event phase")
+        anchors, deltas = [], []
+        for row in _array(obj["events"], 16):
+            _shape(row, "start", "end", "delta")
+            anchors.append(_span(ev, file, row))
+            deltas.append(_int(row["delta"], -(1 << 31), (1 << 31)-1))
+        bounds = tuple(_int(obj[name], -(1 << 31), (1 << 31)-1)
+                       for name in ("initial", "lower", "upper"))
+        return describe, BalanceContract(file, node, tuple(anchors), tuple(deltas), *bounds, phase)
+    if fact in ("event_protocol", "guarded_events"):
         from .event_protocol import ProtocolContract, describe
+        if fact == "guarded_events":
+            from .guarded_events import describe
         _shape(obj, "events", "initial", "allowed", "phase")
         phase = obj["phase"]
         _require(type(phase) is str and phase in ("before", "after", "exit"), "invalid event phase")

@@ -13,7 +13,7 @@ from pathlib import Path
 from . import equivalent, public_java_writes, public_js_writes
 from .replay import _check, _json
 
-APPENDED = ("selected", "origins", "routes")
+APPENDED = ("selected", "origins", "routes", "storage")
 _DEPENDENT = {"public_java_writes-score.json": public_java_writes,
               "public_js_writes-uses-score.json": public_js_writes,
               "public_js_writes-use_paths-score.json": public_js_writes}
