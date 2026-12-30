@@ -488,15 +488,13 @@ def _independent_of_errors(a: _Site, b: _Site, errors: set[str]) -> bool:
             and b.facts is not None and a.facts.keys() == b.facts.keys())
 
 
-def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
-          include_values: bool, source_errors: set[str], native: bool) -> dict:
+def _classify(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
+              source_errors: set[str], native: bool) -> tuple[str, list[str]]:
     site = b or a
     reasons = []
-    sides = {}
     for name, current in (("before", a), ("after", b)):
         if current is None:
             continue
-        sides[name] = current.render(include_values)
         if current.facts is not None:
             reasons.extend(name + "-" + key + "-incomplete"
                            for key, data in current.facts.items() if not data["complete"])
@@ -561,8 +559,7 @@ def _item(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
             reasons.append("source-errors")
             status = "unpaired"
         reasons.insert(0, status)
-    return dict(file=site.file, ruleId=site.rule, capture=site.label, status=status,
-                needsReview=status != "unchanged", reasons=reasons, **sides)
+    return status, reasons
 
 
 def review(before: Sources | None, after: Sources, after_records: Iterable[dict] | None = None, *,
@@ -570,7 +567,8 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
            include_values: bool = False, max_records: int = 2048,
            facts: str | Iterable[str] | None = None, cache_dir: Path | None = None,
            stats: dict | None = None, java_index: str = "syntax",
-           incremental_syntax: bool = False, prepared_base: PreparedBase | None = None) -> dict:
+           incremental_syntax: bool = False, prepared_base: PreparedBase | None = None,
+           pending_only: bool = False) -> dict:
     """Compare explicit records or, when omitted, functions from the supplied files.
 
     None as the base selects a full snapshot. With only head records, project
@@ -579,7 +577,10 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     Pass PreparedBase(before) to reuse syntax on repeated comparisons.
     Different sources or parser options bypass it without replacing it.
     Pass a stats dictionary for evaluation counts outside the returned report.
+    pending_only skips unchanged items while retaining counts for every status.
     """
+    if type(pending_only) is not bool:
+        raise TypeError("pending_only must be a bool")
     if before is None and before_records is not None:
         raise ValueError("baseline records require a baseline snapshot")
     if type(max_records) is not int or max_records <= 0:
@@ -648,15 +649,30 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         pairs = ((p, s, "mapped" if p else "added" if s.file not in before else "unpaired")
                  for p, s in zip(projected, new, strict=True))
     bad_files = {error["file"] for error in errors}
-    items = [_item(a, b, method, maps, include_values, bad_files, mode == "units")
-             for a, b, method in pairs]
+    items = []
+    by_status = Counter()
+    for a, b, method in pairs:
+        status, reasons = _classify(a, b, method, maps, bad_files, mode == "units")
+        by_status[status] += 1
+        if pending_only and status == "unchanged":
+            continue
+        site = b or a
+        item = dict(file=site.file, ruleId=site.rule, capture=site.label, status=status,
+                    needsReview=status != "unchanged", reasons=reasons)
+        if a is not None:
+            item["before"] = a.render(include_values)
+        if b is not None:
+            item["after"] = b.render(include_values)
+        items.append(item)
+    total = sum(by_status.values())
     return {
         "schemaVersion": 2 if selected else 1, "mode": mode,
         **({"analyses": list(selected)} if selected else {}),
         "changedFiles": changed,
         "sourceErrors": errors,
         "mappingLimited": sorted(f for f, index in maps.cache.items() if index.limited),
-        "summary": {"total": len(items), "needsReview": sum(i["needsReview"] for i in items),
-                    "byStatus": dict(Counter(i["status"] for i in items))},
+        "summary": {"total": total, "needsReview": total - by_status["unchanged"],
+                    "byStatus": dict(by_status)},
+        **({"pendingOnly": True} if pending_only else {}),
         "items": items,
     }

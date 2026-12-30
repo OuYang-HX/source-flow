@@ -127,7 +127,7 @@ def _run(args) -> int:
                     before_records=records(args.before) if args.before is not None else None,
                     captures=captures, include_values=args.include_values, max_records=args.max_records,
                     cache_dir=args.cache_dir, stats=stats, java_index=args.java_index,
-                    incremental_syntax=args.incremental_syntax)
+                    incremental_syntax=args.incremental_syntax, pending_only=args.format != "report")
     report.update(base=pair.base_id, head=pair.head_id)
     if args.format == "context":
         _write_output(context_json(report, max_bytes=args.context_bytes))
