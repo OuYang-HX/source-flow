@@ -1,4 +1,4 @@
-# source-flow 0.60.0
+# source-flow 0.61.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -96,7 +96,7 @@
 | [`sequence_state`](evaluation/quality/palettes.md) | 这次下标读取对应哪个存储、哪些写入与别名？复制以后值还会变吗？ | 十种过程语法的有界局部整数数组和固定下标，支持元素间复制。SQL 只回答单条整数投影。可加长度、标记数量或[行宽与列关系](evaluation/quality/tiles.md)约定 |
 | [`scoped_symbols`、`allocation_contexts`](evaluation/quality/numeric.md) | 标识符属于哪次声明？新建的具体对象能否确定调用目标？ | Java 传统 switch、异常参数与普通对象分配，区分完整、部分和未决的调用链 |
 | [`inferred_constraints`、`finite_influence`](evaluation/quality/numeric.md) | 结果比静态类型的范围更小吗？只改变一个形参会改变结果吗？ | Java 整数表达式的额外限制，含[调用适用性和返回位置](evaluation/quality/calls.md)、[接收者与实现定位](evaluation/quality/projections.md)。形参影响需要明确给出有限输入区间 |
-| [`native_updates`、`go_updates`、`number_bits`](evaluation/quality/numeric.md) | 一次赋值或位操作保留了数学整数结果吗？ | C、C++ 的数据模型和输入区间，Go 的计数器更新，JavaScript、TypeScript、TSX 的 Number 位操作 |
+| [`native_updates`、`go_updates`、`number_bits`](evaluation/quality/numeric.md) | 一次赋值或位操作保留了数学整数结果吗？ | C、C++ 的数据模型和输入区间，Go 的计数器更新，JavaScript、TypeScript、TSX 的 Number 位操作，可[单独查询无变量表达式](evaluation/quality/number.md) |
 | [`partition_state`、`partition_constraints`](evaluation/quality/partitions.md) | 多次读取同一布尔参数时，哪些整数结果能一起出现？ | Java，最多按四个布尔形参的入口值分组，给出实际组数、预算回退与未解析调用标记 |
 | [`guarded_events`、`event_balance`](evaluation/quality/partitions.md) | 计入守卫后，约定的顺序是否成立？当前余额和此前每一步是否在界内？ | 传入事件的精确位置与转移表或增减量。按结构路径或受支持的布尔输入给出见证和未知原因。用 [`comparison="condition"`](evaluation/quality/gouache.md) 检查整个 `if` 的条件是否与允许状态一致 |
 | [`integer_state`、`integer_constraints`](evaluation/quality/storage.md) | 整数存入窄类型、经运算或调用后还可能取什么值？ | Java 声明位宽、局部副作用、字段和数组单元。对外数值受 JSON 可精确表示范围限制 |
@@ -549,6 +549,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.59 事件状态与分支判断](evaluation/quality/gouache.md)在同一组输入和到达路径上核对两者是否一致。240 道课堂题精确 216 道，24 道缺少包声明的 Go 题未决，队列反例从 130 减至 13。完整 Go 文件的独立复核另计。
 
 [0.60 Java 当前接收者方法](evaluation/quality/pigment.md)在声明可确定且只有一条纯返回语句时展开实例方法。96 道专项题均解出，16 道保护题均拒答。公开教学组仍有 62 个未决位置，未新增排除。
+
+[0.61 JavaScript 位表达式](evaluation/quality/number.md)增加独立表达式选项。Test262 七个目录的 7,003 个已知整数位置中，61 个正确，6,942 个未决。其中 6,175 个受整文件预算限制。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

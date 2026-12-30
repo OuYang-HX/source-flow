@@ -1,0 +1,165 @@
+{
+  "counts": {
+    "cases": 7003,
+    "files": 233,
+    "positions": 36462,
+    "targets": 7003
+  },
+  "errors": {
+    "after": {
+      "exhausted": 6175,
+      "unsupported": 767
+    },
+    "before": {}
+  },
+  "fallback": {
+    "groups": {
+      "calibration": {
+        "after": {
+          "exact": 52,
+          "unlocated": 0,
+          "unresolved": 5668,
+          "wrong": 0
+        },
+        "before": {
+          "exact": 0,
+          "unlocated": 0,
+          "unresolved": 5720,
+          "wrong": 0
+        },
+        "cases": 5720,
+        "cleared_wrong": 0,
+        "new_wrong": 0,
+        "newly_exact": 52,
+        "regressions": 0,
+        "wrong_delta": 0
+      },
+      "held": {
+        "after": {
+          "exact": 9,
+          "unlocated": 0,
+          "unresolved": 1274,
+          "wrong": 0
+        },
+        "before": {
+          "exact": 0,
+          "unlocated": 0,
+          "unresolved": 1283,
+          "wrong": 0
+        },
+        "cases": 1283,
+        "cleared_wrong": 0,
+        "new_wrong": 0,
+        "newly_exact": 9,
+        "regressions": 0,
+        "wrong_delta": 0
+      }
+    },
+    "totals": {
+      "after": {
+        "exact": 61,
+        "unlocated": 0,
+        "unresolved": 6942,
+        "wrong": 0
+      },
+      "before": {
+        "exact": 0,
+        "unlocated": 0,
+        "unresolved": 7003,
+        "wrong": 0
+      },
+      "cases": 7003,
+      "cleared_wrong": 0,
+      "new_wrong": 0,
+      "newly_exact": 61,
+      "regressions": 0,
+      "wrong_delta": 0
+    }
+  },
+  "groups": {
+    "calibration": {
+      "after": {
+        "exact": 52,
+        "unlocated": 0,
+        "unresolved": 5668,
+        "wrong": 0
+      },
+      "before": {
+        "exact": 0,
+        "unlocated": 0,
+        "unresolved": 5720,
+        "wrong": 0
+      },
+      "cases": 5720,
+      "cleared_wrong": 0,
+      "new_wrong": 0,
+      "newly_exact": 52,
+      "regressions": 0,
+      "wrong_delta": 0
+    },
+    "held": {
+      "after": {
+        "exact": 9,
+        "unlocated": 0,
+        "unresolved": 1274,
+        "wrong": 0
+      },
+      "before": {
+        "exact": 0,
+        "unlocated": 0,
+        "unresolved": 1283,
+        "wrong": 0
+      },
+      "cases": 1283,
+      "cleared_wrong": 0,
+      "new_wrong": 0,
+      "newly_exact": 9,
+      "regressions": 0,
+      "wrong_delta": 0
+    }
+  },
+  "inventory": {
+    "calibration": {
+      "candidates": 6194,
+      "excluded": {
+        "bigint": 376,
+        "no_direct_directory_operator": 79,
+        "unsupported_assertion": 6,
+        "unsupported_label": 13
+      },
+      "files": 183,
+      "withLabels": 119
+    },
+    "held": {
+      "candidates": 1424,
+      "excluded": {
+        "bigint": 94,
+        "no_direct_directory_operator": 36,
+        "unsupported_assertion": 6,
+        "unsupported_label": 5
+      },
+      "files": 50,
+      "withLabels": 30
+    }
+  },
+  "totals": {
+    "after": {
+      "exact": 61,
+      "unlocated": 0,
+      "unresolved": 6942,
+      "wrong": 0
+    },
+    "before": {
+      "exact": 0,
+      "unlocated": 0,
+      "unresolved": 7003,
+      "wrong": 0
+    },
+    "cases": 7003,
+    "cleared_wrong": 0,
+    "new_wrong": 0,
+    "newly_exact": 61,
+    "regressions": 0,
+    "wrong_delta": 0
+  }
+}
