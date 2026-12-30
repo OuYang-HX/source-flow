@@ -1,4 +1,4 @@
-# source-flow 0.30.0
+# source-flow 0.31.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -7,6 +7,8 @@
 主要场景是 PR 增量检视。可以直接比较指定文件中的函数，在编辑器里按源码位置查询，或者沿用现有 ast-grep 规则，只求解命中位置关心的事实。输出中同时保留结论、源码位置和无法确认的原因，供人工或模型继续检视。
 
 **已有 ast-grep 规则时，建议先用 `--facts state`。** 它沿命中表达式的控制流前驱查找赋值、条件、直接调用和对象写入，输出可核对的证据。需要追问时加 `reaching` 查定义与使用，或加 `constraints` 查区间和空值。见[四条真实匹配的完整示例](evaluation/dataflow.md)和[适用边界](evaluation/dataflow.md#支持范围)。
+
+**连续检视多个 PR 时**，可以在同一个 Python 进程里为每个版本新建 `Inspector`，用 [`annotate` 接收 ast-grep 记录](evaluation/quality/batches.md)。100 个 Java 小文件合计约 51 KiB，200 个查询，从扫描到输出的中位耗时在两台 Linux 机器上为 140 和 266 毫秒，在 Windows 上为 274 毫秒。每批另起 Python 进程时分别为 278、486、811 毫秒。数据来自受控的双文件示例，未包含 Git 或模型耗时。
 
 ## 程序分析能力
 
@@ -77,6 +79,7 @@
 | [`object_relations`](evaluation/quality/object_relations.md) | 影响对象身份的布尔输入有哪些？ | Java 局部对象的分配和别名，按相关变量分组并保留未决 |
 | [`type_partitions`](evaluation/quality/type_partitions.md) | 哪些原始类型会通过条件？ | Python、JS、TS、TSX、ArkTS，须给出有限类型域。可选传入预期集合 |
 | [`query_outline`](evaluation/quality/query_outline.md) | 最外层查询直接引用哪些关系、连接与子查询？ | SQL 单条 SELECT 的外层结构，嵌套查询只报告位置 |
+| [`field_mapping`](evaluation/quality/mapping_exercises.md) | 从记录转换成新记录或列表时，指定字段的整数值是否保持？ | Python、JS、TS、TSX 简单转换，须给出输入范围与目标字段或下标 |
 | [`scoped_symbols`、`allocation_contexts`](evaluation/quality/numeric.md) | 标识符属于哪次声明？新建的具体对象能否确定调用目标？ | Java 传统 switch、异常参数与普通对象分配，区分完整、部分和未决的调用链 |
 | [`inferred_constraints`、`finite_influence`](evaluation/quality/numeric.md) | 结果比静态类型的范围更小吗？只改变一个形参会改变结果吗？ | Java 整数表达式的额外限制，含[调用适用性和返回位置](evaluation/quality/calls.md)、[接收者与实现定位](evaluation/quality/projections.md)。形参影响需要明确给出有限输入区间 |
 | [`native_updates`、`go_updates`、`number_bits`](evaluation/quality/numeric.md) | 一次赋值或位操作保留了数学整数结果吗？ | C、C++ 的数据模型和输入区间，Go 的计数器更新，JavaScript、TypeScript、TSX 的 Number 位操作 |
@@ -458,6 +461,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.29 有限契约](evaluation/quality/finite.md)按给定输入域比较条件、字节次序、对象事件和双序列交错。[累计矩阵](evaluation/quality/results/finite/overview.csv)涉及 179/957 个编号，其中 6 个有独立评分，94 个有条件事实，79 个只有语法样例。新增事实不改变默认过滤策略。
 
 [0.30 调用与条件](evaluation/quality/projections.md)区分 Java 声明和实际执行的方法，增加按需的分支写入、对象关系、类型划分和 SQL 外层结构查询。[累计矩阵](evaluation/quality/results/projections/overview.csv)涉及 186/957 个编号。6 个有独立评分，101 个有条件事实，79 个只有语法样例。固定 Java 算术实验证实，换用更复杂的求解器后送审量没有进一步下降。
+
+[0.31 批量检视](evaluation/quality/batches.md)加入进程内 `Inspector.annotate`，复用求解器进程并校验匹配位置，提供三台机器的分项计时和可复现实验。新增字段映射契约后，[累计矩阵](evaluation/quality/results/batches/overview.csv)涉及 187/957 个编号，其中 6 个有独立评分、102 个有条件事实、79 个仅有语法样例。
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

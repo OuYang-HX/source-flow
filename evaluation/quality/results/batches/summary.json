@@ -1,0 +1,25 @@
+{
+  "engineSha256": "50f69f18cfe3e2824eaeaf7acba64dadad02a481bd8805e2987661ccd8a661a8",
+  "evidence": {
+    "mapping.json": "7dde57b0a858dc066501579ae833856baf6fb5d7b74d32e965fb82cbf0937ade"
+  },
+  "panels": {
+    "mapping": {
+      "cells": 4,
+      "grades": {
+        "abstained": 63,
+        "conditional": 80,
+        "shape": 16
+      },
+      "transport": {
+        "candidates": 139,
+        "complete": 139,
+        "inputs": 139,
+        "reached": 139,
+        "required": 139,
+        "unlabelled": 0
+      }
+    }
+  },
+  "schema": 1
+}

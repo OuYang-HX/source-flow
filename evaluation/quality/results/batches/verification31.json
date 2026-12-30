@@ -1,0 +1,992 @@
+{
+  "files": {
+    "census.json": "6a26f850f10bcffbdaefbf07c372ac87fe46131dae1f9d33a82d5c0866f8f7de",
+    "cli.json.gz": "aee6dea6c8d499bf19e0a2c233a78f35178830e17904ddc8f57caabc594e31d1",
+    "coverage.json": "dd38b986b099d64c3a6d9b9291fb54ebc3d72aeaee0afbbbb513116f6630ecac",
+    "equivalent31.json": "4ec67959870e9866f46a8b9f5fdc6450f6882ce3bf59406881d511bf2a681d2f",
+    "facts.csv": "6685956fee806d99b103e8b98104a8079064726b7a7a92632fb87d14c450773d",
+    "first-public.json.gz": "5a15020d31ac954824d7f5332b8afd61f94b92e70b388725955ac68161ad0862",
+    "histories.json.gz": "1aa6c59834abdd50e9690391eaa954e8f14514e5e90dccfcd29dc88eb8dd3728",
+    "mapping.json.gz": "a30e54e9706b8ef64bd1e678366265f66a25b7ea9826d033f5f05f45828a8030",
+    "overview.csv": "7c0cfda5cf7d4b0ecbdccfa436bfdc5a809596c3b8abd7a609ed6dd0e1257411",
+    "paired.json.gz": "98db38fb2cf8b2023f4820c74f923411d7cabe4ecbfb2321830c9f834402c658",
+    "polyglot-cost.tar.gz": "c25b9bd0aba21038abc4c0aab3aa869f2da461d3b73308fe5b243d3d1ac51700",
+    "polyglot-table.md": "7cd0d75535b7df487e862c800b24c6dca9cf408017196a4b90fe895dadcd4651",
+    "pr31-a.json": "1e4d775816a1ef0a1e97521362c5b58d4faf658a3d6e5077f32a00075c6dbe0c",
+    "pr31-b.json": "760870eae92d7c87924ee5e5f9295f121b36bb6d25a0f0e85de44f26c634ec03",
+    "pr31-c.json": "b64b3f4a4e5899e51cc4e33834576ea1fc2cfc8d486bb5d8ae0419114c8295b4",
+    "pr31-d.json": "fa98509d92d5a648bf7362f1d9ca684884aa31aec56b618f9bdd3274c2f3321f",
+    "pr31-e.json": "6a089c9f1e0511893f48bddcfc2f8116a7ded4ddc346e25b925f0d898890e4c2",
+    "pr31-f.json": "241cd712535cf621e497274ae99ff64bd112db8238356066a5d63b375c847637",
+    "pr31-g.json": "42fb79e41d163774d790f0809687b8a4e898a62828be040a66c8291a750c221b",
+    "pr31-h.json": "a413e3b6d9fa0395583d4c82611613df221d60d2db1fddd6e9a0b0e95c11ff8e",
+    "summary.json": "58618e18670536430e24fe7dc4202044a480d1986c3d394a91717837c1bbcbcd",
+    "transform-pairs.tar.gz": "25ddedec93602adf27b90001cf939836b7fbe54e1332870937c6f52fb9dfdf86"
+  },
+  "matchingHashes": {
+    "changes31-batchesengine": "4ec67959870e9866f46a8b9f5fdc6450f6882ce3bf59406881d511bf2a681d2f",
+    "hash30-batchesengine": "23d78a45041535c66266b3a74d1e4e408c01ea35527162ff8ef40b7f3578afa2",
+    "hash31-batchesengine": "b195d349fb991a28c697da45d76e64ac486acfc68f804126bc2ac35c1de09f6c"
+  },
+  "measured": {
+    "census.json": "6a26f850f10bcffbdaefbf07c372ac87fe46131dae1f9d33a82d5c0866f8f7de",
+    "coverage.json": "dd38b986b099d64c3a6d9b9291fb54ebc3d72aeaee0afbbbb513116f6630ecac",
+    "facts.csv": "6685956fee806d99b103e8b98104a8079064726b7a7a92632fb87d14c450773d",
+    "mapping.json": "7dde57b0a858dc066501579ae833856baf6fb5d7b74d32e965fb82cbf0937ade",
+    "overview.csv": "7c0cfda5cf7d4b0ecbdccfa436bfdc5a809596c3b8abd7a609ed6dd0e1257411",
+    "summary.json": "58618e18670536430e24fe7dc4202044a480d1986c3d394a91717837c1bbcbcd"
+  },
+  "stage": {
+    "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+    "astGrep": "ast-grep 0.51.4",
+    "currentEngineSha256": "50f69f18cfe3e2824eaeaf7acba64dadad02a481bd8805e2987661ccd8a661a8",
+    "example": "pass",
+    "julietCCSha256": "ada9d7e1c323d283446df3f55bdee0d00bda1fed786785fe98764d58688f38eb",
+    "manifests": {
+      "evaluation/manifest.json": {
+        "constant": 23,
+        "exact": 37,
+        "exact_rate": 1.0,
+        "finite": 5,
+        "kind_matches": 37,
+        "missing": 0,
+        "total": 37,
+        "unexpected": 0,
+        "unknown": 9,
+        "unknown_rate": 0.24324324324324326,
+        "wrong_constant": 0
+      },
+      "evaluation/paired/manifest.json": {
+        "constant": 0,
+        "exact": 25,
+        "exact_rate": 1.0,
+        "finite": 25,
+        "kind_matches": 25,
+        "missing": 0,
+        "total": 25,
+        "unexpected": 0,
+        "unknown": 0,
+        "unknown_rate": 0.0,
+        "wrong_constant": 0
+      }
+    },
+    "platforms": [
+      {
+        "arch": "x86_64",
+        "git": "git version 2.54.0",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.18"
+      },
+      {
+        "arch": "x86_64",
+        "git": "git version 2.47.3",
+        "os": "Linux",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      },
+      {
+        "arch": "AMD64",
+        "git": "git version 2.56.1.windows.2",
+        "os": "Windows",
+        "packages": {
+          "tree-sitter": "0.25.2",
+          "tree-sitter-java": "0.23.5"
+        },
+        "python": "3.13.5"
+      }
+    ],
+    "skipped": 0,
+    "sortedSourceSha256": "d767be5e8b7fd910e9565361559597a5013f5603be749908cd52d8e96cf50b8e",
+    "success": true,
+    "taxonomySha256": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+    "testsRun": 2543,
+    "trace": {
+      "captures": 590494,
+      "engineSha256": "e7ffb1e1fc939ba5c91661d858df21f3d8acfe4255449dbf439983c558a18756",
+      "files": 46177,
+      "inputSha256": "f7405c4d74ecba4fece99f06dbe51ea5104fc02bd32a3b1794be2193a4be830e",
+      "protocolSha256": "bea11dd52752f352b5453a83c66a448c2d77bab01de162b1f33fd0a253de3a21"
+    },
+    "trackedFiles": 1932,
+    "tree": "f8c9df37591e42041ac3e4c0025406b4be75cf52",
+    "verificationTests": [
+      "unittest discover -s tests"
+    ]
+  },
+  "timing": {
+    "histories": {
+      "base": {
+        "engine": "2d0fd2c077a9a58f482d9f1014778893aa1d6777e1c0bbca3e06d3f3bc66df82",
+        "excluded": 2,
+        "first": {
+          "medianUs": 652.962,
+          "p95Us": 6067.564
+        },
+        "identity": "a19d73e23de1a87326806b1b87ff8629e3b25e88470fe20ccb9b43f5d110e2cd",
+        "memory": {
+          "liveBytes": 5968111,
+          "peakBytes": 6030357,
+          "views": 58
+        },
+        "n": 58,
+        "observed": {
+          "complete": 40,
+          "unknown": 18
+        },
+        "repeat": {
+          "medianUs": 28.276,
+          "p95Us": 1103.893
+        }
+      },
+      "head": {
+        "engine": "50f69f18cfe3e2824eaeaf7acba64dadad02a481bd8805e2987661ccd8a661a8",
+        "excluded": 2,
+        "first": {
+          "medianUs": 647.686,
+          "p95Us": 6092.185
+        },
+        "identity": "a19d73e23de1a87326806b1b87ff8629e3b25e88470fe20ccb9b43f5d110e2cd",
+        "memory": {
+          "liveBytes": 6049447,
+          "peakBytes": 6111461,
+          "views": 58
+        },
+        "n": 58,
+        "observed": {
+          "complete": 40,
+          "unknown": 18
+        },
+        "repeat": {
+          "medianUs": 28.212,
+          "p95Us": 163.667
+        }
+      }
+    },
+    "old": [
+      {
+        "1": {
+          "annotate": {
+            "medianMs": 125.361,
+            "n": 24,
+            "p95Ms": 153.789
+          },
+          "answers": "be6eb488d46f0c263d0da99608cd634694464f8d62e35db7b17b0883562ce7b4",
+          "first": {
+            "medianMs": 2.617,
+            "n": 24,
+            "p95Ms": 3.158
+          },
+          "repeat": {
+            "medianMs": 0.052,
+            "n": 24,
+            "p95Ms": 0.059
+          },
+          "scan": {
+            "medianMs": 4.129,
+            "n": 24,
+            "p95Ms": 4.452
+          },
+          "total": {
+            "medianMs": 129.565,
+            "n": 24,
+            "p95Ms": 158.241
+          }
+        },
+        "10": {
+          "annotate": {
+            "medianMs": 148.878,
+            "n": 24,
+            "p95Ms": 175.324
+          },
+          "answers": "754e98e299de0efeb574cf3b46c76f3b6861384b47a24aa7ae0ddf11fd6eb430",
+          "first": {
+            "medianMs": 22.28,
+            "n": 24,
+            "p95Ms": 25.946
+          },
+          "repeat": {
+            "medianMs": 0.484,
+            "n": 24,
+            "p95Ms": 0.605
+          },
+          "scan": {
+            "medianMs": 5.995,
+            "n": 24,
+            "p95Ms": 7.25
+          },
+          "total": {
+            "medianMs": 154.867,
+            "n": 24,
+            "p95Ms": 182.575
+          }
+        },
+        "50": {
+          "annotate": {
+            "medianMs": 268.619,
+            "n": 24,
+            "p95Ms": 310.983
+          },
+          "answers": "51ad35dd1784ba3e4abbeae204d95e8d83a20233762eaa7c606777e420cfce61",
+          "first": {
+            "medianMs": 117.725,
+            "n": 24,
+            "p95Ms": 146.799
+          },
+          "repeat": {
+            "medianMs": 3.541,
+            "n": 24,
+            "p95Ms": 8.307
+          },
+          "scan": {
+            "medianMs": 14.142,
+            "n": 24,
+            "p95Ms": 16.85
+          },
+          "total": {
+            "medianMs": 283.414,
+            "n": 24,
+            "p95Ms": 324.465
+          }
+        },
+        "pythonImport": {
+          "medianMs": 67.052,
+          "n": 24,
+          "p95Ms": 70.873
+        }
+      },
+      {
+        "1": {
+          "annotate": {
+            "medianMs": 173.203,
+            "n": 24,
+            "p95Ms": 179.185
+          },
+          "answers": "be6eb488d46f0c263d0da99608cd634694464f8d62e35db7b17b0883562ce7b4",
+          "first": {
+            "medianMs": 3.99,
+            "n": 24,
+            "p95Ms": 4.29
+          },
+          "repeat": {
+            "medianMs": 0.083,
+            "n": 24,
+            "p95Ms": 0.089
+          },
+          "scan": {
+            "medianMs": 5.805,
+            "n": 24,
+            "p95Ms": 6.065
+          },
+          "total": {
+            "medianMs": 179.004,
+            "n": 24,
+            "p95Ms": 185.305
+          }
+        },
+        "10": {
+          "annotate": {
+            "medianMs": 214.09,
+            "n": 24,
+            "p95Ms": 217.426
+          },
+          "answers": "754e98e299de0efeb574cf3b46c76f3b6861384b47a24aa7ae0ddf11fd6eb430",
+          "first": {
+            "medianMs": 37.798,
+            "n": 24,
+            "p95Ms": 39.035
+          },
+          "repeat": {
+            "medianMs": 0.891,
+            "n": 24,
+            "p95Ms": 0.991
+          },
+          "scan": {
+            "medianMs": 9.431,
+            "n": 24,
+            "p95Ms": 10.058
+          },
+          "total": {
+            "medianMs": 223.507,
+            "n": 24,
+            "p95Ms": 226.764
+          }
+        },
+        "50": {
+          "annotate": {
+            "medianMs": 406.965,
+            "n": 24,
+            "p95Ms": 419.583
+          },
+          "answers": "51ad35dd1784ba3e4abbeae204d95e8d83a20233762eaa7c606777e420cfce61",
+          "first": {
+            "medianMs": 192.223,
+            "n": 24,
+            "p95Ms": 221.438
+          },
+          "repeat": {
+            "medianMs": 5.27,
+            "n": 24,
+            "p95Ms": 34.745
+          },
+          "scan": {
+            "medianMs": 25.101,
+            "n": 24,
+            "p95Ms": 25.627
+          },
+          "total": {
+            "medianMs": 432.126,
+            "n": 24,
+            "p95Ms": 444.46
+          }
+        },
+        "pythonImport": {
+          "medianMs": 89.471,
+          "n": 24,
+          "p95Ms": 94.66
+        }
+      },
+      {
+        "1": {
+          "annotate": {
+            "medianMs": 518.778,
+            "n": 24,
+            "p95Ms": 690.441
+          },
+          "answers": "be6eb488d46f0c263d0da99608cd634694464f8d62e35db7b17b0883562ce7b4",
+          "first": {
+            "medianMs": 4.3,
+            "n": 24,
+            "p95Ms": 5.224
+          },
+          "repeat": {
+            "medianMs": 0.099,
+            "n": 24,
+            "p95Ms": 0.14
+          },
+          "scan": {
+            "medianMs": 18.429,
+            "n": 24,
+            "p95Ms": 21.623
+          },
+          "total": {
+            "medianMs": 537.145,
+            "n": 24,
+            "p95Ms": 708.23
+          }
+        },
+        "10": {
+          "annotate": {
+            "medianMs": 553.566,
+            "n": 24,
+            "p95Ms": 752.408
+          },
+          "answers": "754e98e299de0efeb574cf3b46c76f3b6861384b47a24aa7ae0ddf11fd6eb430",
+          "first": {
+            "medianMs": 35.143,
+            "n": 24,
+            "p95Ms": 51.485
+          },
+          "repeat": {
+            "medianMs": 0.862,
+            "n": 24,
+            "p95Ms": 0.996
+          },
+          "scan": {
+            "medianMs": 26.868,
+            "n": 24,
+            "p95Ms": 30.873
+          },
+          "total": {
+            "medianMs": 582.514,
+            "n": 24,
+            "p95Ms": 783.282
+          }
+        },
+        "50": {
+          "annotate": {
+            "medianMs": 745.681,
+            "n": 24,
+            "p95Ms": 1010.548
+          },
+          "answers": "51ad35dd1784ba3e4abbeae204d95e8d83a20233762eaa7c606777e420cfce61",
+          "first": {
+            "medianMs": 174.759,
+            "n": 24,
+            "p95Ms": 225.244
+          },
+          "repeat": {
+            "medianMs": 4.996,
+            "n": 24,
+            "p95Ms": 6.689
+          },
+          "scan": {
+            "medianMs": 59.328,
+            "n": 24,
+            "p95Ms": 71.68
+          },
+          "total": {
+            "medianMs": 806.056,
+            "n": 24,
+            "p95Ms": 1080.42
+          }
+        },
+        "pythonImport": {
+          "medianMs": 366.506,
+          "n": 24,
+          "p95Ms": 491.184
+        }
+      }
+    ],
+    "paired": [
+      {
+        "1": {
+          "answers": "be6eb488d46f0c263d0da99608cd634694464f8d62e35db7b17b0883562ce7b4",
+          "cli": {
+            "annotate": {
+              "medianMs": 123.0,
+              "n": 24,
+              "p95Ms": 135.52
+            },
+            "scan": {
+              "medianMs": 4.017,
+              "n": 24,
+              "p95Ms": 4.423
+            },
+            "total": {
+              "medianMs": 126.908,
+              "n": 24,
+              "p95Ms": 139.804
+            }
+          },
+          "live": {
+            "annotate": {
+              "medianMs": 2.767,
+              "n": 24,
+              "p95Ms": 3.494
+            },
+            "query": {
+              "medianMs": 2.432,
+              "n": 24,
+              "p95Ms": 3.178
+            },
+            "readParse": {
+              "medianMs": 0.324,
+              "n": 24,
+              "p95Ms": 0.399
+            },
+            "repeat": {
+              "medianMs": 0.252,
+              "n": 24,
+              "p95Ms": 0.289
+            },
+            "scan": {
+              "medianMs": 4.045,
+              "n": 24,
+              "p95Ms": 4.366
+            },
+            "total": {
+              "medianMs": 6.922,
+              "n": 24,
+              "p95Ms": 7.545
+            }
+          }
+        },
+        "10": {
+          "answers": "754e98e299de0efeb574cf3b46c76f3b6861384b47a24aa7ae0ddf11fd6eb430",
+          "cli": {
+            "annotate": {
+              "medianMs": 148.563,
+              "n": 24,
+              "p95Ms": 172.971
+            },
+            "scan": {
+              "medianMs": 5.96,
+              "n": 24,
+              "p95Ms": 6.577
+            },
+            "total": {
+              "medianMs": 154.615,
+              "n": 24,
+              "p95Ms": 178.657
+            }
+          },
+          "live": {
+            "annotate": {
+              "medianMs": 24.711,
+              "n": 24,
+              "p95Ms": 30.095
+            },
+            "query": {
+              "medianMs": 22.481,
+              "n": 24,
+              "p95Ms": 27.518
+            },
+            "readParse": {
+              "medianMs": 1.716,
+              "n": 24,
+              "p95Ms": 2.662
+            },
+            "repeat": {
+              "medianMs": 2.216,
+              "n": 24,
+              "p95Ms": 2.773
+            },
+            "scan": {
+              "medianMs": 6.075,
+              "n": 24,
+              "p95Ms": 7.714
+            },
+            "total": {
+              "medianMs": 31.085,
+              "n": 24,
+              "p95Ms": 36.946
+            }
+          }
+        },
+        "50": {
+          "answers": "51ad35dd1784ba3e4abbeae204d95e8d83a20233762eaa7c606777e420cfce61",
+          "cli": {
+            "annotate": {
+              "medianMs": 264.893,
+              "n": 24,
+              "p95Ms": 281.812
+            },
+            "scan": {
+              "medianMs": 13.891,
+              "n": 24,
+              "p95Ms": 15.646
+            },
+            "total": {
+              "medianMs": 278.313,
+              "n": 24,
+              "p95Ms": 295.464
+            }
+          },
+          "live": {
+            "annotate": {
+              "medianMs": 125.97,
+              "n": 24,
+              "p95Ms": 148.074
+            },
+            "query": {
+              "medianMs": 117.611,
+              "n": 24,
+              "p95Ms": 140.231
+            },
+            "readParse": {
+              "medianMs": 7.575,
+              "n": 24,
+              "p95Ms": 8.698
+            },
+            "repeat": {
+              "medianMs": 12.165,
+              "n": 24,
+              "p95Ms": 15.802
+            },
+            "scan": {
+              "medianMs": 13.792,
+              "n": 24,
+              "p95Ms": 16.215
+            },
+            "total": {
+              "medianMs": 139.996,
+              "n": 24,
+              "p95Ms": 163.499
+            }
+          }
+        }
+      },
+      {
+        "1": {
+          "answers": "be6eb488d46f0c263d0da99608cd634694464f8d62e35db7b17b0883562ce7b4",
+          "cli": {
+            "annotate": {
+              "medianMs": 191.106,
+              "n": 24,
+              "p95Ms": 202.047
+            },
+            "scan": {
+              "medianMs": 6.014,
+              "n": 24,
+              "p95Ms": 6.709
+            },
+            "total": {
+              "medianMs": 197.353,
+              "n": 24,
+              "p95Ms": 207.941
+            }
+          },
+          "live": {
+            "annotate": {
+              "medianMs": 5.186,
+              "n": 24,
+              "p95Ms": 6.025
+            },
+            "query": {
+              "medianMs": 4.651,
+              "n": 24,
+              "p95Ms": 5.498
+            },
+            "readParse": {
+              "medianMs": 0.534,
+              "n": 24,
+              "p95Ms": 0.612
+            },
+            "repeat": {
+              "medianMs": 0.468,
+              "n": 24,
+              "p95Ms": 0.608
+            },
+            "scan": {
+              "medianMs": 5.946,
+              "n": 24,
+              "p95Ms": 6.435
+            },
+            "total": {
+              "medianMs": 11.031,
+              "n": 24,
+              "p95Ms": 12.247
+            }
+          }
+        },
+        "10": {
+          "answers": "754e98e299de0efeb574cf3b46c76f3b6861384b47a24aa7ae0ddf11fd6eb430",
+          "cli": {
+            "annotate": {
+              "medianMs": 241.61,
+              "n": 24,
+              "p95Ms": 261.628
+            },
+            "scan": {
+              "medianMs": 9.732,
+              "n": 24,
+              "p95Ms": 10.525
+            },
+            "total": {
+              "medianMs": 251.701,
+              "n": 24,
+              "p95Ms": 273.535
+            }
+          },
+          "live": {
+            "annotate": {
+              "medianMs": 49.477,
+              "n": 24,
+              "p95Ms": 64.748
+            },
+            "query": {
+              "medianMs": 45.561,
+              "n": 24,
+              "p95Ms": 60.641
+            },
+            "readParse": {
+              "medianMs": 3.595,
+              "n": 24,
+              "p95Ms": 4.107
+            },
+            "repeat": {
+              "medianMs": 4.425,
+              "n": 24,
+              "p95Ms": 5.1
+            },
+            "scan": {
+              "medianMs": 9.917,
+              "n": 24,
+              "p95Ms": 10.635
+            },
+            "total": {
+              "medianMs": 59.437,
+              "n": 24,
+              "p95Ms": 74.794
+            }
+          }
+        },
+        "50": {
+          "answers": "51ad35dd1784ba3e4abbeae204d95e8d83a20233762eaa7c606777e420cfce61",
+          "cli": {
+            "annotate": {
+              "medianMs": 458.705,
+              "n": 24,
+              "p95Ms": 474.643
+            },
+            "scan": {
+              "medianMs": 27.031,
+              "n": 24,
+              "p95Ms": 31.445
+            },
+            "total": {
+              "medianMs": 486.254,
+              "n": 24,
+              "p95Ms": 501.512
+            }
+          },
+          "live": {
+            "annotate": {
+              "medianMs": 238.897,
+              "n": 24,
+              "p95Ms": 262.923
+            },
+            "query": {
+              "medianMs": 222.134,
+              "n": 24,
+              "p95Ms": 246.575
+            },
+            "readParse": {
+              "medianMs": 15.871,
+              "n": 24,
+              "p95Ms": 17.757
+            },
+            "repeat": {
+              "medianMs": 22.481,
+              "n": 24,
+              "p95Ms": 28.362
+            },
+            "scan": {
+              "medianMs": 26.31,
+              "n": 24,
+              "p95Ms": 29.343
+            },
+            "total": {
+              "medianMs": 265.556,
+              "n": 24,
+              "p95Ms": 289.736
+            }
+          }
+        }
+      },
+      {
+        "1": {
+          "answers": "be6eb488d46f0c263d0da99608cd634694464f8d62e35db7b17b0883562ce7b4",
+          "cli": {
+            "annotate": {
+              "medianMs": 519.175,
+              "n": 24,
+              "p95Ms": 686.535
+            },
+            "scan": {
+              "medianMs": 19.158,
+              "n": 24,
+              "p95Ms": 20.907
+            },
+            "total": {
+              "medianMs": 537.93,
+              "n": 24,
+              "p95Ms": 707.442
+            }
+          },
+          "live": {
+            "annotate": {
+              "medianMs": 5.308,
+              "n": 24,
+              "p95Ms": 6.638
+            },
+            "query": {
+              "medianMs": 4.482,
+              "n": 24,
+              "p95Ms": 5.633
+            },
+            "readParse": {
+              "medianMs": 0.839,
+              "n": 24,
+              "p95Ms": 1.029
+            },
+            "repeat": {
+              "medianMs": 0.448,
+              "n": 24,
+              "p95Ms": 0.718
+            },
+            "scan": {
+              "medianMs": 19.018,
+              "n": 24,
+              "p95Ms": 21.528
+            },
+            "total": {
+              "medianMs": 24.594,
+              "n": 24,
+              "p95Ms": 26.618
+            }
+          }
+        },
+        "10": {
+          "answers": "754e98e299de0efeb574cf3b46c76f3b6861384b47a24aa7ae0ddf11fd6eb430",
+          "cli": {
+            "annotate": {
+              "medianMs": 560.81,
+              "n": 24,
+              "p95Ms": 728.372
+            },
+            "scan": {
+              "medianMs": 28.326,
+              "n": 24,
+              "p95Ms": 30.848
+            },
+            "total": {
+              "medianMs": 587.748,
+              "n": 24,
+              "p95Ms": 757.64
+            }
+          },
+          "live": {
+            "annotate": {
+              "medianMs": 42.026,
+              "n": 24,
+              "p95Ms": 53.575
+            },
+            "query": {
+              "medianMs": 36.604,
+              "n": 24,
+              "p95Ms": 47.111
+            },
+            "readParse": {
+              "medianMs": 5.452,
+              "n": 24,
+              "p95Ms": 6.8
+            },
+            "repeat": {
+              "medianMs": 3.644,
+              "n": 24,
+              "p95Ms": 5.156
+            },
+            "scan": {
+              "medianMs": 28.083,
+              "n": 24,
+              "p95Ms": 31.467
+            },
+            "total": {
+              "medianMs": 71.04,
+              "n": 24,
+              "p95Ms": 80.723
+            }
+          }
+        },
+        "50": {
+          "answers": "51ad35dd1784ba3e4abbeae204d95e8d83a20233762eaa7c606777e420cfce61",
+          "cli": {
+            "annotate": {
+              "medianMs": 750.954,
+              "n": 24,
+              "p95Ms": 1013.827
+            },
+            "scan": {
+              "medianMs": 60.933,
+              "n": 24,
+              "p95Ms": 71.805
+            },
+            "total": {
+              "medianMs": 810.565,
+              "n": 24,
+              "p95Ms": 1074.71
+            }
+          },
+          "live": {
+            "annotate": {
+              "medianMs": 215.057,
+              "n": 24,
+              "p95Ms": 304.024
+            },
+            "query": {
+              "medianMs": 189.63,
+              "n": 24,
+              "p95Ms": 271.101
+            },
+            "readParse": {
+              "medianMs": 25.119,
+              "n": 24,
+              "p95Ms": 32.884
+            },
+            "repeat": {
+              "medianMs": 18.584,
+              "n": 24,
+              "p95Ms": 28.4
+            },
+            "scan": {
+              "medianMs": 61.657,
+              "n": 24,
+              "p95Ms": 73.281
+            },
+            "total": {
+              "medianMs": 274.091,
+              "n": 24,
+              "p95Ms": 366.6
+            }
+          }
+        }
+      }
+    ],
+    "pr": {
+      "pr": {
+        "first": {
+          "base": {
+            "medianMs": 21.385,
+            "p95Ms": 25.594,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 21.419,
+            "p95Ms": 26.049,
+            "samples": 192
+          }
+        }
+      },
+      "reachability": {
+        "first": {
+          "base": {
+            "medianMs": 130.102,
+            "p95Ms": 150.836,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 130.501,
+            "p95Ms": 150.437,
+            "samples": 192
+          }
+        },
+        "repeat": {
+          "base": {
+            "medianMs": 4.4,
+            "p95Ms": 7.358,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 4.396,
+            "p95Ms": 6.173,
+            "samples": 192
+          }
+        }
+      },
+      "state,constraints": {
+        "first": {
+          "base": {
+            "medianMs": 143.51,
+            "p95Ms": 164.507,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 143.35,
+            "p95Ms": 164.173,
+            "samples": 192
+          }
+        },
+        "repeat": {
+          "base": {
+            "medianMs": 6.985,
+            "p95Ms": 9.612,
+            "samples": 192
+          },
+          "head": {
+            "medianMs": 7.045,
+            "p95Ms": 9.65,
+            "samples": 192
+          }
+        }
+      }
+    }
+  }
+}
