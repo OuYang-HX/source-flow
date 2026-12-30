@@ -107,7 +107,7 @@ class _Site:
                             {k: v for k, v in row.items() if k != "value"}
                             for row in data[name]["contexts"]])
                 for key in ("value", "interproc", "state", "constraints", "integer_state", "integer_constraints",
-                            "partition_state", "partition_constraints", "inferred_constraints",
+                            "partition_state", "partition_constraints", "inferred_constraints", "receiver_constraints",
                             "relations", "conversions",
                             "shifts", "shift_operands", "quotients", "guards", "truth", "text_units",
                             "sql_logic", "representation", "iterations", "declared_truth", "boxing",

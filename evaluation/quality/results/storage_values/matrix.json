@@ -1,0 +1,48 @@
+{
+  "frozen": "61e6cdf034ea23b53287408a0addb0db3c1a15af7a624c419ccf29dd868dd609",
+  "columns": [
+    "x",
+    "paint",
+    "y"
+  ],
+  "affinities": [
+    "BLOB",
+    "TEXT",
+    "NUMERIC",
+    "INTEGER",
+    "REAL"
+  ],
+  "cases": [
+    [
+      "NULL",
+      "NULL",
+      "NNNNN"
+    ],
+    [
+      "9223372036854775807",
+      "INTEGER",
+      "ITIIR"
+    ],
+    [
+      "'-7'",
+      "TEXT",
+      "TTIIR"
+    ],
+    [
+      "'cyan'",
+      "TEXT",
+      "TTTTT"
+    ],
+    [
+      "'1.0'",
+      "TEXT",
+      "TT???"
+    ],
+    [
+      "9223372036854775808",
+      null,
+      "?????"
+    ]
+  ],
+  "legend": "N NULL, I INTEGER, R REAL, T TEXT, ? incomplete. Every permutation of x,paint,y times all affinities times token rows. x=4,y=5 with INTEGER affinity."
+}

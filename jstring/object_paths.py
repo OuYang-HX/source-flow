@@ -223,8 +223,8 @@ class _Query:
             _require(not store or frame.unit.node.type == "constructor_declaration" and base == frame.receiver,
                      "unsupported final write")
         else:
-            storage = self.storage.get(base, key)
-            _require(storage and storage[1].node == member, "unconfirmed field declaration")
+            _require(self.storage.confirms(info.owner, info.file, key, decl.parent),
+                     "unconfirmed field declaration")
         self.declarations[site] = info.file, member
         self.fields[frame.file, site, info.file, decl, store] = None
         _require(len(self.fields) <= 128, "field evidence limit exceeded")

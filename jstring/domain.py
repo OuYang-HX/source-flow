@@ -64,6 +64,13 @@ class Datum:
         return Datum(self.kind, self.values, self.lower, self.upper, self.nullness, self.ref, steps)
 
 
+@dataclass(frozen=True, slots=True)
+class AllocationSet(Datum):
+    """Optional may-alias set. A strong heap update still needs the unique ref."""
+    sites: frozenset[Address] = frozenset()
+
+
+MAX_RECEIVERS = 4
 UNKNOWN = Datum()
 NOT_NULL = Datum(nullness="non-null")
 INT = Datum("integer", nullness="non-null")
@@ -103,6 +110,15 @@ def join(a, b, widen=False):
     if a == b:
         return a
     steps = evidence(a.steps, b.steps)
+    if a.kind == "reference" and isinstance(a, AllocationSet) and isinstance(b, AllocationSet):
+        if a.nullness != "non-null" or b.nullness != "non-null":
+            return UNKNOWN.via(steps)
+        sites = a.sites | b.sites
+        if len(sites) > MAX_RECEIVERS:
+            # Never keep only an arbitrary prefix of the possible allocations.
+            return NOT_NULL.via(steps)
+        single = next(iter(sites)) if len(sites) == 1 else None
+        return AllocationSet("reference", nullness="non-null", ref=single, steps=steps, sites=sites)
     if a.kind != b.kind or a.ref != b.ref:
         return (NOT_NULL if a.nullness == b.nullness == "non-null" else UNKNOWN).via(steps)
     if a.kind == "unknown":

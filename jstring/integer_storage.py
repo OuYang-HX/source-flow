@@ -312,6 +312,7 @@ class IntegerFlow(DataFlow):
     instructions = staticmethod(instructions)
     interpreter = _Interpreter
     storage_type = staticmethod(_storage_type)
+    plain_field_roots = False
     java_elements = DataFlow.java_elements | {t.encode(): t for t in JAVA_STORAGE}
 
     def constant(self, node, lang, c_bool=None):

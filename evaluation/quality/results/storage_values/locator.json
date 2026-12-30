@@ -1,0 +1,367 @@
+{
+  "rule": "a196efa6b79ff8474eecfd288b2f5483988abbd2577573130a51add6c8f729f7",
+  "records": [
+    {
+      "name": "offset",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 45
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "palette",
+      "sites": [
+        {
+          "start": 34,
+          "end": 36
+        },
+        {
+          "start": 37,
+          "end": 38
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "numeric-label",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 47
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "ink",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 47
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "unset",
+      "sites": [
+        {
+          "start": 34,
+          "end": 38
+        },
+        {
+          "start": 39,
+          "end": 40
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "raw",
+      "sites": [
+        {
+          "start": 34,
+          "end": 39
+        },
+        {
+          "start": 40,
+          "end": 46
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "zoom",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 43
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "utf8",
+      "sites": [
+        {
+          "start": 34,
+          "end": 42
+        },
+        {
+          "start": 43,
+          "end": 45
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "range",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 61
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "exponent",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 47
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "fraction",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 45
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "hex",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 46
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "dynamic",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        }
+      ],
+      "located": false
+    },
+    {
+      "name": "sign",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 47
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "multiple",
+      "sites": [
+        {
+          "start": 35,
+          "end": 40
+        },
+        {
+          "start": 41,
+          "end": 43
+        },
+        {
+          "start": 46,
+          "end": 52
+        },
+        {
+          "start": 53,
+          "end": 54
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "duplicate",
+      "sites": [
+        {
+          "start": 31,
+          "end": 32
+        },
+        {
+          "start": 33,
+          "end": 35
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "implicit",
+      "sites": [
+        {
+          "start": 25,
+          "end": 30
+        },
+        {
+          "start": 31,
+          "end": 33
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "expression",
+      "sites": [
+        {
+          "start": 35,
+          "end": 40
+        }
+      ],
+      "located": false
+    },
+    {
+      "name": "other",
+      "sites": [],
+      "located": false
+    },
+    {
+      "name": "width",
+      "sites": [
+        {
+          "start": 35,
+          "end": 37
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "sibling",
+      "sites": [
+        {
+          "start": 48,
+          "end": 50
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "comment",
+      "sites": [
+        {
+          "start": 35,
+          "end": 40
+        },
+        {
+          "start": 46,
+          "end": 48
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "wrong-table",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 44
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "unknown",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 44
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "mode",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 44
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "missing",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 44
+        }
+      ],
+      "located": true
+    },
+    {
+      "name": "extra",
+      "sites": [
+        {
+          "start": 35,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 44
+        }
+      ],
+      "located": true
+    }
+  ],
+  "version": "ast-grep 0.51.4"
+}

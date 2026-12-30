@@ -81,6 +81,13 @@ class Interpreter(Objects):
         if kind == "cast_expression" and self.lang == "java":
             target = node.child_by_field_name("type")
             operand = node.child_by_field_name("value")
+            if target and target.type in {"type_identifier", "scoped_type_identifier"} and operand:
+                # Conditional on normal continuation, a reference cast preserves
+                # identity. The destination slot still uses the written type.
+                value = self.walk(operand)
+                if value.kind in {"reference", "null"}:
+                    return value.via({Step(self.file, node, "reference cast")})
+                return UNKNOWN.via(value.steps)
             if target and target.type == "integral_type" and operand:
                 # Observe the read and apply any effects before conversion. Only
                 # propagate a proven int identity; narrower types also affect
@@ -153,7 +160,10 @@ class Interpreter(Objects):
         item = self.container(node, receiver, args)
         if item is not None:
             return item
-        return self.flow.invoke(self, node, args)
+        return self.flow.invoke(self, node, args, receiver)
+
+    def unresolved(self, node, args, receiver):
+        return self.opaque(node, "unresolved-call")
 
     def _arm(self, condition, yes, frame, steps):
         self.frame = frame.copy()

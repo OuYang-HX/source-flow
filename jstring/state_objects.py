@@ -97,6 +97,9 @@ class Objects:
         base, key = access
         owner = self.walk(base)
         shape = self.frame.heap.get(owner.ref)
+        if (self.lang == "java" and node.type == "field_access" and shape
+                and shape.kind in {"record", "parameter"} and key is not None):
+            key = self.flow.owner.fields.slot(self.flow, node, key)
         if node.type in _INDEX:
             index = _index(node)
             if index is not None:
@@ -136,8 +139,12 @@ class Objects:
             value = converted(value, storage).via({source})
             if shape.kind == "parameter":
                 for ref, other in self.frame.heap.items():
-                    if ref != owner.ref and other.kind == "parameter":
-                        self.frame.heap[ref] = replace(other, fields={})
+                    if ref != owner.ref and other.kind == "parameter" and key in other.fields:
+                        # Other formals can alias this object, but the assignment
+                        # cannot change a different declaration on that object.
+                        kept = dict(other.fields)
+                        del kept[key]
+                        self.frame.heap[ref] = replace(other, fields=kept)
         if shape.element:
             value = converted(value, shape.element)
         value = value.via(owner.steps)

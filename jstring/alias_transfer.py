@@ -5,6 +5,7 @@ from tree_sitter import Node
 
 from . import object_syntax as syntax
 from .alias_effects import Objects
+from .alias_slots import UnboundWrite
 from .alias_state import ABSENT, Limit, OTHER, UNKNOWN, OBJECTS, State, definite, ids, overlaps
 from .direct_calls import Unresolved, arguments, parameters
 from .structure import CALLS, FUNCTIONS, position
@@ -72,6 +73,7 @@ class Transfer:
     def __init__(self, index, file, unit, budget, stack, context):
         self.index, self.file, self.unit, self.lang = index, file, unit, unit.lang
         self.budget, self.stack = budget, stack
+        self.ir = unit
         self.locals = unit.bindings.locals_in_order()
         if len(self.locals) > 96:
             raise Limit("alias binding limit exceeded")
@@ -389,6 +391,8 @@ class Transfer:
                 state.read |= mask & OBJECTS
                 self._reason(state, "unknown Go member copy semantics")
                 return UNKNOWN
+            if self.lang == "java" and node.type == "field_access":
+                key = self.index.java_slots.key(self, node, key)
             result = self.objects.load(state, mask, key, node)
             if result & UNKNOWN:
                 self._reason(state, "unresolved object field")
@@ -450,6 +454,15 @@ class Transfer:
             if self.lang == "python" and (old := state.get(owner, key)) & OBJECTS:
                 self._unknown(state, node, old | value, "compound member may modify object in place")
             value = UNKNOWN
+        if self.lang == "java" and key is not None:
+            target = syntax.unwrap(action.target)
+            if target.type == "field_access":
+                name = key
+                key = self.index.java_slots.key(self, target, name)
+                # A scalar-only snippet can describe a mutation without
+                # identifying a declaration. Carry a kill marker into callers.
+                if key is None and value == OTHER and not owner & (UNKNOWN | OTHER):
+                    key = UnboundWrite(name)
         if owner & (UNKNOWN | OTHER) or key is None:
             self._reason(state, "dynamic or unresolved object store")
         if key is None:

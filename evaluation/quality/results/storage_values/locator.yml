@@ -1,0 +1,10 @@
+id: drawing-insert-literals
+language: sql
+rule:
+  kind: literal
+  inside:
+    kind: list
+    inside:
+      kind: insert
+      has:
+        kind: keyword_values

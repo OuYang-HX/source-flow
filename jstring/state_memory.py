@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 
 from .domain import UNKNOWN, Address, Datum, Limit, evidence, join, literal
+from .field_types import FieldSlot
 
 MAX_KEYS = 64
 MAX_OBJECTS = 48
@@ -12,7 +13,7 @@ MAX_OBJECTS = 48
 @dataclass(frozen=True, slots=True)
 class Shape:
     kind: str
-    fields: dict[str, Datum]
+    fields: dict[str | FieldSlot, Datum]
     length: int | None = None
     steps: frozenset = frozenset()
     element: str | None = None

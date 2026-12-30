@@ -31,7 +31,7 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "number_bits", "finite_influence", "input_contexts", "argument_slots",
                "class_state", "assignment_pairs", "named_inputs", "local_uses", "switch_routes",
                "copy_policy", "destructor_dispatch", "serialization_methods", "doc_bindings",
-               "projection_names", "local_slots", "predicate_table", "sql_predicate",
+               "projection_names", "local_slots", "predicate_table", "sql_predicate", "storage_values",
                "interleavings", "alias_events", "byte_order",
                "query_outline", "object_relations", "guard_effects", "type_partitions", "field_mapping")
 _INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
@@ -41,7 +41,7 @@ SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "co
                "identities", "slice", "shifts", "quotients", "loops", "callers", "guards", "binding", "arity",
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
                "use_paths", "truth", "shift_operands", "text_units", "extensions", *_ADDITIONAL, *_INTEGER_FACTS,
-               *_PARTITION_FACTS, "allocation_contexts", "inferred_constraints", "scoped_symbols",
+               *_PARTITION_FACTS, "allocation_contexts", "inferred_constraints", "receiver_constraints", "scoped_symbols",
                "argument_sources")
 _LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic",
                   "representation", "iterations", "uses", "arguments", "promotions", "use_paths", "truth",
@@ -351,7 +351,7 @@ def _detach_flow(report):
 
 
 _FLOW_FACTS = frozenset({"state", "constraints", "reachability", *_INTEGER_FACTS, *_PARTITION_FACTS,
-                         "inferred_constraints"})
+                         "inferred_constraints", "receiver_constraints"})
 
 
 def _detach_facts(data):
@@ -430,6 +430,7 @@ class Inspector:
         self._contexts = self._allocation_contexts = self._argument_sources = None
         self._special = self._python = self._packed_relations = None
         self._projections = self._integer_flow = self._partition_flow = self._inferred_flow = None
+        self._receiver_flow = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
         view = Inspector(self.evaluator.updated(sources, languages=languages),
@@ -497,6 +498,9 @@ class Inspector:
         return dict(complete=True, reasons=[], kind="return-sites", value=known, sites=sites)
 
     def _local_query(self, key, file, node, unit):
+        if key == "storage_values":
+            from .storage_values import describe
+            return describe(file, node, unit.lang)
         if key == "object_paths":
             from .object_paths import _snapshot
             return _snapshot(self._dataflow, file, node, unit)
@@ -754,6 +758,14 @@ class Inspector:
                 from .allocation_contexts import AllocationContexts
                 self._allocation_contexts = AllocationContexts(self.evaluator, self._unit)
             return self._allocation_contexts.describe(file, node, unit)
+        if key == "receiver_constraints":
+            if unit.lang != "java":
+                return dict(complete=False, reasons=["requires Java receiver flow"])
+            if self._receiver_flow is None:
+                from .receiver_sets import JoinedCalls, JoinedFlow
+                resolver = JoinedCalls(self.evaluator, unit_for=self._unit)
+                self._receiver_flow = JoinedFlow(self.evaluator, resolver, self._unit)
+            return self._receiver_flow.describe("inferred", file, node, unit)
         if key == "inferred_constraints":
             if unit.lang != "java":
                 return dict(complete=False, reasons=["requires Java integral storage"])

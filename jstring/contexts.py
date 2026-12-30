@@ -24,10 +24,10 @@ class _AtCall(_Analysis):
 
     stop = None
 
-    def invoke(self, run, node, args):
+    def invoke(self, run, node, args, receiver=None):
         if node == self.stop:
             return UNKNOWN
-        return super().invoke(run, node, args)
+        return super().invoke(run, node, args, receiver)
 
 
 def _require(ok, message):

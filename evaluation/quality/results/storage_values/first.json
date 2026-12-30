@@ -1,0 +1,1640 @@
+{
+  "protocol": "26119c4a79529e493b37fc45816b47e7aec83da53e5dc76edd5ea292cd80def1",
+  "stable": true,
+  "rows": [
+    {
+      "name": "offset",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": -12,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "unsupported PostgreSQL projection syntax"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 45
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 45
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": true,
+        "reasons": [],
+        "evidence": [
+          {
+            "file": "drawing.sql",
+            "role": "sql-table",
+            "line": 1,
+            "byteOffset": {
+              "start": 12,
+              "end": 16
+            }
+          },
+          {
+            "file": "drawing.sql",
+            "role": "sql-column",
+            "line": 1,
+            "byteOffset": {
+              "start": 24,
+              "end": 25
+            }
+          },
+          {
+            "file": "drawing.sql",
+            "role": "sql-value",
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 45
+            }
+          }
+        ],
+        "table": "dots",
+        "column": "x",
+        "ordinal": 2,
+        "affinity": "INTEGER",
+        "inputClass": "INTEGER",
+        "storageClass": "INTEGER",
+        "assumptions": [
+          "sqlite-ordinary-insert",
+          "successful write"
+        ]
+      },
+      "group": "exact",
+      "passed": true
+    },
+    {
+      "name": "palette",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 27,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 34,
+              "end": 36
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 34,
+          "end": 36
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": true,
+        "reasons": [],
+        "evidence": [
+          {
+            "file": "drawing.sql",
+            "role": "sql-table",
+            "line": 1,
+            "byteOffset": {
+              "start": 12,
+              "end": 16
+            }
+          },
+          {
+            "file": "drawing.sql",
+            "role": "sql-column",
+            "line": 1,
+            "byteOffset": {
+              "start": 17,
+              "end": 22
+            }
+          },
+          {
+            "file": "drawing.sql",
+            "role": "sql-value",
+            "line": 1,
+            "byteOffset": {
+              "start": 34,
+              "end": 36
+            }
+          }
+        ],
+        "table": "dots",
+        "column": "paint",
+        "ordinal": 1,
+        "affinity": "TEXT",
+        "inputClass": "INTEGER",
+        "storageClass": "TEXT",
+        "assumptions": [
+          "sqlite-ordinary-insert",
+          "successful write"
+        ]
+      },
+      "group": "exact",
+      "passed": true
+    },
+    {
+      "name": "numeric-label",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "string",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": "025",
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 47
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 47
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": true,
+        "reasons": [],
+        "evidence": [
+          {
+            "file": "drawing.sql",
+            "role": "sql-table",
+            "line": 1,
+            "byteOffset": {
+              "start": 12,
+              "end": 16
+            }
+          },
+          {
+            "file": "drawing.sql",
+            "role": "sql-column",
+            "line": 1,
+            "byteOffset": {
+              "start": 24,
+              "end": 25
+            }
+          },
+          {
+            "file": "drawing.sql",
+            "role": "sql-value",
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 47
+            }
+          }
+        ],
+        "table": "dots",
+        "column": "x",
+        "ordinal": 2,
+        "affinity": "NUMERIC",
+        "inputClass": "TEXT",
+        "storageClass": "INTEGER",
+        "assumptions": [
+          "sqlite-ordinary-insert",
+          "successful write"
+        ]
+      },
+      "group": "exact",
+      "passed": true
+    },
+    {
+      "name": "ink",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "string",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": "red",
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 47
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 47
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": true,
+        "reasons": [],
+        "evidence": [
+          {
+            "file": "drawing.sql",
+            "role": "sql-table",
+            "line": 1,
+            "byteOffset": {
+              "start": 12,
+              "end": 16
+            }
+          },
+          {
+            "file": "drawing.sql",
+            "role": "sql-column",
+            "line": 1,
+            "byteOffset": {
+              "start": 24,
+              "end": 25
+            }
+          },
+          {
+            "file": "drawing.sql",
+            "role": "sql-value",
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 47
+            }
+          }
+        ],
+        "table": "dots",
+        "column": "x",
+        "ordinal": 2,
+        "affinity": "INTEGER",
+        "inputClass": "TEXT",
+        "storageClass": "TEXT",
+        "assumptions": [
+          "sqlite-ordinary-insert",
+          "successful write"
+        ]
+      },
+      "group": "exact",
+      "passed": true
+    },
+    {
+      "name": "unset",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "null",
+            "nullness": "null",
+            "evidence": [],
+            "value": null,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 34,
+              "end": 38
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 34,
+          "end": 38
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "unsupported INSERT syntax"
+        ],
+        "evidence": []
+      },
+      "group": "exact",
+      "passed": false
+    },
+    {
+      "name": "raw",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "string",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": "013",
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 34,
+              "end": 39
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 34,
+          "end": 39
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": true,
+        "reasons": [],
+        "evidence": [
+          {
+            "file": "drawing.sql",
+            "role": "sql-table",
+            "line": 1,
+            "byteOffset": {
+              "start": 12,
+              "end": 16
+            }
+          },
+          {
+            "file": "drawing.sql",
+            "role": "sql-column",
+            "line": 1,
+            "byteOffset": {
+              "start": 17,
+              "end": 18
+            }
+          },
+          {
+            "file": "drawing.sql",
+            "role": "sql-value",
+            "line": 1,
+            "byteOffset": {
+              "start": 34,
+              "end": 39
+            }
+          }
+        ],
+        "table": "dots",
+        "column": "x",
+        "ordinal": 1,
+        "affinity": "BLOB",
+        "inputClass": "TEXT",
+        "storageClass": "TEXT",
+        "assumptions": [
+          "sqlite-ordinary-insert",
+          "successful write"
+        ]
+      },
+      "group": "exact",
+      "passed": true
+    },
+    {
+      "name": "zoom",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 8,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 43
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 43
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": true,
+        "reasons": [],
+        "evidence": [
+          {
+            "file": "drawing.sql",
+            "role": "sql-table",
+            "line": 1,
+            "byteOffset": {
+              "start": 12,
+              "end": 16
+            }
+          },
+          {
+            "file": "drawing.sql",
+            "role": "sql-column",
+            "line": 1,
+            "byteOffset": {
+              "start": 24,
+              "end": 25
+            }
+          },
+          {
+            "file": "drawing.sql",
+            "role": "sql-value",
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 43
+            }
+          }
+        ],
+        "table": "dots",
+        "column": "x",
+        "ordinal": 2,
+        "affinity": "REAL",
+        "inputClass": "INTEGER",
+        "storageClass": "REAL",
+        "assumptions": [
+          "sqlite-ordinary-insert",
+          "successful write"
+        ]
+      },
+      "group": "exact",
+      "passed": true
+    },
+    {
+      "name": "utf8",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 19,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 43,
+              "end": 45
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 43,
+          "end": 45
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": true,
+        "reasons": [],
+        "evidence": [
+          {
+            "file": "drawing.sql",
+            "role": "sql-table",
+            "line": 1,
+            "byteOffset": {
+              "start": 12,
+              "end": 16
+            }
+          },
+          {
+            "file": "drawing.sql",
+            "role": "sql-column",
+            "line": 1,
+            "byteOffset": {
+              "start": 23,
+              "end": 24
+            }
+          },
+          {
+            "file": "drawing.sql",
+            "role": "sql-value",
+            "line": 1,
+            "byteOffset": {
+              "start": 43,
+              "end": 45
+            }
+          }
+        ],
+        "table": "dots",
+        "column": "x",
+        "ordinal": 2,
+        "affinity": "INTEGER",
+        "inputClass": "INTEGER",
+        "storageClass": "INTEGER",
+        "assumptions": [
+          "sqlite-ordinary-insert",
+          "successful write"
+        ]
+      },
+      "group": "exact",
+      "passed": true
+    },
+    {
+      "name": "range",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "unknown",
+            "nullness": "maybe",
+            "evidence": [],
+            "complete": false,
+            "reasons": [
+              "no finite scalar proof"
+            ]
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 61
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 61
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "unsupported numeric conversion"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "exponent",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "string",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": "1e2",
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 47
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 47
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "unsupported numeric conversion"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "fraction",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "float",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 3.5,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 45
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 45
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "unsupported numeric conversion"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "hex",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "unknown",
+            "nullness": "maybe",
+            "evidence": [],
+            "complete": false,
+            "reasons": [
+              "no finite scalar proof"
+            ]
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 46
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 46
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "unsupported numeric conversion"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "dynamic",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "unknown",
+            "nullness": "maybe",
+            "evidence": [],
+            "complete": false,
+            "reasons": [
+              "no finite scalar proof"
+            ]
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 43
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 43
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "unsupported INSERT syntax"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "sign",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "string",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": " +4",
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 47
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 47
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "unsupported numeric conversion"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "multiple",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 16,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 41,
+              "end": 43
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 41,
+          "end": 43
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "unsupported INSERT syntax"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "duplicate",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 16,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 33,
+              "end": 35
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 33,
+          "end": 35
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "duplicate column"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "implicit",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 16,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 31,
+              "end": 33
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 31,
+          "end": 33
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "unsupported INSERT syntax"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "expression",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 16,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 41,
+              "end": 43
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 41,
+          "end": 43
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "unsupported INSERT syntax"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "other",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 16,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 40,
+              "end": 42
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 40,
+          "end": 42
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "unsupported INSERT syntax"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "width",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 16,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 35,
+              "end": 37
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 35,
+          "end": 37
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "unsupported INSERT syntax"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "sibling",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 16,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 48,
+              "end": 50
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 48,
+          "end": 50
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "unsupported INSERT syntax"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "comment",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 16,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 46,
+              "end": 48
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 46,
+          "end": 48
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "unsupported INSERT syntax"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "wrong-table",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 23,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 44
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 44
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "write differs from contract"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "unknown",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 23,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 44
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 44
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "ambiguous column or unknown affinity"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "mode",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 23,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 44
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 44
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "expected ordinary write contract"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "missing",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 23,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 44
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 44
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "expected column affinities"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    },
+    {
+      "name": "extra",
+      "selected": true,
+      "old": {
+        "file": "drawing.sql",
+        "language": "sql",
+        "scope": [],
+        "facts": {
+          "state": {
+            "kind": "integer",
+            "nullness": "non-null",
+            "evidence": [],
+            "value": 23,
+            "complete": true,
+            "reasons": []
+          },
+          "sql_projection": {
+            "kind": "sql-projection",
+            "complete": false,
+            "reasons": [
+              "expected a standalone GROUP BY or ORDER BY name or position"
+            ],
+            "line": 1,
+            "byteOffset": {
+              "start": 42,
+              "end": 44
+            },
+            "clause": null,
+            "via": null,
+            "ordinal": null,
+            "projection": null,
+            "assumptions": []
+          }
+        },
+        "line": 1,
+        "byteOffset": {
+          "start": 42,
+          "end": 44
+        }
+      },
+      "report": {
+        "kind": "storage-values",
+        "complete": false,
+        "reasons": [
+          "write differs from contract"
+        ],
+        "evidence": []
+      },
+      "group": "guard",
+      "passed": true
+    }
+  ],
+  "engine": "0244cfba7d1493afefe4ef15c71925348416ef6111cc234260a4feee74b83bf4",
+  "elapsedNs": 107798923
+}

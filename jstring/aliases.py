@@ -7,6 +7,7 @@ from itertools import combinations
 from tree_sitter import Node
 
 from .alias_effects import Summary
+from .alias_slots import JavaSlots
 from .alias_state import Limit, OTHER, UNKNOWN, OBJECTS, definite, ids, overlaps
 from .alias_transfer import Transfer
 from .cycles import cyclic as _cyclic
@@ -20,6 +21,9 @@ class _Budget:
     def __init__(self, index):
         self.limit = index.max_steps, index.max_calls, index.max_steps * 8
         self.steps = self.calls = self.nodes = 0
+
+    def spend(self, nodes):
+        self.charge(nodes=nodes)
 
     def usage(self):
         return self.steps, self.calls, self.nodes
@@ -144,6 +148,7 @@ class AliasIndex:
             raise ValueError("invalid alias analysis budget")
         self.ev, self.resolver, self.unit_for = evaluator, resolver, unit_for
         self.max_depth, self.max_calls, self.max_steps = max_depth, max_calls, max_steps
+        self.java_slots = JavaSlots(self)
         self._analyses = OrderedDict()
         self._summaries = OrderedDict()
         self.native = OrderedDict()

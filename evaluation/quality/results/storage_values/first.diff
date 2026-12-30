@@ -1,0 +1,14 @@
+--- jstring/storage_values.py
++++ jstring/storage_values.py
+@@ -96,11 +96,6 @@
+     try:
+         _need(lang == "sql" and node is not None, "expected SQL literal")
+         name, affinities = _contract(contract)
+-        # exact_node can select a keyword nested at the same byte range.
+-        parent = node.parent
+-        if (parent and parent.type == "literal" and parent.start_byte == node.start_byte
+-                and parent.end_byte == node.end_byte):
+-            node = parent
+         table, keys, columns, tokens = _mapping(node)
+         _need(_key(table.text.decode()) == name and set(keys) == affinities.keys(),
+               "write differs from contract")

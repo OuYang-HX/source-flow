@@ -6,11 +6,11 @@ A field or an unmodelled binding must not silently become a class name.
 """
 from __future__ import annotations
 
-from .direct_calls import Unresolved, _CACHE_LIMIT, _require
+from .direct_calls import IndexLimit, Unresolved, _CACHE_LIMIT, _require, arguments
 from .domain import Step
 from .inferred_constraints import ApplicationCalls, InferredFlow, _Bounds, _LinearSteps, _unwrap
 from .receiver_types import Classes, components, simple
-from .symbols import _modifiers
+from .symbols import Owner, _modifiers
 
 
 def _write(bindings,read,decl):
@@ -192,6 +192,35 @@ class _Site:
         return selected
 
 
+def _ref_type(classes, owner, bindings, expr):
+    """Check the local's static type and an optional single narrowing cast."""
+    expr = _unwrap(expr)
+    target = None
+    if expr.type == "cast_expression":
+        hints = expr.children_by_field_name("type")
+        value = expr.child_by_field_name("value")
+        _require(len(hints) == 1 and value, "unsupported reference cast")
+        target = classes.declared(owner, hints[0])
+        expr = _unwrap(value)
+    _require(expr.type == "identifier", "expected a local reference argument")
+    name = bindings.declaration(expr)
+    _require(name and name.end_byte <= expr.start_byte, "missing local reference binding")
+    parent = name.parent
+    _require(not parent.child_by_field_name("dimensions"), "unsupported array argument")
+    if parent.type == "variable_declarator":
+        initial = parent.child_by_field_name("value")
+        _require(initial and initial.end_byte <= expr.start_byte, "unproved local argument")
+        parent = parent.parent
+    _require(parent.type in {"local_variable_declaration", "formal_parameter"},
+             "unsupported local argument")
+    declared = classes.declared(owner, parent.child_by_field_name("type"))
+    if target is None:
+        return declared
+    _require(declared in classes.chain(target) or target in classes.chain(declared),
+             "unrelated cast types")
+    return target
+
+
 class _Lexical:
     _java_receivers = ApplicationCalls._java_receivers | {"parenthesized_expression"}
 
@@ -199,6 +228,42 @@ class _Lexical:
         super().__init__(*args,**kwargs)
         self.origins = {}
         self.classes = None
+
+    def _select(self, file, node, query, source, choices):
+        try:
+            return super()._select(file, node, query, source, choices)
+        except IndexLimit:
+            raise
+        except Unresolved:
+            # The integral overload solver cannot identify a declared subtype
+            # in a reference conversion. Check that narrow case separately.
+            if len(choices) != 1 or not self.classes:
+                raise
+            method = choices[0]
+            formal = self._signature(source, method)
+            if (not formal or len(formal) > 16 or method.child_by_field_name("type_parameters")
+                    or "static" not in _modifiers(method)):
+                raise
+            hints = [p.parent.child_by_field_name("type") for p in formal]
+            if any(not t or t.type not in {"type_identifier", "scoped_type_identifier"}
+                   or p.parent.child_by_field_name("dimensions") for t, p in zip(hints, formal)):
+                raise
+            actual = arguments(node, "java")
+            _require(len(formal) == len(actual), "argument count mismatch")
+            index = self.types._java_index()
+            caller = index.owner(file, node)
+            dest = index.owner(source, method)
+            _require(isinstance(caller, Owner) and isinstance(dest, Owner) and caller._member
+                     and not caller._member.child_by_field_name("type_parameters")
+                     and not caller.node.child_by_field_name("type_parameters")
+                     and not dest.node.child_by_field_name("type_parameters"), "unknown argument scope")
+            bindings = self.types._locals(caller._member, "java")
+            _require(not bindings.issues, "uncertain argument binding")
+            for arg, hint in zip(actual, hints, strict=True):
+                wanted = self.classes.declared(dest, hint)
+                given = _ref_type(self.classes, caller, bindings, arg)
+                _require(wanted in self.classes.chain(given), "unconfirmed reference conversion")
+            return method
 
     def _java_method(self,file,node,index,owner,receiver,name):
         if self.classes is None:

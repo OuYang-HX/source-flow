@@ -341,9 +341,12 @@ def _return_type(resolver, file, node):
         if token in _JAVA:
             return _JAVA[token], Step(bound.file, bound.unit.child_by_field_name("type"), "return type")
         return None
+    obj = node.child_by_field_name("object")
+    if obj is not None and (lookup := getattr(resolver, "receiver_type", None)):
+        if found := lookup(file, node):
+            return found
     index = resolver._index("java")
     owner = index.owner(file, node)
-    obj = node.child_by_field_name("object")
     name = node.child_by_field_name("name")
     if (isinstance(owner, str) or not owner._member or not name or
             node.child_by_field_name("type_arguments") or node.end_byte-node.start_byte > 4096

@@ -39,7 +39,7 @@ def _fact_summary(side: dict) -> dict:
             info.update(point=fact["point"], mustAlias=must, mayAlias=len(fact["pairs"]) - must,
                         mutations=len(fact["mutations"]), effects=fact["effects"])
         if name in {"state", "constraints", "integer_state", "integer_constraints", "types",
-                    "partition_state", "partition_constraints", "inferred_constraints"}:
+                    "partition_state", "partition_constraints", "inferred_constraints", "receiver_constraints"}:
             for field in ("nullness", "basis", "elementKind", "point", "partitionCount", "storageType",
                           "partitionFallback", "unresolvedCall"):
                 if field in fact:
@@ -312,7 +312,7 @@ def _fact_summary(side: dict) -> dict:
             info["initialization"] = {key: sum(u["status"] == key for u in uses)
                                       for key in ("assigned", "implicit", "unassigned", "mixed", "unknown")}
         if name in {"state", "constraints", "integer_state", "integer_constraints", "types", "value",
-                    "partition_state", "partition_constraints", "inferred_constraints", "reachability"} and fact.get("evidence"):
+                    "partition_state", "partition_constraints", "inferred_constraints", "receiver_constraints", "reachability"} and fact.get("evidence"):
             # Deduplicate positions and retain a short, source-free explanation.
             sites = list(dict.fromkeys((s["file"], s["line"], s["role"])
                                        for s in fact["evidence"] if s["role"] != "signature"))

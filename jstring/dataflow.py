@@ -235,14 +235,14 @@ class _Analysis:
                 steps.add(Step(item["file"], found, role))
         return literal(fact["value"]).via(steps, *(a.steps for a in args))
 
-    def invoke(self, run, node, args):
+    def invoke(self, run, node, args, receiver=None):
         self.budget.expand()
         try:
             target = self.owner.resolver.resolve(self.file, node)
         except IndexLimit:
             return run.opaque(node, "call-index-limit")
         except Unresolved:
-            return run.opaque(node, "unresolved-call")
+            return run.unresolved(node, args, receiver)
         if target.unit in self.stack or len(self.stack) >= 8 or len(args) != len(target.params):
             return run.opaque(node, "recursive-or-deep-call")
         if (value := self.owner.immediate(self, run, node, target, args)) is not None:
@@ -357,6 +357,7 @@ class DataFlow:
 
     interpreter = Interpreter
     storage_type = staticmethod(declared)
+    plain_field_roots = True
     java_elements = {b"int": "integer", b"boolean": "boolean", b"String": "string", b"double": "float"}
 
     def immediate(self, caller, run, node, target, args):
@@ -371,7 +372,7 @@ class DataFlow:
         self.ev, self.resolver, self.unit_for = evaluator, resolver, unit_for
         self.calls = calls or CallValues(evaluator, resolver, unit_for=unit_for)
         self.names = BuiltinNames(evaluator)
-        self.fields = JavaFields(resolver, storage_type=self.storage_type)
+        self.fields = JavaFields(resolver, storage_type=self.storage_type, plain_roots=self.plain_field_roots)
         self.cache, self.literals, self.failed = OrderedDict(), {}, OrderedDict()
         self.primitive_files = {}
         self.reports = OrderedDict()

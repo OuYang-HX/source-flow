@@ -5,19 +5,20 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
+from .alias_slots import FieldSlot, Key, UnboundWrite
 from .alias_state import ABSENT, OTHER, UNKNOWN, OBJECTS, State, Limit, bits, overlaps
 from .structure import position
 
 
 # A formal reference or a short, statically named path from a formal.
-Path = tuple[int, tuple[str, ...]]
+Path = tuple[int, tuple[Key, ...]]
 Location = tuple[str, Node]
 
 
 @dataclass(slots=True)
 class Summary:
     paths: dict[int, Path]
-    fields: dict[tuple[int, str], int]
+    fields: dict[tuple[int, Key], int]
     read: int
     written: int
     escaped: int
@@ -72,12 +73,18 @@ class Objects:
             self.repeated |= bit
         return bit
 
-    def load(self, state: State, objects: int, key: str | None, site: Node) -> int:
+    def load(self, state: State, objects: int, key: Key | None, site: Node) -> int:
         state.read |= objects & OBJECTS
         if key is None:
             return UNKNOWN
         result = UNKNOWN if objects & (OTHER | UNKNOWN) else 0
         for bit in bits(objects):
+            if isinstance(key, FieldSlot):
+                marker = UnboundWrite(key.declarator.child_by_field_name("name").text.decode())
+                if any(name == marker and overlaps(bit, owner, self.conflicts(bit))
+                       for owner, name in state.fields):
+                    result |= UNKNOWN
+                    continue
             value = state.fields.get((bit, key), ABSENT)
             if value & ABSENT:
                 old = UNKNOWN

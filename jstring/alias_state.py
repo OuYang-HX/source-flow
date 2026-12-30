@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from .alias_slots import Key
+
 
 OTHER = 1
 UNKNOWN = 2
@@ -44,7 +46,7 @@ def overlaps(a: int, b: int, parameters: int) -> bool:
 @dataclass(slots=True)
 class State:
     bindings: list[int]
-    fields: dict[tuple[int, str], int] = field(default_factory=dict)
+    fields: dict[tuple[int, Key], int] = field(default_factory=dict)
     returned: int = OTHER
     read: int = 0
     written: int = 0
@@ -125,7 +127,7 @@ class State:
         if len(self.fields) > 128:
             raise Limit("alias field limit exceeded")
 
-    def get(self, objects: int, key: str | None) -> int:
+    def get(self, objects: int, key: Key | None) -> int:
         if key is None:
             return UNKNOWN
         out = UNKNOWN if objects & (UNKNOWN | OTHER) else 0
@@ -149,7 +151,7 @@ class State:
             pending = (pending ^ bit) | fresh
         return seen
 
-    def invalidate(self, objects: int, parameters: int, key: str | None = None):
+    def invalidate(self, objects: int, parameters: int, key: Key | None = None):
         """Forget fields that a call or a dynamic store could overwrite."""
         if objects & parameters:
             objects |= parameters
@@ -160,7 +162,7 @@ class State:
             if (objects & (base | UNKNOWN)) and (key is None or key == name):
                 self.fields[entry] |= UNKNOWN
 
-    def put(self, objects: int, key: str | None, value: int, parameters: int, repeated: int):
+    def put(self, objects: int, key: Key | None, value: int, parameters: int, repeated: int):
         if key is None or objects & UNKNOWN:
             self.invalidate(objects, parameters, key)
             return

@@ -149,6 +149,9 @@ def _api(ev, obj):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "storage_values":
+        from .storage_contract import bind, describe
+        return describe, bind(obj)
     if fact == "copy_policy":
         from .copy_policy import CopyPolicy, CopyRequirement, _ALLOWED, describe
         _shape(obj, "members")
@@ -467,6 +470,8 @@ def assess(view, file, start, end, fact, obj):
     if node is None or describe is None:
         result = view.at(file, start, end, facts=fact)
         answer = result["facts"][fact]
+        if fact == "storage_values" and "expected" in obj:
+            answer["comparison"] = "unknown"
         if fact == "invocations" and answer["complete"]:
             lo, hi = int(answer["minCount"]), int(answer["maxCount"])
             answer["comparison"] = ("over-limit" if lo > requirement else "within-limit"
