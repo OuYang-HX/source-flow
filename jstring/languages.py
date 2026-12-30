@@ -46,7 +46,8 @@ def _suffix(file: str) -> str:
     # hidden files, native separators, drive-relative paths and trailing dots.
     if type(file) is str:
         i = file.rfind(".")
-        if (i > 0 and file[i-1] not in "/\\:" and file.find("\\") < 0 and ":" not in file
+        if (i > 0 and file[i-1] not in "/\\:." and not file.startswith("//")
+                and file.find("\\") < 0 and ":" not in file
                 and i+1 < len(file) and file.find("/", i) < 0):
             return file[i:]
     return PurePath(file).suffix

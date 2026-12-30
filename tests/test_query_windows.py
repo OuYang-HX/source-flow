@@ -182,7 +182,8 @@ class FileMetadata(unittest.TestCase):
 
     def test_path_semantics_and_repeated_detection(self):
         for path in ("x.java", "simple", ".py", ".hidden.ts", "a.cpp/.", "a/x.", "a.b/x",
-                     "名字.ets", "p.h", "h.C", "p.d.ts", r"C:\A\v.c", "t/a.c/"):
+                     "名字.ets", "p.h", "h.C", "p.d.ts", r"C:\A\v.c", "t/a.c/",
+                     "..py", "...ts", "abc..js", "d/..py", "//server/share.foo"):
             self.assertEqual(_suffix(path),PurePath(path).suffix,path)
         src = {"title.h":b"int title;", "ui.C":b'#include "title.h"\n'}
         old = Evaluator(src)
