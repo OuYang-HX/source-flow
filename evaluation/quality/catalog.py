@@ -15,7 +15,10 @@ from jstring.languages import canonical
 from . import evidence
 from .replay import _check, _json
 
+# fact_history.py's 0.59 receipt pins its source and imports ROOT as its
+# default stopping point. New lookups follow CURRENT, including later tables.
 ROOT = evidence.ROOT / "results" / "gouache"
+CURRENT = evidence.ROOT / "results" / "pastel"
 GRAMMARS = tuple(matrix.GRAMMARS)
 OBSERVED = frozenset({"pair", "juliet", "fact"})
 
@@ -35,7 +38,7 @@ def _index(rows, key):
     return data
 
 
-def _scores(folder=ROOT):
+def _scores(folder=CURRENT):
     """Additional method-level scores live beside, and never rewrite, the original matrix."""
     metadata = json.loads((folder / "coverage.json").read_bytes())
     entries = metadata.get("publicScores", [])
@@ -48,7 +51,7 @@ def _scores(folder=ROOT):
     return _index(entries, lambda r: (r["cwe"], r["language"]))
 
 
-def _published(folder=ROOT):
+def _published(folder=CURRENT):
     rows = list(_records(folder / "facts.csv", {"language", "contract"}))
     metadata = json.loads((folder / "coverage.json").read_bytes())
     _check(evidence.coverage(rows, metadata.get("publicScores", [])) == metadata["coverage"],
@@ -61,7 +64,7 @@ def _published(folder=ROOT):
     return _index(rows, lambda r: (r["cwe"], r["language"]))
 
 
-def assemble(folder=ROOT):
+def assemble(folder=CURRENT):
     facts = _published(folder)
     scores = _scores(folder)
     with (example.CATALOG / "inventory.csv").open(encoding="utf-8", newline="") as source:
@@ -128,7 +131,7 @@ def export(rows):
     return text.getvalue().encode()
 
 
-def lookup(number, language, folder=ROOT):
+def lookup(number, language, folder=CURRENT):
     lang = canonical(language)
     rows, facts = assemble(folder)
     result = example.lookup(number, lang)
@@ -160,6 +163,11 @@ def lookup(number, language, folder=ROOT):
         from . import gouache_study
         path, rules = gouache_study.rules(gouache_study.ROOT, lang)
         pack = gouache_study.ROOT.relative_to(evidence.ROOT.parents[1]).as_posix() + "/" + path
+        result.update(pack=pack, rules=rules)
+    if number == 1091 and (result["sourceFacts"] or {}).get("contract") == "explicit-last-use-finalization":
+        from . import pastel_study
+        path, rules = pastel_study.rules(pastel_study.ROOT, lang)
+        pack = pastel_study.ROOT.relative_to(evidence.ROOT.parents[1]).as_posix() + "/" + path
         result.update(pack=pack, rules=rules)
     if number in {231, 238, 240} and result["sourceFacts"]:
         from . import palette_study, tiles_probe

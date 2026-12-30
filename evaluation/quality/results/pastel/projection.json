@@ -1,0 +1,92 @@
+[
+  {
+    "contract": "explicit-last-use-finalization",
+    "cwe": 1091,
+    "language": "arkts",
+    "negative": 6,
+    "negativeRetained": 0,
+    "positive": 18,
+    "positiveMissed": 0,
+    "unknown": 0
+  },
+  {
+    "contract": "explicit-last-use-finalization",
+    "cwe": 1091,
+    "language": "c",
+    "negative": 10,
+    "negativeRetained": 0,
+    "positive": 14,
+    "positiveMissed": 0,
+    "unknown": 0
+  },
+  {
+    "contract": "explicit-last-use-finalization",
+    "cwe": 1091,
+    "language": "cpp",
+    "negative": 6,
+    "negativeRetained": 0,
+    "positive": 18,
+    "positiveMissed": 0,
+    "unknown": 0
+  },
+  {
+    "contract": "explicit-last-use-finalization",
+    "cwe": 1091,
+    "language": "java",
+    "negative": 5,
+    "negativeRetained": 0,
+    "positive": 19,
+    "positiveMissed": 0,
+    "unknown": 0
+  },
+  {
+    "contract": "explicit-last-use-finalization",
+    "cwe": 1091,
+    "language": "javascript",
+    "negative": 6,
+    "negativeRetained": 0,
+    "positive": 18,
+    "positiveMissed": 0,
+    "unknown": 0
+  },
+  {
+    "contract": "explicit-last-use-finalization",
+    "cwe": 1091,
+    "language": "python",
+    "negative": 7,
+    "negativeRetained": 0,
+    "positive": 17,
+    "positiveMissed": 0,
+    "unknown": 0
+  },
+  {
+    "contract": "explicit-last-use-finalization",
+    "cwe": 1091,
+    "language": "rust",
+    "negative": 5,
+    "negativeRetained": 0,
+    "positive": 19,
+    "positiveMissed": 0,
+    "unknown": 0
+  },
+  {
+    "contract": "explicit-last-use-finalization",
+    "cwe": 1091,
+    "language": "tsx",
+    "negative": 6,
+    "negativeRetained": 0,
+    "positive": 18,
+    "positiveMissed": 0,
+    "unknown": 0
+  },
+  {
+    "contract": "explicit-last-use-finalization",
+    "cwe": 1091,
+    "language": "typescript",
+    "negative": 4,
+    "negativeRetained": 0,
+    "positive": 20,
+    "positiveMissed": 0,
+    "unknown": 0
+  }
+]

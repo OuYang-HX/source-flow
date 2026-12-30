@@ -1,0 +1,6 @@
+id: routine-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
