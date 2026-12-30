@@ -90,15 +90,15 @@ def _parameters(flow, file, fn, lang, condition):
         _require(not any(c.type in {"async", "function_modifiers"} for c in fn.children))
     params = owner.child_by_field_name("parameters")
     _require(params and not any(c.type in {"...", "*", "/"} for c in params.children))
+    if lang == "go":
+        from .go_parameters import named_groups
+        for ids, typ in named_groups(params):
+            _require(typ.type == "type_identifier" and typ.text == b"bool")
+            yield from ids
+        return
     for param in params.named_children:
         kind = param.type
         typ = param.child_by_field_name("type")
-        if lang == "go":
-            _require(kind == "parameter_declaration" and typ and typ.text == b"bool")
-            ids = param.named_children[:-1]
-            _require(ids and all(n.type == "identifier" for n in ids))
-            yield from ids
-            continue
         if lang == "java":
             _require(kind == "formal_parameter" and typ and typ.text == b"boolean"
                      and all(c == typ or c.type == "identifier" or

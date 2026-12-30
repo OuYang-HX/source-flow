@@ -107,7 +107,8 @@ class _Site:
                             {k: v for k, v in row.items() if k != "value"}
                             for row in data[name]["contexts"]])
                 for key in ("value", "interproc", "state", "constraints", "integer_state", "integer_constraints",
-                            "partition_state", "partition_constraints", "inferred_constraints", "receiver_constraints",
+                            "partition_state", "partition_constraints", "inferred_constraints",
+                            "receiver_constraints", "correlated_constraints",
                             "relations", "conversions",
                             "shifts", "shift_operands", "quotients", "guards", "truth", "text_units",
                             "sql_logic", "representation", "iterations", "declared_truth", "boxing",
@@ -475,7 +476,8 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
            captures: Captures | None = None, before_records: Iterable[dict] | None = None,
            include_values: bool = False, max_records: int = 2048,
            facts: str | Iterable[str] | None = None, cache_dir: Path | None = None,
-           stats: dict | None = None, java_index: str = "syntax") -> dict:
+           stats: dict | None = None, java_index: str = "syntax",
+           incremental_syntax: bool = False) -> dict:
     """Compare explicit records or, when omitted, functions from the supplied files.
 
     None as the base selects a full snapshot. With only head records, project
@@ -505,7 +507,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         raise ValueError("review sources must be bytes")
     maps = _Maps(before, after)
     changed = [f for f in files if before.get(f) != after.get(f)]
-    base = Evaluator(before, explain=True, java_index=java_index)
+    base = Evaluator(before, explain=True, java_index=java_index, incremental_syntax=incremental_syntax)
     head = base.updated(after) if changed else base
     indexed = {} if mode == "units" and len(changed) < len(files) else None
     new = (_units(head, after, max_records, indexed=indexed) if mode == "units"
@@ -527,6 +529,8 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         cache = ReviewCache(cache_dir, selected, include_values, max_records)
     _evaluate_pair(base, head, files, changed, old, new, selected, before=before, after=after,
                    units=mode == "units", stats=stats, cache=cache)
+    if incremental_syntax and stats is not None:
+        stats["incrementalFiles"] = head.incremental_files
     errors = [{"side": side, "file": file, "reason": error}
               for side, ev, sources in (("before", base, before), ("after", head, after))
               for file in sorted(sources) if (error := ev.source_error(file))]

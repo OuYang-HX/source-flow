@@ -6,7 +6,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from functools import cached_property
 
-from tree_sitter import Node, Parser
+from tree_sitter import Node, Parser, Tree
 
 from . import languages as registry
 from .java import Java
@@ -42,7 +42,10 @@ class Evaluator:
     """Parse each file once per snapshot. Optional overrides are keyed by filename."""
 
     def __init__(self, sources: Mapping[str, str | bytes], *, languages: Mapping[str, str] | None = None,
-                 explain: bool = False, java_index: str = "syntax"):
+                 explain: bool = False, java_index: str = "syntax", incremental_syntax: bool = False):
+        if type(incremental_syntax) is not bool:
+            raise ValueError("expected a boolean incremental_syntax policy")
+        self._incremental_syntax = incremental_syntax
         if not isinstance(java_index, str) or java_index not in JAVA_INDEXES:
             raise ValueError("expected java_index to be syntax or declarations")
         self._java_index = java_index
@@ -53,11 +56,13 @@ class Evaluator:
         """Build a new snapshot from a complete source map, retaining explain mode.
 
         Omitting a file removes it. Supply any language overrides again, just as
-        for a fresh Evaluator. Only unchanged syntax trees can be shared. Header
-        inference, symbol indexes and query caches belong to the new snapshot.
+        for a fresh Evaluator. Unchanged files can share their roots. With
+        incremental_syntax enabled a local edit may reparse a copy of the old
+        tree. Header inference, indexes and answers belong to the new snapshot.
         """
         snapshot = object.__new__(Evaluator)
         snapshot._java_index = self._java_index
+        snapshot._incremental_syntax = self._incremental_syntax
         snapshot._init_snapshot(sources, languages, self.explain, self)
         return snapshot
 
@@ -65,6 +70,8 @@ class Evaluator:
                        explain: bool, previous: Evaluator | None):
         self._data: dict[str, bytes] = {}
         self._roots: dict[str, Node] = {}
+        self._trees: dict[str, Tree] | None = {} if self._incremental_syntax else None
+        self._edited: set[str] | None = set() if self._incremental_syntax else None
         self._languages: dict[str, str] = {}
         self._errors: dict[str, str] = {}
         self._sql_fragments: dict[str, bytes] = {}
@@ -84,6 +91,8 @@ class Evaluator:
                         and previous._data.get(file) == data):
                     self._data[file] = previous._data[file]
                     self._roots[file] = previous._roots[file]
+                    if self._trees is not None:
+                        self._trees[file] = previous._trees[file]
                     return
                 data.decode("utf-8")
             except UnicodeError:
@@ -99,7 +108,23 @@ class Evaluator:
                 except (ImportError, ValueError) as exc:
                     self._errors[file] = f"{lang} parser unavailable: {exc}"
                     return
-            root = parsers[lang].parse(_line_data(data, lang)).root_node
+            source = _line_data(data, lang)
+            tree = None
+            if (self._trees is not None and previous is not None
+                    and previous._languages.get(file) == lang and file in previous._trees):
+                from .syntax_edits import reparse
+                # Always compute points on the representation given to the parser.
+                # Reuse no evidence, symbol binding or unit result for an edited file.
+                old = _line_data(previous._data[file], lang)
+                tree = reparse(parsers[lang], previous._trees[file], old, source)
+                if tree is not None:
+                    if tree.root_node.has_error:
+                        tree = None
+                    else:
+                        self._edited.add(file)
+            if tree is None:
+                tree = parsers[lang].parse(source)
+            root = tree.root_node
             if root.has_error:
                 self._errors[file] = ("Java" if lang == "java" else lang) + " parse error"
                 if lang == "sql" and len(data) <= 32768:
@@ -110,6 +135,8 @@ class Evaluator:
                         del self._sql_fragments[max(self._sql_fragments)]
                 return
             self._roots[file] = root
+            if self._trees is not None:
+                self._trees[file] = tree
             self._data[file] = data
 
         headers = []
@@ -129,10 +156,23 @@ class Evaluator:
                 if file in ambiguous or file not in self._languages:
                     self._data.pop(file, None)
                     self._roots.pop(file, None)
+                    if self._trees is not None:
+                        self._trees.pop(file, None)
+                        self._edited.discard(file)
                     self._languages.pop(file, None)
                     self._errors[file] = "ambiguous .h file: specify c or cpp"
         self._project = registry.Project(self._roots, self._languages)
         self._trace_files = {root: file for file, root in self._roots.items()} if explain else None
+
+    @property
+    def incremental_syntax(self) -> bool:
+        """Allow an updated snapshot to reparse narrow edits using a copied tree."""
+        return self._incremental_syntax
+
+    @property
+    def incremental_files(self) -> int:
+        """Files accepted after passing an edited tree. Excludes identical snapshots."""
+        return len(self._edited) if self._edited is not None else 0
 
     @property
     def java_index(self) -> str:

@@ -42,7 +42,7 @@ SPECIALIZED = ("obligations", "dependencies", "relations", "initialization", "co
                "sql_logic", "contexts", "representation", "iterations", "uses", "arguments", "promotions",
                "use_paths", "truth", "shift_operands", "text_units", "extensions", *_ADDITIONAL, *_INTEGER_FACTS,
                *_PARTITION_FACTS, "allocation_contexts", "inferred_constraints", "receiver_constraints", "scoped_symbols",
-               "argument_sources")
+               "argument_sources", "correlated_constraints")
 _LOCAL_QUERIES = {"conversions", "shifts", "quotients", "loops", "guards", "sql_logic",
                   "representation", "iterations", "uses", "arguments", "promotions", "use_paths", "truth",
                   "shift_operands", "text_units", "extensions", *_ADDITIONAL}
@@ -355,7 +355,7 @@ def _detach_flow(report):
 
 
 _FLOW_FACTS = frozenset({"state", "constraints", "reachability", *_INTEGER_FACTS, *_PARTITION_FACTS,
-                         "inferred_constraints", "receiver_constraints"})
+                         "inferred_constraints", "receiver_constraints", "correlated_constraints"})
 
 
 def _detach_facts(data):
@@ -413,19 +413,24 @@ class Inspector:
 
     def __init__(self, sources: Mapping[str, str | bytes] | Evaluator, *,
                  languages: Mapping[str, str] | None = None, literal_endpoints: bool = False,
-                 java_index: str | None = None):
+                 java_index: str | None = None, incremental_syntax: bool | None = None):
         if type(literal_endpoints) is not bool:
             raise ValueError("expected a boolean literal endpoint policy")
+        if incremental_syntax is not None and type(incremental_syntax) is not bool:
+            raise ValueError("expected a boolean incremental_syntax policy")
         self._literal_endpoints = literal_endpoints
         if isinstance(sources, Evaluator):
             if languages is not None:
                 raise ValueError("languages already set on evaluator")
             if java_index is not None and java_index != sources.java_index:
                 raise ValueError("java_index already set on evaluator")
+            if incremental_syntax is not None and incremental_syntax != sources.incremental_syntax:
+                raise ValueError("incremental_syntax already set on evaluator")
             self.evaluator = sources
         else:
             self.evaluator = Evaluator(sources, languages=languages, explain=True,
-                                       java_index="syntax" if java_index is None else java_index)
+                                       java_index="syntax" if java_index is None else java_index,
+                                       incremental_syntax=incremental_syntax is True)
         self._unit = _UnitIndex()
         self._calls = {}
         self._scopes = _SnapshotScopes()
@@ -434,7 +439,7 @@ class Inspector:
         self._contexts = self._allocation_contexts = self._argument_sources = None
         self._special = self._python = self._packed_relations = None
         self._projections = self._integer_flow = self._partition_flow = self._inferred_flow = None
-        self._receiver_flow = None
+        self._receiver_flow = self._correlated_flow = None
 
     def updated(self, sources, *, languages=None) -> Inspector:
         view = Inspector(self.evaluator.updated(sources, languages=languages),
@@ -773,6 +778,14 @@ class Inspector:
                 resolver = JoinedCalls(self.evaluator, unit_for=self._unit)
                 self._receiver_flow = JoinedFlow(self.evaluator, resolver, self._unit)
             return self._receiver_flow.describe("inferred", file, node, unit)
+        if key == "correlated_constraints":
+            if unit.lang != "java":
+                return dict(complete=False, reasons=["requires Java receiver flow"])
+            if self._correlated_flow is None:
+                from .correlated import CorrelatedCalls, CorrelatedFlow
+                resolver = CorrelatedCalls(self.evaluator, unit_for=self._unit)
+                self._correlated_flow = CorrelatedFlow(self.evaluator, resolver, self._unit)
+            return self._correlated_flow.describe("inferred", file, node, unit)
         if key == "inferred_constraints":
             if unit.lang != "java":
                 return dict(complete=False, reasons=["requires Java integral storage"])
