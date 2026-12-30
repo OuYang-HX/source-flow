@@ -36,6 +36,8 @@ class Decision:
 
 _LIMIT = 2048
 _TRANSFERS = frozenset({"input_transfer", "transfer_graph"})
+_STATUS_FACTS = frozenset({"local_assertions", "finite_assertions", "stable_constraints",
+                           "loop_work", "sequence_state"})
 _REQUIRED = frozenset({"boolean_outcomes", "call_totals", *_TRANSFERS})
 
 
@@ -72,8 +74,7 @@ def _answer(row, fact):
     part = row["facts"][fact]
     if type(part["complete"]) is not bool:
         raise TypeError("fact must declare completeness")
-    if fact in _TRANSFERS or (fact in {"local_assertions", "finite_assertions", "stable_constraints", "loop_work"}
-                              and "status" in part):
+    if fact in _TRANSFERS or (fact in _STATUS_FACTS and "status" in part):
         status = Reason(part["status"])
         if (status not in {Reason.SOLVED, Reason.UNSUPPORTED, Reason.EXHAUSTED}
                 or part["complete"] != (status == Reason.SOLVED)):

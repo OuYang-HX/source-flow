@@ -236,6 +236,18 @@ def _bind(ev, file, node, fact, obj):
     if fact == "path_counts":
         from .path_counts import PathContract, describe
         return describe, PathContract(file, node, _maximum(obj))
+    if fact == "sequence_state":
+        from .sequence_state import describe
+        if "marker" in obj:
+            _shape(obj, "marker", "require")
+            mode = obj["require"]
+            _require(type(mode) is str and mode in ("no-loss", "no-gain", "preserve"),
+                     "expected an explicit marker count requirement")
+            return describe, (mode, _int(obj["marker"], high=32767))
+        _shape(obj, "require")
+        _require(type(obj["require"]) is str and obj["require"] == "length-prefix",
+                 "expected a length-prefix requirement")
+        return describe, ("length-prefix", None)
     if fact == "loop_work":
         from .loop_work import describe, size_limit
         if "maxDegree" in obj:
@@ -540,7 +552,7 @@ def assess_node(view, file, node, fact, obj):
                 answer = describe(view._ensure_callers(), file, node, unit, entry_file=source, entry=entry)
         else:
             unit = view._unit(enclosing(node), lang)
-            flow = None if fact == "loop_work" else view._ensure_flow()
+            flow = None if fact in {"loop_work", "sequence_state"} else view._ensure_flow()
             answer = describe(flow, file, node, unit, contract=requirement)
     except (ValueError, RecursionError) as ex:
         transfer = fact in ("input_transfer", "transfer_graph")

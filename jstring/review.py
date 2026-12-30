@@ -104,6 +104,12 @@ class _Site:
                             fact[mode] = {k: v for k, v in fact[mode].items()
                                           if k not in {"rows", "witnesses", "visitCounts", "failureRows",
                                                        "laterFailureWitness"}}
+                if "sequence_state" in data:
+                    data["sequence_state"] = {
+                        k: v for k, v in data["sequence_state"].items()
+                        if k not in {"initial", "final", "index", "value", "length",
+                                     "initialCount", "finalCount"}
+                    }
                 if "object_paths" in data:
                     data["object_paths"] = {k: v for k, v in data["object_paths"].items() if k != "paths"}
                 for name in ("contexts", "allocation_contexts"):
