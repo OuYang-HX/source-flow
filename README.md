@@ -601,7 +601,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
 
-[0.104 数组复制和共享](evaluation/quality/value_cells.md)补充 Go、Rust、C 和 C++。可以区分 Go 数组复制与切片共用底层数组，原生语言中的指针或未知修改继续复核。
+[0.104 数组复制和共享](evaluation/quality/value_cells.md)补充 Go、Rust、C 和 C++。可以区分 Go 数组复制与切片共用底层数组，原生语言中的指针或未知修改继续复核。[IFSpec 22 题回放](evaluation/quality/if_indexed.md)中，合并后未知 14 → 12，待审 18 → 17，留出组没有变化。
 
 [0.103 按读取时刻追踪数组](evaluation/quality/cell_flow.md)支持局部固定下标、别名写入和覆盖前快照。六种语法的受控画板练习中，待看 72 → 48，24 个不确定项均保留。
 
