@@ -54,12 +54,17 @@ def control(row):
 def lower_loop(lower,row,depth,nesting):
     lang = lower.lang
     expr = _unpack(row) if lang=="rust" else row
-    if expr.type!={"rust":"while_expression","go":"for_statement"}.get(lang,"while_statement"):
+    counted = expr.type in ("for_statement","for_expression") and (
+        lang!="go" or any(n.type=="for_clause" for n in children(expr)))
+    if not counted and expr.type!={"rust":"while_expression","go":"for_statement"}.get(lang,"while_statement"):
         return None
     limit(nesting<4)
     if lower.target is not None:
         need(not (row.start_byte<=lower.target.start_byte and lower.target.end_byte<=row.end_byte),
              "observation inside repeated execution")
+    if counted:
+        from .range_counted import counted as counter_loop
+        return counter_loop(lower,row,expr,depth,nesting)
     tokens = parts(expr)
     body = expr.child_by_field_name("body")
     colon = None
@@ -99,4 +104,7 @@ def repeat(machine,step,states,depth,returns):
         again = []
         rest = machine.run(step["body"],active,depth+1,returns,(done,again))
         states = merge(again+rest)
+        if "post" in step:
+            need(step["post"]["op"]=="set")
+            states = machine.run([step["post"]],states,depth+1,returns)
     return merge(done)

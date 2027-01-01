@@ -211,6 +211,9 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
                 if step["op"]=="while":
                     need(nesting<4)
                     stack.append((step["body"],parents,nesting+1))
+                    if "post" in step:
+                        need(type(step["post"]) is dict and step["post"]["op"]=="set")
+                        stack.append(([step["post"]],parents,nesting+1))
                 else:
                     stack.extend([(step["else"],parents,nesting),(step["then"],parents,nesting)])
                 stack.extend((p,parents,nesting) for p in _preludes(step["test"]))
