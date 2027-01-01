@@ -240,7 +240,7 @@ class _Snapshot(_Expressions):
             def visit(idx):
                 if idx not in masks:
                     row = self.nodes[idx]
-                    if row["kind"] == "literal":
+                    if row["kind"] in ("literal", "default-value"):
                         masks[idx] = _LITERAL
                     else:
                         parts = [visit(edge["to"]) for edge in row["edges"]]
@@ -265,6 +265,10 @@ class _Snapshot(_Expressions):
         for row in self.nodes:
             sites += 1 + sum(k in row for k in ("formal", "argument", "returned", "target"))
             sites += sum("definition" in e or "call" in e for e in row.get("edges", ()))
+            if "valueWrites" in row:
+                sites += sum(4 + 2 * len(w["path"]) for w in row["valueWrites"] if w is not None)
+            if row["kind"] == "default-value":
+                sites += 1
         if sites > self.limits.sites:
             raise Exhausted("snapshot component evidence limit exceeded")
 

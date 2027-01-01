@@ -134,6 +134,12 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
         elif dependency and kind in ("element", "default-element", "array-length", "field"):
             if not _storage(fact, row, edges):
                 return "unverified"
+        elif dependency and kind == "default-value":
+            if (fact.get("writes") != "local" or fact.get("storage") != "fields" or edges
+                    or row.get("initial") not in ("zero", "false", "null")
+                    or not _site(row.get("allocation")) or site["file"] != row["allocation"]["file"]
+                    or row["comparison"] != "literal-only"):
+                return "unverified"
         elif dependency and kind in ("guarded-values", "predicate"):
             if fact.get("conditions") != "definitions":
                 return "unverified"

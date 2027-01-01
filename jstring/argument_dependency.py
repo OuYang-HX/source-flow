@@ -219,6 +219,8 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
     if "writes" in contract:
         result.update(writes="local", writeCount=sum(bool(w) for r in query.nodes for w in r.get("valueWrites", ())))
         result["assumptions"].append("ordinary shared local storage, direct same-file writers with scalar inputs")
+        if any(r["kind"] == "default-value" for r in query.nodes):
+            result["assumptions"].append("Java default values only on fresh field-only classes without explicit initialization")
     if returning:
         result.update(selection="return")
         result["assumptions"].append("the selected return expression only, conditional on reaching it")

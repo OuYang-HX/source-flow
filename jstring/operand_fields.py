@@ -18,8 +18,29 @@ from .scalar import _JS
 class _Record:
     site: object
     cells: dict
-    declared: set | None = None
+    declared: dict | None = None
     by_value = False
+
+
+@dataclass(frozen=True, slots=True)
+class _Default:
+    """An implicit field value has a declaration site and an allocation."""
+    declaration: object
+    allocation: object
+    kind: str
+    type = "java-field-default"
+
+    @property
+    def start_point(self):
+        return self.declaration.start_point
+
+    @property
+    def start_byte(self):
+        return self.declaration.start_byte
+
+    @property
+    def end_byte(self):
+        return self.declaration.end_byte
 
 
 def _plain_class(query, node):
@@ -53,10 +74,11 @@ def _plain_class(query, node):
         raise Exhausted("field layout limit exceeded")
     query.spend(cls.descendant_count)
     _need(all(c.type in {"modifiers", "identifier", "class_body"} for c in children(cls)))
-    names = set()
+    names = {}
+    kinds = {b"int": "zero", b"boolean": "false", b"String": "null"}
     for field in children(cls.child_by_field_name("body")):
         _need(field.type == "field_declaration" and
-              field.child_by_field_name("type").text in (b"int", b"boolean", b"String"),
+              field.child_by_field_name("type").text in kinds,
               "expected only plain scalar fields")
         for child in children(field):
             if child.type == "modifiers":
@@ -66,7 +88,7 @@ def _plain_class(query, node):
             _need(name and not decl.child_by_field_name("dimensions") and not decl.child_by_field_name("value"))
             token = name.text.decode()
             _need(token not in names)
-            names.add(token)
+            names[token] = (name, kinds[field.child_by_field_name("type").text])
     _need(names and len(names) <= 64)
     return names
 
@@ -132,6 +154,11 @@ class _Fields(_Prefix):
             _need(key in record.layout.names, "unknown struct member")
         elif self.lang == "java":
             _need(key in record.declared, "field outside the supplied record")
+            # Instantiate only the requested slot. A branch that leaves the
+            # field alone can inherit this value just like an explicit write.
+            if hasattr(self.query, "writers") and key not in record.cells:
+                decl, initial = record.declared[key]
+                record.cells[key] = (_Default(decl, record.site, initial), record.site)
         elif self.lang in _JS:
             _need(key != "__proto__" and key in record.cells, "expected an own data property")
         else:

@@ -141,6 +141,9 @@ class _Local(_Transfer):
             mask, height = _PARAM, 0
         elif frame is None and self.project_parameter and self.project_parameter(self, node, row):
             mask, height = _PARAM, 0
+        elif frame is None and node.type == "java-field-default":
+            row.update(kind="default-value", initial=node.kind, allocation=_at(self.file, node.allocation))
+            mask, height = _LITERAL, 0
         elif kind := self.literal(node, self.unit.lang):
             if frame is not None and kind != "integer":
                 raise Unsupported("expected an integer literal in the returned expression")

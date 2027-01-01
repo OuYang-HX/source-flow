@@ -68,7 +68,17 @@ def _writes(f, nodes, lang):
     if f["writes"] != "local" or "storage" not in f or lang not in LANGUAGES:
         return False
     total = 0
+    defaults = {n["id"] for n in nodes if n["kind"] == "default-value"}
+    witnessed = set()
     for row in nodes:
+        for i, edge in enumerate(row.get("edges", ())):
+            dest = edge["to"]
+            if dest in defaults:
+                if (lang != "java" or row["kind"] != "field" or i >= row.get("valueCount", 1)
+                        or row["allocation"] != nodes[dest]["allocation"]
+                        or edge.get("definition") != row["allocation"]):
+                    return False
+                witnessed.add(dest)
         if row["kind"] not in ("element", "field"):
             if "valueWrites" in row:
                 return False
@@ -81,7 +91,7 @@ def _writes(f, nodes, lang):
                 if not _writer(w, row["edges"][i], row, nodes):
                     return False
                 total += 1
-    return type(f.get("writeCount")) is int and f["writeCount"] == total
+    return witnessed == defaults and type(f.get("writeCount")) is int and f["writeCount"] == total
 
 
 def check_policy(f, side, path):
