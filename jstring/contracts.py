@@ -181,6 +181,21 @@ def _text_model(choice):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "call_contexts":
+        from .call_contexts import _IDENTIFIER, describe
+        model = obj.get("model")
+        _require(type(model) is str and model in ("entry", "reentry", "shared-target"),
+                 "expected entry, reentry or shared-target")
+        keys = ["model"]
+        for key in (("entry", "other") if model == "shared-target" else ("entry",)):
+            _require(type(obj.get(key)) is str and _IDENTIFIER.fullmatch(obj[key]),
+                     "expected a simple context entry name")
+            keys.append(key)
+            if key + "File" in obj:
+                _file(obj[key + "File"])
+                keys.append(key + "File")
+        _shape(obj, *keys)
+        return describe, dict(obj)
     if fact == "receiver_identity":
         from .receiver_identity import describe
         _shape(obj, "model")
@@ -804,6 +819,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
         elif key_ranges or ordered_index or (fact == "number_bits" and "budget" in obj):
             answer = describe(ev, file, node, contract=requirement)
+        elif fact == "call_contexts":
+            with strict_decisions():
+                answer = describe(view._ensure_callers(), file, node, lang, contract=requirement)
         elif fact in ("source_complexity", "receiver_identity"):
             with strict_decisions():
                 answer = describe(node, lang, **requirement)
@@ -858,7 +876,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         strict_issue = (transfer or compare_condition or key_ranges or ordered_index
                         or (fact == "boolean_outcomes" and type(obj.get("inputs")) is str)
                         or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth",
-                                    "source_complexity", "receiver_identity"))
+                                    "source_complexity", "receiver_identity", "call_contexts"))
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
         reason = legacy_failure(ex)

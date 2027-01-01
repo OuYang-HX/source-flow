@@ -102,6 +102,7 @@ class Callers:
         self._groups: dict[str, _Index | tuple[type[CallerIndexUnavailable], str]] = {}
         self._named_directories = {}
         self._answers = OrderedDict()
+        self._context_declarations = None
         self._projected_reports = None
         self._projected_scopes = None
         self._weight = 0

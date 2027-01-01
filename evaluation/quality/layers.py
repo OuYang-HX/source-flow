@@ -19,7 +19,8 @@ RESULTS = BASE / "results"
 LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d62153649a4",
           "field": "0debdd638926b661906c867a9b68c8fd7c0607c51b326c2ddcb9a842487d77f5",
           "linear": "98648c6f0aec377e66cd3e8f2688f4f7eaf56b5abd0c47ba9b3be541a07400ec",
-          "role": "0c4a9ff702cd539dd8ff8987e1efa1788004269e352dd45abdc05382b4e0f060"}
+          "role": "0c4a9ff702cd539dd8ff8987e1efa1788004269e352dd45abdc05382b4e0f060",
+          "context": "2c4156c3792b6802ee9cd1cd1bf9b5145a6129391552692f99879f7db638b601"}
 
 
 def measures(folder):

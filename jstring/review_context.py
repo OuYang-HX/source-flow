@@ -209,6 +209,10 @@ def _fact_summary(side: dict) -> dict:
             info.update(edges=len(fact["edges"]), openParameters=len(fact["openParameters"]),
                         scope=fact["scope"], indexed=fact["indexUsed"])
             info["depth"] = max((e["depth"] for e in fact["edges"]), default=0)
+        if name == "call_contexts" and fact["complete"]:
+            info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,
+                        routes=[dict(role=e["role"], found=e["found"], calls=len(e["calls"]))
+                                for e in fact["evidence"]])
         if name == "receiver_identity" and fact["complete"]:
             info.update(comparison=fact["comparison"], conditional=True, evidenceCount=len(fact["evidence"]))
         if name == "source_complexity" and fact["complete"]:
