@@ -1,0 +1,41 @@
+{
+  "engine": "24d2296cbd6ba0606782a65ce267bb5230c918275382cd35355954b5a6504fc3",
+  "raw": "61c3b32f70c0a22719cbbc1efb831210223041156eda9f2ee19361cdc43bf631",
+  "registration": {
+    "cases": "e0d48c038edd67e2eec5573d1deeee578e7fba3711a75a6856719a5d50c93f22",
+    "models": {
+      "argument": 374,
+      "return": 375
+    },
+    "scripts": {
+      "call_observations.py": "b03880e4a6ab139c32a7ed05077eeebaced7008ae60c0266210d5c4f1337c7b9",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "helper_local_cases.py": "6253effbb37d5ddcd657e723045e3b74a643ffb9dc22e06cf370731c490fddce",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "record_panel.py": "3457b9735cf50bdab30dd2ebf8c275adda59fd7ec0f254543bfc7624dfac92ac",
+      "shared_paints.py": "afc186bac9b36549850e3a0e679f77f131c086293bd4bdd6f4ece4f15f3e786f",
+      "shared_paints_study.py": "129bd6f7b9712730858997ee10b404a695e6710c643e753f9b4374aeeea0983d",
+      "site_panel.py": "a574bfe2a05efc0813752e08ad40cc374e157476fe4210b6a94d42dd508b8f46"
+    },
+    "selectors": {
+      "argument": "473b9b01735c6f57fab9f7e076a497eb543f90acecc955a854baf9cd4433fe7d",
+      "return": "1619e53c6c0a64c3b108c5b6e7c76bfc885b7273c771947a917853461c7fbafc"
+    }
+  },
+  "scores": "b4a6b5aacf28631007eaaec140c448bf0a503d3319fb9928ba277f9c1cc1facc",
+  "timesNs": {
+    "argument": {
+      "locate": 73839909,
+      "plain": 2663208,
+      "queue": 11821521,
+      "review": 67850764
+    },
+    "return": {
+      "locate": 64468546,
+      "plain": 2496056,
+      "queue": 3929947,
+      "review": 33796483
+    }
+  }
+}

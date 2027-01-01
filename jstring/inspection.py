@@ -37,7 +37,7 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "projection_names", "local_slots", "predicate_table", "sql_predicate", "storage_values",
                "interleavings", "alias_events", "byte_order", "boolean_outcomes",
                "query_outline", "object_relations", "guard_effects", "type_partitions", "field_mapping",
-               "source_complexity", "receiver_identity", "call_contexts", "argument_dependency", "argument_policy", "argument_relation", "member_policy", "handle_state", "text_shape", "text_structure", "input_influence")
+               "source_complexity", "receiver_identity", "call_contexts", "argument_dependency", "argument_policy", "argument_relation", "member_policy", "object_sharing", "handle_state", "text_shape", "text_structure", "input_influence")
 _INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
 _PARTITION_FACTS = {"partition_state": "state", "partition_constraints": "constraints"}
 _RESOLVER_ONLY = frozenset({"arity", "call_binding", "declaration_binding"})
@@ -89,6 +89,9 @@ def _incomplete(facts, reason):
     if "argument_dependency" in result:
         from .argument_dependency import unknown
         result["argument_dependency"] = unknown(reason)
+    if "object_sharing" in result:
+        from .object_sharing import unknown
+        result["object_sharing"] = unknown(reason)
     if "member_policy" in result:
         from .member_policy import unknown
         result["member_policy"] = unknown(reason)
@@ -641,6 +644,9 @@ class Inspector:
         if key == "member_policy":
             from .member_policy import unknown
             return unknown("expected a field policy")
+        if key == "object_sharing":
+            from .object_sharing import unknown
+            return unknown("expected a named mutable local and an observation")
         if key == "handle_state":
             return dict(kind="handle-state", complete=False, status="unsupported", comparison="unknown",
                         reasons=["expected explicit handle markers"], handles=[], events=[])
@@ -877,6 +883,13 @@ class Inspector:
             from .typed_calls import TypedCalls
             self._resolver = TypedCalls(self.evaluator, unit_for=self._unit)
 
+    def _ensure_aliases(self):
+        if self._aliases is None:
+            from .aliases import AliasIndex
+            self._ensure_resolver()
+            self._aliases = AliasIndex(self.evaluator, self._resolver, self._unit)
+        return self._aliases
+
     def _ensure_callers(self):
         if self._callers is None:
             from .callers import Callers
@@ -1056,10 +1069,7 @@ class Inspector:
                 from .parameter_roles import ParameterRoles
                 self._roles = ParameterRoles(self.evaluator, self._resolver, unit_for=self._unit)
             return self._roles.describe(file, node)
-        if self._aliases is None:
-            from .aliases import AliasIndex
-            self._aliases = AliasIndex(self.evaluator, self._resolver, self._unit)
-        return self._aliases.describe(file, node)
+        return self._ensure_aliases().describe(file, node)
 
     def _describe(self, file: str, node: Node, names: tuple[str, ...]) -> dict:
         lang = self.evaluator.language_of(file)

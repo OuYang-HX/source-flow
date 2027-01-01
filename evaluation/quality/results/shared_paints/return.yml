@@ -1,0 +1,48 @@
+id: return-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: return_statement
+---
+id: return-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: return_statement
+---
+id: return-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: return_statement
+---
+id: return-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: return_statement
+---
+id: return-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: return_statement
+---
+id: return-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: return_statement
+---
+id: return-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: return_statement

@@ -1,0 +1,48 @@
+id: argument-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: argument-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: argument-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: method_invocation
+---
+id: argument-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: argument-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call
+---
+id: argument-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: argument-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression

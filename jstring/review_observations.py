@@ -273,6 +273,9 @@ def select_observations(report, question):
     if name == "member_policy":
         from .member_policy import check
         return select_question(report, name, question, check)
+    if name == "object_sharing":
+        from .review_sharing import check
+        return select_question(report, name, question, check)
     if name == "argument_policy":
         from .review_dependency import check_policy
         return select_question(report, name, question, check_policy)

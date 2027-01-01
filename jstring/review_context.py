@@ -260,6 +260,12 @@ def _fact_summary(side: dict) -> dict:
             info.update(conditional=True, model=fact["model"], comparison=fact["comparison"],
                         access=fact["access"], final=fact["final"], nested=fact["nested"],
                         lines=[step["method"]["line"] for step in fact["route"]])
+        if name == "object_sharing" and fact["complete"]:
+            info.update(conditional=True, selection=fact["selection"], comparison=fact["comparison"],
+                        relation=fact["relation"], originLine=fact["origin"]["line"],
+                        sharedLines=[fact["objects"][i]["line"] for i in fact["shared"]])
+            if "argument" in fact:
+                info["argument"] = fact["argument"]
         if name == "handle_state" and fact["complete"]:
             from .handle_protocol import brief
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,
