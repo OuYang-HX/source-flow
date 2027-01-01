@@ -76,6 +76,10 @@ def assess(model, states, events, *, at_end=False, maximum=None):
 
 def public_cost(fact):
     """Keep per-acquisition budget checks without disclosing amounts in a default report."""
+    if "paths" in fact:
+        # Each trace starts from its own empty ledger and may independently
+        # re-use handle numbers. Never expose raw amounts on nested traces.
+        return dict(fact, amountsHidden=True, paths=[public_cost(p) for p in fact["paths"]])
     result = {k: v for k, v in fact.items() if k not in ("peak", "current", "maximum")}
     due, total, events = {}, 0, []
     for event in fact["events"]:

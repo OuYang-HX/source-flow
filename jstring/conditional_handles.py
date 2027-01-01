@@ -1,4 +1,4 @@
-"""Finite zero partitions for explicit identity effects, through a selected top-level use."""
+"""Finite zero partitions for explicit identity effects, through a selected top-level observation."""
 from __future__ import annotations
 
 from copy import copy
@@ -28,6 +28,10 @@ class _Path(_Analysis):
         other = copy(self)
         for name in ("env", "slots", "fixed", "states", "events", "observed", "tests"):
             setattr(other, name, getattr(self, name).copy())
+        if self.costs is not None:
+            # Handle numbers are local to a trace. Two arms can both acquire
+            # index k with different costs after the same incoming prefix.
+            other.costs = self.costs.copy()
         return other
 
 
@@ -43,7 +47,11 @@ def _walk(paths, stmts, params, depth):
     """Split only the rows that actually reach this test. No cross products at joins."""
     _bounded(depth <= 8, "handle branch nesting limit exceeded")
     lang = paths[0].lang
-    for stmt in stmts:
+    for ordinal, stmt in enumerate(stmts, 1):
+        if not depth:
+            # Only a top-level last statement can be an exit checkpoint.
+            for path in paths:
+                path.cursor = ordinal
         test = split(stmt, lang, params)
         if test is None:
             for path in paths:
@@ -93,7 +101,7 @@ def solve(callers, file, lang, owner, node, options):
         answer = path.answer(node, options)
         if answer["comparison"] == "present":
             disallowed.extend(path.inputs)
-        results.append(dict(answer, model="typestate", rows=path.inputs, tests=path.tests))
+        results.append(dict(answer, model=options["model"], rows=path.inputs, tests=path.tests))
     return dict(status="solved", comparison="present" if disallowed else "absent", complete=True,
                 parameters=[position(p) for p in formals], inputs=size, paths=results,
                 disallowed=sorted(disallowed))
@@ -112,13 +120,15 @@ def brief(fact):
 
 def verify(f, side, path, check_one):
     """Require an exhaustive partition, a consistent branch tree and replayable local evidence."""
+    from .handle_disposition import MODELS
     from .review_observations import _point
     from .review_queue import _clear
 
     bad = "unverified", None
     params, traces = f.get("parameters"), f.get("paths")
     n = f.get("inputs")
-    if (f.get("branches") != "zero-tests" or f.get("model") != "typestate"
+    model = f.get("model")
+    if (f.get("branches") != "zero-tests" or model not in MODELS
             or type(f.get("assumptions")) is not list or ASSUMPTION not in f["assumptions"]
             or not _point(side, path) or f.get("events") != [] or f.get("handles") != []
             or type(params) is not list or len(params) > _MAX_FORMALS
@@ -138,7 +148,9 @@ def verify(f, side, path, check_one):
     events = sites = 0
     for part in traces:
         if (not _clear(part) or part.get("complete") is not True or part.get("status") != "solved"
-                or part.get("comparison") != "absent" or part.get("model") != "typestate"
+                or part.get("comparison") != "absent" or part.get("model") != model
+                or part.get("amountsHidden") is not f.get("amountsHidden")
+                or "paths" in part or "branches" in part
                 or type(part.get("tests")) is not list or len(part["tests"]) > _MAX_TESTS):
             return bad
         allowed = list(range(n))

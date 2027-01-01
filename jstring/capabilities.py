@@ -129,7 +129,11 @@ _EXAMPLES = {
              transitions={"prepare":[1, 1], "reset":[0, 0]}, branches="zero-tests"),
         dict(model="typestate", acquire="issue", use="color", release="retire", allowed=2,
              transitions={"prepare":[1, 1]}, classify="markers"),
-        dict(model="peak-cost", acquire="issue", use="color", release="retire", maximum=10)],
+        dict(model="peak-cost", acquire="issue", use="color", release="retire", maximum=10)] + [
+        dict(model=mode, acquire="issue", use="color", release="retire", branches="zero-tests", **extra)
+        for mode, extra in (("released-use", {}), ("lost-reference", {}), ("outstanding-end", {}),
+                            ("double-release", {}), ("wrong-family", {"otherAcquire":"mix", "otherRelease":"drain"}),
+                            ("uncleared-release", {"clear":"wipe"}), ("peak-cost", {"maximum":10}))],
     "call_contexts": [{"model": "entry", "entry": "tick"}, {"model": "reentry", "entry": "tick"},
                       {"model": "shared-target", "entry": "tick", "other": "peer"},
                       {"model": "shared-target", "entry": "tick", "other": "peer",
