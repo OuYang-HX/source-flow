@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 from evaluation.cwe.replay import engine_digest
-from . import (atlas, branch_probe, call_panel, context_cases, helper_local_cases,
+from . import (atlas, branch_probe, call_observations as call_panel, context_cases, helper_local_cases,
                measure_study as metric, reentry_cases)
 from .replay import _check, _json
 from .scaling import HERE, digest, read
