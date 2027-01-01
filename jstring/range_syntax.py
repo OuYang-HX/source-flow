@@ -45,8 +45,10 @@ class Expansion:
 
 
 class Lower:
-    def __init__(self,fn,lang,node,*,expansion=None,stack=(),inner=False,focus=None,context=None,observer=None,callee=None):
+    def __init__(self,fn,lang,node,*,expansion=None,stack=(),inner=False,focus=None,context=None,observer=None,callee=None,receiver=None):
         self.callee = callee
+        self.receiver = receiver
+        self.observed = {}
         self.lang,self.node = lang,node
         self.shared = expansion or Expansion(None)
         self.stack = (*stack,fn)
@@ -222,7 +224,14 @@ class Lower:
                     break
                 extra = {}
                 if self.focus is None:
-                    if self.callee is None:
+                    if self.receiver:
+                        from .range_targets import qualified
+                        need(self.callee is None and not self.context and self.observer is None)
+                        name,args,receiver = qualified(self.node,self.lang,self.stack[-1])
+                        need(name not in self.ids,"ambiguous external receiver")
+                        self.observed["receiverSite"] = receiver
+                        extra["receiverKey"] = receiver["identity"]
+                    elif self.callee is None:
                         name,args = handle_syntax.call(self.node,self.lang)
                         need(name not in self.ids,"ambiguous integer call")
                     else:

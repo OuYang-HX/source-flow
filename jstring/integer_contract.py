@@ -29,7 +29,9 @@ def bind(obj):
     from .contracts import _array, _int, _require, _shape
     from .range_links import options
     _require(type(obj) is dict,"expected an integer contract")
-    extra = [k for k in ("helpers","callers") if k in obj]
+    from .range_targets import validate
+    validate(obj)
+    extra = [k for k in ("helpers","callers","receiver") if k in obj]
     _shape(obj,"domains","constraints",*extra)
     options(obj)
     domains,checks = domains_for(obj),[]
@@ -67,6 +69,9 @@ def _notes(policy):
         result.append("only direct supplied caller paths, one observation per path and input tuple")
     if "helpers" in policy:
         result.append("only resolved integer helpers with no extra initialization or dispatch effects")
+    if "receiver" in policy:
+        from .range_targets import NOTE
+        result.append(NOTE)
     return result
 
 
@@ -138,13 +143,15 @@ def _solve(policy,ev,lang):
                 comparison="present" if violations else "absent",**extra)
 
 
-def inspect_tuple(ev,site,path,policy,*,arity=None,capture=None):
+def inspect_tuple(ev,site,path,policy,lang,*,arity=None,capture=None):
     from .range_callers import _frame, inspect
     need(("routes" in ev)==("callers" in policy))
     if arity is None:
         arity = len(policy["constraints"][0]["arguments"])
+    from .range_targets import verify
+    receiver = verify(ev,site,path,policy,lang)
     calls = _program_sites(ev["program"],site["byteOffset"],path,policy.get("helpers"),
-                           expected_arity=arity,capture=capture)
+                           expected_arity=arity,capture=capture,receiver=receiver)
     if "routes" in ev:
         calls.extend(inspect(ev,path,policy,site,_program_sites))
     else:
@@ -160,8 +167,8 @@ def lower_tuple(flow,file,node,unit,contract):
     need(lang!="sql","expected a direct procedure call")
     limit(size(contract)<=256)
     table,shared = declarations(flow.ev,file,lang,unit.node,dict(contract,arithmetic="finite"))
-    lower = Lower(unit.node,lang,node,expansion=shared,inner=True)
-    evidence = dict(owner=position(unit.node),parameters=lower.formals,program=lower.program())
+    lower = Lower(unit.node,lang,node,expansion=shared,inner=True,receiver=contract.get("receiver"))
+    evidence = dict(owner=position(unit.node),parameters=lower.formals,program=lower.program(),**lower.observed)
     if "callers" in contract:
         evidence["routes"] = lower_routes(unit.node,lang,table,shared,lower.arity,
                                            root_arity=len(contract["domains"]))
@@ -172,7 +179,7 @@ def describe(flow,file,node,unit,*,contract):
     try:
         lang = unit.lang
         evidence = lower_tuple(flow,file,node,unit,contract)
-        calls = inspect_tuple(evidence,position(node),file,contract)
+        calls = inspect_tuple(evidence,position(node),file,contract,lang)
         if "helpers" in contract:
             evidence["calls"] = calls
         data = dict(kind="integer-contract",complete=True,status="solved",reasons=[],policy=contract,
@@ -197,11 +204,12 @@ def check(f,side,path,*,change=False):
         need(side["language"]!="sql" and f["assumptions"]==_notes(policy)
              and ("calls" in f)==("helpers" in policy) and _site(at)
              and at["file"]==path and at["byteOffset"]==side["byteOffset"])
-        calls = inspect_tuple(f,dict(line=at["line"],byteOffset=at["byteOffset"]),path,policy)
+        calls = inspect_tuple(f,dict(line=at["line"],byteOffset=at["byteOffset"]),path,policy,side["language"])
         need(digest(calls)==digest(f.get("calls",[])))
         expected = _solve(policy,f,side["language"])
         need(digest(expected)==digest({k:f[k] for k in expected}))
         need(f["evidenceTag"]==digest({k:v for k,v in f.items() if k!="evidenceTag"}))
-        return None,policy
+        from .range_targets import model
+        return None,model(policy,f)
     except (KeyError,ValueError,TypeError,IndexError,AttributeError,RecursionError):
         return "unverified",None

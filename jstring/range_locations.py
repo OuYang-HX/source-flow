@@ -39,7 +39,8 @@ def locate(node,lang,contract):
     group = node.parent
     if group and group.type in ("arguments","argument_list") and group.parent:
         owner = group.parent
-        _,args = handle_syntax.call(owner,lang)
+        from .range_targets import selected
+        args = selected(owner,lang,contract)
         need(args.count(node)==1 and len(args)<=16,"expected one direct argument")
         i = args.index(node)
         return owner,dict(contract,argument=i),dict(callSite=position(owner),argumentIndex=i)

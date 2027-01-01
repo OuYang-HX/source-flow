@@ -32,6 +32,12 @@ def bind(obj):
     if "arithmetic" in obj:
         _require(mode!="where" and obj["arithmetic"]=="finite","expected finite integer arithmetic")
         fields.append("arithmetic")
+    if "receiver" in obj:
+        from .range_targets import validate
+        _require(mode in ("argument","capture") and "observer" not in obj,
+                 "qualified receivers require a single call or its argument")
+        validate(obj)
+        fields.append("receiver")
     if "observer" in obj:
         import re
         marker = obj["observer"]
@@ -126,6 +132,9 @@ def _assumptions(policy,*,filtered=False):
         notes.append("the selected observer is assumed to return normally without effects")
     if "arithmetic" in policy:
         notes.append("all declared integers checked individually, no fractional or signed-zero distinction")
+    if "receiver" in policy:
+        from .range_targets import NOTE
+        notes.append(NOTE)
     return notes
 
 
@@ -162,7 +171,8 @@ def describe(flow,file,node,unit,*,contract):
                     selected["expressionSite"] = position(expr)
             context = selected.get("context")
             lower = Lower(unit.node,unit.lang,call,expansion=shared,inner=upward,
-                          focus=expr if context else None,context=context,observer=contract.get("observer"))
+                          focus=expr if context else None,context=context,observer=contract.get("observer"),
+                          receiver=contract.get("receiver"))
             if contract["selection"]=="element":
                 from . import range_elements
                 execution,info = range_elements.bind(lower,node,execution)
@@ -172,8 +182,11 @@ def describe(flow,file,node,unit,*,contract):
                 execution,info = range_divisors.bind(lower,node,execution)
                 selected.update(info)
             program = lower.program()
+            from .range_targets import verify
+            selected.update(lower.observed)
+            receiver = verify(selected,position(call),file,contract,unit.lang)
             calls = _program_sites(program,position(call)["byteOffset"],file,helpers,context=context,
-                                   observer=contract.get("observer")) if helpers else []
+                                   observer=contract.get("observer"),receiver=receiver) if helpers or receiver else []
             if upward:
                 from . import range_callers
                 routes = range_callers.lower_routes(unit.node,unit.lang,table,shared,lower.arity)
@@ -217,7 +230,7 @@ def _preludes(test,depth=0):
             yield from _preludes(part,depth+1)
 
 
-def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,context=None,observer=None):
+def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,context=None,observer=None,receiver=None):
     from .review_observations import _point
     invocations = []
     stack = [(program,(),0)]
@@ -264,6 +277,9 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
                 else:
                     need(step["op"]=="visit" and nesting and step["observer"]==observer and context is None)
                 calls += 1
+                need(("receiverKey" in step)==(receiver is not None))
+                if receiver:
+                    need(step["receiverKey"]==receiver["identity"])
                 points = step["locations"]
                 need(type(points) is list and len(points)==len(step["arguments"]))
                 need(expected_arity is None or len(points)==expected_arity)
@@ -283,7 +299,7 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
                     else:
                         need(site["start"]<span["start"]<span["end"]<=site["end"])
                     continue
-                last = site["start"]
+                last = receiver["member"]["byteOffset"]["end"] if receiver else site["start"]
                 for p in points:
                     need(_point(p,path) and last<p["byteOffset"]["start"]<p["byteOffset"]["end"]<site["end"])
                     last = p["byteOffset"]["end"]
@@ -339,8 +355,11 @@ def check(f,side,path,*,change=False):
             elif policy["selection"]=="divisor":
                 from . import range_divisors
                 execution = range_divisors.verify(f,path,side["language"],execution)
+            from . import range_targets
+            receiver = range_targets.verify(f,site,path,policy,side["language"])
             calls = _program_sites(f["program"],site["byteOffset"],path,policy.get("helpers"),
-                                   capture=capture,context=f.get("context"),observer=policy.get("observer"))
+                                   capture=capture,context=f.get("context"),observer=policy.get("observer"),
+                                   receiver=receiver)
             if "callers" in policy:
                 from . import range_callers
                 need("parameter" not in f)
@@ -358,6 +377,6 @@ def check(f,side,path,*,change=False):
             need(digest(calls)==digest(f.get("calls",[])))
         need(digest(expected)==digest({k:f[k] for k in expected}))
         need(f["evidenceTag"]==digest({k:v for k,v in f.items() if k!="evidenceTag"}))
-        return None,policy
+        return None,policy if sql else range_targets.model(policy,f)
     except (KeyError,TypeError,ValueError,IndexError,AttributeError,RecursionError):
         return "unverified",None

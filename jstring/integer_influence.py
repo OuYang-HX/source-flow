@@ -14,7 +14,9 @@ def bind(obj):
     from .range_links import options
     _require(type(obj) is dict and obj.get("model")=="integers","expected integer input influence")
     capture = "selection" in obj
-    extra = [k for k in ("helpers","callers") if k in obj]
+    from .range_targets import validate
+    validate(obj)
+    extra = [k for k in ("helpers","callers","receiver") if k in obj]
     _shape(obj,"model","domains","mask","selection" if capture else "outputMask",*extra)
     options(obj)
     domains = domains_for(obj)
@@ -28,7 +30,7 @@ def bind(obj):
     return dict(obj,domains=domains)
 
 
-def _inspect(ev,point,path,policy):
+def _inspect(ev,point,path,policy,lang):
     from .review_observations import _point
     arity = ev["arity"]
     need(type(arity) is int and 1<=arity<=8,"expected one to eight integer arguments")
@@ -40,7 +42,7 @@ def _inspect(ev,point,path,policy):
         need("callSite" not in ev and "argumentIndex" not in ev)
         site,mask,capture = point,policy["outputMask"],None
         need(mask<1<<arity,"selected argument is outside this call")
-    return mask,inspect_tuple(ev,site,path,policy,arity=arity,capture=capture)
+    return mask,inspect_tuple(ev,site,path,policy,lang,arity=arity,capture=capture)
 
 
 def _solve(policy,ev,lang,output):
@@ -100,7 +102,7 @@ def _solve(policy,ev,lang,output):
 def _pack(policy,ev,lang,site):
     path = site["file"]
     point = dict(line=site["line"],byteOffset=site["byteOffset"])
-    output,calls = _inspect(ev,point,path,policy)
+    output,calls = _inspect(ev,point,path,policy,lang)
     assumptions = ["independent inclusive integer intervals, signed int32 by-value operations",
                    "vary the selected parameters within one path, fix all other inputs",
                    "the group is supplied by the caller, no runtime provenance inferred"]
@@ -108,6 +110,9 @@ def _pack(policy,ev,lang,site):
         assumptions.append("only direct paths in the supplied caller scope")
     if "helpers" in policy:
         assumptions.append("only resolved integer helpers with no extra initialization or dispatch effects")
+    if "receiver" in policy:
+        from .range_targets import NOTE
+        assumptions.append(NOTE)
     data = dict(kind="input-influence",model="integers",complete=True,status="solved",reasons=[],
                 policy=policy,assumptions=assumptions,evidence=[site],**ev,**_solve(policy,ev,lang,output))
     if "helpers" in policy:
@@ -117,14 +122,14 @@ def _pack(policy,ev,lang,site):
 
 
 def describe(flow,file,node,unit,*,contract):
-    from .handle_syntax import call
+    from .range_targets import selected as arguments
     from .input_influence import unknown
     from .range_locations import locate
     try:
         target,selected = node,{}
         if "selection" in contract:
             target,_,selected = locate(node,unit.lang,contract)
-        _,args = call(target,unit.lang)
+        args = arguments(target,unit.lang,contract)
         evidence = lower_tuple(flow,file,target,unit,contract)
         evidence.update(arity=len(args),**selected)
         return _pack(contract,evidence,unit.lang,_at(file,node))
@@ -145,12 +150,13 @@ def check(f,side,path):
         site, = f["evidence"]
         need(side["language"]!="sql" and _site(site) and site["file"]==path
              and site["byteOffset"]==side["byteOffset"])
-        keys = ("owner","parameters","program","arity","routes","callSite","argumentIndex")
+        keys = ("owner","parameters","program","arity","routes","callSite","argumentIndex","receiverSite")
         expected = _pack(policy,{k:f[k] for k in keys if k in f},side["language"],site)
         # A compact report omits examples. Stability requires all four to be null.
         given = dict(changeWitness=None,reachWitness=None,changeExample=None,reachExample=None)
         given.update(f)
         need(digest(expected)==digest(given))
-        return None,policy
+        from .range_targets import model
+        return None,model(policy,f)
     except (KeyError,ValueError,TypeError,IndexError,AttributeError,RecursionError):
         return "unverified",None

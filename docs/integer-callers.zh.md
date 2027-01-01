@@ -39,3 +39,15 @@ uv run --no-sync python -m examples.linked_shade
 重名路径、只有一侧存在的入口和不能确定的绑定继续保留。普通顺序调用前面还有一次不能确认效果的调用时，后续到达也不能自行假设。旧的同文件模式仍不按源码顺序强行配对。
 
 [十种语法的无参入口](../tests/test_range_constant_roots.py) · [多路径配对与回放](../tests/test_range_route_changes.py)
+
+## 规则匹配的是具名方法
+
+假设命中的是 `canvas.emit(3, tone+1)`，并且规则或检视人可以确认取出 `canvas.emit` 本身不会跳过调用、抛出异常或改变输入。在 `guarded_range` 中对第二个实参使用如下契约。
+
+```json
+{"selection":"capture","receiver":"qualified","minParameter":0,"maxParameter":6,"minAllowed":0,"maxAllowed":7}
+```
+
+对 0 到 6 的七个入口值，第二个实参取 1 到 7。`integer_contract` 和 [整数输入影响](input-influence.zh.md) 也可加 `"receiver":"qualified"`。十种过程语法支持一个简单名称加点和成员名，C++ 与 Rust 还可选 `Canvas::emit`。这项声明只用于选中调用，助手、调用方仍按原有规则解析。默认继续要求直接调用。
+
+输出 `receiverSite` 包含接收者、成员的源码位置，以及由两者名字和运算符计算的标识。若 PR 换了接收者或方法，不能因参数相同而按相同调用暂放。此处只观察调用前的实参，无法推断运行期分派。不接受多级属性、可选链、局部同名绑定、下标取成员、函数结果充当接收者或循环多次观测。

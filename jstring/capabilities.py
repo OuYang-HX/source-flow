@@ -10,6 +10,7 @@ from .review_contract import _FIELDS
 # Binding them here would load analysis implementations just to list names.
 _EXAMPLES = {
     "guarded_range": [
+        dict(selection="capture",receiver="qualified",minParameter=0,maxParameter=7,minAllowed=0,maxAllowed=8),
         dict(selection="capture",callers="snapshot",helpers="snapshot",
              minParameter=0,maxParameter=7,minAllowed=0,maxAllowed=8),
         dict(selection="capture",helpers="snapshot",minParameter=0,maxParameter=7,minAllowed=0,maxAllowed=8),
@@ -40,6 +41,7 @@ _EXAMPLES = {
         dict(property="always-false",minParameter=-12,maxParameter=15,column="tone"),
         dict(property="always-true",minParameter=-20,maxParameter=30,helpers="locals",callers="locals")],
     "integer_contract": [
+        dict(domains=[[0,7]],receiver="qualified",constraints=[dict(arguments=[1,-1],operator="<=",constant=0)]),
         dict(domains=[[0,4],[0,4]],constraints=[
             dict(arguments=[1,0,0],operator=">=",constant=0),
             dict(arguments=[0,1,0],operator=">=",constant=0),
@@ -112,7 +114,8 @@ _EXAMPLES = {
                        {"model": "quote", "quote": "'", "escape": "^"},
                        {"model": "escape", "escape": "^"},
                        {"model": "balance", "open": "[", "close": "]", "quote": "'", "escape": "^"}],
-    "input_influence": [{"model":"integers","domains":[[-4,4],[0,3]],"mask":1,"outputMask":2},
+    "input_influence": [{"model":"integers","domains":[[0,5]],"mask":1,"selection":"capture","receiver":"qualified"},
+                        {"model":"integers","domains":[[-4,4],[0,3]],"mask":1,"outputMask":2},
                         {"model":"integers","domains":[[0,5]],"mask":1,"selection":"capture",
                          "callers":"snapshot","helpers":"snapshot"},
                         {"model":"structure", "check":"dfa", "mask":1, "alphabet":"~", "initial":0,
