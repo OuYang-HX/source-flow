@@ -131,6 +131,9 @@ def _handle(f, side, path):
         return "event", None
     if f.get("comparison") != "absent":
         return "unknown", None
+    if f.get("model")=="keyed":
+        from .keyed_review import verify
+        return verify(f,side,path)
     if f.get("model")=="release-exit":
         from .handle_exits import verify
         return verify(f,side,path)

@@ -363,6 +363,9 @@ def brief(fact):
         proof = fact["marker"]
         return dict(role=proof["role"], declarationLine=proof["declaration"]["line"],
                     **({"check":fact["check"]} if fact["model"]=="views" else {}))
+    if fact["model"]=="keyed":
+        from .keyed_review import brief as compact
+        return compact(fact)
     if fact["model"]=="release-exit":
         from .handle_exits import brief as compact
         return compact(fact)

@@ -62,7 +62,7 @@ def validate(facts, contract):
         _, checked = _bind(None, None, None, facts[0], contract)
         return dict(contract, transitions=checked["transitions"])
     if (len(facts) == 1 and type(contract) is dict and
-            (facts[0], contract.get("model")) in (("handle_state", "typestate"),
+            (facts[0], contract.get("model")) in (("handle_state", "typestate"),("handle_state","keyed"),
                                                     ("argument_policy", "finite-choices"),
                                                     ("argument_relation", "linear"),
                                                     ("argument_relation", "multiaffine"))):

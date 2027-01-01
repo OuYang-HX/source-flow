@@ -44,11 +44,14 @@ def _plain(rows,lang,params,depth=0):
 
 class _Path:
     def __init__(self,callers,file,lang,owner,contract):
-        self.resolver,self.file,self.lang = callers.resolver,file,lang
-        self.functions = syntax.module(callers.ev,file,lang,owner)
         self.register = contract["register"]
         self.operation = contract.get("operation")
-        self.external = {self.register,self.operation}
+        self.prepare(callers,file,lang,owner,{self.register,self.operation})
+
+    def prepare(self,callers,file,lang,owner,roles):
+        self.resolver,self.file,self.lang = callers.resolver,file,lang
+        self.functions = syntax.module(callers.ev,file,lang,owner)
+        self.external = set(roles)
         _check(self.external.isdisjoint(self.functions),"expected supplied external operations")
         self.qualifier = owner.parent.parent.child_by_field_name("name").text if lang=="java" else None
         self.procedures,self.channels = {},{}
