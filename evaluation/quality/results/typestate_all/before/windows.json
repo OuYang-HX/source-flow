@@ -1,0 +1,90 @@
+{
+  "counts": {
+    "all": {
+      "absent": 240,
+      "deferred": 240,
+      "inputs": 3090,
+      "present": 240,
+      "selected": 2850,
+      "solved": 480,
+      "unknown": 2610,
+      "unsupported": 2610
+    },
+    "guards": {
+      "deferred": 0,
+      "inputs": 240,
+      "selected": 240,
+      "unknown": 240,
+      "unsupported": 240
+    },
+    "regular": {
+      "absent": 240,
+      "deferred": 240,
+      "inputs": 480,
+      "present": 240,
+      "selected": 240,
+      "solved": 480
+    },
+    "unlabelled": {
+      "deferred": 0,
+      "inputs": 2370,
+      "selected": 2370,
+      "unknown": 2370,
+      "unsupported": 2370
+    },
+    "wire": {
+      "compact": 1388011,
+      "pages": 720,
+      "plain": 1445071
+    }
+  },
+  "decisions": "49fd1b176d92ee46bde6c0fe3ec15f471220ced2e92e6c8de49db9ab73407800",
+  "engine": "3de4a4daf37a87fb766d459fabd3b954664d256766788796d7d5f0eec62226c8",
+  "raw": "3d521a0453a523e4de9a7d13d9c8574068f4a3ada0c833950ea0750d32d6c4e9",
+  "registration": {
+    "script": "65f2ba1b50a5ddfbd15d9af9b687bf588f61e4234ef3eff64c9748fab42cb315",
+    "source": "e3d78d0f8f94441333833bd9c8e3d0ff3812c9dfdc59cd4d2bf92e1c8f559119",
+    "study": {
+      "cases": "04aee1fdd40c09b230f4aa7233d7cbb8e4f82fa4c56446c7150022ee2ac9d17d",
+      "models": {
+        "convert": 704,
+        "gate": 408,
+        "kind": 843,
+        "spec": 573,
+        "stages": 841,
+        "variant": 351
+      },
+      "scripts": {
+        "call_observations.py": "b03880e4a6ab139c32a7ed05077eeebaced7008ae60c0266210d5c4f1337c7b9",
+        "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+        "handle_cases.py": "f4f443d2d5dcb30ef172c9e4ed23ce3662ff02fb2cd96cd4752df012022859c4",
+        "helper_local_cases.py": "6253effbb37d5ddcd657e723045e3b74a643ffb9dc22e06cf370731c490fddce",
+        "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+        "operands_probe.py": "c696aa8f9edf60666764b81fb64299bc5d36b44885ef3dc67f5ed871274b0680",
+        "pigment_types_cases.py": "eb3441dc303041a69417b30441c6cf7bee5c9aa82cff7e0493d2553357381dd2",
+        "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+        "studio_steps_cases.py": "ae66f29c5fe4c98ee772b72d2ee0d112dd0973df82c8afd294ec189d2d431e0f",
+        "typestate_study.py": "5a35e3f574b325e799b791b556c27c606027e193b5cc46b72fc027bcb2d26512",
+        "whole_panel.py": "a567992f908e8370dc9e22c7b36d72ceadbfbace3acccb0bea0b2f0ca27a8e0e"
+      },
+      "selector": "235a2ba9efbb252b63e75f22432eb72c42c7cae8851b9619e5c9d46dad01f256"
+    }
+  },
+  "timesNs": {
+    "plain": [
+      95409300,
+      102192700,
+      95810500
+    ],
+    "queue": [
+      128969600,
+      139371300,
+      130555900
+    ],
+    "review": [
+      2141613900,
+      2359715100,
+      2081656400
+    ]
+  }
+}

@@ -235,6 +235,14 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
     if assumption:
         answer["assumptions"].append(assumption)
     try:
+        # Reject a mismatching direct name before checking out a valid plan.
+        # A match proves nothing. The full syntax, arguments and resolution
+        # checks still run on the observation and on all preceding effects.
+        _, name = syntax.callee(node)
+        terminals = disposition.RELEASE if model in disposition.RELEASE_MODELS else ("use",)
+        marker = name.decode("ascii")
+        _check(any(contract.get(role) == marker for role in terminals),
+               "expected a direct observation marker")
         owner = enclosing(node)
         extra = _extra(contract)
         key = file, owner, contract["acquire"], contract["release"], contract["use"], extra, model == "peak-cost"

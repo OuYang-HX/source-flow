@@ -69,10 +69,14 @@ def marker(fn, lang, role):
                "expected a simple token placeholder")
 
 
-def call(node, lang):
+def callee(node):
     _check(node.type in _CALL, "expected a direct marker or helper call")
     fn = node.child_by_field_name("function") or node.child_by_field_name("name")
-    name = _name(fn)
+    return fn, _name(fn)
+
+
+def call(node, lang):
+    fn, name = callee(node)
     _check(children(node) == [fn, node.child_by_field_name("arguments")], "indirect handle call")
     return name, arguments(node, lang)
 
