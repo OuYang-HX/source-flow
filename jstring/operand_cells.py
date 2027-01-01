@@ -131,7 +131,7 @@ class _Prefix:
                 _need(focus is not None and _contains(node, focus), "unverified call before indexed read")
             if node.type == "identifier" and node != focus and self.bindings.declaration(node) in self.objects:
                 parent = node.parent
-                _need(parent and parent.type in self.reads
+                _need(parent and (parent.type in self.reads or parent == getattr(self, "getter", None))
                       and children(parent)[0] == node, "storage reference may escape")
             if node.child_count > 256:
                 raise Exhausted("indexed expression size limit exceeded")

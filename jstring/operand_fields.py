@@ -79,15 +79,28 @@ def _plain_class(query, node):
     _need(all(c.type in {"modifiers", "identifier", "class_body"} for c in children(cls)))
     names, constructor = {}, None
     kinds = {b"int": "zero", b"boolean": "false", b"String": "null"}
+    local_types, methods = None, []
     for field in children(cls.child_by_field_name("body")):
+        if field.type == "method_declaration" and hasattr(query, "writers"):
+            methods.append(field)
+            continue
         if not plain and field.type == "constructor_declaration":
             _need(constructor is None and field.child_by_field_name("name").text == hint.text,
                   "ambiguous constructor")
             constructor = field
             continue
-        _need(field.type == "field_declaration" and
-              field.child_by_field_name("type").text in kinds,
-              "expected only plain scalar fields")
+        _need(field.type == "field_declaration", "expected only plain record fields")
+        typ = field.child_by_field_name("type")
+        initial = kinds.get(typ.text)
+        if initial is None:
+            _need(hasattr(query, "writers") and typ.type == "type_identifier",
+                  "expected only plain scalar fields")
+            if local_types is None:
+                from collections import Counter
+                local_types = Counter(c.child_by_field_name("name").text for c in classes)
+            _need(local_types[typ.text] == 1, "expected a unique local reference class")
+            # Byte strings keep reference types disjoint from scalar default tags.
+            initial = typ.text
         for child in children(field):
             if child.type == "modifiers":
                 _need(all(t.type in {"public", "private", "protected"} or t.is_extra for t in child.children))
@@ -96,10 +109,10 @@ def _plain_class(query, node):
             _need(name and not decl.child_by_field_name("dimensions") and not decl.child_by_field_name("value"))
             token = name.text.decode()
             _need(token not in names)
-            names[token] = (name, kinds[field.child_by_field_name("type").text])
+            names[token] = (name, initial)
     _need(names and len(names) <= 64)
     _need(plain or constructor is not None, "missing local constructor")
-    return names, constructor
+    return names, constructor, methods
 
 
 def component(node, lang):
@@ -126,6 +139,16 @@ class _Fields(_Prefix):
             super().copy_slot(slot, original)
 
     def update(self, ins):
+        if (self.lang == "java" and hasattr(self.query, "writers")
+                and ins.action.kind == "expr" and ins.action.value is not None):
+            call = _strip(ins.action.value)
+            if call.type == "method_invocation" and call.child_by_field_name("object"):
+                from .record_accessors import write
+                _need(not ins.conditional and not ins.action.compound)
+                write(self, call)
+                return
+        if hasattr(self, "links") and self.links.update(ins):
+            return
         super().update(ins)
         if self.records and ins.slot in self.objects:
             record, receiver = self.objects[ins.slot]
@@ -135,8 +158,14 @@ class _Fields(_Prefix):
 
     def initialize(self, value):
         if self.lang == "java":
-            fields, ctor = _plain_class(self.query, value)
+            fields, ctor, methods = _plain_class(self.query, value)
             record = _Record(value, {}, fields)
+            if methods:
+                from .record_accessors import summaries
+                record.accessors = summaries(methods, fields)
+            if not hasattr(self, "links") and any(isinstance(kind, bytes) for _, kind in fields.values()):
+                from .record_links import Links
+                self.links = Links(self)
             if ctor is not None:
                 from .record_constructor import populate
                 populate(self, record, ctor)
@@ -153,8 +182,19 @@ class _Fields(_Prefix):
               "expected distinct explicit mapping entries")
         return _Record(value, {k: (v, v) for k, v in items})
 
+    def store(self, ins):
+        result = super().store(ins)
+        if hasattr(self, "links"):
+            self.links.remember(result[2], self.path)
+        return result
+
     def access(self, node):
         pair = component(node, self.lang)
+        if hasattr(self, "links"):
+            _need(pair and pair[1] is not None)
+            record, via, self.path = self.links.resolve(pair[0])
+            self.verify(record, pair[1])
+            return record, via, pair[1]
         _need(pair and pair[0].type == "identifier" and pair[1] is not None, "expected a literal field key")
         base, key = pair
         slot = self.bindings.declaration(base)
@@ -168,6 +208,7 @@ class _Fields(_Prefix):
             _need(key in record.layout.names, "unknown struct member")
         elif self.lang == "java":
             _need(key in record.declared, "field outside the supplied record")
+            _need(not isinstance(record.declared[key][1], bytes), "expected scalar field, not a record link")
             # Instantiate only the requested slot. A branch that leaves the
             # field alone can inherit this value just like an explicit write.
             if hasattr(self.query, "writers") and key not in record.cells:
@@ -183,12 +224,18 @@ class _Fields(_Prefix):
         parts = children(node)
         _need(len(parts) == 2)
         row["member"] = _at(self.query.file, parts[1])
+        if hasattr(self, "links") and self.path:
+            row["receiverLinks"] = self.links.capture(self.path)
         if self.records:
             self.records.evidence(record, key, row)
         return "field", self.sources(record.cells[key], row)
 
 
 def resolve(query, node, row):
+    if (node.type == "method_invocation" and query.unit.lang == "java"
+            and hasattr(query, "writers") and node.child_by_field_name("object")):
+        from .record_accessors import read
+        return read(_Fields(query), node, row)
     if node.type in _Fields.reads:
         return _Fields(query).lookup(node, row)
     return None

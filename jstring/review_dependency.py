@@ -36,8 +36,60 @@ def _native_field(row):
             receiver["byteOffset"]["end"] <= allocation["byteOffset"]["start"])
 
 
+def _links(steps, row, before, lang):
+    allocation = row.get("allocation")
+    if (lang != "java" or row["kind"] != "field" or not _site(allocation)
+            or type(steps) is not list or not 1 <= len(steps) <= 8):
+        return False
+    previous = None
+    for step in steps:
+        if not _clear(step) or not all(_site(step.get(k)) and step[k]["file"] == allocation["file"]
+                                       for k in ("owner", "allocation", "declaration", "store", "input")):
+            return False
+        if previous and step["owner"] != previous:
+            return False
+        previous = step["allocation"]
+        owner = step["owner"]["byteOffset"]
+        at = step["input"]["byteOffset"]
+        if at["end"] > before["byteOffset"]["start"]:
+            return False
+        if "created" in step:
+            if step["created"] is not True or step["input"] != previous or "constructor" in step:
+                return False
+        elif previous["byteOffset"]["end"] > at["start"]:
+            return False
+        if "constructor" in step:
+            if (not _inside(step["owner"], [step["input"]])
+                    or not _inside(step["constructor"], [step["store"]])):
+                return False
+        elif (owner["end"] > step["store"]["byteOffset"]["start"]
+              or step["store"]["byteOffset"]["end"] > at["start"]):
+            return False
+    return previous == allocation
+
+
 def _writer(w, edge, row, nodes, lang):
     if not _clear(w) or not _site(w.get("input")):
+        return False
+    if "delegated" in w:
+        body = w["delegated"]
+        if (lang != "java" or row["kind"] != "field" or "kind" in w or not _clear(body)
+                or not _inside(body.get("method"), [body.get("parameter"), body.get("field"), body.get("source")])
+                or body["method"]["file"] != row["site"]["file"]):
+            return False
+    if w.get("kind") == "setter":
+        method, call = w.get("method"), edge.get("definition")
+        return (lang == "java" and row["kind"] == "field" and _inside(call, [w["input"]])
+                and call["file"] == row["site"]["file"] and w["input"] == nodes[edge["to"]]["site"]
+                and _inside(method, [w.get("parameter"), w.get("field"), w.get("source")])
+                and method["file"] == call["file"] and row["allocation"]["byteOffset"]["end"] <= call["byteOffset"]["start"]
+                and ("links" not in w or _links(w["links"], row, call, lang)))
+    if w.get("kind") == "record-path":
+        return (_site(w.get("store")) and w["store"] == edge.get("definition")
+                and w["input"] == nodes[edge["to"]]["site"]
+                and w["store"]["byteOffset"]["end"] <= w["input"]["byteOffset"]["start"]
+                and _links(w.get("links"), row, w["store"], lang))
+    if "links" in w:
         return False
     if "kind" in w:
         return (lang == "java" and row["kind"] == "field" and w["kind"] == "construction"
@@ -71,14 +123,25 @@ def _writer(w, edge, row, nodes, lang):
 
 def _writes(f, nodes, lang):
     if "writes" not in f:
-        return "writeCount" not in f and not any("valueWrites" in n for n in nodes)
+        return ("writeCount" not in f and "referenceCount" not in f and "accessorCount" not in f
+                and not any("valueWrites" in n or "receiverLinks" in n or "getter" in n for n in nodes))
     from .operand_effects import LANGUAGES
     if f["writes"] != "local" or "storage" not in f or lang not in LANGUAGES:
         return False
-    total = 0
+    total = references = accessors = 0
     defaults = {n["id"] for n in nodes if n["kind"] == "default-value"}
     witnessed = set()
     for row in nodes:
+        if "getter" in row:
+            g = row["getter"]
+            if (not _clear(g) or lang != "java" or row["kind"] != "field"
+                    or not _inside(g.get("method"), [g.get("field")]) or g["method"]["file"] != row["site"]["file"]):
+                return False
+            accessors += 1
+        if "receiverLinks" in row:
+            if not _links(row["receiverLinks"], row, row["site"], lang):
+                return False
+            references += len(row["receiverLinks"])
         for i, edge in enumerate(row.get("edges", ())):
             dest = edge["to"]
             if dest in defaults:
@@ -99,6 +162,13 @@ def _writes(f, nodes, lang):
                 if not _writer(w, row["edges"][i], row, nodes, lang):
                     return False
                 total += 1
+                references += len(w.get("links", ()))
+                accessors += int(w.get("kind") == "setter" or "delegated" in w)
+    if type(f.get("accessorCount", 0)) is not int or accessors != f.get("accessorCount", 0):
+        return False
+    if type(f.get("referenceCount", 0)) is not int or not 0 <= references <= 256 or (
+            f.get("referenceCount", 0) != references):
+        return False
     return witnessed == defaults and type(f.get("writeCount")) is int and f["writeCount"] == total
 
 

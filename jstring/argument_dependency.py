@@ -79,6 +79,15 @@ class _Entry(_Snapshot):
         if getattr(self, "class_inputs", None) and (self.file, self.unit.node) == self.boundary:
             self.formals += tuple(self.class_inputs.values())
 
+    def expand_children(self, node, row, frame):
+        if (frame is None and self.storage == "fields" and hasattr(self, "writers")
+                and node.type == "method_invocation" and node.child_by_field_name("object")):
+            # This call has an explicit receiver. Only the local record model
+            # can justify its body and the state used to read the result.
+            op, refs = self.children(node, row)
+            return op, refs, None
+        return super().expand_children(node, row, frame)
+
     def children(self, node, row):
         if getattr(self, "class_inputs", None) and (self.file, self.unit.node) == self.boundary:
             from .entry_fields import read
@@ -256,6 +265,18 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
     if "writes" in contract:
         result.update(writes="local", writeCount=sum(bool(w) for r in query.nodes for w in r.get("valueWrites", ())))
         result["assumptions"].append("ordinary shared local storage, direct same-file writers with scalar inputs")
+        if lang == "java" and query.storage == "fields":
+            count = sum(len(r.get("receiverLinks", ())) +
+                        sum(len(w.get("links", ())) for w in r.get("valueWrites", ()) if w)
+                        for r in query.nodes)
+            accessors = sum(int("getter" in r) + sum(w.get("kind") == "setter" or "delegated" in w
+                            for w in r.get("valueWrites", ()) if w) for r in query.nodes)
+            if accessors:
+                result.update(accessorCount=accessors)
+                result["assumptions"].append("verified one-statement accessors on local instances")
+            if count:
+                result.update(referenceCount=count)
+                result["assumptions"].append("unambiguous local class references and definite receiver identities")
         if any(r["kind"] == "default-value" for r in query.nodes):
             result["assumptions"].append("Java default values only on fresh field-only classes without explicit initialization")
     if returning:

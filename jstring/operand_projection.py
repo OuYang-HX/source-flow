@@ -104,6 +104,8 @@ def lookup(q, node, row):
     _need(slot in prefix.objects, "no verified allocation for the passed object")
     record, via = prefix.objects[slot]
     row.update(component=node.origin, allocation=_at(q.file, record.site), receiver=_at(q.file, via))
+    if hasattr(prefix, "links") and prefix.links.aliases.get(slot):
+        row["receiverLinks"] = prefix.links.capture(prefix.links.aliases[slot])
     key = q.projections[node.origin]
     if q.storage == "fields":
         if prefix.records:

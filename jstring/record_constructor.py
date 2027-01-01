@@ -11,16 +11,21 @@ def populate(prefix, record, ctor):
     args = children(record.site.child_by_field_name("arguments"))
     params = parameters(ctor, "java")
     _need(1 <= len(args) == len(params) <= 8 and not ctor.child_by_field_name("type_parameters"),
-          "expected one positional scalar constructor")
+          "expected one positional record constructor")
     slots = {}
     for i, (arg, param) in enumerate(zip(args, params, strict=True)):
         _need(param.parent.type == "formal_parameter" and not param.parent.child_by_field_name("dimensions")
-              and param.parent.child_by_field_name("type").text in {b"int", b"boolean", b"String"}
               and param.text not in slots and arg.type in {
                   "identifier", "decimal_integer_literal", "null_literal", "true", "false", "string_literal"},
-              "expected plain scalar constructor arguments")
-        _need(arg.type != "identifier" or prefix.bindings.declaration(arg) not in prefix.objects,
-              "cannot store a container as a scalar")
+              "expected plain constructor arguments")
+        typ = param.parent.child_by_field_name("type").text
+        if typ in {b"int", b"boolean", b"String"}:
+            _need(arg.type != "identifier" or prefix.bindings.declaration(arg) not in prefix.objects,
+                  "cannot store a container as a scalar")
+        else:
+            _need(hasattr(prefix, "links") and arg.type == "identifier", "expected a verified record argument")
+            from .record_links import _check_type
+            _check_type(prefix.links.resolve(arg)[0], typ)
         slots[param.text] = i
     statements = children(ctor.child_by_field_name("body"))
     _need(1 <= len(statements) <= 32, "expected a short field-copy constructor")
@@ -46,6 +51,9 @@ def populate(prefix, record, ctor):
         field = record.declared[key][0].parent.parent
         _need(field.child_by_field_name("type").text == params[i].parent.child_by_field_name("type").text,
               "unsupported field conversion")
+        if isinstance(record.declared[key][1], bytes):
+            prefix.links.write(record, key, args[i], left, ctor)
+            continue
         item = (args[i], record.site)
         record.cells[key] = item
         if not hasattr(prefix, "initializers"):

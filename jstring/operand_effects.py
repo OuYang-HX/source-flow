@@ -78,7 +78,16 @@ def _summary(q, target, lang, active):
     for statement in _body(proc, lang):
         q.spend()
         node = _one(statement) if statement.type == "expression_statement" else statement
-        if node.type in _CALL:
+        if (lang == "java" and q.storage == "fields" and node.type == "method_invocation"
+                and node.child_by_field_name("object")):
+            from .direct_calls import arguments
+            receiver = node.child_by_field_name("object")
+            args = arguments(node, lang)
+            _need(len(args) == 1 and node.named_child_count == 3, "expected a direct setter")
+            dest, src = _slot(params, receiver), _slot(params, args[0])
+            _need(dest != src)
+            stores.append(_Write(dest, src, node, ((proc, None),), args[0]))
+        elif node.type in _CALL:
             nested, mapping = _resolve(q, node, lang)
             slots = [_slot(params, n) for n in mapping]
             for item in _summary(q, nested, lang, active | {proc}):
@@ -137,6 +146,11 @@ def apply(prefix, node):
     q = prefix.query
     target, args = _resolve(q, node, prefix.lang)
     slots = [prefix.bindings.declaration(n) for n in args]
+    if getattr(q, "class_inputs", None) and (q.file, q.unit.node) == q.boundary:
+        from .entry_fields import read
+        for i, arg in enumerate(args):
+            if slots[i] is None and (source := read(q, arg)):
+                slots[i] = source[1][0][0]
     _need(all(s is not None for s in slots), "unbound writer input")
     for effect in _summary(q, target, prefix.lang, set()):
         q.spend(1 + len(effect.steps))
@@ -144,7 +158,13 @@ def apply(prefix, node):
         _need(dest in prefix.objects and src not in prefix.objects, "expected local receiver and scalar input")
         record = prefix.objects[dest][0]
         _need(not record.by_value, "expected shared reference storage")
-        key = _key(prefix, record, effect.target)
+        setter = None
+        if effect.target.type == "method_invocation":
+            from .record_accessors import delegated
+            setter = delegated(record, effect.target)
+            key = setter.key
+        else:
+            key = _key(prefix, record, effect.target)
         if key not in record.cells and len(record.cells) >= 64:
             raise Exhausted("component write limit exceeded")
         # The definition is visible in caller order at this call. Retain
@@ -156,12 +176,19 @@ def apply(prefix, node):
             raise Exhausted("component writer evidence limit exceeded")
         if not hasattr(prefix, "written"):
             prefix.written = {}
-        prefix.written[id(item)] = (item, effect, args[effect.receiver])
+        prefix.written[id(item)] = (item, effect, args[effect.receiver], setter)
 
 
 def record(prefix, values, row):
     paths = []
     for value in values:
+        if hasattr(prefix, "setters") and id(value) in prefix.setters:
+            from .record_accessors import evidence
+            paths.append(evidence(prefix, value))
+            continue
+        if hasattr(prefix, "links") and id(value) in prefix.links.written:
+            paths.append(prefix.links.writer(value))
+            continue
         if hasattr(prefix, "initializers") and id(value) in prefix.initializers:
             from .record_constructor import evidence
             paths.append(evidence(prefix.query.file, prefix.initializers[id(value)]))
@@ -169,11 +196,16 @@ def record(prefix, values, row):
         if not hasattr(prefix, "written") or id(value) not in prefix.written:
             paths.append(None)
             continue
-        (_, outer), effect, arg = prefix.written[id(value)]
+        (_, outer), effect, arg, setter = prefix.written[id(value)]
         file, steps = prefix.query.file, []
         for proc, nested in effect.steps:
             steps.append(dict(call=_at(file, outer), helper=_at(file, proc)))
             outer = nested
-        paths.append(dict(input=_at(file, value[0]), receiver=_at(file, arg),
-                          store=_at(file, effect.target), source=_at(file, effect.source), path=steps))
+        store = effect.target if setter is None else effect.target.child_by_field_name("name")
+        evidence = dict(input=_at(file, value[0]), receiver=_at(file, arg),
+                        store=_at(file, store), source=_at(file, effect.source), path=steps)
+        if setter:
+            from .record_accessors import declaration
+            evidence["delegated"] = declaration(file, setter)
+        paths.append(evidence)
     row["valueWrites"] = paths
