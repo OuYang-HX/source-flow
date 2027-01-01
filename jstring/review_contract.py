@@ -14,7 +14,7 @@ _FIELDS = {
     "text_structure": {"helpers", "model", "token", "quote", "escape", "open", "close"},
     "input_influence": {"helpers", "model", "mask", "nulls", "symbol", "region", "minimum",
                         "check", "token", "quote", "escape", "open", "close"},
-    "object_paths": {"storage"},
+    "object_paths": {"storage", "dispatch"},
     "text_shape": {"helpers", "region", "symbol", "minimum"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra"},
     "handle_state": {"model", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum"},

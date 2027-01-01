@@ -216,6 +216,12 @@ def _bind(ev, file, node, fact, obj):
             _shape(obj, "model", "mask")
         return describe, dict(obj)
     if fact == "object_paths":
+        if "dispatch" in obj:
+            from .allocated_objects import describe
+            _shape(obj, "dispatch")
+            _require(type(obj["dispatch"]) is str and obj["dispatch"] == "allocated",
+                     "expected exact allocation dispatch")
+            return describe, "allocated"
         from .indexed_objects import describe
         _shape(obj, "storage")
         _require(type(obj["storage"]) is str and obj["storage"] == "indexed", "expected indexed storage")

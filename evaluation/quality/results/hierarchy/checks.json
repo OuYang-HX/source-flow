@@ -1,0 +1,27 @@
+{
+  "engine": "c2efca17f645ddf3e540eff68cd68f436c5f6e64f1a0e428601428f997155ac5",
+  "raw": "9f9da1f6fa8150872f8cf59e148eb6000b3d0bb0271cb3c6ed70fc9616fff0a5",
+  "registration": {
+    "cases": "eae144973b00255d752fdf8724b9fd0019576c8970b5ea0e5eaa8758ca745a13",
+    "contract": {
+      "dispatch": "allocated"
+    },
+    "earlier": "d760a44f4301d0767ffcc391048839f0239c47b70d03098f80231d3df1c3a01c",
+    "inventory": "0c92d7a6fd6883dcddff6705af61dee8f7a92cd98451c3c13ac759078d852809",
+    "scripts": {
+      "hierarchy_cases.py": "d9742121601f0b2913a1d509868a888701cbc383764664a6189af2496725c6be",
+      "hierarchy_study.py": "1f1daa499e326c80d70d8088a275a5b8f2e98b1f1260cf916927160d3707dacd",
+      "indexed_study.py": "7ee7d166cb67308dbc3f175966db1c0bb88dd95058496b9aa3ab4cb21353a890",
+      "local_identity.py": "eb816647f1ef69a5937fcd79f26a10812e5c752edd2f47576b7b892f64cf9203",
+      "pointer_bench.py": "77410225e72dec18e91a2c65fbc537836b04e1c3dfd18151173acc718964a815"
+    },
+    "snapshot": "12761ce79c90427e1b42c8c1b94bd2e7132f4498f6ce0022a4e77eb271b4899d"
+  },
+  "scores": "5cc40faaa7929d818e074ae45965bdbdf75bcce86a1e380a3dc713f2a6e1234d",
+  "timesNs": {
+    "lesson-allocated": 82946002,
+    "lesson-default": 20373741,
+    "public-allocated": 45991069,
+    "public-default": 52050043
+  }
+}

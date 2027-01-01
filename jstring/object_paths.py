@@ -85,10 +85,11 @@ def _stored(kind, value):
 class _Class:
     """Declaration order matters for instance initializers."""
 
-    def __init__(self, file, owner):
+    def __init__(self, file, owner, *, hierarchy=False):
         node = owner.node
         _require(node.type == "class_declaration" and node.parent.type == "program"
-                 and not any(node.child_by_field_name(k) for k in ("superclass", "interfaces", "type_parameters"))
+                 and not node.child_by_field_name("type_parameters")
+                 and (hierarchy or not any(node.child_by_field_name(k) for k in ("superclass", "interfaces")))
                  and node.descendant_count <= 8192 and len(file) <= 1024, "unsupported Java class")
         self.file, self.owner = file, owner
         self.fields, self.constructors = {}, {}
