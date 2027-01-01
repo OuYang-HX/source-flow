@@ -1,0 +1,98 @@
+{
+  "answers": {
+    "cpp-batch": "9101ffb6017566f6742edd17029f258bc68342cca2883c68991feec5b3056165",
+    "cpp-single": "9101ffb6017566f6742edd17029f258bc68342cca2883c68991feec5b3056165",
+    "java-batch": "1b8820e9e41790bf81e677ad977c6628e149c92b024c711e4a382e76f81ff8af",
+    "java-single": "1b8820e9e41790bf81e677ad977c6628e149c92b024c711e4a382e76f81ff8af",
+    "javascript-batch": "072cb17ba9f3bbb421337f022132ae166b61aa72ee2424eebca68b3cb2bebb73",
+    "javascript-single": "072cb17ba9f3bbb421337f022132ae166b61aa72ee2424eebca68b3cb2bebb73",
+    "python-batch": "4f84059d6b614b6be8a898c3943bcac2a5a36ff8671a6458c4ef18e5ac840d44",
+    "python-single": "4f84059d6b614b6be8a898c3943bcac2a5a36ff8671a6458c4ef18e5ac840d44"
+  },
+  "engine": "75a5c5e90a03046963f903f81316643182060e27a3fb0130fbe325e013848065",
+  "registration": {
+    "inputs": {
+      "cpp-batch": "222bee151ca210722292b8e3ee26db1bb621cab37e902a2c43e4c2bf034c19c8",
+      "cpp-single": "222bee151ca210722292b8e3ee26db1bb621cab37e902a2c43e4c2bf034c19c8",
+      "java-batch": "c46f60692d5d867f492c48b869102e50871cafbe91797dd3e24b2a90b4a187d6",
+      "java-single": "c46f60692d5d867f492c48b869102e50871cafbe91797dd3e24b2a90b4a187d6",
+      "javascript-batch": "3e003cd09987e8841b458ce39220c28ef1f366f2580be9e58a928f0e8f29d8e1",
+      "javascript-single": "3e003cd09987e8841b458ce39220c28ef1f366f2580be9e58a928f0e8f29d8e1",
+      "python-batch": "e7e3f9e543320a1f3d1efee630fc91ad0d00934282920e5b9910dad3db2c8654",
+      "python-single": "e7e3f9e543320a1f3d1efee630fc91ad0d00934282920e5b9910dad3db2c8654"
+    },
+    "scripts": {
+      "escape_sources.py": "a11bbd2c65197d81e9bc8cebf8d4713ad66603bbd10fcf847e90e718d277d387",
+      "exit_batch.py": "f479cf9c5f7d145b57713004dd1f5391de0d021d2a6c3b6de7dd09dbf6b431f3",
+      "timed_batch.py": "edabda739dd35e044fa0b6870325bd535c734ef841283a68b7be0abc6ec7dcda"
+    }
+  },
+  "samplesNs": {
+    "cpp-batch": [
+      5842965,
+      8727971,
+      5848964,
+      6372564,
+      5949774
+    ],
+    "cpp-single": [
+      13640822,
+      15090306,
+      14142364,
+      13684776,
+      14258940
+    ],
+    "java-batch": [
+      6560128,
+      6603041,
+      7545084,
+      6512278,
+      28263233
+    ],
+    "java-single": [
+      15807872,
+      15881225,
+      18314573,
+      15583444,
+      16525758
+    ],
+    "javascript-batch": [
+      7830262,
+      6700284,
+      6422587,
+      6325985,
+      9448180
+    ],
+    "javascript-single": [
+      14471227,
+      36405379,
+      13821415,
+      17869325,
+      13964085
+    ],
+    "python-batch": [
+      6954572,
+      9480725,
+      6490111,
+      6547378,
+      6221270
+    ],
+    "python-single": [
+      25250483,
+      21482915,
+      20777970,
+      22237812,
+      21136372
+    ]
+  },
+  "timesNs": {
+    "cpp-batch": 5949774,
+    "cpp-single": 14142364,
+    "java-batch": 6603041,
+    "java-single": 15881225,
+    "javascript-batch": 6700284,
+    "javascript-single": 14471227,
+    "python-batch": 6547378,
+    "python-single": 21482915
+  }
+}

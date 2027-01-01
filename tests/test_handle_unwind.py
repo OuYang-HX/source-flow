@@ -222,3 +222,17 @@ class HandleUnwind(TestCase):
             f["paths"][0]["jumps"][-1][k] = v
             f["evidenceTag"] = digest({k: v for k, v in f.items() if k != "evidenceTag"})
             self.assertTrue(select(report, QUEUE)[0])
+
+    def test_cleanup_at_the_tail_of_cleanup(self):
+        src = """def paint():
+    x = issue(1)
+    try:
+        raise ValueError()
+    finally:
+        try:
+            color(x)
+        finally:
+            retire(x)
+"""
+        f = self.check("brush.py", src, [])
+        self.route(f, 0, "throw", "throw finally finally end end")

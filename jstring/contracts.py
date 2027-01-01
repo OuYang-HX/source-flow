@@ -492,6 +492,11 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "call_contexts":
         from .call_contexts import _IDENTIFIER, describe
         model = obj.get("model")
+        if model=="exception-escape":
+            from .exception_calls import describe
+            _shape(obj,"model","branches")
+            _require(obj["branches"]=="zero-tests","expected zero-tests on direct exception calls")
+            return describe,dict(obj)
         if model in ("shared-callback", "callback-operation"):
             from .callback_bindings import describe
             keys = ("register",) if model == "shared-callback" else ("register", "operation")

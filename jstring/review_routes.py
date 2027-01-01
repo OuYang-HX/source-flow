@@ -10,6 +10,9 @@ def _check(fact, side, path):
     if fact.get("comparison") != "absent":
         return "unknown", None
     model = fact.get("model")
+    if model=="exception-escape":
+        from .exception_call_review import verify
+        return verify(fact,side,path)
     if model in ("shared-callback", "callback-operation"):
         from .callback_review import verify
         return verify(fact, side, path)
@@ -47,6 +50,9 @@ def select_routes(report):
 def brief(fact):
     """Keep at most three positions per witness, with explicit omission."""
     from .git_snapshot import validate_path
+    if fact.get("model")=="exception-escape":
+        from .exception_calls import brief as explain
+        return explain(fact)
     if fact.get("model") in ("shared-callback", "callback-operation"):
         from .callback_review import brief as compact
         return compact(fact)

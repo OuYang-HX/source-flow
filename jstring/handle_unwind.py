@@ -38,6 +38,12 @@ def _rows(node,lang):
 
 
 class _Walk:
+    jump = staticmethod(_jump)
+
+    @staticmethod
+    def category_name(category):
+        return category
+
     def __init__(self,callers,file,lang,owner,initial):
         _check(lang in LANGUAGES,_BAD)
         self.lang,self.owner = lang,owner
@@ -110,8 +116,8 @@ class _Walk:
         return accepted,alias
 
     def handle(self,path,stop,handlers,depth):
-        names = {stop.category}
-        name = stop.category
+        name = self.category_name(stop.category)
+        names = {name}
         while self.typed and self.typed.parents[name]:
             name = self.typed.parents[name]
             names.add(name)
@@ -123,7 +129,7 @@ class _Walk:
                 _check(alias not in path.env and alias not in path.reserved and
                        alias.decode() not in path.functions and alias.decode() not in path.external,
                        "shadowed handler binding")
-            _jump(path,"catch",clause)
+            self.jump(path,"catch",clause)
             body = _rows(routes._clause_body(clause),self.lang)
             yield from self.block(path,body,depth+1,(stop.category,alias))
             return
@@ -154,21 +160,21 @@ class _Walk:
                 if not final:
                     yield current,pending
                     continue
-                _jump(current,"finally",final)
+                self.jump(current,"finally",final)
                 now = (pending.category,None) if pending and pending.kind=="throw" else active
                 cleanup = _rows(routes._clause_body(final),self.lang)
                 for result,override in self.block(current,cleanup,depth+1,now):
-                    _jump(result,"end",final)
+                    self.jump(result,"end",final)
                     yield result,override or pending
 
     def statement(self,path,stmt,depth,active):
         path.charge()
         if bare_return(stmt,self.lang):
-            _jump(path,"return",stmt)
+            self.jump(path,"return",stmt)
             yield path,_Transfer("return",stmt)
         elif stmt.type in ("raise_statement","throw_statement"):
             category = self.thrown(stmt,active)
-            _jump(path,"throw",stmt)
+            self.jump(path,"throw",stmt)
             yield path,_Transfer("throw",stmt,category)
         elif stmt.type=="try_statement":
             yield from self.protect(path,stmt,depth,active)
@@ -250,7 +256,8 @@ def verified(part,file,prev,owner):
         site,kind = j["site"],j["kind"]
         span = site["byteOffset"]
         at = span["end"] if kind=="end" else span["start"]
-        if (not prev<at<=end or span["end"]>end or stack and span["end"]>stack[-1][0]["byteOffset"]["end"]
+        # Nested Python suites can end at exactly the same byte.
+        if (not (prev<at<=end or kind=="end" and prev==at) or span["end"]>end or stack and span["end"]>stack[-1][0]["byteOffset"]["end"]
                 or not interval(j["events"],j["tests"],at)):
             return False
         prev,ev,test = at,j["events"],j["tests"]

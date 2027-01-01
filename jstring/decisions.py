@@ -184,6 +184,8 @@ def _observations(items):
             key = q.file, q.start, q.end
         elif q.fact == "handle_state":
             key = q.file
+        elif q.fact=="call_contexts" and q.contract.get("model")=="exception-escape":
+            key = q.file, q.fact
         else:
             continue
         if key in seen:
@@ -264,12 +266,15 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                                 _alignment.record(row["facts"][name], *projected.pop())
                             decision = _answer(row, name)
                         elif (len(items) > 1 and type(item) is Request
-                              and name in ("value_schema", "text_acceptance", "text_shape", "text_structure", "handle_state", "input_influence",
-                                           "argument_dependency", "argument_policy")):
+                              and (name in ("value_schema", "text_acceptance", "text_shape", "text_structure", "handle_state", "input_influence",
+                                            "argument_dependency", "argument_policy")
+                                   or name=="call_contexts" and type(item.contract) is dict
+                                   and item.contract.get("model")=="exception-escape")):
                             if repeated is None:
                                 repeated = _observations(items)
                             if name not in ("text_acceptance","value_schema") and (
-                                    item.file if name == "handle_state" else key) not in repeated:
+                                    item.file if name == "handle_state" else
+                                    (item.file,name) if name=="call_contexts" else key) not in repeated:
                                 row = assess_node(view, item.file, node, name, item.contract)
                             else:
                                 from functools import partial
@@ -282,7 +287,7 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                                                         recognizers=recognizers)
                                 if observations is None:
                                     observations = {"finite": {}, "handle_state": {}, "argument_dependency": {},
-                                                    "value_schema": {}, "schemas": {}}
+                                                    "value_schema": {}, "schemas": {}, "call_contexts": {}}
                                 group = "argument_dependency" if name == "argument_policy" else name
                                 group = group if group in observations else "finite"
                                 # A single-use site may still share a word grammar,
