@@ -1,4 +1,4 @@
-# source-flow 0.167.0
+# source-flow 0.168.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -215,7 +215,7 @@ uv run --no-sync python -m jstring inspect examples/interproc/Panel.java \
 | [`inferred_constraints`、`finite_influence`](evaluation/quality/numeric.md) | 结果比静态类型的范围更小吗？只改变一个形参会改变结果吗？ | Java 整数表达式的额外限制，含[调用适用性和返回位置](evaluation/quality/calls.md)、[接收者与实现定位](evaluation/quality/projections.md)。形参影响需要明确给出有限输入区间 |
 | [`native_updates`、`go_updates`、`number_bits`](evaluation/quality/numeric.md) | 一次赋值或位操作保留了数学整数结果吗？ | C、C++ 的数据模型和输入区间，Go 的计数器更新，JavaScript、TypeScript、TSX 的 Number 位操作，可[单独查询无变量表达式](evaluation/quality/number.md) |
 | [`partition_state`、`partition_constraints`](evaluation/quality/partitions.md) | 多次读取同一布尔参数时，哪些整数结果能一起出现？ | Java，最多按四个布尔形参的入口值分组，给出实际组数、预算回退与未解析调用标记 |
-| [`guarded_events`、`event_balance`](evaluation/quality/partitions.md) | 计入守卫后，约定的顺序是否成立？当前余额和此前每一步是否在界内？ | 传入事件的精确位置与转移表或增减量。按结构路径或受支持的布尔输入给出见证和未知原因。用 [`comparison="condition"`](evaluation/quality/gouache.md) 检查整个 `if` 的条件是否与允许状态一致 |
+| [`guarded_events`、`event_balance`](evaluation/quality/partitions.md) | 计入守卫后，约定的顺序是否成立？当前余额和此前每一步是否在界内？ | 传入事件的精确位置与转移表或增减量。按结构路径或受支持的布尔输入给出见证和未知原因。用 [`comparison="condition"`](evaluation/quality/gouache.md) 检查整个 `if` 的条件是否与允许状态一致，支持[局部布尔量](evaluation/quality/local_flags.md) |
 | [`integer_state`、`integer_constraints`](evaluation/quality/storage.md) | 整数存入窄类型、经运算或调用后还可能取什么值？ | Java 声明位宽、局部副作用、字段和数组单元。对外数值受 JSON 可精确表示范围限制 |
 | [`int_summaries`](evaluation/quality/int_summaries.md) | 哪些输入组合会使方法的整数运算改变数学结果？ | Java 静态方法，明确给出各参数闭区间。最多 128 组输入，提供运算与调用位置 |
 | [`exception_routes`](evaluation/quality/exception_routes.md) | 抛出的异常如何越过处理和清理代码？ | Java 和 Python 的显式异常，分别报告原异常和最终退出方式 |
@@ -482,7 +482,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-[原始证据表](evaluation/quality/results/easel/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。运行 `python -m evaluation.quality.layers` 查看最新统计，或 `python -m evaluation.quality.layers 1094 --language sql` 核对某个位置的契约和来源。0.167 按最强证据去重后，340 个编号至少有一项练习，其中公开教学专项计分 7、条件事实 257、仅语法例对 76。其余 617 个编号仍没有练习。原始表和 `gaps` 保留历史统计。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
+[原始证据表](evaluation/quality/results/easel/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。运行 `python -m evaluation.quality.layers` 查看最新统计，或 `python -m evaluation.quality.layers 1094 --language sql` 核对某个位置的契约和来源。0.168 按最强证据去重后，340 个编号至少有一项练习，其中公开教学专项计分 7、条件事实 257、仅语法例对 76。其余 617 个编号仍没有练习。原始表和 `gaps` 保留历史统计。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
 
 [固定 6 类 Java 场景的同口径对照](evaluation/quality/numeric.md)中，ast-grep 初筛后送审 47,669 项，接入默认数据流后送审 42,385 项，可选位宽与作用域分析进一步减到 39,891 项。后一组依靠场景回退保留 13,592 个原正例。取消回退、只看精确命中会漏掉 25 个，仍有 26,299 个反例进入队列。这是教学样例中的实验配置。不同编号的评分分母和单位各自独立。
 
@@ -616,6 +616,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.168 局部布尔值与分支写回](evaluation/quality/local_flags.md) 在十种语法中按输入行跟踪变量。两个等价改写各从 280 道留审降到 163 道，24 道缺少包子句的 Go 题仍未知。
 
 [0.167 Java 隐式接收对象和递归](evaluation/quality/completion_heap.md) 区分未到达、调用超限和缺少证据。公开题新增 3 对确认未正常到达，别名评分未变。
 

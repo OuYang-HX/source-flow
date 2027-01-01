@@ -178,7 +178,7 @@ def _atomic(unit, site, names, function):
     return True
 
 
-def _compile(flow, file, unit, graph, boolean_inputs=False):
+def _compile(flow, file, unit, graph, boolean_inputs=False, *, boolean_locals=False):
     """Precompute disjoint edge masks once for all contracts on this function."""
     slots = _formals(flow, file, unit, boolean_inputs=boolean_inputs)
     count = 1 << len(slots)
@@ -196,6 +196,27 @@ def _compile(flow, file, unit, graph, boolean_inputs=False):
     edges = [[] for _ in graph["blocks"]]
     for edge in graph["edges"]:
         edges[edge["from"]].append((edge["to"], edge["kind"]))
+    if boolean_locals:
+        from .local_flags import compile_rows
+        calls = compile_rows(unit, graph, edges, masks, full, function)
+    else:
+        calls = _fixed_rows(unit, graph, edges, masks, full, names, function)
+    assumptions = ["valid ordinary function", "all parameters are immutable primitive Boolean values",
+                   "normal completion of atomic evaluations", "finite visits only"]
+    if boolean_locals:
+        assumptions.append("acyclic control with initialized primitive Boolean locals")
+    if calls:
+        assumptions.append("standalone calls terminate normally without side effects")
+    if unit.lang in _TS | {"python"}:
+        assumptions.append("all actual arguments satisfy the supplied Boolean annotations")
+    if boolean_inputs:
+        assumptions.append("caller supplies a primitive Boolean for every JavaScript parameter")
+    if unit.lang in {"c", "cpp"}:
+        assumptions.append("no external preprocessing or nonlocal transfers")
+    return slots, edges, assumptions
+
+
+def _fixed_rows(unit, graph, edges, masks, full, names, function):
     calls = False
     for owner, block, outgoing in zip(unit.cfg.block_nodes(), graph["blocks"], edges, strict=True):
         kind = block["kind"]
@@ -214,21 +235,12 @@ def _compile(flow, file, unit, graph, boolean_inputs=False):
             if kind != "entry":
                 calls |= _atomic(unit, owner, names, function)
             outgoing[0] = outgoing[0][0], full
-    assumptions = ["valid ordinary function", "all parameters are immutable primitive Boolean values",
-                   "normal completion of atomic evaluations", "finite visits only"]
-    if calls:
-        assumptions.append("standalone calls terminate normally without side effects")
-    if unit.lang in _TS | {"python"}:
-        assumptions.append("all actual arguments satisfy the supplied Boolean annotations")
-    if boolean_inputs:
-        assumptions.append("caller supplies a primitive Boolean for every JavaScript parameter")
-    if unit.lang in {"c", "cpp"}:
-        assumptions.append("no external preprocessing or nonlocal transfers")
-    return slots, edges, assumptions
+    return calls
 
 
 class _Cache:
-    def __init__(self):
+    def __init__(self, *, boolean_locals=False):
+        self.boolean_locals = boolean_locals
         self.results = OrderedDict()
         self.weight = 0
 
@@ -236,7 +248,8 @@ class _Cache:
         key = (file, unit.node, boolean_inputs)
         if key not in self.results:
             try:
-                program, issue = _compile(flow, file, unit, graph, boolean_inputs), None
+                program = _compile(flow, file, unit, graph, boolean_inputs, boolean_locals=self.boolean_locals)
+                issue = None
             except (_Unknown, Unresolved, _ScopeUnknown) as exc:
                 program, issue = None, str(exc)
             weight = len(graph["blocks"]) if program else 1
@@ -304,17 +317,26 @@ def _routes(edges, arity, target, table, initial, *, true_mask=None):
     return witnesses, reached.bit_count()
 
 
+def _program(flow, file, unit, graph, boolean_inputs, boolean_locals, key):
+    if boolean_locals:
+        key = "_local_flags_cache"
+    cache = getattr(flow, key, None)
+    if cache is None:
+        cache = _Cache(boolean_locals=boolean_locals)
+        setattr(flow, key, cache)
+    return cache.get(flow, file, unit, graph, boolean_inputs)
+
+
 def describe(flow, file: str, node: Node, unit, *, contract: ProtocolContract | None = None,
-             boolean_inputs: bool = False) -> dict:
+             boolean_inputs: bool = False, boolean_locals: bool = False) -> dict:
     """Observe a typed event protocol at a statement or the ordinary exit."""
     try:
-        _check(type(boolean_inputs) is bool, _SHAPE)
-        _validate(flow, file, node, unit, contract, literal_returns=True)
+        _check(type(boolean_inputs) is bool and type(boolean_locals) is bool, _SHAPE)
+        _validate(flow, file, node, unit, contract, literal_returns=True,
+                  defer_rust_conditions=boolean_locals, defer_rust_locals=boolean_locals)
         graph, target, sites = _anchors(file, node, unit, contract)
-        cache = getattr(flow, "_guarded_event_cache", None)
-        if cache is None:
-            cache = flow._guarded_event_cache = _Cache()
-        slots, edges, assumptions = cache.get(flow, file, unit, graph, boolean_inputs)
+        slots, edges, assumptions = _program(flow, file, unit, graph, boolean_inputs, boolean_locals,
+                                            "_guarded_event_cache")
         table = {site["block"]: row for site, row in zip(sites, contract.transitions, strict=True)}
         witnesses, reached = _routes(edges, len(slots), target["block"], table, contract.initial)
     except (_Unknown, ValueError, RecursionError, OverflowError) as exc:

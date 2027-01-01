@@ -58,13 +58,13 @@ def _table(file, contract):
 
 
 def _locations(flow, file, node, unit, contract, *, literal_returns=False, ticket_returns=False,
-               defer_rust_conditions=False):
+               defer_rust_conditions=False, defer_rust_locals=False):
     events = contract.events
     # The shared function, tree, language, preprocessing and syntax checks
     # need only one walk. Check the remaining anchors by declaration identity.
     _bind(flow, file, node, unit, OrderContract(contract.file, contract.node, events[0]),
           literal_returns=literal_returns, ticket_returns=ticket_returns,
-          defer_rust_conditions=defer_rust_conditions)
+          defer_rust_conditions=defer_rust_conditions, defer_rust_locals=defer_rust_locals)
     if (contract.phase == "exit") != (node == unit.node):
         raise _Unknown("select the whole function only for its normal exit")
     if any(enclosing(e) != unit.node for e in events[1:]):
@@ -72,10 +72,11 @@ def _locations(flow, file, node, unit, contract, *, literal_returns=False, ticke
 
 
 def _validate(flow, file, node, unit, contract, *, literal_returns=False, ticket_returns=False,
-              defer_rust_conditions=False):
+              defer_rust_conditions=False, defer_rust_locals=False):
     _table(file, contract)
     _locations(flow, file, node, unit, contract, literal_returns=literal_returns,
-               ticket_returns=ticket_returns, defer_rust_conditions=defer_rust_conditions)
+               ticket_returns=ticket_returns, defer_rust_conditions=defer_rust_conditions,
+               defer_rust_locals=defer_rust_locals)
 
 
 def _ordinary(flow, file, node, unit, contract, plans):

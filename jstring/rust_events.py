@@ -72,10 +72,11 @@ def _value(node, ticket_returns):
         _require(node.type in _VALUES)
 
 
-def _let(node, ticket_returns):
+def _let(node, ticket_returns, defer_rust_locals):
     _plain_name(_field(node, "pattern"))
     value = _field(node, "value")
-    _value(value, ticket_returns)
+    if not defer_rust_locals:
+        _value(value, ticket_returns)
     _require(not node.child_by_field_name("alternative"))
     _require(all(c == value or c.type in _VALUES | {"mutable_specifier", "primitive_type"} for c in children(node)))
 
@@ -97,7 +98,7 @@ def _return_literal(expr, result):
     return int(item.text) < (1 << (int(result[1:]) - int(result.startswith(b"i"))))
 
 
-def _statements(body, result=None, *, ticket_returns=False, defer_rust_conditions=False):
+def _statements(body, result=None, *, ticket_returns=False, defer_rust_conditions=False, defer_rust_locals=False):
     # Store the nesting level and whether an unlabeled loop surrounds the
     # statement. Only the guarded model may allow a primitive return literal.
     pending = [(body, 0, False)]
@@ -121,7 +122,7 @@ def _statements(body, result=None, *, ticket_returns=False, defer_rust_condition
             if statement.type == "empty_statement":
                 continue
             if statement.type == "let_declaration":
-                _let(statement, ticket_returns)
+                _let(statement, ticket_returns, defer_rust_locals)
                 continue
             wrapped = statement.type == "expression_statement"
             expr = _single(statement) if wrapped else statement
@@ -136,7 +137,8 @@ def _statements(body, result=None, *, ticket_returns=False, defer_rust_condition
                          "expected a bare Rust transfer")
             elif expr.type == "assignment_expression":
                 _require(wrapped)
-                _value(_field(expr, "right"), ticket_returns)
+                if not defer_rust_locals:
+                    _value(_field(expr, "right"), ticket_returns)
                 _plain_name(_field(expr, "left"))
             elif expr.type == "if_expression":
                 pending.append((expr, depth + 1, loop))
@@ -147,7 +149,7 @@ def _statements(body, result=None, *, ticket_returns=False, defer_rust_condition
 
 
 def validate(function: Node, *, literal_returns=False, ticket_returns=False,
-             defer_rust_conditions=False):
+             defer_rust_conditions=False, defer_rust_locals=False):
     """Check the whole selected unit before either event contract uses its graph."""
     root = function.parent
     _require(function.type == "function_item" and root and root.type == "source_file"
@@ -177,7 +179,7 @@ def validate(function: Node, *, literal_returns=False, ticket_returns=False,
                  "expected a plain Rust scalar parameter")
         _plain_name(_field(param, "pattern"))
     _statements(_field(function, "body"), value_type, ticket_returns=ticket_returns,
-                defer_rust_conditions=defer_rust_conditions)
+                defer_rust_conditions=defer_rust_conditions, defer_rust_locals=defer_rust_locals)
 
 
 def anchor(node: Node, owner: Node):

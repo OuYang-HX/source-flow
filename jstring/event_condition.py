@@ -2,7 +2,7 @@
 from .arguments import _at
 from .event_order import _Unknown
 from .event_protocol import _anchors, _validate
-from .guarded_events import _Cache, _check, _routes
+from .guarded_events import _check, _program, _routes
 from .model import children
 from .structure import position
 
@@ -23,11 +23,12 @@ def unknown(reason):
                 events=[], witnesses=[])
 
 
-def describe(flow, file, node, unit, *, contract, boolean_inputs=False):
+def describe(flow, file, node, unit, *, contract, boolean_inputs=False, boolean_locals=False):
     try:
         # The guarded compiler checks every branch and loop, including unreachable ones.
-        _validate(flow, file, node, unit, contract, literal_returns=True, defer_rust_conditions=True)
-        _check(contract.phase == "before" and type(boolean_inputs) is bool,
+        _validate(flow, file, node, unit, contract, literal_returns=True,
+                  defer_rust_conditions=True, defer_rust_locals=boolean_locals)
+        _check(contract.phase == "before" and type(boolean_inputs) is bool and type(boolean_locals) is bool,
                "expected a before-condition observation")
         graph, target, sites = _anchors(file, node, unit, contract, locate_target=_target)
         owners = unit.cfg.block_nodes()
@@ -36,10 +37,8 @@ def describe(flow, file, node, unit, *, contract, boolean_inputs=False):
             _check(owner.type == "expression_statement" and len(children(owner)) == 1
                    and children(owner)[0].type in {"call", "call_expression", "method_invocation"},
                    "expected a standalone marker call")
-        cache = getattr(flow, "_event_condition_cache", None)
-        if cache is None:
-            cache = flow._event_condition_cache = _Cache()
-        slots, edges, assumptions = cache.get(flow, file, unit, graph, boolean_inputs)
+        slots, edges, assumptions = _program(flow, file, unit, graph, boolean_inputs, boolean_locals,
+                                            "_event_condition_cache")
         block = target["block"]
         # Compilation preserves the order of outgoing edges, including parallel edges.
         labels = [edge["kind"] for edge in graph["edges"] if edge["from"] == block]

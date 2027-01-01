@@ -868,6 +868,12 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
             _require(type(obj["comparison"]) is str and obj["comparison"] == "condition"
                      and obj.get("phase") == "before", "expected condition comparison before an if")
             extra += ("comparison",)
+        if fact == "guarded_events" and "locals" in obj:
+            from functools import partial
+            _require(type(obj["locals"]) is str and obj["locals"]=="boolean",
+                     "expected the Boolean local model")
+            extra += ("locals",)
+            describe = partial(describe, boolean_locals=True)
         declarations = None
         if fact == "alias_events" and "declarations" in obj:
             declarations = obj["declarations"]
