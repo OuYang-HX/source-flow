@@ -58,3 +58,6 @@ answer = Inspector({"Mural.java": code}).decide(request).answer["facts"]["object
 - Loops2 的递归构造触及调用上限，2 对保留预算耗尽。未证明终止性。
 
 这两类结果都保留在别名未知中。对照 0.143 的每个位置，引用对、到达行和已有正常与异常结论都未变。另加 0.166 的[容器遍历](encounter.md)后，仍为 63 对一致、1 对分歧、10 对未知。此组没有新增 CWE 计分。
+
+
+在 0.182 可另选[活动调用状态](recursive_heap.md)，补充重复下降的控制证据。

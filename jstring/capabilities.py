@@ -77,7 +77,7 @@ _EXAMPLES = {
                         {"model": "sql-structure", "nulls": "possible", "mask": 1, "check": "dfa",
                          "alphabet": "~", "initial": 0, "accepting": "01", "transitions": [[1,0],[0,1]]},
                         {"model": "symbol", "symbol": "~", "region": "leading", "minimum": 1, "mask": 1}],
-    "object_paths": [{"scope": "members"}, {"scope": "completion"}, {"scope": "iteration"}, {"storage": "indexed"}, {"dispatch": "allocated"},
+    "object_paths": [{"scope": "members"}, {"scope": "completion"}, {"scope": "cycles"}, {"scope": "iteration"}, {"storage": "indexed"}, {"dispatch": "allocated"},
                      {"storage": "indexed", "dispatch": "allocated"}],
     "text_acceptance": [
         dict(actual=dict(kind="rewrite", steps=[dict(op="normalize",form="NFC"),

@@ -492,8 +492,11 @@ def _fact_summary(side: dict) -> dict:
                 info.update(point=fact["point"], allocations=len(fact["allocations"]),
                             callCount=len(fact["calls"]), fields=len(fact["fields"]),
                             assumptions=fact["assumptions"])
-            if name == "object_paths" and fact.get("scope") == "completion":
-                info.update(scope="completion", controlComplete=fact["controlComplete"])
+            if name == "object_paths" and fact.get("scope") in ("completion","cycles"):
+                info.update(scope=fact["scope"], controlComplete=fact["controlComplete"])
+                if "cycles" in fact:
+                    info.update(recursiveInputs=[r["mask"] for r in fact["cycles"]],
+                                cycleLengths=[len(r["frames"])-1 for r in fact["cycles"]])
             if name == "object_paths" and fact.get("storage") == "indexed":
                 info.update(storage="indexed", indexedAccesses=len(fact["accesses"]))
             if name == "object_relations" and "groups" in fact:

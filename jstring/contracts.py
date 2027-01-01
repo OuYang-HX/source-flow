@@ -259,11 +259,11 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "object_paths":
         if "scope" in obj:
             _shape(obj, "scope")
-            _require(type(obj["scope"]) is str and obj["scope"] in ("members", "completion", "iteration"),
-                     "expected the members, completion or iteration scope")
+            _require(type(obj["scope"]) is str and obj["scope"] in ("members", "completion", "cycles", "iteration"),
+                     "expected the members, completion, cycles or iteration scope")
             if obj["scope"] == "iteration":
                 from .encounter_heap import describe
-            elif obj["scope"] == "completion":
+            elif obj["scope"] in ("completion","cycles"):
                 from .completion_heap import describe
             else:
                 from .member_heap import describe

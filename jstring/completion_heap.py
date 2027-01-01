@@ -185,7 +185,11 @@ def describe(flow, file, node, unit, *, contract):
     try:
         _require(unit and unit.lang=="java" and isinstance(flow.resolver,TypedCalls),
                  "expected Java object paths")
-        query = Completion(flow)
+        if contract=="cycles":
+            from .recursive_heap import Cycles
+            query = Cycles(flow)
+        else:
+            query = Completion(flow)
         result.update(query.describe(file,node,unit),status="solved")
     except (IndexLimit, _Capacity, SyntaxIndexExhausted, Exhausted, RecursionError) as exc:
         result.update(status="exhausted",reasons=[str(exc) or "completion limit exceeded"])
@@ -193,6 +197,10 @@ def describe(flow, file, node, unit, *, contract):
         result.update(reasons=[str(exc) or "unsupported completion"])
     if query and len(query.outcomes)==query.worlds and result["status"]!="exhausted":
         result.update(controlComplete=True,outcomes=query.outcomes,transfers=query.transfers)
+        if contract=="cycles":
+            from .recursive_heap import NOTE
+            result.update(cycles=query.cycles)
+            result["assumptions"].append(NOTE)
         result["assumptions"].extend([
             "valid ordinary Java declarations in the supplied snapshot with standard java.lang bindings",
             "independent Boolean inputs, sequential execution, no implicit external or asynchronous failures",
