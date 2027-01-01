@@ -1,0 +1,58 @@
+{
+  "engine": "713f0256f9f5df6407d41967d75269804b926da2003590b2ea6ded36cf70e98b",
+  "raw": "3e0e295bc18de7f6e59c2e62a5c2a5206fe4ad64af259f4340b632563fb9a489",
+  "registration": {
+    "calls": "0af3469ce02dbb5e7605b4cd6ffeb7df186c0f7e2f2b03d7b963a77d162f166a",
+    "cases": "17c198e487ec5730529bfc205d471695de46a79ae76a54168923a08b3eaaedee",
+    "casesRule": "42903c384578a809f77634c0b7824f009ff7bd3726cff37390d723a5ccdd76d1",
+    "models": {
+      "absolute": 36,
+      "backCancel": 30,
+      "backParent": 28,
+      "backRepeat": 31,
+      "backRoot": 29,
+      "backStart": 38,
+      "boundary": 22,
+      "cancellation": 26,
+      "doubleRoot": 40,
+      "parent": 24,
+      "relative": 23,
+      "repeated": 27,
+      "rootedParent": 25,
+      "slash": 37,
+      "volume": 39
+    },
+    "scripts": {
+      "album_name_cards.py": "df0b8f8772aef04739903f34df7162544869d25f4d63582d2d1d1c594a6596d9",
+      "album_names_study.py": "f91614062498b25cc438af01675ce1fe761d72fc456d79c2cc2f258f57c8ceb4",
+      "album_style_cards.py": "64d5dec8140766fc062bbefe57d0aa73859b987dc3938419338a98d22886d7a5",
+      "argument_selector.py": "c24fc8305afdf2704098cf90a953bfc84c38cf668b284cca71686b7969b94dab",
+      "call_observations.py": "b03880e4a6ab139c32a7ed05077eeebaced7008ae60c0266210d5c4f1337c7b9",
+      "caption_trial.py": "419e6d51faae37f643a8c62d7802e7439104d005d0fb7b76f76a7999963cc65b",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "framing_cases.py": "311599cca53ecf07a8ce45a51b35fe8d15558feb69a4a6b5ac3d011959965454",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "native_ribbons_fixed_study.py": "7a8b15c6c4764501ce13097983bd94cfc081c64ed6debe091b5411516fd8252c",
+      "native_ribbons_study.py": "45b2da4d77f666565ad8e742f9188d11ecfdc4070a2367516265762c8f853d48",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "record_panel.py": "3457b9735cf50bdab30dd2ebf8c275adda59fd7ec0f254543bfc7624dfac92ac",
+      "rewrites_study.py": "fc36dd8aec57a041ec5ec019e1c9259e3a59f1ede1be01ac96d223b3a199e2f2",
+      "site_panel.py": "a574bfe2a05efc0813752e08ad40cc374e157476fe4210b6a94d42dd508b8f46"
+    }
+  },
+  "scores": "26ff195c73dd221e393ffcbcd36b77cb987d3e021a54c49c564e0b24f1e1c7df",
+  "timesNs": {
+    "proc": {
+      "locate": 263116001,
+      "plain": 66649873,
+      "queue": 108756835,
+      "review": 1192399792
+    },
+    "sql": {
+      "locate": 80436209,
+      "plain": 5425490,
+      "queue": 8861609,
+      "review": 66790644
+    }
+  }
+}

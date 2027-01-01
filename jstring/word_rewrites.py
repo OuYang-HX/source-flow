@@ -7,7 +7,7 @@ from .decision_errors import Exhausted
 _NOTE = "explicit text operations before recognition, not inferred runtime substitutions"
 _FORMS = ("NFC", "NFD", "NFKC", "NFKD")
 _SCOPES = ("all", "first", "last", "prefix", "suffix")
-_TESTS = ("allow", "deny", "pattern", "counted")
+_TESTS = ("allow", "deny", "pattern", "counted", "hierarchy")
 _MAX = 4096
 
 

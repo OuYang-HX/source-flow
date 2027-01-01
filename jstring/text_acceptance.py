@@ -25,6 +25,9 @@ def _compile(spec, recognizers):
     from .contracts import _require, _shape
     _require(type(spec) is dict and type(spec.get("kind")) is str, "expected an acceptance condition")
     kind = spec["kind"]
+    if kind == "hierarchy":
+        from .word_hierarchy import bind
+        return bind(spec)
     if kind == "rewrite":
         from .word_rewrites import bind
         return bind(spec, recognizers)
@@ -133,6 +136,9 @@ def _accept(data, values, bound):
                 comparison="unreachable" if not reached else "present" if diff else "absent",
                 actualRows=list(_row_ids(actual)), expectedRows=list(_row_ids(expected)),
                 disputed=list(_row_ids(diff)))
+    if any(opts[s].get("test",opts[s])["kind"] == "hierarchy" for s in ("actual","expected")):
+        from .word_hierarchy import describe
+        describe(opts, data)
     data["assumptions"].append(_NOTE)
     return data
 
@@ -172,7 +178,7 @@ def check(f, side, path):
     kinds = (f.get("actualKind"), f.get("expectedKind"))
     proof = f.get("evidence")
     if (_NOTE not in f["assumptions"] or direction not in _DIRECTIONS
-            or any(k not in ("allow","deny","pattern","counted","rewrite") for k in kinds)
+            or any(k not in ("allow","deny","pattern","counted","rewrite","hierarchy") for k in kinds)
             or type(params) is not list or len(params)>16 or type(size) is not int or not 1 <= size <= _LIMIT
             or not all(_point(p,path) for p in params)
             or type(proof) is not list or not 1 <= len(proof) <= 256
@@ -197,7 +203,18 @@ def check(f, side, path):
         from .word_rewrites import valid
         if not valid(f.get("rewrites"),kinds,f["assumptions"]):
             return bad
-        return None, (scope, f.get("nulls"), direction, kinds, f["rewrites"])
-    if "rewrites" in f:
+    elif "rewrites" in f:
         return bad
-    return None, (scope, f.get("nulls"), direction, kinds)
+    sides = {side for side,kind in zip(("actual","expected"), kinds)
+             if kind == "hierarchy" or kind == "rewrite" and f["rewrites"][side]["test"] == "hierarchy"}
+    model = (scope, f.get("nulls"), direction, kinds)
+    if "rewrites" in f:
+        model += (f["rewrites"],)
+    if sides:
+        from .word_hierarchy import valid as valid_hierarchy
+        if not valid_hierarchy(f, sides):
+            return bad
+        model += (f["hierarchies"],)
+    elif "hierarchies" in f:
+        return bad
+    return None, model

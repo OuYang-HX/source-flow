@@ -1,0 +1,8751 @@
+[
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 22,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 22,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 22,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 22,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 22,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 22,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 22,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 22,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 22,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 22,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 23,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 23,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 23,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 23,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 23,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 23,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 23,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 23,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 23,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 23,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 24,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 24,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 24,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 24,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 24,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 24,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 24,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 24,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 24,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 24,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 25,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 25,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 25,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 25,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 25,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 25,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 25,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 25,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 25,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 25,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 26,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 26,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 26,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 26,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 26,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 26,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 26,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 26,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 26,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 26,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 3,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 27,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 3,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 27,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 3,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 27,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 3,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 27,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 3,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 27,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 3,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 27,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 3,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 27,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 3,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 27,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 3,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 27,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 3,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 27,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 36,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 36,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 36,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 36,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 36,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 36,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 36,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 36,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 36,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 36,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 37,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 37,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 37,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 37,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 37,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 37,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 37,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 37,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 37,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "relation": "excess"
+    },
+    "cwe": 37,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 28,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 28,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 28,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 28,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 28,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 28,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 28,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 28,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 28,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 28,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 29,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 29,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 29,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 29,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 29,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 29,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 29,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 29,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 29,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 29,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 30,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 30,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 30,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 30,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 30,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 30,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 30,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 30,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 30,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 30,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 31,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 31,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 31,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 31,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 31,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 31,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 31,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 31,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 31,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 31,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 38,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 38,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 38,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 38,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 38,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 38,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 38,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 38,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 38,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 38,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 39,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 39,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 39,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 39,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 39,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 39,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 39,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 39,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 39,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 39,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 40,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 40,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 40,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 40,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 40,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 40,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 40,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 40,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 40,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 40,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "nulls": "possible",
+      "relation": "excess"
+    },
+    "cwe": 22,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "nulls": "possible",
+      "relation": "excess"
+    },
+    "cwe": 23,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 2,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "nulls": "possible",
+      "relation": "excess"
+    },
+    "cwe": 24,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "nulls": "possible",
+      "relation": "excess"
+    },
+    "cwe": 25,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "nulls": "possible",
+      "relation": "excess"
+    },
+    "cwe": 26,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 3,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 1,
+        "style": "slash"
+      },
+      "nulls": "possible",
+      "relation": "excess"
+    },
+    "cwe": 27,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "any",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "nulls": "possible",
+      "relation": "excess"
+    },
+    "cwe": 36,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "anchors": [
+          "relative",
+          "root"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "expected": {
+        "anchors": [
+          "relative"
+        ],
+        "form": "clean",
+        "kind": "hierarchy",
+        "maxAscents": 0,
+        "style": "slash"
+      },
+      "nulls": "possible",
+      "relation": "excess"
+    },
+    "cwe": 37,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 28,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 29,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 30,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 1,
+          "style": "portable"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 31,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 38,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 39,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "slash"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "\\",
+            "old": "~",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "anchors": [
+            "relative",
+            "root"
+          ],
+          "form": "any",
+          "kind": "hierarchy",
+          "maxAscents": 0,
+          "style": "portable"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 40,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]
