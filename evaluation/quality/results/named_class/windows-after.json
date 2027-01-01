@@ -1,0 +1,36 @@
+{
+  "answers": {
+    "calibration": "E1E1E1E0E0E0G1G1G1",
+    "heldout": "E1E1E1E0E0E0G1G1G1",
+    "members": "E1E1E0E0G1E1E1E0E0G1E1E1E0E0G1E1E1E0E0G1E1E1E0E0G1E1E1E0E0G1",
+    "metrics": "E1E1E1E1E1E1E1E1E1E1E1E1E1E1E0E0E0E0E0E0E0E0E0E0E0E0E0E0G1G1G1G1G1G1G1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E0E0E0E0E0E0E0E0E0E0E0E0E0E0G1G1G1G1G1G1G1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E0E0E0E0E0E0E0E0E0E0E0E0E0E0G1G1G1G1G1G1G1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E0E0E0E0E0E0E0E0E0E0E0E0E0E0G1G1G1G1G1G1G1"
+  },
+  "enabled": true,
+  "engine": "f2fef413460904a44c065893bdd16d7529bb98f8515b006054b159f0734dea19",
+  "registration": {
+    "inputs": "cf6ebc3a1c3950b19eb4682c2acd9056f038f08226936106d27e6a04a34ac52e",
+    "options": {},
+    "queue": "class-hierarchy",
+    "sources": {
+      "class_chart_cards.py": "0d3ce8bb5653e4f7ad5c655f5675414ccdf11b6904e06b98a82af9289dc00bb7",
+      "class_chart_study.py": "7638af3dc734f6e5fec160f12f404bac4f7f0f12600a0a8cf4b794f2cee33e93",
+      "named_class_cards.py": "5f958c30e7561b5a984ebd19473c5e7ec7d8f6d08b07b52c4cc17432f5a5908b",
+      "named_class_study.py": "48232625b4447ad2886426ddbb38712332f2f11f97cd0b3b6a2e01db29a3b6d3",
+      "paired_sites.py": "3a85c91daa79d4c6a24a40b565ea40802c69966fd79dd0cb89b5225d4bdb9230",
+      "virtual_class_cards.py": "720a16b8d64a85ec6d9613a03907926482fadf59f2e3e453680b193f603419fe",
+      "virtual_class_study.py": "c11ff76d3943dfc0a2d2c17aadfc78d119f2e58e5717386f304548c79eae7661"
+    }
+  },
+  "reports": {
+    "calibration": "bfcc25e1975c70fe28774e6e114afca3b5cef7d8c5de73af82a91a2dae43065a",
+    "heldout": "f45fcfee27db7750c1bcb4eaf8e5ad1f81326a120139f38db0c8b46fee7e5499",
+    "members": "bd7736a3940920b015d287c7db873b26d821ce647db4832d71ea52e65c81a151",
+    "metrics": "6425f8d9ac9818963d60ca7273f8cb5861145e8e7dd60b93c5e43dfcc1818fb8"
+  },
+  "timesNs": {
+    "calibration": 3506900,
+    "heldout": 3456300,
+    "members": 11064300,
+    "metrics": 110894900
+  }
+}

@@ -3,7 +3,7 @@ from collections import Counter, OrderedDict
 from copy import deepcopy
 import re
 
-from . import cpp_hierarchy as cpp
+from . import cpp_class_names, cpp_hierarchy as cpp
 from .arguments import _at
 from .decision_errors import Exhausted, Unsupported
 from .model import children
@@ -76,29 +76,41 @@ def _header(node,lang):
     return name,[_ident(base)],False
 
 
+def _ordinary(nodes,lang):
+    table = {}
+    for index,node in enumerate(nodes):
+        name,bases,final = _header(node,lang)
+        _need(name not in table and len(set(bases))==len(bases),"duplicate class or base")
+        _need(all(b in table for b in bases),"missing or unordered base declaration")
+        table[name] = index
+        yield node,name,[table[b] for b in bases],final,{}
+
+
 def _build(file,root,lang,full):
     _limit(root.end_byte<=65536 and root.descendant_count<=8192)
     if lang=="cpp":
         _need(not any(x in root.text for x in (b"#",b"%:",b"??",b"\\",b"\0")),
               "preprocessed or escaped declarations")
-    classes,positions,table,slots = [],{}, {},{}
+    classes,positions,slots = [],{},{}
     edges = methods = 0
-    for node in children(root):
+    nodes = children(root)
+    extended = lang=="cpp" and any(c.type not in cpp.dt._RECORDS or not c.child_by_field_name("body") for c in nodes)
+    entries = cpp_class_names.bind(root,file) if extended else _ordinary(nodes,lang)
+    for node,name,parents,final,binding in entries:
         _limit(len(classes)<_NODES)
-        name,bases,final = _header(node,lang)
-        _need(name not in table and len(set(bases))==len(bases),"duplicate class or base")
-        _need(all(b in table for b in bases),"missing or unordered base declaration")
-        edges += len(bases)
+        edges += len(parents)
         _limit(edges<=_EDGES)
-        parents = [table[b] for b in bases]
-        table[name] = positions[node.byte_range] = len(classes)
-        row = dict(declaration=_at(file,node),parents=parents,classFinal=final)
+        positions[node.byte_range] = len(classes)
+        if "forward" in binding:
+            span = binding["forward"]["byteOffset"]
+            positions[span["start"],span["end"]] = len(classes)
+        row = dict(declaration=_at(file,node),parents=parents,classFinal=final,**binding)
         if full:
             row.update(cpp.members(file,node,name,slots))
             methods += len(row["methods"])
             _limit(methods<=_SLOTS)
         classes.append(row)
-    return classes,positions,_evaluate(classes,full)
+    return classes,positions,_evaluate(classes,full),extended
 
 
 def _evaluate(classes,full):
@@ -135,8 +147,8 @@ def _comparison(model,answer,maximum):
     return "present" if match else "absent"
 
 
-def _assumptions(full):
-    return list(_COMMON + _GRAPH + (_CPP if full else ()))
+def _assumptions(full,extended):
+    return list(_COMMON + _GRAPH + (_CPP if full else ()) + (cpp_class_names._EXTRA if extended else ()))
 
 
 def describe(view,file,node,lang,*,contract):
@@ -145,7 +157,8 @@ def describe(view,file,node,lang,*,contract):
     try:
         _need(lang in LANGS and (not full or lang=="cpp"),"unsupported hierarchy language")
         root = view.evaluator.root_of(file)
-        _need(root and node.parent==root,"select a whole top-level class")
+        _need(root and (node.parent==root or lang=="cpp" and node.type in cpp.dt._RECORDS),
+              "select a whole class declaration")
         cache = getattr(view,"_hierarchy_index",None)
         if cache is None:
             view._hierarchy_index = cache = OrderedDict()
@@ -161,18 +174,18 @@ def describe(view,file,node,lang,*,contract):
         index = cache[key]
         if isinstance(index,dict):
             return deepcopy(index)
-        classes,positions,answers = index
+        classes,positions,answers,extended = index
         _need(node.byte_range in positions,"select a whole class")
         i = positions[node.byte_range]
         answer = answers[i]
         return dict(kind="class-hierarchy",**contract,status="solved",complete=True,reasons=[],
-                    comparison=_comparison(model,answer,contract.get("maximum")),assumptions=_assumptions(full),
+                    comparison=_comparison(model,answer,contract.get("maximum")),assumptions=_assumptions(full,extended),
                     site=_at(file,node),selection=i,classes=deepcopy(classes),**answer)
     except Unsupported as exc:
         return unknown(str(exc))
 
 
-def _proof(classes,lang,path,full):
+def _proof(classes,lang,path,full,extended):
     from .review_inputs import _site
     from .review_queue import _clear
     if type(classes) is not list or not 1<=len(classes)<=_NODES:
@@ -190,6 +203,8 @@ def _proof(classes,lang,path,full):
             return False
         last = offsets["end"]
         edges += len(bases)
+        if ("instance" in row or "forward" in row) and (not extended or not cpp_class_names.valid(row,i,path)):
+            return False
         if edges>_EDGES:
             return False
         if not full:
@@ -226,13 +241,14 @@ def check(f,side,path):
     model,maximum,i,lang = f.get("model"),f.get("maximum"),f.get("selection"),side["language"]
     full = model in POLICIES
     site,classes = f.get("site"),f.get("classes")
-    if (f.get("comparison")!="absent" or lang not in LANGS or f["assumptions"]!=_assumptions(full)
+    extended = lang=="cpp" and f["assumptions"]==_assumptions(full,True)
+    if (f.get("comparison")!="absent" or lang not in LANGS or f["assumptions"]!=_assumptions(full,extended)
             or (lang!="cpp" or "maximum" in f if full else
                 model not in METRICS or type(maximum) is not int or not 0<=maximum<=65535)
             or not _point(side,path) or side.get("matchByteOffset")!=side["byteOffset"]
             or not _site(site) or site["line"]!=side["line"] or site["byteOffset"]!=side["byteOffset"]
-            or not _proof(classes,lang,path,full) or type(i) is not int
-            or not 0<=i<len(classes) or classes[i]["declaration"]!=site):
+            or not _proof(classes,lang,path,full,extended) or type(i) is not int
+            or not 0<=i<len(classes) or site not in (classes[i]["declaration"],classes[i].get("forward"))):
         return fail
     try:
         answer = _evaluate(classes,full)[i]
