@@ -43,7 +43,8 @@ def _imports(root):
     return names
 
 
-def check(flow, file, fn, selected, bindings, *, composed=False, observe_argument=False, allow_exit=False, transforms=False):
+def check(flow, file, fn, selected, bindings, *, composed=False, observe_argument=False, allow_exit=False, transforms=False,
+          common_literals=False):
     root = flow.ev.root_of(file)
     expect(fn.parent == root and not root.has_error, "expected a top-level Go function")
     if root.descendant_count > 200_000 or root.end_byte > 262144:
@@ -84,6 +85,8 @@ def check(flow, file, fn, selected, bindings, *, composed=False, observe_argumen
                     expect(file in index.tables and receiver.text.decode() not in index.tables[file],
                            "ambiguous Go import binding")
                     checked_imports.add(receiver.text)
+            continue
+        if common_literals and kind=="escape_sequence" and item.parent.type=="interpreted_string_literal":
             continue
         expect(kind in _ALLOWED, "unsupported Go text choice syntax")
         if kind == "identifier":

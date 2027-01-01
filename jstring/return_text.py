@@ -182,7 +182,8 @@ def describe(flow, file, node, unit, *, alignment=None, observe_argument=False, 
             from .go_parallel import prepare
             unit = prepare(unit)
         formals = _domain(flow, file, node, unit, expressions=True, composed=True,
-                          observe_argument=observe_argument, allow_exit=local_helpers, transforms=transforms)
+                          observe_argument=observe_argument, allow_exit=local_helpers, transforms=transforms,
+                          common_literals=common_literals)
         paths = _Returns(file, unit, flow, local_helpers, transforms)
         paths.common_literals = common_literals
         if unit.lang == "go":

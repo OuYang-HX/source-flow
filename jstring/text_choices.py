@@ -75,7 +75,7 @@ def _prefix(ins, node, ir, multiple):
 
 
 def _domain(flow, file, node, unit, *, expressions=False, composed=False, observe_argument=False,
-            allow_exit=False, transforms=False):
+            allow_exit=False, transforms=False, common_literals=False):
     fn, lang = unit.node, unit.lang
     expect(lang in _TEXT and (expressions or node.type == "identifier") and len(file) <= 1024
            and fn.type in {"method_declaration", "function_declaration", "function_definition"}
@@ -104,7 +104,7 @@ def _domain(flow, file, node, unit, *, expressions=False, composed=False, observ
     if lang == "go":
         from .go_text_choices import check
         check(flow, file, fn, node, ir.bindings, composed=composed, observe_argument=observe_argument,
-              allow_exit=allow_exit, transforms=transforms)
+              allow_exit=allow_exit, transforms=transforms, common_literals=common_literals)
     expect(not ir.reasons and len(formals) == len(ir.params), "incomplete local instructions")
     return formals
 
@@ -166,7 +166,10 @@ class _TextPaths(_Paths):
         if not active:
             return {}
         expect(node is not None, "missing local expression")
-        if depth > _MAX_DEPTH or node.child_count > 16:
+        # Escapes are grammar children of a string, not separate operands.
+        # A complete literal is scanned once under its own byte/text caps.
+        leaf = self.common_literals and node.type in ("string_literal","string","interpreted_string_literal")
+        if depth > _MAX_DEPTH or not leaf and node.child_count > 16:
             raise Exhausted("text choice expression limit exceeded")
         node = _strip(node)
         k = node.type
