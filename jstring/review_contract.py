@@ -38,7 +38,8 @@ _WINDOW = 256
 def validate(facts, contract):
     if (len(facts) == 1 and type(contract) is dict and
             (facts[0] == "text_structure" and contract.get("model") == "dfa" or
-             facts[0] == "input_influence" and contract.get("model") == "structure" and contract.get("check") == "dfa")):
+             facts[0] == "input_influence" and contract.get("model") in ("structure", "sql-structure")
+             and contract.get("check") == "dfa")):
         # Validation strips optional helper switches. Retain those switches for
         # the actual review and isolate the nested transition rows first.
         _, checked = _bind(None, None, None, facts[0], contract)

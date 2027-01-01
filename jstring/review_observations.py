@@ -145,14 +145,14 @@ def _handle(f, side, path):
 
 
 def _influence(f, side, path):
-    from .input_influence import MODELS
+    from .input_influence import CASE_MODELS, MODELS
     if f.get("comparison") in ("changes", "reach-only"):
         return "influence", None
     if f.get("comparison") != "stable":
         return "unknown", None
     kind = f.get("model")
     digits, selected = f.get("radices"), f.get("selected")
-    sql = kind == "sql-boolean"
+    sql = kind == "sql-boolean" or kind in CASE_MODELS
     if (kind not in MODELS or sql != (side["language"] == "sql")
             or f.get("inputOrder") != ("columns" if sql else "parameters")
             or f.get("witnessOrder") != "last-fastest" or f.get("changesValue") is not False
@@ -166,7 +166,7 @@ def _influence(f, side, path):
     count, reached, evidence = f.get("rows"), f.get("reached"), f.get("evidence")
     if (type(count) is not int or count > 65536 or count != digits[0] ** len(digits)
             or type(reached) is not int or not 0 < reached <= count or reached % (digits[0] ** len(selected))
-            or kind in ("boolean", "sql-boolean") and reached != count
+            or (kind == "boolean" or sql) and reached != count
             or type(evidence) is not list or not 1 <= len(evidence) <= 1024 or not all(map(_site, evidence))):
         return "unverified", None
     role = "column" if sql else "parameter"
@@ -174,6 +174,16 @@ def _influence(f, side, path):
                and p["file"] == path}
     if indices != set(range(len(digits))):
         return "unverified", None
+    if kind in CASE_MODELS:
+        roles = [p.get("role") for p in evidence]
+        if (f.get("scope") != "sql-case" or f.get("nulls") not in ("possible", "absent")
+                or digits[0] != (3 if f["nulls"] == "possible" else 2)
+                or not all(p["file"] == path and side["byteOffset"]["start"] <= p["byteOffset"]["start"]
+                           and p["byteOffset"]["end"] <= side["byteOffset"]["end"] for p in evidence)
+                or not all(role in ("column", "condition", "text literal") for role in roles)
+                or roles.count("column") != len(digits) or not 1 <= roles.count("condition") <= 32
+                or roles.count("text literal") != roles.count("condition") + 1):
+            return "unverified", None
     shape = ()
     if kind == "arguments":
         mask, size = f.get("outputMask"), f.get("argumentCount")
@@ -201,7 +211,7 @@ def _influence(f, side, path):
                 or type(f.get("minimum")) is not int or not 1 <= f["minimum"] <= 1024):
             return "unverified", None
         shape = f["symbol"], f["region"], f["minimum"]
-    elif kind == "structure":
+    elif kind in ("structure", "sql-structure"):
         from .text_structure import valid
         if not valid(f.get("syntax")):
             return "unverified", None

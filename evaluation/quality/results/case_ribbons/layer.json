@@ -1,0 +1,507 @@
+[
+  {
+    "contract": {
+      "accepting": "001",
+      "alphabet": "!",
+      "check": "dfa",
+      "initial": 0,
+      "mask": 1,
+      "model": "sql-structure",
+      "nulls": "possible",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "cwe": 147,
+    "exact": 8,
+    "fact": "input_influence",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "ribbon-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "001",
+      "alphabet": "~:",
+      "check": "dfa",
+      "initial": 0,
+      "mask": 1,
+      "model": "sql-structure",
+      "nulls": "possible",
+      "transitions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ]
+    },
+    "cwe": 151,
+    "exact": 8,
+    "fact": "input_influence",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "ribbon-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "0001",
+      "alphabet": ":R",
+      "check": "dfa",
+      "initial": 0,
+      "mask": 1,
+      "model": "sql-structure",
+      "nulls": "possible",
+      "transitions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ]
+    },
+    "cwe": 152,
+    "exact": 8,
+    "fact": "input_influence",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "ribbon-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "001",
+      "alphabet": "%12",
+      "check": "dfa",
+      "initial": 0,
+      "mask": 1,
+      "model": "sql-structure",
+      "nulls": "possible",
+      "transitions": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          2
+        ]
+      ]
+    },
+    "cwe": 153,
+    "exact": 8,
+    "fact": "input_influence",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "ribbon-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "00001",
+      "alphabet": "@ab",
+      "check": "dfa",
+      "initial": 0,
+      "mask": 1,
+      "model": "sql-structure",
+      "nulls": "possible",
+      "transitions": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          4,
+          3,
+          3,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    "cwe": 154,
+    "exact": 8,
+    "fact": "input_influence",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "ribbon-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "011",
+      "alphabet": "*",
+      "check": "dfa",
+      "initial": 0,
+      "mask": 1,
+      "model": "sql-structure",
+      "nulls": "possible",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "cwe": 155,
+    "exact": 8,
+    "fact": "input_influence",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "ribbon-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "0001",
+      "alphabet": " ",
+      "check": "dfa",
+      "initial": 0,
+      "mask": 1,
+      "model": "sql-structure",
+      "nulls": "possible",
+      "transitions": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "cwe": 156,
+    "exact": 8,
+    "fact": "input_influence",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "ribbon-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "110",
+      "alphabet": ":",
+      "check": "dfa",
+      "initial": 0,
+      "mask": 1,
+      "model": "sql-structure",
+      "nulls": "possible",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "cwe": 166,
+    "exact": 8,
+    "fact": "input_influence",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "ribbon-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "00001",
+      "alphabet": ":",
+      "check": "dfa",
+      "initial": 0,
+      "mask": 1,
+      "model": "sql-structure",
+      "nulls": "possible",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    "cwe": 167,
+    "exact": 8,
+    "fact": "input_influence",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "ribbon-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "001010",
+      "alphabet": "▲●",
+      "check": "dfa",
+      "initial": 0,
+      "mask": 1,
+      "model": "sql-structure",
+      "nulls": "possible",
+      "transitions": [
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          4,
+          3,
+          3
+        ],
+        [
+          4,
+          3,
+          3
+        ],
+        [
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    "cwe": 168,
+    "exact": 8,
+    "fact": "input_influence",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "ribbon-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

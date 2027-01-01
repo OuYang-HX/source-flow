@@ -12,7 +12,8 @@ from .structure import SyntaxIndexExhausted
 from .structure import position
 from .text_choices import _row_ids
 
-MODELS = ("text", "length", "symbol", "boolean", "sql-boolean", "structure", "returns", "arguments")
+CASE_MODELS = ("sql-text", "sql-length", "sql-structure")
+MODELS = ("text", "length", "symbol", "boolean", "sql-boolean", "structure", "returns", "arguments", *CASE_MODELS)
 
 
 def unknown(reason):
@@ -155,6 +156,9 @@ def describe(flow, file, node, unit, *, contract, _plans=None, local_helpers=Fal
         if contract["model"] == "returns":
             from .return_influence import describe as returns
             answer = returns(flow, file, node, unit, contract)
+        elif contract["model"] in CASE_MODELS:
+            from .sql_case_influence import describe as projected
+            answer = projected(flow, file, node, unit, contract, _plans)
         elif contract["model"] in ("boolean", "sql-boolean"):
             answer = _boolean(flow, file, node, unit, contract, _plans)
         else:

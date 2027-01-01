@@ -1,0 +1,6 @@
+id: ribbon-sql
+language: sql
+severity: info
+message: Observe this syntax node
+rule:
+  kind: case

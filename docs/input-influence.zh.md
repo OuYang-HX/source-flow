@@ -28,14 +28,16 @@ results = Inspector({"art.py": code}).decide_many(queries)
 
 | model | 选区和输入 | 比较对象 |
 |---|---|---|
-| `text` | 七种语法下，布尔形参控制的局部文本、简单字段、拼接或同文件直接返回 | 整个值 |
+| `text` | 布尔形参控制的局部文本，按语法支持选择、简单字段、拼接或同文件直接返回 | 整个值 |
 | `length` | 同上 | Unicode 码点数 |
 | `symbol` | 同上，再指定 `region`、`symbol`、`minimum` | [指定区域的计数是否达到阈值](../evaluation/quality/sigil.md) |
+| [`structure`](../evaluation/quality/ribbons.md) | 同上，另给 `check` 和对应格式条件 | 完整格式，包括确定字符自动机 |
 | [`returns`](../evaluation/quality/return_trial.md) | 十种过程语法的整个函数或一个返回出口，至多八个布尔输入 | 正常返回值和到达性 |
 | `boolean` | 十种过程语法下，普通函数的纯布尔表达式 | 表达式在入口参数下的真值 |
 | `sql-boolean` | 简单 SQL 表达式，按列首次读取顺序。另给 `nulls` 为 `possible` 或 `absent` | 真、假或 SQL 空值。比较投影值时三者不同 |
+| [`sql-text`、`sql-length`、`sql-structure`](../evaluation/quality/case_ribbons.md) | 单表投影的整个 `CASE … END`，列按首次出现，需指定 `nulls` | 文字、码点数、指定格式 |
 
-文本组支持 Java、JavaScript、TypeScript、TSX、ArkTS、Python、Go。过程布尔组还包括 C、C++、Rust。文本最多 8 个布尔形参，布尔公式最多 16 项输入，整个域最多 65,536 行。文本先对未选中的形参分组，每组只保留一个到达的代表和一个未到达的代表。完整真值域使用整数位集，按坐标比较真假和空值。纯布尔模型不推断表达式外的控制流。输入按独立布尔量建模，不会推断调用链以外的真实可控性。
+文本组支持 Java、JavaScript、TypeScript、TSX、ArkTS、Python、Go，另有 [C、C++、Rust 的受限子集](../evaluation/quality/native_ribbons_fixed.md)。过程布尔组覆盖这十种语法。文本最多 8 个布尔形参，布尔公式最多 16 项输入，整个域最多 65,536 行。文本先对未选中的形参分组，每组只保留一个到达的代表和一个未到达的代表。完整真值域使用整数位集，按坐标比较真假和空值。纯布尔模型不推断表达式外的控制流。输入按独立布尔量建模，不会推断调用链以外的真实可控性。
 
 `changeWitness` 给出两条都能到达而结果不同的输入行，`reachWitness` 给出一条到达和一条未到达的行。此接口的证据编号按 `radices` 的混合进制读取，最后一个输入变化最快，0 为假，1 为真，2 为 SQL 空值。编号与选择参数的掩码独立。`stable` 表示至少有一行到达，且指定组不能改变结果或到达条件。所有行均未到达时为 `unreachable`，不支持或超限为 `unknown`。
 

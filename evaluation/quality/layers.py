@@ -50,7 +50,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "inequalities": "51ce234c88e9d7cd3a03afcb90be44744528b675ddc852cd9d186a183d32ad3c",
           "windows": "cc77bbc566601873154c7cb772e9d649f862c049d0d1afba757ea2696017cf8f",
           "ribbons": "1ada8dd0077abb7742b65ec8cd740bd07c96ac66a8ecc6e247165cc9c9fd0e77",
-          "native_ribbons_fixed": "bd6ffebda2248ce416c4fbc25d086624e2caabd92d86c3dc4810cd413780e4e7"}
+          "native_ribbons_fixed": "bd6ffebda2248ce416c4fbc25d086624e2caabd92d86c3dc4810cd413780e4e7",
+          "case_ribbons": "aa38cb9694e89417faeb3b3e4078d9a5d51584d721d6c0d8516d82818c1ecf5e"}
 
 
 def measures(folder):

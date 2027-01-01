@@ -208,10 +208,10 @@ def _bind(ev, file, node, fact, obj):
         _require(valid(obj), "expected an unambiguous literal text grammar")
         return describe, dict(obj)
     if fact == "input_influence":
-        from .input_influence import MODELS, describe
+        from .input_influence import CASE_MODELS, MODELS, describe
         model, mask = obj.get("model"), obj.get("mask")
         _require(type(model) is str and model in MODELS, "expected a finite input observation")
-        _require(type(mask) is int and 1 <= mask <= (65535 if model in ("boolean", "sql-boolean") else 255),
+        _require(type(mask) is int and 1 <= mask <= (65535 if model in ("boolean", "sql-boolean", *CASE_MODELS) else 255),
                  "expected a positive input bit mask")
         if model == "arguments":
             from .slot_influence import describe as observe
@@ -222,8 +222,15 @@ def _bind(ev, file, node, fact, obj):
                 _require(type(obj["storage"]) is str and obj["storage"] in ("indexed", "fields"),
                          "expected indexed or fields storage")
             return observe, dict(obj)
-        if model == "structure":
-            spec = {k: v for k, v in obj.items() if k not in ("model", "mask", "check")}
+        if model in CASE_MODELS:
+            _require(type(obj.get("nulls")) is str and obj["nulls"] in ("possible", "absent"),
+                     "expected nulls possible or absent")
+            if model != "sql-structure":
+                _shape(obj, "model", "mask", "nulls")
+                return describe, dict(obj)
+        if model in ("structure", "sql-structure"):
+            skip = ("model", "mask", "check", "nulls") if model == "sql-structure" else ("model", "mask", "check")
+            spec = {k: v for k, v in obj.items() if k not in skip}
             spec["model"] = obj.get("check")
             _, checked = _bind(ev, file, node, "text_structure", spec)
             if checked["model"] == "dfa":
