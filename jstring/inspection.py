@@ -38,7 +38,7 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "projection_names", "local_slots", "predicate_table", "sql_predicate", "storage_values",
                "interleavings", "alias_events", "byte_order", "boolean_outcomes",
                "query_outline", "object_relations", "guard_effects", "type_partitions", "field_mapping",
-               "source_complexity", "receiver_identity", "call_contexts", *OBSERVATIONS)
+               "source_complexity", "routine_profile", "receiver_identity", "call_contexts", *OBSERVATIONS)
 _INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
 _PARTITION_FACTS = {"partition_state": "state", "partition_constraints": "constraints"}
 _RESOLVER_ONLY = frozenset({"arity", "call_binding", "declaration_binding"})
@@ -75,6 +75,9 @@ def select_facts(facts: str | Iterable[str]) -> tuple[str, ...]:
 
 def _incomplete(facts, reason):
     result = {key: {"complete": False, "reasons": [reason]} for key in facts}
+    if "routine_profile" in result:
+        from .routine_profile import unknown
+        result["routine_profile"] = unknown(reason)
     if "boolean_outcomes" in result:
         from .boolean_outcomes import unknown
         result["boolean_outcomes"] = unknown(reason)
@@ -662,6 +665,9 @@ class Inspector:
                         reasons=["expected a direct call and explicit context entries"], evidence=[])
         if key == "receiver_identity":
             return dict(kind="receiver-identity", complete=False, reasons=["expected an explicit pointer model"])
+        if key == "routine_profile":
+            from .routine_profile import unknown
+            return unknown("expected a routine profile group")
         if key == "source_complexity":
             return dict(kind="source-complexity", complete=False, reasons=["expected a metric and maximum"])
         if key == "call_totals":

@@ -1,0 +1,583 @@
+{
+  "engine": "66d4d9e9c30f13002f560b7094bc9f8debb416cec6f443160554991e723e35ec",
+  "raw": "6a28540c349e57027ded65d456ab87e0e3925b641a811d0b30eec0c4032d8756",
+  "registration": {
+    "adapter": "6828916d9db6ae7ca0557e2b3de4a3f0f88ec4091ab934505077ba8aa8b56372",
+    "archive": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+    "boolean": "f27522faff91d65d3f064f9a734db9cf083afe021f6e20e87da8776a21c4d9f6",
+    "fact": "routine_profile",
+    "labels": "5afa32de1b4dffb78f831786cab49347f5855cbcfc78d8f394b899d35eff6d2b",
+    "old": "3df5ea633f98a9e83fecc838dc0dc1f0fe88f40a829f85b4b1ca434ea3fe5bdb",
+    "options": {
+      "group": "all"
+    },
+    "roster": "4bf00a22a2778f059ce76263b7d76561c1805fbad5b7d4a24705188f71c13585",
+    "selector": "4b3305b678e4862c8bec1537621c6c611253eea645f64c2da532cf58cfbfe62f"
+  },
+  "scores": {
+    "byRole": {
+      "193": {
+        "added": {
+          "tn": 90,
+          "tp": 51
+        },
+        "anyEvent": {
+          "fp": 90,
+          "tp": 51
+        },
+        "anyReview": {
+          "fp": 90,
+          "tp": 51
+        },
+        "direct": {
+          "fn": 51,
+          "tn": 90
+        },
+        "evidence": {
+          "tn": 90,
+          "tp": 51
+        },
+        "n": 141,
+        "review": {
+          "tn": 90,
+          "tp": 51
+        },
+        "uncertain": 0
+      },
+      "252": {
+        "added": {
+          "fp": 30,
+          "tp": 17
+        },
+        "anyEvent": {
+          "fp": 30,
+          "tp": 17
+        },
+        "anyReview": {
+          "fp": 30,
+          "tp": 17
+        },
+        "direct": {
+          "fn": 17,
+          "tn": 30
+        },
+        "evidence": {
+          "fp": 30,
+          "tp": 17
+        },
+        "n": 47,
+        "review": {
+          "fp": 30,
+          "tp": 17
+        },
+        "uncertain": 0
+      },
+      "390": {
+        "added": {
+          "fn": 17,
+          "tn": 60,
+          "tp": 17
+        },
+        "anyEvent": {
+          "fp": 60,
+          "tp": 34
+        },
+        "anyReview": {
+          "fp": 60,
+          "tp": 34
+        },
+        "direct": {
+          "fn": 34,
+          "tn": 60
+        },
+        "evidence": {
+          "fn": 17,
+          "tn": 60,
+          "tp": 17
+        },
+        "n": 94,
+        "review": {
+          "fn": 17,
+          "tn": 60,
+          "tp": 17
+        },
+        "uncertain": 0
+      },
+      "395": {
+        "added": {
+          "tn": 30,
+          "tp": 17
+        },
+        "anyEvent": {
+          "fp": 30,
+          "tp": 17
+        },
+        "anyReview": {
+          "fp": 30,
+          "tp": 17
+        },
+        "direct": {
+          "fn": 17,
+          "tn": 30
+        },
+        "evidence": {
+          "tn": 30,
+          "tp": 17
+        },
+        "n": 47,
+        "review": {
+          "tn": 30,
+          "tp": 17
+        },
+        "uncertain": 0
+      },
+      "396": {
+        "added": {
+          "tn": 60,
+          "tp": 34
+        },
+        "anyEvent": {
+          "fp": 60,
+          "tp": 34
+        },
+        "anyReview": {
+          "fp": 60,
+          "tp": 34
+        },
+        "direct": {
+          "fn": 17,
+          "tn": 60,
+          "tp": 17
+        },
+        "evidence": {
+          "tn": 60,
+          "tp": 34
+        },
+        "n": 94,
+        "review": {
+          "tn": 60,
+          "tp": 34
+        },
+        "uncertain": 0
+      },
+      "397": {
+        "added": {
+          "tn": 4,
+          "tp": 4
+        },
+        "anyEvent": {
+          "fp": 2,
+          "tn": 2,
+          "tp": 4
+        },
+        "anyReview": {
+          "fp": 2,
+          "tn": 2,
+          "tp": 4
+        },
+        "direct": {
+          "fn": 2,
+          "tn": 4,
+          "tp": 2
+        },
+        "evidence": {
+          "tn": 4,
+          "tp": 4
+        },
+        "n": 8,
+        "review": {
+          "tn": 4,
+          "tp": 4
+        },
+        "uncertain": 0
+      },
+      "478": {
+        "added": {
+          "tn": 30,
+          "tp": 17
+        },
+        "anyEvent": {
+          "fp": 30,
+          "tp": 17
+        },
+        "anyReview": {
+          "fp": 30,
+          "tp": 17
+        },
+        "direct": {
+          "tn": 30,
+          "tp": 17
+        },
+        "evidence": {
+          "tn": 30,
+          "tp": 17
+        },
+        "n": 47,
+        "review": {
+          "tn": 30,
+          "tp": 17
+        },
+        "uncertain": 0
+      },
+      "481": {
+        "added": {
+          "tn": 30,
+          "tp": 17
+        },
+        "anyEvent": {
+          "fp": 30,
+          "tp": 17
+        },
+        "anyReview": {
+          "fp": 30,
+          "tp": 17
+        },
+        "direct": {
+          "fn": 17,
+          "tn": 30
+        },
+        "evidence": {
+          "tn": 30,
+          "tp": 17
+        },
+        "n": 47,
+        "review": {
+          "tn": 30,
+          "tp": 17
+        },
+        "uncertain": 0
+      },
+      "483": {
+        "added": {
+          "fn": 17,
+          "tn": 32,
+          "tp": 2
+        },
+        "anyEvent": {
+          "fp": 32,
+          "tp": 19
+        },
+        "anyReview": {
+          "fp": 32,
+          "tp": 19
+        },
+        "direct": {
+          "fn": 19,
+          "tn": 32
+        },
+        "evidence": {
+          "fn": 17,
+          "tn": 32,
+          "tp": 2
+        },
+        "n": 51,
+        "review": {
+          "fn": 17,
+          "tn": 32,
+          "tp": 2
+        },
+        "uncertain": 0
+      },
+      "484": {
+        "added": {
+          "tn": 30,
+          "tp": 17
+        },
+        "anyEvent": {
+          "fp": 30,
+          "tp": 17
+        },
+        "anyReview": {
+          "fp": 30,
+          "tp": 17
+        },
+        "direct": {
+          "fn": 17,
+          "tn": 30
+        },
+        "evidence": {
+          "tn": 30,
+          "tp": 17
+        },
+        "n": 47,
+        "review": {
+          "tn": 30,
+          "tp": 17
+        },
+        "uncertain": 0
+      },
+      "486": {
+        "added": {
+          "tn": 30,
+          "tp": 17
+        },
+        "anyEvent": {
+          "fp": 30,
+          "tp": 17
+        },
+        "anyReview": {
+          "fp": 30,
+          "tp": 17
+        },
+        "direct": {
+          "fn": 17,
+          "tn": 30
+        },
+        "evidence": {
+          "tn": 30,
+          "tp": 17
+        },
+        "n": 47,
+        "review": {
+          "tn": 30,
+          "tp": 17
+        },
+        "uncertain": 0
+      },
+      "570": {
+        "added": {
+          "fn": 11,
+          "tn": 16,
+          "tp": 5
+        },
+        "anyEvent": {
+          "fp": 16,
+          "tp": 16
+        },
+        "anyReview": {
+          "fp": 16,
+          "tp": 16
+        },
+        "direct": {
+          "fn": 15,
+          "tn": 16,
+          "tp": 1
+        },
+        "evidence": {
+          "fn": 11,
+          "tn": 16,
+          "tp": 5
+        },
+        "n": 32,
+        "review": {
+          "fp": 16,
+          "tp": 16
+        },
+        "uncertain": 27
+      },
+      "571": {
+        "added": {
+          "fn": 11,
+          "tn": 16,
+          "tp": 5
+        },
+        "anyEvent": {
+          "fp": 16,
+          "tp": 16
+        },
+        "anyReview": {
+          "fp": 16,
+          "tp": 16
+        },
+        "direct": {
+          "fn": 15,
+          "tn": 16,
+          "tp": 1
+        },
+        "evidence": {
+          "fn": 11,
+          "tn": 16,
+          "tp": 5
+        },
+        "n": 32,
+        "review": {
+          "fp": 16,
+          "tp": 16
+        },
+        "uncertain": 27
+      },
+      "584": {
+        "added": {
+          "tn": 30,
+          "tp": 17
+        },
+        "anyEvent": {
+          "fp": 30,
+          "tp": 17
+        },
+        "anyReview": {
+          "fp": 30,
+          "tp": 17
+        },
+        "direct": {
+          "fn": 17,
+          "tn": 30
+        },
+        "evidence": {
+          "tn": 30,
+          "tp": 17
+        },
+        "n": 47,
+        "review": {
+          "tn": 30,
+          "tp": 17
+        },
+        "uncertain": 0
+      },
+      "597": {
+        "added": {
+          "tn": 30,
+          "tp": 17
+        },
+        "anyEvent": {
+          "fp": 30,
+          "tp": 17
+        },
+        "anyReview": {
+          "fp": 30,
+          "tp": 17
+        },
+        "direct": {
+          "fn": 17,
+          "tn": 30
+        },
+        "evidence": {
+          "tn": 30,
+          "tp": 17
+        },
+        "n": 47,
+        "review": {
+          "tn": 30,
+          "tp": 17
+        },
+        "uncertain": 0
+      }
+    },
+    "overall": {
+      "added": {
+        "fn": 56,
+        "fp": 30,
+        "tn": 488,
+        "tp": 254
+      },
+      "anyEvent": {
+        "fp": 516,
+        "tn": 2,
+        "tp": 310
+      },
+      "anyReview": {
+        "fp": 516,
+        "tn": 2,
+        "tp": 310
+      },
+      "direct": {
+        "fn": 272,
+        "tn": 518,
+        "tp": 38
+      },
+      "evidence": {
+        "fn": 56,
+        "fp": 30,
+        "tn": 488,
+        "tp": 254
+      },
+      "n": 828,
+      "review": {
+        "fn": 34,
+        "fp": 62,
+        "tn": 456,
+        "tp": 276
+      },
+      "uncertain": 54
+    },
+    "splits": {
+      "calibration": {
+        "added": {
+          "fn": 10,
+          "fp": 9,
+          "tn": 135,
+          "tp": 70
+        },
+        "anyEvent": {
+          "fp": 144,
+          "tp": 80
+        },
+        "anyReview": {
+          "fp": 144,
+          "tp": 80
+        },
+        "direct": {
+          "fn": 70,
+          "tn": 144,
+          "tp": 10
+        },
+        "evidence": {
+          "fn": 10,
+          "fp": 9,
+          "tn": 135,
+          "tp": 70
+        },
+        "n": 224,
+        "review": {
+          "fn": 10,
+          "fp": 9,
+          "tn": 135,
+          "tp": 70
+        },
+        "uncertain": 0
+      },
+      "held": {
+        "added": {
+          "fn": 46,
+          "fp": 21,
+          "tn": 353,
+          "tp": 184
+        },
+        "anyEvent": {
+          "fp": 372,
+          "tn": 2,
+          "tp": 230
+        },
+        "anyReview": {
+          "fp": 372,
+          "tn": 2,
+          "tp": 230
+        },
+        "direct": {
+          "fn": 202,
+          "tn": 374,
+          "tp": 28
+        },
+        "evidence": {
+          "fn": 46,
+          "fp": 21,
+          "tn": 353,
+          "tp": 184
+        },
+        "n": 604,
+        "review": {
+          "fn": 24,
+          "fp": 53,
+          "tn": 321,
+          "tp": 206
+        },
+        "uncertain": 54
+      }
+    },
+    "totals": {
+      "allMethodsWithEvents": 1851,
+      "conditions": 2524,
+      "declared": 1897,
+      "outsideCohort": 415,
+      "sites": 9493,
+      "solved": 1897,
+      "unlabelled": 654,
+      "unlabelledWithEvents": 620
+    }
+  },
+  "timesNs": {
+    "inputs": 1584830429,
+    "predicates": 1736365611,
+    "profile": 392888881
+  }
+}

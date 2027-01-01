@@ -379,6 +379,11 @@ def _bind(ev, file, node, fact, obj):
         _shape(obj, "model")
         _require(type(obj["model"]) is str and obj["model"] == "cpp-this", "expected cpp-this")
         return describe, {}
+    if fact == "routine_profile":
+        from .routine_profile import GROUPS, describe
+        _shape(obj, "group")
+        _require(type(obj["group"]) is str and obj["group"] in GROUPS, "expected a statement observation group")
+        return describe, dict(obj)
     if fact == "source_complexity":
         from .source_complexity import describe
         _shape(obj, "metric", "maximum")
@@ -1017,7 +1022,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         elif fact == "object_sharing":
             with strict_decisions():
                 answer = describe(view, file, node, lang, **requirement)
-        elif fact in ("source_complexity", "receiver_identity", "member_policy", "monitor_scope"):
+        elif fact in ("source_complexity", "routine_profile", "receiver_identity", "member_policy", "monitor_scope"):
             with strict_decisions():
                 answer = describe(node, lang, **requirement)
         elif fact == "truth":
@@ -1071,7 +1076,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         strict_issue = (transfer or compare_condition or key_ranges or ordered_index
                         or (fact == "boolean_outcomes" and type(obj.get("inputs")) is str)
                         or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth",
-                                    "source_complexity", "receiver_identity", "call_contexts", *OBSERVATIONS, "object_paths"))
+                                    "source_complexity", "routine_profile", "receiver_identity", "call_contexts", *OBSERVATIONS, "object_paths"))
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
         reason = legacy_failure(ex)

@@ -291,6 +291,10 @@ def _fact_summary(side: dict) -> dict:
                         routes=brief(fact))
         if name == "receiver_identity" and fact["complete"]:
             info.update(comparison=fact["comparison"], conditional=True, evidenceCount=len(fact["evidence"]))
+        if name == "routine_profile" and fact["complete"]:
+            info.update(group=fact["group"], counts=fact["counts"], conditional=True,
+                        observations=[dict(tag=e["tag"], line=e["site"]["line"]) for e in fact["events"][:8]],
+                        omittedObservations=max(0, len(fact["events"])-8))
         if name == "source_complexity" and fact["complete"]:
             info.update(metric=fact["metric"], maximum=fact["maximum"], comparison=fact["comparison"],
                         conditional=bool(fact["assumptions"]))

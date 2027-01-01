@@ -25,6 +25,7 @@ _FIELDS = {
     "handle_state": {"model", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum", "allowed", "transitions"},
     "call_contexts": {"model", "entry", "entryFile", "other", "otherFile"},
     "receiver_identity": {"model"},
+    "routine_profile": {"group"},
     "source_complexity": {"metric", "maximum"},
     "truth": {"model"},
     "number_bits": {"required", "scope", "budget"},

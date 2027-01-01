@@ -1,0 +1,96 @@
+"""One opt-in pass over the selected routine. No problem identifiers or source spellings are returned."""
+from collections import Counter
+
+from .decision_errors import Exhausted, Unsupported
+from .guards import _strip
+from .model import children
+from .structure import position
+
+GROUPS = ("all", "control", "switches", "exceptions", "comparisons", "calls")
+_BOUNDARIES = {"class_declaration", "enum_declaration", "interface_declaration", "annotation_type_declaration",
+               "record_declaration", "class_body", "lambda_expression", "method_declaration",
+               "constructor_declaration", "compact_constructor_declaration"}
+_CONTROLS = {"if_statement", "while_statement", "do_statement", "for_statement", "enhanced_for_statement"}
+_EXCEPTION = {"catch_clause", "throw_statement", "throws", "return_statement"}
+
+
+def unknown(reason):
+    return dict(kind="routine-profile", complete=False, status="unsupported", events=[], counts={},
+                reasons=[reason], assumptions=[])
+
+
+def _arms(node, emit):
+    roles = ("consequence", "alternative") if node.type == "if_statement" else ("body",)
+    for key in roles:
+        arm = node.child_by_field_name(key)
+        if arm and arm.type not in ("block", "empty_statement", ";"):
+            if key != "alternative" or arm.type != "if_statement":
+                emit("unbraced", arm, node)
+
+
+def _events(root, group):
+    from .exception_structure import inspect_exception
+    from .routine_comparisons import Comparisons
+    from .switch_completion import inspect_switch
+
+    out = []
+    comparisons = Comparisons() if group in ("all", "comparisons") else None
+    flow, switches = group in ("all", "control"), group in ("all", "switches")
+    calls, handlers = group in ("all", "calls"), group in ("all", "exceptions")
+
+    def emit(tag, node, *support):
+        if len(out) >= 256:
+            raise Exhausted("routine profile event limit exceeded")
+        out.append(dict(tag=tag, site=position(node), support=[position(p) for p in support]))
+
+    stack = [(root, None, 0)]
+    while stack:
+        node, enclosing_test, depth = stack.pop()
+        kind = node.type
+        if node != root and kind in _BOUNDARIES:
+            continue
+        if depth > 64:
+            raise Exhausted("routine profile depth limit exceeded")
+        if handlers and kind in _EXCEPTION:
+            inspect_exception(node, emit)
+        if switches and kind in ("switch_expression", "switch_statement"):
+            inspect_switch(node, emit)
+        if comparisons is not None:
+            if kind in ("formal_parameter", "variable_declarator"):
+                comparisons.declare(node)
+            elif kind in ("binary_expression", "method_invocation"):
+                comparisons.observe(node, emit)
+        if calls and kind == "expression_statement":
+            items = children(node)
+            if len(items) == 1 and items[0].type == "method_invocation":
+                emit("discardedCall", items[0])
+        test = None
+        if flow:
+            if kind in _CONTROLS:
+                _arms(node, emit)
+            if kind in _CONTROLS or kind == "ternary_expression":
+                test = node.child_by_field_name("condition")
+                if test:
+                    emit("condition", _strip(test), node)
+            if enclosing_test and kind == "assignment_expression":
+                emit("assignmentTest", node, enclosing_test)
+        for child in reversed(children(node)):
+            stack.append((child, test if test and child == test else enclosing_test, depth+1))
+    return out
+
+
+def describe(node, lang, *, group):
+    try:
+        if (lang != "java" or node.type not in ("method_declaration", "constructor_declaration")
+                or node.has_error or not node.child_by_field_name("body")):
+            raise Unsupported("expected a complete Java method or constructor with a body")
+        if node.descendant_count > 8192 or node.end_byte-node.start_byte > 262144:
+            raise Exhausted("routine profile syntax limit exceeded")
+        events = _events(node, group)
+        return dict(kind="routine-profile", complete=True, status="solved", reasons=[], group=group,
+                    site=position(node), events=events, counts=dict(Counter(e["tag"] for e in events)),
+                    assumptions=["ordinary Java syntax, declaration spelling only, no class-path lookup",
+                                 "statement shapes excluding nested types and lambdas",
+                                 "no inference of author intent, run-time reachability or effects"])
+    except (Exhausted, Unsupported) as exc:
+        return dict(unknown(str(exc)), status=exc.reason.value)
