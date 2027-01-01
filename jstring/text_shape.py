@@ -70,8 +70,12 @@ def partition(flow, file, node, unit, _plans, local_helpers=False, transforms=Fa
     saved = _plans.pop(key, None) if _plans is not None else None
     if saved is None:
         observe = _Observation()
-        base = return_text.describe(flow, file, node, unit, alignment=observe, observe_argument=True,
-                                    local_helpers=local_helpers, transforms=transforms)
+        if unit.lang in ("c", "cpp", "rust") and not (local_helpers or transforms):
+            from .native_text_choices import describe as native
+            base = native(flow, file, node, unit, observe)
+        else:
+            base = return_text.describe(flow, file, node, unit, alignment=observe, observe_argument=True,
+                                        local_helpers=local_helpers, transforms=transforms)
     else:
         base, observe = saved
     answer = base

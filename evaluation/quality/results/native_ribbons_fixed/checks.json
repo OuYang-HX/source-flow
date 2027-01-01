@@ -1,0 +1,44 @@
+{
+  "engine": "5890aec5c3fe1bc4b415dcd2ffe504f47bbe267d048c86ac20538a65882d8c15",
+  "raw": "e79a006b51ad54e6d8a7e106cf1af31e819bde971ebe05921bd9ba29df33e07b",
+  "registration": {
+    "cases": "29e41789e58dc533fe2613093ae52c321e97ad5ffdcbf6d9974fff8d54019341",
+    "first": "5f3849b3dd8b98617df9139a789353174a53a9a2d504408a43c7a3344f3628ad",
+    "models": {
+      "extra": 167,
+      "missing": 166,
+      "note": 151,
+      "pair": 168,
+      "slot": 154,
+      "space": 156,
+      "stamp": 152,
+      "stop": 147,
+      "swap": 153,
+      "wild": 155
+    },
+    "scripts": {
+      "argument_selector.py": "c24fc8305afdf2704098cf90a953bfc84c38cf668b284cca71686b7969b94dab",
+      "call_observations.py": "b03880e4a6ab139c32a7ed05077eeebaced7008ae60c0266210d5c4f1337c7b9",
+      "experiment.py": "5bed0faa9e2d03f24a5e2394edd9af424ca8d396ac72d68043bc68d6331d76df",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "grammars.py": "f62dc68a15adac31f532cef5c6b12a9d06d9af7b08ac9d9912b1ec0c4fbf3624",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "native_ribbons_fixed_study.py": "7a8b15c6c4764501ce13097983bd94cfc081c64ed6debe091b5411516fd8252c",
+      "native_ribbons_study.py": "45b2da4d77f666565ad8e742f9188d11ecfdc4070a2367516265762c8f853d48",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "ribbon_cards.py": "e73f3a205781115963cdd0f3db501e4b42cc56eb98aee10dd5ca9d26e635acce",
+      "ribbons_study.py": "34af43295e1540a9d3d04e999833e367fb6d1c2116d813e58207e02ea95c72b2",
+      "trim_cards.py": "2c534a43ad8d060ce4bec8e3d1a7977a81155bb984eafeb07912dfc24f1ae40b"
+    },
+    "selector": "de3776e84d9a3d8726eb5dcf3978d2a9b23fe7c00f7dbce4b7d86cc7e063dfcd"
+  },
+  "scores": "23fdf45178cadf8209df780383c339830b8d9ad2263b1e5699d1e7f2707c684f",
+  "timesNs": {
+    "controls": 30776114,
+    "locate": 19166441,
+    "plain": 3279667,
+    "queue": 5077896,
+    "review": 50680741
+  },
+  "timingsFor": "c"
+}
