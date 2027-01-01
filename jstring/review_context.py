@@ -450,6 +450,8 @@ def _fact_summary(side: dict) -> dict:
             info.update(conditional=True, selection=fact["selection"], comparison=fact["comparison"],
                         relation=fact["relation"], originLine=fact["origin"]["line"],
                         sharedLines=[fact["objects"][i]["line"] for i in fact["shared"]])
+            if "originArgument" in fact:
+                info.update(originArgument=fact["originArgument"],argumentCount=fact["argumentCount"])
             if "storageTrace" in fact:
                 info.update(storage="array",steps=len(fact["storageTrace"]["steps"]),
                             lifetime=fact["objects"][fact["roots"][1]]["duration"])

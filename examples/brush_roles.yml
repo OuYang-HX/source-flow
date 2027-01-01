@@ -1,0 +1,6 @@
+id: draw-strips
+language: Java
+rule:
+  pattern: emit($BRUSH, $BACKUP, $CANVAS)
+message: 核对三条色带的存储是否独立
+severity: info

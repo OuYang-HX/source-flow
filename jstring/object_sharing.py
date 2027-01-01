@@ -151,7 +151,13 @@ def _observation(node, lang, selection, argument):
     return node, (actions[0].value,), 0
 
 
-def describe(view, file, node, lang, *, origin, selection, argument=None):
+def assumptions(notes, by_position):
+    if by_position:
+        return [*notes[:-1], "compare the backing storage of two argument values before the call"]
+    return list(notes)
+
+
+def describe(view, file, node, lang, *, selection, origin=None, argument=None, originArgument=None):
     try:
         _need(lang in (*_LANGS,"c","cpp"), "unsupported sharing language")
         anchor = enclosing(node)
@@ -159,24 +165,30 @@ def describe(view, file, node, lang, *, origin, selection, argument=None):
         _bounded(anchor.descendant_count <= 4096 and anchor.end_byte-anchor.start_byte <= 65536)
         if lang in ("c","cpp"):
             from . import native_sharing
-            return native_sharing.describe(anchor,node,lang,origin,selection,argument)
+            return native_sharing.describe(anchor,node,lang,origin,selection,argument,originArgument)
         stmt, exprs, pick = _observation(node, lang, selection, argument)
         unit = view._unit(anchor, lang)
         flow = _Arrays(view._ensure_aliases(), file, unit)
-        found = [(i, decl) for i, (decl, name, scope, start) in enumerate(flow.locals)
-                 if name == origin and start < stmt.start_byte and scope.start_byte <= stmt.start_byte
-                 and stmt.end_byte <= scope.end_byte]
-        _need(len(found) == 1, "expected one visible local at observation")
-        index, decl = found[0]
+        extra = {}
+        if originArgument is not None:
+            _need(originArgument < len(exprs), "missing source argument")
+            decl = exprs[originArgument]
+            extra = dict(originArgument=originArgument,argumentCount=len(exprs))
+        else:
+            found = [(i, decl) for i, (decl, name, scope, start) in enumerate(flow.locals)
+                     if name == origin and start < stmt.start_byte and scope.start_byte <= stmt.start_byte
+                     and stmt.end_byte <= scope.end_byte]
+            _need(len(found) == 1, "expected one visible local at observation")
+            index, decl = found[0]
         state = flow.before(stmt)
-        source = state.bindings[index]
         exposed = [flow.expr(state, expr) for expr in exprs]
+        source = exposed[originArgument] if originArgument is not None else state.bindings[index]
         proof = flow.snapshot(state, source, exposed[pick])
         return dict(kind="object-sharing", status="solved", complete=True, reasons=[],
-                    assumptions=list(_ASSUMPTIONS), site=position(node), selection=selection,
+                    assumptions=assumptions(_ASSUMPTIONS, originArgument is not None), site=position(node), selection=selection,
                     value=position(exprs[pick]), origin=position(decl), scope=position(anchor),
                     comparison="present" if proof["shared"] else "absent",
-                    **({"argument": argument} if argument is not None else {}), **proof)
+                    **({"argument": argument} if argument is not None else {}), **proof, **extra)
     except (Limit, Exhausted) as exc:
         return dict(unknown(str(exc)), status="exhausted")
     except (Unresolved, Unsupported) as exc:

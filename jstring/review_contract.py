@@ -32,7 +32,7 @@ _FIELDS = {
     "event_requirement": {"target","initial","events","allowed","booleanInputs","classify","helpers"},
     "monitor_scope": {"model"},
     "member_policy": {"model"},
-    "object_sharing": {"origin", "selection", "argument"},
+    "object_sharing": {"origin", "originArgument", "selection", "argument"},
     "handle_state": {"model", "entry", "check", "derive", "refresh", "mark", "withdraw", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum", "allowed", "transitions", "branches", "classify", "exits"},
     "call_contexts": {"query","open","close","read","write","enter","leave","protection","modifier","ownerType","receiver","model", "entry", "entryFile", "other", "otherFile", "register", "branches", "operation"},
     "receiver_identity": {"model"},

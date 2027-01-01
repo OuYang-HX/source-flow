@@ -3,7 +3,7 @@ from . import sequence_native as syntax
 from .decision_errors import Exhausted, Unsupported
 from .handle_syntax import call
 from .model import children
-from .object_sharing import _bounded, _need
+from .object_sharing import _bounded, _need, assumptions
 from .sequence_cells import _number
 from .shape_schema import digest
 from .storage_trace import replay
@@ -98,7 +98,7 @@ class Prefix:
         return dict(op="store",at=position(left),**self.ref(*syntax._slot(self.lang,left)))
 
 
-def describe(fn,node,lang,origin,selection,argument):
+def describe(fn,node,lang,origin,selection,argument,origin_argument=None):
     rows = _rows(fn,selection)
     if selection=="return":
         _,value,_ = syntax._parts(node,"return_statement","return",None,";")
@@ -113,16 +113,25 @@ def describe(fn,node,lang,origin,selection,argument):
     _bounded(limit<=128)
     program = Prefix(lang)
     steps = [program.step(row) for row in rows[:limit]]
-    _need(origin.encode() in program.ids,"origin is not a visible array or pointer")
-    trace = dict(steps=steps,origin=program.ids[origin.encode()],exposed=pick,
-                 arguments=[program.argument(expr) for expr in args])
+    operands = [program.argument(expr) for expr in args]
+    if origin_argument is None:
+        _need(origin.encode() in program.ids,"origin is not a visible array or pointer")
+        source = program.ids[origin.encode()]
+    else:
+        _need(origin_argument<len(operands) and operands[origin_argument] is not None,
+              "expected a source array argument")
+        source = operands[origin_argument]["slot"]
+    trace = dict(steps=steps,origin=source,exposed=pick,arguments=operands)
     scope,site = position(fn),position(node)
-    proof = replay(trace,selection,scope,site)
+    proof = replay(trace,selection,scope,site,origin_argument)
     result = dict(proof,kind="object-sharing",status="solved",complete=True,reasons=[],
-                  assumptions=list(ASSUMPTIONS),site=site,selection=selection,scope=scope,
+                  assumptions=assumptions(ASSUMPTIONS,origin_argument is not None),site=site,selection=selection,scope=scope,
                   value=position(args[pick]),storageTrace=trace)
     if selection=="argument":
         result["argument"] = pick
+    if origin_argument is not None:
+        result.update(originArgument=origin_argument,argumentCount=len(args),
+                      originBinding=proof["origin"],origin=position(args[origin_argument]))
     result["evidenceTag"] = digest(result)
     return result
 
@@ -132,7 +141,13 @@ def verified(f):
         trace = f["storageTrace"]
         if trace["exposed"]!=f.get("argument",0):
             return False
-        proof = replay(trace,f["selection"],f["scope"],f["site"])
+        proof = replay(trace,f["selection"],f["scope"],f["site"],f.get("originArgument"))
+        if "originArgument" in f:
+            if f["argumentCount"]!=len(trace["arguments"]):
+                return False
+            proof["originBinding"] = proof.pop("origin")
+        elif "originBinding" in f:
+            return False
         return (digest(proof)==digest({k:f[k] for k in proof})
                 and f["evidenceTag"]==digest({k:v for k,v in f.items() if k!="evidenceTag"}))
     except (KeyError,TypeError,ValueError,RecursionError,Unsupported,Exhausted):

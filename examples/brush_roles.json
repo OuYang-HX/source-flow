@@ -1,0 +1,12 @@
+{
+  "draw-strips": [
+    {
+      "match": true, "fact": "object_sharing", "queue": "object-sharing",
+      "contract": {"selection": "argument", "originArgument": 0, "argument": 1}
+    },
+    {
+      "match": true, "fact": "object_sharing", "queue": "object-sharing",
+      "contract": {"selection": "argument", "originArgument": 0, "argument": 2}
+    }
+  ]
+}

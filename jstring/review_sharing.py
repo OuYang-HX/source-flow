@@ -1,5 +1,5 @@
 """Replay the closed object graph before deferring a hand-off in a review."""
-from .object_sharing import _ASSUMPTIONS, _LANGS
+from .object_sharing import _ASSUMPTIONS, _LANGS, assumptions as required_notes
 from .review_inputs import _site
 from .review_queue import _clear
 
@@ -60,8 +60,9 @@ def check(f, side, path):
         from .native_sharing import ASSUMPTIONS as assumptions, verified
     else:
         assumptions = _ASSUMPTIONS
+    paired = "originArgument" in f
     if (f.get("comparison") != "absent" or f.get("relation") != "separate" or f.get("shared") != []
-            or f["assumptions"] != list(assumptions) or not native and lang not in _LANGS
+            or f["assumptions"] != required_notes(assumptions,paired) or not native and lang not in _LANGS
             or native != ("storageTrace" in f)):
         return "unverified", None
     selection, argument = f.get("selection"), f.get("argument")
@@ -72,9 +73,18 @@ def check(f, side, path):
     if (not all(_point(p, path) for p in (site, scope, origin, value))
             or site["byteOffset"] != side.get("byteOffset") or not _inside(site, scope)
             or not _inside(value, site) or not _inside(origin, scope)
-            or origin["byteOffset"]["end"] > site["byteOffset"]["start"]
             or not _closed(f.get("objects"), f.get("roots"), scope, path)):
         return "unverified", None
+    if paired:
+        source,arity = f["originArgument"],f.get("argumentCount")
+        if (selection!="argument" or type(source) is not int or type(arity) is not int
+                or not 0<=source<arity<=8 or argument>=arity or source==argument or not _inside(origin,site)):
+            return "unverified",None
+        a,b = (origin,value) if source<argument else (value,origin)
+        if a["byteOffset"]["end"]>=b["byteOffset"]["start"]:
+            return "unverified",None
+    elif "argumentCount" in f or origin["byteOffset"]["end"]>site["byteOffset"]["start"]:
+        return "unverified",None
     if native and not verified(f):
         return "unverified", None
-    return None, (selection, argument)
+    return None, (selection, argument, f.get("originArgument"))

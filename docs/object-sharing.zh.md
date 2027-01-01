@@ -1,4 +1,29 @@
-# 实参与返回值是否共享了指定局部数组
+# 调用实参和返回值是否共享同一块存储
+
+## 直接核对两个实参
+
+用 ast-grep 匹配整次调用 `emit($BRUSH, $BACKUP, $CANVAS)`，计划里填 `"match": true`，问题选 `object_sharing`。给出下面的契约即可比较第一个与第三个实参，局部变量名由程序决定。
+
+```json
+{"selection":"argument","originArgument":0,"argument":2}
+```
+
+序号从 0 起，两个位置必须不同。`originArgument` 和 `origin` 只能使用一个。调用中最多 8 个位置，任何实参中有无法解释的副作用时都保留复核。两个实参都来自同一对象时返回 `same`。外层不同但存在共享子对象时返回 `nested`。`separate` 需要两侧可达对象完全分离。C 和 C++ 比较底层数组，允许不同的有效元素偏移。
+
+安装 ast-grep 后运行 [Java 绘图示例](../examples/brush_roles.py)，会读取[一条规则](../examples/brush_roles.yml)并按[两份契约](../examples/brush_roles.json)分别检视 PR。只执行定位工具和分析器，无需构建 Java 项目。
+
+```sh
+uv run --no-sync python -m examples.brush_roles
+```
+
+```text
+0 1 needs review 0
+0 2 needs review 1
+```
+
+示例里备用色带一直是独立数组，画布在新版本改成和画笔共享。序号组合 `0,2` 单独进入复核队列。完整报告保留两个表达式的范围，精简上下文记录序号、来源行和共享对象行号。
+
+## 指定局部对象
 
 给一条完整调用指定从零开始的实参序号，或直接选择完整 return 声明。下例中两份外层列表不同，手工复制的一行仍可从两侧访问。
 

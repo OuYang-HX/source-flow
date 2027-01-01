@@ -454,6 +454,12 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
         from .object_sharing import describe
         from .call_contexts import _IDENTIFIER
         by_arg = type(obj) is dict and obj.get("selection") == "argument"
+        if by_arg and "originArgument" in obj:
+            _shape(obj, "originArgument", "selection", "argument")
+            _int(obj["originArgument"], 0, 7)
+            _int(obj["argument"], 0, 7)
+            _require(obj["originArgument"] != obj["argument"], "expected two distinct argument indices")
+            return describe, dict(obj)
         _shape(obj, "origin", "selection", *(("argument",) if by_arg else ()))
         _require(type(obj["origin"]) is str and _IDENTIFIER.fullmatch(obj["origin"])
                  and type(obj["selection"]) is str and obj["selection"] in ("argument", "return"),

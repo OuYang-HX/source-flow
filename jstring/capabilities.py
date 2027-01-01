@@ -208,6 +208,7 @@ _EXAMPLES = {
     "monitor_scope": [dict(model=m) for m in ("shared", "monitor", "common", "singleton", "double")],
     "member_policy": [dict(model=m) for m in ("package", "open", "variable", "inner", "copy", "persist", "publicUse")],
     "object_sharing": [dict(origin="palette", selection="argument", argument=0),
+                       dict(originArgument=0, selection="argument", argument=1),
                        dict(origin="palette", selection="return")],
     "handle_state": [{"model": mode, "acquire": "issue", "use": "color", "release": "retire"}
                      for mode in ("released-use", "lost-reference", "double-release", "outstanding-end")] + [

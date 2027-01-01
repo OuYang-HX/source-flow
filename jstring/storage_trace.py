@@ -59,18 +59,18 @@ class Storage:
         self.declarations.append(event["at"])
 
     def proof(self,origin,exposed,selection):
-        left,a = self.address(dict(slot=origin,offset=0))
+        left,a = self.address(origin)
         right,b = self.address(exposed)
         if selection=="return":
             _need(self.objects[right]["duration"]=="static")
         same = left==right
         objects = [self.objects[left]] if same else [self.objects[left],self.objects[right]]
-        return dict(origin=self.declarations[origin],objects=objects,roots=[0,len(objects)-1],
+        return dict(origin=self.declarations[origin["slot"]],objects=objects,roots=[0,len(objects)-1],
                     offsets=[a,b],shared=[0] if same else [],relation="same" if same else "separate",
                     comparison="present" if same else "absent")
 
 
-def replay(trace,selection,scope,site):
+def replay(trace,selection,scope,site,origin_argument=None):
     """Only source order and anonymous slot numbers travel in the report."""
     _need(type(trace) is dict and trace.keys()=={"steps","origin","exposed","arguments"})
     steps = trace["steps"]
@@ -97,4 +97,9 @@ def replay(trace,selection,scope,site):
     for arg in args:
         if arg is not None:
             store.address(arg)
-    return store.proof(trace["origin"],args[pick],selection)
+    origin = dict(slot=trace["origin"],offset=0)
+    if origin_argument is not None:
+        origin = args[_index(origin_argument,len(args))]
+        _need(selection=="argument" and origin_argument!=pick and origin is not None
+              and type(trace["origin"]) is int and trace["origin"]==origin["slot"])
+    return store.proof(origin,args[pick],selection)
