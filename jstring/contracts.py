@@ -334,15 +334,15 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
                  "expected two nonempty masks of up to eight positions")
         return describe, dict(obj)
     if fact == "argument_relation":
-        from .argument_relation import AXES, describe
+        from .argument_relation import AXES, FORM_MODELS, describe
         model = obj.get("model")
-        _require(type(model) is str and (model in AXES or model == "linear"),
-                 "expected index, window, storage or linear")
-        extra = ("unit", "extra") if model == "storage" else ("forms",) if model == "linear" else ()
+        _require(type(model) is str and (model in AXES or model in FORM_MODELS),
+                 "expected index, window, storage, linear or multiaffine")
+        extra = ("unit", "extra") if model == "storage" else ("forms",) if model in FORM_MODELS else ()
         _shape(obj, "model", "minParameter", "maxParameter", *extra)
         _require(_int(obj["minParameter"], -32767, 32767) <= _int(obj["maxParameter"], -32767, 32767),
                  "expected ordered integer endpoints")
-        if model == "linear":
+        if model in FORM_MODELS:
             from .inequalities import valid
             _require(valid(obj["forms"]), "expected a bounded integer matrix with a constant column")
             return describe, dict(obj, forms=[row.copy() for row in obj["forms"]])

@@ -301,7 +301,7 @@ def _margins(model, info, size):
 
 
 def _relation(f, side, path):
-    from .argument_relation import AXES
+    from .argument_relation import AXES, FORM_MODELS
     from .review_inputs import _graph
     if f.get("comparison") == "present":
         return "range", None
@@ -309,7 +309,7 @@ def _relation(f, side, path):
         return "unknown", None
     site = f.get("site")
     model, nodes, roots = f.get("model"), f.get("nodes"), f.get("roots")
-    if model == "linear":
+    if model in FORM_MODELS:
         from .inequalities import verify
         if not verify(f):
             return "unverified", None
@@ -337,9 +337,9 @@ def _relation(f, side, path):
         end = pos["byteOffset"]["end"]
     if _graph(f, path, nodes[0]["site"]["byteOffset"], bounds=True, roots=roots):
         return "unverified", None
-    if model != "linear" and "numeric" in f and not _margins(model, f["numeric"], len(roots)):
+    if model not in FORM_MODELS and "numeric" in f and not _margins(model, f["numeric"], len(roots)):
         return "unverified", None
-    return None, (model, size, count) if model == "linear" else model
+    return None, (model, size, count) if model in FORM_MODELS else model
 
 
 def select_observations(report, question):

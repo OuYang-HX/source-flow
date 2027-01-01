@@ -112,6 +112,7 @@ _EXAMPLES = {
     "argument_relation": [dict(model="index", minParameter=0, maxParameter=10),
                           dict(model="window", minParameter=0, maxParameter=10),
                           dict(model="storage", minParameter=0, maxParameter=10, unit=3, extra=2),
+                          dict(model="multiaffine", minParameter=1, maxParameter=4, forms=[[1, -1, 0]]),
                           dict(model="linear", minParameter=0, maxParameter=10,
                                forms=[[1, -1, 0, 0], [-1, 0, 1, -1]])],
     "event_requirement": [dict(target="show", initial=0, allowed=[1], events={"shade":[1,1]}),

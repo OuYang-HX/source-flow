@@ -1,0 +1,290 @@
+[
+  {
+    "contract": {
+      "forms": [
+        [
+          1,
+          -1,
+          0
+        ]
+      ],
+      "maxParameter": 4,
+      "minParameter": 1,
+      "model": "multiaffine"
+    },
+    "cwe": 786,
+    "exact": 8,
+    "fact": "argument_relation",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "forms": [
+        [
+          1,
+          -1,
+          0
+        ]
+      ],
+      "maxParameter": 4,
+      "minParameter": 1,
+      "model": "multiaffine"
+    },
+    "cwe": 786,
+    "exact": 8,
+    "fact": "argument_relation",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "forms": [
+        [
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "maxParameter": 4,
+      "minParameter": 1,
+      "model": "multiaffine"
+    },
+    "cwe": 788,
+    "exact": 8,
+    "fact": "argument_relation",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "forms": [
+        [
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "maxParameter": 4,
+      "minParameter": 1,
+      "model": "multiaffine"
+    },
+    "cwe": 788,
+    "exact": 8,
+    "fact": "argument_relation",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "forms": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "maxParameter": 4,
+      "minParameter": 1,
+      "model": "multiaffine"
+    },
+    "cwe": 823,
+    "exact": 8,
+    "fact": "argument_relation",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "forms": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "maxParameter": 4,
+      "minParameter": 1,
+      "model": "multiaffine"
+    },
+    "cwe": 823,
+    "exact": 8,
+    "fact": "argument_relation",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "forms": [
+        [
+          3,
+          -1,
+          0
+        ],
+        [
+          -3,
+          1,
+          0
+        ]
+      ],
+      "maxParameter": 4,
+      "minParameter": 1,
+      "model": "multiaffine"
+    },
+    "cwe": 468,
+    "exact": 8,
+    "fact": "argument_relation",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "forms": [
+        [
+          3,
+          -1,
+          0
+        ],
+        [
+          -3,
+          1,
+          0
+        ]
+      ],
+      "maxParameter": 4,
+      "minParameter": 1,
+      "model": "multiaffine"
+    },
+    "cwe": 468,
+    "exact": 8,
+    "fact": "argument_relation",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

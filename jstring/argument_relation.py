@@ -13,6 +13,7 @@ from .named_callers import Search
 from .snapshot_components import _Snapshot
 from .structure import SyntaxIndexExhausted, enclosing, position
 
+FORM_MODELS = ("linear","multiaffine")
 AXES = {"index": ("index", "extent"), "window": ("start", "count", "extent"),
         "storage": ("count", "capacity")}
 
@@ -66,7 +67,7 @@ def describe(callers, file, node, lang, *, contract):
         if node.descendant_count > 4096 or node.end_byte - node.start_byte > 262144:
             raise Exhausted("argument relation call limit exceeded")
         args = tuple(arguments(node, lang))
-        arity = len(contract["forms"][0])-1 if model == "linear" else len(AXES[model])
+        arity = len(contract["forms"][0])-1 if model in FORM_MODELS else len(AXES[model])
         if len(args) != arity:
             raise Unsupported("unexpected number of positional arguments")
         require_argument(args[0], lang)
@@ -82,12 +83,16 @@ def describe(callers, file, node, lang, *, contract):
         roots, _ = query.trace_roots(args, True)
         pending(query)
         bounds = (contract["minParameter"], contract["maxParameter"])
-        projection = _Projection(callers.ev._data, query.nodes, bounds)
-        if model == "linear":
+        data = callers.ev._data
+        if model in FORM_MODELS:
             from .inequalities import measure
-            result = measure(projection, roots, contract["forms"])
+            if model == "multiaffine":
+                from .multiaffine import Projection, margin
+                result = measure(Projection(data,query.nodes,bounds), roots, contract["forms"], margin=margin)
+            else:
+                result = measure(_Projection(data,query.nodes,bounds), roots, contract["forms"])
         else:
-            result = _measure(projection, roots, contract)
+            result = _measure(_Projection(data,query.nodes,bounds), roots, contract)
             result["axes"] = [*AXES[model], "remaining"]
     except (Exhausted, CallerIndexExhausted, IndexLimit, SyntaxIndexExhausted, _Limit, RecursionError) as exc:
         return dict(unknown(str(exc) or "argument relation nesting limit exceeded"), status="exhausted")
@@ -101,5 +106,7 @@ def describe(callers, file, node, lang, *, contract):
                 nodes=query.nodes, root=0, roots=list(roots),
                 assumptions=["explicit positional tuple and independent integer box per open formal",
                              "direct name-preserving snapshot calls with the same tuple for all operands",
-                             "small signed eager affine expressions and single-assignment helper locals",
+                             ("small signed multiaffine expressions with disjoint variable factors and single-assignment helper locals"
+                              if model=="multiaffine" else
+                              "small signed eager affine expressions and single-assignment helper locals"),
                              "no hidden writes, dynamic dispatch, overloads or control-flow feasibility claim"])

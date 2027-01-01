@@ -39,7 +39,7 @@ def _margin(projection, row, terms):
     return offset + sum(min(w*a, w*b) for w in coeff.values())
 
 
-def measure(projection, roots, rows):
+def measure(projection, roots, rows, *, margin=_margin):
     ranges = [[_MAX, -_MAX] for _ in roots]
     minima = None
     tests = []
@@ -48,7 +48,7 @@ def measure(projection, roots, rows):
             projection.spend(1 + len(form.coefficients))
             a, b = form.endpoints(projection.parameter)
             span[0], span[1] = min(span[0], a), max(span[1], b)
-        values = [_margin(projection, row, terms) for row in rows]
+        values = [margin(projection, row, terms) for row in rows]
         tests.append([v >= 0 for v in values])
         minima = values if minima is None else [min(x, y) for x, y in zip(minima, values, strict=True)]
     separate = [_box(row, ranges) for row in rows]

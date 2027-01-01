@@ -68,6 +68,9 @@ class _Projection:
     def expression(self, binding):
         return self.forms(binding, (0,))[0]
 
+    def leaf(self, value, index=None):
+        return _Form(value, {} if index is None else {index: 1})
+
     def forms(self, binding, roots):
         memo = {}
 
@@ -80,14 +83,14 @@ class _Projection:
             edges = row.get("edges", ())
             if kind == "parameter":
                 x, y = self.parameter
-                form = _Form(x, {}) if x == y else _Form(0, {i: 1})
+                form = self.leaf(x) if x == y else self.leaf(0, i)
             elif kind == "literal":
                 site = row["site"]
                 span = site["byteOffset"]
                 token = self.contents[site["file"]][span["start"]:span["end"]]
                 if row["literalKind"] != "integer" or not _DECIMAL.fullmatch(token):
                     raise Unsupported("expected a small decimal integer operand")
-                form = _Form(int(token), {})
+                form = self.leaf(int(token))
             elif kind == "incoming-parameter":
                 form = visit(incoming(edges, binding)["to"])
             elif kind in _PASSTHROUGH and len(edges) == 1:

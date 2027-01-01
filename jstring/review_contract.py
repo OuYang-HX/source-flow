@@ -54,7 +54,9 @@ def validate(facts, contract):
         _, checked = _bind(None, None, None, facts[0], contract)
         return dict(contract, transitions=checked["transitions"])
     if (len(facts) == 1 and type(contract) is dict and
-            (facts[0], contract.get("model")) in (("handle_state", "typestate"), ("argument_relation", "linear"))):
+            (facts[0], contract.get("model")) in (("handle_state", "typestate"),
+                                                    ("argument_relation", "linear"),
+                                                    ("argument_relation", "multiaffine"))):
         # The binder validates the bounds before copying the nested rows.
         _, snapshot = _bind(None, None, None, facts[0], contract)
         return snapshot
