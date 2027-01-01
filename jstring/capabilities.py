@@ -144,7 +144,7 @@ _EXAMPLES = {
         dict(model="views", check="live-views", acquire="issue", use="color", release="retire",
              derive="crop", refresh="refresh", withdraw="erase"),
         dict(model="views", check="prior-views", acquire="issue", use="color", release="retire",
-             derive="crop", refresh="refresh", withdraw="erase", mark="stamp", branches="zero-tests")],
+             derive="crop", refresh="refresh", withdraw="erase", mark="stamp", branches="zero-tests", classify="markers")],
     "call_contexts": [{"model": "entry", "entry": "tick"}, {"model": "reentry", "entry": "tick"},
                       {"model": "shared-target", "entry": "tick", "other": "peer"},
                       {"model": "shared-target", "entry": "tick", "other": "peer",

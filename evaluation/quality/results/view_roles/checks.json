@@ -1,0 +1,48 @@
+{
+  "counts": {
+    "paths": {
+      "newBytes": 654765,
+      "oldBytes": 1543240,
+      "pages": 720,
+      "prior": 3140,
+      "raw": 3380,
+      "role_acquire": 910,
+      "role_clear": 50,
+      "role_derive": 820,
+      "role_otherAcquire": 110,
+      "role_refresh": 110,
+      "role_release": 120,
+      "role_use": 270,
+      "selected": 750
+    },
+    "sets": {
+      "newBytes": 245335,
+      "oldBytes": 649105,
+      "pages": 240,
+      "prior": 1390,
+      "raw": 1470,
+      "role_acquire": 290,
+      "role_derive": 340,
+      "role_mark": 140,
+      "role_refresh": 90,
+      "role_withdraw": 220,
+      "selected": 310
+    }
+  },
+  "engine": "aa1bc02ede044f7964519799754bed63cba5182dd35e159cc2a0da9cb773b6b0",
+  "raw": "2af84be2e693ed76f1e0fdddc33310f1884cd254f570ac017c298a431672f10c",
+  "registration": {
+    "runner": "9e3544d3cc298e0609a32af5e96977b4f391b8c4004f4c105effb867f7355de8",
+    "script": "269e9821491f3fb8a34670984fd01b77ae31b6899d80c01fae60e3899ff553e3",
+    "sources": {
+      "paths": "49c2b005522eb2b360ac7b18c1279b52e771fcdec6853d3af15d5c06887a6a71",
+      "sets": "96b3cba51beb4073e9a3a1362aba3d7384ffcd192a2fc77dce69bea7558c3531"
+    }
+  },
+  "timesNs": {
+    "handle-observations": 1352186072,
+    "handle-observationsPage": 156007290,
+    "handle-state": 1125718164,
+    "handle-statePage": 134820414
+  }
+}

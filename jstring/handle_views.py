@@ -15,9 +15,12 @@ def bind(obj):
     check = obj.get("check")
     _require(type(check) is str and check in EXTRA, "expected an explicit view observation")
     markers = ("acquire", "release", "use", "derive", *EXTRA[check])
-    optional = ("branches",) if "branches" in obj else ()
+    optional = tuple(k for k in ("branches","classify") if k in obj)
     _shape(obj, "model", "check", *markers, *optional)
-    if optional:
+    if "classify" in obj:
+        _require(type(obj["classify"]) is str and obj["classify"]=="markers",
+                 "expected an explicit marker classification")
+    if "branches" in obj:
         _require(type(obj["branches"]) is str and obj["branches"]=="zero-tests",
                  "expected zero-tests on numeric formals")
     names = [obj[k] for k in markers]

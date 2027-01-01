@@ -68,7 +68,7 @@ class _Analysis:
             if checked is None:
                 syntax.marker(self.functions[name], lang, "acquire" if role in disposition.ACQUIRE or role=="derive" else role)
             else:
-                syntax.check_marker(self.functions[name], lang, role in disposition.ACQUIRE, checked)
+                syntax.check_marker(self.functions[name], lang, role in disposition.ACQUIRE or role=="derive", checked)
         self.active = {owner}
         self.summaries = {}
         self.work = 0
@@ -354,7 +354,8 @@ def brief(fact):
     """Use the same file as the selected call, omitting raw source and names."""
     if fact.get("comparison") == "support":
         proof = fact["marker"]
-        return dict(role=proof["role"], declarationLine=proof["declaration"]["line"])
+        return dict(role=proof["role"], declarationLine=proof["declaration"]["line"],
+                    **({"check":fact["check"]} if fact["model"]=="views" else {}))
     if "branches" in fact:
         from .conditional_handles import brief as compact
         return compact(fact)

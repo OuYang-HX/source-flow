@@ -8,7 +8,13 @@ from .structure import enclosing, position
 _NOTE = "a single direct same-file marker declaration fixes the role, no state verdict at this call"
 
 
-def _auxiliary(model):
+def _auxiliary(model, check=None):
+    if model == "views":
+        from .handle_views import EXTRA
+        if type(check) is not str or check not in EXTRA:
+            return ()
+        other = "use" if check.startswith("release-") else "release"
+        return ("acquire", "derive", other, *EXTRA[check])
     if model == "typestate":
         return ("acquire", "otherAcquire", "release")
     roles = ("acquire", "release", "use", *disposition.EXTRA.get(model, ()))
@@ -18,7 +24,7 @@ def _auxiliary(model):
 def classify(callers, file, lang, node, contract, name, plans):
     """No fallback to spelling for indirect, ambiguous or shape-incompatible calls."""
     model = contract["model"]
-    role = next((k for k in _auxiliary(model) if contract.get(k)==name), None)
+    role = next((k for k in _auxiliary(model, contract.get("check")) if contract.get(k)==name), None)
     transitions = contract.get("transitions", {})
     _check(role or name in transitions, "expected a direct observation marker")
     _, actual = syntax.call(node, lang)
@@ -30,7 +36,7 @@ def classify(callers, file, lang, node, contract, name, plans):
     target = callers.resolver.resolve(file, node)
     _check(target.file == file and target.unit == decl and tuple(actual)==tuple(target.arguments)
            and len(target.params) == 1, "inconsistent marker resolution")
-    syntax.check_marker(decl, lang, role in disposition.ACQUIRE, checked)
+    syntax.check_marker(decl, lang, role in disposition.ACQUIRE or role == "derive", checked)
     marker = dict(role=role or "transition", call=position(node), declaration=position(decl),
                   actual=position(actual[0]), formal=position(target.params[0]))
     if not role:
@@ -53,7 +59,13 @@ def _check_role(f, side, path):
 
     bad = "unverified", None
     model = f.get("model")
-    if model not in disposition.MODELS or model == "views":
+    if model not in disposition.MODELS:
+        return bad
+    check = f.get("check")
+    if model == "views":
+        if not _auxiliary(model,check):
+            return bad
+    elif "check" in f:
         return bad
     if f.get("comparison") != "support":
         if "marker" in f or _NOTE in f["assumptions"]:
@@ -74,7 +86,7 @@ def _check_role(f, side, path):
             return bad
     elif "machine" in f or role == "transition":
         return bad
-    if (role != "transition" and role not in _auxiliary(model)
+    if (role != "transition" and role not in _auxiliary(model, check)
             or (role == "transition") != ("operation" in proof)
             or proof["call"]["byteOffset"] != side["byteOffset"] or proof["call"]["line"] != side["line"]
             or not _inside(proof["call"],proof["actual"])
@@ -83,7 +95,7 @@ def _check_role(f, side, path):
     call, decl = (proof[k]["byteOffset"] for k in ("call","declaration"))
     if not (call["end"] <= decl["start"] or decl["end"] <= call["start"]):
         return bad
-    return None, ("support", model, role, op, spec)
+    return None, ("support", model, role, op, spec, check)
 
 
 def select_markers(report):
