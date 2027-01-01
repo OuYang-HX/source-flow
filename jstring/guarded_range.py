@@ -94,7 +94,7 @@ def _sql_result(plan,contract):
     return summarize([(a,b,(1,0)) for a,b in plan["ranges"]],contract)
 
 
-def _assumptions(policy):
+def _assumptions(policy,*,filtered=False):
     notes = list(_SQL if policy["selection"]=="where" else _NOTES)
     if "callers" in policy:
         notes[0] = "one signed integer parameter per local root in the inclusive declared interval"
@@ -112,7 +112,8 @@ def _assumptions(policy):
     if "column" in policy and policy["selection"]!="where":
         notes[0] = _SQL[0]
         notes[1] = "one single-table PostgreSQL projection with ordinary arithmetic"
-        notes[3] = "one observation per admitted key, only TRUE passes the optional WHERE"
+        if filtered or policy["selection"]!="formula":
+            notes[3] = "one observation per admitted key, only TRUE passes the optional WHERE"
     if policy["selection"]=="formula":
         notes.append("expected scale times the input plus offset at every reached input")
     if policy["selection"]=="element":
@@ -192,7 +193,7 @@ def describe(flow,file,node,unit,*,contract):
             if helpers:
                 evidence["calls"] = calls
         data = dict(kind="guarded-range",complete=True,status="solved",reasons=[],
-                    assumptions=_assumptions(contract),site=_at(file,node),
+                    assumptions=_assumptions(contract,filtered="whereSite" in evidence),site=_at(file,node),
                     policy=contract,selection=contract["selection"],**result,**evidence)
         data["evidenceTag"] = digest(data)
         return data
@@ -303,7 +304,8 @@ def check(f,side,path,*,change=False):
         sql = "column" in policy
         formula = policy["selection"]=="formula"
         at = side["byteOffset"]
-        need((side["language"]=="sql")==sql and f["assumptions"]==_assumptions(policy)
+        notes = _assumptions(policy,filtered="whereSite" in f)
+        need((side["language"]=="sql")==sql and f["assumptions"]==notes
              and ("calls" in f)==("helpers" in policy) and ("routes" in f)==("callers" in policy)
              and policy["selection"]==f["selection"] and _site(f["site"])
              and f["site"]["file"]==path and f["site"]["byteOffset"]==at)

@@ -906,7 +906,8 @@ def _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,*,
     if mode in {"paired", "units"}:
         sql = (tuple(selected or ())==("guarded_range",) and contract and "column" in contract
                and contract.get("selection") in ("value","formula","divisor"))
-        pairs = _pair(old, new, projected, projections=(before,after) if sql else None)
+        pairs = (_pair(old,new,projected,projections=(before,after)) if sql
+                 else _pair(old,new,projected))
         if pair_by_context:
             from .review_pairing import supplement
             pairs, context_pairs = supplement(pairs, before, after, base, head)
