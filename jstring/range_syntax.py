@@ -40,7 +40,7 @@ class Expansion:
 
 
 class Lower:
-    def __init__(self,fn,lang,node,*,expansion=None,stack=()):
+    def __init__(self,fn,lang,node,*,expansion=None,stack=(),inner=False):
         self.lang,self.node = lang,node
         self.shared = expansion or Expansion(None)
         self.stack = (*stack,fn)
@@ -50,7 +50,7 @@ class Lower:
             need(self.target.type=="expression_statement" and children(self.target)==[node],
                  "select one complete direct call")
             params,self.rows,_ = handle_syntax.procedure(fn,lang,False)
-            need(len(params)==1,"expected one ordinary integer parameter")
+            need(1<=len(params)<=8 if inner else len(params)==1,"unexpected integer procedure arity")
         else:
             limit(fn.descendant_count<=2048)
             params = parameters(fn,lang)
@@ -71,7 +71,8 @@ class Lower:
                 need(part.type not in ("function_declaration","with_statement","variable_declaration"),
                      "unconfirmed variable binding")
                 pending.extend(children(part))
-        self.parameter = position(params[0])
+        self.formals = [position(param) for param in params]
+        self.parameter = self.formals[0]
         self.ids = {_name(param):i for i,param in enumerate(params)}
         self.arity = len(params)
         need(len(self.ids)==self.arity,"ambiguous parameter binding")

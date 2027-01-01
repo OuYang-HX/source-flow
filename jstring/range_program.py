@@ -38,6 +38,7 @@ class Machine:
         self.contract = contract
         self.work = 16384
         self.reached = []
+        self.next_arity = None
 
     def charge(self,depth):
         self.work -= 1
@@ -151,10 +152,15 @@ class Machine:
                 need(returns is None)
                 args = step["arguments"]
                 i = self.contract["argument"]
-                need(type(args) is list and i<len(args)<=16)
+                need(type(args) is list and 1<=len(args)<=16)
+                if self.next_arity is not None:
+                    need(len(args)==self.next_arity,"callee arity mismatch")
+                else:
+                    need(i<len(args),"missing selected argument")
                 for state in states:
-                    values = [self.term(arg,state) for arg in args]
-                    self.reached.append((*state[:2],values[i]))
+                    values = tuple(self.term(arg,state) for arg in args)
+                    result = values[i] if self.next_arity is None else values+(None,)*(32-len(args))
+                    self.reached.append((*state[:2],result))
                 return []
             else:
                 need(op=="set" and type(step["slot"]) is int and 0<=step["slot"]<32)
@@ -167,10 +173,21 @@ class Machine:
                 states = merge(changed)
         return states
 
-    def solve(self,program):
+    def parts(self,program,frames=()):
         c = self.contract
-        self.run(program,[(c["minParameter"],c["maxParameter"],((1,0),)+(None,)*31)])
-        return summarize(merge(self.reached),c)
+        states = [(c["minParameter"],c["maxParameter"],((1,0),)+(None,)*31)]
+        for frame in frames:
+            self.next_arity = frame["expected"]
+            self.reached = []
+            self.run(frame["program"],states)
+            states = merge(self.reached)
+        self.next_arity = None
+        self.reached = []
+        self.run(program,states)
+        return merge(self.reached)
+
+    def solve(self,program):
+        return summarize(self.parts(program),self.contract)
 
 
 def summarize(parts,contract):

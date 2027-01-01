@@ -21,10 +21,10 @@ def bind(obj):
              "expected a call argument or a WHERE clause")
     sql = obj["selection"]=="where"
     limits = ("minParameter","maxParameter","minAllowed","maxAllowed")
-    extra = ("helpers",) if not sql and "helpers" in obj else ()
+    extra = [key for key in ("helpers","callers") if not sql and key in obj]
     _shape(obj,"selection","column" if sql else "argument",*limits,*extra)
-    if extra:
-        _require(obj["helpers"]=="locals","expected local integer helpers")
+    for key in extra:
+        _require(obj[key]=="locals","expected same-file integer calls")
     if sql:
         from .sql_key_ranges import valid_name
         _require(valid_name(obj["column"]),"expected a supported SQL column")
@@ -72,6 +72,10 @@ def _sql_result(plan,contract):
 
 def _assumptions(policy):
     notes = list(_SQL if policy["selection"]=="where" else _NOTES)
+    if "callers" in policy:
+        notes[0] = "one signed integer parameter per local root in the inclusive declared interval"
+        notes[-1] = "counts describe local path and input pairs, not distinct outputs or executions"
+        notes.append("only direct calls in the supplied file, no claim about other callers")
     if "helpers" in policy:
         notes.append("unique direct integer helpers in this snapshot, by-value local frames")
     return notes
@@ -88,14 +92,25 @@ def describe(flow,file,node,unit,*,contract):
         else:
             from .range_syntax import Expansion,Lower
             from .handle_syntax import module
-            table = module(flow.ev,file,unit.lang,unit.node) if "helpers" in contract else None
+            from .structure import position
+            upward,helpers = "callers" in contract,"helpers" in contract
+            table = module(flow.ev,file,unit.lang,unit.node) if helpers or upward else None
             need(not table or unit.lang!="go" or "int" not in table,"shadowed Go integer type")
-            lower = Lower(unit.node,unit.lang,node,expansion=Expansion(table))
+            shared = Expansion(table if helpers else None)
+            lower = Lower(unit.node,unit.lang,node,expansion=shared,inner=upward)
             program = lower.program()
-            result = Machine(contract).solve(program)
-            evidence = dict(parameter=lower.parameter,program=program)
-            if table is not None:
-                evidence["calls"] = _program_sites(program,_at(file,node)["byteOffset"],file,True)
+            calls = _program_sites(program,position(node)["byteOffset"],file,helpers) if helpers else []
+            if upward:
+                from . import range_callers
+                routes = range_callers.lower_routes(unit.node,unit.lang,table,shared,lower.arity)
+                evidence = dict(owner=position(unit.node),parameters=lower.formals,program=program,routes=routes)
+                calls.extend(range_callers.inspect(evidence,file,contract,position(node),_program_sites))
+                result = range_callers.solve(program,routes,contract)
+            else:
+                result = Machine(contract).solve(program)
+                evidence = dict(parameter=lower.parameter,program=program)
+            if helpers:
+                evidence["calls"] = calls
         data = dict(kind="guarded-range",complete=True,status="solved",reasons=[],
                     assumptions=_assumptions(contract),site=_at(file,node),
                     policy=contract,selection=contract["selection"],**result,**evidence)
@@ -121,7 +136,7 @@ def _preludes(test,depth=0):
             yield from _preludes(part,depth+1)
 
 
-def _program_sites(program,site,path,helpers):
+def _program_sites(program,site,path,helpers,expected_arity=None):
     from .review_observations import _point
     invocations = []
     stack = [(program,())]
@@ -150,6 +165,7 @@ def _program_sites(program,site,path,helpers):
                 need(step["at"]["byteOffset"]==site and step is code[-1])
                 points = step["locations"]
                 need(type(points) is list and len(points)==len(step["arguments"]))
+                need(expected_arity is None or len(points)==expected_arity)
                 last = site["start"]
                 for p in points:
                     need(_point(p,path) and last<p["byteOffset"]["start"]<p["byteOffset"]["end"]<site["end"])
@@ -170,7 +186,7 @@ def check(f,side,path):
         sql = policy["selection"]=="where"
         at = side["byteOffset"]
         need((side["language"]=="sql")==sql and f["assumptions"]==_assumptions(policy)
-             and ("calls" in f)==("helpers" in policy)
+             and ("calls" in f)==("helpers" in policy) and ("routes" in f)==("callers" in policy)
              and policy["selection"]==f["selection"] and _site(f["site"])
              and f["site"]["file"]==path and f["site"]["byteOffset"]==at)
         if sql:
@@ -180,11 +196,18 @@ def check(f,side,path):
                      and p["byteOffset"]["end"]<=at["end"] for p in refs))
             expected = _sql_result(f["filter"],policy)
         else:
-            need(_point(f["parameter"],path) and f["parameter"]["byteOffset"]["end"]<=at["start"]
-                 and "filter" not in f)
+            need("filter" not in f)
             calls = _program_sites(f["program"],at,path,"helpers" in policy)
+            if "callers" in policy:
+                from . import range_callers
+                need("parameter" not in f)
+                site = dict(line=f["site"]["line"],byteOffset=at)
+                calls.extend(range_callers.inspect(f,path,policy,site,_program_sites))
+                expected = range_callers.solve(f["program"],f["routes"],policy)
+            else:
+                need(_point(f["parameter"],path) and f["parameter"]["byteOffset"]["end"]<=at["start"])
+                expected = Machine(policy).solve(f["program"])
             need(digest(calls)==digest(f.get("calls",[])))
-            expected = Machine(policy).solve(f["program"])
         need(digest(expected)==digest({k:f[k] for k in expected}))
         need(f["evidenceTag"]==digest({k:v for k,v in f.items() if k!="evidenceTag"}))
         return None,policy
