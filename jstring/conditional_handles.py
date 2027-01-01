@@ -74,8 +74,8 @@ def _walk(paths, stmts, params, depth):
     return paths
 
 
-def solve(callers, file, lang, owner, node, options):
-    initial = _Path(callers, file, lang, owner, options)
+def solve(callers, file, lang, owner, node, options, *, plans=None):
+    initial = _Path(callers, file, lang, owner, options, plans=plans)
     formals = parameters(owner, lang)
     _bounded(len(formals) <= _MAX_FORMALS, "conditional handle parameter limit exceeded")
     params = tuple(p.text for p in formals)

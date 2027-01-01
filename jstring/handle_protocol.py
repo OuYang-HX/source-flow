@@ -42,16 +42,22 @@ def _extra(options):
 
 
 class _Analysis:
-    def __init__(self, callers, file, lang, owner, options):
+    def __init__(self, callers, file, lang, owner, options, *, plans=None):
         self.resolver, self.file, self.lang = callers.resolver, file, lang
-        self.functions = syntax.module(callers.ev, file, lang, owner)
+        if plans is not None and "classify" in options:
+            self.functions, checked = syntax.marker_table(callers.ev, file, lang, owner, plans)
+        else:
+            self.functions, checked = syntax.module(callers.ev, file, lang, owner), None
         self.roles = {options[r]: r for r in ("acquire", "release", "use")}
         self.roles.update((name, role) for role, name in _extra(options))
         self.costs = [] if options["model"] == "peak-cost" else None
         for name, role in self.roles.items():
             _check(name in self.functions and self.functions[name] != owner,
                    "expected distinct local marker declarations")
-            syntax.marker(self.functions[name], lang, "acquire" if role in disposition.ACQUIRE else role)
+            if checked is None:
+                syntax.marker(self.functions[name], lang, "acquire" if role in disposition.ACQUIRE else role)
+            else:
+                syntax.check_marker(self.functions[name], lang, role in disposition.ACQUIRE, checked)
         self.active = {owner}
         self.summaries = {}
         self.work = 0
@@ -258,7 +264,7 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
             from .conditional_handles import solve, ASSUMPTION
             answer.update(branches=contract["branches"])
             answer["assumptions"].append(ASSUMPTION)
-            answer.update(solve(callers, file, lang, owner, node, contract))
+            answer.update(solve(callers, file, lang, owner, node, contract, plans=_plans))
             return answer
         extra = _extra(contract)
         key = file, owner, contract["acquire"], contract["release"], contract["use"], extra, model == "peak-cost"
@@ -267,7 +273,7 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
         analysis = _plans.pop(key, None) if _plans is not None else None
         if analysis is None or (node not in analysis.observed
                                 and node.start_byte < analysis.rows[analysis.cursor - 1].end_byte):
-            analysis = _Analysis(callers, file, lang, owner, contract)
+            analysis = _Analysis(callers, file, lang, owner, contract, plans=_plans)
         answer.update(analysis.solve(node, contract))
         if _plans is not None:
             if len(_plans) >= 4:

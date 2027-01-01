@@ -40,6 +40,26 @@ def module(ev, file, lang, owner):
     return dict(zip(names, rows, strict=True))
 
 
+def marker_table(ev, file, lang, owner, plans):
+    """Keep only verified syntax local to this batch, never the current roles."""
+    key = ("marker declarations", file, lang, owner)
+    entry = plans.get(key) if plans is not None else None
+    if entry is None:
+        entry = module(ev, file, lang, owner), set()
+        if plans is not None:
+            if len(plans) >= 4:
+                plans.pop(next(iter(plans)))
+            plans[key] = entry
+    return entry
+
+
+def check_marker(decl, lang, acquire, checked):
+    key = decl, acquire
+    if key not in checked:
+        marker(decl, lang, "acquire" if acquire else "statement")
+        checked.add(key)
+
+
 def procedure(fn, lang, value):
     if fn.descendant_count > 2048:
         raise Exhausted("handle function limit exceeded")

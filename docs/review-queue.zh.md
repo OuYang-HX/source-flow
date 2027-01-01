@@ -82,7 +82,7 @@ python -m jstring review --head HEAD --after calls.json --match \
   --queue handle-observations --format context-pages -- pad.py
 ```
 
-每次使用前都要求同一身份已完成准备。参见[分支的完整示例](../evaluation/quality/split_handles.md)。`queue.supporting` 单列已核对本地声明的辅助步骤，`queue.answered` 统计已确认符合状态表的使用点，`queue.selected` 仍需复核。原始报告保留每条记录，包括所有辅助标记。语义不明的调用继续保留。可移除 `branches` 限为直线代码。其他[七种对象归还和成本问题](../evaluation/quality/branch_inventory.md)也支持 `branches="zero-tests"`。只想暂缓已有状态答案的使用点时选 `handle-state`。[全候选回放](../evaluation/quality/marker_roles.md)给出开销和统计。
+每次使用前都要求同一身份已完成准备。参见[分支的完整示例](../evaluation/quality/split_handles.md)。`queue.supporting` 单列已核对本地声明的辅助步骤，`queue.answered` 统计已确认符合状态表的使用点，`queue.selected` 仍需复核。原始报告保留每条记录，包括所有辅助标记。语义不明的调用继续保留。也可用[归还或使用问题](../evaluation/quality/inventory_roles.md)选择观察点。例如 `double-release` 必须检查退回操作本身。可移除 `branches` 限为直线代码。其他[七种对象归还和成本问题](../evaluation/quality/branch_inventory.md)也支持 `branches="zero-tests"`。只想暂缓已有状态答案的使用点时选 `handle-state`。[全候选回放](../evaluation/quality/marker_roles.md)给出开销和统计。
 
 ## 实参还需继续追踪吗
 

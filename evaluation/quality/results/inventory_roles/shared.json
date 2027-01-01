@@ -1,0 +1,81 @@
+{
+  "counts": {
+    "branches": {
+      "label_absent": 280,
+      "label_present": 280,
+      "label_unknown": 280,
+      "newBytes": 840415,
+      "newSent": 779215,
+      "old": 3230,
+      "oldBytes": 1614255,
+      "oldSent": 1614255,
+      "pages": 840,
+      "selected": 1130,
+      "support_acquire": 1310,
+      "support_clear": 80,
+      "support_otherAcquire": 80,
+      "support_release": 440,
+      "support_use": 190,
+      "supporting": 2100,
+      "total": 3520,
+      "unlabelledAnswered": 10,
+      "unlabelledKept": 570
+    },
+    "disposition": {
+      "label_absent": 200,
+      "label_present": 200,
+      "label_unknown": 200,
+      "newBytes": 697115,
+      "newSent": 675515,
+      "old": 2690,
+      "oldBytes": 1263535,
+      "oldSent": 1263535,
+      "pages": 600,
+      "selected": 1150,
+      "support_acquire": 920,
+      "support_clear": 90,
+      "support_otherAcquire": 120,
+      "support_release": 260,
+      "support_use": 150,
+      "supporting": 1540,
+      "total": 2950,
+      "unlabelledAnswered": 60,
+      "unlabelledKept": 750
+    },
+    "identity": {
+      "label_absent": 80,
+      "label_present": 80,
+      "label_unknown": 80,
+      "newBytes": 325575,
+      "newSent": 318375,
+      "old": 1180,
+      "oldBytes": 549820,
+      "oldSent": 549820,
+      "pages": 240,
+      "selected": 570,
+      "support_acquire": 460,
+      "support_release": 150,
+      "supporting": 610,
+      "total": 1310,
+      "unlabelledAnswered": 50,
+      "unlabelledKept": 410
+    }
+  },
+  "engine": "83cac11aa46c6d4b989aca4d78dd71283e7c0d232c6475f433ce051cbff28109",
+  "raw": "93252fd16ffd786d2e7330d838e008c6bf29140002e1ebf3b27087f79be2443c",
+  "registration": {
+    "base": "9e3544d3cc298e0609a32af5e96977b4f391b8c4004f4c105effb867f7355de8",
+    "script": "d659a67b7993b9370362405ae0e4efa07b76ae7e3eba07f286cef1fd364a3e47",
+    "sources": {
+      "branches": "aed0410f3a93ec936c50c50c89cfd326f703f5db4e7926ec26cec0ae08065efe",
+      "disposition": "ad4afa6bcc47d7ab96fc1f00873d522f1f36e5cc75d7103dac3f8ccdef766610",
+      "identity": "6c20d98b425d39ecf9627c5746b71b0206efa7e7f9c58b5210912defd53c3ede"
+    }
+  },
+  "timesNs": {
+    "handle-observations": 1924021062,
+    "handle-observationsPage": 227707916,
+    "handle-state": 1623773482,
+    "handle-statePage": 198368360
+  }
+}

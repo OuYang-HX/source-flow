@@ -24,24 +24,13 @@ def classify(callers, file, lang, node, contract, name, plans):
     _, actual = syntax.call(node, lang)
     _check(len(actual) == 1, "expected one marker argument")
     owner = enclosing(node)
-    key = ("marker declarations", file, owner)
-    entry = plans.get(key) if plans is not None else None
-    if entry is None:
-        entry = syntax.module(callers.ev, file, lang, owner), set()
-        if plans is not None:
-            if len(plans) >= 4:
-                plans.pop(next(iter(plans)))
-            plans[key] = entry
-    declarations, checked = entry
+    declarations, checked = syntax.marker_table(callers.ev, file, lang, owner, plans)
     decl = declarations.get(name)
     _check(decl and decl != owner, "expected an independent marker declaration")
     target = callers.resolver.resolve(file, node)
     _check(target.file == file and target.unit == decl and tuple(actual)==tuple(target.arguments)
            and len(target.params) == 1, "inconsistent marker resolution")
-    effect = "acquire" if role in ("acquire", "otherAcquire") else "statement"
-    if (decl, effect) not in checked:
-        syntax.marker(decl, lang, effect)
-        checked.add((decl, effect))
+    syntax.check_marker(decl, lang, role in disposition.ACQUIRE, checked)
     marker = dict(role=role or "transition", call=position(node), declaration=position(decl),
                   actual=position(actual[0]), formal=position(target.params[0]))
     if not role:
