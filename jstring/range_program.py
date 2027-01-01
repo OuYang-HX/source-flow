@@ -197,7 +197,8 @@ class Machine:
                 need(returns is None)
                 args = step["arguments"]
                 i = self.contract["argument"]
-                need(type(args) is list and 1<=len(args)<=16)
+                arrival = self.next_arity is None and self.contract["selection"]=="arrival"
+                need(type(args) is list and (0 if arrival else 1)<=len(args)<=16)
                 if self.next_arity is None and self.contract["selection"]=="condition":
                     need(len(args)==1 and type(args[0]) is list and len(args[0])==2 and args[0][0]=="truth")
                     yes,no = self.split(args[0][1],states)
@@ -207,11 +208,12 @@ class Machine:
                 if self.next_arity is not None:
                     need(len(args)==self.next_arity,"callee arity mismatch")
                 else:
-                    need(i<len(args),"missing selected argument")
+                    need(arrival or i<len(args),"missing selected argument")
                 for state in states:
                     values = tuple(self.argument(arg,state,self.next_arity is None and j==i)
                                    for j,arg in enumerate(args))
-                    result = values[i] if self.next_arity is None else values+(None,)*(32-len(args))
+                    result = ((0,1) if arrival else values[i] if self.next_arity is None
+                              else values+(None,)*(32-len(args)))
                     self.reached.append((*state[:2],result))
                 return []
             else:

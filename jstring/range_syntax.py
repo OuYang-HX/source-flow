@@ -206,7 +206,11 @@ class Lower:
                 extra = {}
                 if self.focus is None:
                     name,args = handle_syntax.call(self.node,self.lang)
-                    need(name not in self.ids and 1<=len(args)<=16,"expected a direct call with scalar arguments")
+                    arrival = self.context=="arrival"
+                    need(name not in self.ids and (0 if arrival else 1)<=len(args)<=16,
+                         "expected a direct call with scalar arguments")
+                    if arrival:
+                        extra = dict(context="arrival")
                 else:
                     args = [self.focus]
                     extra = dict(context=self.context)
@@ -236,6 +240,8 @@ class Lower:
             if _bare_return(row,self.lang):
                 need(not helper,"value helper returned no value")
                 code.append(dict(op="exit",at=position(row)))
+                if self.context=="arrival" and row.end_byte<=self.target.start_byte:
+                    continue
                 break
             if (helper or self.focus is not None) and (row.type=="return_statement" or self.lang=="rust" and
                     (row.type=="return_expression" or row.type=="expression_statement" and

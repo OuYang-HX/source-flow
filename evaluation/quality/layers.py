@@ -109,7 +109,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "scale_divisor": "e5f7f473431a6a9dc896ddea75c89e775704d50a9965319f9955939118f1421f",
           "tone_condition": "0dd14f80d3169f215acef45fd02717abe45863dd9a604f3930f6f4532b340407",
           "drawing_assert": "e1a5194ae0e1a79fad8680bff471a1eca0229bbc977f6e082f299bc4b280a877",
-          "tile_formula": "14576dc9ee7c4d2f8a742d10099239e36a4c40368fa13658bea4b623a72ada34"}
+          "tile_formula": "14576dc9ee7c4d2f8a742d10099239e36a4c40368fa13658bea4b623a72ada34",
+          "tile_arrival": "62b1ce8cba4fdcf09a76477852e3ee5507521991a3b19d896d1af5eb92e6bead"}
 
 
 def measures(folder):

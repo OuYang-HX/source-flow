@@ -144,8 +144,12 @@ def _fact_summary(side: dict) -> dict:
                 info.update(argument=fact["argumentIndex"],callLine=fact["callSite"]["line"])
         if name == "condition_state" and fact["complete"]:
             info.update(conditional=True,segments=len(fact["pieces"]))
-            info.update({k:fact[k] for k in ("property","comparison","reached","trueCount","falseCount",
-                                             "unknownCount","firstTrue","firstFalse","firstUnknown")})
+            info.update({k:fact[k] for k in ("property","comparison","reached")})
+            if fact["property"]=="unreachable":
+                info.update({k:fact[k] for k in ("notReached","firstReached","firstNotReached")})
+            else:
+                info.update({k:fact[k] for k in ("trueCount","falseCount","unknownCount",
+                                                 "firstTrue","firstFalse","firstUnknown")})
             if "routes" in fact:
                 info.update(routeCount=len(fact["routes"]),reachedByRoute=fact["reachedByRoute"])
             if "calls" in fact:

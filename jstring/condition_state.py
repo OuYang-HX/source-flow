@@ -11,10 +11,10 @@ from .structure import position
 
 def bind(obj):
     from .contracts import _int, _require, _shape
-    _require(type(obj) is dict and obj.get("property") in ("always-true","always-false","can-fail"),
-             "choose always-true, always-false or can-fail")
+    _require(type(obj) is dict and obj.get("property") in ("always-true","always-false","can-fail","unreachable"),
+             "choose always-true, always-false, can-fail or unreachable")
     sql = "column" in obj
-    _require(not sql or obj["property"]!="can-fail","assertions are not SQL predicates")
+    _require(not sql or obj["property"] in ("always-true","always-false"),"expected a SQL truth property")
     extra = ["column"] if sql else [k for k in ("helpers","callers") if k in obj]
     arithmetic = ["arithmetic"] if not sql and "arithmetic" in obj else []
     _shape(obj,"property","minParameter","maxParameter",*extra,*arithmetic)
@@ -42,6 +42,8 @@ def _notes(policy):
                 "counts refer to key values, not physical rows"]
     notes = _assumptions(dict(policy,selection="condition"))+[
         "only integer inputs reaching the selected condition contribute to its truth counts"]
+    if policy["property"]=="unreachable":
+        notes[-1] = "counts concern arrival at this direct call within the declared input domain only"
     if policy["property"]=="can-fail":
         notes.append("standard assertion enabled, false means local failure, no consequence inferred")
     return notes
@@ -76,6 +78,9 @@ def _collect(policy,groups):
 
 
 def _solve(policy,evidence,lang):
+    if policy["property"]=="unreachable":
+        from .range_arrival import solve
+        return solve(policy,evidence,lang)
     if "column" in policy:
         plan = evidence["filter"]
         _check_partition(plan,policy)
@@ -101,9 +106,14 @@ def _inspect(ev,site,path,policy):
         need(all(_point(p,path) and target["start"]<p["byteOffset"]["start"]
                  and p["byteOffset"]["end"]<=target["end"] for p in refs))
         return []
-    need("filter" not in ev and _point(ev["testSite"],path))
-    calls = _program_sites(ev["program"],target,path,"helpers" in policy,
-                           capture=(0,ev["testSite"]),context="condition")
+    need("filter" not in ev)
+    if policy["property"]=="unreachable":
+        need("testSite" not in ev)
+        calls = _program_sites(ev["program"],target,path,"helpers" in policy,context="arrival")
+    else:
+        need(_point(ev["testSite"],path))
+        calls = _program_sites(ev["program"],target,path,"helpers" in policy,
+                               capture=(0,ev["testSite"]),context="condition")
     if "callers" in policy:
         from . import range_callers
         need("parameter" not in ev)
@@ -121,7 +131,10 @@ def _lower(flow,file,node,unit,policy):
     callers,helpers = "callers" in policy,"helpers" in policy
     index = callers or helpers or assertion and lang in ("c","cpp","rust")
     table = module(flow.ev,file,lang,unit.node) if index else None
-    if assertion:
+    arrival = policy["property"]=="unreachable"
+    if arrival:
+        guard = None
+    elif assertion:
         from .condition_assertions import condition
         guard = condition(node,unit,table)
     else:
@@ -132,8 +145,11 @@ def _lower(flow,file,node,unit,policy):
         need(guard,"missing comparison")
     need(not table or lang!="go" or "int" not in table,"shadowed Go integer type")
     shared = Expansion(table if helpers else None,"arithmetic" in policy)
-    lower = Lower(unit.node,lang,node,expansion=shared,inner=callers,focus=guard,context="condition")
-    ev = dict(testSite=position(guard),program=lower.program())
+    lower = Lower(unit.node,lang,node,expansion=shared,inner=callers,focus=guard,
+                  context="arrival" if arrival else "condition")
+    ev = dict(program=lower.program())
+    if not arrival:
+        ev["testSite"] = position(guard)
     if callers:
         from .range_callers import lower_routes
         ev.update(owner=position(unit.node),parameters=lower.formals,
@@ -168,7 +184,8 @@ def describe(flow,file,node,unit,*,contract):
 def check(f,side,path,*,change=False):
     from .review_inputs import _site
     if f.get("comparison")!="absent" and not (change and f.get("comparison")=="present"):
-        reason = "failure" if f.get("property")=="can-fail" else "constant"
+        reason = ("unreachable" if f.get("property")=="unreachable" else
+                  "failure" if f.get("property")=="can-fail" else "constant")
         return (reason if f.get("comparison")=="present" else "unknown"),None
     try:
         policy = bind(f["policy"])

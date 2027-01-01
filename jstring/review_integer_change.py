@@ -39,7 +39,7 @@ def select_changes(report,question,changes=None):
         if result["first"] is None:
             return None
         if changes is not None:
-            kind = ("truth" if name=="condition_state" else
+            kind = ("arrival" if policy.get("property")=="unreachable" else "truth" if name=="condition_state" else
                     {"where":"admission","divisor":"divisor","element":"index"}.get(policy["selection"],"value"))
             order = "column" if "column" in policy else "single-route" if routed else "parameter"
             changes[id(item)] = dict(result,alignment=order,observation=kind)

@@ -22,6 +22,7 @@ _EXAMPLES = {
         dict(selection="argument",argument=0,minParameter=-100,maxParameter=100,minAllowed=0,maxAllowed=7),
         dict(selection="where",column="tone",minParameter=-20,maxParameter=30,minAllowed=0,maxAllowed=7)],
     "condition_state": [
+        dict(property="unreachable",minParameter=-12,maxParameter=15),
         dict(property="always-false",arithmetic="finite",minParameter=-8,maxParameter=8),
         dict(property="can-fail",minParameter=-12,maxParameter=15),
         dict(property="always-true",minParameter=-12,maxParameter=15),

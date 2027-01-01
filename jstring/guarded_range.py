@@ -236,7 +236,7 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
                     index,selected = capture
                     need(type(index) is int and 0<=index<len(points) and points[index]==selected)
                 need(step.get("context")==context)
-                if context:
+                if context and context!="arrival":
                     need(len(points)==1 and _point(points[0],path))
                     span = points[0]["byteOffset"]
                     if context=="condition":
@@ -253,7 +253,8 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
                     need(_point(p,path) and last<p["byteOffset"]["start"]<p["byteOffset"]["end"]<site["end"])
                     last = p["byteOffset"]["end"]
             else:
-                need(step["op"]=="set" or not parents and step["op"]=="exit" and step is code[-1])
+                need(step["op"]=="set" or not parents and step["op"]=="exit" and
+                     (step is code[-1] or context=="arrival"))
     need(calls==1)
     return invocations
 
