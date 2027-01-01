@@ -130,10 +130,13 @@ def _run(args) -> int:
             raise ValueError("JSON input byte limit exceeded")
 
     if args.queue in REVIEW_QUESTIONS:
-        required = args.queue.replace("-", "_")
+        required = "routine_profile" if args.queue == "discarded-result" else args.queue.replace("-", "_")
         if (args.format == "report" or args.facts != required or not isinstance(contract, dict)
                 or args.align_boolean_inputs or args.align_text_parameters):
             raise ValueError(f"--queue {args.queue} requires a {required} contract and context output")
+
+        if args.queue == "discarded-result" and contract != {"group":"snapshot-results"}:
+            raise ValueError("--queue discarded-result requires the snapshot-results group")
 
     if args.queue in ("argument-inputs", "argument-bounds") and (
             args.format == "report" or args.facts != "argument_sources" or not isinstance(contract, dict)

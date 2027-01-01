@@ -891,6 +891,11 @@ class Inspector:
             self._special.popitem(last=False)
         return result
 
+    @cached_property
+    def _result_owners(self):
+        from .result_owners import ResultOwners
+        return ResultOwners(self.evaluator)
+
     def _ensure_resolver(self):
         if self._resolver is None:
             from .typed_calls import TypedCalls

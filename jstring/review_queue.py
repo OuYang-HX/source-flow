@@ -168,6 +168,9 @@ def select(report: dict, question: str) -> tuple[list[dict], dict]:
     if question in QUESTIONS:
         from .review_observations import select_observations
         return select_observations(report, question)
+    if question == "discarded-result":
+        from .review_results import select_results
+        return select_results(report)
     if question == "call-contexts":
         from .review_routes import select_routes
         return select_routes(report)

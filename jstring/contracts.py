@@ -1027,6 +1027,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         elif fact == "object_sharing":
             with strict_decisions():
                 answer = describe(view, file, node, lang, **requirement)
+        elif fact == "routine_profile" and obj["group"] == "snapshot-results":
+            with strict_decisions():
+                answer = describe(node, lang, file=file, owners=view._result_owners, **requirement)
         elif fact in ("source_complexity", "routine_profile", "receiver_identity", "member_policy", "monitor_scope"):
             with strict_decisions():
                 answer = describe(node, lang, **requirement)

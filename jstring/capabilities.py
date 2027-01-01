@@ -102,7 +102,7 @@ _EXAMPLES = {
                       {"model": "shared-target", "entry": "tick", "other": "peer",
                        "entryFile": "panel.py", "otherFile": "brush.py"}],
     "receiver_identity": [{"model": "cpp-this"}],
-    "routine_profile": [dict(group=g) for g in ("all", "control", "switches", "exceptions", "comparisons", "calls", "results")],
+    "routine_profile": [dict(group=g) for g in ("all", "control", "switches", "exceptions", "comparisons", "calls", "results", "snapshot-results")],
     "source_complexity": [{"metric": "cyclomatic", "maximum": 4},
                           {"metric": "halstead-volume", "maximum": 20}],
     "truth": [{"model": "java32"}],
