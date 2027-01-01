@@ -1,0 +1,29 @@
+{
+  "adapter": "689a0510612832fbac0f3287e531b3b10bd4a02ef92c2ea556b7b82aba0da43c",
+  "changes": {
+    "alone": {
+      "unknown-unknown": 5305
+    },
+    "exercise": {
+      "unknown-unknown": 10,
+      "value-value": 23,
+      "void-void": 20
+    },
+    "withSupport": {
+      "newlyDeferred": 182,
+      "unknown-unknown": 1895,
+      "unknown-void": 1575,
+      "void-void": 1835
+    }
+  },
+  "engine": "ff9e911ed59bd40c8e56ecbd09de6d717d09d3261397f848288300e0844bc7a1",
+  "timing": {
+    "reports": 395,
+    "sha256": "ae41125f1c3abbd2b71969fc61be678f92131650596b27aa3e622a3986ec339d",
+    "timesNs": {
+      "cold": 3343827400,
+      "prepare": 2449200,
+      "reuse": 2270273800
+    }
+  }
+}

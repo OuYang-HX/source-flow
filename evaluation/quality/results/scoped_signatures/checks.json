@@ -1,0 +1,182 @@
+{
+  "engine": "ff9e911ed59bd40c8e56ecbd09de6d717d09d3261397f848288300e0844bc7a1",
+  "raw": "e2e475fc907446797348c195a242f96867f7effc21f90c5abaf33c23a7d2a503",
+  "registration": {
+    "adapter": "2dc8136bf774dc378e6fbb16f50ed20c9e613d40e7dfae9d32381dd3dfdff507",
+    "cards": "9afda45f436cfaae10a979a75cda1968d4c27d4c89d16f90ef0e9af70b866c58",
+    "options": {
+      "group": "snapshot-results"
+    },
+    "previous": {
+      "adapter": "d4d0d836e6922a42dca1dfde8fa622901001dae8345a60b39b167fd9345e0a9b",
+      "declaration": {
+        "adapter": "6828916d9db6ae7ca0557e2b3de4a3f0f88ec4091ab934505077ba8aa8b56372",
+        "archive": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+        "boolean": "f27522faff91d65d3f064f9a734db9cf083afe021f6e20e87da8776a21c4d9f6",
+        "fact": "routine_profile",
+        "labels": "5afa32de1b4dffb78f831786cab49347f5855cbcfc78d8f394b899d35eff6d2b",
+        "old": "3df5ea633f98a9e83fecc838dc0dc1f0fe88f40a829f85b4b1ca434ea3fe5bdb",
+        "options": {
+          "group": "all"
+        },
+        "roster": "4bf00a22a2778f059ce76263b7d76561c1805fbad5b7d4a24705188f71c13585",
+        "selector": "4b3305b678e4862c8bec1537621c6c611253eea645f64c2da532cf58cfbfe62f"
+      },
+      "options": {
+        "group": "results"
+      },
+      "previous": "6a28540c349e57027ded65d456ab87e0e3925b641a811d0b30eec0c4032d8756"
+    },
+    "queue": "discarded-result",
+    "support": "a727fd0356978887a27706a0c4f35732c87cb4677ad9caf565a9427607c5fbe5"
+  },
+  "scores": {
+    "alone": {
+      "splits": {
+        "calibration": {
+          "calls": 113,
+          "kept": 14,
+          "known_fn": 5,
+          "known_tn": 9,
+          "methods": 14,
+          "multiple": 0,
+          "onlyVoid": 0,
+          "review_fp": 9,
+          "review_tp": 5,
+          "unknown": 113,
+          "unlabelled": 10,
+          "unlabelledKept": 10,
+          "unresolved": 14
+        },
+        "held": {
+          "calls": 228,
+          "kept": 33,
+          "known_fn": 12,
+          "known_tn": 21,
+          "methods": 33,
+          "multiple": 0,
+          "onlyVoid": 0,
+          "review_fp": 21,
+          "review_tp": 12,
+          "unknown": 228,
+          "unlabelled": 26,
+          "unlabelledKept": 26,
+          "unresolved": 33
+        }
+      },
+      "subset": {
+        "calls": 341,
+        "kept": 47,
+        "known_fn": 17,
+        "known_tn": 30,
+        "methods": 47,
+        "review_fp": 30,
+        "review_tp": 17,
+        "unknown": 341,
+        "unlabelled": 36,
+        "unlabelledKept": 36,
+        "unresolved": 47
+      },
+      "total": {
+        "calls": 5305,
+        "kept": 1897,
+        "methods": 1897,
+        "multiple": 0,
+        "onlyVoid": 0,
+        "unknown": 5305,
+        "unresolved": 1834
+      }
+    },
+    "exercise": {
+      "calibration": {
+        "calls": 25,
+        "exact": 25,
+        "kept": 12,
+        "methods": 12,
+        "multiple": 0,
+        "onlyVoid": 0,
+        "unresolved": 0,
+        "value": 12,
+        "void": 13
+      },
+      "held": {
+        "calls": 28,
+        "exact": 28,
+        "kept": 15,
+        "methods": 16,
+        "multiple": 5,
+        "onlyVoid": 1,
+        "unknown": 10,
+        "unresolved": 8,
+        "value": 11,
+        "void": 7
+      }
+    },
+    "withSupport": {
+      "splits": {
+        "calibration": {
+          "calls": 113,
+          "kept": 14,
+          "known_fn": 5,
+          "known_tn": 9,
+          "methods": 14,
+          "multiple": 44,
+          "onlyVoid": 0,
+          "review_fp": 9,
+          "review_tp": 5,
+          "unknown": 69,
+          "unlabelled": 10,
+          "unlabelledKept": 0,
+          "unresolved": 14,
+          "void": 44
+        },
+        "held": {
+          "calls": 228,
+          "kept": 33,
+          "known_fn": 12,
+          "known_tn": 21,
+          "methods": 33,
+          "multiple": 84,
+          "onlyVoid": 0,
+          "review_fp": 21,
+          "review_tp": 12,
+          "unknown": 144,
+          "unlabelled": 26,
+          "unlabelledKept": 2,
+          "unresolved": 33,
+          "void": 84
+        }
+      },
+      "subset": {
+        "calls": 341,
+        "kept": 47,
+        "known_fn": 17,
+        "known_tn": 30,
+        "methods": 47,
+        "multiple": 128,
+        "review_fp": 30,
+        "review_tp": 17,
+        "unknown": 213,
+        "unlabelled": 36,
+        "unlabelledKept": 2,
+        "unresolved": 47,
+        "void": 128
+      },
+      "total": {
+        "calls": 5305,
+        "kept": 523,
+        "methods": 1897,
+        "multiple": 2200,
+        "onlyVoid": 1374,
+        "unknown": 1895,
+        "unresolved": 460,
+        "void": 3410
+      }
+    }
+  },
+  "timesNs": {
+    "alone": 586737337,
+    "exercise": 46015547,
+    "withSupport": 1528875926
+  }
+}

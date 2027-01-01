@@ -61,14 +61,18 @@ class Evaluator:
         incremental_syntax enabled a local edit may reparse a copy of the old
         tree. Header inference, indexes and answers belong to the new snapshot.
         """
+        return self._updated(sources, languages)
+
+    def _updated(self, sources, languages, alternate: Evaluator | None = None):
+        """Prefer this snapshot's unchanged roots, then any exact prepared roots."""
         snapshot = object.__new__(Evaluator)
         snapshot._java_index = self._java_index
         snapshot._incremental_syntax = self._incremental_syntax
-        snapshot._init_snapshot(sources, languages, self.explain, self)
+        snapshot._init_snapshot(sources, languages, self.explain, self, alternate)
         return snapshot
 
     def _init_snapshot(self, sources: Mapping[str, str | bytes], languages: Mapping[str, str] | None,
-                       explain: bool, previous: Evaluator | None):
+                       explain: bool, previous: Evaluator | None, alternate: Evaluator | None = None):
         self._data: dict[str, bytes] = {}
         self._roots: dict[str, Node] = {}
         self._trees: dict[str, Tree] | None = {} if self._incremental_syntax else None
@@ -89,12 +93,16 @@ class Evaluator:
                 if not isinstance(data, bytes):
                     raise TypeError("source must be str or bytes")
                 # Retain exact source bytes, without retaining the previous snapshot.
-                if (previous is not None and previous._languages.get(file) == lang
-                        and previous._data.get(file) == data):
-                    self._data[file] = previous._data[file]
-                    self._roots[file] = previous._roots[file]
+                reusable = previous
+                if (previous is None or previous._languages.get(file) != lang
+                        or previous._data.get(file) != data):
+                    reusable = (alternate if alternate is not None and alternate._languages.get(file) == lang
+                                and alternate._data.get(file) == data else None)
+                if reusable is not None:
+                    self._data[file] = reusable._data[file]
+                    self._roots[file] = reusable._roots[file]
                     if self._trees is not None:
-                        self._trees[file] = previous._trees[file]
+                        self._trees[file] = reusable._trees[file]
                     return
                 data.decode("utf-8")
             except UnicodeError:

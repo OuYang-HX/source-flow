@@ -10,6 +10,7 @@ from tree_sitter import Node
 
 from .bindings import Bindings
 from .direct_calls import Unresolved, arguments, parameters
+from .java_scopes import JavaScopes
 from .model import children
 from .result_shapes import _TYPES, _name, _simple
 from .symbols import _modifiers
@@ -88,6 +89,9 @@ class ConsensusResults:
         self._bindings = Bindings(method, "java", max_nodes=8192)
         _require(not self._bindings.exhausted, "budget")
         _require("nested declaration omitted" not in self._bindings.issues, "nested-scope")
+        # Stores and unrelated scopes may invalidate a value proof without
+        # altering the declared type visible at this particular receiver.
+        self._lexical = JavaScopes(method) if self._bindings.issues else None
         self._caller = self._line(self._owner)
         self._fields = set()
         for owner in self._caller:
@@ -107,9 +111,17 @@ class ConsensusResults:
             _require(definition.end_byte <= base.start_byte, "receiver-scope")
             definition = definition.parent
             _require(definition.type == "local_variable_declaration", "receiver-type")
+        elif definition.type == "resource":
+            _require(definition.end_byte <= base.start_byte, "receiver-scope")
         else:
-            _require(definition.type == "formal_parameter", "receiver-type")
-        hint = _simple(definition.child_by_field_name("type"))
+            _require(definition.type in {"formal_parameter","catch_formal_parameter","enhanced_for_statement"},
+                     "receiver-type")
+        if definition.type == "catch_formal_parameter":
+            options = [n for n in children(definition) if n.type == "catch_type"]
+            _require(len(options) == 1 and len(children(options[0])) == 1, "receiver-type")
+            hint = _simple(children(options[0])[0])
+        else:
+            hint = _simple(definition.child_by_field_name("type"))
         _require(hint != _name(base), "shadowed")
         return self._resolve(hint)
 
@@ -127,10 +139,9 @@ class ConsensusResults:
             _require(base.child_count <= 16 and args and children(base) == [hint, args], "receiver-form")
             return self._line(self._resolve(_simple(hint))), False
         _require(base.type == "identifier", "receiver-form")
-        _require(not self._bindings.issues, "receiver-scope")
         name = _name(base)
         _require(name not in self._fields, "shadowed")
-        decl = self._bindings.declaration(base)
+        decl = self._lexical.lookup(base) if self._lexical else self._bindings.declaration(base)
         if decl is not None:
             return self._line(self._local(base, decl)), False
         return self._line(self._resolve(name)), True

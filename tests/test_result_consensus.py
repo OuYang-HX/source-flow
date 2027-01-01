@@ -89,6 +89,30 @@ class ResultConsensusTest(unittest.TestCase):
             }""")
         self.assertEqual([index.classify(c)[0] for c in calls], ["value", "unknown", "void"])
 
+    def test_declaration_types_survive_independent_control_regions(self):
+        index, calls = _lesson("""
+            class Ink { int hue(){return 0;} static void wash(){} }
+            class Studio {
+                void paint(Ink pen, Ink[] jars, int tone){
+                    try { pen.hue(); }
+                    catch (Exception problem) { Ink.wash(); }
+                    switch(tone){ case 0: pen.hue(); break; default: break; }
+                    for(Ink jar : jars){ jar.hue(); }
+                }
+            }""")
+        self.assertEqual([index.classify(c)[0] for c in calls], ["value","void","value","value"])
+
+    def test_receiver_cannot_fall_back_to_a_shadowed_static_class(self):
+        index, calls = _lesson("""
+            class Ink { static void wash(){} }
+            class Studio {
+                void paint(){
+                    try { Ink.wash(); } catch (Exception Ink) { Ink.wash(); }
+                    Ink.wash();
+                }
+            }""")
+        self.assertEqual([index.classify(c)[0] for c in calls], ["void","unknown","void"])
+
     def test_unsupported_and_conflicting_calls(self):
         for source in (
             "class Studio { void paint(){ mix(1); } int mix(int x){return x;} void mix(long x){} }",

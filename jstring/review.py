@@ -704,6 +704,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
            facts: str | Iterable[str] | None = None, cache_dir: Path | None = None,
            stats: dict | None = None, java_index: str = "syntax",
            incremental_syntax: bool = False, prepared_base: PreparedBase | None = None,
+           prepared_head: PreparedBase | None = None,
            pending_only: bool = False, contract: dict | None = None,
            whole_match: bool = False, align_text_parameters: bool = False,
            explain_differences: bool = False, pair_by_context: bool = False,
@@ -713,8 +714,10 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     None as the base selects a full snapshot. With only head records, project
     unchanged head ranges. Only paired records can establish disappeared matches.
     An explicit cache_dir enables a bounded, value-free cache for unit reviews.
-    Pass PreparedBase(before) to reuse syntax on repeated comparisons.
-    Different sources or parser options bypass it without replacing it.
+    prepared_base requires an exact baseline and matching parser options.
+    prepared_head can provide syntax for a subset of after, for example
+    PreparedBase(library, records_only=True) for repeated record reviews.
+    Omitted files never enter a snapshot. Parser options must match.
     Pass a stats dictionary for evaluation counts outside the returned report.
     pending_only skips unchanged items while retaining counts for every status.
     Set whole_match=True instead of captures to use exact whole matches.
@@ -786,6 +789,8 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     base = indexed = None
     if prepared_base is not None and not isinstance(prepared_base, PreparedBase):
         raise TypeError("prepared_base must be a PreparedBase")
+    if prepared_head is not None and not isinstance(prepared_head, PreparedBase):
+        raise TypeError("prepared_head must be a PreparedBase")
     before = {} if before is None else before
     files = sorted(validate_path(f) for f in set(before) | set(after))
     if any(not isinstance(data, bytes) for sources in (before, after) for data in sources.values()):
@@ -794,10 +799,20 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     changed = [f for f in files if before.get(f) != after.get(f)]
     if prepared_base is not None:
         base, indexed = prepared_base._open(before, java_index, incremental_syntax, mode == "units")
+    matches = prepared_head._matches(after, java_index, incremental_syntax) if prepared_head is not None else None
+    # Common support files can enter through the base once. In particular,
+    # identical snapshots still use one fresh evaluator, never the template.
+    if base is None and matches and matches.difference(changed):
+        base, indexed = prepared_head._fork(before, mode == "units")
     if base is None:
         base = Evaluator(before, explain=True, java_index=java_index,
                          incremental_syntax=incremental_syntax)
-    head = base.updated(after) if changed else base
+    if matches and not matches.isdisjoint(changed):
+        head, inventory = prepared_head._fork(after, mode == "units", base=base)
+        if inventory:
+            indexed = inventory if indexed is None else indexed | inventory
+    else:
+        head = base.updated(after) if changed else base
     if indexed is None and mode == "units" and len(changed) < len(files):
         indexed = {}
     new = (_units(head, after, max_records, indexed=indexed) if mode == "units"

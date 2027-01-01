@@ -97,14 +97,33 @@ class PreparedBase:
                 continue
             self._inventory[id(root)] = tuple(nodes)
 
-    def _open(self, before, java_index, incremental_syntax, need_units):
+    def _compatible(self, java_index, incremental_syntax):
         template = self._template
-        if (type(incremental_syntax) is not bool or incremental_syntax != template.incremental_syntax
-                or type(java_index) is not str or java_index != template.java_index
+        return (type(incremental_syntax) is bool and incremental_syntax == template.incremental_syntax
+                and type(java_index) is str and java_index == template.java_index)
+
+    def _matches(self, after, java_index, incremental_syntax):
+        if not self._compatible(java_index, incremental_syntax):
+            return set()
+        # Candidate paths only. updated checks language again in the new
+        # include context, so identical .h bytes alone never authorize reuse.
+        return {path for path, data in after.items()
+                if type(path) is str and type(data) is bytes and self._sources.get(path) == data
+                and self._template.root_of(path) is not None}
+
+    def _open(self, before, java_index, incremental_syntax, need_units):
+        if (not self._compatible(java_index, incremental_syntax)
                 or len(before) != len(self._sources)
                 or any(type(path) is not str or type(data) is not bytes
                        or self._sources.get(path) != data for path, data in before.items())):
             return None, None
+        return self._fork(before, need_units)
+
+    def _fork(self, sources, need_units, *, base=None):
         # Never evaluate the template. updated reconstructs language inference,
         # project indexes and trace state, sharing only unchanged syntax.
-        return template.updated(before), self._inventory.copy() if need_units else None
+        # Sharing an unchanged base root also lets the unit-level reuse checks
+        # recognize its identity when other files come from the prepared head.
+        snapshot = (self._template.updated(sources) if base is None
+                    else base._updated(sources, None, self._template))
+        return snapshot, self._inventory.copy() if need_units else None
