@@ -53,7 +53,7 @@ def _check_role(f, side, path):
 
     bad = "unverified", None
     model = f.get("model")
-    if model not in disposition.MODELS:
+    if model not in disposition.MODELS or model == "views":
         return bad
     if f.get("comparison") != "support":
         if "marker" in f or _NOTE in f["assumptions"]:

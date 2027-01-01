@@ -23,8 +23,15 @@ class _Effect(NamedTuple):
     sites: tuple
 
 
+class _Derived(NamedTuple):
+    role: str
+    slot: int
+    sites: tuple
+    parent: int
+
+
 class _Summary(NamedTuple):
-    effects: tuple[_Effect, ...]
+    effects: tuple[_Effect | _Derived, ...]
     returned: int | None
     depth: int
 
@@ -35,6 +42,9 @@ def _bounded(test, message):
 
 
 def _extra(options):
+    if options["model"] == "views":
+        from .handle_views import EXTRA
+        return tuple((k, options[k]) for k in ("derive", *EXTRA[options["check"]]))
     if options["model"] == "typestate":
         from .handle_typestate import extra
         return extra(options)
@@ -55,7 +65,7 @@ class _Analysis:
             _check(name in self.functions and self.functions[name] != owner,
                    "expected distinct local marker declarations")
             if checked is None:
-                syntax.marker(self.functions[name], lang, "acquire" if role in disposition.ACQUIRE else role)
+                syntax.marker(self.functions[name], lang, "acquire" if role in disposition.ACQUIRE or role=="derive" else role)
             else:
                 syntax.check_marker(self.functions[name], lang, role in disposition.ACQUIRE, checked)
         self.active = {owner}
@@ -105,6 +115,12 @@ class _Analysis:
                 self.costs.append(int(args[0].text))
             return _Summary((_Effect(role, idx, (node,)),), idx, 0)
         actual = tuple(self.read(env, arg) for arg in args)
+        if role == "derive":
+            _check(root and value and len(actual)==1, "expected a local view of a bound drawing")
+            idx = len(self.states)
+            _bounded(idx < 32, "handle acquisition limit exceeded")
+            self.states.append("live")
+            return _Summary((_Derived(role, idx, (node,), actual[0]),), idx, 0)
         if role:
             _check(not value and len(actual) == 1, "expected a marker statement")
             return _Summary((_Effect(role, actual[0], (node,)),), None, 0)
@@ -157,7 +173,9 @@ class _Analysis:
         self.summaries[key] = _Summary(tuple(effects), projection, depth)
         return self.summaries[key]
 
-    def emit(self, role, idx, sites, **fields):
+    def emit(self, role, idx, sites, parent=None, **fields):
+        if role == "derive":
+            fields["parent"] = parent
         self.sites += len(sites)
         _bounded(self.sites <= 256 and len(self.events) < 96, "handle witness limit exceeded")
         if role.startswith("step"):
@@ -174,7 +192,10 @@ class _Analysis:
     def answer(self, node, options):
         selected, states, count, summaries, at_end = self.observed[node]
         events = self.events[:count]
-        if options["model"] == "typestate":
+        if options["model"] == "views":
+            from .handle_views import assess
+            found, fields, witness = assess(options["check"], events)
+        elif options["model"] == "typestate":
             from .handle_typestate import assess, machine
             found, fields, witness = assess(machine(options), events)
         else:
@@ -235,7 +256,12 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
                                "direct, normally returning calls in one stable source module",
                                "through the selected use only, no external aliases or implicit releases"])
     model = contract["model"]
-    if model in disposition.RELEASE_MODELS:
+    release = model in disposition.RELEASE_MODELS
+    if model == "views":
+        from .handle_views import NOTE
+        answer["check"] = contract["check"]
+        release = contract["check"].startswith("release-")
+    if release:
         answer["assumptions"][-1] = "through the selected release, no external aliases or implicit releases"
     assumption = {
         "typestate": "the supplied total transition table describes the complete marker effects per identity",
@@ -244,6 +270,8 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
         "wrong-family": "each release belongs to exactly one declared acquisition family",
         "peak-cost": "request counts as cost until release, including after losing the final binding",
     }.get(model)
+    if model == "views":
+        answer["assumptions"].append(NOTE)
     if assumption:
         answer["assumptions"].append(assumption)
     try:
@@ -251,7 +279,7 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
         # A match proves nothing. The full syntax, arguments and resolution
         # checks still run on the observation and on all preceding effects.
         _, name = syntax.callee(node)
-        terminals = disposition.RELEASE if model in disposition.RELEASE_MODELS else ("use",)
+        terminals = disposition.RELEASE if release else ("use",)
         marker = name.decode("ascii")
         observation = any(contract.get(role) == marker for role in terminals)
         if "classify" in contract and not observation:
@@ -311,6 +339,8 @@ def brief(fact):
             idx = events[fact["witnessEvent"]]["handle"]
         elif "witnessEvent" in fact:
             witness = events[fact["witnessEvent"]]
+    if model == "views":
+        idx = fact["selectedOwner"]
     first = next(e for e in events if e["role"] in disposition.ACQUIRE and e["handle"] == idx)
     sites = []
     for event in (first, witness, events[-1]):
@@ -319,6 +349,8 @@ def brief(fact):
             sites.append(dict(role=event["role"], handle=event["handle"], line=point["line"],
                               **point["byteOffset"]))
     result = dict(selectedHandle=selected, handles=len(fact["handles"]), eventCount=len(events), sites=sites)
+    if model == "views":
+        result.update(check=fact["check"], selectedOwner=idx, viewPath=list(fact["viewPath"]))
     if model == "typestate":
         result.update(selectedState=fact["selectedState"], transitions=len(fact["history"])-1)
     return result

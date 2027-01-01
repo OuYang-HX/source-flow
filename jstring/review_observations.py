@@ -51,6 +51,8 @@ def _replay(events, path, model, hidden):
     """Check the identity/slot history before using a negative result."""
     states, slots = [], {}
     extra = ("otherAcquire",) if model == "typestate" else disposition.EXTRA.get(model, ())
+    if model == "views":
+        extra = ("otherAcquire","clear")
     pending = None
     total = 0
     for event in events:
@@ -70,7 +72,13 @@ def _replay(events, path, model, hidden):
                 or ("overBudget" in event) != (charge and hidden)
                 or hidden and charge and event["overBudget"] is not False):
             return None
-        if role in disposition.ACQUIRE:
+        if role=="derive" and model=="views":
+            parent = event.get("parent")
+            if (idx != len(states) or len(sites)!=1 or idx>=32 or type(parent) is not int
+                    or parent not in slots.values() or states[parent]!="live"):
+                return None
+            states.append("live")
+        elif role in disposition.ACQUIRE:
             if idx != len(states) or len(sites) != 1 or idx >= 32:
                 return None
             states.append("live")
@@ -90,6 +98,9 @@ def _replay(events, path, model, hidden):
                 return None
             pending = None
             states[idx] = "lost"
+        elif role == "refresh" and model == "views" and idx in slots.values():
+            if states[idx] != "live":
+                return None
         elif role == "transition" and model == "typestate" and idx in slots.values():
             if states[idx] != "live":
                 return None
@@ -137,6 +148,9 @@ def _single_handle(f, side, path):
             return "unverified", None
         return None, (model, "hidden")
     try:
+        if model == "views":
+            from .handle_views import signature
+            return None, signature(f)
         if model == "typestate":
             from .handle_typestate import signature
             return None, signature(f)

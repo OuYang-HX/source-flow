@@ -150,6 +150,7 @@ def verify(f, side, path, check_one):
         if (not _clear(part) or part.get("complete") is not True or part.get("status") != "solved"
                 or part.get("comparison") != "absent" or part.get("model") != model
                 or part.get("amountsHidden") is not f.get("amountsHidden")
+                or part.get("check") != f.get("check")
                 or "paths" in part or "branches" in part
                 or type(part.get("tests")) is not list or len(part["tests"]) > _MAX_TESTS):
             return bad

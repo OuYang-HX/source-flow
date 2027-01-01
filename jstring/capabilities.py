@@ -135,7 +135,9 @@ _EXAMPLES = {
                             ("double-release", {}), ("wrong-family", {"otherAcquire":"mix", "otherRelease":"drain"}),
                             ("uncleared-release", {"clear":"wipe"}), ("peak-cost", {"maximum":10}))] + [
         dict(model="double-release", acquire="issue", use="color", release="retire",
-             branches="zero-tests", classify="markers")],
+             branches="zero-tests", classify="markers"),
+        dict(model="views", check="expired-view", acquire="issue", use="color", release="retire",
+             derive="crop", refresh="refresh", branches="zero-tests")],
     "call_contexts": [{"model": "entry", "entry": "tick"}, {"model": "reentry", "entry": "tick"},
                       {"model": "shared-target", "entry": "tick", "other": "peer"},
                       {"model": "shared-target", "entry": "tick", "other": "peer",
