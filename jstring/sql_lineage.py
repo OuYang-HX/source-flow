@@ -8,6 +8,7 @@ from .argument_sources import _at
 from .decision_errors import Exhausted, Unsupported, is_strict
 from .model import children
 from .sql_columns import _Query, _columns, _distinct, _key, _ref
+from .sql_rowsets import RowSets, Scope
 from .sql_projection import (_Budget, _NUMBER, _STRING, _Unknown, _budget, _items,
                              _kinds, _need, _parts, _tokens)
 
@@ -136,10 +137,11 @@ def _bare_select(parts):
 class _Lineage(_Query):
     width = 32
 
-    def __init__(self, file):
+    def __init__(self, file, *, track_rows):
         super().__init__(file, None)
         self.merged = 0
         self.visible = {}
+        self.rows = RowSets() if track_rows else None
 
     def derived_name(self, alias, relation):
         return _key(alias) if alias else relation
@@ -152,13 +154,17 @@ class _Lineage(_Query):
         return base
 
     def source(self, node):
-        scope = {}
+        scope = Scope() if self.rows else {}
         if node:
             for relation in _relations(node):
                 owner, value = self.relation(relation)
                 _need(owner not in scope, "duplicate SQL relation alias")
                 _budget(len(scope) < 8, _LIMIT)
                 scope[owner] = value
+                if self.rows:
+                    base = _parts(relation)[0]
+                    name = None if base.type == "subquery" else _qualified(base)
+                    self.rows.relation(scope, base, name, self.ctes)
         self.visible[id(scope)] = self.ctes.copy()
         return scope
 
@@ -171,6 +177,8 @@ class _Lineage(_Query):
         return terms
 
     def project(self, terms, scope, names, export):
+        if self.rows:
+            self.rows.selects[terms[0].parent.parent] = scope.tables
         values = []
         for term in terms:
             value, frame, alias = self.term(term, scope)
@@ -200,15 +208,23 @@ class _Lineage(_Query):
         return self.heading_values(values, names, export)
 
     def layout(self, parts, *, export=False, names=(), boundary=None):
+        owner = parts[0].parent if parts and export and self.rows else None
         parts = _bare_select(parts)
         if _kinds(parts) != ("set_operation",):
-            return super().layout(parts, export=export, names=names)
+            result = super().layout(parts, export=export, names=names)
+            if owner:
+                self.rows.export(owner, self.rows.selects[parts[0]], _key)
+            return result
         # UNION takes its headings from the first arm, and its values by ordinal.
         tail, arms = _parts(parts[0]), []
+        tables = {}
         while True:
             _need(tail, _SCOPE)
             n = next((i for i, t in enumerate(tail) if t.type == "keyword_union"), len(tail))
-            arm = super().layout(_bare_select(tail[:n]), names=() if arms else names)
+            terms = _bare_select(tail[:n])
+            arm = super().layout(terms, names=() if arms else names)
+            if owner:
+                tables.update(self.rows.selects[terms[0]])
             _need(not arms or len(arms[0]) == len(arm), _SCOPE)
             arms.append(arm)
             tail = tail[n:]
@@ -216,6 +232,8 @@ class _Lineage(_Query):
                 break
             _need(tail[0].type == "keyword_union", _SCOPE)
             tail = tail[2:] if _kinds(tail[1:2]) == ("keyword_all",) else tail[1:]
+        if owner:
+            self.rows.export(owner, tables, _key)
         outputs = [(_Branches(items), None, items[0][2]) for items in zip(*arms, strict=True)]
         return _distinct((v[2], v) for v in outputs) if export else outputs
 
@@ -292,6 +310,15 @@ class _Lineage(_Query):
             items = ((v, s) for v, s, _ in value.values)
         elif value.type == "subquery":
             items = (self.scalar(value, scope),)
+        elif value.type == "all_fields":
+            # Projection stars have already been expanded. Only COUNT(*) may
+            # pass this marker through the operand walker.
+            _need(self.rows and value.parent and value.parent.parent
+                  and value.parent.parent.type == "invocation"
+                  and _ref(_parts(value.parent.parent)[0]) == b"count", _EXPR)
+            result = {(value, None): self.rows.evidence(value, self.file)}
+            self.ids[value] = result
+            return result
         elif value.type == "field":
             result = self.field(value, scope, depth)
             self.ids[value] = result
@@ -319,7 +346,12 @@ class _Lineage(_Query):
             outputs.append(dict(label=_at(self.file, label),
                                 expressions=[_at(self.file, n) for n in expressions],
                                 sources=[dict(table=_at(self.file, t), column=_at(self.file, col))
-                                         for (t, _), col in refs.items()]))
+                                         for (t, key), col in refs.items() if key is not None]))
+            markers = [proof for (_, key), proof in refs.items() if key is None]
+            if markers:
+                total += sum(len(m["tables"]) for m in markers)
+                _budget(total <= 256, _LIMIT)
+                outputs[-1]["rowSets"] = markers
         return dict(kind="sql-lineage", complete=True, reasons=[], site=_at(self.file, node),
                     target=_at(self.file, target) if target else None, explicitTargetColumns=bool(names),
                     outputs=outputs, assumptions=list(_ASSUMPTIONS))
@@ -339,7 +371,7 @@ def describe(flow, file, node, unit):
         _need(statement.type == "statement" and statement.parent == unit.node and not statement.has_error,
               "expected one complete outer SQL statement")
         _tokens(node, ev._data[file], scoped=True, cast_aliases=True)
-        return _Lineage(file).answer(node, statement)
+        return _Lineage(file, track_rows=b"*" in node.text).answer(node, statement)
     except (_Unknown, RecursionError) as exc:
         reason = str(exc) if isinstance(exc, _Unknown) else _LIMIT
         if is_strict():

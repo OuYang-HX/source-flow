@@ -172,6 +172,9 @@ def _fact_summary(side: dict) -> dict:
         if name == "sql_lineage" and fact["complete"]:
             info.update(columns=len(fact["outputs"]), references=sum(len(o["sources"]) for o in fact["outputs"]),
                         conditional=True, assumptions=fact["assumptions"])
+            counts = [len(o.get("rowSets", ())) for o in fact["outputs"]]
+            if any(counts):
+                info["rowSetsByColumn"] = counts
         if name == "sql_projection" and fact["complete"]:
             info.update(clause=fact["clause"], via=fact["via"], ordinal=fact["ordinal"],
                         projection=fact["projection"], assumptions=fact["assumptions"])

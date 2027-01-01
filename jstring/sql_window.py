@@ -36,7 +36,7 @@ def arguments(parts):
     if len(args) == 1 and args[0][0].type == "all_fields":
         # COUNT(*) depends on rows, but mentions no individual column.
         _need(name == b"count" and not distinct and _kinds(_parts(args[0][0])) == ("*",), _SCOPE)
-        return filters
+        return (args[0][0],) + filters
     return tuple(arg[0] for arg in args) + filters
 
 
