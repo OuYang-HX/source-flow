@@ -5,7 +5,7 @@ from unittest import TestCase
 from jstring.review import review
 from jstring.review_context import context_json
 from jstring.review_queue import select
-from .test_argument_relation import BOX, FACT, PATH, QUEUE, decide, fact, page
+from tests.test_argument_relation import BOX, FACT, PATH, QUEUE, decide, fact, page
 
 
 def collect(pair, forms, include=False, change=None):

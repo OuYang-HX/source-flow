@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from .test_sql_lineage import ask, view
+from tests.test_sql_lineage import ask, view
 
 
 def inputs(sql):
