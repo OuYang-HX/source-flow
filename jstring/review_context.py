@@ -256,6 +256,10 @@ def _fact_summary(side: dict) -> dict:
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,
                         callerCases=fact["callerCases"], failed=failed, openParameters=fact["openParameters"],
                         arguments=[fact["nodes"][i]["site"]["byteOffset"] for i in fact["roots"]])
+        if name == "member_policy" and fact["complete"]:
+            info.update(conditional=True, model=fact["model"], comparison=fact["comparison"],
+                        access=fact["access"], final=fact["final"], nested=fact["nested"],
+                        lines=[step["method"]["line"] for step in fact["route"]])
         if name == "handle_state" and fact["complete"]:
             from .handle_protocol import brief
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,

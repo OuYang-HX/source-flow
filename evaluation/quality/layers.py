@@ -42,7 +42,9 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "native_stage": "f8435d5a03446a5d8b73785a40778bd27553bd316fcfde52bb109fb838e6cc05",
           "typestate": "65d38232e3dbb3425a92bdac8cdf3b2afa6f8fbb4b9d589057a224d0b46b2b5f",
           "repaint": "a0901838cc38a65749df98c9a6c07f39f3d43a0b8532421e93a2cf8b84856d67",
-          "stamp_effects": "36fcb622bdbcb470a61f00d590e19ce6e858c03e4e02c080831226daf1f9e319"}
+          "stamp_effects": "36fcb622bdbcb470a61f00d590e19ce6e858c03e4e02c080831226daf1f9e319",
+          "member_policy": "a46ff2555149677f6439f105aa5a3c4856612372d6246e5439a1905301ab6efc",
+          "canvas_policy": "5e5636b88015fe0adf03af99d41d91c64d803440264516556e519b4e9b1db2c5"}
 
 
 def measures(folder):

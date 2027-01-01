@@ -19,6 +19,7 @@ _FIELDS = {
     "argument_dependency": {"entry", "entryFile", "inputMask", "outputMask", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_policy": {"entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra"},
+    "member_policy": {"model"},
     "handle_state": {"model", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum", "allowed", "transitions"},
     "call_contexts": {"model", "entry", "entryFile", "other", "otherFile"},
     "receiver_identity": {"model"},

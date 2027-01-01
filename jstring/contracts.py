@@ -307,6 +307,11 @@ def _bind(ev, file, node, fact, obj):
             _int(obj["unit"], 1, 32767)
             _int(obj["extra"], 0, 32767)
         return describe, dict(obj)
+    if fact == "member_policy":
+        from .member_policy import MODELS, describe
+        _shape(obj, "model")
+        _require(type(obj["model"]) is str and obj["model"] in MODELS, "expected a declared member policy")
+        return describe, dict(obj)
     if fact == "handle_state":
         from .call_contexts import _IDENTIFIER
         from .handle_disposition import EXTRA, MODELS
@@ -982,7 +987,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         elif fact in ("call_contexts", "argument_relation", "handle_state"):
             with strict_decisions():
                 answer = describe(view._ensure_callers(), file, node, lang, contract=requirement)
-        elif fact in ("source_complexity", "receiver_identity"):
+        elif fact in ("source_complexity", "receiver_identity", "member_policy"):
             with strict_decisions():
                 answer = describe(node, lang, **requirement)
         elif fact == "truth":
@@ -1036,7 +1041,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         strict_issue = (transfer or compare_condition or key_ranges or ordered_index
                         or (fact == "boolean_outcomes" and type(obj.get("inputs")) is str)
                         or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth",
-                                    "source_complexity", "receiver_identity", "call_contexts", "argument_dependency", "argument_policy", "argument_relation", "handle_state", "text_shape",
+                                    "source_complexity", "receiver_identity", "call_contexts", "argument_dependency", "argument_policy", "argument_relation", "member_policy", "handle_state", "text_shape",
                                     "text_structure", "input_influence", "object_paths"))
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
@@ -1056,7 +1061,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         if fact == "input_influence":
             from .input_influence import unknown
             answer = unknown(reason)
-        typed = (transfer or fact in ("argument_dependency", "argument_policy", "argument_relation", "text_shape", "text_structure", "input_influence", "object_paths")
+        typed = (transfer or fact in ("member_policy", "argument_dependency", "argument_policy", "argument_relation", "text_shape", "text_structure", "input_influence", "object_paths")
                  or fact == "argument_sources" and "choices" in obj)
         if typed and isinstance(ex, (Exhausted, RecursionError)):
             answer["status"] = "exhausted"

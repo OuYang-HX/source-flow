@@ -82,6 +82,7 @@ _EXAMPLES = {
     "argument_relation": [dict(model="index", minParameter=0, maxParameter=10),
                           dict(model="window", minParameter=0, maxParameter=10),
                           dict(model="storage", minParameter=0, maxParameter=10, unit=3, extra=2)],
+    "member_policy": [dict(model=m) for m in ("package", "open", "variable", "inner", "copy", "persist", "publicUse")],
     "handle_state": [{"model": mode, "acquire": "issue", "use": "color", "release": "retire"}
                      for mode in ("released-use", "lost-reference", "double-release", "outstanding-end")] + [
         dict(model="wrong-family", acquire="issue", use="color", release="retire",

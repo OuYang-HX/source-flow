@@ -1,0 +1,74 @@
+[
+  {
+    "contract": {
+      "model": "open"
+    },
+    "cwe": 766,
+    "exact": 8,
+    "fact": "member_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "field_declaration",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "member-cpp",
+    "selector": "members.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "model": "variable"
+    },
+    "cwe": 493,
+    "exact": 8,
+    "fact": "member_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "field_declaration",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "member-cpp",
+    "selector": "members.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "model": "publicUse"
+    },
+    "cwe": 767,
+    "exact": 8,
+    "fact": "member_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "field_declaration",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "member-cpp",
+    "selector": "members.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]
