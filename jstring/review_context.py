@@ -229,6 +229,8 @@ def _fact_summary(side: dict) -> dict:
             info.update(conditional=True, comparison=fact["comparison"], entry=[entry["file"], entry["line"]],
                         inputMask=fact["inputMask"], outputMask=fact["outputMask"],
                         dependencies=fact["dependencies"], invocations=fact["invocations"])
+            if fact.get("storage") == "indexed":
+                info.update(storage="indexed")
             if fact.get("selection") == "return":
                 info.update(selection="return")
             if "conditions" in fact:

@@ -25,6 +25,8 @@ def check(f, side, path):
     nodes, roots = f.get("nodes"), f.get("roots")
     masks = f.get("dependencies")
     returning = "selection" in f
+    if "storage" in f and f["storage"] != "indexed":
+        return "unverified", None
     if (f.get("scope") != "snapshot-return-components" or not _inside(entry, parameters)
             or not _inside(site, arguments, allow_tail=returning) or site["file"] != path or site["byteOffset"] != side.get("byteOffset")
             or site["line"] != side.get("line") or type(nodes) is not list or type(roots) is not list
@@ -58,4 +60,4 @@ def check(f, side, path):
             return "unverified", None
     except Unsupported:
         return "unverified", None
-    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, conditions, returning)
+    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, conditions, returning, f.get("storage"))

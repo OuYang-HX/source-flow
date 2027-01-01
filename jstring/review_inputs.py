@@ -58,6 +58,14 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
         elif operands and kind == "incoming-parameter":
             if not edges:
                 return "unverified"
+        elif dependency and kind in ("element", "default-element", "array-length"):
+            if (fact.get("storage") != "indexed" or len(edges) != 1 or not _clear(edges[0])
+                    or any(not _site(row.get(k)) or row[k]["file"] != site["file"]
+                           or row[k]["byteOffset"]["end"] > site["byteOffset"]["start"]
+                           for k in ("receiver", "allocation"))
+                    or kind != "array-length" and (type(row.get("index")) is not int or row["index"] < 0)
+                    or kind == "element" and not _site(edges[0].get("definition"))):
+                return "unverified"
         elif dependency and kind in ("guarded-values", "predicate"):
             if fact.get("conditions") != "definitions":
                 return "unverified"

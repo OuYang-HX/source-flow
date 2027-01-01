@@ -65,6 +65,16 @@ def dependencies(nodes, roots, slots, *, conditions=False):
 
 
 class _Entry(_Snapshot):
+    storage = False
+
+    def children(self, node, row):
+        if self.storage:
+            from .operand_cells import resolve
+            access = resolve(self, node, row)
+            if access is not None:
+                return access
+        return super().children(node, row)
+
     def incoming(self, file, unit):
         # Stop exactly here, even when a test harness calls the entry with
         # literals. No other open formal can stand in for this boundary.
@@ -124,6 +134,7 @@ def describe(callers, file, node, lang, *, contract):
         query = cls(ArgumentSources(callers), file, callers.unit_for(owner, lang))
         if conditions:
             query.controls = {}
+        query.storage = "storage" in contract
         query.boundary = (source, decl)
         query.locals_pending = set()
         query.direct_names = query.eager = True
@@ -146,6 +157,9 @@ def describe(callers, file, node, lang, *, contract):
                              "direct name-preserving calls in the supplied snapshot, primitive operations",
                              "no implicit control, dynamic dispatch, hidden aliases or concurrent effects",
                              "structural occurrence only, independent of reachability and cancellation"])
+    if query.storage:
+        result.update(storage="indexed")
+        result["assumptions"].append("ordinary fresh scalar arrays and lists, no hidden mutations, on a normal read")
     if returning:
         result.update(selection="return")
         result["assumptions"].append("the selected return expression only, conditional on reaching it")
