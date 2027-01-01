@@ -245,8 +245,12 @@ def _fact_summary(side: dict) -> dict:
                 if fact.get("callerIndex") == "by-name":
                     info["callerIndex"] = "by-name"
                     info["callerSearch"] = {k: fact["callerSearch"][k] for k in ("sites", "candidates", "names")}
-                if fact.get("effects") == "scalar-aliases":
-                    info["effects"] = "scalar-aliases"
+                if fact.get("effects") in {"scalar-aliases", "scalar-calls"}:
+                    info["effects"] = fact["effects"]
+                    if fact["complete"] and fact["effects"] == "scalar-calls":
+                        info["resolvedHelpers"] = sum(e["mode"] == "body" for e in fact["callEffects"])
+                        info["prototypeCalls"] = sum(e["mode"] == "prototype" for e in fact["callEffects"])
+                        info["opaqueCalls"] = len(fact["callEffects"]) - info["resolvedHelpers"] - info["prototypeCalls"]
                     if fact["complete"]:
                         info["aliasEvents"] = sum(e["role"] == "alias" for row in fact["nodes"]
                                                   for e in row.get("events", ()))

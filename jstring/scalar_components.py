@@ -17,7 +17,11 @@ class ScalarSnapshot(_Snapshot):
             raise Unsupported("expected a complete C++ scalar argument")
         if self.callers.ev._errors:
             raise Unsupported("incomplete scalar snapshot")
-        origins = trace(self.unit, roots, spend=self.spend)
+        if self.call_effects is None:
+            origins = trace(self.unit, roots, spend=self.spend)
+        else:
+            from .scalar_calls import trace_calls
+            origins = trace_calls(self, roots)
         self.formals = parameters(self.unit.node, self.unit.lang)
         self.origins = dict(zip(roots, origins, strict=True))
         # Reject an unmodelled leaf before ordinary graph construction. Only

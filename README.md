@@ -1,4 +1,4 @@
-# source-flow 0.77.0
+# source-flow 0.78.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -16,7 +16,7 @@
 
 **判断其他调用是否可能改变当前读到的值时**，单文件 C++ 的少数直线程序可以显式选择[局部标量写入证明](docs/native-borrows.zh.md)。布尔条件可以从[形参或所读列取得输入顺序](docs/boolean-inputs.zh.md)，也可在 SQLite 无表查询中[核对某一结果列](docs/sql-columns.zh.md)。这些契约都沿用原有的 `decide` 和 `review` 入口。
 
-**实参含计算或引用时**，用 [`operators="eager"`](docs/eager-operators.zh.md) 追溯算术的所有操作数。C++ 可以显式选用[标量引用分析](docs/scalar-aliases.zh.md)，识别共享写入和此前保存的副本。两版布尔表达式的真假计数相同，也可能在不同的输入上为真。用 [`--align-boolean-inputs`](docs/boolean-pair.zh.md) 查看变化行数。三项都按需开启。
+**实参含计算或引用时**，用 [`operators="eager"`](docs/eager-operators.zh.md) 追溯算术的所有操作数。C++ 可以显式选用[标量引用分析](docs/scalar-aliases.zh.md)，识别共享写入和此前保存的副本。如果改写发生在此前调用的函数里，使用 [C++ 辅助函数分析](docs/scalar-calls.zh.md) 按引用与副本的实际绑定追踪。两版布尔表达式的真假计数相同，也可能在不同的输入上为真。用 [`--align-boolean-inputs`](docs/boolean-pair.zh.md) 查看变化行数。三项都按需开启。
 
 **两版都能证明文本固定时**，内容仍可能变了。对布尔输入、局部字段别名和简单同文件辅助函数，可用 [`choices="composed-text"` 和 `--align-text-parameters`](docs/paired-text.zh.md) 按形参位置核对。结果区分文本变化与到达条件变化，只把行号或计数写入报告。
 
@@ -591,6 +591,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.78 C++ 调用来源](evaluation/quality/passage.md)在 32 道常规新题上从 12 道精确提高到 32 道。旧边界组仍有 13 道未决。逐题冷查耗时约为原来的 1.8 至 1.9 倍，按需启用。
 
 [按问题分流](docs/review-queue.zh.md)可用 `--queue boolean-change` 或 `--queue text-change` 只输出当前问题尚需检视的记录。保留原始 `needsReview`，另列暂缓数。
 

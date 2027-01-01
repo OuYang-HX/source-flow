@@ -53,6 +53,16 @@ def _name(node):
     return node.text
 
 
+def _inner(node):
+    for _ in range(49):
+        if node.type != "parenthesized_expression":
+            return node
+        group = parts(node)
+        _check(len(group) == 3 and group[0].type == "(" and group[-1].type == ")")
+        node = group[1]
+    raise Exhausted("scalar reference depth limit exceeded")
+
+
 def _items(node, kind):
     _check(node.type == kind)
     tokens = parts(node)
@@ -102,7 +112,8 @@ class _State:
         _check(binding is not None, "unknown scalar name")
         return binding
 
-    def signature(self, owner):
+    @staticmethod
+    def header(owner):
         tokens = parts(owner)
         if tokens and tokens[0].type == "storage_class_specifier" and tokens[0].text == b"static":
             tokens = tokens[1:]
@@ -112,13 +123,17 @@ class _State:
         head = parts(tokens[1])
         _check(len(head) == 2)
         _name(head[0])
-        for param in _items(head[1], "parameter_list"):
+        return head[0], _items(head[1], "parameter_list"), tokens[2]
+
+    def signature(self, owner):
+        _, params, body = self.header(owner)
+        for param in params:
             fields = parts(param)
             _check(param.type == "parameter_declaration" and len(fields) == 2)
             hint, name = fields
             self.bind(name, _Binding(name, _scalar(hint)))
             self.values[name] = frozenset({("leaves", name)})
-        return tokens[2]
+        return body
 
     def write(self, name, expr):
         binding = self.lookup(name)
@@ -142,10 +157,7 @@ class _State:
             return
         tokens = parts(name)
         _check(len(tokens) == 2 and tokens[0].type == "&" and tokens[0].text == b"&")
-        while expr.type == "parenthesized_expression":
-            group = parts(expr)
-            _check(len(group) == 3 and group[0].type == "(" and group[2].type == ")")
-            expr = group[1]
+        expr = _inner(expr)
         base = self.lookup(expr)
         _check(base.kind == kind, "reference type mismatch")
         self.bind(tokens[1], _Binding(base.slot, kind, (*base.links, tokens[1], expr)))
@@ -190,7 +202,10 @@ class _State:
             self.values[slot] = None
 
     def run(self, owner, target, selected):
-        statements = parts(self.signature(owner))[1:-1]
+        return self.statements(self.signature(owner), target, selected)
+
+    def statements(self, body, target, selected):
+        statements = parts(body)[1:-1]
         _limit(len(statements) <= 128)
         answer = None
         for index, stmt in enumerate(statements):
@@ -218,12 +233,17 @@ class _State:
                 tokens = parts(expr)
                 _check(expr.type == "assignment_expression" and len(tokens) == 3 and tokens[1].type == "=")
                 self.write(tokens[0], tokens[2])
-        _check(answer is not None, "expected a standalone scalar call")
+        _check(target is None or answer is not None, "expected a standalone scalar call")
         return answer
 
 
 def trace(unit, roots, indices=None, *, spend=None) -> tuple[Origin, ...]:
     """Select whole arguments of a single call, optionally by index within roots."""
+    return _trace(_State(spend), unit, roots, indices)
+
+
+def _trace(state, unit, roots, indices=None):
+    spend = state.spend
     owner = unit.node
     root = owner.parent
     _check(unit.lang == "cpp" and owner.type == "function_definition" and root
@@ -245,4 +265,4 @@ def trace(unit, roots, indices=None, *, spend=None) -> tuple[Origin, ...]:
     _check(type(indices) is tuple and 0 < len(indices) <= len(roots)
            and all(type(i) is int and 0 <= i < len(roots) for i in indices)
            and len(set(indices)) == len(indices))
-    return _State(spend).run(owner, target, tuple(roots[i] for i in indices))
+    return state.run(owner, target, tuple(roots[i] for i in indices))

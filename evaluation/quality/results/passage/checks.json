@@ -1,0 +1,52 @@
+{
+  "engine": "99f2007ddf6b4cfa35c705c5180b53a0bfcc1e6aba3370f57db4d6e69f3517a1",
+  "panels": {
+    "border": {
+      "raw": "4df36269b4186bcc9e10de7b85f60c4cd33616078791e24cf11397bd55b902b6",
+      "scores": "dabc7fbfb757ccac740c20f24d7e7f75b7c8fd02a66e53db4f0e6c2c533487d2"
+    },
+    "charcoal": {
+      "raw": "01a551403cbdc0c1f48c203169722a8e3a16cd7ea16a6a38aed7559a5a5692e0",
+      "scores": "275cc56bfb21b8a2654046bb9c77e3ddeb85c6d12f023e84361c36f4618219a1"
+    },
+    "passage": {
+      "raw": "3a1a1bf3517c38ffd2dded88ee3d66e97b2195426d506c5355497909dc849178",
+      "scores": "7b40d7bc885304b61b560d2d77545db07773a68cfc0281cd1d9cda1d21653126"
+    },
+    "stencil": {
+      "raw": "2d58e3235e683fe26f69452eacd07e2511fc6efa9618a371c533997154f9907b",
+      "scores": "1d18f26062204fa9c127944c89d967d8cf35384060243d74da4f8fb763258f0a"
+    }
+  },
+  "registration": {
+    "cases": "d9eaaad19ee7283e6b7f57bc4b397c38cc745e47e82cd8edda95ec82617a78b3",
+    "history": {
+      "border": "a5237d01f851cf58dba6df92de98fd6a06711ab622512b48dc345467d4a7df3c",
+      "charcoal": "1eaa0f80189d350ec06b5302141dd598cfe9780cc549b224aae2b5f365d8416f",
+      "stencil": "cfa76a0babaecad2540058d99998037715b2c15ff5386999ccdd6b4575c5fb8e"
+    },
+    "models": {
+      "after": {
+        "boundary": "snapshot",
+        "effects": "scalar-calls",
+        "resolution": "direct-names",
+        "returns": "expressions",
+        "selection": "argument"
+      },
+      "before": {
+        "boundary": "snapshot",
+        "effects": "scalar-aliases",
+        "resolution": "direct-names",
+        "returns": "expressions",
+        "selection": "argument"
+      }
+    },
+    "rule": "46af7822022031db7058c2306d3ede67ccdea77fffde3e49fc996846191a8ca7",
+    "scripts": {
+      "operands_probe.py": "c696aa8f9edf60666764b81fb64299bc5d36b44885ef3dc67f5ed871274b0680",
+      "passage_cases.py": "e598240d2213fde481279ce24abb192b8b859fb1be432f042bc191f91a04782c",
+      "passage_study.py": "790eeae94673685ba98342a8335590f1ff592b3cb3e4fae92f684f51b15a2050",
+      "trellis_probe.py": "a04f9b1dc8d1baceec4456fc8c579554a77aad0c8de87cc8c15f8bfe2a2ca253"
+    }
+  }
+}

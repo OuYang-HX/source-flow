@@ -235,7 +235,7 @@ def _bind(ev, file, node, fact, obj):
                         extra += ("callerIndex",)
                     if "effects" in obj:
                         _require("selection" in obj and type(obj["effects"]) is str
-                                 and obj["effects"] in ("scalar-writes", "scalar-aliases"),
+                                 and obj["effects"] in ("scalar-writes", "scalar-aliases", "scalar-calls"),
                                  "expected a complete C++ argument for scalar writes")
                         extra += ("effects",)
                 _shape(obj, "boundary", "returns", *extra)
@@ -792,13 +792,17 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         elif fact == "argument_sources":
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
-                service = view._ensure_flow() if "choices" in obj else view._ensure_callers()
+                if obj.get("effects") == "scalar-calls":
+                    service = view._ensure_scalar_callers()
+                else:
+                    service = view._ensure_flow() if "choices" in obj else view._ensure_callers()
                 if obj.get("boundary") == "snapshot":
                     answer = describe(service, file, node, unit, argument="selection" in obj,
                                       direct_names="resolution" in obj, eager="operators" in obj,
                                       by_name="callerIndex" in obj,
                                       scalar_writes=obj.get("effects") == "scalar-writes",
-                                      scalar_aliases=obj.get("effects") == "scalar-aliases")
+                                      scalar_aliases=obj.get("effects") in ("scalar-aliases", "scalar-calls"),
+                                      scalar_calls=obj.get("effects") == "scalar-calls")
                 elif "operators" in obj:
                     answer = describe(service, file, node, unit, argument="selection" in obj, eager=True)
                 elif "selection" in obj:

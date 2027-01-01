@@ -17,7 +17,7 @@ from .structure import FUNCTIONS, SyntaxIndexExhausted, function_name
 
 
 def describe(callers, file, node, unit, *, argument=False, direct_names=False, scalar_writes=False,
-             scalar_aliases=False, eager=False, by_name=False):
+             scalar_aliases=False, eager=False, by_name=False, scalar_calls=False):
     """Build a fresh answer. Neither unresolved nor truncated routes certify closure."""
     model = _Snapshot
     if scalar_aliases:
@@ -53,9 +53,16 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
         if scalar_aliases:
             if unit.lang != "cpp" or not argument or not direct_names:
                 raise Unsupported("scalar aliases require a name-preserving C++ argument selection")
-            result["effects"] = "scalar-aliases"
+            result["effects"] = "scalar-calls" if scalar_calls else "scalar-aliases"
+            if scalar_calls:
+                query.call_effects = []
+                query.helper_heights = {}
             result["assumptions"][2] = ("straight-line int and bool locals, direct lvalue references, "
                                         "calls may write any scalar exposed so far, no concurrent writes")
+            if scalar_calls:
+                result["assumptions"][2] = (
+                    "straight-line int and bool operations, no external preprocessing or concurrent writes, "
+                    "same-file scalar helper bodies, opaque calls may write escaped lvalues")
         if scalar_writes:
             if unit.lang != "cpp" or not argument or not direct_names:
                 raise Unsupported("scalar writes require a name-preserving C++ argument selection")
@@ -75,6 +82,8 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
                       root=0, invocations=query.invocations, openParameters=query.open_parameters)
         if scalar_writes:
             result["independentCalls"] = query.excluded_calls
+        if scalar_calls:
+            result["callEffects"] = query.call_effects
     if query.search is not None:
         result["callerSearch"] = query.search.report()
     result["indexUsed"] = query.indexed
@@ -84,6 +93,8 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
 
 class _Snapshot(_Expressions):
     alias_sites = 0
+    call_effects = None
+    helper_heights = None
 
     def trace(self, node, argument):
         self.return_scopes = {}
@@ -136,10 +147,16 @@ class _Snapshot(_Expressions):
                 self.excluded_calls.append(_at(file, call))
                 return True
             self.native_check = check_call
+        prior_calls = len(self.call_effects) if self.call_effects is not None else 0
         self.prepare_roots(roots, argument)
         self.native_check = None
         start = len(self.nodes)
         ids = tuple(self.visit(node, 0)[0] for node in roots)
+        if self.call_effects is not None:
+            # A caller segment can be reused at several depths. Its helper
+            # bodies have to fit even along the longest incoming path.
+            depth = max((c["depth"] for c in self.call_effects[prior_calls:] if c["mode"] == "body"), default=0)
+            self.helper_heights.update(dict.fromkeys(ids, depth))
         local = self.nodes[start:]
         formals = [n for n in local if n["kind"] == "parameter"]
         incoming = self.incoming(file, unit) if formals else ()
@@ -242,8 +259,10 @@ class _Snapshot(_Expressions):
                 row = self.nodes[idx]
                 children = [height(edge["to"]) for edge in row.get("edges", ())]
                 step = row["kind"] in {"call-return", "incoming-parameter"}
-                heights[idx] = (max((d + 1 for d, _ in children), default=0),
-                                step + max((n for _, n in children), default=0))
+                calls = step + max((n for _, n in children), default=0)
+                if self.helper_heights:
+                    calls = max(calls, self.helper_heights.get(idx, 0))
+                heights[idx] = (max((d + 1 for d, _ in children), default=0), calls)
             return heights[idx]
 
         depth, calls = height(0)
