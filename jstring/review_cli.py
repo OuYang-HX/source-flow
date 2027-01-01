@@ -145,8 +145,8 @@ def _run(args) -> int:
             raise ValueError(f"--queue {args.queue} requires a {required} contract and context output")
 
         if args.queue == "handle-observations" and (
-                contract.get("model") != "typestate" or contract.get("classify") != "markers" or not args.match):
-            raise ValueError("--queue handle-observations requires --match and typestate marker classification")
+                contract.get("classify") != "markers" or not args.match):
+            raise ValueError("--queue handle-observations requires --match and explicit marker classification")
         if args.queue == "discarded-result" and contract != {"group":"snapshot-results"}:
             raise ValueError("--queue discarded-result requires the snapshot-results group")
 

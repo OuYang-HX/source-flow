@@ -247,12 +247,12 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
         _, name = syntax.callee(node)
         terminals = disposition.RELEASE if model in disposition.RELEASE_MODELS else ("use",)
         marker = name.decode("ascii")
-        if "classify" in contract and marker != contract["use"]:
+        observation = any(contract.get(role) == marker for role in terminals)
+        if "classify" in contract and not observation:
             from .handle_markers import classify
             answer.update(classify(callers, file, lang, node, contract, marker, _plans))
             return answer
-        _check(any(contract.get(role) == marker for role in terminals),
-               "expected a direct observation marker")
+        _check(observation, "expected a direct observation marker")
         owner = enclosing(node)
         if "branches" in contract:
             from .conditional_handles import solve, ASSUMPTION

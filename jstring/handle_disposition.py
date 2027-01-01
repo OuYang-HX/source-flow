@@ -76,6 +76,8 @@ def assess(model, states, events, *, at_end=False, maximum=None):
 
 def public_cost(fact):
     """Keep per-acquisition budget checks without disclosing amounts in a default report."""
+    if fact.get("comparison") == "support":
+        return fact
     if "paths" in fact:
         # Each trace starts from its own empty ledger and may independently
         # re-use handle numbers. Never expose raw amounts on nested traces.

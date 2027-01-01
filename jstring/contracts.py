@@ -379,16 +379,19 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
             from .handle_typestate import bind
             return describe, bind(obj)
         markers = ("acquire", "use", "release", *EXTRA.get(model, ()))
-        branches = ("branches",) if "branches" in obj else ()
-        if branches:
+        optional = tuple(k for k in ("branches", "classify") if k in obj)
+        if "classify" in obj:
+            _require(type(obj["classify"]) is str and obj["classify"] == "markers",
+                     "expected an explicit marker classification")
+        if "branches" in obj:
             _require(type(obj["branches"]) is str and obj["branches"] == "zero-tests",
                      "expected zero-tests on numeric formals")
         if model == "peak-cost":
-            _shape(obj, "model", *markers, "maximum", *branches)
+            _shape(obj, "model", *markers, "maximum", *optional)
             _require(type(obj["maximum"]) is int and 0 <= obj["maximum"] <= 32 * 32767,
                      "expected an integer maximum from 0 to 1048544")
         else:
-            _shape(obj, "model", *markers, *branches)
+            _shape(obj, "model", *markers, *optional)
         names = [obj[key] for key in markers]
         _require(all(type(n) is str and _IDENTIFIER.fullmatch(n) for n in names)
                  and len(set(names)) == len(names), "expected distinct marker names")
