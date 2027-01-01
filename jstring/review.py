@@ -131,7 +131,8 @@ class _Site:
                                      "initialCount", "finalCount"}
                     }
                 if "object_paths" in data:
-                    data["object_paths"] = {k: v for k, v in data["object_paths"].items() if k != "paths"}
+                    data["object_paths"] = {k: v for k, v in data["object_paths"].items()
+                                            if k not in ("paths", "outcomes", "transfers")}
                 for name in ("contexts", "allocation_contexts"):
                     if name in data and "contexts" in data[name]:
                         data[name] = dict(data[name], contexts=[

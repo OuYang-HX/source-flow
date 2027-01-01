@@ -30,6 +30,18 @@ _PRIMITIVES = {"boolean_type", "integral_type", "floating_point_type"}
 _BLOCKS = {"entry", "exit", "branch", "statement", "return"}
 
 
+@dataclass(frozen=True, slots=True)
+class _Occurrence:
+    """Optional identity for repeated visits to one allocation in a call path."""
+    file: str
+    site: Node
+    context: tuple[Node, ...]
+    visit: int
+
+
+_REFS = (Address, _Occurrence)
+
+
 class _Capacity(Unresolved):
     """A budget failure, also compatible with the original unknown result."""
 
@@ -76,7 +88,7 @@ def _stored(kind, value):
     # Never equate boxing, unboxing, strings or unknown input references to
     # a fresh object. Unmodelled values cannot decide control flow.
     if kind == "reference":
-        return value if isinstance(value, Address) or value is _NULL else _UNKNOWN
+        return value if isinstance(value, _REFS) or value is _NULL else _UNKNOWN
     if kind == "boolean_type":
         return value if type(value) is bool else _UNKNOWN
     return _NUMBER if value is _NUMBER else _UNKNOWN
@@ -146,7 +158,7 @@ class _Frame:
     file: str
     owner: Owner
     unit: object
-    receiver: Address | None
+    receiver: Address | _Occurrence | None
     context: tuple[Node, ...]
     values: dict
 
@@ -225,7 +237,7 @@ class _Query:
         return (*frame.context, node)
 
     def member(self, frame, base, name, site, *, store=False):
-        _require(isinstance(base, Address) and base in self.heap, "unproved field receiver")
+        _require(isinstance(base, _REFS) and base in self.heap, "unproved field receiver")
         info, values = self.heap[base]
         key = _name(name)
         _require(key in info.fields, "unknown instance field")
@@ -257,10 +269,13 @@ class _Query:
         _visible(frame.owner, info.owner, ctor or info.owner.node)
         return self.materialize(frame, node, depth, info, args, ctor)
 
+    def address(self, frame, node):
+        return Address(frame.file, node, frame.context)
+
     def materialize(self, frame, node, depth, info, args, ctor):
         context = self.context(frame, node)
         actual = [self.expr(frame, arg, depth + 1) for arg in args]
-        ref = Address(frame.file, node, frame.context)
+        ref = self.address(frame, node)
         self.slots += len(info.fields)
         _require(ref not in self.heap and len(self.heap) < 32 and self.slots <= 64,
                  "repeated or excessive heap storage")
@@ -328,7 +343,7 @@ class _Query:
         # never acquire this privilege.
         if base is not None and (base.type != "identifier" or frame.binding(base)):
             receiver = self.expr(frame, base, depth + 1)
-            _require(isinstance(receiver, Address) and receiver in self.heap, "unproved method receiver")
+            _require(isinstance(receiver, _REFS) and receiver in self.heap, "unproved method receiver")
             info = self.heap[receiver][0]
             _require(isinstance(info, _Class), "unsupported indexed method receiver")
             _require(self.signature(frame, base) == ("custom", info.owner), "unproved static receiver type")
@@ -408,7 +423,7 @@ class _Query:
             if op in {"&&", "||"} and type(a) is type(b) is bool:
                 return b
             if op in {"==", "!="} and (type(a) is type(b) is bool or
-                                        all(isinstance(x, Address) or x is _NULL for x in (a, b))):
+                                        all(isinstance(x, _REFS) or x is _NULL for x in (a, b))):
                 return (a == b) == (op == "==")
             if op == "+" and a is b is _TEXT:
                 return _TEXT
@@ -483,6 +498,10 @@ class _Query:
         _require(len(blocks) == 1 and ir.blocks[blocks[0]]["kind"] in {"statement", "return"},
                  "expected a single executable statement")
         block = blocks[0]
+        return self.relations(file, node, unit, params, block)
+
+    def relations(self, file, node, unit, params, block):
+        ir = unit.ir
         flags = [p for p in params if _kind(p) == "boolean_type"]
         _limit(len(flags) <= 5, "Boolean path limit exceeded")
         visible = [(decl, name) for decl, name, scope, start in unit.bindings.locals_in_order()
@@ -496,7 +515,7 @@ class _Query:
             actuals = [assignment.get(p, _UNKNOWN) for p in params]
             env = self.run(file, unit.node, actuals, None, (), selected=block)
             if env is not None:
-                ids = [self.allocations[env[d]][0] if isinstance(env.get(d), Address) else None
+                ids = [self.allocations[env[d]][0] if isinstance(env.get(d), _REFS) else None
                        for d, _ in visible]
                 paths.append(dict(mask=mask, objects=ids))
         _require(paths, "no reaching Boolean input")

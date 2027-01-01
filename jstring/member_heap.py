@@ -2,10 +2,9 @@
 from .arguments import _at
 from .decision_errors import Exhausted, Unsupported
 from .direct_calls import IndexLimit, Unresolved, _require, arguments
-from .domain import Address
 from .member_owners import Layout, Owners, parent
 from .model import children, text
-from .object_paths import (_Capacity, _Query, _base, _field, _limit, _name, _visible)
+from .object_paths import (_Capacity, _Query, _REFS, _base, _field, _limit, _name, _visible)
 from .structure import SyntaxIndexExhausted
 from .symbols import Owner, _modifiers
 from .typed_calls import TypedCalls
@@ -66,7 +65,7 @@ class Members(_Query):
         outer = None
         if len(items) == 3:
             outer = self.expr(frame, items[0], depth + 1)
-            _require(isinstance(outer, Address) and outer in self.heap, "unknown enclosing receiver")
+            _require(isinstance(outer, _REFS) and outer in self.heap, "unknown enclosing receiver")
             target = self.index.members(self.heap[outer][0].owner).get(spelling)
         else:
             target = self.index.declared_type(frame.owner, spelling)
@@ -81,7 +80,7 @@ class Members(_Query):
                          "unknown enclosing instance")
             if outer is not None:
                 _require(self.heap[outer][0].owner.node == info.enclosing, "incompatible enclosing class")
-            self.outers[Address(frame.file, node, frame.context)] = outer
+            self.outers[self.address(frame, node)] = outer
         else:
             _require(outer is None, "unexpected enclosing instance")
         args = children(params)
@@ -126,7 +125,7 @@ class Members(_Query):
                 info = self.metadata(self.index.top(frame.owner))
                 base = self.outers.get(base)
         else:
-            _require(isinstance(base, Address) and base in self.heap, "unknown field receiver")
+            _require(isinstance(base, _REFS) and base in self.heap, "unknown field receiver")
             info = self.heap[base][0]
         if key in info.shared:
             _require(implicit or isinstance(base, Owner), "access shared storage by its owner")
@@ -135,7 +134,7 @@ class Members(_Query):
             decl, kind, _ = info.shared[key]
             self.static_sites[frame.file, site, info.file, decl, store] = None
         else:
-            _require(isinstance(base, Address) and base in self.heap and self.heap[base][0] == info
+            _require(isinstance(base, _REFS) and base in self.heap and self.heap[base][0] == info
                      and key in info.fields, "unproved instance field")
             values = self.heap[base][1]
             decl, kind, _ = info.fields[key]
@@ -157,7 +156,7 @@ class Members(_Query):
             return super().invoke(frame, node, depth)
         _require(base.type in ("this", "identifier"), "expected a direct local receiver")
         ref = self.expr(frame, base, depth+1)
-        _require(isinstance(ref, Address) and ref in self.heap, "unproved method receiver")
+        _require(isinstance(ref, _REFS) and ref in self.heap, "unproved method receiver")
         info = self.heap[ref][0]
         name = _name(_field(node, "name"))
         methods = info.methods.get(name, ())

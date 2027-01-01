@@ -69,7 +69,7 @@ _EXAMPLES = {
                         {"model": "sql-structure", "nulls": "possible", "mask": 1, "check": "dfa",
                          "alphabet": "~", "initial": 0, "accepting": "01", "transitions": [[1,0],[0,1]]},
                         {"model": "symbol", "symbol": "~", "region": "leading", "minimum": 1, "mask": 1}],
-    "object_paths": [{"scope": "members"}, {"storage": "indexed"}, {"dispatch": "allocated"},
+    "object_paths": [{"scope": "members"}, {"scope": "completion"}, {"storage": "indexed"}, {"dispatch": "allocated"},
                      {"storage": "indexed", "dispatch": "allocated"}],
     "text_shape": [{"region": r, "symbol": "~", "minimum": 2}
                    for r in ("any", "leading", "trailing", "interior")] + [

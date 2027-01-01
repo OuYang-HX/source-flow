@@ -1,0 +1,27 @@
+{
+  "engine": "58ccd43b75030ba1ba29857c10ca15a464d604025fd20346fe94051f9cb26053",
+  "raw": "8fa7ab2fe4f87655b6d3e9fa034da03ba715616847d320de9fd9b35ac803eab7",
+  "registration": {
+    "cases": "6ba6e34bdfb63431a7995245cdca281518f8a4a4a4644ced84f8a8d947aed7a9",
+    "contract": {
+      "scope": "completion"
+    },
+    "inventory": "0c92d7a6fd6883dcddff6705af61dee8f7a92cd98451c3c13ac759078d852809",
+    "previous": "e018ddadc773f75c00bfec09890a8f8d5ce614fd476c34195667702f00a48de9",
+    "scripts": {
+      "completion_heap_cases.py": "1f29763d04dd9f85c1c25125b097b0bb2b12a7714e47f8a2dd0be9cfcc71011b",
+      "completion_heap_study.py": "0fe2db89a9bda2d6120fcac633c7eb7288c0b21954d48ecc06aedadc86fcfcee",
+      "indexed_study.py": "7ee7d166cb67308dbc3f175966db1c0bb88dd95058496b9aa3ab4cb21353a890",
+      "local_identity.py": "eb816647f1ef69a5937fcd79f26a10812e5c752edd2f47576b7b892f64cf9203",
+      "member_heap_study.py": "af5d123796b2d7f69d832ea5ae8488162b5d4f3dc370c5f722ec8e01f8b72cf0",
+      "mixed_heap_study.py": "b1b7de6f7b037543d5ae22933000ad3f5f2f52401e34322aff935debc3d92d4b",
+      "pointer_bench.py": "77410225e72dec18e91a2c65fbc537836b04e1c3dfd18151173acc718964a815"
+    },
+    "sources": "12761ce79c90427e1b42c8c1b94bd2e7132f4498f6ce0022a4e77eb271b4899d"
+  },
+  "scores": "b05caea10d14bc54c610e2333a6fc6a836ed20648f3738ff789e77d2ab7ff52b",
+  "timesNs": {
+    "lessons": 103994110,
+    "public": 52268662
+  }
+}
