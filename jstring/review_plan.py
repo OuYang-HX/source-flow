@@ -95,7 +95,8 @@ def _compile(plan):
 
 def review_rules(before,after,after_records,*,plan,before_records=None,max_records=2048,
                  java_index="syntax",incremental_syntax=False,pending_only=False,
-                 pair_by_context=False,pair_by_anchor=False,explain_differences=False,include_values=False,stats=None):
+                 pair_by_context=False,pair_by_anchor=False,explain_differences=False,include_values=False,stats=None,
+                 fragment_context=False):
     """Apply a ruleId-to-question map to explicit records in one or two revisions.
 
     Unknown rule IDs and invalid ranges fail the whole request. The two sides
@@ -111,7 +112,7 @@ def review_rules(before,after,after_records,*,plan,before_records=None,max_recor
     if type(max_records) is not int or max_records<=0:
         raise ValueError("expected a positive record limit")
     if not all(type(x) is bool for x in (incremental_syntax,pending_only,pair_by_context,
-                                          explain_differences,include_values)):
+                                          explain_differences,include_values,fragment_context)):
         raise TypeError("review switches must be booleans")
     mode = "snapshot" if before is None else "mapped" if before_records is None else "paired"
     before,after = {} if before is None else dict(before),dict(after)
@@ -142,6 +143,10 @@ def review_rules(before,after,after_records,*,plan,before_records=None,max_recor
             (group.new if side=="after" else group.old).append(item)
             active.add(name)
 
+    fragments = False
+    if fragment_context:
+        from .review_fragments import Fragments
+        fragments = Fragments()
     results,statuses,counts = [],Counter(),Counter()
     for group in groups:
         if not group.old and not group.new:
@@ -151,7 +156,7 @@ def review_rules(before,after,after_records,*,plan,before_records=None,max_recor
                          group.old,group.new,(group.fact,),contract=group.options,stats=local,
                          incremental_syntax=incremental_syntax,pair_by_context=pair_by_context,pair_by_anchor=pair_by_anchor,
                          explain_differences=explain_differences,pending_only=pending_only,
-                         include_values=include_values)
+                         include_values=include_values,fragments=fragments)
         if local is not None:
             counts.update(local)
         statuses.update(report["summary"]["byStatus"])

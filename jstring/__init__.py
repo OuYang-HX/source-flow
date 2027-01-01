@@ -5,6 +5,6 @@ from .model import Value
 from .decision_errors import Reason
 from .decisions import Decision, Request
 
-__version__ = "0.189.0"
+__version__ = "0.190.0"
 
 __all__ = ["Evaluator", "Inspector", "Value", "Decision", "Reason", "Request", "__version__"]

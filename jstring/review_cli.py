@@ -31,6 +31,8 @@ def add_review(commands):
     cmd.add_argument("--facts", help=FACTS_HELP)
     cmd.add_argument("--contract", metavar="JSON",
                      help="one scalar contract for a supported fact on explicit matches")
+    cmd.add_argument("--fragment-context", action="store_true",
+                     help="show non-authoritative context for intact records in files with parse errors")
     cmd.add_argument("--pair-by-anchor", nargs="?", const="any", default=False,
                      choices=("any","identifier","literal"),
                      help="link unique single-leaf call edits as pending navigation hints")
@@ -248,7 +250,7 @@ def _run(args) -> int:
         report = review_rules(pair.before if args.base is not None else None, pair.after, current,
                               plan=plan, before_records=earlier, include_values=args.include_values,
                               max_records=args.max_records, explain_differences=args.explain_differences,
-                              pair_by_context=args.pair_by_context, pair_by_anchor=args.pair_by_anchor, stats=stats, java_index=args.java_index,
+                              pair_by_context=args.pair_by_context, pair_by_anchor=args.pair_by_anchor, fragment_context=args.fragment_context, stats=stats, java_index=args.java_index,
                               incremental_syntax=args.incremental_syntax, pending_only=args.format!="report")
     else:
         report = review(pair.before if args.base is not None else None, pair.after,
@@ -257,7 +259,7 @@ def _run(args) -> int:
                         max_records=args.max_records, align_text_parameters=args.align_text_parameters,
                         align_text_origins=args.align_text_origins,
                         align_boolean_inputs=args.align_boolean_inputs, align_observations=args.align_observations,
-                        explain_differences=args.explain_differences, pair_by_context=args.pair_by_context, pair_by_anchor=args.pair_by_anchor,
+                        explain_differences=args.explain_differences, pair_by_context=args.pair_by_context, pair_by_anchor=args.pair_by_anchor, fragment_context=args.fragment_context,
                         cache_dir=args.cache_dir, stats=stats, java_index=args.java_index,
                         incremental_syntax=args.incremental_syntax, pending_only=args.format != "report")
     report.update(base=pair.base_id, head=pair.head_id)

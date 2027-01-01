@@ -76,3 +76,7 @@ source-flow review --base HEAD~1 --head HEAD \
 - `solved` 只表示所问事实已有完整答案。出现形参不能证明外部可控，还需看调用方、输入限制和实际可达路径。
 - 遇到 `unknown`、无法精确定位到单个语法节点、暂不支持（`unsupported`）或预算耗尽（`exhausted`），保留原命中待审。输入过期时重扫，命令失败时检查标准错误并保留整批记录。
 - 待审清单用于安排复核。不要据此自动拦截 PR，也不要把空清单当作通过证明。
+
+## PR 中有暂时无法完整解析的文件
+
+在记录检视中可选用 `--fragment-context`。若命中所属的顶层声明仍完整，工具会在原位置尝试恢复[局部上下文](../evaluation/quality/fragment_context.md)，以便模型复查。只将 `contextOnly` 提示用于导航和补充线索。原文件的错误、主事实和待复核状态均保留。

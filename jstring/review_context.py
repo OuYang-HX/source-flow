@@ -663,6 +663,9 @@ def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = N
               if key in report}
     if report.get("contractApplied") is True:
         header["contractApplied"] = True
+    if "fragmentContext" in report:
+        summary = report["fragmentContext"]
+        header["fragmentContext"] = {k:summary[k] for k in ("attempted","shown","observations","budgetLimited")}
     if report.get("explainDifferences") is True:
         header["explainDifferences"] = True
     if "scanReceipt" in report:
@@ -720,6 +723,11 @@ def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = N
         for name in ("before", "after"):
             if name in item:
                 data[name] = _brief(item[name])
+                if "fragmentContext" in header and "fragment" in item[name]:
+                    from .review_fragments import brief
+                    hint = brief(item[name]["fragment"])
+                    if hint:
+                        data[name]["fragment"] = hint
         if "difference" in item and "explainDifferences" in header:
             from .review_difference import brief as difference_brief
             data["difference"] = difference_brief(item["difference"])

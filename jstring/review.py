@@ -715,7 +715,8 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
            pending_only: bool = False, contract: dict | None = None,
            whole_match: bool = False, align_text_parameters: bool = False, align_text_origins: bool = False,
            explain_differences: bool = False, pair_by_context: bool = False, pair_by_anchor: bool | str = False,
-           align_boolean_inputs: bool = False, align_observations: bool = False) -> dict:
+           align_boolean_inputs: bool = False, align_observations: bool = False,
+           fragment_context: bool = False) -> dict:
     """Compare explicit records or, when omitted, functions from the supplied files.
 
     None as the base selects a full snapshot. With only head records, project
@@ -744,6 +745,10 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     pair_by_anchor uses unique one-leaf edits in observed calls. Suggested
     links remain pending and cannot be removed by a question queue.
     """
+    if type(fragment_context) is not bool:
+        raise TypeError("fragment_context must be a bool")
+    if fragment_context and after_records is None:
+        raise ValueError("fragment context requires explicit records")
     if type(pair_by_anchor) is not bool and not (
             type(pair_by_anchor) is str and pair_by_anchor in ("any","identifier","literal")):
         raise TypeError("expected a Boolean or a structural anchor edit kind")
@@ -853,7 +858,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         _outside_units(base, head, before, after, old, new, changed, max_records, maps)
     elif mode == "paired":
         old = _read(before_records, captures, before, base, "before", max_records - len(new))
-    return _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,
+    return _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,fragments=fragment_context,
                    contract=contract,stats=stats,incremental_syntax=incremental_syntax,
                    pair_by_context=pair_by_context,pair_by_anchor=pair_by_anchor,explain_differences=explain_differences,
                    pending_only=pending_only,include_values=include_values,cache_dir=cache_dir,
@@ -864,7 +869,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
 def _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,*,
             contract,stats,incremental_syntax,pair_by_context,pair_by_anchor,explain_differences,
             pending_only,include_values,cache_dir=None,max_records=None,
-            alignment=None,boolean=None,projection=None,origins=None):
+            alignment=None,boolean=None,projection=None,origins=None,fragments=False):
     """Pair, evaluate and publish one homogeneous set of validated sites."""
     projected = [maps.project(s) for s in new]
     if mode not in {"paired", "units"}:
@@ -941,7 +946,7 @@ def _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,*,
             b.facts = None
         items.append(item)
     total = sum(by_status.values())
-    return {
+    report = {
         "schemaVersion": 2 if selected else 1, "mode": mode,
         **({"analyses": list(selected)} if selected else {}),
         **({"contractApplied": True} if contract is not None else {}),
@@ -960,3 +965,9 @@ def _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,*,
         **({"pendingOnly": True} if pending_only else {}),
         "items": items,
     }
+    if fragments and errors:
+        if fragments is True:
+            from .review_fragments import Fragments
+            fragments = Fragments()
+        fragments.attach(report,before,after,selected,contract)
+    return report

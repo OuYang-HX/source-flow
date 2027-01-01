@@ -1,0 +1,1326 @@
+{
+  "engine": "adc1b723c2936dcb39926e7590f46107fc8bde17ad3656ddd46dbebd681bfea2",
+  "external": {
+    "classes": {
+      "hits": 37,
+      "kept": 37,
+      "rows": {
+        "7": [
+          true,
+          "same"
+        ],
+        "21": [
+          true,
+          "same"
+        ],
+        "31": [
+          true,
+          "same"
+        ],
+        "43": [
+          true,
+          "same"
+        ],
+        "52": [
+          true,
+          "same"
+        ],
+        "67": [
+          true,
+          "same"
+        ],
+        "76": [
+          true,
+          "same"
+        ],
+        "92": [
+          true,
+          "same"
+        ],
+        "106": [
+          true,
+          "same"
+        ],
+        "119": [
+          true,
+          "same"
+        ],
+        "129": [
+          true,
+          "same"
+        ],
+        "138": [
+          true,
+          "same"
+        ],
+        "168": [
+          true,
+          "same"
+        ],
+        "180": [
+          true,
+          "same"
+        ],
+        "191": [
+          true,
+          "same"
+        ],
+        "201": [
+          true,
+          "same"
+        ],
+        "211": [
+          true,
+          "same"
+        ],
+        "219": [
+          true,
+          "same"
+        ],
+        "227": [
+          true,
+          "same"
+        ],
+        "241": [
+          true,
+          "same"
+        ],
+        "250": [
+          true,
+          "same"
+        ],
+        "265": [
+          true,
+          "same"
+        ],
+        "280": [
+          false,
+          "unknown"
+        ],
+        "287": [
+          false,
+          "unknown"
+        ],
+        "298": [
+          false,
+          "unknown"
+        ],
+        "309": [
+          false,
+          "unknown"
+        ],
+        "317": [
+          false,
+          "unknown"
+        ],
+        "324": [
+          false,
+          "unknown"
+        ]
+      },
+      "timesNs": [
+        26352205,
+        15977811
+      ],
+      "trace": "9bdbe760633d6466d87e5bee24c4ff79286451685c0e1b36bfc0e40c3e5c26fa"
+    },
+    "returns": {
+      "hits": 45,
+      "kept": 45,
+      "rows": {
+        "7": [
+          true,
+          "same"
+        ],
+        "12": [
+          true,
+          "same"
+        ],
+        "17": [
+          true,
+          "same"
+        ],
+        "22": [
+          true,
+          "same"
+        ],
+        "27": [
+          true,
+          "same"
+        ],
+        "38": [
+          true,
+          "same"
+        ],
+        "43": [
+          true,
+          "same"
+        ],
+        "48": [
+          true,
+          "unknown"
+        ],
+        "53": [
+          true,
+          "unknown"
+        ],
+        "58": [
+          true,
+          "unknown"
+        ],
+        "63": [
+          true,
+          "unknown"
+        ],
+        "69": [
+          true,
+          "same"
+        ],
+        "75": [
+          true,
+          "unknown"
+        ],
+        "80": [
+          true,
+          "unknown"
+        ],
+        "85": [
+          true,
+          "same"
+        ],
+        "91": [
+          true,
+          "unknown"
+        ],
+        "95": [
+          true,
+          "same"
+        ],
+        "100": [
+          true,
+          "unknown"
+        ],
+        "104": [
+          true,
+          "unknown"
+        ],
+        "108": [
+          true,
+          "unknown"
+        ],
+        "112": [
+          true,
+          "unknown"
+        ],
+        "117": [
+          true,
+          "unknown"
+        ],
+        "128": [
+          true,
+          "unknown"
+        ],
+        "167": [
+          true,
+          "unknown"
+        ],
+        "173": [
+          true,
+          "unknown"
+        ],
+        "188": [
+          true,
+          "unknown"
+        ],
+        "193": [
+          true,
+          "unknown"
+        ],
+        "201": [
+          true,
+          "unknown"
+        ]
+      },
+      "timesNs": [
+        6412246,
+        20186518
+      ],
+      "trace": "482ea9d8411e91cea9da5775d233118105aa4986bfd4a2eba5c53c554d68ea67"
+    }
+  },
+  "hits": {
+    "Page0.java": [
+      [
+        "call-java",
+        79,
+        94
+      ]
+    ],
+    "Page1.java": [
+      [
+        "call-java",
+        79,
+        94
+      ]
+    ],
+    "Page10.tsx": [
+      [
+        "call-tsx",
+        65,
+        80
+      ]
+    ],
+    "Page11.tsx": [
+      [
+        "call-tsx",
+        69,
+        84
+      ]
+    ],
+    "Page12.ets": [
+      [
+        "call-ets",
+        65,
+        80
+      ]
+    ],
+    "Page13.ets": [
+      [
+        "call-ets",
+        65,
+        80
+      ]
+    ],
+    "Page14.ets": [],
+    "Page15.py": [
+      [
+        "call-py",
+        47,
+        62
+      ]
+    ],
+    "Page16.py": [
+      [
+        "call-py",
+        47,
+        62
+      ]
+    ],
+    "Page17.py": [
+      [
+        "call-py",
+        51,
+        66
+      ]
+    ],
+    "Page18.go": [
+      [
+        "call-go",
+        72,
+        87
+      ]
+    ],
+    "Page19.go": [
+      [
+        "call-go",
+        72,
+        87
+      ]
+    ],
+    "Page2.java": [],
+    "Page20.go": [
+      [
+        "call-go",
+        76,
+        91
+      ]
+    ],
+    "Page21.c": [
+      [
+        "call-c",
+        77,
+        92
+      ]
+    ],
+    "Page22.c": [
+      [
+        "call-c",
+        77,
+        92
+      ]
+    ],
+    "Page23.c": [
+      [
+        "call-c",
+        81,
+        96
+      ]
+    ],
+    "Page24.cpp": [
+      [
+        "call-cpp",
+        77,
+        92
+      ]
+    ],
+    "Page25.cpp": [
+      [
+        "call-cpp",
+        77,
+        92
+      ]
+    ],
+    "Page26.cpp": [
+      [
+        "call-cpp",
+        81,
+        96
+      ]
+    ],
+    "Page27.rs": [
+      [
+        "call-rs",
+        51,
+        66
+      ]
+    ],
+    "Page28.rs": [
+      [
+        "call-rs",
+        51,
+        66
+      ]
+    ],
+    "Page29.rs": [
+      [
+        "call-rs",
+        55,
+        70
+      ]
+    ],
+    "Page3.js": [
+      [
+        "call-js",
+        33,
+        48
+      ]
+    ],
+    "Page30.sql": [
+      [
+        "call-sql",
+        11,
+        26
+      ]
+    ],
+    "Page31.sql": [
+      [
+        "call-sql",
+        11,
+        26
+      ]
+    ],
+    "Page32.sql": [
+      [
+        "call-sql",
+        11,
+        30
+      ]
+    ],
+    "Page33.java": [
+      [
+        "call-java",
+        89,
+        104
+      ]
+    ],
+    "Page34.java": [
+      [
+        "call-java",
+        89,
+        104
+      ]
+    ],
+    "Page35.java": [],
+    "Page36.js": [
+      [
+        "call-js",
+        42,
+        57
+      ]
+    ],
+    "Page37.js": [
+      [
+        "call-js",
+        42,
+        57
+      ]
+    ],
+    "Page38.js": [
+      [
+        "call-js",
+        46,
+        61
+      ]
+    ],
+    "Page39.ts": [
+      [
+        "call-ts",
+        74,
+        89
+      ]
+    ],
+    "Page4.js": [
+      [
+        "call-js",
+        33,
+        48
+      ]
+    ],
+    "Page40.ts": [
+      [
+        "call-ts",
+        74,
+        89
+      ]
+    ],
+    "Page41.ts": [
+      [
+        "call-ts",
+        78,
+        93
+      ]
+    ],
+    "Page42.tsx": [
+      [
+        "call-tsx",
+        74,
+        89
+      ]
+    ],
+    "Page43.tsx": [
+      [
+        "call-tsx",
+        74,
+        89
+      ]
+    ],
+    "Page44.tsx": [
+      [
+        "call-tsx",
+        78,
+        93
+      ]
+    ],
+    "Page45.ets": [
+      [
+        "call-ets",
+        74,
+        89
+      ]
+    ],
+    "Page46.ets": [
+      [
+        "call-ets",
+        74,
+        89
+      ]
+    ],
+    "Page47.ets": [],
+    "Page48.py": [
+      [
+        "call-py",
+        55,
+        70
+      ]
+    ],
+    "Page49.py": [
+      [
+        "call-py",
+        55,
+        70
+      ]
+    ],
+    "Page5.js": [
+      [
+        "call-js",
+        37,
+        52
+      ]
+    ],
+    "Page50.py": [
+      [
+        "call-py",
+        59,
+        74
+      ]
+    ],
+    "Page51.go": [
+      [
+        "call-go",
+        82,
+        97
+      ]
+    ],
+    "Page52.go": [
+      [
+        "call-go",
+        82,
+        97
+      ]
+    ],
+    "Page53.go": [
+      [
+        "call-go",
+        86,
+        101
+      ]
+    ],
+    "Page54.c": [
+      [
+        "call-c",
+        86,
+        101
+      ]
+    ],
+    "Page55.c": [
+      [
+        "call-c",
+        86,
+        101
+      ]
+    ],
+    "Page56.c": [
+      [
+        "call-c",
+        90,
+        105
+      ]
+    ],
+    "Page57.cpp": [
+      [
+        "call-cpp",
+        86,
+        101
+      ]
+    ],
+    "Page58.cpp": [
+      [
+        "call-cpp",
+        86,
+        101
+      ]
+    ],
+    "Page59.cpp": [
+      [
+        "call-cpp",
+        90,
+        105
+      ]
+    ],
+    "Page6.ts": [
+      [
+        "call-ts",
+        65,
+        80
+      ]
+    ],
+    "Page60.rs": [
+      [
+        "call-rs",
+        60,
+        75
+      ]
+    ],
+    "Page61.rs": [
+      [
+        "call-rs",
+        60,
+        75
+      ]
+    ],
+    "Page62.rs": [
+      [
+        "call-rs",
+        64,
+        79
+      ]
+    ],
+    "Page63.sql": [
+      [
+        "call-sql",
+        20,
+        35
+      ]
+    ],
+    "Page64.sql": [
+      [
+        "call-sql",
+        20,
+        35
+      ]
+    ],
+    "Page65.sql": [
+      [
+        "call-sql",
+        20,
+        39
+      ]
+    ],
+    "Page7.ts": [
+      [
+        "call-ts",
+        65,
+        80
+      ]
+    ],
+    "Page8.ts": [
+      [
+        "call-ts",
+        69,
+        84
+      ]
+    ],
+    "Page9.tsx": [
+      [
+        "call-tsx",
+        65,
+        80
+      ]
+    ]
+  },
+  "readings": {
+    "calibration-arkts-clean": {
+      "bytes": 450,
+      "damaged": false,
+      "hint": false,
+      "raw": "ff392b1e9669bfa13bfbbeb17433c8985eae2ee63755595469e02a62df3121ba",
+      "timesNs": [
+        489633,
+        84107
+      ]
+    },
+    "calibration-arkts-inside": {
+      "missing": true
+    },
+    "calibration-arkts-later": {
+      "bytes": 761,
+      "damaged": true,
+      "hint": true,
+      "raw": "b70660ef2538c92c1603db4bcb48bcce42f13b10102cd7b0ebc2f12a6a3301e9",
+      "timesNs": [
+        76943,
+        129792
+      ]
+    },
+    "calibration-c-clean": {
+      "bytes": 442,
+      "damaged": false,
+      "hint": false,
+      "raw": "5ded27052a4dc464765525e7b4203aa8a24d024a7f2207263f52dba78dd89a68",
+      "timesNs": [
+        557319,
+        89547
+      ]
+    },
+    "calibration-c-inside": {
+      "bytes": 577,
+      "damaged": true,
+      "hint": false,
+      "raw": "35bb502b7d3514fde03f074833b561c5855941733c38061f65244441d6c00035",
+      "timesNs": [
+        76051,
+        90238
+      ]
+    },
+    "calibration-c-later": {
+      "bytes": 748,
+      "damaged": true,
+      "hint": true,
+      "raw": "5ed26c3f3d228c5ab8cd68c972db4f76e8a29399af2b8883bbc6bc7fc8feae61",
+      "timesNs": [
+        79789,
+        132798
+      ]
+    },
+    "calibration-cpp-clean": {
+      "bytes": 448,
+      "damaged": false,
+      "hint": false,
+      "raw": "1715b0ce8ddf7dfabdd1ecb0854c6c529e1d11c164917451d7321d80fe79f997",
+      "timesNs": [
+        453826,
+        88014
+      ]
+    },
+    "calibration-cpp-inside": {
+      "bytes": 585,
+      "damaged": true,
+      "hint": false,
+      "raw": "26a75b05bb0ff795590df4fa3bfc6b2314b61d10c0b3b3fb62b3623e30461f0f",
+      "timesNs": [
+        73938,
+        93064
+      ]
+    },
+    "calibration-cpp-later": {
+      "bytes": 756,
+      "damaged": true,
+      "hint": true,
+      "raw": "be580d75374d0cb6fab5cfc4954b61b600103354eeeadbd6fc3eef481e1ca873",
+      "timesNs": [
+        89527,
+        144760
+      ]
+    },
+    "calibration-go-clean": {
+      "bytes": 445,
+      "damaged": false,
+      "hint": false,
+      "raw": "3bd1b61b17d0089c25f484a43099c96783353f03c53cbca85d1bf712c05d510b",
+      "timesNs": [
+        392452,
+        85048
+      ]
+    },
+    "calibration-go-inside": {
+      "bytes": 581,
+      "damaged": true,
+      "hint": false,
+      "raw": "38e565467faff46a5e74eda4c5ddeda69b8a82b93f8f87f23ea51531a1402bac",
+      "timesNs": [
+        68017,
+        82744
+      ]
+    },
+    "calibration-go-later": {
+      "bytes": 754,
+      "damaged": true,
+      "hint": true,
+      "raw": "e300dd66580ff929ba5731566171cc1d6251e7121b7893f0600fbec10aecb4d5",
+      "timesNs": [
+        73266,
+        124352
+      ]
+    },
+    "calibration-java-clean": {
+      "bytes": 461,
+      "damaged": false,
+      "hint": false,
+      "raw": "d916a7d97c57c36cc9f68a99ffeb5294d3f94ba5162203983bd02b8dbdd35f24",
+      "timesNs": [
+        355483,
+        132457
+      ]
+    },
+    "calibration-java-inside": {
+      "missing": true
+    },
+    "calibration-java-later": {
+      "bytes": 760,
+      "damaged": true,
+      "hint": true,
+      "raw": "23cada96272e8cb4371a7ebb5265ead89218f75ac0d1d802ec3c3bc7bf92e0c2",
+      "timesNs": [
+        93875,
+        1894983
+      ]
+    },
+    "calibration-javascript-clean": {
+      "bytes": 452,
+      "damaged": false,
+      "hint": false,
+      "raw": "02f42f36ed7c1dec910a3d62d7a695f97f34902dff44e204b013f006dba1348b",
+      "timesNs": [
+        146694,
+        88395
+      ]
+    },
+    "calibration-javascript-inside": {
+      "bytes": 596,
+      "damaged": true,
+      "hint": false,
+      "raw": "80496b5f4b9f68615e4fa9d994808be77a9988e0531cf595814b37ee4c1337c8",
+      "timesNs": [
+        84257,
+        98224
+      ]
+    },
+    "calibration-javascript-later": {
+      "bytes": 768,
+      "damaged": true,
+      "hint": true,
+      "raw": "8e1db0ff1044d39917b8dbff4feda9b392208d92a4413375290143d646ef4820",
+      "timesNs": [
+        89888,
+        122819
+      ]
+    },
+    "calibration-python-clean": {
+      "bytes": 438,
+      "damaged": false,
+      "hint": false,
+      "raw": "770681c58fe750f50b0cc267f1beb6c7287f6c5b349817982a9f63e6025358db",
+      "timesNs": [
+        148698,
+        79408
+      ]
+    },
+    "calibration-python-inside": {
+      "bytes": 589,
+      "damaged": true,
+      "hint": false,
+      "raw": "ad0682035a7d40c56df4c22d35bcabab8084c134ea5ac0ddfe0d17d7ff7a585f",
+      "timesNs": [
+        81472,
+        104916
+      ]
+    },
+    "calibration-python-later": {
+      "bytes": 749,
+      "damaged": true,
+      "hint": true,
+      "raw": "0f2fe29583de070ec3e244d6a33139a8a86e7e004ac84ee174ee8812af1bbd1a",
+      "timesNs": [
+        79779,
+        144680
+      ]
+    },
+    "calibration-rust-clean": {
+      "bytes": 447,
+      "damaged": false,
+      "hint": false,
+      "raw": "0b028bb549b17dc496a0e8941ceaa2138e2d9f5f676f6ebbb88cc77b9de26b50",
+      "timesNs": [
+        380550,
+        83005
+      ]
+    },
+    "calibration-rust-inside": {
+      "bytes": 585,
+      "damaged": true,
+      "hint": false,
+      "raw": "58f5fbac15109e0048e5cdb16e8be98efbe0bc4a517b066727c8aaca0ee7053a",
+      "timesNs": [
+        71764,
+        85599
+      ]
+    },
+    "calibration-rust-later": {
+      "bytes": 750,
+      "damaged": true,
+      "hint": true,
+      "raw": "88139804ae599d39ca607fd2260034a3d8598f8330343da28c0062ce32d50675",
+      "timesNs": [
+        101379,
+        139430
+      ]
+    },
+    "calibration-sql-clean": {
+      "bytes": 451,
+      "damaged": false,
+      "hint": false,
+      "raw": "40c5b41abfc9195e737229c9431520483d69223071cdfaa4cea8697a67755eff",
+      "timesNs": [
+        1728693,
+        134090
+      ]
+    },
+    "calibration-sql-inside": {
+      "missing": true
+    },
+    "calibration-sql-later": {
+      "bytes": 741,
+      "damaged": true,
+      "hint": true,
+      "raw": "7d3d4581424b0f9ce7fe48ca4ca7ff8045a0cfe80504f89ab299991086340c77",
+      "timesNs": [
+        106579,
+        129742
+      ]
+    },
+    "calibration-tsx-clean": {
+      "bytes": 447,
+      "damaged": false,
+      "hint": false,
+      "raw": "1b1aea80479514e14b00928062b611457dc56a9e082128092190081a79ed82d0",
+      "timesNs": [
+        145090,
+        73697
+      ]
+    },
+    "calibration-tsx-inside": {
+      "bytes": 585,
+      "damaged": true,
+      "hint": false,
+      "raw": "540fa910e91c3cc93e14e7e9379c8306aecd10be8d37d67e93cccf7951cc3f97",
+      "timesNs": [
+        99966,
+        122238
+      ]
+    },
+    "calibration-tsx-later": {
+      "bytes": 757,
+      "damaged": true,
+      "hint": true,
+      "raw": "c0ec5411852e5026fa92b736e9e6a7fb3ad1aabac265879476890d5aaff4e62b",
+      "timesNs": [
+        70913,
+        119453
+      ]
+    },
+    "calibration-typescript-clean": {
+      "bytes": 452,
+      "damaged": false,
+      "hint": false,
+      "raw": "374deeec47c7f905e61381f209c76455470831ee420aad8141519e73facb2a0c",
+      "timesNs": [
+        638992,
+        91981
+      ]
+    },
+    "calibration-typescript-inside": {
+      "bytes": 596,
+      "damaged": true,
+      "hint": false,
+      "raw": "6f956e7c026a8041694e423000335f7e412f90a1dc129ba78faa57e70ad4d14a",
+      "timesNs": [
+        113472,
+        133840
+      ]
+    },
+    "calibration-typescript-later": {
+      "bytes": 768,
+      "damaged": true,
+      "hint": true,
+      "raw": "c656437248892950a7e75594d71feb3b8fd3ef69674993cb88fdef6974f73bbc",
+      "timesNs": [
+        77334,
+        127318
+      ]
+    },
+    "heldout-arkts-clean": {
+      "bytes": 450,
+      "damaged": false,
+      "hint": false,
+      "raw": "2555d9a896cbfde012a0568a840ab0f3ecc01c26853d23b29d60eea129e43415",
+      "timesNs": [
+        110356,
+        71033
+      ]
+    },
+    "heldout-arkts-inside": {
+      "missing": true
+    },
+    "heldout-arkts-later": {
+      "bytes": 761,
+      "damaged": true,
+      "hint": true,
+      "raw": "0f3c2db0d4c2664b14807ed024699fd3d6def7b82e55abeeaa51f7411196748c",
+      "timesNs": [
+        119483,
+        145171
+      ]
+    },
+    "heldout-c-clean": {
+      "bytes": 443,
+      "damaged": false,
+      "hint": false,
+      "raw": "c71f4ed660d1da684ed8008d412d3433e0c69b7261258942f0c818920ff1005e",
+      "timesNs": [
+        92903,
+        76954
+      ]
+    },
+    "heldout-c-inside": {
+      "bytes": 578,
+      "damaged": true,
+      "hint": false,
+      "raw": "3657c56dd7892eb639cfd5c93ef0bc7ad3e657375a2607eded87da3dc81f88ed",
+      "timesNs": [
+        71193,
+        87313
+      ]
+    },
+    "heldout-c-later": {
+      "bytes": 751,
+      "damaged": true,
+      "hint": true,
+      "raw": "c863ae483d0c899fcd330936b57741d35415083acf399d4de0b40cf3726c67ea",
+      "timesNs": [
+        99706,
+        153255
+      ]
+    },
+    "heldout-cpp-clean": {
+      "bytes": 449,
+      "damaged": false,
+      "hint": false,
+      "raw": "50be0ef920013ab8118c0dccb69fe5bfb2b40624db15c2d3a7fba9f8b042181b",
+      "timesNs": [
+        93715,
+        75951
+      ]
+    },
+    "heldout-cpp-inside": {
+      "bytes": 586,
+      "damaged": true,
+      "hint": false,
+      "raw": "25f9b670a80a5d67f74a54a04a2db16f150b3d924c2f3a28961590ed0ab2ba17",
+      "timesNs": [
+        85189,
+        92652
+      ]
+    },
+    "heldout-cpp-later": {
+      "bytes": 759,
+      "damaged": true,
+      "hint": true,
+      "raw": "d21975c8d1bc24c83a27cd6eaa4f5c6949c9680d5fcbf779b2fc5d4721e7c24a",
+      "timesNs": [
+        128239,
+        154588
+      ]
+    },
+    "heldout-go-clean": {
+      "bytes": 445,
+      "damaged": false,
+      "hint": false,
+      "raw": "feea93a96c88ee43660d1aa79b51157316be7b7822c36170e5c3bac4b9a4d48d",
+      "timesNs": [
+        124412,
+        75941
+      ]
+    },
+    "heldout-go-inside": {
+      "bytes": 582,
+      "damaged": true,
+      "hint": false,
+      "raw": "2a0deffa782c88118f10fc15be1705d696ccb33937422b1b27762c95499c7f60",
+      "timesNs": [
+        64901,
+        79488
+      ]
+    },
+    "heldout-go-later": {
+      "bytes": 756,
+      "damaged": true,
+      "hint": true,
+      "raw": "c7476365d2f6c9be7f86ae989751953900779cf9edf08cc141eec3679563c9fa",
+      "timesNs": [
+        79869,
+        152104
+      ]
+    },
+    "heldout-java-clean": {
+      "bytes": 463,
+      "damaged": false,
+      "hint": false,
+      "raw": "a25747eee5a78a94e839bb8c396c6a8e522609e6b0b5e623c0456a5f4432a3d0",
+      "timesNs": [
+        142787,
+        91250
+      ]
+    },
+    "heldout-java-inside": {
+      "missing": true
+    },
+    "heldout-java-later": {
+      "bytes": 763,
+      "damaged": true,
+      "hint": true,
+      "raw": "add78dba98d385512a3bdfb9e48d2e794843b736e757a7f15d41882706e13f67",
+      "timesNs": [
+        98734,
+        158826
+      ]
+    },
+    "heldout-javascript-clean": {
+      "bytes": 453,
+      "damaged": false,
+      "hint": false,
+      "raw": "fbf9150cdca84750414fe587cd55e21ecbcb126c8f788fc2ac32b1badc5ecbad",
+      "timesNs": [
+        87253,
+        71253
+      ]
+    },
+    "heldout-javascript-inside": {
+      "bytes": 597,
+      "damaged": true,
+      "hint": false,
+      "raw": "2f13d9748e0e6a6a8745af16e6537ec3e8b8e3ead0a4e07041d5acd560b129cc",
+      "timesNs": [
+        78977,
+        97902
+      ]
+    },
+    "heldout-javascript-later": {
+      "bytes": 769,
+      "damaged": true,
+      "hint": true,
+      "raw": "067d7d49cd4d8944f261d857330e47b37c96044bb2f611da4baecdd983c6fcbc",
+      "timesNs": [
+        86942,
+        143398
+      ]
+    },
+    "heldout-python-clean": {
+      "bytes": 438,
+      "damaged": false,
+      "hint": false,
+      "raw": "676b9bda702dc0f6e990c7efeb4972f7d149146aeabf55a6e13292b09652cdd0",
+      "timesNs": [
+        87112,
+        74619
+      ]
+    },
+    "heldout-python-inside": {
+      "bytes": 589,
+      "damaged": true,
+      "hint": false,
+      "raw": "58cd133db1ad8ff54e85e84aa46f0c087702ed09d39e81147c19423a705c7d39",
+      "timesNs": [
+        95578,
+        104635
+      ]
+    },
+    "heldout-python-later": {
+      "bytes": 749,
+      "damaged": true,
+      "hint": true,
+      "raw": "32f475d9f4a1ac22fdb1df0570b370875bf5d4cde233bd6e999c1ad8d791f84f",
+      "timesNs": [
+        111037,
+        152034
+      ]
+    },
+    "heldout-rust-clean": {
+      "bytes": 447,
+      "damaged": false,
+      "hint": false,
+      "raw": "6ec848f79a4f4fd9a9bcd1acb0a663709d6fbd6c60fefb0bbbdbbce1f5d23005",
+      "timesNs": [
+        86932,
+        70943
+      ]
+    },
+    "heldout-rust-inside": {
+      "bytes": 585,
+      "damaged": true,
+      "hint": false,
+      "raw": "d90658e94d7bcb7ce2ea70b84a3802f85094095a3f1e761a59afc11c15c7e0c9",
+      "timesNs": [
+        70802,
+        96209
+      ]
+    },
+    "heldout-rust-later": {
+      "bytes": 750,
+      "damaged": true,
+      "hint": true,
+      "raw": "e4778da5bb2f69f4ed41b29d8cf55a2767905eff82a96ff284150555a950ce5b",
+      "timesNs": [
+        90870,
+        156983
+      ]
+    },
+    "heldout-sql-clean": {
+      "bytes": 451,
+      "damaged": false,
+      "hint": false,
+      "raw": "0cf895976420ae2bdc2cc4abbe2dbb5bd0fdcb6879244308a9cecdf4e50766d6",
+      "timesNs": [
+        115896,
+        96519
+      ]
+    },
+    "heldout-sql-inside": {
+      "missing": true
+    },
+    "heldout-sql-later": {
+      "bytes": 741,
+      "damaged": true,
+      "hint": true,
+      "raw": "88f77b7e79af038257ba430905c103a3892b46a2091a3134c973be705fffa042",
+      "timesNs": [
+        82844,
+        131796
+      ]
+    },
+    "heldout-tsx-clean": {
+      "bytes": 448,
+      "damaged": false,
+      "hint": false,
+      "raw": "f2c03ccf9cbf890135ce5fade4078b7f60a3c352ec2bf0822d8625db95388d99",
+      "timesNs": [
+        85900,
+        73477
+      ]
+    },
+    "heldout-tsx-inside": {
+      "bytes": 585,
+      "damaged": true,
+      "hint": false,
+      "raw": "a32399ae00e357e2836031576670865d97b62c8a0fe22cf193676f9e5f4ab994",
+      "timesNs": [
+        86983,
+        131415
+      ]
+    },
+    "heldout-tsx-later": {
+      "bytes": 757,
+      "damaged": true,
+      "hint": true,
+      "raw": "46e24f6f8e895ac05bb192fdb8d57b2509476b074eb79c3589f5510cd541376a",
+      "timesNs": [
+        94226,
+        129140
+      ]
+    },
+    "heldout-typescript-clean": {
+      "bytes": 453,
+      "damaged": false,
+      "hint": false,
+      "raw": "a79e964d0e7dc5ebdc92e795c1ca3df5faf8d394269f53dc9ae66303ed5f7e7a",
+      "timesNs": [
+        88034,
+        74749
+      ]
+    },
+    "heldout-typescript-inside": {
+      "bytes": 597,
+      "damaged": true,
+      "hint": false,
+      "raw": "a33f9a7ad37832c9bcc48f1bb534a60d3277d7fda47e3c57259b1514bebb9588",
+      "timesNs": [
+        98083,
+        123230
+      ]
+    },
+    "heldout-typescript-later": {
+      "bytes": 769,
+      "damaged": true,
+      "hint": true,
+      "raw": "b2d7d4f1730e7a07e866e283356004b650f3a1fd46f40618c3038af3dd817fb4",
+      "timesNs": [
+        96300,
+        134471
+      ]
+    }
+  },
+  "registration": {
+    "files": {
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "fragment_context_study.py": "1de9669d175d138d00f831c99bd1ba1728ec775cd38095075651a0a8e0c6c4d4",
+      "paper_region_public.py": "fb089ea64121da3886f582a74032210b256a4ed68a1bdc6a709f85ded8648f1e",
+      "sketch_anchor_study.py": "41fb989f943dcee0dc438640acf1e1d9c7aeb7fc52ffba189d0b7799c8178aa0",
+      "virtual_classes_public.py": "8269d9099de8fdabfdfc06437ff89d8e38c959e26b54bea9a638d133af10b503"
+    },
+    "population": {
+      "anchors": 66,
+      "files": 66,
+      "inputs": "450f94beb88f36198bb95547817bf02fea97a44c43bc7c482a3fe7028e8ff918",
+      "selectors": "65d5c9c927060815f5f1ef2d17d5f2f9f632be7d9f55f0722a59196102cdf896"
+    }
+  }
+}
