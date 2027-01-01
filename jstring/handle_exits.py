@@ -1,5 +1,5 @@
 """Discharge one selected acquisition on the ordinary exits that actually reach it."""
-from . import conditional_handles as branches, handle_syntax
+from . import conditional_handles as branches, handle_syntax, normal_paths
 from .arguments import _at
 from .decision_errors import Exhausted, Unsupported
 from .direct_calls import IndexLimit, Unresolved, parameters
@@ -31,17 +31,9 @@ def bare_return(stmt,lang):
 def _exits(callers,file,lang,owner,options):
     initial = branches._Path(callers,file,lang,owner,options)
     formals = parameters(owner,lang)
-    _bounded(len(formals)<=branches._MAX_FORMALS,"exit parameter limit exceeded")
-    params = tuple(p.text for p in formals)
-    initial.inputs = list(range(1<<len(params)))
-    initial.tests = []
-    initial.budget = [8192]
-    finished = []
-    fell = branches._walk([initial],initial.rows,params,0,exits=finished)
-    finished.extend((path,None) for path in fell)
     paths = []
     sites = events = 0
-    for path,stmt in sorted(finished,key=lambda pair:pair[0].inputs[0]):
+    for path,stmt in normal_paths.walk(initial,formals):
         sites += path.sites
         events += len(path.events)
         _bounded(events<=branches._MAX_EVENTS and sites<=branches._MAX_SITES,"exit evidence limit exceeded")
@@ -114,58 +106,17 @@ def brief(f):
 
 
 def _verify(f,side,path):
-    from .review_inputs import _site, _member
-    from .review_observations import _point, _replay
-    from .review_queue import _clear
+    from .review_observations import _replay
     bad = "unverified",None
-    params,paths = f.get("parameters"),f.get("paths")
-    site,owner = f.get("site"),f.get("owner")
-    if (not _point(side,path) or side.get("matchByteOffset")!=side["byteOffset"]
-            or not _site(owner) or owner["file"]!=path or not _member(owner,site)
-            or site["byteOffset"]!=side["byteOffset"] or site["line"]!=side["line"]
-            or f["assumptions"]!=_ASSUMPTIONS or f.get("branches")!="zero-tests"
-            or type(f.get("policyTag")) is not str or len(f["policyTag"])!=64
-            or type(f.get("summaries")) is not int or not 0<=f["summaries"]<=16
-            or type(params) is not list or len(params)>branches._MAX_FORMALS
-            or type(f.get("inputs")) is not int or f["inputs"]!=1<<len(params)
-            or type(paths) is not list or not 1<=len(paths)<=f["inputs"]
-            or f.get("events")!=[] or f.get("handles")!=[] or f.get("matching")!=[]):
+    if (type(f.get("summaries")) is not int or not 0<=f["summaries"]<=16
+            or f.get("events")!=[] or f.get("handles")!=[]):
         return bad
-    prev = owner["byteOffset"]["start"]
-    for p in params:
-        if not _point(p,path) or not prev<p["byteOffset"]["start"]<p["byteOffset"]["end"]<site["byteOffset"]["start"]:
-            return bad
-        prev = p["byteOffset"]["end"]
-    seen,active,forks = set(),[],{}
-    events = points = 0
-    for part in paths:
-        if (not _clear(part) or type(part.get("tests")) is not list or len(part["tests"])>branches._MAX_TESTS
-                or type(part.get("events")) is not list or len(part["events"])>96 or "exit" not in part):
-            return bad
-        allowed = list(range(f["inputs"]))
-        end,decisions = prev,()
-        for test in part["tests"]:
-            if (not _clear(test) or not _point(test.get("site"),path)
-                    or type(test.get("parameter")) is not int or not 0<=test["parameter"]<len(params)
-                    or type(test.get("equal")) is not bool or type(test.get("taken")) is not bool
-                    or not end<test["site"]["byteOffset"]["start"]<owner["byteOffset"]["end"]):
-                return bad
-            span = test["site"]["byteOffset"]
-            end = span["start"]
-            guard = end,span["end"],test["parameter"],test["equal"]
-            if span["end"]>owner["byteOffset"]["end"] or forks.setdefault(decisions,guard)!=guard:
-                return bad
-            decisions += (test["taken"],)
-            yes,no = branches._partition(allowed,len(params),test["parameter"],test["equal"])
-            allowed = yes if test["taken"] else no
-        if (forks.setdefault(decisions,None) is not None or not allowed or part.get("rows")!=allowed
-                or not all(type(i) is int for i in part["rows"]) or not seen.isdisjoint(allowed)):
-            return bad
-        seen.update(allowed)
+    prev = normal_paths.checked(f,side,path,_ASSUMPTIONS)
+    if prev is None:
+        return bad
+    site,owner,active = f["site"],f["owner"],[]
+    for part in f["paths"]:
         stop = part["exit"]
-        if stop is not None and (not _point(stop,path)
-                or not end<stop["byteOffset"]["start"]<stop["byteOffset"]["end"]<=owner["byteOffset"]["end"]):
-            return bad
         states = _replay(part["events"],path,"release-exit",False)
         if states is None or states!=part.get("handles"):
             return bad
@@ -177,10 +128,6 @@ def _verify(f,side,path):
                 at = point["byteOffset"]
                 if not prev<at["start"]<at["end"]<=limit:
                     return bad
-        events += len(part["events"])
-        points += sum(len(e["sites"]) for e in part["events"])
-        if events>branches._MAX_EVENTS or points>branches._MAX_SITES:
-            return bad
         idx = _tracked(part["events"],site["byteOffset"])
         if ("selectedHandle" not in part or type(part["selectedHandle"]) is not type(idx)
                 or part["selectedHandle"]!=idx):
@@ -188,8 +135,8 @@ def _verify(f,side,path):
         if idx is not None:
             if states[idx]!="released" or stop and site["byteOffset"]["end"]>stop["byteOffset"]["start"]:
                 return bad
-            active.extend(allowed)
-    if (len(seen)!=f["inputs"] or not active or sorted(active)!=f.get("reached")
+            active.extend(part['rows'])
+    if (not active or sorted(active)!=f.get("reached")
             or not all(type(i) is int for i in f["reached"])
             or f.get("evidenceTag")!=digest({k:v for k,v in f.items() if k!="evidenceTag"})):
         return bad

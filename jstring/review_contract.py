@@ -33,7 +33,7 @@ _FIELDS = {
     "member_policy": {"model"},
     "object_sharing": {"origin", "selection", "argument"},
     "handle_state": {"model", "check", "derive", "refresh", "mark", "withdraw", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum", "allowed", "transitions", "branches", "classify"},
-    "call_contexts": {"model", "entry", "entryFile", "other", "otherFile"},
+    "call_contexts": {"model", "entry", "entryFile", "other", "otherFile", "register", "branches"},
     "receiver_identity": {"model"},
     "routine_profile": {"group"},
     "source_complexity": {"metric", "maximum"},
