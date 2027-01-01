@@ -329,6 +329,8 @@ def _fact_summary(side: dict) -> dict:
                         valueType=fact["shape"][0], valid=fact["valid"], steps=fact["steps"])
             if fact["issue"]:
                 info["issue"] = fact["issue"]
+            if fact.get("annotations"):
+                info["annotations"] = fact["annotations"]
         if name == "class_hierarchy" and fact["complete"]:
             info.update(conditional=True, model=fact["model"], comparison=fact["comparison"],
                         depth=fact["depth"], children=fact["children"])

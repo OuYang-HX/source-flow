@@ -184,7 +184,7 @@ def read(node,lang,index):
     return args[index],values[index]
 
 
-def project(value,fields):
+def project(value,fields,domain=None):
     remaining = NODES
 
     def visit(v,depth):
@@ -194,7 +194,7 @@ def project(value,fields):
         if type(v) is dict:
             entries,extra = [],0
             for k,t in v.items():
-                name = fields.get(k)
+                name = domain.name(k) if domain else fields.get(k)
                 if name is None:
                     name = "u"+str(extra)
                     extra += 1
@@ -202,6 +202,8 @@ def project(value,fields):
             return ["object",entries]
         if type(v) is list:
             return ["array",[visit(t,depth+1) for t in v]]
+        if domain and v is not None:
+            return domain.atom(v)
         if type(v) is str:
             return ["string",len(v)]
         if v is None:

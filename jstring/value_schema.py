@@ -23,21 +23,32 @@ def unknown(reason):
                 assumptions=[],reasons=[reason])
 
 
+def _tag(tag,index,rule,lengths,shape,site,argument,data):
+    payload = [tag,index,rule,lengths,shape,site["byteOffset"],argument["byteOffset"]]
+    if data is not None:
+        payload.append(data)
+    return spec.digest(payload)
+
+
 def describe(view,file,node,lang,*,contract):
     try:
         schema = contract["schema"]
-        rule,fields = spec.compile_schema(schema)
+        rule,fields,domain = spec.compile_schema(schema)
         index = contract["index"]
         arg,value = shape_source.read(node,lang,index)
-        shape = shape_source.project(value,fields)
+        shape,data = domain.project(value,fields)
         lengths = [len(k) for k in fields]
-        result = spec.solve(rule,shape,lengths)
+        result = spec.solve(rule,shape,lengths,domain,data)
         tag = spec.digest(schema)
         site,argument = _at(file,node),_at(file,arg)
+        if data is not None:
+            result["domain"] = data
+        if domain.annotations:
+            result["annotations"] = sorted(domain.annotations)
         return dict(kind="value-schema",complete=True,status="solved",reasons=[],site=site,
                     argument=argument,index=index,assumptions=list(_ASSUMPTIONS),schemaTag=tag,
                     schema=rule,lengths=lengths,shape=shape,
-                    evidenceTag=spec.digest([tag,index,rule,lengths,shape,site["byteOffset"],argument["byteOffset"]]),**result)
+                    evidenceTag=_tag(tag,index,rule,lengths,shape,site,argument,data),**result)
     except (RecursionError,Exhausted):
         return dict(unknown("value schema budget exceeded"),status="exhausted")
     except Unsupported as exc:
@@ -64,12 +75,15 @@ def check(f,side,path):
             or type(f.get("steps")) is not int or type(f.get("nodes")) is not int):
         return fail
     try:
-        rule,fields = spec.compile_schema(spec.checked_copy(f.get("schema")),replay=True)
-        result = spec.solve(rule,shape,lengths)
-        if (f["schema"]!=rule or set(fields)!={"k"+str(i) for i in range(len(lengths))}
-                or spec.digest([tag,index,rule,lengths,shape,site["byteOffset"],argument["byteOffset"]])!=f["evidenceTag"]
+        data = f.get("domain")
+        rule,fields,domain = spec.compile_schema(spec.checked_copy(f.get("schema")),replay=True)
+        result = spec.solve(rule,shape,lengths,domain,data)
+        keys = {"k"+str(i) for i in range(len(lengths))}
+        if (f["schema"]!=rule or not set(fields)<=keys or not domain.active and set(fields)!=keys
+                or f.get("annotations",[])!=sorted(domain.annotations)
+                or _tag(tag,index,rule,lengths,shape,site,argument,data)!=f["evidenceTag"]
                 or any(f.get(k)!=v for k,v in result.items())):
             return fail
     except (RecursionError,ValueError):
         return fail
-    return None,(index,tag,rule,lengths)
+    return None,(index,tag,rule)

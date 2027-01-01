@@ -65,6 +65,8 @@ def checked_copy(obj):
 
 def compile_schema(schema, *, replay=False):
     """Reject unknown semantics even in an apparently unreachable alternative."""
+    from .shape_domain import Domain
+    domain = Domain(replay)
     fields = {}
     left = NODES
 
@@ -119,13 +121,13 @@ def compile_schema(schema, *, replay=False):
                 need(type(v) is list and v)
                 out[key] = [lower(t,depth+1) for t in v]
             else:
-                raise Unsupported("unsupported schema keyword")
+                out[key] = domain.keyword(key,v)
         return out
 
-    return lower(schema,0),fields
+    return lower(schema,0),fields,domain
 
 
-def validate_shape(shape, lengths):
+def validate_shape(shape, lengths, domain):
     """Check the complete projected evidence, including unconstrained members."""
     remaining = NODES
     need(type(lengths) is list and len(lengths)<=NODES and
@@ -135,9 +137,11 @@ def validate_shape(shape, lengths):
         nonlocal remaining
         remaining -= 1
         limit(depth<=DEPTH and remaining>=0)
-        need(type(x) is list and 1<=len(x)<=2 and type(x[0]) is str and x[0] in TYPES)
+        need(type(x) is list and 1<=len(x)<=3 and type(x[0]) is str and x[0] in TYPES)
         kind = x[0]
-        if kind=="string":
+        if domain.active and kind not in ("array","object"):
+            domain.validate_atom(x,lengths)
+        elif kind=="string":
             need(len(x)==2 and type(x[1]) is int and 0<=x[1]<=65536)
         elif kind=="array":
             need(len(x)==2 and type(x[1]) is list and len(x[1])<=WIDTH)
@@ -151,7 +155,7 @@ def validate_shape(shape, lengths):
                 need(type(row) is list and len(row)==3)
                 k,n,child = row
                 need(type(n) is int and 0<=n<=65536 and type(k) is str and 2<=len(k)<=5 and k not in seen)
-                if k=="u"+str(extra):
+                if not domain.active and k=="u"+str(extra):
                     extra += 1
                 else:
                     need(k[0]=="k" and k[1:].isascii() and k[1:].isdigit())
@@ -165,8 +169,15 @@ def validate_shape(shape, lengths):
     return NODES-remaining
 
 
-def solve(rule,shape,lengths):
-    count = validate_shape(shape,lengths)
+def solve(rule,shape,lengths,domain,data):
+    from .shape_domain import identity
+    constant_nodes = 0
+    constants = domain.bind(data)
+    for item in constants:
+        constant_nodes += validate_shape(item,lengths,domain)
+        limit(constant_nodes<=NODES)
+    domain.keys = [identity(item) for item in constants]
+    count = validate_shape(shape,lengths,domain)
     remaining = STEPS
 
     def spend(n=1):
@@ -181,6 +192,10 @@ def solve(rule,shape,lengths):
         kind = x[0]
         if "type" in s and kind not in s["type"] and not (kind=="integer" and "number" in s["type"]):
             return "type"
+        if domain.active:
+            spend(len(s.get("enum",())))
+            if issue:=domain.failure(s,x):
+                return issue
         if kind in ("array","object","string"):
             size = x[1] if kind=="string" else len(x[1])
             suffix = {"array":"Items","object":"Properties","string":"Length"}[kind]
@@ -208,8 +223,10 @@ def solve(rule,shape,lengths):
                 return "required"
             props = s.get("properties",{})
             for k,n,v in x[1]:
-                if "propertyNames" in s and check(s["propertyNames"],["string",n]):
-                    return "propertyNames"
+                if "propertyNames" in s:
+                    key = ["string",n,int(k[1:])] if domain.active else ["string",n]
+                    if check(s["propertyNames"],key):
+                        return "propertyNames"
                 if k in props:
                     if failed:=check(props[k],v):
                         return failed
