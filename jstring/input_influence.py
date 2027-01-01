@@ -69,8 +69,8 @@ def _compare(values, size, mask):
     return reached, change, reach
 
 
-def _text(flow, file, node, unit, contract, plans, local_helpers):
-    data, partition = text_shape.partition(flow, file, node, unit, plans, local_helpers)
+def _text(flow, file, node, unit, contract, plans, local_helpers, transforms):
+    data, partition = text_shape.partition(flow, file, node, unit, plans, local_helpers, transforms)
     if not data["complete"]:
         result = unknown(data["reasons"][0])
         result.update(status=data["status"], reasons=data["reasons"])
@@ -150,12 +150,12 @@ def _boolean(flow, file, node, unit, contract, plans):
     return _finish(contract, fact, selected, order, rows.radices, rows.size, change, None)
 
 
-def describe(flow, file, node, unit, *, contract, _plans=None, local_helpers=False):
+def describe(flow, file, node, unit, *, contract, _plans=None, local_helpers=False, transforms=False):
     try:
         if contract["model"] in ("boolean", "sql-boolean"):
             answer = _boolean(flow, file, node, unit, contract, _plans)
         else:
-            answer = _text(flow, file, node, unit, contract, _plans, local_helpers)
+            answer = _text(flow, file, node, unit, contract, _plans, local_helpers, transforms)
         if answer["complete"]:
             answer["point"] = dict(file=file, **position(node))
         return answer

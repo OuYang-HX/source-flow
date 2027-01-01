@@ -6,16 +6,16 @@ from .decisions import Request
 # Only scalar options that do not refer to an anchor in either revision.
 # _bind validates the exact keys, types and alternatives for each fact.
 _FIELDS = {
-    "argument_sources": {"helpers", "boundary", "returns", "choices", "selection", "resolution", "effects", "operators",
+    "argument_sources": {"helpers", "transforms", "boundary", "returns", "choices", "selection", "resolution", "effects", "operators",
                          "callerIndex", "minParameter", "maxParameter", "minAllowed", "maxAllowed"},
     "boolean_outcomes": {"inputs", "nulls"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
-    "text_structure": {"helpers", "model", "token", "quote", "escape", "open", "close"},
-    "input_influence": {"helpers", "model", "mask", "nulls", "symbol", "region", "minimum",
+    "text_structure": {"helpers", "transforms", "model", "token", "quote", "escape", "open", "close"},
+    "input_influence": {"helpers", "transforms", "model", "mask", "nulls", "symbol", "region", "minimum",
                         "check", "token", "quote", "escape", "open", "close"},
     "object_paths": {"storage", "dispatch"},
-    "text_shape": {"helpers", "region", "symbol", "minimum"},
+    "text_shape": {"helpers", "transforms", "region", "symbol", "minimum"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra"},
     "handle_state": {"model", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum"},
     "call_contexts": {"model", "entry", "entryFile", "other", "otherFile"},

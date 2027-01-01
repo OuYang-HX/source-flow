@@ -71,7 +71,7 @@ def _primitive(values, hint):
 class _Returns(_RecordPaths):
     multiple = True
 
-    def __init__(self, file, unit, flow, local_helpers=False):
+    def __init__(self, file, unit, flow, local_helpers=False, transforms=False):
         super().__init__(file, unit, flow)
         # Only the namespace checks need a callers view. No reverse index.
         self.callers = None
@@ -79,6 +79,7 @@ class _Returns(_RecordPaths):
                                        if ins.action.kind == "store" and not ins.action.compound)
         self.return_scopes = {}
         self.sites = {}
+        self.operations = {} if transforms else None
         self.bodies = {}
         self.prefixes = {} if local_helpers else None
 
@@ -86,6 +87,12 @@ class _Returns(_RecordPaths):
         if call in self.sites:
             return self.sites[call]
         self.spend(call.descendant_count)
+        if self.operations is not None:
+            from .literal_text import plan
+            op = plan(call, self.lang, owner.bindings)
+            if op is not None:
+                self.sites[call] = self.operations[call] = op
+                return op
         fn = call.child_by_field_name("function") or call.child_by_field_name("name")
         key = _name(fn)
         expect(children(call) == [fn, call.child_by_field_name("arguments")]
@@ -102,7 +109,8 @@ class _Returns(_RecordPaths):
             self.spend(target.unit.descendant_count)
             unit = self.flow.unit_for(target.unit, self.lang)
             name = target.unit.child_by_field_name("name")
-            expect(_domain(self.flow, self.file, name, unit, composed=True) == target.params
+            expect(_domain(self.flow, self.file, name, unit, composed=True,
+                           transforms=self.operations is not None) == target.params
                    and not unit.bindings.issues, _SHAPE)
             terminal, prefix = None, ()
             if self.prefixes is not None:
@@ -153,6 +161,9 @@ class _Returns(_RecordPaths):
         self.spend()
         call = _strip(node)
         target = self.prepare(call, self.unit, (self.unit.node,))
+        if self.operations is not None and call in self.operations:
+            from .literal_text import apply
+            return apply(self, call, target, env, active, depth)
         returned, hints, result = self.bodies[target.unit]
         self.note("helper call", call)
         self.note("helper return", returned)
@@ -182,15 +193,17 @@ def unknown(reason=None):
     return data
 
 
-def describe(flow, file, node, unit, *, alignment=None, observe_argument=False, local_helpers=False):
+def describe(flow, file, node, unit, *, alignment=None, observe_argument=False, local_helpers=False, transforms=False):
     data = unknown()
+    if transforms:
+        data["assumptions"].append("standard unmodified string operations over primitive Unicode text")
     if local_helpers:
         data["assumptions"].append("up to eight single-assignment primitive locals before each helper return")
     try:
         expect(unit.lang in _ECMA | {"python", "java", "go"}, _SHAPE)
         formals = _domain(flow, file, node, unit, expressions=True, composed=True,
-                          observe_argument=observe_argument, allow_exit=local_helpers)
-        paths = _Returns(file, unit, flow, local_helpers)
+                          observe_argument=observe_argument, allow_exit=local_helpers, transforms=transforms)
+        paths = _Returns(file, unit, flow, local_helpers, transforms)
         if unit.lang == "go":
             from .go_composed import prepare_entry
             prepare_entry(paths, node)

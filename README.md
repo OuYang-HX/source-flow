@@ -1,4 +1,4 @@
-# source-flow 0.96.0
+# source-flow 0.97.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -599,6 +599,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.97 字面替换](evaluation/quality/replace.md)可按语言区分替换第一处、指定次数或全部替换，计算变换后的实际标记和输入影响。七种语法的 180 个画签样例保留 120 条待审。
 
 [0.96 Java 容器中的对象分派](evaluation/quality/mixed_heap.md)在单次 `object_paths` 查询中同时处理数组、列表、映射和具体类。可以跟到从容器取出的对象及其方法对字段的更新。
 

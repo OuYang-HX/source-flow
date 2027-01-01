@@ -65,13 +65,13 @@ def unknown(reason=None):
     return _public(return_text.unknown(reason))
 
 
-def partition(flow, file, node, unit, _plans, local_helpers=False):
-    key = file, node, local_helpers
+def partition(flow, file, node, unit, _plans, local_helpers=False, transforms=False):
+    key = file, node, local_helpers, transforms
     saved = _plans.pop(key, None) if _plans is not None else None
     if saved is None:
         observe = _Observation()
         base = return_text.describe(flow, file, node, unit, alignment=observe, observe_argument=True,
-                                    local_helpers=local_helpers)
+                                    local_helpers=local_helpers, transforms=transforms)
     else:
         base, observe = saved
     answer = base
@@ -89,8 +89,8 @@ def partition(flow, file, node, unit, _plans, local_helpers=False):
     return answer, observe
 
 
-def describe(flow, file, node, unit, *, contract, _plans=None, local_helpers=False):
-    answer, observe = partition(flow, file, node, unit, _plans, local_helpers)
+def describe(flow, file, node, unit, *, contract, _plans=None, local_helpers=False, transforms=False):
+    answer, observe = partition(flow, file, node, unit, _plans, local_helpers, transforms)
     if answer["complete"]:
         observe.apply(answer, contract)
     # No selected values, intermediate strings or spellings of identifiers.

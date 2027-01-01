@@ -57,7 +57,7 @@ _RESERVED = frozenset(b"""
 """.split())
 
 
-def check_types(flow, file, fn, selected, bindings, imports, tail, *, observe_argument=False, allow_exit=False):
+def check_types(flow, file, fn, selected, bindings, imports, tail, *, observe_argument=False, allow_exit=False, transforms=False):
     """Reject mismatches even on excluded rows and skipped Boolean operands."""
     name = fn.child_by_field_name("name")
     index = flow.resolver._index("go")
@@ -87,6 +87,11 @@ def check_types(flow, file, fn, selected, bindings, imports, tail, *, observe_ar
             return sort
         expect(kind == "call_expression", _SHAPE)
         callee = expr.child_by_field_name("function")
+        if transforms and callee and callee.type == "selector_expression":
+            from .literal_text import plan
+            op = plan(expr, "go", bindings)
+            expect(op and all(expression(arg, depth + 1) is str for arg in op.arguments), _SHAPE)
+            return str
         expect(callee and callee.type == "identifier" and callee.text not in imports
                and not bindings.declaration(callee), "uncertain Go callee")
         if observe_argument and expr == terminal and index.absent_go_name(file, callee):

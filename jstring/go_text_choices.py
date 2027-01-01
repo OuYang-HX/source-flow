@@ -43,7 +43,7 @@ def _imports(root):
     return names
 
 
-def check(flow, file, fn, selected, bindings, *, composed=False, observe_argument=False, allow_exit=False):
+def check(flow, file, fn, selected, bindings, *, composed=False, observe_argument=False, allow_exit=False, transforms=False):
     root = flow.ev.root_of(file)
     expect(fn.parent == root and not root.has_error, "expected a top-level Go function")
     if root.descendant_count > 200_000 or root.end_byte > 262144:
@@ -68,12 +68,21 @@ def check(flow, file, fn, selected, bindings, *, composed=False, observe_argumen
     expect(helper or tail.start_byte <= selected.start_byte and selected.end_byte <= tail.end_byte,
            "expected a final Go read")
     calls = []
+    checked_import = False
     for item, _ in _walk(fn, 4096):
         kind = item.type
+        if transforms and kind in {"selector_expression", "field_identifier", "int_literal"}:
+            if kind == "selector_expression" and not checked_import:
+                from .literal_text import go_import
+                go_import(root)
+                checked_import = True
+            continue
         expect(kind in _ALLOWED, "unsupported Go text choice syntax")
         if kind == "identifier":
             expect(item.text not in _RESERVED, "uncertain Go binding")
-            if item.parent.type not in {"function_declaration", "call_expression"}:
+            if transforms and item.parent.type == "selector_expression":
+                expect(item.text == b"strings" and not bindings.declaration(item), "unexpected Go qualifier")
+            elif item.parent.type not in {"function_declaration", "call_expression"}:
                 expect(bindings.declaration(item) is not None, "expected a local Go binding")
         elif kind == "expression_list":
             expect(len(_children(item)) == 1, "expected a single Go expression")
@@ -100,7 +109,7 @@ def check(flow, file, fn, selected, bindings, *, composed=False, observe_argumen
     if composed:
         from .go_composed import check_types
         return check_types(flow, file, fn, selected, bindings, imports, tail, observe_argument=observe_argument,
-                           allow_exit=allow_exit)
+                           allow_exit=allow_exit, transforms=transforms)
     if calls:
         # Never follow the call or use its return value. Resolve the name
         # solely to rule out conversions, function variables and other calls.
