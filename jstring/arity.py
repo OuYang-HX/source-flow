@@ -15,9 +15,12 @@ from .symbols import _modifiers
 
 _WEB = {"javascript", "typescript", "tsx", "arkts"}
 _DYNAMIC = _WEB | {"python"}
-_KINDS = {"python": "function_definition", **dict.fromkeys(_WEB, "function_declaration"),
-          "java": "method_declaration",
+# Scope lookup also serves declaration-based facts in the sibling grammars.
+# Written arity retains its narrower public contract for script files.
+_KINDS = {"python": "function_definition", "javascript": "function_declaration",
+          "typescript": "function_declaration", "java": "method_declaration",
           "rust": "function_item", "go": "function_declaration"}
+_TARGET_KINDS = {**_KINDS, **dict.fromkeys(_WEB, "function_declaration")}
 
 
 def _identifier(node, lang):
@@ -34,7 +37,7 @@ def _ordinary_module(root, node, lang):
         from .argument_shape import check_item
     pending = children(root)
     for item in pending:
-        _require(item.type == _KINDS[lang] or item.type == "expression_statement" and children(item) == [node],
+        _require(item.type == _TARGET_KINDS[lang] or item.type == "expression_statement" and children(item) == [node],
                  "expected top-level function declarations")
     while pending:
         item = pending.pop()
@@ -47,7 +50,7 @@ def _ordinary_module(root, node, lang):
                                    "class_declaration", "class", "function_expression", "arrow_function", "lambda",
                                    "named_expression", "catch_clause", "except_clause", "match_statement"},
                  "dynamic or nested binding context")
-        if kind == _KINDS[lang]:
+        if kind == _TARGET_KINDS[lang]:
             _require(item.parent == root, "nested function binding")
         if kind == "identifier" and item.end_byte - item.start_byte <= 256:
             _require(_name(item, lang) not in {"eval", "exec"}, "dynamic binding context")
@@ -55,9 +58,9 @@ def _ordinary_module(root, node, lang):
 
 
 def _target(resolver, file, node, root, unit, lang):
-    _require(lang in _KINDS, "unsupported target language")
+    _require(lang in _TARGET_KINDS, "unsupported target language")
     scope = _scope(node, root, lang)
-    _require(scope == unit.node and (scope.type == _KINDS[lang] or scope == root and lang in _DYNAMIC),
+    _require(scope == unit.node and (scope.type == _TARGET_KINDS[lang] or scope == root and lang in _DYNAMIC),
              "unsupported caller scope")
     _require(not scope.child_by_field_name("type_parameters"), "generic caller binding context")
     if lang == "java":
@@ -87,7 +90,7 @@ def _target(resolver, file, node, root, unit, lang):
                      and all(n.type in {"package_clause", "function_declaration"} for n in children(root)),
                      "uncertain Go package scope")
     source, target = resolver._lookup(file, node, scope, lang)
-    _require(source == file and target.type == _KINDS[lang] and target.child_by_field_name("body")
+    _require(source == file and target.type == _TARGET_KINDS[lang] and target.child_by_field_name("body")
              and not target.child_by_field_name("type_parameters") and target.child_count <= 256
              and not any(n.type == "async" for n in target.children), "unsupported function declaration")
     _require(lang == "java" or target.parent == root, "expected file-level declaration")

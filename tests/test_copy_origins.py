@@ -74,3 +74,10 @@ class CopyOrigins(unittest.TestCase):
             reply = answer(text, ext, "w,a")
             self.assertEqual(reply["reason"], "solved", reply)
             self.assertEqual(reply["answer"]["facts"]["argument_origins"]["verdict"], "permuted")
+            # Resolving the declaration here does not enable a new default
+            # written-count query for these dialects.
+            raw = text.encode()
+            start = raw.index(b"dot(w,a)")
+            view = Inspector({"art." + ext: raw})
+            legacy = view.decide(Request("art." + ext, start, start + 8, "arity")).to_dict()
+            self.assertFalse(legacy["answer"]["facts"]["arity"]["complete"])
