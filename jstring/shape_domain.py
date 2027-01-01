@@ -37,6 +37,7 @@ class Domain:
         self.replay = replay
         self.annotations = set()
         self.active = False
+        self.patterns = None
         self.values = []
         self.slots = set()
         self.bounds = set()
@@ -51,7 +52,16 @@ class Domain:
         self.values.append(value)
         return len(self.values)-1
 
+    def pattern(self,value):
+        if self.patterns is None:
+            from .shape_patterns import Patterns
+            self.patterns = Patterns(self.replay)
+            self.active = True
+        return self.patterns.register(value)
+
     def keyword(self,key,value):
+        if key=="pattern":
+            return self.pattern(value)
         if key in ANNOTATIONS:
             annotation(key,value,self.replay)
             self.annotations.add(key)
@@ -95,7 +105,10 @@ class Domain:
         self.rows = []
         constants = [project(v,fields,self) for v in self.values]
         shape = project(value,fields,self)
-        return shape,dict(constants=constants,numbers=self.rows)
+        projected = dict(constants=constants,numbers=self.rows)
+        if self.patterns is not None:
+            projected["matches"] = self.patterns.project(fields)
+        return shape,projected
 
     def name(self,value):
         key = self.fields.setdefault(value,"k"+str(len(self.fields)))
@@ -117,12 +130,18 @@ class Domain:
             self.rows.append([kind,rank,mask])
         return [kind,self.numeric[v]]
 
-    def bind(self,data):
+    def bind(self,data,lengths):
         if not self.active:
             need(data is None)
             return []
         self.prepare()
-        need(type(data) is dict and data.keys()=={"constants","numbers"})
+        keys = {"constants","numbers"}
+        if self.patterns is not None:
+            keys.add("matches")
+        need(type(data) is dict and data.keys()==keys)
+        if self.patterns is not None:
+            need(type(lengths) is list and len(lengths)<=NODES)
+            self.patterns.bind(data["matches"],len(lengths))
         constants,self.rows = data["constants"],data["numbers"]
         need(type(constants) is list and len(constants)<=NODES and type(self.rows) is list
              and len(self.rows)<=NODES)
@@ -158,6 +177,8 @@ class Domain:
                 need(0<=x[1]<len(self.rows) and self.rows[x[1]][0]==kind)
 
     def failure(self,s,x):
+        if x[0]=="string" and "pattern" in s and not self.patterns.matches(x[2],s["pattern"]):
+            return "pattern"
         if "const" in s and identity(x)!=self.keys[s["const"]]:
             return "const"
         if "enum" in s:

@@ -76,7 +76,7 @@ def connect(pending, raw, root, fields, replay):
         active.add(key)
         depth = 0
         for field,value in rule.items():
-            if field in _MAPS:
+            if field in _MAPS or field=="patternProperties":
                 children = value.values()
             elif field in GROUPS:
                 children = value

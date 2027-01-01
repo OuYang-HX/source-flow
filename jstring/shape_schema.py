@@ -119,6 +119,9 @@ def compile_schema(schema, *, replay=False):
             elif key=="dependentRequired":
                 need(type(v) is dict)
                 out[key] = {field(k):names(t) for k,t in sorted(v.items())}
+            elif key=="patternProperties":
+                need(type(v) is dict)
+                out[key] = {domain.pattern(k):lower(t,depth+1) for k,t in sorted(v.items())}
             elif key in ("properties","dependentSchemas"):
                 need(type(v) is dict)
                 out[key] = {field(k):lower(t,depth+1) for k,t in sorted(v.items())}
@@ -183,7 +186,7 @@ def validate_shape(shape, lengths, domain):
 def solve(rule,shape,lengths,domain,data):
     from .shape_domain import identity
     constant_nodes = 0
-    constants = domain.bind(data)
+    constants = domain.bind(data,lengths)
     for item in constants:
         constant_nodes += validate_shape(item,lengths,domain)
         limit(constant_nodes<=NODES)
@@ -248,6 +251,7 @@ def solve(rule,shape,lengths,domain,data):
             if not members.issuperset(s.get("required",())):
                 return "required"
             props = s.get("properties",{})
+            patterns = s.get("patternProperties")
             for k,n,v in x[1]:
                 if "propertyNames" in s:
                     key = ["string",n,int(k[1:])] if domain.active else ["string",n]
@@ -256,9 +260,18 @@ def solve(rule,shape,lengths,domain,data):
                 if k in props:
                     if failed:=check(props[k],v):
                         return failed
-                elif "additionalProperties" in s and check(s["additionalProperties"],v):
+                covered = k in props
+                if patterns:
+                    spend(len(patterns))
+                    number = int(k[1:])
+                    for label,child in patterns.items():
+                        if domain.patterns.matches(number,label):
+                            covered = True
+                            if check(child,v):
+                                return "patternProperties"
+                if not covered and "additionalProperties" in s and check(s["additionalProperties"],v):
                     return "additionalProperties"
-                if marks is not None and (k in props or "additionalProperties" in s):
+                if marks is not None and (covered or "additionalProperties" in s):
                     marks.add(k)
                 required = s.get("dependentRequired",{}).get(k,())
                 spend(len(required))
