@@ -91,7 +91,7 @@ def _steps(unit, graph, edges):
         yield index, owners[index], graph["blocks"][index]["kind"], edges[index]
 
 
-def _marker(unit, owner, active, names, function, evaluate):
+def _marker(unit, owner, active, names, function, evaluate, positional):
     expr = _one(owner)
     _check(expr.type in {"call","method_invocation","call_expression"}, _SHAPE)
     fn = expr.child_by_field_name("name") or expr.child_by_field_name("function")
@@ -100,11 +100,17 @@ def _marker(unit, owner, active, names, function, evaluate):
     _check(name not in names and name!=function and unit.bindings.declaration(fn) is None
            and children(expr)==[fn,args], "ambiguous marker call")
     values = children(args)
+    if positional:
+        from .direct_calls import arguments
+        _check(len(values)<=6 and tuple(values)==arguments(expr,unit.lang),
+               "expected at most six positional Boolean arguments")
+        if len(values)>1:
+            return expr, name.decode("ascii"), active, tuple(evaluate(v,active) for v in values)
     _check(len(values)<=1, "expected a marker with at most one Boolean argument")
     return expr, name.decode("ascii"), active, evaluate(values[0],active) if values else None
 
 
-def compile_rows(unit, graph, edges, masks, full, function, *, markers=None):
+def compile_rows(unit, graph, edges, masks, full, function, *, markers=None, positional_calls=False):
     """Validate every statement and compute a definite definition mask per local."""
     lang = unit.lang
     formals = set(masks)
@@ -158,7 +164,7 @@ def compile_rows(unit, graph, edges, masks, full, function, *, markers=None):
                 elif markers is not None and owner.type=="expression_statement":
                     if len(markers)>=64:
                         raise Exhausted("event marker limit exceeded")
-                    markers.append(_marker(unit,owner,active,names,function,evaluate))
+                    markers.append(_marker(unit,owner,active,names,function,evaluate,positional_calls))
                 else:
                     calls |= _atomic(unit,owner,names,function)
             out[0] = out[0][0],active

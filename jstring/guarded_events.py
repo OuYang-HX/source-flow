@@ -178,7 +178,8 @@ def _atomic(unit, site, names, function):
     return True
 
 
-def _compile(flow, file, unit, graph, boolean_inputs=False, *, boolean_locals=False, markers=None):
+def _compile(flow, file, unit, graph, boolean_inputs=False, *, boolean_locals=False, markers=None,
+             positional_calls=False):
     """Precompute disjoint edge masks once for all contracts on this function."""
     slots = _formals(flow, file, unit, boolean_inputs=boolean_inputs)
     count = 1 << len(slots)
@@ -198,7 +199,8 @@ def _compile(flow, file, unit, graph, boolean_inputs=False, *, boolean_locals=Fa
         edges[edge["from"]].append((edge["to"], edge["kind"]))
     if boolean_locals:
         from .local_flags import compile_rows
-        calls = compile_rows(unit, graph, edges, masks, full, function, markers=markers)
+        calls = compile_rows(unit, graph, edges, masks, full, function, markers=markers,
+                             positional_calls=positional_calls)
     else:
         calls = _fixed_rows(unit, graph, edges, masks, full, names, function)
     assumptions = ["valid ordinary function", "all parameters are immutable primitive Boolean values",

@@ -19,6 +19,9 @@ def bind(obj):
     """Validate and detach an entire action alphabet before touching any source."""
     from .contracts import _array, _flag, _int, _require, _shape
     extra = ("booleanInputs",) if "booleanInputs" in obj else ()
+    if "helpers" in obj:
+        extra += ("helpers",)
+        _require(type(obj["helpers"]) is str and obj["helpers"]=="direct","expected direct helpers")
     if "classify" in obj:
         extra += ("classify",)
         _require(type(obj["classify"]) is str and obj["classify"]=="markers","expected marker classification")
@@ -60,13 +63,13 @@ def unknown(reason):
                 assumptions=[],reasons=[reason],events=[],reached=[],violations=[])
 
 
-def _program(flow, file, unit, js):
+def _program(flow, file, unit, js, *, helpers=False):
     """Only syntax and pure Boolean stores can be shared across contracts."""
     _check(unit is not None,"expected an ordinary function")
     cache = getattr(flow,"_marker_cache",None)
     if cache is None:
         cache = flow._marker_cache = OrderedDict()
-    key = file,unit.node,js
+    key = file,unit.node,js,helpers
     if key not in cache:
         _bind(flow,file,unit.node,unit,OrderContract(file,unit.node,unit.node),
               literal_returns=True,defer_rust_conditions=True,defer_rust_locals=True)
@@ -75,7 +78,8 @@ def _program(flow, file, unit, js):
         if not 2<=len(graph["blocks"])<=256 or len(graph["edges"])>1024:
             raise Exhausted("event graph limit exceeded")
         markers = []
-        slots,_,assumptions = _compile(flow,file,unit,graph,js,boolean_locals=True,markers=markers)
+        slots,_,assumptions = _compile(flow,file,unit,graph,js,boolean_locals=True,markers=markers,
+                                       positional_calls=helpers)
         cache[key] = slots,markers,assumptions
         if len(cache)>32:
             cache.popitem(last=False)
@@ -98,7 +102,7 @@ def _key(contract):
     return sha256(json.dumps(contract,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 
 
-def _solve(file,node,contract,program):
+def _solve(file,node,contract,program,flow,unit):
     slots,markers,assumptions = program
     actions,target = contract["events"],contract["target"]
     order = {name:k for k,name in enumerate(sorted(actions))}
@@ -109,7 +113,7 @@ def _solve(file,node,contract,program):
     if at is not None and "classify" in contract and markers[at][1] in order:
         _,name,_,arg = markers[at]
         index = order[name]
-        _check((len(tables[index])==2)==(arg is not None),"wrong action arity")
+        _check(type(arg) is not tuple and (len(tables[index])==2)==(arg is not None),"wrong action arity")
         return dict(kind="event-requirement",status="solved",complete=True,reasons=[],
                     assumptions=[_ROLE],comparison="support",site=_at(file,node),policy=_key(contract),
                     action=index,arity=int(arg is not None))
@@ -121,7 +125,14 @@ def _solve(file,node,contract,program):
     # the prefix handed state s to the suffix already processed.
     bad = [0 if i in allowed else reached for i in range(len(tables[0][0]))]
     trace = []
-    for call,name,active,yes in reversed(markers[:at]):
+    details = {}
+    if "helpers" in contract:
+        from .event_helpers import expand, NOTE
+        steps,details = expand(flow,file,unit,contract,markers[:at],reached,len(slots))
+        assumptions = [*assumptions,NOTE]
+    else:
+        steps = ((call,name,active,yes,{}) for call,name,active,yes in reversed(markers[:at]))
+    for call,name,active,yes,origin in steps:
         active &= reached
         if not active:
             continue
@@ -131,12 +142,12 @@ def _solve(file,node,contract,program):
         _check(name in order,"unmodeled action before observation")
         index = order[name]
         rows = tables[index]
-        _check((len(rows)==2)==(yes is not None),"wrong action arity")
+        _check(type(yes) is not tuple and (len(rows)==2)==(yes is not None),"wrong action arity")
         on = 0 if yes is None else yes & active
         off = active ^ on
         bad = [(old & ~active) | (bad[rows[0][i]] & off) | (bad[rows[-1][i]] & on)
                for i,old in enumerate(bad)]
-        trace.append(dict(action=index,site=_at(file,call),on=_indices(on),off=_indices(off)))
+        trace.append(dict(action=index,site=_at(file,call),on=_indices(on),off=_indices(off),**origin))
     violations = _indices(bad[initial])
     return dict(kind="event-requirement",status="solved",complete=True,reasons=[],
                 assumptions=[*assumptions,"plain unshadowed action names denote only the declared transitions",
@@ -145,7 +156,7 @@ def _solve(file,node,contract,program):
                 policy=_key(contract),initial=initial,allowed=allowed,transitions=tables,
                 parameters=[_at(file,p) for p in slots],inputs=1<<len(slots),
                 reached=_indices(reached),excluded=_indices(((1 << (1<<len(slots)))-1) ^ reached),
-                violations=violations,events=trace[::-1],eventCount=len(trace))
+                violations=violations,events=trace[::-1],eventCount=len(trace),**details)
 
 
 def describe(flow,file,node,unit,*,contract):
@@ -153,7 +164,12 @@ def describe(flow,file,node,unit,*,contract):
         _check(node.type in {"call","call_expression","method_invocation"},"expected a marker call")
         js = contract.get("booleanInputs",False)
         _check(not js or unit and unit.lang=="javascript","Boolean input assumption is JavaScript-only")
-        return _solve(file,node,contract,_program(flow,file,unit,js))
+        if js and "helpers" in contract:
+            # A no-argument leaf may also be selected as a supporting action.
+            from .direct_calls import parameters
+            js = bool(parameters(unit.node,unit.lang))
+        program = _program(flow,file,unit,js,helpers="helpers" in contract)
+        return _solve(file,node,contract,program,flow,unit)
     except (Exhausted,IndexLimit,SyntaxIndexExhausted,RecursionError) as exc:
         return dict(unknown(str(exc) or "event requirement limit exceeded"),status="exhausted")
     except (_Unknown,_ScopeUnknown,Unresolved,Unsupported) as exc:

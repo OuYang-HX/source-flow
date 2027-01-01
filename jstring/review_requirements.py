@@ -58,23 +58,36 @@ def _replay(f,side,path):
     # Deliberately use individual forward traces, independent of the
     # solver's backwards state preimages and its bit-mask implementation.
     states = {k:start for k in seen}
+    ranks = None
+    if any(k in f for k in ("helpers","frames","entry","callCount")):
+        from .review_event_paths import schedule
+        ranks = schedule(f,path,seen)
+        if ranks is None:
+            return fail
+        last = 0
     positions = dict.fromkeys(seen,last)
     sites = set()
-    for step in steps:
+    for i,step in enumerate(steps):
         if not _clear(step):
             return fail
         action,site = step.get("action"),step.get("site")
         off,on = step.get("off"),step.get("on")
-        if (type(action) is not int or not 0<=action<len(tables) or not _valid_site(site,path,limit)
-                or not _rows(off,n) or not _rows(on,n) or not (on or off)
-                or (len(tables[action])==1 and on) or site["byteOffset"]["start"] in sites):
+        if (type(action) is not int or not 0<=action<len(tables)
+                or not _rows(off,n) or not _rows(on,n) or not (on or off) or (len(tables[action])==1 and on)):
             return fail
-        sites.add(site["byteOffset"]["start"])
+        if ranks is not None:
+            begin,end = ranks[i],ranks[i]+1
+        else:
+            if (not _valid_site(site,path,limit) or site["byteOffset"]["start"] in sites
+                    or any(k in step for k in ("frame","localOn","localOff"))):
+                return fail
+            begin,end = site["byteOffset"]["start"],site["byteOffset"]["end"]
+            sites.add(begin)
         for index,group in enumerate((off,on)):
             for k in group:
-                if k not in states or positions[k]>site["byteOffset"]["start"]:
+                if k not in states or positions[k]>begin:
                     return fail
-                positions[k] = site["byteOffset"]["end"]
+                positions[k] = end
                 states[k] = tables[action][index][states[k]]
     bad = [row for row,state in states.items() if state not in allowed]
     if f["violations"]!=bad or f.get("comparison")!=("present" if bad else "absent"):

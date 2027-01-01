@@ -288,6 +288,8 @@ def _fact_summary(side: dict) -> dict:
             info.update(conditional=True, comparison=fact["comparison"], inputs=fact["inputs"],
                         reached=len(fact["reached"]), violations=len(fact["violations"]),
                         events=len(fact["events"]))
+            if "frames" in fact:
+                info["helperCalls"] = len(fact["frames"])
             if fact["violations"]:
                 first = fact["violations"][0]
                 info["example"] = dict(row=first,lines=[step["site"]["line"] for step in fact["events"]

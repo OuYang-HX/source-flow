@@ -20,7 +20,7 @@ _FIELDS = {
     "argument_dependency": {"entry", "entryFile", "inputMask", "outputMask", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_policy": {"entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra", "forms"},
-    "event_requirement": {"target","initial","events","allowed","booleanInputs","classify"},
+    "event_requirement": {"target","initial","events","allowed","booleanInputs","classify","helpers"},
     "monitor_scope": {"model"},
     "member_policy": {"model"},
     "object_sharing": {"origin", "selection", "argument"},

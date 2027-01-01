@@ -77,8 +77,8 @@ def _binding(key, lang):
         _check(lang in _RESERVED and key not in _RESERVED[lang], _SHAPE)
 
 
-def _signature(fn, lang, params, *, procedure=False):
-    """DirectCalls already checked positional formals, arity and unique names."""
+def _header(fn, lang, *, procedure=False):
+    """Validate the containing scope and return type independently of parameter types."""
     body = fn.child_by_field_name("body")
     expected = b"void" if procedure else b"int"
     name = fn.child_by_field_name("name")
@@ -127,6 +127,12 @@ def _signature(fn, lang, params, *, procedure=False):
         else:
             _check(result is None, _SHAPE)
     _binding(_name(name), lang)
+    return body, formals
+
+
+def _signature(fn, lang, params, *, procedure=False):
+    """DirectCalls already checked positional formals, arity and unique names."""
+    body, formals = _header(fn, lang, procedure=procedure)
     for p in params:
         _binding(_name(p), lang)
         if p.parent == formals:
