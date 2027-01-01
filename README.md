@@ -8,6 +8,8 @@
 
 **已有 ast-grep 规则时**，可以[直接读命中记录并比较 PR](docs/pr-guide.zh.md)。用 `source-flow capabilities --fact argument_sources` 查看[支持的选项](evaluation/quality/capabilities.md)。单版用 `decide --ast-grep`，对比 Git 提交用 `review --capture` 或 `review --match`。显式契约在两侧分别绑定。依赖外部假设、未求解或无法确认的结果仍需复核。
 
+**查看可复核的练习和缺口时**，用 [概览命令](evaluation/quality/overview.md) 按语法、所需证据和 CWE 编号查阅。只合并离线结果，不会启动扫描。教学计分、条件事实和语法对照分别统计。
+
 **接在 CI 的扫描步骤后面时**，可用 [`--scan-receipt`](docs/scan-receipt.zh.md) 核对生产者声明的完成状态、选定文件全集和原始记录，避免把缺失的输出当成零命中。核对失败时不输出部分报告。
 
 **从调用的某个实参倒查时**，可以选中[整个实参并追到调用方](docs/caller-components.zh.md)，同时保留同一次调用的参数组合。用 `--explain-differences` 给待审的前后版本标出一处差异。只看来源类别无法判断实际值或外部可控性。
