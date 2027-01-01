@@ -1,4 +1,4 @@
-# source-flow 0.165.0
+# source-flow 0.166.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -179,7 +179,7 @@ uv run --no-sync python -m jstring inspect examples/interproc/Panel.java \
 | [`text_comparison`](evaluation/quality/text_comparison.md) | 比较了整段文本还是一个范围？ | Python、Java、Go 已知文本。可要求全文相等并验证匹配结果 |
 | [`return_origins`](evaluation/quality/return_origins.md) | 静态调用返回的是哪个实参的副本？ | Java 基本类型，可逐层代入调用点、合并结构路径。多个候选不当作唯一结论 |
 | [`call_binding`](evaluation/quality/call_binding.md) | Python 的每个实参如何绑定到形参？ | 显式声明、默认值、限定位置或关键字、可变形参、可确定的展开，区分语法、展开与绑定阶段 |
-| [`object_paths`](evaluation/quality/object_paths.md) | Java 两个引用在选中语句后一定、可能还是从不指向同一个对象？ | 在受限布尔输入域内追踪分配、字段更新、别名与调用上下文，按到达情况给出见证，支持[循环和异常](evaluation/quality/completion_heap.md) |
+| [`object_paths`](evaluation/quality/object_paths.md) | Java 两个引用在选中语句后一定、可能还是从不指向同一个对象？ | 在受限布尔输入域内追踪分配、字段更新、别名与调用上下文，按到达情况给出见证，支持[循环和异常](evaluation/quality/completion_heap.md)与[容器遍历](evaluation/quality/encounter.md) |
 | [`event_protocol`](evaluation/quality/event_protocol.md) | 每条到达路径上的事件顺序都符合给定约定吗？ | 指定事件的字节区间和有限状态转移，查询语句前、后或函数正常出口，单列未达和未知 |
 | [`completion_order`](evaluation/quality/completion_order.md) | 选中的语句之后，还会依次执行哪些语句？ | Java 和 Python 的有限布尔输入，分别查询正常结束、返回、抛出及清理后的出口 |
 | [`argument_sources`](evaluation/quality/positions.md) | 一个形参或局部读取能沿哪些赋值和调用追到实参？ | Java、Python、JavaScript、TypeScript、TSX、ArkTS，以及 [C、C++、Go、Rust 的值传递子集](evaluation/quality/native_sources.md)。区分字面量位置、未展开调用、开放参数、循环和预算截断。可选[字面量端点](evaluation/quality/calls.md)。用 [`returns="parameters"`](evaluation/quality/axis.md) 沿同文件直接返回的形参追到本次调用的实参。[同快照复查](evaluation/quality/glaze.md)最多保留 16 份完整的形参返回结果。用 [`boundary="function"`](evaluation/quality/ochre.md) 查看局部组成及每次写入的证据。加 [`returns="expressions"`](evaluation/quality/cobalt_plan.md) 展开同文件的直接返回表达式，或加 [`choices="boolean-text"`](evaluation/quality/tempera_plan.md) 比较布尔输入下可达性和文本等价类 |
@@ -482,7 +482,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-[原始证据表](evaluation/quality/results/easel/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。运行 `python -m evaluation.quality.layers` 查看最新统计，或 `python -m evaluation.quality.layers 1094 --language sql` 核对某个位置的契约和来源。0.165 按最强证据去重后，340 个编号至少有一项练习，其中公开教学专项计分 7、条件事实 257、仅语法例对 76。其余 617 个编号仍没有练习。原始表和 `gaps` 保留历史统计。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
+[原始证据表](evaluation/quality/results/easel/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。运行 `python -m evaluation.quality.layers` 查看最新统计，或 `python -m evaluation.quality.layers 1094 --language sql` 核对某个位置的契约和来源。0.166 按最强证据去重后，340 个编号至少有一项练习，其中公开教学专项计分 7、条件事实 257、仅语法例对 76。其余 617 个编号仍没有练习。原始表和 `gaps` 保留历史统计。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
 
 [固定 6 类 Java 场景的同口径对照](evaluation/quality/numeric.md)中，ast-grep 初筛后送审 47,669 项，接入默认数据流后送审 42,385 项，可选位宽与作用域分析进一步减到 39,891 项。后一组依靠场景回退保留 13,592 个原正例。取消回退、只看精确命中会漏掉 25 个，仍有 26,299 个反例进入队列。这是教学样例中的实验配置。不同编号的评分分母和单位各自独立。
 
@@ -616,6 +616,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.166 Java 容器遍历](evaluation/quality/encounter.md) 按具体类型保留顺序、重复项和提前退出。PointerBench 合并后 63/74 对一致，1 对与无序集合标签有分歧，10 对未知。
 
 [0.165 在辅助函数中派生视图](evaluation/quality/view_helpers.md) 按调用重新分配身份，同时保留版本与事件顺序。两种改写各 560 个位置，分别保留 370 个。
 

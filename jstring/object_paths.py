@@ -508,16 +508,7 @@ class _Query:
                    if _kind(decl) == "reference" and start <= ir.nodes[block].end_byte
                    and scope.start_byte <= node.start_byte and node.end_byte <= scope.end_byte]
         _limit(len(visible) * (len(visible) - 1) // 2 <= 256, "object pair limit exceeded")
-        paths = []
-        for mask in range(1 << len(flags)):
-            self.heap, self.slots, self.invocations = {}, 0, 0
-            assignment = {p: bool(mask & (1 << i)) for i, p in enumerate(flags)}
-            actuals = [assignment.get(p, _UNKNOWN) for p in params]
-            env = self.run(file, unit.node, actuals, None, (), selected=block)
-            if env is not None:
-                ids = [self.allocations[env[d]][0] if isinstance(env.get(d), _REFS) else None
-                       for d, _ in visible]
-                paths.append(dict(mask=mask, objects=ids))
+        paths = self.object_rows(file, unit, params, block, flags, visible)
         _require(paths, "no reaching Boolean input")
         variables, pairs = [], []
         for i, (decl, name) in enumerate(visible):
@@ -544,6 +535,19 @@ class _Query:
                       assumptions=["valid Java in the supplied snapshot", "ordinary single-threaded evaluation",
                                    "normal completion through the selected statement"])
         return result
+
+    def object_rows(self, file, unit, params, block, flags, visible):
+        paths = []
+        for mask in range(1 << len(flags)):
+            self.heap, self.slots, self.invocations = {}, 0, 0
+            assignment = {p: bool(mask & (1 << i)) for i, p in enumerate(flags)}
+            actuals = [assignment.get(p, _UNKNOWN) for p in params]
+            env = self.run(file, unit.node, actuals, None, (), selected=block)
+            if env is not None:
+                ids = [self.allocations[env[d]][0] if isinstance(env.get(d), _REFS) else None
+                       for d, _ in visible]
+                paths.append(dict(mask=mask, objects=ids))
+        return paths
 
 
 def describe(flow, file: str, node: Node, unit) -> dict:
