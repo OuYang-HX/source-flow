@@ -1,0 +1,79 @@
+{
+  "answers": {
+    "java-separate": "6ac7cbdf1b222951172fe4689f27f28ef2ffbccdb09409b1a85f53e329d1d97c",
+    "java-shared": "4f454442629b7e422d10c10820a505e9748eba749e0750cae658299e62b937db",
+    "python-separate": "a2d1113df2e696ace3a7b7c2ac09cef03f29a853ef26a28272b776b524ce47d4",
+    "python-shared": "f3a2eaee9d9f1212a34882dda85a908a5f86707c397983a1f5504fc0a3f0943a",
+    "typescript-separate": "c2f9ed9551fc01ce820f84274f2cbdb5ffb3894e55cf48911690eb333f5039f9",
+    "typescript-shared": "b134f6476b6f39f1e8d7254fe2259041d877a2bfed49983230e52f97c3e2aeb8"
+  },
+  "engine": "0e9a0ddcb3522c028373afb8aa58287fc85680962ef2d0353c0b1b3274ee680a",
+  "registration": {
+    "inputs": {
+      "java-separate": "25b37257895d44efbfa843c7a3615402899f9424fa13d9fd7959b9acd1930db3",
+      "java-shared": "08ed5fa55bbccb953dde99e9a0301448cfaaa7bbe966e0b2bb3bb7238bf19a91",
+      "python-separate": "03c10d7b8f12d0bba3b82ece4500f776d0dd84aab2568f7222563543bffa009d",
+      "python-shared": "11fd12a19dccc43152aeb4611ca6aca5afdf6896d7ede1e1d73a79bc884221e4",
+      "typescript-separate": "dea6cd1c4c3f42f6501e82a386f5fccba02f9da8f868181cc3d9450845bad3b4",
+      "typescript-shared": "e5ac521872da11ff8ff60f6f5baeff2cdca339baaa104d89bf6c965dcdfd53f1"
+    },
+    "scripts": {
+      "caption_batch.py": "24efae48cdd78b109060dca488297fbeeb00518961b781b185931d0dea69fc0d",
+      "caption_write_sources.py": "dd2172c41794ce5ff187cd005da3d76edf2b1118c0462ce4388e8ef0a11bedbf",
+      "caption_write_study.py": "c72677c8c122c669475d00a89cc4cfc8d25e03df45a01744a7955bfb3a1e48ad",
+      "timed_batch.py": "edabda739dd35e044fa0b6870325bd535c734ef841283a68b7be0abc6ec7dcda"
+    }
+  },
+  "samplesNs": {
+    "java-separate": [
+      18826591,
+      17631431,
+      19285861,
+      17922386,
+      19173411
+    ],
+    "java-shared": [
+      12935204,
+      11817400,
+      12234701,
+      12078489,
+      12006683
+    ],
+    "python-separate": [
+      21071055,
+      20703667,
+      20864559,
+      20752979,
+      20689852
+    ],
+    "python-shared": [
+      14023483,
+      13407478,
+      12683051,
+      13239795,
+      13009382
+    ],
+    "typescript-separate": [
+      23573935,
+      23694782,
+      36095123,
+      23362820,
+      23740847
+    ],
+    "typescript-shared": [
+      14219790,
+      14364120,
+      15329429,
+      14497450,
+      13867850
+    ]
+  },
+  "timesNs": {
+    "java-separate": 18826591,
+    "java-shared": 12078489,
+    "python-separate": 20752979,
+    "python-shared": 13239795,
+    "typescript-separate": 23694782,
+    "typescript-shared": 14364120
+  }
+}

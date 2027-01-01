@@ -145,6 +145,43 @@ def _summary(q, target, actual, active=()):
     return q.text_writers[key]
 
 
+def _first_summary(q,target,actual):
+    """Reuse a complete entry plan within a single immutable caller service.
+
+    The direct call, module boundary and actual operands are already checked
+    for this occurrence. A nested encounter must observe its own active stack,
+    signature ledger and previous summaries, so delegate it to normal analysis.
+    """
+    if q.text_writers or len(q.signatures)!=1 or q.unit.node not in q.signatures:
+        return _summary(q,target,actual)
+    key = target.unit,tuple(type(x) is int for x in actual)
+    cache = q.callers._writer_plans
+    tag = q.file,key
+    if cache is not None and tag in cache:
+        charge,signatures,entries = cache[tag]
+        if (q.unit.node not in signatures and len(signatures)<q.limits.functions
+                and charge<=q.work):
+            q.spend(charge)
+            q.signatures.update(signatures)
+            q.text_writers.update(entries)
+            cache.move_to_end(tag)
+            return entries[key]
+    before = q.work
+    result = _summary(q,target,actual)
+    # Bound retained syntax independently of the per-query limit. No caller
+    # actuals, answers, environments or instantiated writes enter the plan.
+    weight = sum(1+len(w.terms)+len(w.path) for values in q.text_writers.values() for w in values)
+    if weight<=512:
+        if cache is None:
+            from collections import OrderedDict
+            cache = q.callers._writer_plans = OrderedDict()
+        signatures = {fn:params for fn,params in q.signatures.items() if fn!=q.unit.node}
+        cache[tag] = before-q.work,signatures,q.text_writers.copy()
+        if len(cache)>4:
+            cache.popitem(last=False)
+    return result
+
+
 def apply(prefix, stmt, node):
     q = prefix.q
     _need(prefix.lang in _ECMA|{"java","python"},_SHAPE)
@@ -157,7 +194,7 @@ def apply(prefix, stmt, node):
         actual.append(obj if obj is not None else (arg,))
     if not hasattr(q,"text_writers"):
         q.text_writers = {}
-    summary = _summary(q,target,actual)
+    summary = _first_summary(q,target,actual)
     for write in _apply(q,summary,actual):
         _limit(len(prefix.history)<local._STATEMENTS)
         prefix.paths[len(prefix.history)] = write.path

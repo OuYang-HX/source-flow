@@ -105,6 +105,7 @@ class Callers:
         self._context_declarations = None
         self._projected_reports = None
         self._projected_scopes = None
+        self._writer_plans = None
         self._next_scope = None
         self._weight = 0
 
