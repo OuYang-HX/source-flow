@@ -1,0 +1,102 @@
+{
+  "engine": "c1c04e73e74368dee2a219356823dfda3e4e78062abad8a65aeb75250450970b",
+  "results": {
+    "objects-overlap": {
+      "baseline": {
+        "byStatus": {
+          "unresolved": 96
+        },
+        "items": "d3b5894f02f21d04c86418a3677a0f6f78e548b5b2c74c8e1150e6b04d92c2e6"
+      },
+      "counts": {
+        "absent": 63,
+        "present": 97,
+        "unknown": 32
+      },
+      "inputs": "e430ee759b7d88c7f3d5e75f92fce91e0a60c2daa0d467e27a3bf4d0b36927da",
+      "pages": "cec6b919cfba347978998f2b7522428e4673ebd578c48bb03fe7427f8101b7a5",
+      "peakBytes": 3741523,
+      "report": "13aa8d0e6d5aa2110b438ce87af5a295522d3198d969ee5086fe674832a35e99",
+      "samplesNs": [
+        145587300,
+        162838900,
+        172026200,
+        196651400,
+        171022800
+      ]
+    },
+    "objects-separate": {
+      "baseline": {
+        "byStatus": {
+          "unresolved": 24
+        },
+        "items": "f69b03f5347483159968bb3116af224f045767b2f8333f2d5a7ae21a28f272c2"
+      },
+      "counts": {
+        "absent": 19,
+        "present": 21,
+        "unknown": 8
+      },
+      "inputs": "d5ca48316c16f67a4c00afcebdaf0234fc03dc09547f7964f4c919f8a252f7e5",
+      "pages": "d256bb9f18b7e7680e4784fbf4ded13973c68f3d73d9b36f63ce4ca32bb27026",
+      "peakBytes": 2560855,
+      "report": "c120eadb86efbb771c90cfb7aaa8a413ac2fa01011e192c16ec65ee2f737969c",
+      "samplesNs": [
+        124525800,
+        127659100,
+        133728200,
+        127314700,
+        118926600
+      ]
+    },
+    "text-overlap": {
+      "baseline": {
+        "byStatus": {
+          "unresolved": 96
+        },
+        "items": "22c9593f0c1a1d9ebcfe980d5e11355094dc19ed6be518bb85880d0fbdf6dab4"
+      },
+      "counts": {
+        "absent": 120,
+        "present": 26,
+        "unknown": 46
+      },
+      "inputs": "8e5b6980a665d1cb55228053b9ba143b2c670beba5621fed433b6075f7118234",
+      "pages": "3d0810405833ff1319828b39b6243bdcd236295c8bc02f052ace6a31a2a6c3d8",
+      "peakBytes": 2472406,
+      "report": "8a0c5729b4c797a9e3a757a28a77537e127c5d6022855e7d036e0f2882cc93df",
+      "samplesNs": [
+        91558600,
+        94376400,
+        109511400,
+        94483700,
+        80069600
+      ]
+    },
+    "text-separate": {
+      "baseline": {
+        "byStatus": {
+          "unresolved": 24
+        },
+        "items": "fe5527bf545d4ffdb56be40d9d0cb9c2587e3d46097b0a178b96812b874399db"
+      },
+      "counts": {
+        "absent": 28,
+        "present": 10,
+        "unknown": 10
+      },
+      "inputs": "a7128125c90e8b977abe6a735e25ddbb4243e3a1fcbe5797173cf069e886b577",
+      "pages": "9fb0680f27d1945e7dc1c79a1f45fc9c7018cb10a906cb703a167d6818f2c038",
+      "peakBytes": 985038,
+      "report": "04cb652b684a0bc10f427fa50955817b806fe46f59651c2a021a8920e5be7125",
+      "samplesNs": [
+        66265800,
+        60422700,
+        64931400,
+        64835000,
+        70864300
+      ]
+    }
+  },
+  "script": "3f86f9c200f35a301e60e07cf079d0f61c003a18d3b0d0f03460c4b694d3d2e1"
+}

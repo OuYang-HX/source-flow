@@ -45,23 +45,40 @@ def _tag(tag,index,rule,lengths,shape,site,argument,data,layout):
     return spec.digest(payload)
 
 
-def describe(view,file,node,lang,*,contract):
+def source_key(contract):
+    """Schema-independent part of an already bound contract."""
+    flow = contract.get("flow")
+    return (contract["index"],contract.get("layout"),
+            tuple(sorted(contract.get("constructors",{}).items())),
+            None if flow is None else (flow["helpers"],tuple(flow["booleanInputs"])))
+
+
+def describe(view,file,node,lang,*,contract,_plans=None):
     try:
+        key = (file,node,source_key(contract)) if _plans is not None else None
         if "flow" in contract:
             from . import shape_flow
-            return shape_flow.describe(view,file,node,lang,contract,list(_ASSUMPTIONS))
+            return shape_flow.describe(view,file,node,lang,contract,list(_ASSUMPTIONS),_plans,key)
         schema = contract["schema"]
         rule,fields,domain = spec.compile_schema(schema)
         index = contract["index"]
         assumptions = list(_ASSUMPTIONS)
-        layout = {}
-        if "layout" in contract:
+        cached = _plans.get(key) if _plans is not None else None
+        if cached is not None:
+            arg,value,layout = cached
+        elif "layout" in contract:
             from . import shape_layout
             arg,value,layout = shape_layout.read(node,lang,index,contract)
-            assumptions.append(shape_layout.ASSUMPTIONS[contract["layout"]])
         else:
             arg,value = shape_source.read(node,lang,index)
+            layout = {}
+        if layout:
+            from .shape_layout import ASSUMPTIONS
+            assumptions.append(ASSUMPTIONS[contract["layout"]])
         shape,data = domain.project(value,fields)
+        if _plans is not None and cached is None:
+            _plans.clear()
+            _plans[key] = arg,value,layout
         lengths = [len(k) for k in fields]
         result = spec.solve(rule,shape,lengths,domain,data)
         tag = spec.digest(schema)

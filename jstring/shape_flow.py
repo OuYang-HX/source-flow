@@ -45,11 +45,20 @@ def _summary(routes,variants,source_steps):
                 issue=issue,valid=not matching,comparison="present" if matching else "absent")
 
 
-def describe(view,file,site,lang,contract,assumptions):
+def describe(view,file,site,lang,contract,assumptions,plans=None,source_key=None):
     schema,index,flow = contract["schema"],contract["index"],contract["flow"]
     rule,fields,domain = compile_schema(schema)
     routes,variants,known = [],[],{}
-    for run,reached,value,hops,writes in explore(view,file,site,lang,contract):
+    cached = plans.get(source_key) if plans is not None else None
+    if cached is None:
+        rows = explore(view,file,site,lang,contract)
+        saved = []
+    else:
+        argument,helpers,steps,rows = cached
+    for run,reached,value,hops,writes in rows:
+        if plans is not None and cached is None:
+            # Keep no resolver, heap, interpreter or mutable report in a hit.
+            saved.append((None,reached,value,hops,writes))
         state = -1
         if reached:
             keys = fields.copy()
@@ -62,15 +71,20 @@ def describe(view,file,site,lang,contract,assumptions):
                 variants.append(dict(lengths=lengths,shape=shape,domain=data,**summary))
             state = known[key]
         routes.append([state,hops,writes])
-    result = _summary(routes,variants,run.steps)
+    if cached is None:
+        steps,helpers,argument = run.steps,run.helpers(),_at(file,run.args[index])
+    result = _summary(routes,variants,steps)
+    if plans is not None and cached is None:
+        plans.clear()
+        plans[source_key] = argument,helpers,steps,saved
     extra = {}
     if "layout" in contract:
         extra["layout"] = contract["layout"]
         assumptions.append(ASSUMPTIONS[contract["layout"]])
     f = dict(kind="value-schema",complete=True,status="solved",reasons=[],assumptions=assumptions+[_NOTE],
-             index=index,flow=flow,site=_at(file,site),argument=_at(file,run.args[index]),
+             index=index,flow=flow,site=_at(file,site),argument=argument,
              schemaTag=digest(schema),schema=rule,annotations=sorted(domain.annotations),
-             routes=routes,helpers=run.helpers(),sourceSteps=run.steps,variants=variants,**result,**extra)
+             routes=routes,helpers=helpers,sourceSteps=steps,variants=variants,**result,**extra)
     f["evidenceTag"] = _tag(f)
     return f
 

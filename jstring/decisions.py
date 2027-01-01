@@ -180,7 +180,7 @@ def _observations(items):
         if (type(q) is not Request or type(q.fact) is not str or type(q.file) is not str
                 or type(q.contract) is not dict or type(q.start) is not int or type(q.end) is not int):
             continue
-        if q.fact in ("text_acceptance", "text_shape", "text_structure", "input_influence", "argument_dependency", "argument_policy"):
+        if q.fact in ("value_schema", "text_acceptance", "text_shape", "text_structure", "input_influence", "argument_dependency", "argument_policy"):
             key = q.file, q.start, q.end
         elif q.fact == "handle_state":
             key = q.file
@@ -264,7 +264,7 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                                 _alignment.record(row["facts"][name], *projected.pop())
                             decision = _answer(row, name)
                         elif (len(items) > 1 and type(item) is Request
-                              and name in ("text_acceptance", "text_shape", "text_structure", "handle_state", "input_influence",
+                              and name in ("value_schema", "text_acceptance", "text_shape", "text_structure", "handle_state", "input_influence",
                                            "argument_dependency", "argument_policy")):
                             if repeated is None:
                                 repeated = _observations(items)
@@ -281,7 +281,8 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                                 describe, bound = _bind(ev, item.file, node, name, item.contract,
                                                         recognizers=recognizers)
                                 if observations is None:
-                                    observations = {"finite": {}, "handle_state": {}, "argument_dependency": {}}
+                                    observations = {"finite": {}, "handle_state": {}, "argument_dependency": {},
+                                                    "value_schema": {}}
                                 group = "argument_dependency" if name == "argument_policy" else name
                                 group = group if group in observations else "finite"
                                 # A single-use site may still share a word grammar,

@@ -143,6 +143,10 @@ def review_rules(before,after,after_records,*,plan,before_records=None,max_recor
             (group.new if side=="after" else group.old).append(item)
             active.add(name)
 
+    if len(groups)>1:
+        from .review_overlap import prepare
+        prepare(groups,base,head)
+
     fragments = False
     if fragment_context:
         from .review_fragments import Fragments
