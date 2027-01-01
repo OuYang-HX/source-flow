@@ -65,7 +65,9 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "word_slots": "fb49a2c641cb90eb1e97d2bee3361e88729d427b3f6c2655b72af5a22556b3d4",
           "exact_words": "337a72af3bb95568c91127e8faf4ebc8b30ae88c917dba394af171e49cd08af1",
           "boolean_descent": "4b9ac0bdf4e7cbc023e2b87486491dc1ca5dc6b42dba8903af9a27962f487851",
-          "routed_text": "a2106ef2784952f507c472359c23fa4450f3190f98c2f5a79a3a90053e416dc1"}
+          "routed_text": "a2106ef2784952f507c472359c23fa4450f3190f98c2f5a79a3a90053e416dc1",
+          "virtual_class": "cc65ddefd95bda7c9361a561deca799e24106ef778fde7a11776bdedfcbd9892",
+          "class_chart": "73e56d2e67e95f7630a75e36f610178d4361f702064d5a48441d2bf56c052d0a"}
 
 
 def measures(folder):

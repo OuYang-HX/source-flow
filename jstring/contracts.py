@@ -356,6 +356,16 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
             _int(obj["unit"], 1, 32767)
             _int(obj["extra"], 0, 32767)
         return describe, dict(obj)
+    if fact == "class_hierarchy":
+        from .class_hierarchy import METRICS, POLICIES, describe
+        model = obj.get("model")
+        _require(type(model) is str and model in METRICS + POLICIES, "expected a class question")
+        if model in METRICS:
+            _shape(obj, "model", "maximum")
+            _int(obj["maximum"], 0, 65535)
+        else:
+            _shape(obj, "model")
+        return describe, dict(obj)
     if fact == "call_progress":
         from .call_progress import describe
         _shape(obj, "model")
@@ -1093,6 +1103,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         elif fact == "sql_output_segments":
             with strict_decisions():
                 answer = describe(view._ensure_flow(),file,node,view._unit(ev.root_of(file),lang),contract=requirement)
+        elif fact == "class_hierarchy":
+            with strict_decisions():
+                answer = describe(view, file, node, lang, contract=requirement)
         elif fact in ("object_paths", "call_progress", "event_requirement", "text_shape", "text_structure", "text_acceptance", "input_influence"):
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)

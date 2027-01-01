@@ -132,6 +132,8 @@ _EXAMPLES = {
                           dict(model="multiaffine", minParameter=1, maxParameter=4, forms=[[1, -1, 0]]),
                           dict(model="linear", minParameter=0, maxParameter=10,
                                forms=[[1, -1, 0, 0], [-1, 0, 1, -1]])],
+    "class_hierarchy": [dict(model=m, maximum=2) for m in ("depth", "children")] +
+                       [dict(model=m) for m in ("concreteBases", "parentDestructor", "virtualDestructor", "destructorAccess")],
     "call_progress": [dict(model="boolean")],
     "event_requirement": [dict(target="show", initial=0, allowed=[1], events={"shade":[1,1]}),
                           dict(target="show", initial=0, allowed=[1], events={"stamp":[[0,0],[1,1]]},

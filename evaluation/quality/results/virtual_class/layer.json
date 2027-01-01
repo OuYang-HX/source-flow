@@ -1,0 +1,74 @@
+[
+  {
+    "contract": {
+      "model": "concreteBases"
+    },
+    "cwe": 1055,
+    "exact": 8,
+    "fact": "class_hierarchy",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "class_specifier",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "pair",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "class-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "model": "parentDestructor"
+    },
+    "cwe": 1079,
+    "exact": 8,
+    "fact": "class_hierarchy",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "class_specifier",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "pair",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "class-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "model": "virtualDestructor"
+    },
+    "cwe": 1087,
+    "exact": 8,
+    "fact": "class_hierarchy",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "class_specifier",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "pair",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "class-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

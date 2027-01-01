@@ -350,6 +350,9 @@ def select_observations(report, question):
     if name == "argument_language":
         from .argument_language import check
         return select_question(report, name, question, check)
+    if name == "class_hierarchy":
+        from .class_hierarchy import check
+        return select_question(report, name, question, check)
     if name == "call_progress":
         from .call_progress import check
         return select_question(report, name, question, check)

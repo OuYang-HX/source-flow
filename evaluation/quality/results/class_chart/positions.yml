@@ -1,0 +1,48 @@
+id: class-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: class_specifier
+---
+id: class-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: class_declaration
+---
+id: class-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: class_declaration
+---
+id: class-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: class_declaration
+---
+id: class-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: class_definition
+---
+id: class-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: class_declaration
+---
+id: class-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: class_declaration

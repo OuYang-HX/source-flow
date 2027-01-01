@@ -17,7 +17,7 @@ RULES = {"class-cpp":"class_specifier", "struct-cpp":"struct_specifier"}
 MESSAGES = {"private and prevents using the type":"private",
             "protected and virtual":"protected-virtual", "public and non-virtual":"public-nonvirtual"}
 LABEL = re.compile(r"// CHECK-MESSAGES(-NOT)?: :\[\[@LINE([+-]\d+)\]\]:(\d+): warning: "
-                   r"destructor of '(\w+)' is (.+) \[cppcoreguidelines-virtual-class-destructor\]")
+                   r"destructor of '(\w+(?:<\w+>)?)' is (.+) \[cppcoreguidelines-virtual-class-destructor\]")
 
 
 def load(raw):
@@ -32,7 +32,11 @@ def load(raw):
         _check(m and m[5] in MESSAGES, "unrecognized diagnostic")
         at = n + int(m[2])
         decl = re.match(r"^(?:class|struct) (\w+)", lines[at-1])
-        _check(decl and decl.start(1)+1==int(m[3]) and decl[1]==m[4] and at not in labels, "label drift")
+        # Template diagnostics spell a specialization at the primary declaration.
+        name = m[4].partition("<")[0]
+        _check(decl and decl.start(1)+1==int(m[3]) and decl[1]==name and at not in labels, "label drift")
+        if name!=m[4]:
+            _check(m[4] in re.sub(r"//[^\n]*","",text), "missing specialization")
         labels[at] = (not m[1], MESSAGES[m[5]])
     _check(len(labels)==28 and sum(v[0] for v in labels.values())==24, "diagnostic count")
     regions = [1] + [i for i, line in enumerate(lines,1) if line.startswith("namespace ")] + [len(lines)+1]

@@ -22,6 +22,7 @@ _FIELDS = {
     "argument_transfer": {"entry","entryFile","inputMask","outputMask","where","storage","letters","conditions"},
     "argument_language": {"model","selection","question","entry","entryFile","inputMask","conditions","storage","letters","alphabet","accepting","initial","transitions"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra", "forms"},
+    "class_hierarchy": {"model","maximum"},
     "call_progress": {"model"},
     "event_requirement": {"target","initial","events","allowed","booleanInputs","classify","helpers"},
     "monitor_scope": {"model"},
