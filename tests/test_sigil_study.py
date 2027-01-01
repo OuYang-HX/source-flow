@@ -1,4 +1,8 @@
 from collections import Counter
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
 from unittest import TestCase
 
 from evaluation.quality import layers, sigil_study as study
@@ -28,6 +32,34 @@ class SigilPanel(TestCase):
         for model in study.MODELS:
             for group in after[model]["splits"].values():
                 self.assertEqual((group["exact"], group["guards"], group["tp"], group["tn"]), (28, 14, 14, 14))
+
+    def test_registered_scripts_in_autocrlf_checkout(self):
+        if not shutil.which("git"):
+            self.skipTest("requires Git checkout filters")
+        source = Path(__file__).resolve().parents[1]
+        scripts = study.register()["scripts"]
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+
+            def git(*args):
+                subprocess.run(["git", "-c", "core.autocrlf=true", "-c", "core.safecrlf=false", *args],
+                               cwd=root, capture_output=True, check=True, timeout=15)
+
+            git("init", "--quiet")
+            shutil.copyfile(source / ".gitattributes", root / ".gitattributes")
+            paths = []
+            for name in scripts:
+                path = next(Path("evaluation") / part / name for part in ("quality", "cwe")
+                            if (source / "evaluation" / part / name).is_file())
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source / path, target)
+                paths.append(target)
+            git("add", ".")
+            for path in paths:
+                path.unlink()
+            git("checkout", "--", ".")
+            self.assertEqual({p.name: study.panel.digest(p) for p in paths}, scripts)
 
     def test_independent_language_cells(self):
         cells = {k for k, facts in layers.entries().items() if any(e["report"] == "sigil.md" for e in facts)}

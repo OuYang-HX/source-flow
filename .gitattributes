@@ -7,6 +7,8 @@ evaluation/quality/results/**/*.gz binary
 evaluation/quality/results/**/*.xz binary
 evaluation/quality/controls/** text eol=lf
 evaluation/quality/*.py text eol=lf
+# Shared locator and grammar modules are inputs to the same byte-level receipts.
+evaluation/cwe/*.py text eol=lf
 # Reproduction receipts cover protocols and their independent unit tests.
 # Keep bytes identical even on core.autocrlf=true checkouts.
 evaluation/quality/*.md text eol=lf
