@@ -102,6 +102,11 @@ def _lower(node, lang, kind, owner):
         return ()
     if node.has_error:
         return _UNKNOWN
+    # The C and C++ grammars also use expression_statement for a
+    # standalone semicolon. Only accept the exact empty syntax here.
+    if (lang in {"c", "cpp"} and node.type == "expression_statement"
+            and node.child_count == 1 and node.children[0].type == ";"):
+        return ()
     if node.descendant_count > 2048:
         owner.exhausted = True
         return _UNKNOWN

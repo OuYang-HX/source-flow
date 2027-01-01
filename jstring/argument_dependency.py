@@ -122,6 +122,14 @@ def _returned(node, lang):
     return tuple(items)
 
 
+def with_occurrence(masks, conditions, outputs):
+    occurrence = 0
+    for m in masks[outputs:]:
+        occurrence |= m
+    return ([d | occurrence for d in masks[:outputs]], [d | occurrence for d in conditions[:outputs]],
+            occurrence)
+
+
 def _compare(inputs, masks):
     return "present" if any(m & inputs for m in masks) else "absent"
 
@@ -202,7 +210,9 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
         query.direct_names = query.eager = True
         query.search = Search(callers)
         query.excluded_calls = None
-        roots, _ = query.trace_roots(args, True)
+        occurrence = contract.get("conditions") == "observation"
+        guards = query.observation(node, returning=returning) if occurrence else ()
+        roots, _ = query.trace_roots(args + guards, True)
         pending(query)
         if _arrival is not None:
             if query.invocations or query.unit.node != owner:
@@ -211,6 +221,10 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
             # on this same IR before releasing the temporary storage view.
             _arrival(query.unit.ir, node)
         masks, values, tests = dependencies(query.nodes, roots, slots, conditions=conditions)
+        if occurrence:
+            masks, tests, presence = with_occurrence(masks, tests, len(args))
+            values = values[:len(args)]
+            roots, controls = roots[:len(args)], roots[len(args):]
     except (Exhausted, CallerIndexExhausted, IndexLimit, SyntaxIndexExhausted, _Limit, RecursionError) as exc:
         return dict(unknown(str(exc) or "dependency expansion limit exceeded"), status="exhausted")
     except (Unsupported, CallerIndexUnavailable, Unresolved, _Unknown) as exc:
@@ -248,8 +262,15 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
         result.update(selection="return")
         result["assumptions"].append("the selected return expression only, conditional on reaching it")
     if conditions:
-        result.update(conditions="definitions", valueDependencies=values, conditionDependencies=tests)
+        result.update(conditions=contract["conditions"], valueDependencies=values, conditionDependencies=tests)
         result["assumptions"][2] = "control of alternative definitions only, no hidden aliases or concurrent effects"
+        if occurrence:
+            result.update(occurrenceDependencies=presence,
+                          observationGuards=[dict(site=_at(file, g), root=i)
+                                             for g, i in zip(guards, controls, strict=True)])
+            result["assumptions"][2] = "ordinary acyclic control of definitions and this statement, no hidden events"
+            if returning:
+                result["assumptions"][-1] = "selected return value and whether this return runs, not other return values"
     if _plans is not None:
         if len(_plans) >= 4:
             _plans.pop(next(iter(_plans)))

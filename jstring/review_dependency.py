@@ -1,5 +1,5 @@
 """Only defer a checked absence for the same entry and positions on both sides."""
-from .argument_dependency import dependencies, indices
+from .argument_dependency import dependencies, indices, with_occurrence
 from .decision_errors import Unsupported
 from .review_inputs import _graph, _site
 from .review_queue import _clear
@@ -102,6 +102,28 @@ def _writes(f, nodes, lang):
     return witnessed == defaults and type(f.get("writeCount")) is int and f["writeCount"] == total
 
 
+def _guards(f, nodes, entry, site):
+    if f.get("conditions") != "observation":
+        if "observationGuards" in f or "occurrenceDependencies" in f:
+            raise Unsupported("unexpected guard evidence")
+        return []
+    tests = f.get("observationGuards")
+    if (not _inside(entry, [site], allow_tail=True) or type(tests) is not list or len(tests) > 8
+            or type(f.get("occurrenceDependencies")) is not int or f["occurrenceDependencies"] < 0):
+        raise Unsupported("incomplete observation evidence")
+    result, last = [], entry["byteOffset"]["start"]
+    for t in tests:
+        if (not _clear(t) or not _site(t.get("site")) or t["site"]["file"] != site["file"]
+                or t["site"]["byteOffset"]["start"] < last
+                or t["site"]["byteOffset"]["end"] > site["byteOffset"]["start"]
+                or type(t.get("root")) is not int or not 0 <= t["root"] < len(nodes)
+                or not _clear(nodes[t["root"]]) or nodes[t["root"]].get("site") != t["site"]):
+            raise Unsupported("invalid observation guard")
+        result.append(t["root"])
+        last = t["site"]["byteOffset"]["end"]
+    return result
+
+
 def check_policy(f, side, path):
     return check(f, side, path, policy=True)
 
@@ -176,15 +198,21 @@ def check(f, side, path, *, policy=False):
                     or nodes[root].get("site") != arguments[arg]):
                 return "unverified", None
         conditions = "conditions" in f
-        if (conditions and f.get("conditions") != "definitions" or
-                _graph(f, path, arguments[selected[0]]["byteOffset"], roots=roots, dependency=True)):
+        all_roots = roots + _guards(f, nodes, entry, site)
+        if (conditions and f.get("conditions") not in ("definitions", "observation") or
+                _graph(f, path, arguments[selected[0]]["byteOffset"], roots=all_roots, dependency=True)):
             return "unverified", None
         if not _writes(f, nodes, side["language"]):
             return "unverified", None
         if (f.get("storage") == "fields" and side["language"] in ("c", "cpp", "rust")
                 and not all(_native_field(row) for row in nodes)):
             return "unverified", None
-        result, values, guards = dependencies(nodes, roots, parameters, conditions=conditions)
+        result, values, guards = dependencies(nodes, all_roots, parameters, conditions=conditions)
+        if f.get("conditions") == "observation":
+            result, guards, presence = with_occurrence(result, guards, len(roots))
+            values = values[:len(roots)]
+            if f["occurrenceDependencies"] != presence:
+                return "unverified", None
         for key, expected in (("valueDependencies", values), ("conditionDependencies", guards)):
             if conditions:
                 if f.get(key) != expected or not all(type(m) is int for m in f[key]):
@@ -200,4 +228,4 @@ def check(f, side, path, *, policy=False):
             return "unverified", None
     except Unsupported:
         return "unverified", None
-    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, conditions, returning, f.get("storage"), sql, f.get("writes"), f.get("inputs"), len(f.get("staticFields", ())), "observationReceiver" in f)
+    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, f.get("conditions"), returning, f.get("storage"), sql, f.get("writes"), f.get("inputs"), len(f.get("staticFields", ())), "observationReceiver" in f)
