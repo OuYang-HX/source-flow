@@ -15,7 +15,7 @@ _FIELDS = {
     "input_influence": {"helpers", "transforms", "alphabet", "initial", "transitions", "accepting", "outputMask", "storage", "model", "mask", "nulls", "symbol", "region", "minimum",
                         "check", "token", "quote", "escape", "open", "close"},
     "object_paths": {"storage", "dispatch", "scope"},
-    "text_acceptance": {"helpers", "transforms", "actual", "expected", "relation", "nulls"},
+    "text_acceptance": {"literals", "helpers", "transforms", "actual", "expected", "relation", "nulls"},
     "text_shape": {"helpers", "transforms", "region", "symbol", "minimum"},
     "argument_dependency": {"entry", "entryFile", "inputMask", "outputMask", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_policy": {"model", "abi", "event", "format", "index", "tolerance", "dialect", "domains", "allowedTuples", "inputMask", "outputMask", "entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage", "writes", "inputs"},

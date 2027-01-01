@@ -8,6 +8,7 @@ from .structure import position
 from .text_choices import _row_ids
 
 _NOTE = "two supplied whole-text acceptance conditions, only arriving rows, no target engine inferred"
+_COMMON = "bounded common double-quoted escapes in source, before receiver operations"
 _CASE = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
 _DIRECTIONS = ("excess", "missing", "different")
 _LIMIT = 4096
@@ -76,14 +77,14 @@ def _compile(spec, recognizers):
 
 def bind(obj, *, recognizers=None):
     from .contracts import _require, _shape
-    extra = tuple(k for k in ("helpers", "transforms", "nulls") if k in obj)
+    extra = tuple(k for k in ("helpers", "transforms", "nulls", "literals") if k in obj)
     _shape(obj, "actual", "expected", "relation", *extra)
     _require(type(obj["relation"]) is str and obj["relation"] in _DIRECTIONS,
              "expected excess, missing or different")
     if "nulls" in obj:
         _require(len(extra)==1 and type(obj["nulls"]) is str and obj["nulls"] in ("absent","possible"),
                  "expected only a SQL NULL policy")
-    for key, value in (("helpers","locals"), ("transforms","literal")):
+    for key, value in (("helpers","locals"), ("transforms","literal"), ("literals","common")):
         _require(key not in obj or type(obj[key]) is str and obj[key]==value, "invalid text option")
     a, actual, ac = _compile(obj["actual"], recognizers)
     b, expected, bc = _compile(obj["expected"], recognizers)
@@ -165,12 +166,16 @@ def describe(flow,file,node,unit,*,contract,_plans=None):
         else:
             if "nulls" in opts:
                 raise Unsupported("expected a SQL CASE expression")
-            data, observation = partition(flow,file,node,unit,_plans,"helpers" in opts,"transforms" in opts)
+            data, observation = partition(flow,file,node,unit,_plans,"helpers" in opts,"transforms" in opts,
+                                          common_literals="literals" in opts)
             if not data["complete"]:
                 return dict(unknown("incomplete text projection"), status=data["status"], reasons=data["reasons"])
             data.pop("groups")
             data.update(kind="text-acceptance", scope="composed-text", inputOrder="parameters")
             values = observation.values
+            if "literals" in opts:
+                data["literals"] = "common"
+                data["assumptions"].append(_COMMON)
         return _accept(data,values,contract)
     except (Unsupported, Exhausted) as issue:
         return dict(unknown(str(issue)), status=issue.reason.value)
@@ -219,6 +224,12 @@ def check(f, side, path):
     sides = {side for side,kind in zip(("actual","expected"), kinds)
              if kind == "hierarchy" or kind == "rewrite" and f["rewrites"][side]["test"] == "hierarchy"}
     model = (scope, f.get("nulls"), direction, kinds)
+    if "literals" in f:
+        if scope != "composed-text" or f["literals"] != "common" or _COMMON not in f["assumptions"]:
+            return bad
+        model += ("common-literals",)
+    elif _COMMON in f["assumptions"]:
+        return bad
     if "form" in kinds:
         from .word_form import valid as valid_form
         if not valid_form(f, {s for s,k in zip(("actual","expected"), kinds) if k=="form"}):

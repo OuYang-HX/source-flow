@@ -243,6 +243,8 @@ def _fact_summary(side: dict) -> dict:
                         changesMatch=[i for i, p in enumerate(fact["parameters"]) if p["changesMatch"]],
                         changesReach=[i for i, p in enumerate(fact["parameters"]) if p["changesReach"]])
         if name == "text_acceptance" and fact["complete"]:
+            if "literals" in fact:
+                info["literals"] = fact["literals"]
             info.update(conditional=True, comparison=fact["comparison"], relation=fact["relation"],
                         scope=fact["scope"], inputs=fact["inputs"], actualKind=fact["actualKind"],
                         expectedKind=fact["expectedKind"], inputOrder=fact["inputOrder"],
