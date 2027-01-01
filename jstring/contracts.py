@@ -290,6 +290,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
                  "expected a minimum from 1 to 1024")
         return describe, dict(obj)
     if fact == "argument_policy":
+        if obj.get("model") == "finite-choices":
+            from .finite_choices import bind
+            return bind(obj)
         from .argument_policy import bind
         return bind(ev, file, node, obj)
     if fact == "argument_dependency":

@@ -251,7 +251,10 @@ def _fact_summary(side: dict) -> dict:
                         excluded=len(fact["excluded"]))
             if "nulls" in fact:
                 info["nulls"] = fact["nulls"]
-        if name == "argument_policy" and fact["complete"]:
+        if name == "argument_policy" and fact["complete"] and fact.get("model") == "finite-choices":
+            from .finite_choices import brief
+            info.update(conditional=True, comparison=fact["comparison"], **brief(fact))
+        elif name == "argument_policy" and fact["complete"]:
             entry = fact["entry"]
             info.update(conditional=True, comparison=fact["comparison"], entry=[entry["file"], entry["line"]],
                         dependencies=fact["dependencies"], allow=fact["allow"], baseline=fact["baseline"],

@@ -18,7 +18,7 @@ _FIELDS = {
     "text_acceptance": {"helpers", "transforms", "actual", "expected", "relation", "nulls"},
     "text_shape": {"helpers", "transforms", "region", "symbol", "minimum"},
     "argument_dependency": {"entry", "entryFile", "inputMask", "outputMask", "conditions", "selection", "storage", "writes", "inputs"},
-    "argument_policy": {"entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage", "writes", "inputs"},
+    "argument_policy": {"model", "domains", "allowedTuples", "inputMask", "outputMask", "entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_transfer": {"writes","entry","entryFile","inputMask","outputMask","where","storage","letters","conditions"},
     "argument_language": {"writes","model","selection","question","entry","entryFile","inputMask","conditions","storage","letters","alphabet","accepting","initial","transitions"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra", "forms", "fixed", "countIndex", "dialect", "nulls", "entry"},
@@ -63,6 +63,7 @@ def validate(facts, contract):
         return dict(contract, transitions=checked["transitions"])
     if (len(facts) == 1 and type(contract) is dict and
             (facts[0], contract.get("model")) in (("handle_state", "typestate"),
+                                                    ("argument_policy", "finite-choices"),
                                                     ("argument_relation", "linear"),
                                                     ("argument_relation", "multiaffine"))):
         # The binder validates the bounds before copying the nested rows.
