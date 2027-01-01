@@ -34,13 +34,14 @@ def _spelling(node):
     return text(node)
 
 
-def _element(index, owner, hint):
-    element = index.declared_type(owner, _spelling(hint))
+def _element(index, owner, hint, resolve):
+    spelling = _spelling(hint)
+    element = resolve(owner, hint) if resolve else index.declared_type(owner, spelling)
     _require(isinstance(element, Owner), "expected a declared object element type")
     return element
 
 
-def _util(index, owner, hint, *, created=False):
+def _util(index, owner, hint, *, created=False, resolve=None):
     parts = children(hint)
     _require(hint.type == "generic_type" and len(parts) == 2 and parts[1].type == "type_arguments", _TYPE)
     spelling = _spelling(parts[0])
@@ -53,7 +54,7 @@ def _util(index, owner, hint, *, created=False):
         parent = expr.parent
         _require(parent.type == "variable_declarator" and parent.parent.type == "local_variable_declaration"
                  and not parent.child_by_field_name("dimensions"), _TYPE)
-        declared = _util(index, owner, _field(parent.parent, "type"))
+        declared = _util(index, owner, _field(parent.parent, "type"), resolve=resolve)
         result = Storage(kind, declared.element)
         _require(result.compatible(declared), _TYPE)
         return result
@@ -62,18 +63,18 @@ def _util(index, owner, hint, *, created=False):
     if mapping:
         _require(index.declared_type(owner, _spelling(args[0])) == "java.lang.String",
                  "expected an unambiguous String map key type")
-    return Storage(kind, _element(index, owner, args[-1]))
+    return Storage(kind, _element(index, owner, args[-1], resolve))
 
 
-def declared(index, file, hint, *, created=False):
+def declared(index, file, hint, *, created=False, resolve=None):
     owner = index.owner(file, hint)
     _require(isinstance(owner, Owner) and len(hint.text) <= 512, _TYPE)
     if hint.type == "array_type":
         _require(_field(hint, "dimensions").text == b"[]", _TYPE)
-        return Storage("array", _element(index, owner, _field(hint, "element")))
+        return Storage("array", _element(index, owner, _field(hint, "element"), resolve))
     if hint.parent.type == "array_creation_expression":
-        return Storage("array", _element(index, owner, hint))
-    return _util(index, owner, hint, created=created)
+        return Storage("array", _element(index, owner, hint, resolve))
+    return _util(index, owner, hint, created=created, resolve=resolve)
 
 
 def declaration_type(decl):

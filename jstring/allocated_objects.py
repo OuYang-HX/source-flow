@@ -7,7 +7,7 @@ from .direct_calls import IndexLimit, Unresolved, _require, arguments, parameter
 from .domain import Address
 from .indexed_types import declaration_type
 from .model import children
-from .object_paths import (_Cache, _Capacity, _Frame, _NULL, _NUMBER, _Query, _base, _field,
+from .object_paths import (_Cache, _Capacity, _Class, _Frame, _NULL, _NUMBER, _Query, _base, _field,
                            _kind, _limit, _name, _stored, _visible)
 from .predicates import parts
 from .structure import SyntaxIndexExhausted
@@ -20,8 +20,8 @@ _VIEW = "expected a locally declared reference with a known allocated type"
 
 
 class _Allocated(_Query):
-    def __init__(self, flow):
-        super().__init__(flow, _Cache())
+    def __init__(self, flow, cache=None):
+        super().__init__(flow, cache if cache is not None else _Cache())
         self.hierarchy = Hierarchy(self)
 
     def metadata(self, owner):
@@ -39,6 +39,7 @@ class _Allocated(_Query):
             decl = frame.binding(base)
             _require(decl is not None, _VIEW)
             static = self.hierarchy.declared(frame.owner, declaration_type(decl))
+        _require(isinstance(self.heap[ref][0], _Class), _VIEW)
         allocated = self.heap[ref][0].owner
         _require(self.hierarchy.accepts(allocated, static), _VIEW)
         return allocated, static
@@ -65,6 +66,7 @@ class _Allocated(_Query):
     def matches(self, expected, value):
         if isinstance(expected, Owner):
             _require(value is _NULL or isinstance(value, Address) and value in self.heap and
+                     isinstance(self.heap[value][0], _Class) and
                      self.hierarchy.accepts(self.heap[value][0].owner, expected), _VIEW)
         else:
             _require((type(value) is bool if expected == "boolean" else value is _NUMBER), _VIEW)
@@ -100,6 +102,7 @@ class _Allocated(_Query):
         chain = self.hierarchy.lineage(owner)
         ancestors = tuple(self.metadata(c) for c in chain)
         fields = {k: v for info in ancestors for k, v in info.fields.items()}
+        _limit(inputs.named_child_count <= 32, "constructor argument list limit exceeded")
         args = children(inputs)
         _limit(len(args) <= 16, "constructor argument limit exceeded")
         context = self.context(frame, node)
@@ -140,6 +143,7 @@ class _Allocated(_Query):
             delegation = rows.pop(0)
             target, args = _field(delegation, "constructor"), _field(delegation, "arguments")
             _require(target.type == "super" and children(delegation) == [target, args], _CTOR)
+            _limit(args.named_child_count <= 32, "super argument list limit exceeded")
             for expr in children(args):
                 key = _name(expr)
                 _require(key in local, _CTOR)
@@ -189,10 +193,17 @@ class _Allocated(_Query):
 
 def describe(flow, file, node, unit, *, contract):
     result = dict(_base(node), dispatch="allocated", status="unsupported")
+    if contract == "mixed":
+        result.update(storage="indexed", accesses=[])
     try:
         _require(unit and unit.lang == "java" and isinstance(flow.resolver, TypedCalls),
                  "expected a Java object observation")
-        report = _Allocated(flow).describe(file, node, unit)
+        if contract == "mixed":
+            from .mixed_heap import MixedHeap
+            analysis = MixedHeap(flow, _Cache())
+        else:
+            analysis = _Allocated(flow)
+        report = analysis.describe(file, node, unit)
         report.update(status="solved", dispatch="allocated")
         report["assumptions"].append("exact local allocations, closed single class chain and plain direct interfaces")
         return report

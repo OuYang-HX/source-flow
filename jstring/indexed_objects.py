@@ -27,10 +27,13 @@ class _Indexed(_Query):
         super().__init__(flow, cache)
         self.accesses = {}
 
+    def storage_type(self, file, hint, *, created=False):
+        return declared(self.index, file, hint, created=created)
+
     def parameter_type(self, file, hint):
         if hint.type in {"generic_type", "array_type"}:
             if hint not in self.types:
-                self.types[hint] = declared(self.index, file, hint)
+                self.types[hint] = self.storage_type(file, hint)
             return self.types[hint]
         return super().parameter_type(file, hint)
 
@@ -62,8 +65,8 @@ class _Indexed(_Query):
 
     def new(self, frame, node, hint, depth):
         self.context(frame, node)
-        info = declared(self.index, frame.file, hint, created=True)
-        self.metadata(info.element)
+        info = self.storage_type(frame.file, hint, created=True)
+        self.check_element_type(info.element)
         self.types[node] = info
         ref = Address(frame.file, node, frame.context)
         _require(ref not in self.heap, "repeated indexed allocation")
@@ -91,6 +94,9 @@ class _Indexed(_Query):
                 self.reserve(size)
                 values.extend([_NULL] * size)
         return ref
+
+    def check_element_type(self, owner):
+        self.metadata(owner)
 
     def element(self, frame, node, info, depth):
         value = self.expr(frame, node, depth)

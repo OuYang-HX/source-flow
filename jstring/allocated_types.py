@@ -18,6 +18,7 @@ class Hierarchy(Classes):
         super().__init__(query.index)
         self.query = query
         self.interfaces = {}
+        self.checked_interfaces = set()
         self.signatures = {}
         self.groups = {}
 
@@ -49,17 +50,22 @@ class Hierarchy(Classes):
             result = tuple(self.declared(owner, h) for h in hints)
             _require(len(set(result)) == len(result), _CLASS)
             for interface in result:
-                node = interface.node
-                _require(node.type == "interface_declaration" and not node.has_error
-                         and not any(c.type == "extends_interfaces" for c in children(node)), _CLASS)
-                body = _field(node, "body")
-                _limit(body.descendant_count <= 1536, "interface declaration limit exceeded")
-                self.query.charge(body.descendant_count)
-                for item in children(body):
-                    _require(item.type == "method_declaration" and not item.child_by_field_name("body")
-                             and not _modifiers(item).intersection({"private", "static", "default"}), _CLASS)
+                self.check_interface(interface)
             self.interfaces[owner] = result
         return self.interfaces[owner]
+
+    def check_interface(self, interface):
+        if interface not in self.checked_interfaces:
+            node = interface.node
+            _require(node.type == "interface_declaration" and not node.has_error
+                     and not any(c.type == "extends_interfaces" for c in children(node)), _CLASS)
+            body = _field(node, "body")
+            _limit(body.descendant_count <= 1536, "interface declaration limit exceeded")
+            self.query.charge(body.descendant_count)
+            for item in children(body):
+                _require(item.type == "method_declaration" and not item.child_by_field_name("body")
+                         and not _modifiers(item).intersection({"private", "static", "default"}), _CLASS)
+            self.checked_interfaces.add(interface)
 
     def lineage(self, owner):
         if owner not in self._chains:

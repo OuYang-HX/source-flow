@@ -1,4 +1,4 @@
-# source-flow 0.95.0
+# source-flow 0.96.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -599,6 +599,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.96 Java 容器中的对象分派](evaluation/quality/mixed_heap.md)在单次 `object_paths` 查询中同时处理数组、列表、映射和具体类。可以跟到从容器取出的对象及其方法对字段的更新。
 
 [0.95 Java 实例分派](evaluation/quality/hierarchy.md)从局部对象的确切分配出发，追踪父类构造、字段与接口实现。PointerBench 的 74 对可比关系中，评测合并结果从 52 对增至 58 对。
 

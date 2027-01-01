@@ -218,10 +218,13 @@ def _bind(ev, file, node, fact, obj):
     if fact == "object_paths":
         if "dispatch" in obj:
             from .allocated_objects import describe
-            _shape(obj, "dispatch")
+            combined = "storage" in obj
+            _shape(obj, "dispatch", *(("storage",) if combined else ()))
+            if combined:
+                _require(type(obj["storage"]) is str and obj["storage"] == "indexed", "expected indexed storage")
             _require(type(obj["dispatch"]) is str and obj["dispatch"] == "allocated",
                      "expected exact allocation dispatch")
-            return describe, "allocated"
+            return describe, "mixed" if combined else "allocated"
         from .indexed_objects import describe
         _shape(obj, "storage")
         _require(type(obj["storage"]) is str and obj["storage"] == "indexed", "expected indexed storage")

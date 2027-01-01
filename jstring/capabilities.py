@@ -60,7 +60,8 @@ _EXAMPLES = {
                         {"model": "structure", "check": "leader", "token": "@", "mask": 1},
                         {"model": "sql-boolean", "nulls": "possible", "mask": 1},
                         {"model": "symbol", "symbol": "~", "region": "leading", "minimum": 1, "mask": 1}],
-    "object_paths": [{"storage": "indexed"}, {"dispatch": "allocated"}],
+    "object_paths": [{"storage": "indexed"}, {"dispatch": "allocated"},
+                     {"storage": "indexed", "dispatch": "allocated"}],
     "text_shape": [{"region": r, "symbol": "~", "minimum": 2}
                    for r in ("any", "leading", "trailing", "interior")] + [
         {"region": "any", "symbol": "~", "minimum": 2, "helpers": "locals"}],
