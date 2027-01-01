@@ -72,6 +72,13 @@ def _declarations(callers, file, root, lang):
     return names
 
 
+def remember(plans,key,value):
+    # Bounded to this decide_many call. No negative cache for failed lookups.
+    if len(plans)>=4:
+        plans.pop(next(iter(plans)))
+    plans[key] = value
+
+
 class _Paths:
     def __init__(self, callers, file, lang):
         self.callers = callers
@@ -161,7 +168,7 @@ class _Paths:
             raise Exhausted("context path depth exceeded")
         return None
 
-    def solve(self, node, options):
+    def solve(self, node, options, plans=None):
         entry = self.entry(options, "entry")
         owner = self.file, enclosing(node)
         self.function(owner)
@@ -172,7 +179,20 @@ class _Paths:
         self.function(target)
         model = options["model"]
         via = target if model == "reentry" else None
-        selected = self.route(owner, entry, ((self.file, node),), through=via)
+        last = ((self.file,node),)
+        # Only entry queries have a predecessor search independent of
+        # the selected callee. Recheck the target at every selection.
+        reuse = model=="entry" and plans is not None and owner!=entry
+        key = model,owner,entry,options.get("receiver")
+        cached = plans.get(key) if reuse else None
+        if cached is None:
+            selected = self.route(owner,entry,last,through=via)
+            if reuse:
+                prefix = selected[:-1] if selected else None
+                remember(plans,key,(prefix,self.visited,self.search.report()))
+        else:
+            prefix,self.visited,report = cached
+            selected = prefix+last if prefix is not None else None
         results = [("entry", entry, selected)]
         if model == "shared-target":
             other = self.entry(options, "other")
@@ -183,10 +203,10 @@ class _Paths:
         found = all(row["found"] for row in evidence)
         return dict(complete=True, status="solved", comparison="present" if found else "absent",
                     target=_point(*target), evidence=evidence, visited=self.visited,
-                    search=self.search.report())
+                    search=self.search.report() if cached is None else report)
 
 
-def describe(callers, file, node, lang, *, contract):
+def describe(callers, file, node, lang, *, contract, _plans=None):
     answer = dict(kind="call-contexts", model=contract["model"], status="unsupported",
                   comparison="unknown", complete=False, reasons=[], evidence=[],
                   assumptions=["explicit snapshot and named entries only, stable direct calls without aliases",
@@ -194,7 +214,7 @@ def describe(callers, file, node, lang, *, contract):
     try:
         _need(lang in _FUNCTIONS, "expected an ordinary procedure language")
         paths = _Paths(callers,file,lang)
-        answer.update(paths.solve(node,contract))
+        answer.update(paths.solve(node,contract,_plans))
         if paths.current:
             paths.current.evidence(answer,answer["assumptions"])
     except (Exhausted, IndexLimit, CallerIndexExhausted, SyntaxIndexExhausted, RecursionError) as exc:

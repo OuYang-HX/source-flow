@@ -1,0 +1,77 @@
+{
+  "answers": {
+    "java-entry-apart": "8d3357a6882b4afbb5571ea4487382fd49e03816604e268027346a449b3ba6b9",
+    "java-entry-same": "bd0aea5215a22cca3445a8236f073d1a9467591ffad52e33664a3abb97d298f0",
+    "java-entry-use-apart": "ede43fcc6b543b75984b7c121e0d50e10a6672857e74ca3bb5f675dc1d144e4a",
+    "java-entry-use-same": "6ace18ae9a5448c4f8b9aa474f5a7365693313977463859a917fb1b129bc4488",
+    "python-entry-apart": "307e9bdc1bad39cc3f79cbaf04aaffe76c016231b6585739446ca22bbba15137",
+    "python-entry-same": "c6e6a5b84ea12f1682dc3e5e9f9f77e9746b0cf7eadfb1c8997aa32653139601"
+  },
+  "engine": "c06cca12cee53739bc244a19ce3e590ea469198838c7536ffd7c2ea9af284455",
+  "registration": {
+    "inputs": {
+      "java-entry-apart": "de46be15e512f181e64be22fe32decac9d89ab499603decbbd74c55206b9dc7c",
+      "java-entry-same": "4107a5f162c5cbd6be2ea0bd61043f69dd810912fc8746200b8b40a6637405d5",
+      "java-entry-use-apart": "3aeb941c00aa2cb69e1602389eeeb977ac6efa33a341b78bc417cdd5afa3cf77",
+      "java-entry-use-same": "aace4fa4ae877530f2c8361532aceefcae3abab25a42888d0c7ffbc3247c4af4",
+      "python-entry-apart": "1097682cd173770ee4b0ee67b242b49fce0495614b69d45850d21815f580e248",
+      "python-entry-same": "d1f4e59e3f45edae500d03bd44d436a061df551f1482cc53165ba8231dd953fc"
+    },
+    "scripts": {
+      "entry_batch.py": "74aa60f93b67e79b43ea9129170fb3c193665aca54e0413e863e13cb3c0f4eaa",
+      "timed_batch.py": "edabda739dd35e044fa0b6870325bd535c734ef841283a68b7be0abc6ec7dcda"
+    }
+  },
+  "samplesNs": {
+    "java-entry-apart": [
+      22162600,
+      19654500,
+      22166100,
+      24916100,
+      18301400
+    ],
+    "java-entry-same": [
+      9390300,
+      6808900,
+      11916000,
+      9363700,
+      9460900
+    ],
+    "java-entry-use-apart": [
+      25135200,
+      22749900,
+      21388300,
+      26776500,
+      29870000
+    ],
+    "java-entry-use-same": [
+      11853200,
+      9212800,
+      9851000,
+      14035200,
+      11053300
+    ],
+    "python-entry-apart": [
+      27898700,
+      21967900,
+      26766900,
+      27977900,
+      26620200
+    ],
+    "python-entry-same": [
+      9235400,
+      6974500,
+      6950900,
+      7810800,
+      5895500
+    ]
+  },
+  "timesNs": {
+    "java-entry-apart": 22162600,
+    "java-entry-same": 9390300,
+    "java-entry-use-apart": 25135200,
+    "java-entry-use-same": 11053300,
+    "python-entry-apart": 26766900,
+    "python-entry-same": 6974500
+  }
+}

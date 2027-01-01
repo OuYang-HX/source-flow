@@ -2,7 +2,7 @@
 from hashlib import sha256
 
 from .argument_sources import _at
-from .call_contexts import _IDENTIFIER, _Paths, _need
+from .call_contexts import _IDENTIFIER, _Paths, _need, remember
 from .callers import CallerIndexExhausted, CallerIndexUnavailable
 from .decision_errors import Exhausted, Unsupported
 from .direct_calls import IndexLimit, Unresolved, _scope
@@ -78,7 +78,7 @@ def _resolve(callers,file,node,expected):
     return call,resolved[0],resolved[1],operation
 
 
-def describe(callers,file,node,lang,*,contract):
+def describe(callers,file,node,lang,*,contract,_plans=None):
     f = dict(kind="call-contexts",model="entry-use",complete=False,status="unsupported",comparison="unknown",
              assumptions=[NOTE,ROUTE],reasons=[])
     try:
@@ -95,7 +95,16 @@ def describe(callers,file,node,lang,*,contract):
             paths.current.observe(file,node)
         paths.function((file,owner))
         call,name,via,op = _resolve(callers,file,node,contract["ownerType"])
-        frames,hops = explore(paths,(file,owner),entry)
+        # Type spelling, operation and lexical scope were checked for
+        # this exact site. Only the predecessor subgraph can be shared.
+        origin = file,owner
+        key = "entry-use",origin,entry,contract.get("receiver")
+        route = _plans.get(key) if _plans is not None else None
+        if route is None:
+            route = explore(paths,origin,entry)
+            if _plans is not None:
+                remember(_plans,key,route)
+        frames,hops = route
     except (Exhausted,CallerIndexExhausted,IndexLimit,SyntaxIndexExhausted,RecursionError) as exc:
         return dict(f,status="exhausted",reasons=[str(exc) or "entry use limit exceeded"])
     except (Unsupported,Unresolved,CallerIndexUnavailable) as exc:
