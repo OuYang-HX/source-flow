@@ -5,13 +5,13 @@ from .review_inputs import _graph, _site
 from .review_queue import _clear
 
 
-def _inside(outer, sites):
+def _inside(outer, sites, *, allow_tail=False):
     if not _site(outer) or type(sites) is not list or not 1 <= len(sites) <= 8:
         return False
     end = outer["byteOffset"]["start"]
     for site in sites:
         if (not _site(site) or site["file"] != outer["file"] or end >= site["byteOffset"]["start"]
-                or site["byteOffset"]["end"] >= outer["byteOffset"]["end"]):
+                or site["byteOffset"]["end"] > outer["byteOffset"]["end"] - int(not allow_tail)):
             return False
         end = site["byteOffset"]["end"]
     return True
@@ -24,10 +24,13 @@ def check(f, side, path):
     site, arguments = f.get("site"), f.get("arguments")
     nodes, roots = f.get("nodes"), f.get("roots")
     masks = f.get("dependencies")
+    returning = "selection" in f
     if (f.get("scope") != "snapshot-return-components" or not _inside(entry, parameters)
-            or not _inside(site, arguments) or site["file"] != path or site["byteOffset"] != side.get("byteOffset")
+            or not _inside(site, arguments, allow_tail=returning) or site["file"] != path or site["byteOffset"] != side.get("byteOffset")
             or site["line"] != side.get("line") or type(nodes) is not list or type(roots) is not list
             or type(masks) is not list):
+        return "unverified", None
+    if returning and (f["selection"] != "return" or len(arguments) != 1):
         return "unverified", None
     inputs, outputs = f.get("inputMask"), f.get("outputMask")
     try:
@@ -55,4 +58,4 @@ def check(f, side, path):
             return "unverified", None
     except Unsupported:
         return "unverified", None
-    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, conditions)
+    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, conditions, returning)

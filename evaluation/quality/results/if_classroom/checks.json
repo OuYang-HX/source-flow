@@ -1,0 +1,109 @@
+{
+  "engine": "ef8210d71e915ac7708290e7738e616609e3f1ec233a5f23a2f33229a06a3132",
+  "receipt": "b01aac053bcc1769d3e661a44f981863176beb2f6918cf1790ddade47ea87a9f",
+  "registration": {
+    "harness": "0e889aecec1842e4bbec79f014504b46c0d59d80ec61187fe7af7c094a0a465f",
+    "inputs": "5d971d42e855b82eae154209ab7885a67f280653e8f860d2af3e952e49489677",
+    "locator": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+    "selector": "a90e4e455eeff783f7ec0a56e1a258c932d0740bd3d8ae2fe61bd209e82a7c04",
+    "upstream": "916bdac9f17b25f4edf6c53151589d7ab560f9fb"
+  },
+  "scores": {
+    "conditions": {
+      "calibration": {
+        "absent": 2,
+        "eligiblePositive": 7,
+        "fp": 6,
+        "inputs": 15,
+        "located": 12,
+        "positiveOnNegative": 1,
+        "present": 4,
+        "selected": 13,
+        "tn": 2,
+        "tp": 7,
+        "unknown": 9,
+        "unknownNegative": 5,
+        "unknownPositive": 4
+      },
+      "heldout": {
+        "absent": 1,
+        "eligiblePositive": 2,
+        "fp": 4,
+        "inputs": 7,
+        "located": 7,
+        "positiveOnNegative": 1,
+        "present": 1,
+        "selected": 6,
+        "tn": 1,
+        "tp": 2,
+        "unknown": 5,
+        "unknownNegative": 3,
+        "unknownPositive": 2
+      },
+      "total": {
+        "absent": 3,
+        "eligiblePositive": 9,
+        "fp": 10,
+        "inputs": 22,
+        "located": 19,
+        "positiveOnNegative": 2,
+        "present": 5,
+        "selected": 19,
+        "tn": 3,
+        "tp": 9,
+        "unknown": 14,
+        "unknownNegative": 8,
+        "unknownPositive": 6
+      }
+    },
+    "operands": {
+      "calibration": {
+        "absent": 2,
+        "eligiblePositive": 7,
+        "fp": 6,
+        "inputs": 15,
+        "located": 12,
+        "present": 2,
+        "selected": 13,
+        "tn": 2,
+        "tp": 7,
+        "unknown": 11,
+        "unknownNegative": 6,
+        "unknownPositive": 5
+      },
+      "heldout": {
+        "absent": 1,
+        "eligiblePositive": 2,
+        "fp": 4,
+        "inputs": 7,
+        "located": 7,
+        "selected": 6,
+        "tn": 1,
+        "tp": 2,
+        "unknown": 6,
+        "unknownNegative": 4,
+        "unknownPositive": 2
+      },
+      "total": {
+        "absent": 3,
+        "eligiblePositive": 9,
+        "fp": 10,
+        "inputs": 22,
+        "located": 19,
+        "present": 2,
+        "selected": 19,
+        "tn": 3,
+        "tp": 9,
+        "unknown": 17,
+        "unknownNegative": 10,
+        "unknownPositive": 7
+      }
+    }
+  },
+  "timesNs": {
+    "bind": 65050552,
+    "conditions": 8067057,
+    "locate": 74614415,
+    "operands": 59300156
+  }
+}

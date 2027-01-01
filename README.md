@@ -1,4 +1,4 @@
-# source-flow 0.100.0
+# source-flow 0.101.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -600,6 +600,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.101 返回值与 IFSpec](evaluation/quality/if_classroom.md)支持直接从返回语句倒查。22 个外部基准中，加条件后 8 个有确定结构答案，其中 2 个与语义标签不一致，14 个仍未知。
 
 [0.100 赋值条件](evaluation/quality/choice_slots.md)可分开查看传入值和选择赋值分支的条件，处理多个常量赋值由输入控制的情况。120 个教学文件的成对 PR 还保留了耗时与页面大小。
 

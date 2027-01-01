@@ -13,7 +13,7 @@ from .direct_calls import IndexLimit, Unresolved, arguments, parameters
 from .event_order import _Unknown
 from .named_callers import Search
 from .snapshot_components import _Snapshot
-from .structure import SyntaxIndexExhausted, enclosing
+from .structure import SyntaxIndexExhausted, enclosing, function_name
 
 
 def unknown(reason):
@@ -76,21 +76,42 @@ class _Entry(_Snapshot):
         return found
 
 
+def _returned(node, lang):
+    from .model import children
+    expected = "return_expression" if lang == "rust" else "return_statement"
+    if node.type != expected or node.has_error:
+        raise Unsupported("expected a complete return with one value")
+    items = children(node)
+    if lang == "go" and len(items) == 1 and items[0].type == "expression_list":
+        items = children(items[0])
+    if len(items) != 1 or any(c.type == "," for c in node.children):
+        raise Unsupported("expected one returned expression")
+    return tuple(items)
+
+
 def describe(callers, file, node, lang, *, contract):
     inputs, outputs = contract["inputMask"], contract["outputMask"]
     try:
-        if lang not in _LANGUAGES or node.type not in _CALL:
-            raise Unsupported("expected an entire positional call")
+        returning = contract.get("selection") == "return"
+        if lang not in _LANGUAGES or not returning and node.type not in _CALL:
+            raise Unsupported("expected a procedural value selection")
         if node.descendant_count > 4096 or node.end_byte - node.start_byte > 262144:
             raise Exhausted("argument dependency call limit exceeded")
-        actuals = arguments(node, lang)
+        actuals = _returned(node, lang) if returning else arguments(node, lang)
         selected = indices(outputs, len(actuals))
         args = tuple(actuals[i] for i in selected)
-        require_argument(args[0], lang)
+        if not returning:
+            require_argument(args[0], lang)
         owner = enclosing(node)
         if owner is None:
-            raise Unsupported("expected a call inside a procedure")
-        source, decl = _Paths(callers, file, lang).entry(contract, "entry")
+            raise Unsupported("expected a selection inside a procedure")
+        if (returning and contract.get("entryFile", file) == file
+                and function_name(owner, lang) == contract["entry"]):
+            # The enclosing declaration is an exact anchor. No dynamic
+            # dispatch is inferred from a method name at this boundary.
+            source, decl = file, owner
+        else:
+            source, decl = _Paths(callers, file, lang).entry(contract, "entry")
         if decl.descendant_count > 4096 or decl.end_byte - decl.start_byte > 262144:
             raise Exhausted("argument dependency entry limit exceeded")
         slots = [_at(source, p) for p in parameters(decl, callers.ev.language_of(source))]
@@ -125,6 +146,9 @@ def describe(callers, file, node, lang, *, contract):
                              "direct name-preserving calls in the supplied snapshot, primitive operations",
                              "no implicit control, dynamic dispatch, hidden aliases or concurrent effects",
                              "structural occurrence only, independent of reachability and cancellation"])
+    if returning:
+        result.update(selection="return")
+        result["assumptions"].append("the selected return expression only, conditional on reaching it")
     if conditions:
         result.update(conditions="definitions", valueDependencies=values, conditionDependencies=tests)
         result["assumptions"][2] = "control of alternative definitions only, no hidden aliases or concurrent effects"

@@ -1,0 +1,760 @@
+{
+  "answers": {
+    "item06": {
+      "decisions": {
+        "conditions": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a literal, local copy, primitive arithmetic or result arms"
+          ],
+          "status": "unsupported"
+        },
+        "operands": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a literal, local copy, primitive arithmetic or result arms"
+          ],
+          "status": "unsupported"
+        }
+      },
+      "hits": 2,
+      "matched": 1,
+      "returns": [
+        [
+          301,
+          313
+        ]
+      ],
+      "status": "located"
+    },
+    "item07": {
+      "decisions": {
+        "conditions": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a literal, local copy, primitive arithmetic or result arms"
+          ],
+          "status": "unsupported"
+        },
+        "operands": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a literal, local copy, primitive arithmetic or result arms"
+          ],
+          "status": "unsupported"
+        }
+      },
+      "hits": 2,
+      "matched": 1,
+      "returns": [
+        [
+          284,
+          296
+        ]
+      ],
+      "status": "located"
+    },
+    "item09": {
+      "decisions": {
+        "conditions": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a plain local assignment or positional parameter"
+          ],
+          "status": "unsupported"
+        },
+        "operands": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a plain local assignment or positional parameter"
+          ],
+          "status": "unsupported"
+        }
+      },
+      "hits": 3,
+      "matched": 1,
+      "returns": [
+        [
+          159,
+          168
+        ]
+      ],
+      "status": "located"
+    },
+    "item10": {
+      "decisions": {
+        "conditions": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a literal, local copy, primitive arithmetic or result arms"
+          ],
+          "status": "unsupported"
+        },
+        "operands": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a literal, local copy, primitive arithmetic or result arms"
+          ],
+          "status": "unsupported"
+        }
+      },
+      "hits": 1,
+      "matched": 1,
+      "returns": [
+        [
+          116,
+          128
+        ]
+      ],
+      "status": "located"
+    },
+    "item14": {
+      "decisions": {
+        "conditions": {
+          "comparison": "present",
+          "conditionDependencies": [
+            0
+          ],
+          "dependencies": [
+            1
+          ],
+          "reasons": [],
+          "status": "solved",
+          "valueDependencies": [
+            1
+          ]
+        },
+        "operands": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a primitive arithmetic or bitwise expression"
+          ],
+          "status": "unsupported"
+        }
+      },
+      "hits": 1,
+      "matched": 1,
+      "returns": [
+        [
+          118,
+          129
+        ]
+      ],
+      "status": "located"
+    },
+    "item15": {
+      "decisions": {
+        "conditions": {
+          "comparison": "present",
+          "conditionDependencies": [
+            0
+          ],
+          "dependencies": [
+            1
+          ],
+          "reasons": [],
+          "status": "solved",
+          "valueDependencies": [
+            1
+          ]
+        },
+        "operands": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a primitive arithmetic or bitwise expression"
+          ],
+          "status": "unsupported"
+        }
+      },
+      "hits": 1,
+      "matched": 1,
+      "returns": [
+        [
+          137,
+          148
+        ]
+      ],
+      "status": "located"
+    },
+    "item16": {
+      "decisions": {
+        "conditions": {
+          "comparison": "absent",
+          "conditionDependencies": [
+            0
+          ],
+          "dependencies": [
+            0
+          ],
+          "reasons": [],
+          "status": "solved",
+          "valueDependencies": [
+            0
+          ]
+        },
+        "operands": {
+          "comparison": "absent",
+          "dependencies": [
+            0
+          ],
+          "reasons": [],
+          "status": "solved"
+        }
+      },
+      "hits": 4,
+      "matched": 1,
+      "returns": [
+        [
+          102,
+          115
+        ]
+      ],
+      "status": "located"
+    },
+    "item18": {
+      "decisions": {
+        "conditions": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "argument dependency entry limit exceeded"
+          ],
+          "status": "exhausted"
+        },
+        "operands": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "argument dependency entry limit exceeded"
+          ],
+          "status": "exhausted"
+        }
+      },
+      "hits": 4,
+      "matched": 1,
+      "returns": [
+        [
+          138489,
+          138508
+        ]
+      ],
+      "status": "located"
+    },
+    "item19": {
+      "decisions": {
+        "conditions": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "argument dependency entry limit exceeded"
+          ],
+          "status": "exhausted"
+        },
+        "operands": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "argument dependency entry limit exceeded"
+          ],
+          "status": "exhausted"
+        }
+      },
+      "hits": 4,
+      "matched": 1,
+      "returns": [
+        [
+          140291,
+          140310
+        ]
+      ],
+      "status": "located"
+    },
+    "item20": {
+      "decisions": {},
+      "hits": 0,
+      "status": "size-limit"
+    },
+    "item21": {
+      "decisions": {},
+      "hits": 0,
+      "status": "size-limit"
+    },
+    "item22": {
+      "decisions": {
+        "conditions": {
+          "comparison": "absent",
+          "conditionDependencies": [
+            0
+          ],
+          "dependencies": [
+            0
+          ],
+          "reasons": [],
+          "status": "solved",
+          "valueDependencies": [
+            0
+          ]
+        },
+        "operands": {
+          "comparison": "absent",
+          "dependencies": [
+            0
+          ],
+          "reasons": [],
+          "status": "solved"
+        }
+      },
+      "hits": 2,
+      "matched": 1,
+      "returns": [
+        [
+          157,
+          166
+        ]
+      ],
+      "status": "located"
+    },
+    "item23": {
+      "decisions": {
+        "conditions": {
+          "comparison": "present",
+          "conditionDependencies": [
+            0
+          ],
+          "dependencies": [
+            1
+          ],
+          "reasons": [],
+          "status": "solved",
+          "valueDependencies": [
+            1
+          ]
+        },
+        "operands": {
+          "comparison": "present",
+          "dependencies": [
+            1
+          ],
+          "reasons": [],
+          "status": "solved"
+        }
+      },
+      "hits": 2,
+      "matched": 1,
+      "returns": [
+        [
+          157,
+          169
+        ]
+      ],
+      "status": "located"
+    },
+    "item24": {
+      "decisions": {
+        "conditions": {
+          "comparison": "present",
+          "conditionDependencies": [
+            0
+          ],
+          "dependencies": [
+            1
+          ],
+          "reasons": [],
+          "status": "solved",
+          "valueDependencies": [
+            1
+          ]
+        },
+        "operands": {
+          "comparison": "present",
+          "dependencies": [
+            1
+          ],
+          "reasons": [],
+          "status": "solved"
+        }
+      },
+      "hits": 2,
+      "matched": 1,
+      "returns": [
+        [
+          133,
+          142
+        ]
+      ],
+      "status": "located"
+    },
+    "item25": {
+      "decisions": {
+        "conditions": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a plain local assignment or positional parameter"
+          ],
+          "status": "unsupported"
+        },
+        "operands": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a plain local assignment or positional parameter"
+          ],
+          "status": "unsupported"
+        }
+      },
+      "hits": 1,
+      "matched": 1,
+      "returns": [
+        [
+          266,
+          275
+        ]
+      ],
+      "status": "located"
+    },
+    "item26": {
+      "decisions": {
+        "conditions": {
+          "comparison": "absent",
+          "conditionDependencies": [
+            0
+          ],
+          "dependencies": [
+            2
+          ],
+          "reasons": [],
+          "status": "solved",
+          "valueDependencies": [
+            2
+          ]
+        },
+        "operands": {
+          "comparison": "absent",
+          "dependencies": [
+            2
+          ],
+          "reasons": [],
+          "status": "solved"
+        }
+      },
+      "hits": 1,
+      "matched": 1,
+      "returns": [
+        [
+          235,
+          244
+        ]
+      ],
+      "status": "located"
+    },
+    "item27": {
+      "decisions": {
+        "conditions": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected ordinary branching assignments"
+          ],
+          "status": "unsupported"
+        },
+        "operands": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a plain local assignment or positional parameter"
+          ],
+          "status": "unsupported"
+        }
+      },
+      "hits": 1,
+      "matched": 1,
+      "returns": [
+        [
+          490,
+          501
+        ]
+      ],
+      "status": "located"
+    },
+    "item30": {
+      "decisions": {
+        "conditions": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "overridable instance method"
+          ],
+          "status": "unsupported"
+        },
+        "operands": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "overridable instance method"
+          ],
+          "status": "unsupported"
+        }
+      },
+      "hits": 3,
+      "matched": 1,
+      "returns": [
+        [
+          408,
+          419
+        ]
+      ],
+      "status": "located"
+    },
+    "item31": {
+      "decisions": {
+        "conditions": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected one same-file scalar return with direct positional arguments"
+          ],
+          "status": "unsupported"
+        },
+        "operands": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected one same-file scalar return with direct positional arguments"
+          ],
+          "status": "unsupported"
+        }
+      },
+      "hits": 3,
+      "matched": 1,
+      "returns": [
+        [
+          259,
+          279
+        ]
+      ],
+      "status": "located"
+    },
+    "item32": {
+      "decisions": {},
+      "hits": 2,
+      "matched": 2,
+      "returns": [
+        [
+          413,
+          422
+        ],
+        [
+          439,
+          448
+        ]
+      ],
+      "status": "return-count"
+    },
+    "item34": {
+      "decisions": {
+        "conditions": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a literal, local copy, primitive arithmetic or result arms"
+          ],
+          "status": "unsupported"
+        },
+        "operands": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "expected a literal, local copy, primitive arithmetic or result arms"
+          ],
+          "status": "unsupported"
+        }
+      },
+      "hits": 1,
+      "matched": 1,
+      "returns": [
+        [
+          364,
+          384
+        ]
+      ],
+      "status": "located"
+    },
+    "item36": {
+      "decisions": {
+        "conditions": {
+          "comparison": "present",
+          "conditionDependencies": [
+            1
+          ],
+          "dependencies": [
+            1
+          ],
+          "reasons": [],
+          "status": "solved",
+          "valueDependencies": [
+            0
+          ]
+        },
+        "operands": {
+          "comparison": "unknown",
+          "dependencies": [],
+          "reasons": [
+            "ambiguous local choice in an entry dependency"
+          ],
+          "status": "unsupported"
+        }
+      },
+      "hits": 1,
+      "matched": 1,
+      "returns": [
+        [
+          480,
+          489
+        ]
+      ],
+      "status": "located"
+    }
+  },
+  "excluded": [
+    "Aliasing-ControlFlow-Insecure",
+    "Aliasing-ControlFlow-secure",
+    "Aliasing-InterProcedural-Insecure",
+    "Aliasing-InterProcedural-secure",
+    "Aliasing-Nested-Insecure",
+    "Aliasing-Nested-secure",
+    "Aliasing-StrongUpdate-secure",
+    "ArraySizeStrongUpdate",
+    "Arrays-ImplicitLeak-Insecure",
+    "Arrays-ImplicitLeak-secure",
+    "ConditionalLekage",
+    "IFLoop2",
+    "IFMethodContract",
+    "StaticDispatching",
+    "simpleConditionalAssignmentEqual",
+    "simpleTypes",
+    "simpleTypesCastingError"
+  ],
+  "labels": {
+    "item06": {
+      "name": "Aliasing-Simple-Insecure",
+      "positive": true,
+      "split": "heldout"
+    },
+    "item07": {
+      "name": "Aliasing-Simple-secure",
+      "positive": false,
+      "split": "heldout"
+    },
+    "item09": {
+      "name": "ArrayCopyDirectLeak",
+      "positive": true,
+      "split": "calibration"
+    },
+    "item10": {
+      "name": "ArrayIndexSensitivity-secure",
+      "positive": false,
+      "split": "calibration"
+    },
+    "item14": {
+      "name": "BooleanOperations-Insecure",
+      "positive": true,
+      "split": "calibration"
+    },
+    "item15": {
+      "name": "BooleanOperations-secure",
+      "positive": false,
+      "split": "calibration"
+    },
+    "item16": {
+      "name": "CallContext",
+      "positive": false,
+      "split": "calibration"
+    },
+    "item18": {
+      "name": "Deepalias1",
+      "positive": true,
+      "split": "calibration"
+    },
+    "item19": {
+      "name": "Deepalias2",
+      "positive": false,
+      "split": "calibration"
+    },
+    "item20": {
+      "name": "Deepcall1",
+      "positive": true,
+      "split": "calibration"
+    },
+    "item21": {
+      "name": "Deepcall2",
+      "positive": false,
+      "split": "calibration"
+    },
+    "item22": {
+      "name": "DirectAssignment-secure",
+      "positive": false,
+      "split": "calibration"
+    },
+    "item23": {
+      "name": "DirectAssignment",
+      "positive": true,
+      "split": "calibration"
+    },
+    "item24": {
+      "name": "DirectAssignmentLeak",
+      "positive": true,
+      "split": "calibration"
+    },
+    "item25": {
+      "name": "HighConditionalIncrementalLeak-Insecure",
+      "positive": true,
+      "split": "heldout"
+    },
+    "item26": {
+      "name": "HighConditionalIncrementalLeak-secure",
+      "positive": false,
+      "split": "heldout"
+    },
+    "item27": {
+      "name": "IFLoop",
+      "positive": false,
+      "split": "calibration"
+    },
+    "item30": {
+      "name": "IFMethodContract2",
+      "positive": false,
+      "split": "heldout"
+    },
+    "item31": {
+      "name": "ObjectSensLeak",
+      "positive": false,
+      "split": "heldout"
+    },
+    "item32": {
+      "name": "Polynomial",
+      "positive": false,
+      "split": "calibration"
+    },
+    "item34": {
+      "name": "simpleArraySize",
+      "positive": true,
+      "split": "calibration"
+    },
+    "item36": {
+      "name": "simpleErasureByConditionalChecks",
+      "positive": false,
+      "split": "heldout"
+    }
+  }
+}

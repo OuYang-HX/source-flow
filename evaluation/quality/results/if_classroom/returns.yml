@@ -1,0 +1,6 @@
+id: outputs-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: return_statement
