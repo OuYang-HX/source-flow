@@ -34,7 +34,8 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
     if local_returns or text_returns:
         from .component_locals import _NOTE, pending
         if text_returns:
-            from .text_components import _NOTE
+            from .text_components import note
+            _NOTE = note(unit.lang)
             query.text_returns = True
         query.locals_pending = set()
         result["returns"] = "text" if text_returns else "locals"

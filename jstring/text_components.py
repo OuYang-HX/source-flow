@@ -10,7 +10,14 @@ from .ticket_returns import _binding
 _NOTE = ("ordinary primitive text and concatenation, no coercion or overloads, "
          "same-file synchronous single-return helpers, single-assignment text locals")
 _SHAPE = "expected an ordinary direct helper with text arguments and one text return"
-_LANGUAGES = _ECMA | {"java", "python", "go"}
+_LANGUAGES = _ECMA | {"java", "python", "go", "c", "cpp", "rust"}
+
+
+def note(lang):
+    if lang in {"c", "cpp", "rust"}:
+        from .native_origins import NOTE
+        return NOTE
+    return _NOTE
 
 
 def prepare(query):
@@ -72,6 +79,9 @@ def validate_actual(query, owner, node, depth=0):
     if node.type in _CALL:
         return True
     if node.type == "identifier":
+        if query.native_plan is not None:
+            _check(node in query.native_plans[owner.node].reads, _SHAPE)
+            return False
         _actual(query, owner, node)
         return False
     if node.type == "parenthesized_expression":

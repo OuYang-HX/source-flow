@@ -65,6 +65,7 @@ class _Local(_Transfer):
     expand = False
     text_returns = False
     go_builders = ()
+    native_plan = native_plans = None
     eager = False
 
     selected_operand = None
@@ -96,6 +97,10 @@ class _Local(_Transfer):
         if self.text_returns:
             from .text_components import prepare
             prepare(self)
+            if lang in {"c", "cpp", "rust"}:
+                from .native_origins import prepare as prepare_native
+                prepare_native(self, node)
+                return
         aliased = self.unit.component_alias
         if lang in _NATIVE:
             from .argument_native import check
@@ -115,6 +120,9 @@ class _Local(_Transfer):
             raise Unsupported("incomplete local definitions")
 
     def literal(self, node, lang):
+        if self.native_plan is not None:
+            # The closed native plan already validated the token and its encoding.
+            return "string" if node.type == "string_literal" else None
         if lang == "go" and node.type == "interpreted_string_literal" and node.end_byte - node.start_byte <= 1024:
             atom = scalar(node, lang)
             if atom["complete"] and atom["kind"] == "string":

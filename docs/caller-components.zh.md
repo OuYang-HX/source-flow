@@ -45,6 +45,8 @@ class Labels {
 
 适用于 Java 静态方法、JavaScript、TypeScript、TSX、ArkTS、Python、Go 的普通直接函数。假定普通文字拼接，没有隐式转换和重载。只接受同文件可唯一绑定的同步辅助函数、最多八条单次初始化和一处返回，也核对被丢弃的实参及未使用的初始化。存在无法解释的调用、递归、动态写入或预算不足时保留未决。此选项不与整数运算、范围和 C++ 写效果模型混用。详见[七种语法的手标对照](../evaluation/quality/text_origin.md)。
 
+C、C++ 和 Rust 的同一选项支持[只读文字声明与转交](../evaluation/quality/native_caption.md)。接收函数和辅助函数需在同文件内明确绑定。C 和 C++ 使用 `const char *`，Rust 使用 `&str`，遇到可写存储、分支或预处理保留复核。
+
 ## 追踪局部容器的别名与追加顺序
 
 ```java

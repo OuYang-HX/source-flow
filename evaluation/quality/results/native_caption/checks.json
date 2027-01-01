@@ -1,0 +1,50 @@
+{
+  "engine": "b324c3dfcddc2d7b4e579cff7e1947e2d8e1cf65f998517a05c83b806476721c",
+  "prior": "83b0d9ed7eed982425703f2c0aac916a815fb19729e16f2b060270e7c40c2b71",
+  "priorRaw": "5352c59cd2a970b13eabb5a181441454ee5f56c5602ca5100465e78ce1998c34",
+  "raw": "eae2fed5b7d00de1bd76f8df721b4927372e697cfc3644267c0727f2e18b7eba",
+  "registration": {
+    "cases": "a8f270dcd0367e1f5ed841ba0e6794b0f850257018fc2028a6d7566ebfa0d105",
+    "models": {
+      "new": {
+        "agreement": "expressions",
+        "boundary": "snapshot",
+        "callerIndex": "by-name",
+        "resolution": "direct-names",
+        "returns": "text",
+        "selection": "argument"
+      },
+      "old": {
+        "agreement": "expressions",
+        "boundary": "snapshot",
+        "callerIndex": "by-name",
+        "resolution": "direct-names",
+        "returns": "text",
+        "selection": "argument"
+      }
+    },
+    "scripts": {
+      "argument_selector.py": "c24fc8305afdf2704098cf90a953bfc84c38cf668b284cca71686b7969b94dab",
+      "call_observations.py": "b03880e4a6ab139c32a7ed05077eeebaced7008ae60c0266210d5c4f1337c7b9",
+      "experiment.py": "5bed0faa9e2d03f24a5e2394edd9af424ca8d396ac72d68043bc68d6331d76df",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "grammars.py": "f62dc68a15adac31f532cef5c6b12a9d06d9af7b08ac9d9912b1ec0c4fbf3624",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "native_caption_cases.py": "cc9651e139acd3944a6e98486a26acf38ba381641c54b3757e6293be5e1c75d6",
+      "native_caption_study.py": "aba394ab7099fbf66eb52540e1bc0e5d016e2ea374bd7fd0b170ce8b6ffb1d67",
+      "native_ribbons_fixed_study.py": "7a8b15c6c4764501ce13097983bd94cfc081c64ed6debe091b5411516fd8252c",
+      "origin_pair.py": "dc46716d76350370006faf062179b4d8933c09126df9547a5af38cea9d84b458",
+      "origin_trial.py": "35baf2dfe720a99b443479047c193fd9b98eb04406f7cf86fec7ee6a689be658",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f"
+    },
+    "selector": "de3776e84d9a3d8726eb5dcf3978d2a9b23fe7c00f7dbce4b7d86cc7e063dfcd"
+  },
+  "scores": "8a15456ceedb0fd454c0ed86a0bf1085aea2c7ec084ae09c7546206ebd248812",
+  "timesNs": {
+    "locate": 24486256,
+    "new": 77062323,
+    "newPage": 9205757,
+    "old": 50406630,
+    "oldPage": 8396407
+  }
+}

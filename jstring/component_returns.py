@@ -26,9 +26,9 @@ def describe(callers, file, node, unit, *, argument=False, eager=False, local_re
     result["assumptions"].append(
         "same-file direct positional calls only, helper parameters substituted by occurrence")
     if text_returns:
-        from .text_components import _NOTE
+        from .text_components import note
         result["returns"] = "text"
-        result["assumptions"].append(_NOTE)
+        result["assumptions"].append(note(unit.lang))
     elif local_returns:
         from .component_locals import _NOTE
         result["returns"] = "locals"
@@ -74,6 +74,9 @@ class _Expressions(_Local):
         return answer
 
     def expand_children(self, node, row, frame):
+        if self.native_plan is not None and node.type == "identifier":
+            from .native_origins import read
+            return read(self, node, row, frame)
         if node.type in _CALL:
             if self.accumulators and frame is None:
                 from .accumulator_origins import candidate, components
@@ -114,7 +117,8 @@ class _Expressions(_Local):
         fn = call.child_by_field_name("function") or call.child_by_field_name("name")
         key = _name(fn)
         _check(children(call) == [fn, call.child_by_field_name("arguments")]
-               and not owner.bindings.issues and not owner.bindings.declaration(fn), _SHAPE)
+               and (self.native_plan is not None or not owner.bindings.issues)
+               and not owner.bindings.declaration(fn), _SHAPE)
         target = self.callers.resolver.resolve(file, call)
         minimum = 0 if self.locals_pending is not None else 1
         _check(target.file == file and minimum <= len(target.arguments) <= 8, _SHAPE)
@@ -126,19 +130,27 @@ class _Expressions(_Local):
         callee = self.callers.unit_for(target.unit, lang)
         # The local prefix has its own scalar syntax and effect checks below.
         # Follow the same storage contract as the entry component graph.
-        if self.locals_pending is not None:
+        if self.native_plan is not None:
+            from .native_origins import plan
+            checked = plan(self, callee)
+            _check(checked.result is not None and checked.params == target.params, _SHAPE)
+            signature = checked.params
+        elif self.locals_pending is not None:
             signature = self.signature(file, callee, component_storage=True)
         else:
             signature = self.signature(file, callee)
-        _check(signature == target.params and not callee.bindings.issues, _SHAPE)
+        _check(signature == target.params and (self.native_plan is not None or not callee.bindings.issues), _SHAPE)
         _scope(self, file, owner, target, key)
         definitions = None
         if self.locals_pending is not None:
-            if self.text_returns:
-                from .text_components import bindings
+            if self.native_plan is not None:
+                returned, definitions = checked.result, checked.values
             else:
-                from .component_locals import bindings
-            returned, definitions = bindings(self, target, lang)
+                if self.text_returns:
+                    from .text_components import bindings
+                else:
+                    from .component_locals import bindings
+                returned, definitions = bindings(self, target, lang)
             self.locals_pending.update((row["id"], decl) for decl in definitions)
         else:
             returned = _return_value(target, lang)
