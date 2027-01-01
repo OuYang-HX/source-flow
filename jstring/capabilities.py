@@ -131,6 +131,8 @@ _EXAMPLES = {
              transitions=[[1,0],[0,1]],accepting="01")],
     "argument_relation": [dict(model="index", minParameter=0, maxParameter=10),
                           dict(model="window", minParameter=0, maxParameter=10),
+                          dict(model="window", minParameter=0, maxParameter=10,
+                               dialect="postgresql", nulls="excluded", entry="sheet"),
                           dict(model="tail", minParameter=0, maxParameter=3, countIndex=1, fixed=2, unit=2, extra=1),
                           dict(model="storage", minParameter=0, maxParameter=10, unit=3, extra=2),
                           dict(model="multiaffine", minParameter=1, maxParameter=4, forms=[[1, -1, 0]]),

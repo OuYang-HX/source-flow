@@ -309,6 +309,8 @@ def _relation(f, side, path):
         return "unknown", None
     site = f.get("site")
     model, nodes, roots = f.get("model"), f.get("nodes"), f.get("roots")
+    sql = side["language"] == "sql"
+    scope = "sql-projection-components" if sql else "snapshot-return-components"
     if model in FORM_MODELS:
         from .inequalities import verify
         if not verify(f):
@@ -321,7 +323,7 @@ def _relation(f, side, path):
     if (not _site(site) or site["file"] != path or site["byteOffset"] != side.get("byteOffset")
             or type(roots) is not list or type(nodes) is not list or len(roots) != size
             or not all(type(i) is int and 0 <= i < len(nodes) for i in roots) or roots[0] != 0
-            or f.get("scope") != "snapshot-return-components" or type(f.get("callerCases")) is not int
+            or f.get("scope") != scope or type(f.get("callerCases")) is not int
             or not 1 <= f["callerCases"] <= 64 or type(f.get("tests")) is not list
             or len(f["tests"]) != f["callerCases"]):
         return "unverified", None
@@ -335,17 +337,23 @@ def _relation(f, side, path):
                 or pos["byteOffset"]["end"] >= site["byteOffset"]["end"]):
             return "unverified", None
         end = pos["byteOffset"]["end"]
-    if _graph(f, path, nodes[0]["site"]["byteOffset"], bounds=True, roots=roots):
+    if _graph(f, path, nodes[0]["site"]["byteOffset"], bounds=True, roots=roots, dependency=sql):
         return "unverified", None
+    if sql:
+        from .sql_relation import verify
+        if not verify(f,path):
+            return "unverified", None
     if model == "tail":
         from .argument_tail import verify
         if not verify(f):
             return "unverified", None
-        return None, (model, f["tail"]["policyTag"])
+        return None, (model, f["tail"]["policyTag"], f["bindingTag"] if sql else None)
     if "tail" in f:
         return "unverified", None
     if model not in FORM_MODELS and "numeric" in f and not _margins(model, f["numeric"], len(roots)):
         return "unverified", None
+    if sql:
+        return None, (model, f["bindingTag"])
     return None, (model, size, count) if model in FORM_MODELS else model
 
 

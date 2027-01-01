@@ -1,0 +1,35 @@
+[
+  {
+    "contract": {
+      "countIndex": 1,
+      "dialect": "postgresql",
+      "entry": "sheet",
+      "extra": 1,
+      "fixed": 2,
+      "maxParameter": 3,
+      "minParameter": 0,
+      "model": "tail",
+      "nulls": "excluded",
+      "unit": 2
+    },
+    "cwe": 234,
+    "exact": 21,
+    "fact": "argument_relation",
+    "guardFailures": 0,
+    "guards": 8,
+    "inputs": 29,
+    "kind": "invocation",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 12,
+    "positive": 9,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "mark-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

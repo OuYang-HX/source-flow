@@ -347,6 +347,14 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
         extra = ("unit", "extra") if model == "storage" else ("forms",) if model in FORM_MODELS else ()
         if model == "tail":
             extra = ("unit", "extra", "fixed", "countIndex")
+        if "dialect" in obj:
+            from .call_contexts import _IDENTIFIER
+            from .sql_relation import describe
+            extra += ("dialect","nulls","entry")
+            _require(obj["dialect"]=="postgresql" and obj.get("nulls")=="excluded"
+                     and type(obj.get("entry")) is str and len(obj["entry"])<=63
+                     and _IDENTIFIER.fullmatch(obj["entry"]),
+                     "expected PostgreSQL, non-null integer columns and an explicit input name")
         _shape(obj, "model", "minParameter", "maxParameter", *extra)
         _require(_int(obj["minParameter"], -32767, 32767) <= _int(obj["maxParameter"], -32767, 32767),
                  "expected ordered integer endpoints")
@@ -1156,6 +1164,8 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
+        elif fact == "argument_relation" and "dialect" in obj:
+            answer = describe(ev, file, node, lang, contract=requirement)
         elif fact in ("argument_dependency", "argument_policy") and obj.get("selection") == "columns":
             answer = describe(ev, file, node, lang, contract=requirement)
         elif fact in ("argument_dependency", "argument_policy"):

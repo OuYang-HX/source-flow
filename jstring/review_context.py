@@ -304,6 +304,8 @@ def _fact_summary(side: dict) -> dict:
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,
                         callerCases=fact["callerCases"], failed=failed, openParameters=fact["openParameters"],
                         arguments=[fact["nodes"][i]["site"]["byteOffset"] for i in fact["roots"]])
+            if fact["scope"]=="sql-projection-components":
+                info.update(entryLine=fact["entry"]["line"],inputs=len(fact["parameters"]))
             if fact["model"]=="tail":
                 layout = fact["tail"]
                 info.update(fixed=layout["fixed"],countIndex=layout["countIndex"],

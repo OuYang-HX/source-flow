@@ -22,18 +22,19 @@ def _receipt(f,tail):
                     f["site"],f["nodes"],f["tests"],f["assumptions"],f["comparison"]])
 
 
-def select(args,contract):
+def select(args,contract,*,terms=False):
     fixed,index = contract["fixed"],contract["countIndex"]
     if len(args)<fixed:
         raise Unsupported("missing fixed argument of a counted tuple")
-    # The normal argument reader rejects named, spread and packed arguments.
-    # Reject any remaining ambiguity in how the written list is partitioned.
-    parts = [n for n in args[0].parent.children if not n.is_extra][1:-1]
-    if parts and parts[-1].type==",":
-        parts.pop()
-    if (len(parts)!=2*len(args)-1 or tuple(parts[::2])!=args
-            or any(n.type!="," for n in parts[1::2])):
-        raise Unsupported("ambiguous argument boundaries")
+    # SQL already checked separators before unwrapping terms. The ordinary
+    # call reader rejects named, spread and packed arguments separately.
+    if not terms:
+        parts = [n for n in args[0].parent.children if not n.is_extra][1:-1]
+        if parts and parts[-1].type==",":
+            parts.pop()
+        if (len(parts)!=2*len(args)-1 or tuple(parts[::2])!=args
+                or any(n.type!="," for n in parts[1::2])):
+            raise Unsupported("ambiguous argument boundaries")
     return args[index],dict(fixed=fixed,countIndex=index,positions=[list(n.byte_range) for n in args])
 
 

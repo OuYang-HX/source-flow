@@ -61,6 +61,25 @@ def _measure(projection, roots, contract):
                 tests=cases, numeric=numeric)
 
 
+def solve(data,nodes,roots,contract):
+    """Caller DAGs and ordinary SQL projections share the same integer domain."""
+    model = contract["model"]
+    bounds = (contract["minParameter"], contract["maxParameter"])
+    if model in FORM_MODELS:
+        from .inequalities import measure
+        if model == "multiaffine":
+            from .multiaffine import Projection, margin
+            result = measure(Projection(data,nodes,bounds), roots, contract["forms"], margin=margin)
+        else:
+            result = measure(_Projection(data,nodes,bounds), roots, contract["forms"])
+    else:
+        result = _measure(_Projection(data,nodes,bounds), roots, contract)
+        result["axes"] = [*AXES[model], "remaining"]
+    if model in ("storage","tail"):
+        result["numeric"].update(unit=contract["unit"], extra=contract["extra"])
+    return result
+
+
 def describe(callers, file, node, lang, *, contract):
     model = contract["model"]
     try:
@@ -91,24 +110,11 @@ def describe(callers, file, node, lang, *, contract):
             query.selected_operand = args
         roots, _ = query.trace_roots(args, True)
         pending(query)
-        bounds = (contract["minParameter"], contract["maxParameter"])
-        data = callers.ev._data
-        if model in FORM_MODELS:
-            from .inequalities import measure
-            if model == "multiaffine":
-                from .multiaffine import Projection, margin
-                result = measure(Projection(data,query.nodes,bounds), roots, contract["forms"], margin=margin)
-            else:
-                result = measure(_Projection(data,query.nodes,bounds), roots, contract["forms"])
-        else:
-            result = _measure(_Projection(data,query.nodes,bounds), roots, contract)
-            result["axes"] = [*AXES[model], "remaining"]
+        result = solve(callers.ev._data,query.nodes,roots,contract)
     except (Exhausted, CallerIndexExhausted, IndexLimit, SyntaxIndexExhausted, _Limit, RecursionError) as exc:
         return dict(unknown(str(exc) or "argument relation nesting limit exceeded"), status="exhausted")
     except (Unsupported, CallerIndexUnavailable, Unresolved, _Unknown) as exc:
         return unknown(str(exc) or "unsupported joint argument expression")
-    if model in ("storage","tail"):
-        result["numeric"].update(unit=contract["unit"], extra=contract["extra"])
     answer = dict(result, kind="argument-relation", model=model, scope="snapshot-return-components",
                 complete=True, status="solved", reasons=[], site=dict(file=file, **position(node)),
                 indexUsed=query.indexed, invocations=query.invocations, openParameters=query.open_parameters,
