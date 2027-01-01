@@ -41,7 +41,7 @@ def _fact_summary(side: dict) -> dict:
         for key in ("symbols", "blocks", "variables"):
             if key in fact:
                 info[key] = len(fact[key])
-        if "query" in fact:
+        if name=="syntax" and "query" in fact:
             info["statements"] = len(fact["query"]["statements"])
         if fact.get("kind") == "return-sites":
             info["returnSites"] = len(fact.get("sites", []))
@@ -444,6 +444,8 @@ def _fact_summary(side: dict) -> dict:
                         routes=brief(fact))
             if fact["model"]=="callback-overlap":
                 info.update(protection=fact["protection"],matching=list(fact["matching"]))
+            if fact["model"]=="callback-schedule":
+                info.update(query=fact["query"],matching=list(fact["matching"]))
         if name == "receiver_identity" and fact["complete"]:
             info.update(comparison=fact["comparison"], conditional=True, evidenceCount=len(fact["evidence"]))
         if name == "routine_profile" and fact["complete"]:

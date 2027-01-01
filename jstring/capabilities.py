@@ -237,6 +237,8 @@ _EXAMPLES = {
                       dict(model="exception-escape", branches="zero-tests",entry="service",receiver="exact"),
                       dict(model="callback-overlap",protection="locks",register="listen",branches="zero-tests",
                            read="look",write="mark",enter="cover",leave="uncover"),
+                      dict(model="callback-schedule",query="blocked",register="listen",branches="zero-tests",
+                           read="look",write="mark",enter="cover",leave="uncover"),
                       dict(model="shared-callback", register="listen", branches="zero-tests"),
                       dict(model="callback-operation", register="listen", operation="stamp", branches="zero-tests")],
     "receiver_identity": [{"model": "cpp-this"}],

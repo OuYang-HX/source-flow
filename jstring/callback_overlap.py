@@ -22,14 +22,22 @@ NOTES = {"locks": _COMMON+["initially empty sets of balanced non-reentrant locks
                           "initially empty idempotent channel masks"]}
 
 
+def semantics(model):
+    if model=="callback-schedule":
+        from . import callback_schedule
+        return "query",callback_schedule.NOTES,callback_schedule.summarize
+    return "protection",NOTES,summarize
+
+
 def bind(obj):
     from .call_contexts import _IDENTIFIER
     from .contracts import _require,_shape
     keys = ("register",*ROLES)
-    _shape(obj,"model","protection","branches",*keys)
-    _require(type(obj["protection"]) is str and obj["protection"] in NOTES and obj["branches"]=="zero-tests"
+    field,notes,_ = semantics(obj["model"])
+    _shape(obj,"model",field,"branches",*keys)
+    _require(type(obj[field]) is str and obj[field] in notes and obj["branches"]=="zero-tests"
              and all(type(obj[k]) is str and _IDENTIFIER.fullmatch(obj[k]) for k in keys)
-             and len(set(obj[k] for k in keys))==len(keys),"expected distinct access roles and lock or mask semantics")
+             and len(set(obj[k] for k in keys))==len(keys),"expected distinct callback roles and a known protection or scheduling query")
     return dict(obj)
 
 
@@ -84,7 +92,7 @@ class _Access(setup._Path):
         return [dict(self.trace(fn),site=_at(self.file,expr),channel=channel) for expr,channel,fn in found]
 
 
-def accesses(row,bit,locks):
+def accesses(row,bit,locks,*,all_steps=False):
     """A concrete zero, an interned nonzero, or one arbitrary nonzero input."""
     held = set()
     result = []
@@ -95,6 +103,8 @@ def accesses(row,bit,locks):
             result.append((i,role,resource,frozenset(held)))
         else:
             _check(key!=VARIABLE,"expected a constant protection key")
+            if all_steps:
+                result.append((i,role,key,frozenset(held)))
             entering = role=="enter"
             if locks:
                 _check((key in held)!=entering,"unbalanced lock transition")
@@ -123,21 +133,25 @@ def _index(events,locks):
     return by_key,nonzero,writes,protected
 
 
+def candidates(role,key,index):
+    by_key,nonzero,writes,_ = index
+    bits = nonzero if key==VARIABLE else by_key.get(key,0)
+    if key>0:
+        bits |= by_key.get(VARIABLE,0)
+    return bits & writes if role=="read" else bits
+
+
 def _pair(left,index,locks,peer):
-    by_key,nonzero,writes,protected = index
+    protected = index[3]
     for i,role,key,held in left:
         if not locks and peer in held:
             continue
-        candidates = nonzero if key==VARIABLE else by_key.get(key,0)
-        if key>0:
-            candidates |= by_key.get(VARIABLE,0)
-        if role=="read":
-            candidates &= writes
+        bits = candidates(role,key,index)
         if locks:
             for lock in held:
-                candidates &= ~protected.get(lock,0)
-        if candidates:
-            return [i,(candidates & -candidates).bit_length()-1]
+                bits &= ~protected.get(lock,0)
+        if bits:
+            return [i,(bits & -bits).bit_length()-1]
     return None
 
 
@@ -154,14 +168,16 @@ def summarize(registrations,mode):
 
 
 def describe(callers,file,node,lang,*,contract):
-    mode = contract["protection"]
-    f = dict(kind="call-contexts",model="callback-overlap",branches="zero-tests",protection=mode,
-             assumptions=list(NOTES[mode]),comparison="unknown",complete=False,status="unsupported",reasons=[])
+    field,notes,solve = semantics(contract["model"])
+    mode = contract[field]
+    f = dict(kind="call-contexts",model=contract["model"],branches="zero-tests",
+             assumptions=list(notes[mode]),comparison="unknown",complete=False,status="unsupported",reasons=[])
+    f[field] = mode
     try:
         owner = enclosing(node)
         initial = _Access(callers,file,lang,owner,contract)
         registrations = initial.registrations(node)
-        f.update(**summarize(registrations,mode),registrations=registrations,policyTag=digest(contract),
+        f.update(**solve(registrations,mode),registrations=registrations,policyTag=digest(contract),
                  owner=_at(file,owner),site=_at(file,node),status="solved",complete=True)
         f["evidenceTag"] = digest(f)
     except (Exhausted,IndexLimit,SyntaxIndexExhausted,RecursionError) as exc:

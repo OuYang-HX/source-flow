@@ -518,7 +518,7 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
             _shape(obj,*keys)
             _require(obj["branches"]=="zero-tests","expected zero-tests on direct exception calls")
             return describe,dict(obj)
-        if model=="callback-overlap":
+        if model in ("callback-overlap","callback-schedule"):
             from .callback_overlap import bind,describe
             return describe,bind(obj)
         if model in ("shared-callback", "callback-operation"):

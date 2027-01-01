@@ -1,4 +1,4 @@
-# source-flow 0.233.0
+# source-flow 0.234.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -619,6 +619,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.234 双回调交错调度](evaluation/quality/callback_schedule.md) 检查两个访问能否同时就绪，或两条路径是否会相互等待。
 
 [0.233 双回调资源访问](evaluation/quality/callback_overlap.md) 按回调独立输入、访问时的持锁集合或单向屏蔽，筛查同键且含写入的访问对。
 

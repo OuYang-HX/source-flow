@@ -16,7 +16,7 @@ def _check(fact, side, path):
     if model=="exception-escape":
         from .exception_call_review import verify
         return verify(fact,side,path)
-    if model=="callback-overlap":
+    if model in ("callback-overlap","callback-schedule"):
         from .callback_overlap_review import verify
         return verify(fact,side,path)
     if model in ("shared-callback", "callback-operation"):
@@ -66,7 +66,7 @@ def brief(fact):
     if fact.get("model")=="exception-escape":
         from .exception_calls import brief as explain
         return explain(fact)
-    if fact.get("model")=="callback-overlap":
+    if fact.get("model") in ("callback-overlap","callback-schedule"):
         from .callback_overlap_review import brief as explain
         return explain(fact)
     if fact.get("model") in ("shared-callback", "callback-operation"):
