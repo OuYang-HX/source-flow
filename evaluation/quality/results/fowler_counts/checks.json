@@ -1,0 +1,107 @@
+{
+  "engine": "3847e52e2d7995c3c3e161ef175bfd9748a72c23e12740599ae9fe005043bdec",
+  "receipt": "956de426b3e13d998557ddb65fe5484e5c874aed4a649200459d15fb23c4a0b9",
+  "registration": {
+    "answers": "0add6c87dffd4b1e6f8f8dbc6ba34b2515ac03c790212fafd33661e622122070",
+    "previous": {
+      "files": {
+        "basic.toml": "a82c7e233451cd7cfe0c3d817f3a1ab44478bb81ae62432efdd515fa8370275e",
+        "nullsubexpr.toml": "cd812e7e8fa0469253b34f0db93b5883c9d8b9740fc4f7825a38e7df880a4eed",
+        "repetition.toml": "8c09164f064b3db81309c53483863bdcec493781644de162416e9f485e772615"
+      },
+      "script": "1ae26c4b74c2fdfcfb6d695798b4c2bfcafa502bc928a10ec48dca47e91cf612",
+      "suite": "fde4946d4a3cb367338a21493ec91ec7106a12b4"
+    },
+    "script": "7ff997190fb88a2351515d20656ee58804ec3cb5e661acd35c6cec32ccd9a90f"
+  },
+  "scores": {
+    "after": {
+      "calibration": {
+        "eligible": 182,
+        "negative": 9,
+        "options": 3,
+        "partial": 72,
+        "positive": 173,
+        "tn": 9,
+        "total": 257,
+        "tp": 166,
+        "unknown_yes": 7
+      },
+      "heldout": {
+        "eligible": 61,
+        "negative": 8,
+        "options": 4,
+        "partial": 23,
+        "positive": 53,
+        "tn": 8,
+        "total": 88,
+        "tp": 51,
+        "unknown_yes": 2
+      },
+      "total": {
+        "eligible": 243,
+        "negative": 17,
+        "options": 7,
+        "partial": 95,
+        "positive": 226,
+        "tn": 17,
+        "total": 345,
+        "tp": 217,
+        "unknown_yes": 9
+      }
+    },
+    "before": {
+      "calibration": {
+        "eligible": 182,
+        "negative": 9,
+        "options": 3,
+        "partial": 72,
+        "positive": 173,
+        "tn": 6,
+        "total": 257,
+        "tp": 118,
+        "unknown_no": 3,
+        "unknown_yes": 55
+      },
+      "heldout": {
+        "eligible": 61,
+        "negative": 8,
+        "options": 4,
+        "partial": 23,
+        "positive": 53,
+        "tn": 1,
+        "total": 88,
+        "tp": 30,
+        "unknown_no": 7,
+        "unknown_yes": 23
+      },
+      "total": {
+        "eligible": 243,
+        "negative": 17,
+        "options": 7,
+        "partial": 95,
+        "positive": 226,
+        "tn": 7,
+        "total": 345,
+        "tp": 148,
+        "unknown_no": 10,
+        "unknown_yes": 78
+      }
+    },
+    "changes": {
+      "calibration": {
+        "gained": 51
+      },
+      "heldout": {
+        "gained": 28
+      },
+      "total": {
+        "gained": 79
+      }
+    }
+  },
+  "timesNs": {
+    "counted": 9833876,
+    "plain": 4657643
+  }
+}

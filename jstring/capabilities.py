@@ -75,6 +75,8 @@ _EXAMPLES = {
     "object_paths": [{"scope": "members"}, {"scope": "completion"}, {"storage": "indexed"}, {"dispatch": "allocated"},
                      {"storage": "indexed", "dispatch": "allocated"}],
     "text_acceptance": [
+        dict(actual=dict(kind="counted",pattern="^[a-z]{2,6}$"),
+             expected=dict(kind="pattern",pattern="[a-z]+"), relation="missing"),
         dict(actual=dict(kind="allow",case="exact",words=["ochre","blue"]),
              expected=dict(kind="pattern",pattern="red|blue"),relation="excess"),
         dict(actual=dict(kind="pattern",pattern="blue"),

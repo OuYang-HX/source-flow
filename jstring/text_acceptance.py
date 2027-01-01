@@ -25,6 +25,14 @@ def _compile(spec):
     from .contracts import _require, _shape
     _require(type(spec) is dict and type(spec.get("kind")) is str, "expected an acceptance condition")
     kind = spec["kind"]
+    if kind == "counted":
+        from .counted_words import compile_counted
+        _shape(spec, "kind", "pattern")
+        try:
+            recognize, cost = compile_counted(spec["pattern"])
+        except ValueError:
+            _require(False, "unsupported bounded whole-word pattern")
+        return spec.copy(), recognize, cost
     if kind == "pattern":
         from .regular_words import compile_word
         _shape(spec, "kind", "pattern")
@@ -150,7 +158,7 @@ def check(f, side, path):
     kinds = (f.get("actualKind"), f.get("expectedKind"))
     proof = f.get("evidence")
     if (_NOTE not in f["assumptions"] or direction not in _DIRECTIONS
-            or any(k not in ("allow","deny","pattern") for k in kinds)
+            or any(k not in ("allow","deny","pattern","counted") for k in kinds)
             or type(params) is not list or len(params)>16 or type(size) is not int or not 1 <= size <= _LIMIT
             or not all(_point(p,path) for p in params)
             or type(proof) is not list or not 1 <= len(proof) <= 256

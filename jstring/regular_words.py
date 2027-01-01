@@ -97,7 +97,9 @@ class _Compiler:
         return start, end
 
     def term(self, depth):
-        start, end = self.atom(depth)
+        return self.quantify(*self.atom(depth))
+
+    def quantify(self, start, end):
         if self.peek() not in _REPEAT:
             return start, end
         op = self.take()
@@ -132,7 +134,7 @@ class _Compiler:
             start, end = entry, exit_state
         return start, end
 
-    def closure(self, start, accept):
+    def closure(self, start, accept, enabled=None):
         """Retain only consuming states and acceptance, visiting each state once."""
         pending = [start]
         seen = ready = 0
@@ -145,15 +147,20 @@ class _Compiler:
             if state == accept or state in self.edges:
                 ready |= bit
             pending.extend(self.epsilon[state])
+            if enabled and state in enabled:
+                pending.append(enabled[state])
         return ready
+
+    def ready(self, start, accept, *, first=False):
+        return self.closure(start, accept)
 
     def build(self):
         start, accept = self.choice(0)
         _require(self.peek() is None)
-        initial = self.closure(start, accept)
+        initial = self.ready(start, accept, first=True)
         final = 1 << accept
         # A transition already includes every following zero-width step.
-        moves = {1 << state: (test, self.closure(dest, accept))
+        moves = {1 << state: (test, self.ready(dest, accept))
                  for state, (test, dest) in self.edges.items()}
 
         def match(text):
