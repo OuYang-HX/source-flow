@@ -209,6 +209,12 @@ def _fact_summary(side: dict) -> dict:
             info.update(edges=len(fact["edges"]), openParameters=len(fact["openParameters"]),
                         scope=fact["scope"], indexed=fact["indexUsed"])
             info["depth"] = max((e["depth"] for e in fact["edges"]), default=0)
+        if name == "text_shape" and fact["complete"]:
+            info.update(conditional=True, comparison=fact["comparison"], region=fact["region"],
+                        minimum=fact["minimum"], matching=len(fact["matching"]), inputs=fact["inputs"],
+                        excluded=len(fact["excluded"]),
+                        changesMatch=[i for i, p in enumerate(fact["parameters"]) if p["changesMatch"]],
+                        changesReach=[i for i, p in enumerate(fact["parameters"]) if p["changesReach"]])
         if name == "handle_state" and fact["complete"]:
             from .handle_protocol import brief
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,

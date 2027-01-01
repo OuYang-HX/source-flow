@@ -74,7 +74,7 @@ def _prefix(ins, node, ir, multiple):
     return () if len(arglist) == 1 and _strip(arglist[0]) == node else None
 
 
-def _domain(flow, file, node, unit, *, expressions=False, composed=False):
+def _domain(flow, file, node, unit, *, expressions=False, composed=False, observe_argument=False):
     fn, lang = unit.node, unit.lang
     expect(lang in _TEXT and (expressions or node.type == "identifier") and len(file) <= 1024
            and fn.type in {"method_declaration", "function_declaration", "function_definition"}
@@ -102,7 +102,7 @@ def _domain(flow, file, node, unit, *, expressions=False, composed=False):
     formals = parameters(fn, lang)
     if lang == "go":
         from .go_text_choices import check
-        check(flow, file, fn, node, ir.bindings, composed=composed)
+        check(flow, file, fn, node, ir.bindings, composed=composed, observe_argument=observe_argument)
     expect(not ir.reasons and len(formals) == len(ir.params), "incomplete local instructions")
     return formals
 

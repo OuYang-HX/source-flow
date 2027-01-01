@@ -45,6 +45,8 @@ _EXAMPLES = {
     ],
     "stable_constraints": [{"copies": "composed"}, {"copies": "piecewise"}],
     "invocations": [{"maximum": 2}],
+    "text_shape": [{"region": r, "symbol": "~", "minimum": 2}
+                   for r in ("any", "leading", "trailing", "interior")],
     "handle_state": [{"model": mode, "acquire": "issue", "use": "color", "release": "retire"}
                      for mode in ("released-use", "lost-reference")],
     "call_contexts": [{"model": "entry", "entry": "tick"}, {"model": "reentry", "entry": "tick"},

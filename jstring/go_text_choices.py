@@ -43,7 +43,7 @@ def _imports(root):
     return names
 
 
-def check(flow, file, fn, selected, bindings, *, composed=False):
+def check(flow, file, fn, selected, bindings, *, composed=False, observe_argument=False):
     root = flow.ev.root_of(file)
     expect(fn.parent == root and not root.has_error, "expected a top-level Go function")
     if root.descendant_count > 200_000 or root.end_byte > 262144:
@@ -99,7 +99,7 @@ def check(flow, file, fn, selected, bindings, *, composed=False):
             calls.append(item)
     if composed:
         from .go_composed import check_types
-        return check_types(flow, file, fn, selected, bindings, imports, tail)
+        return check_types(flow, file, fn, selected, bindings, imports, tail, observe_argument=observe_argument)
     if calls:
         # Never follow the call or use its return value. Resolve the name
         # solely to rule out conversions, function variables and other calls.

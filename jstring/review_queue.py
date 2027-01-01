@@ -164,6 +164,9 @@ def _equal(item, name, order):
 
 def select(report: dict, question: str) -> tuple[list[dict], dict]:
     """Return original pending items in order, deferring only proved equality."""
+    if question in ("text-shape", "handle-state"):
+        from .review_observations import select_observations
+        return select_observations(report, question)
     if question == "call-contexts":
         from .review_routes import select_routes
         return select_routes(report)
@@ -171,7 +174,8 @@ def select(report: dict, question: str) -> tuple[list[dict], dict]:
         from .review_inputs import select_inputs
         return select_inputs(report, bounds=question == "argument-bounds")
     if type(question) is not str or question not in _QUESTIONS:
-        raise ValueError("expected argument-inputs, argument-bounds, call-contexts, boolean-change or text-change")
+        raise ValueError("expected argument-inputs, argument-bounds, call-contexts, handle-state, text-shape, "
+                         "boolean-change or text-change")
     name, alignment, orders = _QUESTIONS[question]
     if (type(report) is not dict or report.get("mode") != "paired" or report.get("analyses") != [name]
             or report.get("contractApplied") is not True or report.get(alignment) not in orders

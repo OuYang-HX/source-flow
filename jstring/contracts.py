@@ -181,6 +181,14 @@ def _text_model(choice):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "text_shape":
+        from .text_shape import REGIONS, describe, symbol
+        _shape(obj, "region", "symbol", "minimum")
+        _require(type(obj["region"]) is str and obj["region"] in REGIONS, "expected a text region")
+        _require(symbol(obj["symbol"]), "expected a single Unicode scalar")
+        _require(type(obj["minimum"]) is int and 1 <= obj["minimum"] <= 1024,
+                 "expected a minimum from 1 to 1024")
+        return describe, dict(obj)
     if fact == "handle_state":
         from .call_contexts import _IDENTIFIER
         from .handle_protocol import describe
@@ -829,6 +837,10 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
         elif key_ranges or ordered_index or (fact == "number_bits" and "budget" in obj):
             answer = describe(ev, file, node, contract=requirement)
+        elif fact == "text_shape":
+            with strict_decisions():
+                unit = view._unit(enclosing(node), lang)
+                answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
         elif fact in ("call_contexts", "handle_state"):
             with strict_decisions():
                 answer = describe(view._ensure_callers(), file, node, lang, contract=requirement)
@@ -886,7 +898,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         strict_issue = (transfer or compare_condition or key_ranges or ordered_index
                         or (fact == "boolean_outcomes" and type(obj.get("inputs")) is str)
                         or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth",
-                                    "source_complexity", "receiver_identity", "call_contexts", "handle_state"))
+                                    "source_complexity", "receiver_identity", "call_contexts", "handle_state", "text_shape"))
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
         reason = legacy_failure(ex)
@@ -896,7 +908,11 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             answer = unknown(reason)
         if fact == "argument_sources" and "choices" in obj:
             answer = _text_model(obj["choices"]).unknown(reason)
-        if (transfer or fact == "argument_sources" and "choices" in obj) and isinstance(ex, (Exhausted, RecursionError)):
+        if fact == "text_shape":
+            from .text_shape import unknown
+            answer = unknown(reason)
+        if (transfer or fact == "text_shape" or fact == "argument_sources" and "choices" in obj
+                ) and isinstance(ex, (Exhausted, RecursionError)):
             answer["status"] = "exhausted"
     if fact == "finite_assertions" and answer.get("complete"):
         answer = _detach_visits(answer)

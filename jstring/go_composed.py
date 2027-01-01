@@ -1,6 +1,6 @@
 """Go syntax and static primitive checks for the shared helper evaluator."""
 from .decision_errors import Exhausted
-from .direct_calls import parameters
+from .direct_calls import arguments, parameters
 from .guard_values import expect
 from .guards import _MAX_DEPTH, _strip
 from .model import children
@@ -48,7 +48,15 @@ def prepare_entry(paths, node):
             paths.prepare(item, paths.unit, (fn,))
 
 
-def check_types(flow, file, fn, selected, bindings, imports, tail):
+_RESERVED = frozenset(b"""
+    bool byte complex64 complex128 error float32 float64 int int8 int16 int32 int64 rune
+    string uint uint8 uint16 uint32 uint64 uintptr any comparable true false iota nil
+    append cap clear close complex copy delete imag len make max min new panic print
+    println real recover init _
+""".split())
+
+
+def check_types(flow, file, fn, selected, bindings, imports, tail, *, observe_argument=False):
     """Reject mismatches even on excluded rows and skipped Boolean operands."""
     name = fn.child_by_field_name("name")
     index = flow.resolver._index("go")
@@ -80,6 +88,14 @@ def check_types(flow, file, fn, selected, bindings, imports, tail):
         callee = expr.child_by_field_name("function")
         expect(callee and callee.type == "identifier" and callee.text not in imports
                and not bindings.declaration(callee), "uncertain Go callee")
+        if observe_argument and expr == terminal and index.absent_go_name(file, callee):
+            # The selected value is observed before transfer of control.
+            # Only a single unqualified, otherwise unbound destination may
+            # be supplied by the rest of the package. Never assume its return.
+            args = arguments(expr, "go")
+            expect(callee.text not in _RESERVED and len(args) == 1 and _strip(args[0]) == selected
+                   and expression(args[0], depth + 1) is str, "expected a single Go text argument")
+            return None
         target = flow.resolver.resolve(file, expr)
         expect(target.file == file and target.unit.type == "function_declaration"
                and target.unit.parent == fn.parent, "expected a same-file Go function")

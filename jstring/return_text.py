@@ -164,11 +164,11 @@ def unknown(reason=None):
     return data
 
 
-def describe(flow, file, node, unit, *, alignment=None):
+def describe(flow, file, node, unit, *, alignment=None, observe_argument=False):
     data = unknown()
     try:
         expect(unit.lang in _ECMA | {"python", "java", "go"}, _SHAPE)
-        formals = _domain(flow, file, node, unit, expressions=True, composed=True)
+        formals = _domain(flow, file, node, unit, expressions=True, composed=True, observe_argument=observe_argument)
         paths = _Returns(file, unit, flow)
         if unit.lang == "go":
             from .go_composed import prepare_entry

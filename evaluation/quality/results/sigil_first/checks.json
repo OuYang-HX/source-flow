@@ -1,0 +1,33 @@
+{
+  "engine": "0674c66e2bc3c7155e239dac1c6d099a7b46aa25d6b0441cc985a65ed2300e31",
+  "raw": "274e850c945ae3e206ae5d17799467e53bafceb977ffbc16c9ee0a848ac686f8",
+  "registration": {
+    "cases": "1cab254a789e79c4394e1f4ed27bdb3595c98e953fdf298255e98783faf3f3a6",
+    "models": {
+      "interior-1": 164,
+      "interior-2": 165,
+      "leading-1": 160,
+      "leading-2": 161,
+      "trailing-1": 162,
+      "trailing-2": 163
+    },
+    "scripts": {
+      "call_observations.py": "b03880e4a6ab139c32a7ed05077eeebaced7008ae60c0266210d5c4f1337c7b9",
+      "experiment.py": "5bed0faa9e2d03f24a5e2394edd9af424ca8d396ac72d68043bc68d6331d76df",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "grammars.py": "f62dc68a15adac31f532cef5c6b12a9d06d9af7b08ac9d9912b1ec0c4fbf3624",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "sigil_cases.py": "0ba2c2c790a12fd1b7e8d5909c6e64fc466b093f7afc5b6445705efa1b38e0e2",
+      "sigil_study.py": "383f94dc15f9eab3fb38ca82ee7723f2face5f30d77f3f6f092bee82936db0b2"
+    },
+    "selector": "4d4bd8347aa96738f575855b21fca4121ad601bf11c9886780838e552a6ab242"
+  },
+  "scores": "a5c526fadae7d8b3371be1cc56016a74a63f91846dc4caa4970325472cac9621",
+  "timesNs": {
+    "locate": 99143460,
+    "plain": 15956176,
+    "queue": 40800788,
+    "review": 366205079
+  }
+}

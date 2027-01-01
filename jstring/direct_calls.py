@@ -500,6 +500,12 @@ class _Native:
         if bad_dirs:
             self.tables = {f: table for f, table in self.tables.items() if go_directory(f) not in bad_dirs}
 
+    def absent_go_name(self, file, fn):
+        """A missing package entry differs from an ambiguous or invalid one."""
+        return (self.lang == "go" and fn.type == "identifier" and file in self.tables
+                and fn.text not in self.imports.get(file, ())
+                and _name(fn, self.lang) not in self.tables[file])
+
     def lookup(self, file, fn):
         _require(fn.type == "identifier" and fn.text not in self.imports.get(file, ()),
                  "expected an unqualified function")
