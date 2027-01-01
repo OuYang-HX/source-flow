@@ -290,7 +290,7 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
     model = contract["model"]
     release = model in disposition.RELEASE_MODELS
     if model == "views":
-        from .handle_views import NOTE
+        from .handle_views import COHORTS, NOTE
         answer["check"] = contract["check"]
         release = contract["check"].startswith("release-")
     if release:
@@ -304,6 +304,10 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
     }.get(model)
     if model == "views":
         answer["assumptions"].append(NOTE)
+        if contract["check"] in COHORTS:
+            answer["assumptions"].append("views survive loss of a name, withdrawal revokes just one identity")
+            if contract["check"] == "prior-views":
+                answer["assumptions"].append("only views issued before the last mark on this owner are required to end")
     if assumption:
         answer["assumptions"].append(assumption)
     try:
@@ -383,6 +387,10 @@ def brief(fact):
     result = dict(selectedHandle=selected, handles=len(fact["handles"]), eventCount=len(events), sites=sites)
     if model == "views":
         result.update(check=fact["check"], selectedOwner=idx, viewPath=list(fact["viewPath"]))
+        if "pendingViews" in fact:
+            result.update(liveViews=len(fact["liveViews"]), pendingViews=len(fact["pendingViews"]))
+            if "markEvent" in fact:
+                result["markLine"] = events[fact["markEvent"]]["sites"][-1]["line"]
     if model == "typestate":
         result.update(selectedState=fact["selectedState"], transitions=len(fact["history"])-1)
     return result

@@ -108,7 +108,8 @@ def _replay(events, path, model, hidden):
                 return None
             pending = None
             states[idx] = "lost"
-        elif role == "refresh" and model == "views" and idx in slots.values():
+        elif role in ("refresh","mark","withdraw") and model == "views" and (
+                idx in slots.values() or role == "withdraw" and len(sites)>1 and local_views.get(idx)==sites[0]):
             if states[idx] != "live":
                 return None
         elif role == "transition" and model == "typestate" and idx in slots.values():

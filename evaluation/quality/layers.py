@@ -57,7 +57,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "rewrites": "1ad680bf158fe845ebb7036d47d29c3863937b76d40c89a21e7d6a20b60453f6",
           "album_names": "61ba57d97a8eb4e0ef0c762e01531240c78f970d7c4bf77ec23855a45fc93b74",
           "view_frames": "73c9f1d36bb1a1537b9d9501d9081b9a5c15cd9c9b04b06d8234f8f8a156f98a",
-          "event_requirement": "614b94135fde67624a70d2de970019ade0a0cedb07e7b982c436018a2d7ef153"}
+          "event_requirement": "614b94135fde67624a70d2de970019ade0a0cedb07e7b982c436018a2d7ef153",
+          "view_obligations": "733aacd426118018e9b28a879074dba02e547821373ddacae97fdbea1c3d8e28"}
 
 
 def measures(folder):

@@ -1,7 +1,8 @@
 """Dependent drawing frames. Versions belong to roots, not to variable slots."""
 from .decision_errors import Unsupported
 
-EXTRA = {"owner-ended": (), "expired-view": ("refresh",),
+COHORTS = {"live-views": ("refresh","withdraw"), "prior-views": ("refresh","withdraw","mark")}
+EXTRA = {**COHORTS, "owner-ended": (), "expired-view": ("refresh",),
          "release-view": (), "release-borrowed": ("otherAcquire",),
          "release-invalid": ("otherAcquire",), "release-marked": ("clear",)}
 NOTE = ("each derived identity is a proper view of exactly one drawing, "
@@ -37,6 +38,7 @@ def assess(check, events):
     roots, parents, born, creation = [], [], [], []
     versions, refreshed, closed, dirty = {}, {}, {}, {}
     borrowed = set()
+    withdrawn, marks = set(), {}
     for i,event in enumerate(events):
         idx, role = event["handle"], event["role"]
         _need(role in roles and ("parent" in event) == (role == "derive"))
@@ -51,7 +53,7 @@ def assess(check, events):
                 parent = event["parent"]
                 _need(type(parent) is int and 0<=parent<idx)
                 root = roots[parent]
-                _need(root not in closed and (parent==root or born[parent]==versions[root]))
+                _need(parent not in withdrawn and root not in closed and (parent==root or born[parent]==versions[root]))
             else:
                 parent, root = None, idx
                 versions[root] = 0
@@ -64,8 +66,14 @@ def assess(check, events):
             continue
         _need(idx < len(roots))
         root = roots[idx]
-        _need(root not in closed and (root==idx or born[idx]==versions[root]))
-        if role == "use":
+        _need(idx not in withdrawn and root not in closed and (root==idx or born[idx]==versions[root]))
+        if role == "withdraw":
+            _need(idx != root)
+            withdrawn.add(idx)
+        elif role == "mark":
+            _need(idx == root)
+            marks[root] = i
+        elif role == "use":
             dirty[root] = i
         else:
             _need(root==idx)
@@ -84,7 +92,19 @@ def assess(check, events):
         chain.append(parents[chain[-1]])
     root = chain[-1]
     expired = root != idx and born[idx] != versions[root]
-    if check == "owner-ended":
+    if check in COHORTS:
+        _need(root == idx and root not in closed)
+        # Lost bindings are not revocations. Withdrawals affect one identity
+        # regardless of its aliases. A refresh advances just this owner's clock.
+        live = [h for h,r in enumerate(roots) if r==root and h!=root
+                and h not in withdrawn and born[h]==versions[root]]
+        if check == "prior-views":
+            _need(root in marks)
+            pending = [h for h in live if creation[h] < marks[root]]
+        else:
+            pending = live.copy()
+        witness = creation[pending[0]] if pending else None
+    elif check == "owner-ended":
         witness = closed.get(root)
     elif check == "expired-view":
         _need(root not in closed)
@@ -106,6 +126,10 @@ def assess(check, events):
                   borrowed=root in borrowed, ownerEnded=root in closed, expired=expired,
                   marked=root in dirty, ownerVersion=versions[root],
                   viewVersion=versions[root] if root==idx else born[idx])
+    if check in COHORTS:
+        fields.update(liveViews=live, pendingViews=pending)
+        if check == "prior-views":
+            fields["markEvent"] = marks[root]
     return witness is not None, fields, witness
 
 
@@ -115,6 +139,6 @@ def signature(fact):
     for name,expected in fields.items():
         value = fact.get(name)
         _need(type(value) is type(expected) and value==expected)
-        if name=="viewPath":
+        if name in ("viewPath","liveViews","pendingViews"):
             _need(all(type(x) is int for x in value))
     return "views", fields["check"]
