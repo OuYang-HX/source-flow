@@ -35,7 +35,7 @@ jobs:
       - name: Install only prebuilt dependencies
         run: uv sync --locked --no-build --no-install-project
       - name: Run unit and integration tests
-        run: uv run --no-sync python -B -m unittest discover -s tests -v
+        run: uv run --no-sync python -B -m evaluation.parallel_check --jobs 3
       - name: Check expected values for all labeled examples
         run: uv run --no-sync python evaluate.py
       - name: Check paired branches and independent choices
