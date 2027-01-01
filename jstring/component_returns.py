@@ -104,7 +104,13 @@ class _Expressions(_Local):
             current = current.parent
         _check(target.unit != self.unit.node, "recursive component return")
         callee = self.callers.unit_for(target.unit, lang)
-        _check(self.signature(file, callee) == target.params and not callee.bindings.issues, _SHAPE)
+        # The local prefix has its own scalar syntax and effect checks below.
+        # Follow the same storage contract as the entry component graph.
+        if self.locals_pending is not None:
+            signature = self.signature(file, callee, component_storage=True)
+        else:
+            signature = self.signature(file, callee)
+        _check(signature == target.params and not callee.bindings.issues, _SHAPE)
         _scope(self, file, owner, target, key)
         definitions = None
         if self.locals_pending is not None:

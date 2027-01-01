@@ -38,3 +38,9 @@ python -m jstring review --head HEAD --after hits.json --capture X \
 页头的 `queue.retainedByReason` 用第一项阻碍原因解释保留数。`input` 表示有形参参与，`choice` 表示存在选择，`unknown` 表示求解不完整，`unverified` 包括选区或报告不满足本策略的前提。读取 `queue.selected` 和 `omitted` 检查待处理的条目数。空队列仍输出可审计的页头，调用方可以不把空页发给模型。
 
 前提是提供的快照和名称解析约定适用于这个问题。该视图只处理实参的书写来源，不证明表达式值必相同、运行路径必达、形参由外部控制或提交符合安全策略。图里没有表达的控制依赖和调用效果仍要单独检视。
+
+## 跨入带局部变量的辅助函数
+
+将上面实参来源命令里的 `"returns":"expressions"` 改成 `"returns":"locals"`，可继续追踪同文件内简单辅助函数里的顺序定义。遇到不支持的写入或不完整的来源图仍会保留记录。见[适用范围和配对测量](../evaluation/quality/helper.md)。
+
+建议按 PR 一起提交同一快照的候选位置，再按 `context-pages` 的页上限发送。只发送有条目的页，另行保留原始报告与分流统计。不要按候选位置裁掉查询所需的调用文件。

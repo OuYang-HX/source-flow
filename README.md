@@ -592,6 +592,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
 
+[0.81 辅助函数内的局部定义](evaluation/quality/helper.md)支持 `returns: "locals"`。从实参追入同文件直接调用，按调用位置区分每次实参，最多追踪 16 条顺序初始化。保留旧模式，建议按 PR 批量交付检视记录。
+
 [0.80 实参来源分流](evaluation/quality/input_queue.md)支持 `--queue argument-inputs`。只暂缓来源无选择且全部是字面量的位置。160 道新题比只看顶层摘要多保留 20 个应检视位置。单条报告的页头开销可能抵消字节节约。
 
 [0.79 条件事实](evaluation/quality/field.md)新增 [C++ 当前实例身份](docs/receiver-identity.zh.md)和[显式均匀分布下的 SQL 索引范围](docs/sql-range-work.zh.md)。两者都只读取源码，合计验证了 48 道常规题和 16 道保护题。

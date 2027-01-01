@@ -65,3 +65,23 @@ class ComponentLocals(unittest.TestCase):
         reply = inspect(src, "choose()")
         self.assertEqual(reply["reason"], "exhausted", reply)
         self.assertFalse(fact(reply)["nodes"])
+
+    def test_structural_storage_does_not_infer_rust_width(self):
+        for stmt, reason in (("let y = x + 3;", "solved"),
+                             ("let y: i32 = x * 2;", "solved"),
+                             ("let y = &x;", "unsupported"),
+                             ("let y: i64 = x as i64;", "unsupported"),
+                             ("let mut y = x;", "unsupported"),
+                             ("let y = x as i32;", "unsupported")):
+            with self.subTest(statement=stmt):
+                src = ("fn pixel(x:i32)->i32{" + stmt + " y}\n"
+                       "fn paint(size:i32){draw(pixel(size));}\n")
+                start = src.index("pixel(size)")
+                mode = dict(boundary="function", selection="argument", returns="locals", operators="eager")
+                req = Request("art.rs", start, start + len("pixel(size)"), "argument_sources", mode)
+                result = Inspector({"art.rs": src}).decide(req).to_dict()
+                self.assertEqual(result["reason"], reason, result)
+                if reason == "solved":
+                    self.assertEqual(fact(result)["comparison"], "parameter-component")
+                else:
+                    self.assertFalse(fact(result)["nodes"])

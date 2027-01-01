@@ -49,7 +49,7 @@ class _Transfer(_Query):
     def has_result(self):
         return bool(self.paths)
 
-    def signature(self, file, unit, *, aliased=None):
+    def signature(self, file, unit, *, aliased=None, component_storage=False):
         owner = unit.node
         if owner not in self.signatures:
             if (len(self.signatures) >= self.limits.functions or owner.descendant_count > 4096
@@ -58,7 +58,10 @@ class _Transfer(_Query):
             self.spend(1 + owner.descendant_count)
             if unit.lang in _NATIVE:
                 from .argument_native import check
-                check(self.callers, file, unit)
+                if component_storage:
+                    check(self.callers, file, unit, components=True, direct=True)
+                else:
+                    check(self.callers, file, unit)
             if unit.lang in {"javascript", "typescript", "tsx", "arkts"}:
                 # A non-strict function can mutate a formal through its
                 # arguments object or a captured reference to that object.
