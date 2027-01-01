@@ -1,0 +1,39 @@
+{
+  "engine": "158ec23ace1affba4cbdeaddc921d527cbec53d90a05c6e922403eefcf779756",
+  "raw": "ee0baee18c2a486866f85f69f83b08fb7d5f75492c4769801b4fccb6c2a1046e",
+  "registration": {
+    "original": {
+      "cases": "2495f1307b1f685a5389d88ea32134fa8bfb890d15fcb0763d5a002a050492e4",
+      "models": {
+        "json-duplicates": 235,
+        "json-first-last": 436,
+        "json-object": 1287,
+        "json-reserved": 1289,
+        "json-syntax": 1286
+      },
+      "scripts": {
+        "call_observations.py": "b03880e4a6ab139c32a7ed05077eeebaced7008ae60c0266210d5c4f1337c7b9",
+        "experiment.py": "5bed0faa9e2d03f24a5e2394edd9af424ca8d396ac72d68043bc68d6331d76df",
+        "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+        "grammars.py": "f62dc68a15adac31f532cef5c6b12a9d06d9af7b08ac9d9912b1ec0c4fbf3624",
+        "ink_json_forms.py": "b5d084d7f770893c27c58cd012048e0b4936eb8f043fa248de9b7d1c73800c93",
+        "ink_json_pairs.py": "de3fe016f41d69b16ce724be5808a6afe301d0571bce72c827e91356fccb8a4d",
+        "ink_json_study.py": "75e664aa03aef377cd3e7f7de4e8c748d04e46dcc3d0db7c9dbcb6a715ff6a52",
+        "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+        "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+        "separator_cases.py": "379bcad8028a476fa5518ce90e62fe955e39ea288b20bea1bc06f77ae2b4f093"
+      },
+      "selector": "8c0cab2930c8ff8d6c09678e96216082b7ad72fb721c101086591221f9d85f41"
+    },
+    "previous": "9679109efd99a8109d57f32a9e86ee3e4f76b81506b08ace22ebd29f908da679",
+    "rule": "3cbc9e47981babc7a37bf30d977531446e9979d978baebd224b8f2473bf25572",
+    "script": "1e89356cb30fa24ff070af58f001d2d762267d98d6ba3f5fe12e7f9e989c92cf"
+  },
+  "scores": "4a7742cbfdb73a1893a91486324a057586b9ddcda7537a4ef580af7c60670468",
+  "timesNs": {
+    "locateC": 11688634,
+    "plain": 20022869,
+    "queue": 39983227,
+    "review": 420541682
+  }
+}

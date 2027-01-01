@@ -65,17 +65,19 @@ def unknown(reason=None):
     return _public(return_text.unknown(reason))
 
 
-def partition(flow, file, node, unit, _plans, local_helpers=False, transforms=False):
+def partition(flow, file, node, unit, _plans, local_helpers=False, transforms=False, *, common_literals=False):
     key = file, node, local_helpers, transforms
+    if common_literals:
+        key += ("common-literals",)
     saved = _plans.pop(key, None) if _plans is not None else None
     if saved is None:
         observe = _Observation()
         if unit.lang in ("c", "cpp", "rust") and not (local_helpers or transforms):
             from .native_text_choices import describe as native
-            base = native(flow, file, node, unit, observe)
+            base = native(flow,file,node,unit,observe,common_literals=common_literals)
         else:
             base = return_text.describe(flow, file, node, unit, alignment=observe, observe_argument=True,
-                                        local_helpers=local_helpers, transforms=transforms)
+                                        local_helpers=local_helpers, transforms=transforms, common_literals=common_literals)
     else:
         base, observe = saved
     answer = base

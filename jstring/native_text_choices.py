@@ -27,14 +27,14 @@ def _partition(formals, values):
                 comparison="fixed" if len(groups) == 1 else "varies")
 
 
-def describe(flow, file, node, unit, observe):
+def describe(flow, file, node, unit, observe, *, common_literals=False):
     data = unknown()
     data["scope"] = "composed-text"
     data["assumptions"].append("ordinary UTF-8 text literals and built-in choices, no macros or encoding changes")
     data["assumptions"].append("the final direct call accepts the selected text without conversion")
     try:
         formals, bindings = plan(flow.ev.root_of(file), unit.node, node, unit.lang)
-        values, notes, steps = evaluate(unit.lang, formals, bindings, node)
+        values, notes, steps = evaluate(unit.lang, formals, bindings, node, common_literals=common_literals)
         result = _partition(formals, values)
     except (Unsupported, Exhausted) as exc:
         data.update(status=exc.reason.value, reasons=[str(exc)])

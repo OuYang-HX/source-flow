@@ -11,7 +11,7 @@ _FIELDS = {
     "boolean_outcomes": {"inputs", "nulls"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
-    "text_structure": {"helpers", "transforms", "model", "alphabet", "initial", "transitions", "accepting", "token", "quote", "escape", "open", "close"},
+    "text_structure": {"field","reserved","dialect","nulls","helpers", "transforms", "model", "alphabet", "initial", "transitions", "accepting", "token", "quote", "escape", "open", "close"},
     "input_influence": {"helpers", "transforms", "alphabet", "initial", "transitions", "accepting", "outputMask", "storage", "model", "mask", "nulls", "symbol", "region", "minimum",
                         "check", "token", "quote", "escape", "open", "close"},
     "object_paths": {"storage", "dispatch", "scope"},

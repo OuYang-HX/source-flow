@@ -169,7 +169,8 @@ def unknown(reason=None):
     return data
 
 
-def describe(flow, file, node, unit, *, alignment=None, observe_argument=False, local_helpers=False, transforms=False):
+def describe(flow, file, node, unit, *, alignment=None, observe_argument=False, local_helpers=False, transforms=False,
+             common_literals=False):
     data = unknown()
     if transforms:
         data["assumptions"].append("standard unmodified string operations over primitive Unicode text")
@@ -183,6 +184,7 @@ def describe(flow, file, node, unit, *, alignment=None, observe_argument=False, 
         formals = _domain(flow, file, node, unit, expressions=True, composed=True,
                           observe_argument=observe_argument, allow_exit=local_helpers, transforms=transforms)
         paths = _Returns(file, unit, flow, local_helpers, transforms)
+        paths.common_literals = common_literals
         if unit.lang == "go":
             from .go_composed import prepare_entry
             prepare_entry(paths, node)

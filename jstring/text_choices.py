@@ -112,6 +112,7 @@ def _domain(flow, file, node, unit, *, expressions=False, composed=False, observ
 class _TextPaths(_Paths):
     expanded = 0
     multiple = False
+    common_literals = False
 
     def spend(self, amount=1):
         if amount > self.remaining:
@@ -179,9 +180,13 @@ class _TextPaths(_Paths):
             if node not in self.literals:
                 if len(node.text.decode("utf-8")) > _MAX_TEXT + 2:
                     raise Exhausted("text literal length limit exceeded")
-                token = scalar(node, self.lang)
-                expect(token["complete"] and token["kind"] == "string", "expected a plain text literal")
-                self.literals[node] = token["value"]
+                if self.common_literals and node.text.startswith(b'"'):
+                    from .text_spelling import decode
+                    self.literals[node] = decode(node.text.decode(),self.lang)
+                else:
+                    token = scalar(node, self.lang)
+                    expect(token["complete"] and token["kind"] == "string", "expected a plain text literal")
+                    self.literals[node] = token["value"]
             return _constant(self.literals[node], active)
         if k in {"ternary_expression", "conditional_expression"}:
             options = [c for c in node.named_children if not c.is_extra]

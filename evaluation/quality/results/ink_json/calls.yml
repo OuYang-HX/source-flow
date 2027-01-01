@@ -1,0 +1,89 @@
+id: call-c
+language: C
+severity: info
+message: Observe one positional input
+rule:
+  all:
+    - kind: call_expression
+    - pattern: $F($X)
+---
+id: call-cpp
+language: Cpp
+severity: info
+message: Observe one positional input
+rule:
+  all:
+    - kind: call_expression
+    - pattern: $F($X)
+---
+id: call-ets
+language: arkts
+severity: info
+message: Observe one positional input
+rule:
+  all:
+    - kind: call_expression
+    - pattern: $F($X)
+---
+id: call-go
+language: Go
+severity: info
+message: Observe one positional input
+rule:
+  all:
+    - kind: call_expression
+    - pattern: $F($X)
+---
+id: call-java
+language: Java
+severity: info
+message: Observe one positional input
+rule:
+  all:
+    - kind: method_invocation
+    - pattern: $F($X)
+---
+id: call-js
+language: JavaScript
+severity: info
+message: Observe one positional input
+rule:
+  all:
+    - kind: call_expression
+    - pattern: $F($X)
+---
+id: call-py
+language: Python
+severity: info
+message: Observe one positional input
+rule:
+  all:
+    - kind: call
+    - pattern: $F($X)
+---
+id: call-rs
+language: Rust
+severity: info
+message: Observe one positional input
+rule:
+  all:
+    - kind: call_expression
+    - pattern: $F($X)
+---
+id: call-ts
+language: TypeScript
+severity: info
+message: Observe one positional input
+rule:
+  all:
+    - kind: call_expression
+    - pattern: $F($X)
+---
+id: call-tsx
+language: Tsx
+severity: info
+message: Observe one positional input
+rule:
+  all:
+    - kind: call_expression
+    - pattern: $F($X)

@@ -17,6 +17,8 @@ def _limit(ok):
 
 
 class _Values:
+    common_literals = False
+
     def __init__(self, lang, count):
         self.lang = lang
         self.universe = (1 << (1 << count)) - 1
@@ -66,10 +68,15 @@ class _Values:
         raw = node.text
         _need(len(raw) >= 2 and raw[:1] == raw[-1:] == b'"')
         body = raw[1:-1]
-        _need(b'"' not in body and b"\\" not in body and b"\x00" not in body and b"\r" not in body)
+        _need(b"\x00" not in body and b"\r" not in body)
         if self.lang != "rust":
             _need(b"\n" not in body and b"??/" not in body)
-        value = body.decode("utf-8")
+        if self.common_literals:
+            from .text_spelling import decode
+            value = decode(raw.decode("utf-8"),self.lang)
+        else:
+            _need(b'"' not in body and b"\\" not in body)
+            value = body.decode("utf-8")
         self.expand(len(value))
         self.note("text literal", node)
         return value
@@ -153,11 +160,12 @@ class _Values:
         return result
 
 
-def evaluate(lang, formals, bindings, node):
+def evaluate(lang, formals, bindings, node, *, common_literals=False):
     """Return text-to-row masks, syntax evidence, and work for a validated plan."""
     _need(lang in ("c", "cpp", "rust"))
     _limit(len(formals) <= 8 and len(bindings) <= 32)
     state = _Values(lang, len(formals))
+    state.common_literals = common_literals
     try:
         for index, param in enumerate(formals):
             name = state.declare(param)

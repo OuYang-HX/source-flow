@@ -1,7 +1,7 @@
 """Deterministic observers on whole, finite text results. No host parsing or regex."""
 from __future__ import annotations
 
-from . import return_text, text_shape
+from . import json_text, return_text, text_shape
 from .decision_errors import Exhausted, Unsupported
 
 _FIELDS = {
@@ -11,10 +11,12 @@ _FIELDS = {
     "escape": ("escape",),
     "balance": ("open", "close", "quote", "escape"),
 }
-MODELS = (*_FIELDS, "dfa")
+MODELS = (*_FIELDS, "dfa", *json_text.MODELS)
 
 
 def valid(spec):
+    if json_text.valid(spec):
+        return True
     if type(spec) is dict and type(spec.get("model")) is str and spec["model"] == "dfa":
         from .text_automaton import valid as valid_table
         return valid_table(spec)
@@ -36,6 +38,8 @@ def valid(spec):
 def test(text, spec):
     """Return the chosen observation, or decline an ambiguous lexical state."""
     model = spec["model"]
+    if model in json_text.MODELS:
+        return json_text.test(text,spec)
     if model == "dfa":
         from .text_automaton import predicate
         return predicate(spec)(text)
@@ -96,7 +100,18 @@ def unknown(reason):
 
 
 def describe(flow, file, node, unit, *, contract, _plans=None, local_helpers=False, transforms=False):
-    data, projection = text_shape.partition(flow, file, node, unit, _plans, local_helpers, transforms)
+    try:
+        if contract.get("dialect")=="postgresql":
+            if unit.lang!="sql" or local_helpers or transforms:
+                raise Unsupported("expected plain PostgreSQL CASE")
+            data,projection = json_text.sql_partition(flow,file,node,unit,_plans)
+        else:
+            data,projection = text_shape.partition(flow,file,node,unit,_plans,local_helpers,transforms,
+                                                    common_literals=contract["model"] in json_text.MODELS)
+    except Exhausted as exc:
+        return dict(unknown(str(exc)),status="exhausted")
+    except Unsupported as exc:
+        return unknown(str(exc))
     if data["complete"]:
         try:
             # Always inspect the full set of arriving values. One unsupported
@@ -110,5 +125,8 @@ def describe(flow, file, node, unit, *, contract, _plans=None, local_helpers=Fal
     data.update(kind="text-structure", syntax=dict(contract))
     data.setdefault("matching", [])
     data.setdefault("other", [])
-    data["assumptions"].append("only the supplied literal grammar over complete Unicode text")
+    if contract["model"] in json_text.MODELS:
+        data["assumptions"].append("UTF-8 JSON grammar and only the specified receiver interpretation")
+    else:
+        data["assumptions"].append("only the supplied literal grammar over complete Unicode text")
     return data
