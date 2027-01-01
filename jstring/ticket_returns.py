@@ -77,9 +77,10 @@ def _binding(key, lang):
         _check(lang in _RESERVED and key not in _RESERVED[lang], _SHAPE)
 
 
-def _signature(fn, lang, params):
+def _signature(fn, lang, params, *, procedure=False):
     """DirectCalls already checked positional formals, arity and unique names."""
     body = fn.child_by_field_name("body")
+    expected = b"void" if procedure else b"int"
     name = fn.child_by_field_name("name")
     result = fn.child_by_field_name("return_type")
     formals = fn.child_by_field_name("parameters")
@@ -90,7 +91,7 @@ def _signature(fn, lang, params):
         if fields[0].type == "storage_class_specifier" and fields[0].text == b"static":
             fields = fields[1:]
         _check(fn.parent.type == "translation_unit" and fields == [typ, decl, body]
-               and typ and typ.text == b"int" and decl.type == "function_declarator", _SHAPE)
+               and typ and typ.text == expected and decl.type == "function_declarator", _SHAPE)
         name = decl.child_by_field_name("declarator")
         formals = decl.child_by_field_name("parameters")
         _check(children(decl) == [name, formals], _SHAPE)
@@ -104,22 +105,27 @@ def _signature(fn, lang, params):
                and fn.parent.parent.parent.type == "program" and mods.type == "modifiers"
                and "static" in unique and unique <= access | {"static", "final"}
                and len(unique) == len(modifiers) and len(unique & access) <= 1
-               and children(fn) == [mods, typ, name, formals, body] and typ.text == b"int", _SHAPE)
+               and children(fn) == [mods, typ, name, formals, body] and typ.text == expected, _SHAPE)
     elif lang == "go":
         result = fn.child_by_field_name("result")
-        _check(fn.parent.type == "source_file" and result and result.text == b"int"
-               and children(fn) == [name, formals, result, body], _SHAPE)
+        _check(fn.parent.type == "source_file"
+               and (result is None if procedure else result and result.text == b"int")
+               and children(fn) == ([name, formals, body] if procedure else [name, formals, result, body]), _SHAPE)
     elif lang == "rust":
         fields = children(fn)
         if fields[0].type == "visibility_modifier" and fields[0].text == b"pub":
             fields = fields[1:]
-        _check(fn.parent.type == "source_file" and result and result.text == b"i32"
-               and fields == [name, formals, result, body], _SHAPE)
+        _check(fn.parent.type == "source_file"
+               and (result is None if procedure else result and result.text == b"i32")
+               and fields == ([name, formals, body] if procedure else [name, formals, result, body]), _SHAPE)
     elif lang == "python":
-        _check(fn.parent.type == "module" and (not result or result.text == b"int"), _SHAPE)
+        _check(fn.parent.type == "module" and (not result or result.text == (b"None" if procedure else b"int")), _SHAPE)
     else:
-        _check(lang in _ECMA and fn.type == "function_declaration" and fn.parent.type == "program"
-               and (_number(result) if lang in _TS else result is None), _SHAPE)
+        _check(lang in _ECMA and fn.type == "function_declaration" and fn.parent.type == "program", _SHAPE)
+        if lang in _TS:
+            _check(result and _one(result).text == b"void" if procedure else _number(result), _SHAPE)
+        else:
+            _check(result is None, _SHAPE)
     _binding(_name(name), lang)
     for p in params:
         _binding(_name(p), lang)

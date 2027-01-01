@@ -1,0 +1,27 @@
+{
+  "engine": "538dd7aa8f98944abd26a2972723619aad5bc9ad2aa39a519674a24a8383d375",
+  "raw": "a9411b6374b1daf6cc8d94e7ef195d20b402fa5b92e7c8c5b407e0c21ec68e25",
+  "registration": {
+    "cases": "509840b7fb073f4c02953236a4f70b26e9c825469db2083264e0dff9b11315a7",
+    "models": {
+      "lost-reference": 773,
+      "released-use": 910
+    },
+    "scripts": {
+      "call_observations.py": "b03880e4a6ab139c32a7ed05077eeebaced7008ae60c0266210d5c4f1337c7b9",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "handle_cases.py": "f4f443d2d5dcb30ef172c9e4ed23ce3662ff02fb2cd96cd4752df012022859c4",
+      "handle_study.py": "9b8a075d747561a8c97a932b7e5b8862ed012f5634081696f7712d74eba39998",
+      "helper_local_cases.py": "6253effbb37d5ddcd657e723045e3b74a643ffb9dc22e06cf370731c490fddce",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "operands_probe.py": "c696aa8f9edf60666764b81fb64299bc5d36b44885ef3dc67f5ed871274b0680"
+    },
+    "selector": "235a2ba9efbb252b63e75f22432eb72c42c7cae8851b9619e5c9d46dad01f256"
+  },
+  "scores": "024070bef1176ad89b9f5fccf0a245817d0ea60ea6db9cf74cf5e6a97267f035",
+  "timesNs": [
+    177088277,
+    118261506,
+    119753524
+  ]
+}

@@ -11,6 +11,7 @@ _FIELDS = {
     "boolean_outcomes": {"inputs", "nulls"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
+    "handle_state": {"model", "acquire", "use", "release"},
     "call_contexts": {"model", "entry", "entryFile", "other", "otherFile"},
     "receiver_identity": {"model"},
     "source_complexity": {"metric", "maximum"},
