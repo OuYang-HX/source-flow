@@ -1,4 +1,4 @@
-# source-flow 0.75.0
+# source-flow 0.76.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -22,7 +22,9 @@
 
 **先查看一个表达式的局部状态时**，建议用 `--facts state`。 它沿命中表达式的控制流前驱查找赋值、条件、直接调用和对象写入，输出可核对的证据。需要追问时加 `reaching` 查定义与使用，或加 `constraints` 查区间和空值。见[四条真实匹配的完整示例](evaluation/dataflow.md)和[适用边界](evaluation/dataflow.md#支持范围)。
 
-**连续检视多个 PR 时**，可以在同一个 Python 进程里为每个版本新建 `Inspector`，用 [`annotate` 接收 ast-grep 记录](evaluation/quality/batches.md)。100 个 Java 小文件合计约 51 KiB，200 个查询，从扫描到输出的中位耗时在两台 Linux 机器上为 140 和 266 毫秒，在 Windows 上为 274 毫秒。每批另起 Python 进程时分别为 278、486、811 毫秒。数据来自受控的双文件示例，未包含 Git 或模型耗时。
+**连续检视多个 PR 时**，用 [PreparedBase.updated](docs/rolling-base.zh.md) 复用未变的语法树，命中模式可以跳过函数清单。路径太多时，用 [review --files-from](docs/review-files.zh.md) 读取 JSON 路径数组。已知直接调用保留名称时，用 [callerIndex="by-name"](docs/named-callers.zh.md) 只绑定相关候选。见[适用范围和实测](evaluation/quality/canopy.md)。
+
+**批量处理 ast-grep 记录时**，可以在同一个 Python 进程里为每个版本新建 `Inspector`，用 [`annotate` 接收 ast-grep 记录](evaluation/quality/batches.md)。100 个 Java 小文件合计约 51 KiB，200 个查询，从扫描到输出的中位耗时在两台 Linux 机器上为 140 和 266 毫秒，在 Windows 上为 274 毫秒。每批另起 Python 进程时分别为 278、486、811 毫秒。数据来自受控的双文件示例，未包含 Git 或模型耗时。
 
 **文件多或命中密集时**，用 [`--java-index declarations` 和 `--window 256`](evaluation/quality/scaling.md) 按需扩展直接调用查询，逐行消费 NDJSON。窗口会重新分配局部分析预算。源码和语法树仍保存在内存中，能答出更多问题也会增加总耗时。
 
@@ -589,6 +591,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[按改动范围运行测试](docs/testing.zh.md)支持一批模块只输出一行摘要。原始全量回归仍由 CI 执行。[0.76 集中验证](evaluation/quality/canopy.md)比较了连续三次审查，以及大量异名调用下的首查、复查和预算上限。
 
 [0.75 集中验证](evaluation/quality/operands.md)记录了 666 道新题和 60 道回放题。实参算术组新增 240 道精确回答，首查开销升至原来的 3.38 至 3.56 倍。旧 C++ 边界组仍有 14 道未决。按输入对齐识别出摘要比较漏掉的 13 对布尔变化，实际待审仍为 330 对。
 

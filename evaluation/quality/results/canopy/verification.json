@@ -1,0 +1,54 @@
+{
+  "baselineCommit": "57724ce29df8b65818ab01f1ecce749356f904a7",
+  "engineCommit": "53fdeba65d189c065eb439658564fea99e93034a",
+  "files": {
+    "border.json.gz": "f070a13bd39496c0f284570ebc3ca90ba20b3b8073afe90c5c86819904bfc820",
+    "charcoal.json.gz": "3194008317b3f998de0d03b165e3a9dc852facafab8714541feca73bfd4fe1a3",
+    "checks.json": "34b43145eed55f5f4e815a1d6e84fa96034f43cf787e0e21c56351c154c5d874",
+    "linux-a/names/large.json.gz": "540a587cb34c0791bd27dc9902673848648b24eb324dbaa719e207848ed5686e",
+    "linux-a/names/medium.json.gz": "907fec3c297dd520cdcb143565da05d6bc0ef5986dcdc59858845c937fb07a5d",
+    "linux-a/names/small.json.gz": "3d6b3751eb3172f5f4e35f00811818f3a2ceea417226d680e4b3406c51ef70ab",
+    "linux-a/rolling/pairs.json": "2f069562323c80df5cd26b82d8850dc6826765f494d11cee4f59e5207c19c8e6",
+    "motif.json.gz": "978c72531b5eb9cdcc83c25c92332cc1b7797b43c3ea2d10449a327be331c9a5",
+    "scores.json": "0e144bb7950671e80064b46819e6641ed8fa1e436e005f65f75ed5eeecbad909",
+    "stencil.json.gz": "62eebf7adfa97170095cf239acfdaec45643bc5bbe3ae12a1d499cd51da9d8a6",
+    "timings.json": "0b3c1dab7426e70097a5be3bd29c9bffd017c47c7e58f38f5ba0a9e36df5e782",
+    "windows/names/large.json.gz": "bf4dd465aa5e1112ca096de07e9836b5c2be16db4f5a019d0c1941365b2b4462",
+    "windows/names/medium.json.gz": "0bd77952290a6c7d9819ecaad69a2b88180fbd75300d21ce38326716deb62abb",
+    "windows/names/small.json.gz": "6906cf84c56ff77390ec9341631196fdd70cfcf59f8b13f0dc1cebc5588e18c7",
+    "windows/rolling/pairs.json": "938572cd4ec481a5ebc9a83dd751e0e0c04146a15b66bb4b2107226ec26d59c3"
+  },
+  "measurements": {
+    "linux-a": {
+      "arch": "x86_64",
+      "astGrep": "ast-grep 0.51.4",
+      "engine": "71f4c08cc8e325208b372382c8be84ec41a863a46cd8f60a49f150f9590c183e",
+      "os": "Linux",
+      "python": "3.13.18",
+      "sortedSourceSha256": "28b1c99be88c77fa6f52b14b973e09c26c5be306b259a5a5e7ce74be8f317abf",
+      "trackedFiles": 4409,
+      "tree": "cbffbbd07241ec93170507d03f2bd6f34288b1a9"
+    },
+    "windows": {
+      "arch": "AMD64",
+      "astGrep": "ast-grep 0.51.4",
+      "engine": "71f4c08cc8e325208b372382c8be84ec41a863a46cd8f60a49f150f9590c183e",
+      "os": "Windows",
+      "python": "3.13.5",
+      "sortedSourceSha256": "28b1c99be88c77fa6f52b14b973e09c26c5be306b259a5a5e7ce74be8f317abf",
+      "trackedFiles": 4409,
+      "tree": "cbffbbd07241ec93170507d03f2bd6f34288b1a9"
+    }
+  },
+  "replay": {
+    "arch": "x86_64",
+    "astGrep": "ast-grep 0.51.4",
+    "engine": "71f4c08cc8e325208b372382c8be84ec41a863a46cd8f60a49f150f9590c183e",
+    "os": "Linux",
+    "python": "3.13.5",
+    "sortedSourceSha256": "7d149bf1ea5e11ae30181800098eeaf7c1bcf9e41c85ff6cceae740a937745c0",
+    "trackedFiles": 4454,
+    "tree": "e915e0d35539f5c997be4dd86b88c40ed585801b"
+  },
+  "study": "71f4c08cc8e325208b372382c8be84ec41a863a46cd8f60a49f150f9590c183e"
+}
