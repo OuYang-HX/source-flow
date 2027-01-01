@@ -180,7 +180,7 @@ def _text_model(choice):
     return model
 
 
-def _bind(ev, file, node, fact, obj):
+def _bind(ev, file, node, fact, obj, *, recognizers=None):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
     if ("helpers" in obj or "transforms" in obj) and fact in (
             "input_influence", "text_shape", "text_structure", "argument_sources"):
@@ -199,7 +199,7 @@ def _bind(ev, file, node, fact, obj):
         return partial(describe, local_helpers="helpers" in obj, transforms="transforms" in obj), opts
     if fact == "text_acceptance":
         from .text_acceptance import describe, bind
-        return describe, bind(obj)
+        return describe, bind(obj,recognizers=recognizers)
     if fact == "text_structure":
         from .text_structure import describe, valid
         if type(obj.get("model")) is str and obj["model"] == "dfa":

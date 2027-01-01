@@ -21,26 +21,33 @@ class _Bound(NamedTuple):
     work: int
 
 
-def _compile(spec):
+def _compile(spec, recognizers):
     from .contracts import _require, _shape
     _require(type(spec) is dict and type(spec.get("kind")) is str, "expected an acceptance condition")
     kind = spec["kind"]
-    if kind == "counted":
-        from .counted_words import compile_counted
+    if kind in ("pattern","counted"):
         _shape(spec, "kind", "pattern")
+        text = spec["pattern"]
+        _require(type(text) is str and len(text) <= 128, "expected a bounded word pattern")
+        # Only immutable input keys and compiled predicates live in this
+        # request-local map. Every use still passes through schema validation.
+        key = kind, text
+        if recognizers is not None and key in recognizers:
+            return spec.copy(), *recognizers[key]
         try:
-            recognize, cost = compile_counted(spec["pattern"])
-        except ValueError:
-            _require(False, "unsupported bounded whole-word pattern")
-        return spec.copy(), recognize, cost
-    if kind == "pattern":
-        from .regular_words import compile_word
-        _shape(spec, "kind", "pattern")
-        try:
-            recognize = compile_word(spec["pattern"])
+            if kind == "counted":
+                from .counted_words import compile_counted
+                recognize, cost = compile_counted(text)
+            else:
+                from .regular_words import compile_word
+                recognize, cost = compile_word(text), 1+len(text)
         except ValueError:
             _require(False, "unsupported whole-word pattern")
-        return spec.copy(), recognize, 1+len(spec["pattern"])
+        if recognizers is not None:
+            if len(recognizers)>=8:
+                recognizers.pop(next(iter(recognizers)))
+            recognizers[key] = recognize, cost
+        return spec.copy(), recognize, cost
     _shape(spec, "kind", "case", "words")
     words = spec["words"]
     _require(kind in ("allow", "deny") and type(spec["case"]) is str and spec["case"] in ("exact","ascii"),
@@ -58,7 +65,7 @@ def _compile(spec):
     return dict(spec, words=words.copy()), recognize, 1
 
 
-def bind(obj):
+def bind(obj, *, recognizers=None):
     from .contracts import _require, _shape
     extra = tuple(k for k in ("helpers", "transforms", "nulls") if k in obj)
     _shape(obj, "actual", "expected", "relation", *extra)
@@ -69,8 +76,8 @@ def bind(obj):
                  "expected only a SQL NULL policy")
     for key, value in (("helpers","locals"), ("transforms","literal")):
         _require(key not in obj or type(obj[key]) is str and obj[key]==value, "invalid text option")
-    a, actual, ac = _compile(obj["actual"])
-    b, expected, bc = _compile(obj["expected"])
+    a, actual, ac = _compile(obj["actual"], recognizers)
+    b, expected, bc = _compile(obj["expected"], recognizers)
     return _Bound(dict(obj,actual=a,expected=b),actual,expected,ac+bc)
 
 

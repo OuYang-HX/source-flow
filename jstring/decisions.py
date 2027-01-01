@@ -207,7 +207,7 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
     ev = view.evaluator
     nodes = {}
     answers = {}
-    events = plans = observations = repeated = None
+    events = plans = observations = repeated = recognizers = None
     decisions = []
     with strict_decisions():
         for item, ready in _prepare(view, items, nodes, answers, FACTS):
@@ -263,19 +263,28 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                                            "argument_dependency", "argument_policy")):
                             if repeated is None:
                                 repeated = _observations(items)
-                            if (item.file if name == "handle_state" else key) not in repeated:
+                            if name != "text_acceptance" and (
+                                    item.file if name == "handle_state" else key) not in repeated:
                                 row = assess_node(view, item.file, node, name, item.contract)
                             else:
                                 from functools import partial
                                 from .contracts import _assess_bound, _bind
                                 # Bind even on hits. No snapshot state or private
                                 # text survives the end of this batch.
-                                describe, bound = _bind(ev, item.file, node, name, item.contract)
+                                if name == "text_acceptance" and recognizers is None:
+                                    recognizers = {}
+                                describe, bound = _bind(ev, item.file, node, name, item.contract,
+                                                        recognizers=recognizers)
                                 if observations is None:
                                     observations = {"finite": {}, "handle_state": {}, "argument_dependency": {}}
                                 group = "argument_dependency" if name == "argument_policy" else name
                                 group = group if group in observations else "finite"
-                                solver = partial(describe, _plans=observations[group])
+                                # A single-use site may still share a word grammar,
+                                # but does not need a private text partition retained.
+                                if name == "text_acceptance" and key not in repeated:
+                                    solver = describe
+                                else:
+                                    solver = partial(describe, _plans=observations[group])
                                 row = _assess_bound(view, item.file, node, name, item.contract, solver, bound)
                             decision = _answer(row, name)
                         else:
