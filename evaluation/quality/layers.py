@@ -37,7 +37,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "stage_slots": "98d62b1324596741bd35952f91412ec62fa60561ffa84b01b0456dd4e8180607",
           "column_pass": "f9afeaa1d72fa9d3e92a148d3e7795f620ffae2c450149ea7d2b3e9c467e8d87",
           "channel_map": "abf5559dd0c8f995c575a9fa3b4403a45bfbb147a4d8e63d7ef964071672564f",
-          "channel_columns": "8f96d813ae36198e04789ae46efe6e371d793bbf18c4725452df5ae66bc960d9"}
+          "channel_columns": "8f96d813ae36198e04789ae46efe6e371d793bbf18c4725452df5ae66bc960d9",
+          "native_cards": "bc1120e3b00c63f67d31b84926158b2dc2839c6c172d1f9ad30dfda8e6edffc9"}
 
 
 def measures(folder):

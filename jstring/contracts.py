@@ -963,6 +963,10 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
         elif fact in ("argument_dependency", "argument_policy") and obj.get("selection") == "columns":
             answer = describe(ev, file, node, lang, contract=requirement)
+        elif (fact in ("argument_dependency", "argument_policy") and obj.get("storage") == "fields"
+              and lang in ("c", "cpp", "rust")):
+            with strict_decisions():
+                answer = describe(view._ensure_record_callers(), file, node, lang, contract=requirement)
         elif fact in ("call_contexts", "argument_dependency", "argument_policy", "argument_relation", "handle_state"):
             with strict_decisions():
                 answer = describe(view._ensure_callers(), file, node, lang, contract=requirement)

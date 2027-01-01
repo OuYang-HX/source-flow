@@ -68,15 +68,13 @@ class _Entry(_Snapshot):
     storage = None
 
     def prepare_roots(self, roots, argument):
-        if self.storage == "fields" and self.unit.lang in {"rust", "c", "cpp"}:
-            raise Unsupported("no native field layout for this language")
         if self.storage and self.unit.lang in {"go", "rust", "c", "cpp"}:
             from .native_cells import view
             self.unit = view(self)
             self.indexed_native = True
             # The only argument is read before the callee can take a reference.
             # _at_entry still excludes nested statements, jumps and multiple arguments.
-            self.selected_operand = roots[0] if len(roots) == 1 else None
+            self.selected_operand = (getattr(roots[0], "node", roots[0]) if len(roots) == 1 else None)
         super().prepare_roots(roots, argument)
 
     def children(self, node, row):
@@ -199,6 +197,8 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
                              "structural occurrence only, independent of reachability and cancellation"])
     if query.storage == "fields":
         result.update(storage="fields")
+        if lang in {"c", "cpp", "rust"}:
+            result["assumptions"].append("file-local scalar structs, value copies, built-in Rust derives only")
         result["assumptions"].append("ordinary fresh records, scalar fields, no hidden effects, on a normal read")
     elif query.storage:
         result.update(storage="indexed")

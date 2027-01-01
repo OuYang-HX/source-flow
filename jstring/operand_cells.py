@@ -186,7 +186,7 @@ class _Prefix:
             _need(not token or token.type != "const")
         if value.type == "identifier" and self.bindings.declaration(value) in self.objects:
             original, _ = self.objects[self.bindings.declaration(value)]
-            _need(self.lang not in {"c", "cpp"}, "possible pointer conversion")
+            self.copy_slot(ins.slot, original)
             if original.by_value:
                 self.reserve()
                 # The element expressions and their write sites are immutable.
@@ -200,6 +200,9 @@ class _Prefix:
             else:
                 self.check(value)
                 self.objects.pop(ins.slot, None)
+
+    def copy_slot(self, slot, original):
+        _need(self.lang not in {"c", "cpp"}, "possible pointer conversion")
 
     def initialize(self, value):
         self.check(value)

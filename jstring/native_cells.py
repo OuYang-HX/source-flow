@@ -1,4 +1,4 @@
-"""Small, isolated native lowering for the optional element query only.
+"""Small, isolated native lowering for optional storage queries only.
 
 The ordinary scalar IR must not start accepting stores implicitly. This
 view uses a separate binding table and the existing embedded-lowering hook.
@@ -51,7 +51,8 @@ def _embedded(node, kind, bindings):
         return None
     left = assignment.child_by_field_name("left")
     right = assignment.child_by_field_name("right")
-    if not left or left.type not in {"subscript_expression", "index_expression"} or not right:
+    stores = {"field_expression"} if getattr(bindings, "records", None) else {"subscript_expression", "index_expression"}
+    if not left or left.type not in stores or not right:
         return None
     return (Action("store", left, right),), ()
 
@@ -68,6 +69,11 @@ def view(query):
     query.spend(1 + origin.node.descendant_count)
     scope = _Unit(origin.node, origin.lang)
     scope._cfg = origin.cfg
-    scope._bindings = _Bindings(origin.node, origin.lang) if origin.lang in _C else origin.bindings
+    if query.storage == "fields":
+        from .native_records import FieldBindings, Records
+        scope._bindings = FieldBindings(origin.node, origin.lang)
+        scope._bindings.records = Records(query, origin)
+    else:
+        scope._bindings = _Bindings(origin.node, origin.lang) if origin.lang in _C else origin.bindings
     scope.ir = Instructions(scope, embedded=_embedded)
     return scope

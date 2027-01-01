@@ -17,6 +17,25 @@ def _inside(outer, sites, *, allow_tail=False):
     return True
 
 
+def _native_field(row):
+    from .review_inputs import _member
+    if row["kind"] != "field":
+        return True
+    site, layout, declared = row["site"], row.get("layout"), row.get("declaredMember")
+    if not _site(layout) or layout["file"] != site["file"] or not _member(layout, declared):
+        return False
+    copies, allocation, receiver = row.get("copies"), row["allocation"], row["receiver"]
+    if type(copies) is not list or len(copies) > 16:
+        return False
+    last = allocation["byteOffset"]["end"]
+    for copy in copies:
+        if not _site(copy) or copy["file"] != site["file"] or copy["byteOffset"]["start"] < last:
+            return False
+        last = copy["byteOffset"]["end"]
+    return (copies[-1] == receiver if copies else
+            receiver["byteOffset"]["end"] <= allocation["byteOffset"]["start"])
+
+
 def check_policy(f, side, path):
     return check(f, side, path, policy=True)
 
@@ -74,6 +93,9 @@ def check(f, side, path, *, policy=False):
         conditions = "conditions" in f
         if (conditions and f.get("conditions") != "definitions" or
                 _graph(f, path, arguments[selected[0]]["byteOffset"], roots=roots, dependency=True)):
+            return "unverified", None
+        if (f.get("storage") == "fields" and side["language"] in ("c", "cpp", "rust")
+                and not all(_native_field(row) for row in nodes)):
             return "unverified", None
         result, values, guards = dependencies(nodes, roots, parameters, conditions=conditions)
         for key, expected in (("valueDependencies", values), ("conditionDependencies", guards)):

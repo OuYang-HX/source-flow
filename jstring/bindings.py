@@ -64,6 +64,7 @@ class Bindings:
     """Index one function or module. Never descend into a different function."""
 
     _scopes = _BLOCKS
+    _nested = _NESTED
 
     def __init__(self, unit: Node, lang: str, *, max_nodes: int = 12_000):
         self.unit, self.lang = unit, lang
@@ -299,7 +300,7 @@ class Bindings:
                 self._issues.add("binding depth limit exceeded")
                 return
             kind = node.type
-            if node != self.unit and kind in _NESTED:
+            if node != self.unit and kind in self._nested:
                 self._issues.add("nested declaration omitted")
                 continue
             if node.is_extra or kind in {"type", "type_annotation"}:

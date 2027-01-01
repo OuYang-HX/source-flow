@@ -165,6 +165,7 @@ class DirectCalls:
     """Reuse direct targets and declaration checks only within one snapshot."""
 
     _java_receivers = {"identifier", "field_access", "this"}
+    _record_fields = False
 
     def __init__(self, evaluator: Evaluator, *, max_nodes: int = 200_000, unit_for=None):
         _require(type(max_nodes) is int and max_nodes >= 0, "invalid direct call budget")
@@ -208,7 +209,7 @@ class DirectCalls:
             elif lang in _ECMA:
                 index = _modules(roots, langs)
             elif lang in _NATIVE:
-                index = _Native(roots, langs, lang)
+                index = _Native(roots, langs, lang, records=self._record_fields)
             else:
                 raise Unresolved("unsupported direct call language")
             self._groups[group] = index
@@ -221,7 +222,11 @@ class DirectCalls:
         if unit not in self._locals:
             from .bindings import Bindings
             try:
-                info = self._unit_for(unit, lang).bindings if self._unit_for else Bindings(unit, lang)
+                if self._record_fields and lang in _C:
+                    from .native_records import FieldBindings
+                    info = FieldBindings(unit, lang, max_nodes=4096)
+                else:
+                    info = self._unit_for(unit, lang).bindings if self._unit_for else Bindings(unit, lang)
             except ValueError:
                 raise Unresolved("direct call binding limit exceeded") from None
             # Address-taking alone does not introduce another callee name.
@@ -442,7 +447,7 @@ def _ecma_lookup(index, file, fn, scope):
 class _Native:
     """Only unqualified functions at file scope, or in one supplied Go package."""
 
-    def __init__(self, roots, langs, lang):
+    def __init__(self, roots, langs, lang, *, records=False):
         from .go_scope import directory as go_directory, package_of
         from .native_links import _c_unit
 
@@ -470,6 +475,9 @@ class _Native:
                 self.tables[file] = table
                 # Never guess the effects of preprocessing, imported overloads
                 # or conditional Rust declarations.
+                if records and lang == "rust":
+                    from .native_records import copy_marker
+                    nodes = [n for n in nodes if not copy_marker(n)]
                 if lang in _C and _c_unit(nodes)[0] is None:
                     continue
                 if any(n.type not in {"function_item", "function_definition", "struct_item",

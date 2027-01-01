@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from . import object_syntax as syntax
 from .argument_sources import _at
 from .decision_errors import Exhausted
+from .guards import _strip
 from .model import children
 from .operand_cells import _Prefix, _need
 from .scalar import _JS
@@ -64,14 +65,43 @@ def _plain_class(query, node):
     return names
 
 
+def component(node, lang):
+    if lang in {"c", "cpp", "rust"}:
+        from .native_records import member
+        return member(node)
+    return syntax.access(node, lang)
+
+
 class _Fields(_Prefix):
-    reads = stores = {"field_access", "member_expression", "subscript", "subscript_expression", "index_expression"}
-    allocations = {"object_creation_expression", "dictionary", "object", "composite_literal"}
+    reads = stores = {"field_expression", "field_access", "member_expression", "subscript", "subscript_expression", "index_expression"}
+    allocations = {"object_creation_expression", "dictionary", "object", "composite_literal",
+                   "initializer_list", "struct_expression"}
+
+    def __init__(self, query):
+        super().__init__(query)
+        self.records = getattr(self.bindings, "records", None)
+        _need(self.lang not in {"c", "cpp", "rust"} or self.records, "expected native field bindings")
+
+    def copy_slot(self, slot, original):
+        if self.records:
+            self.records.check_slot(slot, original, copy=True)
+        else:
+            super().copy_slot(slot, original)
+
+    def update(self, ins):
+        super().update(ins)
+        if self.records and ins.slot in self.objects:
+            record, receiver = self.objects[ins.slot]
+            self.records.check_slot(ins.slot, record)
+            if _strip(ins.action.value).type == "identifier":
+                record.copies += (receiver,)
 
     def initialize(self, value):
         if self.lang == "java":
             return _Record(value, {}, _plain_class(self.query, value))
         self.check(value)
+        if self.records:
+            return self.records.initialize(value)
         if self.lang == "go":
             spec = value.child_by_field_name("type")
             _need(spec and spec.type == "map_type" and spec.child_by_field_name("key").text == b"string"
@@ -82,7 +112,7 @@ class _Fields(_Prefix):
         return _Record(value, {k: (v, v) for k, v in items})
 
     def access(self, node):
-        pair = syntax.access(node, self.lang)
+        pair = component(node, self.lang)
         _need(pair and pair[0].type == "identifier" and pair[1] is not None, "expected a literal field key")
         base, key = pair
         slot = self.bindings.declaration(base)
@@ -92,7 +122,9 @@ class _Fields(_Prefix):
         return record, via, key
 
     def verify(self, record, key):
-        if self.lang == "java":
+        if self.records:
+            _need(key in record.layout.names, "unknown struct member")
+        elif self.lang == "java":
             _need(key in record.declared, "field outside the supplied record")
         elif self.lang in _JS:
             _need(key != "__proto__" and key in record.cells, "expected an own data property")
@@ -104,6 +136,8 @@ class _Fields(_Prefix):
         parts = children(node)
         _need(len(parts) == 2)
         row["member"] = _at(self.query.file, parts[1])
+        if self.records:
+            self.records.evidence(record, key, row)
         return "field", self.sources(record.cells[key], row)
 
 

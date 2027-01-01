@@ -65,13 +65,16 @@ def check(callers, file, unit, *, components=False, direct=False, read_before=No
     _require(root and root.type in {"translation_unit", "source_file"} and
              not unit.bindings.issues, "expected simple native bindings")
     _require(root.named_child_count <= 1024, "native declaration limit exceeded")
-    if unit.lang in {"c","cpp","rust"}:
+    records = getattr(unit.bindings, "records", None) if components else None
+    if unit.lang in {"c","cpp","rust"} and not records:
         _require(not any(n.type.startswith("preproc_") or n.type in {"attribute_item","inner_attribute_item"}
                          for n in root.named_children), "conditional native declarations")
     calls = 0
     entry = _at_entry(owner, read_before) if unit.lang == "cpp" else None
     excluded = _INDIRECT
-    if indexed and components:
+    if records:
+        excluded = excluded - {"field_expression"}
+    elif indexed and components:
         excluded = excluded - ({"array_declarator", "subscript_expression"} if unit.lang in {"c", "cpp"}
                                else {"index_expression"})
     for node, scope in _walk(owner,4096):
@@ -107,6 +110,8 @@ def check(callers, file, unit, *, components=False, direct=False, read_before=No
                 continue
             hint, _ = _parts(decl, unit.lang)
             if hint is None or (unit.lang == "cpp" and hint.text == b"auto"):
+                continue
+            if records and records.layout(hint):
                 continue
             if indexed and unit.lang in {"go", "rust"}:
                 if hint.type == "array_type":

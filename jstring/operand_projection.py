@@ -5,12 +5,11 @@ Keys never enter the shared snapshot or any emitted result.
 """
 from dataclasses import dataclass
 
-from . import object_syntax as syntax
 from .argument_sources import _at
 from .guards import _strip
 from .model import children
 from .operand_cells import _ACCESS, _Prefix, _need, _number
-from .operand_fields import _Fields
+from .operand_fields import _Fields, component
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,7 +35,7 @@ def _component(q, node, row):
     parts = children(node)
     _need(len(parts) == 2, "ambiguous parameter component")
     if q.storage == "fields":
-        pair = syntax.access(node, q.unit.lang)
+        pair = component(node, q.unit.lang)
         _need(pair and pair[1] is not None and pair[0] == parts[0], "unknown parameter field")
         row["member"] = _at(q.file, parts[1])
         return pair[1]
@@ -66,7 +65,8 @@ def parameter(q, node, row):
     slot = bindings.declaration(receiver)
     if slot not in q.formals:
         return False
-    _need(q.unit.lang not in {"c", "cpp"} and bindings.unchanged_parameter(receiver),
+    records = getattr(bindings, "records", None)
+    _need((records or q.unit.lang not in {"c", "cpp"}) and bindings.unchanged_parameter(receiver),
           "unverified storage parameter")
     _need((q.file, q.unit.node) != q.boundary, "storage parameter is open at the entry")
     # The receiver must still have the contents it had at call entry.
@@ -76,7 +76,11 @@ def parameter(q, node, row):
         origin = node.origin
     else:
         origin = row["id"]
-        q.projections[origin] = _component(q, node, row)
+        key = _component(q, node, row)
+        q.projections[origin] = (records.declared(slot), key) if records else key
+    if records:
+        layout, key = q.projections[origin]
+        _need(layout and records.declared(slot) == layout and key in layout.names, "unverified field transfer")
     row.update(kind="parameter", index=q.formals.index(slot), formal=_at(q.file, slot),
                component=origin)
     return True
@@ -102,8 +106,13 @@ def lookup(q, node, row):
     row.update(component=node.origin, allocation=_at(q.file, record.site), receiver=_at(q.file, via))
     key = q.projections[node.origin]
     if q.storage == "fields":
+        if prefix.records:
+            layout, key = key
+            _need(layout == record.layout, "inconsistent field transfer")
         prefix.verify(record, key)
         _need(key in record.cells, "unknown passed field")
+        if prefix.records:
+            prefix.records.evidence(record, key, row)
         return "field", prefix.sources(record.cells[key], row)
     if key is None:
         _need(q.unit.lang == "java" and record.bound, "no verified array length")
