@@ -29,9 +29,10 @@ def _limit(node):
     return int(raw)
 
 
-def go_import(root):
+def go_import(root, package=b"strings"):
     """A regular standard-library import without competing aliases."""
     from .go_packages import standard_name
+    expect(package in (b"strings", b"path"), _SHAPE)
     found = 0
     todo = [c for c in children(root) if c.type == "import_declaration"]
     while todo:
@@ -41,13 +42,13 @@ def go_import(root):
             continue
         path = entry.child_by_field_name("path").text
         alias = entry.child_by_field_name("name")
-        if path in (b'"strings"', b"\x60strings\x60") and not alias:
+        if path[1:-1] == package and not alias:
             found += 1
         elif alias:
-            expect(alias.text != b"strings", _SHAPE)
+            expect(alias.text != package, _SHAPE)
         else:
-            expect(standard_name(path[1:-1].decode()) != "strings", _SHAPE)
-    expect(found == 1, "expected the standard Go strings import")
+            expect(standard_name(path[1:-1].decode()) != package.decode(), _SHAPE)
+    expect(found == 1, "expected the standard Go " + package.decode() + " import")
 
 
 def _slice(node, lang):
@@ -98,8 +99,12 @@ def plan(call, lang, bindings):
     method = name.text
     limit = -1
     if lang == "go":
-        expect(receiver.type == "identifier" and receiver.text == b"strings"
-               and not bindings.declaration(receiver), "unverified Go strings receiver")
+        expect(receiver.type == "identifier" and not bindings.declaration(receiver),
+               "unverified Go text receiver")
+        if receiver.text == b"path":
+            from .go_path_ops import operation
+            return Operation(args, kind=operation(method, args))
+        expect(receiver.text == b"strings", "unverified Go strings receiver")
         if method in _TRIM[lang]:
             expect(len(args) == 1, _SHAPE)
             return Operation(args, kind=_TRIM[lang][method])
@@ -193,6 +198,11 @@ def apply(paths, call, operation, env, active, depth):
     for values, bits in rows:
         if operation.kind == "replace":
             value = _replace(paths, operation.limit, *values)
+        elif operation.kind.startswith("path-"):
+            from .go_path_ops import evaluate
+            value = evaluate(paths, operation.kind, values)
+            if type(value) is str:
+                _charge(paths, len(value))
         else:
             paths.spend(1 + len(values[0]) // 16)
             value = _cut(paths.lang, operation, values[0])

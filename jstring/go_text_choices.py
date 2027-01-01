@@ -52,7 +52,7 @@ def check(flow, file, fn, selected, bindings, *, composed=False, observe_argumen
     # The generic primitive-context check returns False for both ambiguous
     # declarations and a depleted index. Keep the latter distinct here, even
     # after a previous query cached an incomplete package index.
-    flow.resolver._index("go")
+    index = flow.resolver._index("go")
     imports = _imports(root)
     expect(not imports.intersection(_RESERVED - {b"_"}), "shadowed Go primitive")
     result = fn.child_by_field_name("result")
@@ -68,20 +68,27 @@ def check(flow, file, fn, selected, bindings, *, composed=False, observe_argumen
     expect(helper or tail.start_byte <= selected.start_byte and selected.end_byte <= tail.end_byte,
            "expected a final Go read")
     calls = []
-    checked_import = False
+    checked_imports = set()
     for item, _ in _walk(fn, 4096):
         kind = item.type
         if transforms and kind in {"selector_expression", "field_identifier", "int_literal", "slice_expression"}:
-            if kind == "selector_expression" and not checked_import:
-                from .literal_text import go_import
-                go_import(root)
-                checked_import = True
+            if kind == "selector_expression":
+                receiver = item.child_by_field_name("operand")
+                expect(receiver and receiver.type == "identifier"
+                       and receiver.text in (b"strings", b"path")
+                       and not bindings.declaration(receiver), "unexpected Go qualifier")
+                if receiver.text not in checked_imports:
+                    from .literal_text import go_import
+                    go_import(root, receiver.text)
+                    expect(file in index.tables and receiver.text.decode() not in index.tables[file],
+                           "ambiguous Go import binding")
+                    checked_imports.add(receiver.text)
             continue
         expect(kind in _ALLOWED, "unsupported Go text choice syntax")
         if kind == "identifier":
             expect(item.text not in _RESERVED, "uncertain Go binding")
             if transforms and item.parent.type == "selector_expression":
-                expect(item.text == b"strings" and not bindings.declaration(item), "unexpected Go qualifier")
+                expect(item.text in checked_imports and not bindings.declaration(item), "unexpected Go qualifier")
             elif item.parent.type not in {"function_declaration", "call_expression"}:
                 expect(bindings.declaration(item) is not None, "expected a local Go binding")
         elif kind == "expression_list":
