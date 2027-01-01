@@ -483,11 +483,13 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "call_contexts":
         from .call_contexts import _IDENTIFIER, describe
         model = obj.get("model")
-        if model == "shared-callback":
+        if model in ("shared-callback", "callback-operation"):
             from .callback_bindings import describe
-            _shape(obj, "model", "register", "branches")
-            _require(type(obj["register"]) is str and _IDENTIFIER.fullmatch(obj["register"])
-                     and obj["branches"] == "zero-tests", "expected named callback registration and zero-tests")
+            keys = ("register",) if model == "shared-callback" else ("register", "operation")
+            _shape(obj, "model", "branches", *keys)
+            _require(all(type(obj[k]) is str and _IDENTIFIER.fullmatch(obj[k]) for k in keys)
+                     and len({obj[k] for k in keys}) == len(keys) and obj["branches"] == "zero-tests",
+                     "expected distinct callback roles and zero-tests")
             return describe, dict(obj)
         _require(type(model) is str and model in ("entry", "reentry", "shared-target"),
                  "expected entry, reentry or shared-target")

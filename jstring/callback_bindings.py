@@ -1,4 +1,4 @@
-"""Same-run channel identity for explicitly designated callback registrations."""
+"""Bounded registration identity and feasible calls in a selected callback."""
 from copy import copy
 
 from . import conditional_handles as branches, handle_syntax as syntax, normal_paths
@@ -18,6 +18,10 @@ ASSUMPTIONS = [branches.ASSUMPTION,
                "one synchronous setup, stable local procedures, direct calls return normally",
                "registration records an integer channel and a named function, no dispatch during setup",
                "compare all registrations on the same run, including ones later replaced"]
+OPERATIONS = [branches.ASSUMPTION,
+              "one direct registration, stable local callback and helpers, calls return normally",
+              "the callback may run with any numeric input independently of the registration channel",
+              "one designated operation, no implicit calls or dispatch inferred"]
 
 
 def _plain(rows,lang,params,depth=0):
@@ -39,15 +43,18 @@ def _plain(rows,lang,params,depth=0):
 
 
 class _Path:
-    def __init__(self,callers,file,lang,owner,register):
+    def __init__(self,callers,file,lang,owner,contract):
         self.resolver,self.file,self.lang = callers.resolver,file,lang
         self.functions = syntax.module(callers.ev,file,lang,owner)
-        self.register = register
-        _check(register not in self.functions,"expected a supplied external registration")
+        self.register = contract["register"]
+        self.operation = contract.get("operation")
+        self.external = {self.register,self.operation}
+        _check(self.external.isdisjoint(self.functions),"expected supplied external operations")
         self.qualifier = owner.parent.parent.child_by_field_name("name").text if lang=="java" else None
         self.procedures,self.channels = {},{}
         self.events,self.sites = [],0
-        self.owner = owner
+        self.owner = self.scope = owner
+        self.env = {}
 
     def procedure(self,fn):
         if fn not in self.procedures:
@@ -55,13 +62,22 @@ class _Path:
             params,rows,_ = syntax.procedure(fn,self.lang,False)
             keys = tuple(syntax.identifier(p,self.lang) for p in params)
             _check(len(set(keys))==len(keys) and all(k!=self.qualifier
-                   and k.decode("ascii") not in self.functions and k.decode("ascii")!=self.register for k in keys),
+                   and k.decode("ascii") not in self.functions and k.decode("ascii") not in self.external for k in keys),
                    "shadowed callback name")
             self.procedures[fn] = params,keys,rows
         return self.procedures[fn]
 
-    def start(self):
+    def start(self,node):
         params,keys,self.rows = self.procedure(self.owner)
+        if self.operation:
+            _check(len(self.rows)==1,"expected one setup call")
+            dest,expr,_ = syntax.statement(self.rows[0],self.lang)
+            _check(dest is None and expr==node,"expected an unconditional setup call")
+            _,args = syntax.call(node,self.lang)
+            self.scope = self.reference(args[1])
+            params,keys,self.rows = self.procedure(self.scope)
+            # Symbolic inputs can be forwarded but cannot set a concrete channel.
+            self.env = {keys[0]:None}
         _plain(self.rows,self.lang,keys)
         return params
 
@@ -97,7 +113,7 @@ class _Path:
         return int(node.text)
 
     def advance(self,stmt,*,arm):
-        self.visit(stmt,{},(self.owner,),())
+        self.visit(stmt,self.env,(self.scope,),())
 
     def visit(self,stmt,env,stack,sites):
         self.charge()
@@ -108,14 +124,19 @@ class _Path:
         key,args = syntax.call(expr,self.lang)
         name = key.decode("ascii")
         sites += (position(expr),)
-        if name==self.register:
-            _check(len(args)==2,"expected a channel and a callback")
-            value = self.number(args[0],env)
-            fn = self.reference(args[1])
+        if name in self.external:
             self.sites += len(sites)
             _bounded(len(self.events)<96 and self.sites<=256,"callback event limit exceeded")
-            token = self.channels.setdefault(value,len(self.channels))
-            self.events.append(dict(channel=token,callback=position(fn),sites=list(sites)))
+            if self.operation:
+                _check(name==self.operation and len(args)==1,"expected a unary callback operation")
+                self.number(args[0],env)
+                self.events.append(dict(sites=list(sites)))
+            else:
+                _check(len(args)==2,"expected a channel and a callback")
+                value = self.number(args[0],env)
+                fn = self.reference(args[1])
+                token = self.channels.setdefault(value,len(self.channels))
+                self.events.append(dict(channel=token,callback=position(fn),sites=list(sites)))
             return
         fn = self.functions.get(name)
         _check(fn is not None and fn not in stack,"unknown or recursive setup call")
@@ -142,7 +163,7 @@ def other(events,index):
 
 
 def _solve(initial,node):
-    formals = initial.start()
+    formals = initial.start(node)
     paths,reached,matching = [],[],[]
     points = count = 0
     span = position(node)["byteOffset"]
@@ -150,13 +171,18 @@ def _solve(initial,node):
         points += path.sites
         count += len(path.events)
         _bounded(count<=branches._MAX_EVENTS and points<=branches._MAX_SITES,"callback evidence limit exceeded")
-        idx = selected(path.events,span)
-        if idx is not None:
+        part = dict(rows=path.inputs,tests=path.tests,events=path.events,exit=position(stmt) if stmt else None)
+        if initial.operation:
             reached.extend(path.inputs)
-            if other(path.events,idx) is not None:
+            if path.events:
                 matching.extend(path.inputs)
-        paths.append(dict(rows=path.inputs,tests=path.tests,events=path.events,
-                          exit=position(stmt) if stmt else None,selected=idx))
+        else:
+            idx = part["selected"] = selected(path.events,span)
+            if idx is not None:
+                reached.extend(path.inputs)
+                if other(path.events,idx) is not None:
+                    matching.extend(path.inputs)
+        paths.append(part)
     _check(reached,"expected a reachable direct registration")
     return dict(inputs=1<<len(formals),parameters=[position(p) for p in formals],paths=paths,
                 reached=sorted(reached),matching=sorted(matching),comparison="present" if matching else "absent")
@@ -164,15 +190,17 @@ def _solve(initial,node):
 
 def describe(callers,file,node,lang,*,contract):
     reply = dict(kind="call-contexts",model=contract["model"],branches="zero-tests",status="unsupported",
-                 comparison="unknown",complete=False,reasons=[],evidence=[],assumptions=list(ASSUMPTIONS))
+                 comparison="unknown",complete=False,reasons=[],evidence=[],assumptions=list(OPERATIONS if "operation" in contract else ASSUMPTIONS))
     try:
         name,args = syntax.call(node,lang)
         owner = enclosing(node)
         _check(owner is not None and name.decode("ascii")==contract["register"] and len(args)==2,
                "select a direct registration")
         syntax.request(args[0])
-        initial = _Path(callers,file,lang,owner,contract["register"])
+        initial = _Path(callers,file,lang,owner,contract)
         solution = _solve(initial,node)
+        if initial.operation:
+            solution["scope"] = _at(file,initial.scope)
         reply.update(solution,owner=_at(file,owner),site=_at(file,node),policyTag=digest(contract),
                      status="solved",complete=True)
         reply["evidenceTag"] = digest(reply)

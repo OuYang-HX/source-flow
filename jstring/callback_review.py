@@ -9,10 +9,26 @@ def brief(f):
         return []
     i = f["matching"][0]
     path = next(p for p in f["paths"] if i in p["rows"])
+    if f["model"]=="callback-operation":
+        sites = path["events"][0]["sites"]
+        return [dict(role="callback",row=i,sites=[dict(line=f["scope"]["line"],
+                     byteOffset=f["scope"]["byteOffset"])],omittedCalls=0),
+                dict(role="operation",row=i,sites=sites[:3],omittedCalls=max(0,len(sites)-3))]
     idx,events = path["selected"],path["events"]
     partner = bindings.other(events,idx)
     return [dict(role=role,row=i,sites=e["sites"][:3],omittedCalls=max(0,len(e["sites"])-3))
             for role,e in (("selected",events[idx]),("other",events[partner]))]
+
+
+def _absent(f,side,path):
+    if normal_paths.checked(f,side,path,bindings.OPERATIONS,detached=True) is None:
+        return False
+    at = f["scope"]["byteOffset"]
+    owner = f["owner"]["byteOffset"]
+    return ((at["end"]<=owner["start"] or at["start"]>=owner["end"])
+            and f["inputs"]==2 and f["reached"]==[0,1] and all(type(i) is int for i in f["reached"])
+            and f.get("evidence")==[] and all(p["events"]==[] for p in f["paths"])
+            and f["evidenceTag"]==digest({k:v for k,v in f.items() if k!="evidenceTag"}))
 
 
 def _valid(f,side,path):
@@ -59,7 +75,8 @@ def _valid(f,side,path):
 
 def verify(f,side,path):
     try:
-        if _valid(f,side,path):
+        replay = _absent if f["model"]=="callback-operation" else _valid
+        if replay(f,side,path):
             return None,(f["model"],f["policyTag"])
     except (KeyError,TypeError,ValueError,RecursionError):
         pass
