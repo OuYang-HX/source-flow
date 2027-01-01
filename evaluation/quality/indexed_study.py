@@ -30,7 +30,10 @@ def observe(files, file, span, options):
 
 def _fact(answer):
     f = answer["answer"]["facts"][FACT]
-    _check(answer["reason"] in ("solved", "unsupported", "exhausted")
+    # Legacy object_paths predates typed abstentions. Only an untyped,
+    # incomplete default fact may carry that public indeterminate reason.
+    legacy = "status" not in f and "storage" not in f and answer["reason"] == "indeterminate"
+    _check((legacy or answer["reason"] in ("solved", "unsupported", "exhausted"))
            and (answer["reason"] == "solved") == f["complete"], "bad decision")
     return f
 
