@@ -122,6 +122,8 @@ def _fact_summary(side: dict) -> dict:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("selection","comparison","reached","below","above","minimum","maximum")})
             info["segments"] = len(fact["pieces"])
+            if "whereSite" in fact:
+                info["whereLine"] = fact["whereSite"]["line"]
             if "observer" in fact["policy"]:
                 info.update(observer=fact["policy"]["observer"],observations=fact["observations"],
                             firstViolation=fact["firstViolation"])

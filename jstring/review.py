@@ -539,7 +539,7 @@ class _Maps:
         return True
 
 
-def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None]):
+def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None], *, projections=None):
     """Pair mapped ranges first. Edited code is comparable only in a unique scope."""
     if not new and not projected:
         for site in old:
@@ -559,6 +559,9 @@ def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None]):
         if prior is not None and locations[key] == 1:
             pairs[site] = prior, "mapped"
             used.add(prior)
+    if projections is not None and len(pairs)<len(new):
+        from .review_sql_projection import pair
+        pair(new,by_position,pairs,used,*projections)
     # Avoid keeping the two position tables alive while yielding the
     # (potentially much larger) independent reports.
     del by_position, locations, projected
@@ -569,7 +572,8 @@ def _pair(old: list[_Site], new: list[_Site], projected: list[_Site | None]):
         if complete:
             del used
         for site in new:
-            yield pairs[site][0], site, "mapped"
+            prior,method = pairs[site]
+            yield prior,site,method
         if not complete:
             for site in old:
                 if site not in used:
@@ -900,7 +904,9 @@ def _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,*,
               for file in sorted(sources) if (error := ev.source_error(file))]
     context_pairs = anchor_pairs = None
     if mode in {"paired", "units"}:
-        pairs = _pair(old, new, projected)
+        sql = (tuple(selected or ())==("guarded_range",) and contract and "column" in contract
+               and contract.get("selection") in ("value","formula","divisor"))
+        pairs = _pair(old, new, projected, projections=(before,after) if sql else None)
         if pair_by_context:
             from .review_pairing import supplement
             pairs, context_pairs = supplement(pairs, before, after, base, head)

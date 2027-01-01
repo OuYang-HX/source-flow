@@ -18,6 +18,8 @@ _EXAMPLES = {
         dict(selection="formula",scale=3,offset=2,minParameter=-12,maxParameter=15,column="x"),
         dict(selection="value",minParameter=-20,maxParameter=30,minAllowed=0,maxAllowed=7),
         dict(selection="divisor",minParameter=-12,maxParameter=15),
+        dict(selection="divisor",column="x",minParameter=-12,maxParameter=15),
+        dict(selection="value",column="x",minParameter=-12,maxParameter=15,minAllowed=0,maxAllowed=7),
         dict(selection="element",minParameter=-12,maxParameter=15),
         dict(selection="capture",minParameter=-20,maxParameter=30,minAllowed=0,maxAllowed=7),
         dict(selection="argument",argument=0,callers="locals",minParameter=-20,maxParameter=30,minAllowed=0,maxAllowed=7),

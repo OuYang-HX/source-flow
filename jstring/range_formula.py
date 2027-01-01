@@ -43,9 +43,17 @@ def _projection(ev,file,node,policy):
         parts = _parts(node)
         need(len(parts)==1,"expected a single unaliased projection")
         node = parts[0]
-    value,clause,visible = _query(root,node)
-    need(clause=="select" and value==node,"expected a complete single-table projection")
+    value,where,visible = _query(root,node,projection_filter=True)
     refs = []
+    extra = {}
+    if where is not None:
+        from .sql_key_ranges import KeyRange, _partition as filter_keys
+        tokens = _parts(where)
+        need(len(tokens)==2 and tokens[0].type=="keyword_where","expected a complete WHERE")
+        domain = KeyRange(file,where,policy["column"],policy["minParameter"],policy["maxParameter"],1,1<<32)
+        plan = filter_keys(tokens[1],visible,domain)
+        extra["whereSite"] = position(where)
+        extra["filter"] = {k:plan[k] for k in ("ranges","falseRanges","unknownRanges","references")}
 
     def term(expr,depth):
         limit(depth<=40)
@@ -66,7 +74,16 @@ def _projection(ev,file,node,policy):
              "unsupported integer projection")
         return [tokens[1].type,term(tokens[0],depth+1),term(tokens[2],depth+1)]
 
-    return dict(projection=term(value,0),references=refs)
+    if policy["selection"]=="divisor":
+        fields = _parts(value)
+        need(value.type=="binary_expression" and len(fields)==3 and fields[1].type in ("/","%"),
+             "expected a complete division or remainder projection")
+        left,op,right = fields
+        projection = ["divisor",term(left,1),term(right,1)]
+        extra.update(operator=op.type,leftSite=position(left),operatorSite=position(op),rightSite=position(right))
+    else:
+        projection = term(value,0)
+    return dict(projection=projection,references=refs,**extra)
 
 
 def project(ev,file,node,policy):
@@ -80,16 +97,61 @@ def project(ev,file,node,policy):
         raise Unsupported("unconfirmed single-table projection") from error
 
 
+def _admitted(machine,data):
+    states = machine.inputs()
+    if "filter" not in data:
+        return states
+    from .guarded_range import _check_partition
+    plan = data["filter"]
+    _check_partition(plan,machine.contract)
+    ranges = plan["ranges"]
+    if not machine.finite:
+        return [(a,b,states[0][2]) for a,b in ranges]
+    cursor = 0
+    admitted = []
+    for state in states:
+        x = state[0]
+        while cursor<len(ranges) and ranges[cursor][1]<x:
+            cursor += 1
+        if cursor<len(ranges) and ranges[cursor][0]<=x:
+            admitted.append(state)
+    return admitted
+
+
 def solve(data,contract):
-    policy = execution(contract)
+    mode = contract["selection"]
+    if mode=="formula":
+        policy = execution(contract)
+    elif mode=="divisor":
+        policy = dict(contract,minAllowed=0,maxAllowed=0)
+    else:
+        policy = contract
     machine = Machine(policy,"sql")
-    parts = [(*s[:2],machine.term(data["projection"],s)) for s in machine.inputs()]
-    return classify(summarize(merge(parts),policy),contract)
+    parts = [(*s[:2],machine.argument(data["projection"],s,True)) for s in _admitted(machine,data)]
+    summary = summarize(merge(parts),policy)
+    if mode=="divisor":
+        from .range_divisors import classify as zeros
+        return zeros(summary)
+    return classify(summary,contract) if mode=="formula" else summary
 
 
 def verify_projection(f,path,site,contract):
     from .review_observations import _point
-    need(not any(k in f for k in ("filter","program","parameter","statementSite","callSite")))
+    need(not any(k in f for k in ("program","parameter","statementSite","callSite")))
+    need(("whereSite" in f)==("filter" in f))
+    if "filter" in f:
+        where = f["whereSite"]
+        need(_point(where,path) and where["byteOffset"]["start"]>=site["end"])
+        keys = f["filter"]["references"]
+        need(type(keys) is list and 1<=len(keys)<=64)
+        last = where["byteOffset"]["start"]
+        for p in keys:
+            need(_point(p,path) and last<p["byteOffset"]["start"]
+                 and p["byteOffset"]["end"]<=where["byteOffset"]["end"])
+            last = p["byteOffset"]["end"]
+    if contract["selection"]=="divisor":
+        from .range_divisors import verify
+        verify(f,path,"sql",contract)
     refs = f["references"]
     need(type(refs) is list and len(refs)<=64)
     cursor = site["start"]

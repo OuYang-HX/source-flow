@@ -1,0 +1,29 @@
+[
+  {
+    "contract": {
+      "column": "x",
+      "maxParameter": 15,
+      "minParameter": -12,
+      "selection": "divisor"
+    },
+    "cwe": 369,
+    "exact": 16,
+    "fact": "guarded_range",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "binary_expression",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "pair",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

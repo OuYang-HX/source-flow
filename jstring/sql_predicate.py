@@ -89,7 +89,7 @@ def _field(node, visible):
     return parts[-1]
 
 
-def _query(root, node):
+def _query(root, node, *, projection_filter=False):
     top = _parts(root)
     _need(_kinds(top) in {("statement",), ("statement", ";")}, _SITE)
     pair = _parts(top[0])
@@ -108,6 +108,9 @@ def _query(root, node):
         _need(parts and parts[0] == term.child_by_field_name("value")
               and _kinds(parts[1:]) in {(), ("identifier",), ("keyword_as", "identifier")}, _SITE)
         value = parts[0]
+        if projection_filter:
+            _need(len(terms) == 1 and value == node, _SITE)
+            return value, source[2] if len(source) == 3 else None, visible
         if len(source) == 2:
             _need(len(terms) == 1 and value == node, _SITE)
             return value, "select", visible

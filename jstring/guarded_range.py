@@ -21,7 +21,7 @@ def bind(obj):
              ("argument","capture","value","element","divisor","formula","where"),
              "expected a call, value, element, divisor, formula or WHERE clause")
     mode = obj["selection"]
-    sql = mode=="where" or mode=="formula" and "column" in obj
+    sql = mode=="where" or mode in ("value","formula","divisor") and "column" in obj
     limits = ("minParameter","maxParameter")
     if mode=="formula":
         limits += ("scale","offset")
@@ -104,10 +104,11 @@ def _assumptions(policy):
         notes.append("explicit snapshot declarations, direct by-value helpers without initialization effects")
     elif "helpers" in policy:
         notes.append("unique direct integer helpers in this snapshot, by-value local frames")
+    if "column" in policy and policy["selection"]!="where":
+        notes[0] = _SQL[0]
+        notes[1] = "one single-table PostgreSQL projection with ordinary arithmetic"
+        notes[3] = "one observation per admitted key, only TRUE passes the optional WHERE"
     if policy["selection"]=="formula":
-        if "column" in policy:
-            notes[0] = _SQL[0]
-            notes[1] = "one single-table PostgreSQL projection with ordinary arithmetic"
         notes.append("expected scale times the input plus offset at every reached input")
     if policy["selection"]=="element":
         notes.append("zero-based index before any Rust usize conversion, not runtime failure semantics")
@@ -127,7 +128,7 @@ def describe(flow,file,node,unit,*,contract):
         sql = "column" in contract
         formula = contract["selection"]=="formula"
         need(sql==(unit.lang=="sql"),"selected range model incompatible with language")
-        if sql and formula:
+        if sql and contract["selection"]!="where":
             from . import range_formula
             evidence = range_formula.project(flow.ev,file,node,contract)
             result = range_formula.solve(evidence,contract)
@@ -299,7 +300,7 @@ def check(f,side,path,*,change=False):
              and ("calls" in f)==("helpers" in policy) and ("routes" in f)==("callers" in policy)
              and policy["selection"]==f["selection"] and _site(f["site"])
              and f["site"]["file"]==path and f["site"]["byteOffset"]==at)
-        if sql and formula:
+        if sql and policy["selection"]!="where":
             from . import range_formula
             expected = range_formula.verify_projection(f,path,at,policy)
         elif sql:
