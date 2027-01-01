@@ -17,14 +17,14 @@ _SQL = ["one non-null PostgreSQL int4 column over the declared inclusive interva
 
 def bind(obj):
     from .contracts import _int, _require, _shape
-    _require(type(obj) is dict and obj.get("selection") in ("argument","capture","element","where"),
-             "expected a call, argument, element or WHERE clause")
+    _require(type(obj) is dict and obj.get("selection") in ("argument","capture","element","divisor","where"),
+             "expected a call, argument, element, divisor or WHERE clause")
     sql = obj["selection"]=="where"
     limits = ("minParameter","maxParameter")
-    if obj["selection"]!="element":
+    if obj["selection"] not in ("element","divisor"):
         limits += ("minAllowed","maxAllowed")
     extra = [key for key in ("helpers","callers") if not sql and key in obj]
-    fields = [] if obj["selection"] in ("capture","element") else ["column" if sql else "argument"]
+    fields = [] if obj["selection"] in ("capture","element","divisor") else ["column" if sql else "argument"]
     _shape(obj,"selection",*fields,*limits,*extra)
     for key in extra:
         _require(obj[key]=="locals","expected same-file integer calls")
@@ -83,11 +83,13 @@ def _assumptions(policy):
         notes.append("unique direct integer helpers in this snapshot, by-value local frames")
     if policy["selection"]=="element":
         notes.append("zero-based index before any Rust usize conversion, not runtime failure semantics")
+    if policy["selection"]=="divisor":
+        notes.append("zero right operand only, no evaluation of division or remainder")
     return notes
 
 
 def _selection(node,lang,contract):
-    if contract["selection"] not in ("capture","element"):
+    if contract["selection"] not in ("capture","element","divisor"):
         return node,contract,{}
     from .handle_syntax import call
     from .structure import position
@@ -123,6 +125,10 @@ def describe(flow,file,node,unit,*,contract):
                 from . import range_elements
                 execution,info = range_elements.bind(lower,node,execution)
                 selected.update(info)
+            elif contract["selection"]=="divisor":
+                from . import range_divisors
+                execution,info = range_divisors.bind(lower,node,execution)
+                selected.update(info)
             program = lower.program()
             calls = _program_sites(program,position(call)["byteOffset"],file,helpers) if helpers else []
             if upward:
@@ -134,6 +140,8 @@ def describe(flow,file,node,unit,*,contract):
             else:
                 result = Machine(execution).solve(program)
                 evidence = dict(parameter=lower.parameter,program=program)
+            if contract["selection"]=="divisor":
+                result = range_divisors.classify(result)
             evidence.update(selected)
             if helpers:
                 evidence["calls"] = calls
@@ -229,7 +237,7 @@ def check(f,side,path):
             site = dict(line=f["site"]["line"],byteOffset=at)
             capture = None
             execution = policy
-            if policy["selection"] in ("capture","element"):
+            if policy["selection"] in ("capture","element","divisor"):
                 capture = f["argumentIndex"],site
                 site = f["callSite"]
                 need(_point(site,path))
@@ -237,6 +245,9 @@ def check(f,side,path):
                 if policy["selection"]=="element":
                     from . import range_elements
                     execution = range_elements.verify(f,path,side["language"],execution)
+                elif policy["selection"]=="divisor":
+                    from . import range_divisors
+                    execution = range_divisors.verify(f,path,side["language"],execution)
             else:
                 need("callSite" not in f and "argumentIndex" not in f)
             calls = _program_sites(f["program"],site["byteOffset"],path,"helpers" in policy,capture=capture)
@@ -248,6 +259,8 @@ def check(f,side,path):
             else:
                 need(_point(f["parameter"],path) and f["parameter"]["byteOffset"]["end"]<=at["start"])
                 expected = Machine(execution).solve(f["program"])
+            if policy["selection"]=="divisor":
+                expected = range_divisors.classify(expected)
             need(digest(calls)==digest(f.get("calls",[])))
         need(digest(expected)==digest({k:f[k] for k in expected}))
         need(f["evidenceTag"]==digest({k:v for k,v in f.items() if k!="evidenceTag"}))

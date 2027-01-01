@@ -78,6 +78,13 @@ class Machine:
         limit(all(abs(k)<1<<53 for k in form))
         return form
 
+    def argument(self,arg,state,selected):
+        if selected and self.contract["selection"]=="divisor":
+            need(type(arg) is list and len(arg)==3 and arg[0]=="divisor")
+            self.term(arg[1],state)
+            return self.term(arg[2],state)
+        return self.term(arg,state)
+
     def split(self,expr,states,depth=0):
         self.charge(depth)
         need(type(expr) is list and len(expr) in (2,3))
@@ -158,7 +165,8 @@ class Machine:
                 else:
                     need(i<len(args),"missing selected argument")
                 for state in states:
-                    values = tuple(self.term(arg,state) for arg in args)
+                    values = tuple(self.argument(arg,state,self.next_arity is None and j==i)
+                                   for j,arg in enumerate(args))
                     result = values[i] if self.next_arity is None else values+(None,)*(32-len(args))
                     self.reached.append((*state[:2],result))
                 return []

@@ -105,7 +105,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "fixed_handoff": "23c01dd0359e49a891f9f9795fa5b6388a6d68f1d3ed291b9e092daa4a533298",
           "palette_logic": "2d73f6c2d8607ac93ddda541c22da1ba15bd3cec8f0a92c090bfd2a4413dde39",
           "shade_guard": "96fc6569da93487dd119a1f12dd08be8ad2a41715416e8aa39097b69d76bdcb5",
-          "tile_index": "e5b7bf68c5053dc1d47e465d3d7f5ff0f4f3da688c12b66d6a6bd3f79d5f5295"}
+          "tile_index": "e5b7bf68c5053dc1d47e465d3d7f5ff0f4f3da688c12b66d6a6bd3f79d5f5295",
+          "scale_divisor": "e5f7f473431a6a9dc896ddea75c89e775704d50a9965319f9955939118f1421f"}
 
 
 def measures(folder):
