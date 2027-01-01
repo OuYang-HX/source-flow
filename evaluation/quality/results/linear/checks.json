@@ -1,0 +1,36 @@
+{
+  "engine": "e26d6761636d1a63c8f51a0c2e035bc03139a249ee06a6f2c123f98e9cd95f67",
+  "raw": "fb9cc768e2fc1d6000ee3eb6259882ee627cff31e5453a66c1504b4104c3eb71",
+  "registration": {
+    "baseline": {
+      "boundary": "snapshot",
+      "operators": "eager",
+      "resolution": "direct-names",
+      "returns": "locals",
+      "selection": "argument"
+    },
+    "cases": "d182db476b77db5737484efc924b2b758c55dd4313bce2e49431b2535c02de4d",
+    "scripts": {
+      "argument_panel.py": "5a0d461717ccc1f5cfff6ad47f3756c21409a80e2c2282fe0840de1793b22d61",
+      "helper_local_cases.py": "6253effbb37d5ddcd657e723045e3b74a643ffb9dc22e06cf370731c490fddce",
+      "linear_cases.py": "d55b4704bb5d4047bddc9cb58ed05a8e52655755872d73db05e7a97eeb01945b",
+      "linear_study.py": "bc7e604695b26711accfafb1b55850fe37ba456451493f83c239345aacb20e71",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "operands_probe.py": "c696aa8f9edf60666764b81fb64299bc5d36b44885ef3dc67f5ed871274b0680"
+    },
+    "selector": "235a2ba9efbb252b63e75f22432eb72c42c7cae8851b9619e5c9d46dad01f256"
+  },
+  "scores": "fd766158dc4b54db71b7807688ccff3bdd21f17bf85421e8bb31bb5b66617f33",
+  "timesNs": {
+    "baseline": [
+      195042892,
+      144226931,
+      147558011
+    ],
+    "candidate": [
+      156215479,
+      170517079,
+      157173260
+    ]
+  }
+}

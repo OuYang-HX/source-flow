@@ -44,3 +44,18 @@ python -m jstring review --head HEAD --after hits.json --capture X \
 将上面实参来源命令里的 `"returns":"expressions"` 改成 `"returns":"locals"`，可继续追踪同文件内简单辅助函数里的顺序定义。遇到不支持的写入或不完整的来源图仍会保留记录。见[适用范围和配对测量](../evaluation/quality/helper.md)。
 
 建议按 PR 一起提交同一快照的候选位置，再按 `context-pages` 的页上限发送。只发送有条目的页，另行保留原始报告与分流统计。不要按候选位置裁掉查询所需的调用文件。
+
+## 实参是否落在约定的整数区间
+
+下面假设每个没有上游调用的形参独立取 0 到 7，要求绘图实参在 0 到 15 之间，端点都包含在内。
+
+```sh
+python -m jstring review --head HEAD --after hits.json --capture X \
+  --facts argument_sources --format context-pages --queue argument-bounds \
+  --contract '{"boundary":"snapshot","selection":"argument","returns":"locals","operators":"eager","resolution":"direct-names","callerIndex":"by-name","minParameter":0,"maxParameter":7,"minAllowed":0,"maxAllowed":15}' \
+  -- sketch.py
+```
+
+两个闭区间均须由用户明确给出。只在各待比较侧都证明落在区间内时暂缓。超出、未知、选区不匹配或报告不完整的条目继续检视。原报告和原投票保留。默认上下文只有关系 `within`、`below`、`above`、`extends` 或 `unknown`。查看具体端点时去掉队列参数，使用 `--format report --include-values`。
+
+同一输入可有来源和数值两个问题。例如 `x - x + 3` 在普通有符号小整数约定下恒为 3，但仍读取形参 `x`，两个队列的保留结论可能不同。区间约定必须覆盖实际输入，并保证普通整数语义。详见[投影假设和测量](../evaluation/quality/linear.md)。

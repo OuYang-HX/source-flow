@@ -228,6 +228,13 @@ def _bind(ev, file, node, fact, obj):
                 _require(type(obj["operators"]) is str and obj["operators"] == "eager",
                          "expected eager operators")
                 extra += ("operators",)
+            if "minParameter" in obj:
+                _require("operators" in obj and "selection" in obj and obj.get("returns") == "locals",
+                         "expected a complete eager argument with local returns")
+                for low, high in (("minParameter", "maxParameter"), ("minAllowed", "maxAllowed")):
+                    _require(_int(obj.get(low), -32767, 32767) <= _int(obj.get(high), -32767, 32767),
+                             "expected an ordered inclusive integer interval")
+                    extra += (low, high)
             if type(obj["boundary"]) is str and obj["boundary"] == "snapshot":
                 from .snapshot_components import describe
                 if "resolution" in obj:
@@ -827,6 +834,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                     answer = describe(service, file, node, unit, argument=True)
                 else:
                     answer = describe(service, file, node, unit)
+                if "minParameter" in obj:
+                    from .argument_bounds import project
+                    project(ev, answer, obj)
         elif fact in ("input_transfer", "transfer_graph"):
             source, entry = requirement
             with strict_decisions():

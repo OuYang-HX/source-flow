@@ -1,4 +1,4 @@
-"""Recognize literal-only, choice-free paths in internally produced component DAGs."""
+"""Select unresolved input or interval questions over internal component DAGs."""
 from __future__ import annotations
 
 from collections import Counter
@@ -23,7 +23,7 @@ def _site(site):
             and 0 <= span["start"] < span["end"])
 
 
-def _graph(fact, path, span):
+def _graph(fact, path, span, bounds=False):
     rows = fact.get("nodes")
     if (type(rows) is not list or not 1 <= len(rows) <= _NODES
             or type(fact.get("root")) is not int or fact["root"] != 0
@@ -31,7 +31,8 @@ def _graph(fact, path, span):
         return "unverified"
     seen, active, calls = set(), set(), {}
     pending = [(0, False)]
-    links = 0
+    links = parameters = 0
+    labels = ("literal-only", "mixed", "parameter-component") if bounds else ("literal-only",)
     while pending:
         idx, close = pending.pop()
         if close:
@@ -42,8 +43,8 @@ def _graph(fact, path, span):
             continue
         row = rows[idx]
         if (idx in active or not _clear(row) or type(row.get("id")) is not int or row["id"] != idx
-                or not _site(row.get("site")) or row.get("comparison") != "literal-only"
-                or "open" in row):
+                or not _site(row.get("site")) or row.get("comparison") not in labels
+                or "open" in row and (not bounds or row.get("kind") != "parameter")):
             return "unverified"
         kind = row.get("kind")
         site = row["site"]
@@ -52,7 +53,23 @@ def _graph(fact, path, span):
         edges = row.get("edges", [])
         if type(edges) is not list or len(edges) > _LINKS - links:
             return "unverified"
-        if kind == "literal":
+        if bounds and kind == "parameter":
+            if (edges or row["comparison"] != "parameter-component"
+                    or fact["scope"] == "snapshot-return-components" and row.get("open") is not True):
+                return "unverified"
+            parameters += 1
+        elif bounds and kind == "incoming-parameter":
+            if not edges:
+                return "unverified"
+        elif bounds and kind == "binary":
+            if len(edges) != 2 or row.get("operator") not in ("+", "-", "*"):
+                return "unverified"
+        elif bounds and kind == "unary":
+            if len(edges) != 1 or row.get("operator") not in ("+", "-"):
+                return "unverified"
+        elif kind == "literal":
+            if bounds and row.get("literalKind") != "integer":
+                return "unverified"
             if edges or row.get("literalKind") not in _LITERALS:
                 return "unverified"
         elif kind == "alternatives" or (kind in ("read", "incoming-parameter") and len(edges) > 1):
@@ -81,7 +98,7 @@ def _graph(fact, path, span):
     if len(seen) != len(rows):
         return "unverified"
     if fact["scope"] == "snapshot-return-components":
-        if (type(fact.get("openParameters")) is not int or fact["openParameters"] != 0
+        if (type(fact.get("openParameters")) is not int or fact["openParameters"] != parameters
                 or type(fact.get("invocations")) is not int or fact["invocations"] != len(calls)
                 or set(calls) != set(range(len(calls))) or calls and not fact["indexUsed"]):
             return "unverified"
@@ -90,7 +107,31 @@ def _graph(fact, path, span):
     return None
 
 
-def _retain(item):
+def _in_bounds(f):
+    info = f.get("integerBounds")
+    if (not _clear(info) or f.get("returns") != "locals" or f.get("operators") != "eager"
+            or type(info.get("callerCases")) is not int or not 1 <= info["callerCases"] <= 64):
+        return "unverified"
+    if info.get("relation") != "within":
+        return "range" if info.get("relation") in ("below", "above", "extends") else "unknown"
+    # Redacted internal reports carry the relation without numeric payloads.
+    keys = {"callerCases", "relation"}
+    if info.keys() == keys:
+        return None
+    if info.keys() != keys | {"minimum", "maximum", "parameter", "allowed"}:
+        return "unverified"
+    for key in ("parameter", "allowed"):
+        pair = info[key]
+        if (type(pair) is not list or len(pair) != 2 or not all(type(x) is int for x in pair)
+                or not -32767 <= pair[0] <= pair[1] <= 32767):
+            return "unverified"
+    if (type(info["minimum"]) is not int or type(info["maximum"]) is not int
+            or not info["allowed"][0] <= info["minimum"] <= info["maximum"] <= info["allowed"][1]):
+        return "unverified"
+    return None
+
+
+def _retain(item, bounds=False):
     path, status = item.get("file"), item.get("status")
     if (not _clear(item) or type(path) is not str or not path
             or status not in ("added", "changed", "unresolved")):
@@ -119,15 +160,21 @@ def _retain(item):
                 or type(f.get("assumptions")) is not list or not f["assumptions"]
                 or not all(type(a) is str and a for a in f["assumptions"])):
             return "unverified"
-        if f.get("comparison") in ("parameter-component", "mixed"):
-            return "input"
-        if f.get("comparison") != "literal-only":
-            return "unknown"
         here = (side["language"], f["scope"], f["assumptions"])
+        if bounds:
+            reason = _in_bounds(f)
+            if reason is not None:
+                return reason
+            info = f["integerBounds"]
+            here += (info.get("parameter"), info.get("allowed"))
+        elif f.get("comparison") in ("parameter-component", "mixed"):
+            return "input"
+        elif f.get("comparison") != "literal-only":
+            return "unknown"
         if model is not None and model != here:
             return "unverified"
         model = here
-        reason = _graph(f, path, side.get("byteOffset"))
+        reason = _graph(f, path, side.get("byteOffset"), bounds)
         if reason is not None:
             return reason
     if (len(reasons) != len(set(reasons)) or not expected <= set(reasons) <= allowed
@@ -136,21 +183,22 @@ def _retain(item):
     return None
 
 
-def select_inputs(report):
+def select_inputs(report, *, bounds=False):
+    question = "argument-bounds" if bounds else "argument-inputs"
     if (type(report) is not dict or report.get("mode") not in ("mapped", "paired", "snapshot")
             or report.get("analyses") != ["argument_sources"] or report.get("contractApplied") is not True
             or "textAlignment" in report or "booleanAlignment" in report or type(report.get("items")) is not list
             or any(type(i) is not dict for i in report["items"])):
-        raise ValueError("argument-inputs requires a component review of selected arguments")
+        raise ValueError(f"{question} requires a component review of selected arguments")
     pending = [i for i in report["items"] if i.get("needsReview") is not False]
     valid = (type(report.get("schemaVersion")) is int and report["schemaVersion"] == 2
              and _consistent(report, pending)
              and (report["mode"] != "snapshot" or all(i["status"] == "added" for i in pending)))
     selected, reasons = [], Counter()
     for item in pending:
-        reason = _retain(item) if valid else "unverified"
+        reason = _retain(item, bounds) if valid else "unverified"
         if reason:
             selected.append(item)
             reasons[reason] += 1
-    return selected, dict(question="argument-inputs", pending=len(pending), selected=len(selected),
+    return selected, dict(question=question, pending=len(pending), selected=len(selected),
                           deferred=len(pending)-len(selected), retainedByReason=dict(reasons))

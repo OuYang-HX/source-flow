@@ -7,7 +7,7 @@ from .decisions import Request
 # _bind validates the exact keys, types and alternatives for each fact.
 _FIELDS = {
     "argument_sources": {"boundary", "returns", "choices", "selection", "resolution", "effects", "operators",
-                         "callerIndex"},
+                         "callerIndex", "minParameter", "maxParameter", "minAllowed", "maxAllowed"},
     "boolean_outcomes": {"inputs", "nulls"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},

@@ -48,8 +48,8 @@ def add_review(commands):
     mapping.add_argument("--capture", help="single capture name, e.g. TITLE")
     mapping.add_argument("--bindings", help="JSON mapping each ruleId to a capture name")
     cmd.add_argument("--format", choices=("report", "context", "context-pages"), default="report")
-    cmd.add_argument("--queue", choices=("boolean-change", "text-change", "argument-inputs"),
-                     help="context output only, defer proven equalities or choice-free literal arguments")
+    cmd.add_argument("--queue", choices=("boolean-change", "text-change", "argument-inputs", "argument-bounds"),
+                     help="context output only, defer answers to the selected question")
     cmd.add_argument("--spool-pages", action="store_true",
                      help="allow temporary files for context-pages output over 256 KiB")
     cmd.add_argument("--include-values", action="store_true", help="show values and numeric intervals in report only")
@@ -127,10 +127,12 @@ def _run(args) -> int:
         if remaining < 0:
             raise ValueError("JSON input byte limit exceeded")
 
-    if args.queue == "argument-inputs" and (
+    if args.queue in ("argument-inputs", "argument-bounds") and (
             args.format == "report" or args.facts != "argument_sources" or not isinstance(contract, dict)
             or contract.get("selection") != "argument" or args.align_boolean_inputs or args.align_text_parameters):
-        raise ValueError("--queue argument-inputs requires a whole-argument components contract and context output")
+        raise ValueError(f"--queue {args.queue} requires a whole-argument components contract and context output")
+    if args.queue == "argument-bounds" and "minParameter" not in contract:
+        raise ValueError("--queue argument-bounds requires integer domain and allowed limits")
 
     def read(name, *, maximum=None):
         nonlocal remaining

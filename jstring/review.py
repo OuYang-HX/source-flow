@@ -57,6 +57,11 @@ class _Site:
         else:
             data = _published(self.facts, seen)
             if not include_values:
+                if "integerBounds" in data.get("argument_sources", {}):
+                    fact = data["argument_sources"]
+                    bounds = fact["integerBounds"]
+                    summary = {k: bounds[k] for k in ("relation", "callerCases") if k in bounds}
+                    data["argument_sources"] = dict(fact, integerBounds=summary)
                 if "input_contexts" in data:
                     answer = data["input_contexts"]
                     rows = [{k:v for k,v in row.items() if k not in {"arguments","value"}}
