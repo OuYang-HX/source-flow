@@ -37,7 +37,7 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "projection_names", "local_slots", "predicate_table", "sql_predicate", "storage_values",
                "interleavings", "alias_events", "byte_order", "boolean_outcomes",
                "query_outline", "object_relations", "guard_effects", "type_partitions", "field_mapping",
-               "source_complexity", "receiver_identity", "call_contexts", "argument_dependency", "argument_relation", "handle_state", "text_shape", "text_structure", "input_influence")
+               "source_complexity", "receiver_identity", "call_contexts", "argument_dependency", "argument_policy", "argument_relation", "handle_state", "text_shape", "text_structure", "input_influence")
 _INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
 _PARTITION_FACTS = {"partition_state": "state", "partition_constraints": "constraints"}
 _RESOLVER_ONLY = frozenset({"arity", "call_binding", "declaration_binding"})
@@ -83,6 +83,9 @@ def _incomplete(facts, reason):
     if "transfer_graph" in result:
         result["transfer_graph"].update(kind="transfer-graph", status="unsupported", comparison="unknown",
                                         nodes=[], assumptions=[])
+    if "argument_policy" in result:
+        from .argument_policy import unknown
+        result["argument_policy"] = unknown(reason)
     if "argument_dependency" in result:
         from .argument_dependency import unknown
         result["argument_dependency"] = unknown(reason)
@@ -623,6 +626,9 @@ class Inspector:
         if key == "text_shape":
             from .text_shape import unknown
             return unknown("expected an explicit text shape")
+        if key == "argument_policy":
+            from .argument_policy import unknown
+            return unknown("expected permissions for every output")
         if key == "argument_dependency":
             from .argument_dependency import unknown
             return unknown("expected a named entry and two positional masks")

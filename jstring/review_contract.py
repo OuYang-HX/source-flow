@@ -3,7 +3,7 @@ from .contracts import _bind
 from .decisions import Request
 
 
-# Only scalar options that do not refer to an anchor in either revision.
+# Snapshot-independent options, including bounded lists of policy masks.
 # _bind validates the exact keys, types and alternatives for each fact.
 _FIELDS = {
     "argument_sources": {"helpers", "transforms", "boundary", "returns", "choices", "selection", "resolution", "effects", "operators",
@@ -17,6 +17,7 @@ _FIELDS = {
     "object_paths": {"storage", "dispatch"},
     "text_shape": {"helpers", "transforms", "region", "symbol", "minimum"},
     "argument_dependency": {"entry", "entryFile", "inputMask", "outputMask", "conditions", "selection", "storage"},
+    "argument_policy": {"entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra"},
     "handle_state": {"model", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum"},
     "call_contexts": {"model", "entry", "entryFile", "other", "otherFile"},
@@ -33,10 +34,12 @@ _WINDOW = 256
 def validate(facts, contract):
     if (len(facts) != 1 or type(facts[0]) is not str or facts[0] not in _FIELDS
             or type(contract) is not dict or not contract.keys() <= _FIELDS[facts[0]]
-            or any(type(k) is not str or type(v) not in (int, str) for k, v in contract.items())):
+            or any(type(k) is not str or type(v) not in (int, str) and
+                   not (facts[0] == "argument_policy" and k in ("allow", "baseline")
+                        and type(v) is list and len(v) <= 8) for k, v in contract.items())):
         raise ValueError("expected one supported review fact and scalar contract options")
     # Snapshot before consuming possibly lazy user-supplied record iterators.
-    options = contract.copy()
+    options = {k: v.copy() if type(v) is list else v for k, v in contract.items()}
     # These forms never read a source during validation. Discard any temporary
     # binding. Each real selection gets its own node, file and strict decision.
     _bind(None, None, None, facts[0], options)

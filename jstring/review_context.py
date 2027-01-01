@@ -231,6 +231,14 @@ def _fact_summary(side: dict) -> dict:
                         excluded=len(fact["excluded"]),
                         changesMatch=[i for i, p in enumerate(fact["parameters"]) if p["changesMatch"]],
                         changesReach=[i for i, p in enumerate(fact["parameters"]) if p["changesReach"]])
+        if name == "argument_policy" and fact["complete"]:
+            entry = fact["entry"]
+            info.update(conditional=True, comparison=fact["comparison"], entry=[entry["file"], entry["line"]],
+                        dependencies=fact["dependencies"], allow=fact["allow"], baseline=fact["baseline"],
+                        blocked=fact["blocked"], baselineBlocked=fact["baselineBlocked"], disputed=fact["disputed"])
+            for key in ("storage", "selection", "conditions", "conditionDependencies", "valueDependencies"):
+                if key in fact:
+                    info[key] = fact[key]
         if name == "argument_dependency" and fact["complete"]:
             entry = fact["entry"]
             info.update(conditional=True, comparison=fact["comparison"], entry=[entry["file"], entry["line"]],

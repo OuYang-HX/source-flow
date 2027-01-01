@@ -39,8 +39,8 @@ _EVENT_FACTS = frozenset({"event_order", "event_protocol", "guarded_events", "al
 _TRANSFERS = frozenset({"input_transfer", "transfer_graph"})
 _STATUS_FACTS = frozenset({"local_assertions", "finite_assertions", "stable_constraints",
                            "loop_work", "sequence_state", "argument_sources", "truth", "sql_indexes", "call_contexts",
-                           "argument_dependency", "argument_relation", "handle_state", "text_shape", "text_structure", "input_influence", "object_paths"})
-_REQUIRED = frozenset({"boolean_outcomes", "call_totals", "source_complexity", "receiver_identity", "call_contexts", "argument_dependency", "argument_relation", "handle_state", "text_shape", "text_structure", "input_influence", *_TRANSFERS})
+                           "argument_dependency", "argument_policy", "argument_relation", "handle_state", "text_shape", "text_structure", "input_influence", "object_paths"})
+_REQUIRED = frozenset({"boolean_outcomes", "call_totals", "source_complexity", "receiver_identity", "call_contexts", "argument_dependency", "argument_policy", "argument_relation", "handle_state", "text_shape", "text_structure", "input_influence", *_TRANSFERS})
 
 
 def _validate(item, valid):
@@ -179,7 +179,7 @@ def _observations(items):
         if (type(q) is not Request or type(q.fact) is not str or type(q.file) is not str
                 or type(q.contract) is not dict or type(q.start) is not int or type(q.end) is not int):
             continue
-        if q.fact in ("text_shape", "text_structure", "input_influence", "argument_dependency"):
+        if q.fact in ("text_shape", "text_structure", "input_influence", "argument_dependency", "argument_policy"):
             key = q.file, q.start, q.end
         elif q.fact == "handle_state":
             key = q.file
@@ -249,7 +249,7 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                             decision = _answer(row, name)
                         elif (len(items) > 1 and type(item) is Request
                               and name in ("text_shape", "text_structure", "handle_state", "input_influence",
-                                           "argument_dependency")):
+                                           "argument_dependency", "argument_policy")):
                             if repeated is None:
                                 repeated = _observations(items)
                             if (item.file if name == "handle_state" else key) not in repeated:
@@ -262,7 +262,8 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                                 describe, bound = _bind(ev, item.file, node, name, item.contract)
                                 if observations is None:
                                     observations = {"finite": {}, "handle_state": {}, "argument_dependency": {}}
-                                group = name if name in observations else "finite"
+                                group = "argument_dependency" if name == "argument_policy" else name
+                                group = group if group in observations else "finite"
                                 solver = partial(describe, _plans=observations[group])
                                 row = _assess_bound(view, item.file, node, name, item.contract, solver, bound)
                             decision = _answer(row, name)

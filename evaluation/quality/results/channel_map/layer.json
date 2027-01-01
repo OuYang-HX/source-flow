@@ -1,0 +1,1022 @@
+[
+  {
+    "contract": {
+      "allow": [
+        1,
+        2,
+        4
+      ],
+      "baseline": [
+        3,
+        6,
+        5
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 213,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        1,
+        2,
+        4
+      ],
+      "baseline": [
+        3,
+        6,
+        5
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 213,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        1,
+        2,
+        4
+      ],
+      "baseline": [
+        3,
+        6,
+        5
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 213,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        1,
+        2,
+        4
+      ],
+      "baseline": [
+        3,
+        6,
+        5
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 213,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        1,
+        2,
+        4
+      ],
+      "baseline": [
+        3,
+        6,
+        5
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 213,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        1,
+        2,
+        4
+      ],
+      "baseline": [
+        3,
+        6,
+        5
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 213,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        1,
+        2,
+        4
+      ],
+      "baseline": [
+        3,
+        6,
+        5
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 213,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        1,
+        2,
+        4
+      ],
+      "baseline": [
+        3,
+        6,
+        5
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 213,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        1,
+        2,
+        4
+      ],
+      "baseline": [
+        3,
+        6,
+        5
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 213,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        1,
+        2,
+        4
+      ],
+      "baseline": [
+        3,
+        6,
+        5
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 213,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        7,
+        5,
+        4
+      ],
+      "baseline": [
+        7,
+        5,
+        4
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 497,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        7,
+        5,
+        4
+      ],
+      "baseline": [
+        7,
+        5,
+        4
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 497,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        7,
+        5,
+        4
+      ],
+      "baseline": [
+        7,
+        5,
+        4
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 497,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        7,
+        5,
+        4
+      ],
+      "baseline": [
+        7,
+        5,
+        4
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 497,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        7,
+        5,
+        4
+      ],
+      "baseline": [
+        7,
+        5,
+        4
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 497,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        7,
+        5,
+        4
+      ],
+      "baseline": [
+        7,
+        5,
+        4
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 497,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        7,
+        5,
+        4
+      ],
+      "baseline": [
+        7,
+        5,
+        4
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 497,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        7,
+        5,
+        4
+      ],
+      "baseline": [
+        7,
+        5,
+        4
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 497,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        7,
+        5,
+        4
+      ],
+      "baseline": [
+        7,
+        5,
+        4
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 497,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        7,
+        5,
+        4
+      ],
+      "baseline": [
+        7,
+        5,
+        4
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 497,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        0,
+        1,
+        6
+      ],
+      "baseline": [
+        0,
+        1,
+        6
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 1295,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        0,
+        1,
+        6
+      ],
+      "baseline": [
+        0,
+        1,
+        6
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 1295,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        0,
+        1,
+        6
+      ],
+      "baseline": [
+        0,
+        1,
+        6
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 1295,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        0,
+        1,
+        6
+      ],
+      "baseline": [
+        0,
+        1,
+        6
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 1295,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        0,
+        1,
+        6
+      ],
+      "baseline": [
+        0,
+        1,
+        6
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 1295,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        0,
+        1,
+        6
+      ],
+      "baseline": [
+        0,
+        1,
+        6
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 1295,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        0,
+        1,
+        6
+      ],
+      "baseline": [
+        0,
+        1,
+        6
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 1295,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        0,
+        1,
+        6
+      ],
+      "baseline": [
+        0,
+        1,
+        6
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 1295,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        0,
+        1,
+        6
+      ],
+      "baseline": [
+        0,
+        1,
+        6
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 1295,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        0,
+        1,
+        6
+      ],
+      "baseline": [
+        0,
+        1,
+        6
+      ],
+      "entry": "sketch"
+    },
+    "cwe": 1295,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

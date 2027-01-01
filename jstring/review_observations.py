@@ -263,6 +263,9 @@ def _relation(f, side, path):
 
 def select_observations(report, question):
     name = question.replace("-", "_")
+    if name == "argument_policy":
+        from .review_dependency import check_policy
+        return select_question(report, name, question, check_policy)
     if name == "argument_dependency":
         from .review_dependency import check
         return select_question(report, name, question, check)

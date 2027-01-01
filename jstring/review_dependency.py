@@ -17,7 +17,24 @@ def _inside(outer, sites, *, allow_tail=False):
     return True
 
 
-def check(f, side, path):
+def check_policy(f, side, path):
+    return check(f, side, path, policy=True)
+
+
+def _permissions(f, inputs, outputs):
+    if "inputMask" in f or "outputMask" in f:
+        raise Unsupported("mixed policy fields")
+    for key in ("allow", "baseline", "blocked", "baselineBlocked", "disputed"):
+        row = f.get(key)
+        if (type(row) is not list or len(row) != outputs
+                or not all(type(x) is int and 0 <= x < 1 << inputs for x in row)):
+            raise Unsupported("invalid permission row")
+    if any(any(f[k]) for k in ("blocked", "baselineBlocked", "disputed")):
+        raise Unsupported("nonempty exceptions")
+    return tuple(f["allow"]), tuple(f["baseline"])
+
+
+def check(f, side, path, *, policy=False):
     if f.get("comparison") != "absent":
         return ("operand" if f.get("comparison") == "present" else "unknown"), None
     entry, parameters = f.get("entry"), f.get("parameters")
@@ -41,8 +58,12 @@ def check(f, side, path):
         return "unverified", None
     inputs, outputs = f.get("inputMask"), f.get("outputMask")
     try:
-        indices(inputs, len(parameters))
-        selected = indices(outputs, len(arguments))
+        if policy:
+            inputs = _permissions(f, len(parameters), len(arguments))
+            selected = range(len(arguments))
+        else:
+            indices(inputs, len(parameters))
+            selected = indices(outputs, len(arguments))
         if (len(roots) != len(selected) or roots[0] != 0 or len(masks) != len(selected)
                 or not all(type(m) is int and 0 <= m < 1 << len(parameters) for m in masks)):
             return "unverified", None
@@ -61,7 +82,12 @@ def check(f, side, path):
                     return "unverified", None
             elif key in f:
                 return "unverified", None
-        if result != masks or any(mask & inputs for mask in masks):
+        if result != masks:
+            return "unverified", None
+        if policy:
+            if any(d & ~(a & b) for d, a, b in zip(result, *inputs, strict=True)):
+                return "unverified", None
+        elif any(mask & inputs for mask in masks):
             return "unverified", None
     except Unsupported:
         return "unverified", None
