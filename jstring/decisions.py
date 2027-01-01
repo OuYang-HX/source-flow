@@ -243,10 +243,20 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                             if name == "boolean_outcomes":
                                 if item.contract.get("inputs") not in ("parameters", "columns"):
                                     raise InvalidInput("alignment requires derived Boolean inputs")
+                            elif name == "input_influence":
+                                from .input_influence import CASE_MODELS
+                                if bound.get("model") not in ("text", "length", "symbol", "structure", *CASE_MODELS):
+                                    raise InvalidInput("alignment requires a finite text observation")
                             elif name != "argument_sources" or item.contract.get("choices") != "composed-text":
                                 raise InvalidInput("alignment requires the composed-text contract")
-                            solver = partial(describe, alignment=_alignment)
+                            # Observation answers detach at the contract boundary.
+                            # Associate the private groups with the final public
+                            # fact, never with the transient solver dictionary.
+                            projected = [] if name == "input_influence" else None
+                            solver = partial(describe, alignment=projected.append if projected is not None else _alignment)
                             row = _assess_bound(view, item.file, node, name, item.contract, solver, bound)
+                            if projected and row["facts"][name]["complete"]:
+                                _alignment.record(row["facts"][name], *projected.pop())
                             decision = _answer(row, name)
                         elif (len(items) > 1 and type(item) is Request
                               and name in ("text_shape", "text_structure", "handle_state", "input_influence",

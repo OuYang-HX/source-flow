@@ -596,6 +596,9 @@ def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = N
     order = report.get("booleanAlignment")
     if type(order) is str and order in ("position", "column"):
         header["booleanAlignment"] = order
+    order = report.get("observationAlignment")
+    if type(order) is str and order in ("position", "column"):
+        header["observationAlignment"] = order
     if report.get("textAlignment") == "position":
         header["textAlignment"] = "position"
     header.update(sourceErrorCount=len(report["sourceErrors"]),
@@ -631,6 +634,9 @@ def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = N
         if "booleanDelta" in item and "booleanAlignment" in header:
             from .review_boolean import brief as boolean_brief
             data["booleanDelta"] = boolean_brief(item["booleanDelta"])
+        if "observationDelta" in item and "observationAlignment" in header:
+            from .review_projection import brief as projection_brief
+            data["observationDelta"] = projection_brief(item["observationDelta"])
         if "textDelta" in item and "textAlignment" in header:
             from .review_text import brief
             data["textDelta"] = brief(item["textDelta"])

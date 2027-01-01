@@ -70,7 +70,7 @@ def _compare(values, size, mask):
     return reached, change, reach
 
 
-def _text(flow, file, node, unit, contract, plans, local_helpers, transforms):
+def _text(flow, file, node, unit, contract, plans, local_helpers, transforms, alignment=None):
     data, partition = text_shape.partition(flow, file, node, unit, plans, local_helpers, transforms)
     if not data["complete"]:
         result = unknown(data["reasons"][0])
@@ -84,6 +84,7 @@ def _text(flow, file, node, unit, contract, plans, local_helpers, transforms):
         spec = {k: v for k, v in contract.items() if k not in ("model", "mask", "check")}
         spec["model"] = contract["check"]
         parse = text_structure.observer(spec, partition.values)
+    observed = {} if alignment is not None else None
     for group, (text, bits) in enumerate(partition.values.items()):
         if parse:
             value = parse(text)
@@ -93,8 +94,15 @@ def _text(flow, file, node, unit, contract, plans, local_helpers, transforms):
             value = text_shape.count(text, contract["symbol"], contract["region"]) >= contract["minimum"]
         else:
             value = group
+        if observed is not None:
+            # Group indices have meaning only within this version. Preserve
+            # exact equality across revisions until the alignment is sealed.
+            key = text if contract["model"] == "text" else value
+            observed[key] = observed.get(key, 0) | bits
         for row in _row_ids(bits):
             values[row] = value
+    if observed is not None:
+        alignment((observed, None))
     result = _finish(contract, data, selected, "parameters", (2,) * size,
                      *_compare(values, size, contract["mask"]))
     result["evidence"] = [*result["evidence"], *(
@@ -151,18 +159,19 @@ def _boolean(flow, file, node, unit, contract, plans):
     return _finish(contract, fact, selected, order, rows.radices, rows.size, change, None)
 
 
-def describe(flow, file, node, unit, *, contract, _plans=None, local_helpers=False, transforms=False):
+def describe(flow, file, node, unit, *, contract, _plans=None, local_helpers=False, transforms=False,
+             alignment=None):
     try:
         if contract["model"] == "returns":
             from .return_influence import describe as returns
             answer = returns(flow, file, node, unit, contract)
         elif contract["model"] in CASE_MODELS:
             from .sql_case_influence import describe as projected
-            answer = projected(flow, file, node, unit, contract, _plans)
+            answer = projected(flow, file, node, unit, contract, _plans, alignment)
         elif contract["model"] in ("boolean", "sql-boolean"):
             answer = _boolean(flow, file, node, unit, contract, _plans)
         else:
-            answer = _text(flow, file, node, unit, contract, _plans, local_helpers, transforms)
+            answer = _text(flow, file, node, unit, contract, _plans, local_helpers, transforms, alignment)
         if answer["complete"]:
             answer["point"] = dict(file=file, **position(node))
         return answer

@@ -1,4 +1,4 @@
-# source-flow 0.141.0
+# source-flow 0.142.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -12,6 +12,7 @@
 | --- | --- |
 | 用仓库中的四条命中跑通数据流 | [一分钟试用](#一分钟试用) |
 | 比较两个提交并生成模型上下文 | [PR 增量检视](#pr-增量检视) · [按问题缩小队列](docs/review-queue.zh.md) |
+| 查看相同输入在 PR 前后是否得到同样的文字、长度或格式 | [跨版观察](evaluation/quality/ribbon_pairs.md) |
 | 从调用参数倒查值和依赖 | [实参追踪](docs/caller-components.zh.md) · [跨文件对象](#看一次跨文件的对象变化) |
 | 复用相同基线或辅助文件的语法 | [滚动基线](docs/rolling-base.zh.md) · [公共声明](evaluation/quality/scoped_signatures.md) |
 | 核对能力边界与实测结果 | [语言支持](#各语言支持范围) · [验证](#验证) · [已有证据和缺口](evaluation/quality/overview.md) |
@@ -481,7 +482,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-[原始证据表](evaluation/quality/results/easel/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。运行 `python -m evaluation.quality.layers` 查看最新统计，或 `python -m evaluation.quality.layers 1094 --language sql` 核对某个位置的契约和来源。0.141 按最强证据去重后，301 个编号至少有一项练习，其中公开教学专项计分 7、条件事实 218、仅语法例对 76。其余 656 个编号仍没有练习。原始表和 `gaps` 保留历史统计。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
+[原始证据表](evaluation/quality/results/easel/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。运行 `python -m evaluation.quality.layers` 查看最新统计，或 `python -m evaluation.quality.layers 1094 --language sql` 核对某个位置的契约和来源。0.142 按最强证据去重后，301 个编号至少有一项练习，其中公开教学专项计分 7、条件事实 218、仅语法例对 76。其余 656 个编号仍没有练习。原始表和 `gaps` 保留历史统计。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
 
 [固定 6 类 Java 场景的同口径对照](evaluation/quality/numeric.md)中，ast-grep 初筛后送审 47,669 项，接入默认数据流后送审 42,385 项，可选位宽与作用域分析进一步减到 39,891 项。后一组依靠场景回退保留 13,592 个原正例。取消回退、只看精确命中会漏掉 25 个，仍有 26,299 个反例进入队列。这是教学样例中的实验配置。不同编号的评分分母和单位各自独立。
 
@@ -615,6 +616,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.142 比较 PR 前后的有限观察](evaluation/quality/ribbon_pairs.md) 按相同输入比较文字、长度或格式及到达变化。11 种语法的 1,100 对模拟 PR 保留 680 对，另有 400 个未标位置保留。
 
 [0.141 SQL CASE 与可空输入](evaluation/quality/case_ribbons.md) 三值条件共享同一列的取值，分别比较文字、长度和格式。120 个指定位置保留 80 个，包含全部 40 个未知。
 

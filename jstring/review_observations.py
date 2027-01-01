@@ -144,20 +144,24 @@ def _handle(f, side, path):
     return None, (model, f.get("maximum"))
 
 
-def _influence(f, side, path):
+def _influence(f, side, path, *, aligned=False):
     from .input_influence import CASE_MODELS, MODELS
-    if f.get("comparison") in ("changes", "reach-only"):
+    comparison = f.get("comparison")
+    if not aligned and comparison in ("changes", "reach-only"):
         return "influence", None
-    if f.get("comparison") != "stable":
+    if comparison not in ("changes", "reach-only", "stable"):
         return "unknown", None
+    different, reach = f.get("changesValue"), f.get("changesReach")
+    if (type(different) is not bool or type(reach) is not bool
+            or comparison != ("changes" if different else "reach-only" if reach else "stable")):
+        return "unverified", None
     kind = f.get("model")
     digits, selected = f.get("radices"), f.get("selected")
     sql = kind == "sql-boolean" or kind in CASE_MODELS
     if (kind not in MODELS or sql != (side["language"] == "sql")
             or f.get("inputOrder") != ("columns" if sql else "parameters")
-            or f.get("witnessOrder") != "last-fastest" or f.get("changesValue") is not False
-            or f.get("changesReach") is not False or f.get("changeWitness") is not None
-            or f.get("reachWitness") is not None or type(digits) is not list or not 1 <= len(digits) <= 16
+            or f.get("witnessOrder") != "last-fastest"
+            or type(digits) is not list or not 1 <= len(digits) <= 16
             or not all(type(r) is int and (r == 2 or sql and r == 3) for r in digits)
             or len(set(digits)) != 1 or not _rows(selected, len(digits)) or not selected
             or not _site(f.get("point")) or f["point"]["file"] != path
@@ -165,10 +169,29 @@ def _influence(f, side, path):
         return "unverified", None
     count, reached, evidence = f.get("rows"), f.get("reached"), f.get("evidence")
     if (type(count) is not int or count > 65536 or count != digits[0] ** len(digits)
-            or type(reached) is not int or not 0 < reached <= count or reached % (digits[0] ** len(selected))
+            or type(reached) is not int or not 0 < reached <= count
+            or reach and reached == count or different and reached < 2
+            or not reach and reached % (digits[0] ** len(selected))
             or (kind == "boolean" or sql) and reached != count
             or type(evidence) is not list or not 1 <= len(evidence) <= 1024 or not all(map(_site, evidence))):
         return "unverified", None
+    for key, required in (("changeWitness", different), ("reachWitness", reach)):
+        if key not in f:
+            continue  # Raw witnesses are omitted in the default review.
+        witness = f[key]
+        if required:
+            if (type(witness) is not list or len(witness) != 2
+                    or not all(type(v) is int and 0 <= v < count for v in witness)
+                    or witness[0] == witness[1]):
+                return "unverified", None
+            a, b = witness
+            for i in reversed(range(len(digits))):
+                if i not in selected and a % digits[i] != b % digits[i]:
+                    return "unverified", None
+                a //= digits[i]
+                b //= digits[i]
+        elif witness is not None:
+            return "unverified", None
     role = "column" if sql else "parameter"
     indices = {p["index"] for p in evidence if p.get("role") == role and type(p.get("index")) is int
                and p["file"] == path}

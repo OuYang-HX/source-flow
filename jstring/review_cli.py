@@ -37,6 +37,8 @@ def add_review(commands):
                      help="show one bounded fact or evidence difference per pending pair")
     cmd.add_argument("--align-boolean-inputs", action="store_true",
                      help="compare paired Boolean rows by parameter position or SQL column name")
+    cmd.add_argument("--align-observations", action="store_true",
+                     help="compare finite text observations on corresponding inputs in paired reviews")
     cmd.add_argument("--align-text-parameters", action="store_true",
                      help="compare composed text using positionally aligned Boolean inputs in paired reviews")
     cmd.add_argument("--java-index", choices=JAVA_INDEXES, default="syntax",
@@ -49,7 +51,7 @@ def add_review(commands):
     mapping.add_argument("--capture", help="single capture name, e.g. TITLE")
     mapping.add_argument("--bindings", help="JSON mapping each ruleId to a capture name")
     cmd.add_argument("--format", choices=("report", "context", "context-pages"), default="report")
-    cmd.add_argument("--queue", choices=("boolean-change", "text-change", "argument-inputs", "argument-bounds",
+    cmd.add_argument("--queue", choices=("boolean-change", "text-change", "observation-change", "argument-inputs", "argument-bounds",
                                         *REVIEW_QUESTIONS),
                      help="context output only, defer answers to the selected question")
     cmd.add_argument("--spool-pages", action="store_true",
@@ -108,8 +110,10 @@ def _run(args) -> int:
         raise ValueError("--before requires --base")
     if args.format != "report" and args.include_values:
         raise ValueError("--include-values is only available for --format report")
-    if args.queue in ("boolean-change", "text-change"):
-        aligned = args.align_boolean_inputs if args.queue == "boolean-change" else args.align_text_parameters
+    aligned_queues = {"boolean-change": args.align_boolean_inputs, "text-change": args.align_text_parameters,
+                      "observation-change": args.align_observations}
+    if args.queue in aligned_queues:
+        aligned = aligned_queues[args.queue]
         if args.format == "report" or not aligned:
             raise ValueError("--queue requires context output and the corresponding alignment")
     if args.spool_pages and args.format != "context-pages":
@@ -132,7 +136,7 @@ def _run(args) -> int:
     if args.queue in REVIEW_QUESTIONS:
         required = "routine_profile" if args.queue == "discarded-result" else args.queue.replace("-", "_")
         if (args.format == "report" or args.facts != required or not isinstance(contract, dict)
-                or args.align_boolean_inputs or args.align_text_parameters):
+                or any(aligned_queues.values())):
             raise ValueError(f"--queue {args.queue} requires a {required} contract and context output")
 
         if args.queue == "discarded-result" and contract != {"group":"snapshot-results"}:
@@ -140,7 +144,7 @@ def _run(args) -> int:
 
     if args.queue in ("argument-inputs", "argument-bounds") and (
             args.format == "report" or args.facts != "argument_sources" or not isinstance(contract, dict)
-            or contract.get("selection") != "argument" or args.align_boolean_inputs or args.align_text_parameters):
+            or contract.get("selection") != "argument" or any(aligned_queues.values())):
         raise ValueError(f"--queue {args.queue} requires a whole-argument components contract and context output")
     if args.queue == "argument-bounds" and "minParameter" not in contract:
         raise ValueError("--queue argument-bounds requires integer domain and allowed limits")
@@ -210,7 +214,7 @@ def _run(args) -> int:
                     current, facts=args.facts, contract=contract, before_records=earlier,
                     captures=captures, whole_match=args.match, include_values=args.include_values,
                     max_records=args.max_records, align_text_parameters=args.align_text_parameters,
-                    align_boolean_inputs=args.align_boolean_inputs,
+                    align_boolean_inputs=args.align_boolean_inputs, align_observations=args.align_observations,
                     explain_differences=args.explain_differences, pair_by_context=args.pair_by_context,
                     cache_dir=args.cache_dir, stats=stats, java_index=args.java_index,
                     incremental_syntax=args.incremental_syntax, pending_only=args.format != "report")

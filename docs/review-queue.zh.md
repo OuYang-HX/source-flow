@@ -22,6 +22,19 @@ python -m jstring review --base HEAD~1 --head HEAD \
 
 相等仅限所选位置及指定输入契约。参数调序、调用方约束、副作用和其他位置仍需单独检查。暂缓不代表变更安全。
 
+## 对齐输入后，PR 是否改变观察结果
+
+```sh
+source-flow review --base HEAD~1 --head HEAD \
+  --before before.ndjson --after after.ndjson --capture X \
+  --facts input_influence --contract '{"model":"length","mask":1}' \
+  --align-observations --queue observation-change --format context-pages -- draw.py
+```
+
+用于两个版本分别选定同一问题的记录。单侧 `mask` 指定允许改变的输入，跨版比较固定每个输入，逐行比较**所有**组合。两侧固定文字分别为 `"red"` 和 `"sky"` 时，单侧均为稳定，跨版本按 `text` 比较会保留，按 `length` 可暂缓。也可以按 `symbol` 或 `structure` 比较指定条件。只有确认前后各形参位置含义一致时才启用。
+
+对于 SQL 用 `--match` 选完整 CASE，可选 `sql-text`、`sql-length`、`sql-structure`，需显式指定 `nulls`。底表及列首次出现的顺序必须一致，允许表别名变化。列调序、只有单侧记录、求解不完整和到达情况改变都保留。选区字节发生变化时可显式加 `--pair-by-context`，仅尝试外部上下文完全相同的唯一配对。详见[逐行差异和测量](../evaluation/quality/ribbon_pairs.md)。
+
 ## 实参还需继续追踪吗
 
 ```sh

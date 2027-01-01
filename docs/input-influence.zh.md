@@ -24,6 +24,8 @@ results = Inspector({"art.py": code}).decide_many(queries)
 
 辅助函数先计算局部变量再返回时，在文本类选项中加 [`"helpers":"locals"`](../evaluation/quality/paint_helper.md)。同一参数传入两次、在中间函数被忽略或重新排序时，按各自调用的实参重新计算。
 
+需要判断同一输入在两个版本之间有无变化时，参见[跨版观察](review-queue.zh.md#对齐输入后pr-是否改变观察结果)。
+
 ## 模型和条件
 
 | model | 选区和输入 | 比较对象 |

@@ -708,7 +708,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
            pending_only: bool = False, contract: dict | None = None,
            whole_match: bool = False, align_text_parameters: bool = False,
            explain_differences: bool = False, pair_by_context: bool = False,
-           align_boolean_inputs: bool = False) -> dict:
+           align_boolean_inputs: bool = False, align_observations: bool = False) -> dict:
     """Compare explicit records or, when omitted, functions from the supplied files.
 
     None as the base selects a full snapshot. With only head records, project
@@ -725,6 +725,8 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     both sides. Explicit assumptions and incomplete facts still need review.
     align_text_parameters compares text on corresponding Boolean input rows
     in a paired composed-text review. It never changes the review decision.
+    align_observations compares text projections and reachability for
+    every input row by parameter position or ordered SQL column identity.
     align_boolean_inputs compares full Boolean tables by parameter index
     or validated column name. It leaves the review decision unchanged.
     explain_differences optionally points at one observable fact or evidence
@@ -740,6 +742,8 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         raise TypeError("explain_differences must be a bool")
     if explain_differences and before is None:
         raise ValueError("difference explanations require a baseline snapshot")
+    if type(align_observations) is not bool:
+        raise TypeError("align_observations must be a bool")
     if type(align_boolean_inputs) is not bool:
         raise TypeError("align_boolean_inputs must be a bool")
     if type(align_text_parameters) is not bool:
@@ -786,6 +790,10 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     if align_boolean_inputs:
         from .review_boolean import Alignment as BooleanAlignment
         boolean = BooleanAlignment(mode, selected, contract)
+    projection = None
+    if align_observations:
+        from .review_projection import Alignment as ProjectionAlignment
+        projection = ProjectionAlignment(mode, selected, contract)
     base = indexed = None
     if prepared_base is not None and not isinstance(prepared_base, PreparedBase):
         raise TypeError("prepared_base must be a PreparedBase")
@@ -833,13 +841,15 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         from .review_cache import ReviewCache
         cache = ReviewCache(cache_dir, selected, include_values, max_records)
     compare = _evaluate_pair if contract is None else partial(_evaluate_pair, contract=contract,
-                                                            alignment=alignment or boolean)
+                                                            alignment=alignment or boolean or projection)
     try:
         compare(base, head, files, changed, old, new, selected, before=before, after=after,
                 units=mode == "units", stats=stats, cache=cache)
     finally:
         if alignment is not None:
             alignment.finish()
+        if projection is not None:
+            projection.finish()
     published = None
     if selected and (len(selected) > 1 or len(old) + len(new) > 1):
         published = set() if mode == "units" else _RecordOwners()
@@ -877,6 +887,8 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
                 item["difference"] = observation
         if alignment is not None:
             item["textDelta"] = alignment.compare(a, b, bad_files)
+        if projection is not None:
+            item["observationDelta"] = projection.compare(a, b, bad_files)
         if boolean is not None:
             item["booleanDelta"] = boolean.compare(a, b, bad_files, include_values=include_values)
         if a is not None:
@@ -893,6 +905,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         "schemaVersion": 2 if selected else 1, "mode": mode,
         **({"analyses": list(selected)} if selected else {}),
         **({"contractApplied": True} if contract is not None else {}),
+        **({"observationAlignment": projection.order} if projection is not None else {}),
         **({"booleanAlignment": boolean.order} if boolean is not None else {}),
         **({"textAlignment": "position"} if alignment is not None else {}),
         **({"explainDifferences": True} if explain_differences else {}),

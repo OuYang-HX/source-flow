@@ -49,7 +49,8 @@ def _retain(item, name, check):
 def select_question(report, name, question, check):
     if (type(report) is not dict or report.get("mode") not in ("mapped", "paired", "snapshot")
             or report.get("analyses") != [name] or report.get("contractApplied") is not True
-            or "textAlignment" in report or "booleanAlignment" in report or type(report.get("items")) is not list
+            or "textAlignment" in report or "booleanAlignment" in report or "observationAlignment" in report
+            or type(report.get("items")) is not list
             or any(type(i) is not dict for i in report["items"])):
         expected = ("a component review of selected arguments" if name == "argument_sources"
                     else f"a review of {name} with an explicit contract")

@@ -5,6 +5,7 @@ from .languages import LANGUAGES
 from .observation_names import QUESTIONS, REVIEW_QUESTIONS
 
 _QUESTIONS = {
+    "observation-change": ("input_influence", "observationAlignment", ("position", "column")),
     "boolean-change": ("boolean_outcomes", "booleanAlignment", ("position", "column")),
     "text-change": ("argument_sources", "textAlignment", ("position",)),
 }
@@ -141,6 +142,30 @@ def _equal(item, name, order):
     if (lang != item["after"]["language"] or (lang == "sql") != (order == "column")
             or facts[0]["assumptions"] != facts[1]["assumptions"]):
         return False
+    if name == "input_influence":
+        from .input_influence import CASE_MODELS
+        from .review_observations import _influence
+        from .review_projection import brief
+        raw = item.get("observationDelta")
+        delta = brief(raw)
+        if (not _clear(raw) or delta["comparison"] != "equal" or raw.get("reasons", []) != []
+                or not delta["same"]):
+            return False
+        models = []
+        for side, fact in zip(("before", "after"), facts, strict=True):
+            if (fact.get("kind") != "input-influence" or fact.get("status") != "solved"
+                    or fact.get("model") not in ("text", "length", "symbol", "structure", *CASE_MODELS)
+                    or fact.get("rows") != delta["rows"] or fact.get("reached") != delta["same"]):
+                return False
+            issue, model = _influence(fact, item[side], path, aligned=True)
+            if issue is not None:
+                return False
+            if order == "position":
+                sites = [p["byteOffset"] for p in fact["evidence"] if p.get("role") == "selected read"]
+                if sites != [item[side]["byteOffset"]] or len(fact["radices"]) > 8:
+                    return False
+            models.append((model, fact["comparison"], fact["changesValue"], fact["changesReach"]))
+        return models[0] == models[1]
     if name == "boolean_outcomes":
         from .review_boolean import brief as boolean_brief
         delta = item.get("booleanDelta")
@@ -179,11 +204,11 @@ def select(report: dict, question: str) -> tuple[list[dict], dict]:
         return select_inputs(report, bounds=question == "argument-bounds")
     if type(question) is not str or question not in _QUESTIONS:
         raise ValueError("expected argument-inputs, argument-bounds, " + ", ".join(REVIEW_QUESTIONS)
-                         + ", boolean-change or text-change")
+                         + ", boolean-change, observation-change or text-change")
     name, alignment, orders = _QUESTIONS[question]
     if (type(report) is not dict or report.get("mode") != "paired" or report.get("analyses") != [name]
             or report.get("contractApplied") is not True or report.get(alignment) not in orders
-            or ("textAlignment" if alignment == "booleanAlignment" else "booleanAlignment") in report
+            or any(key in report for _,key,_ in _QUESTIONS.values() if key != alignment)
             or type(report.get("items")) is not list or any(type(i) is not dict for i in report["items"])):
         raise ValueError("queue requires a matching aligned paired review with an explicit contract")
     pending = [i for i in report["items"] if i.get("needsReview") is not False]
