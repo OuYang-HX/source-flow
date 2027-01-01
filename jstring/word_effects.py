@@ -39,6 +39,8 @@ def _state_map(items,width):
 class _Effects:
     def __init__(self,nodes,proof,*,guards=None,project=True,entry=None):
         self.inputs = None
+        self.guard_parameters = self.data_keys = None
+        self.data_masks,self.guard_masks = [],[]
         self.pinned = ()
         self.gate = "1"
         if entry is not None:
@@ -86,7 +88,7 @@ class _Effects:
 
     def path(self,guards):
         from .review_inputs import _site
-        _need(type(guards) is dict and guards.keys()=={"gate","tests"})
+        _need(type(guards) is dict and guards.keys() in ({"gate","tests"},{"gate","tests","parameters"}))
         tests,self.gate = guards["tests"],guards["gate"]
         _need(type(tests) is list and len(tests)<=8 and type(self.gate) is str
               and len(self.gate)==1<<len(tests) and all(v in "01" for v in self.gate))
@@ -100,6 +102,35 @@ class _Effects:
             self.guards.append((key,self.width,self.width+n))
             self.width += n+1+int(op in ("eq","starts","length-eq"))
             _need(self.width<=64)
+        if "parameters" in guards:
+            keys = guards["parameters"]
+            local = tests[:getattr(self,"first",len(tests))]
+            _need(type(keys) is list and len(keys)<=len(local) and all(type(k) is int for k in keys)
+                  and keys==list(dict.fromkeys(test["node"] for test in local)))
+            self.guard_parameters = keys
+
+    def origins(self,code,roots,positions):
+        masks = {}
+        for key,refs in code.items():
+            bits = positions.get(key,0)
+            for ref in refs:
+                bits |= masks[ref]
+            masks[key] = bits
+        if self.guard_parameters is not None:
+            self.spend(len(code))
+            def union(keys):
+                result = 0
+                for key in keys:
+                    result |= masks[key]
+                return result
+            self.data_masks.append(union(roots))
+            self.guard_masks.append(union(self.guard_parameters))
+        return masks
+
+    def evidence(self):
+        if not self.data_masks:
+            return {}
+        return dict(dataMasks=self.data_masks,guardMasks=self.guard_masks)
 
     def allowed(self,values):
         row = 0
@@ -182,6 +213,16 @@ class _Effects:
         for i in roots:
             visit(i)
             use(i,1)
+        if self.guard_parameters is not None:
+            self.data_keys = frozenset(code)
+            for key in self.guard_parameters:
+                if key not in self.data_keys:
+                    visit(key)
+                    # One predicate needs a deterministic value even when the
+                    # observation never reads this input.
+                    use(key,1)
+            if self.inputs:
+                self.origins(code,roots,self.inputs.positions)
         for key,_,_ in self.guards:
             _need(key in code)
             use(key,1)
@@ -266,5 +307,5 @@ def solve(nodes,roots,proof,*,guards=None,project=True,entry=None):
         extra.update(model.inputs.summary())
     if model.projected:
         extra["projectedStates"] = model.projected
-    return dict(**extra,outcomes=outcomes,repeated=repeats,callerCases=len(outcomes),
+    return dict(**extra,**model.evidence(),outcomes=outcomes,repeated=repeats,callerCases=len(outcomes),
                 combinations=model.count,transformations=max(model.max_maps,len(model.classes or ())))

@@ -49,6 +49,8 @@ def _multiple(roots,code):
     for root in roots:
         add(root,1)
     for k in reversed(code):
+        if k not in uses:
+            continue
         for child in code[k]:
             add(child,uses[k])
     return {k for k in uses if uses[k]>1}

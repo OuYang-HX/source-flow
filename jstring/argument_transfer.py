@@ -23,7 +23,7 @@ _SCOPE = "snapshot-return-components"
 
 def bind(obj):
     from .contracts import _array, _int, _require, _shape
-    allowed = {"entry","entryFile","inputMask","outputMask","where","storage","letters","conditions","writes"}
+    allowed = {"entry","entryFile","inputMask","outputMask","where","storage","letters","conditions","writes","guardInputs"}
     _require(obj.keys()<=allowed and all(type(k) is str for k in obj),"unexpected transfer option")
     base = {k:v for k,v in obj.items() if k not in {"outputMask","where"}}
     # Share the text boundary, storage and symbol validation without exposing
@@ -52,8 +52,7 @@ def unknown(reason):
 
 
 def _extend(query,file,unit,node,roots,contract):
-    patterns = paths.local_paths(query,file,unit,contract)
-    local = patterns.reach(node) if "conditions" in contract else dict(gate="1",tests=[])
+    patterns,local = paths.read_paths(query,file,unit,node,contract)
     tests = local["tests"]
     where = []
     for spec in contract["where"]:
@@ -109,19 +108,14 @@ def _solve(nodes,roots,entry,outputs,where,proof,guards):
         # Existence of any admitted tuple is sufficient. Copies are fixed
         # for this binding and independent of the concrete word spelling.
         inputs.begin(code)
-        masks = {}
-        for key,refs in code.items():
-            bits = inputs.positions.get(key,0)
-            for ref in refs:
-                bits |= masks[ref]
-            masks[key] = bits
+        masks = view.origins(code,roots,inputs.positions)
         row = [masks[key] for key in roots]
         use = view.outcome(roots,code,repeated)!="unreachable"
         origins.append(row)
         admitted.append(use)
         transferred.append(use and any(row[i]&inputs.mask for i in targets))
     _need(origins)
-    return dict(origins=origins,admitted=admitted,transferred=transferred,callerCases=len(origins),
+    return dict(**view.evidence(),origins=origins,admitted=admitted,transferred=transferred,callerCases=len(origins),
                 usedMask=inputs.used,combinations=view.count,projectedStates=view.projected,
                 transformations=view.max_maps,comparison="present" if any(transferred) else "absent")
 
@@ -142,6 +136,7 @@ def describe(callers,file,node,lang,*,contract):
              "only the supplied input symbols" if "letters" in contract else "all ordinary text symbols"]
     extra = {}
     if "conditions" in contract:
+        paths.evidence(contract,extra,notes)
         notes.append(paths.NOTE)
         extra.update(conditions=contract["conditions"])
         if contract["conditions"]=="lengths":
@@ -180,7 +175,8 @@ def check(f,side,path):
             or type(roots) is not list or not 1<=len(roots)<=8 or roots[0]!=0
             or not all(type(i) is int and 0<=i<len(nodes) and _clear(nodes[i]) for i in roots)
             or not _inside(site,[nodes[i].get("site") for i in roots])
-            or _graph(f,path,nodes[0]["site"]["byteOffset"],roots=roots,dependency=True)
+            or (all_roots := paths.proof_roots(f,roots)) is None
+            or _graph(f,path,nodes[0]["site"]["byteOffset"],roots=all_roots,dependency=True)
             or not all(type(f.get(k)) is int for k in ("inputMask","outputMask","callerCases","usedMask",
                                                        "combinations","projectedStates","transformations"))
             or not 1<=f["callerCases"]<=64

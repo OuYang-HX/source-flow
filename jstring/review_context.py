@@ -289,6 +289,14 @@ def _fact_summary(side: dict) -> dict:
                         equivalentValues=len(fact["equivalentValues"]), nativeReadSites=len(fact["nativeReadSites"]))
             if "pairedObservation" in fact:
                 info["pairedLine"] = fact["pairedObservation"]["peer"]["line"]
+        if name in ("argument_transfer","argument_language") and fact["complete"]:
+            if "guardInputs" in fact:
+                info.update(guardInputs=fact["guardInputs"])
+                if "dataMasks" in fact:
+                    info.update(dataMasks=fact["dataMasks"][:3],guardMasks=fact["guardMasks"][:3],
+                                omittedMasks=max(0,fact["callerCases"]-3))
+            if "lengthUnit" in fact:
+                info["lengthUnit"] = fact["lengthUnit"]
         if name == "argument_transfer" and fact["complete"]:
             info.update(conditional=True, comparison=fact["comparison"], inputMask=fact["inputMask"],
                         outputMask=fact["outputMask"], entryLine=fact["entry"]["line"],

@@ -9,6 +9,8 @@ from .predicates import parts
 
 NOTE = ("local paths to a standalone observation, immutable text parameters, "
         "ordinary total text tests, no caller path or implicit exceptions")
+PARAMETERS = ("condition-only text formals follow the same incoming arguments as output values, "
+              "masks report structural origins before path filtering")
 _MAX = 8
 _ALL = (1<<(1<<_MAX))-1
 _MASKS = tuple(sum(1<<r for r in range(1<<_MAX) if r & (1<<i)) for i in range(_MAX))
@@ -40,6 +42,7 @@ class _Paths:
         self.query,self.file,self.unit = query,file,unit
         self.tests,self.patterns = [],[]
         self.go_checked = None
+        self.slots = None
 
     def atom(self,node,op,ident,pattern):
         ident,pattern = _unwrap(ident),_unwrap(pattern)
@@ -54,12 +57,19 @@ class _Paths:
         ident = _unwrap(ident)
         binding = self.unit.bindings
         _need(ident.type=="identifier" and binding.unchanged_parameter(ident))
-        declaration = _at(self.file,binding.declaration(ident))
-        matches = [n["id"] for n in self.query.nodes if n["kind"] in {"parameter","incoming-parameter"}
-                   and n["site"]==declaration]
-        _need(len(matches)==1)
+        slot = binding.declaration(ident)
+        if self.slots is None:
+            declaration = _at(self.file,slot)
+            matches = [n["id"] for n in self.query.nodes if n["kind"] in {"parameter","incoming-parameter"}
+                       and n["site"]==declaration]
+            _need(len(matches)==1)
+            key = matches[0]
+        else:
+            from .argument_language import _slot
+            _slot(slot,self.unit.lang)
+            key = self.slots.setdefault(slot,len(self.slots))
         mask = _MASKS[len(self.tests)]
-        self.tests.append(dict(op=op,node=matches[0],size=size,site=_at(self.file,node)))
+        self.tests.append(dict(op=op,node=key,size=size,site=_at(self.file,node)))
         self.patterns.append(value)
         return mask
 
@@ -174,9 +184,62 @@ def _advance(op,word,i,c):
 
 def extend(query,file,unit,call,options):
     """Make one disjoint union of the observer and all local predicate automata."""
-    paths = local_paths(query,file,unit,options)
-    proof = paths.reach(call)
+    paths,proof = read_paths(query,file,unit,call,options)
     return combined(options,proof,paths.patterns,unit.lang)
+
+
+def trace_with_guards(query,file,unit,args,contract):
+    """Visit all roots in one segment. A second trace could mix different callers."""
+    paths = local_paths(query,file,unit,contract)
+    paths.slots = {}
+    proof = paths.reach(args[0].parent.parent)
+    roots,_ = query.trace_roots((*args,*paths.slots),True)
+    keys = list(roots[len(args):])
+    for test in proof["tests"]:
+        test["node"] = keys[test["node"]]
+    proof["parameters"] = keys
+    query.prepared_path = paths,proof
+    return roots[:len(args)]
+
+
+def read_paths(query,file,unit,call,options):
+    if "guardInputs" in options:
+        return query.prepared_path
+    paths = local_paths(query,file,unit,options)
+    return paths,paths.reach(call) if "conditions" in options else dict(gate="1",tests=[])
+
+
+def evidence(contract,extra,notes):
+    if "guardInputs" in contract:
+        extra.update(guardInputs="parameters")
+        notes.append(PARAMETERS)
+
+
+def proof_roots(f,roots):
+    """Keep condition roots separate from the byte-checked observed arguments."""
+    guards = f.get("guards")
+    has = type(guards) is dict and "parameters" in guards
+    masks = ("dataMasks","guardMasks")
+    if "guardInputs" not in f:
+        if has or PARAMETERS in f["assumptions"] or any(k in f for k in masks):
+            return None
+        return roots
+    if (not has or f["guardInputs"]!="parameters" or PARAMETERS not in f["assumptions"]
+            or f.get("conditions") not in ("local","lengths")):
+        return None
+    keys = guards["parameters"]
+    if (type(keys) is not list or len(keys)>_MAX
+            or any(type(k) is not int or not 0<=k<len(f["nodes"]) for k in keys)
+            or len(set(keys))!=len(keys)):
+        return None
+    for name in masks:
+        if "entry" in f:
+            if (type(f.get(name)) is not list or len(f[name])!=f.get("callerCases")
+                    or any(type(v) is not int or not 0<=v<=255 for v in f[name])):
+                return None
+        elif name in f:
+            return None
+    return roots+keys
 
 
 def local_paths(query,file,unit,options):

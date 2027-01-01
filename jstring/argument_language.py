@@ -34,13 +34,16 @@ def bind(obj):
     if "conditions" in obj:
         _require(type(obj["conditions"]) is str and obj["conditions"] in ("local","lengths"),
                  "expected local text conditions")
+    if "guardInputs" in obj:
+        _require("conditions" in obj and type(obj["guardInputs"]) is str and obj["guardInputs"]=="parameters",
+                 "expected parameter guards with local text conditions")
     if "storage" in obj:
         _require(type(obj["storage"]) is str and obj["storage"]=="accumulators",
                  "expected accumulators for local word storage")
     if "writes" in obj:
         _require("storage" in obj and type(obj["writes"]) is str and obj["writes"]=="local",
                  "expected local writers on accumulators")
-    options = {k:obj[k] for k in ("question","selection","letters","storage","conditions","writes") if k in obj}
+    options = {k:obj[k] for k in ("question","selection","letters","storage","conditions","writes","guardInputs") if k in obj}
     if any(k in obj for k in ("entry","entryFile","inputMask")):
         from .word_influence import options as named
         options.update(named(obj))
@@ -196,7 +199,11 @@ def trace(callers,file,node,lang,selection,contract):
     query.excluded_calls = None
     if selection=="argument":
         query.selected_operand = node
-    roots,_ = query.trace_roots(args,True)
+    if "guardInputs" in contract:
+        from .word_conditions import trace_with_guards
+        roots = trace_with_guards(query,file,unit,args,contract)
+    else:
+        roots,_ = query.trace_roots(args,True)
     pending(query)
     if entry and query.boundary not in query.owners:
         raise Unsupported("selected word does not reach the declared entry")
@@ -233,7 +240,8 @@ def describe(callers,file,node,lang,*,contract):
         extra.update(entry)
         notes.append(NOTE)
     if guards is not None:
-        from .word_conditions import NOTE
+        from .word_conditions import NOTE,evidence
+        evidence(contract,extra,notes)
         extra.update(conditions=contract["conditions"],guards=guards)
         if contract["conditions"]=="lengths":
             from .word_lengths import describe as lengths
@@ -294,7 +302,10 @@ def check(f,side,path):
             return fail
     elif roots!=[0] or _SINGLE not in f["assumptions"] or nodes[0].get("site")!=site:
         return fail
-    if not _site(nodes[0].get("site")) or _graph(f,path,nodes[0]["site"]["byteOffset"],dependency=True,roots=roots):
+    from .word_conditions import proof_roots
+    all_roots = proof_roots(f,roots)
+    if (all_roots is None or not _site(nodes[0].get("site"))
+            or _graph(f,path,nodes[0]["site"]["byteOffset"],dependency=True,roots=all_roots)):
         return fail
     entry = None
     if any(k in f for k in ("entry","parameters","inputMask","usedMask","influence","fixedCases")):

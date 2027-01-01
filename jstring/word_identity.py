@@ -60,8 +60,11 @@ class _Text(_Effects):
         # lengths change the total length. Equal lengths differ at the
         # first copy of the changed word.
         keys = [k for k in code if k in self.inputs.positions]
-        moving = [i for i,k in enumerate(keys) if self.inputs.positions[k] & self.inputs.mask]
-        fixed = [i for i in range(len(keys)) if i not in moving]
+        # A selected input used only by a guard may vary between visits.
+        # It contributes neither an output copy nor a fixed-word constraint.
+        moving = [i for i,k in enumerate(keys) if self.inputs.positions[k] & self.inputs.mask
+                  and (self.data_keys is None or k in self.data_keys)]
+        fixed = [i for i,k in enumerate(keys) if not self.inputs.positions[k] & self.inputs.mask]
         if not self.guards:
             self.count += 1
             self.feasible += 1
@@ -122,6 +125,6 @@ def solve(nodes,roots,proof,*,guards,entry):
     extra = {} if guards is None else dict(guardTests=len(model.guards),feasible=model.feasible)
     if model.projected:
         extra["projectedStates"] = model.projected
-    return dict(**extra,outcomes=[("unreachable","stable","variable")[n] for n in counts],cardinality=counts,
+    return dict(**extra,**model.evidence(),outcomes=[("unreachable","stable","variable")[n] for n in counts],cardinality=counts,
                 influence=[n==2 for n in counts],fixedCases=fixed,usedMask=model.inputs.used,
                 repeated=repeats,callerCases=len(counts),combinations=model.count,transformations=model.max_maps)
