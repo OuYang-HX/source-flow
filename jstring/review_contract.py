@@ -11,8 +11,8 @@ _FIELDS = {
     "boolean_outcomes": {"inputs", "nulls"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
-    "text_structure": {"helpers", "transforms", "model", "token", "quote", "escape", "open", "close"},
-    "input_influence": {"helpers", "transforms", "outputMask", "storage", "model", "mask", "nulls", "symbol", "region", "minimum",
+    "text_structure": {"helpers", "transforms", "model", "alphabet", "initial", "transitions", "accepting", "token", "quote", "escape", "open", "close"},
+    "input_influence": {"helpers", "transforms", "alphabet", "initial", "transitions", "accepting", "outputMask", "storage", "model", "mask", "nulls", "symbol", "region", "minimum",
                         "check", "token", "quote", "escape", "open", "close"},
     "object_paths": {"storage", "dispatch", "scope"},
     "text_shape": {"helpers", "transforms", "region", "symbol", "minimum"},
@@ -36,6 +36,13 @@ _WINDOW = 256
 
 
 def validate(facts, contract):
+    if (len(facts) == 1 and type(contract) is dict and
+            (facts[0] == "text_structure" and contract.get("model") == "dfa" or
+             facts[0] == "input_influence" and contract.get("model") == "structure" and contract.get("check") == "dfa")):
+        # Validation strips optional helper switches. Retain those switches for
+        # the actual review and isolate the nested transition rows first.
+        _, checked = _bind(None, None, None, facts[0], contract)
+        return dict(contract, transitions=checked["transitions"])
     if (len(facts) == 1 and type(contract) is dict and
             (facts[0], contract.get("model")) in (("handle_state", "typestate"), ("argument_relation", "linear"))):
         # The binder validates the bounds before copying the nested rows.

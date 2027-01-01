@@ -11,10 +11,13 @@ _FIELDS = {
     "escape": ("escape",),
     "balance": ("open", "close", "quote", "escape"),
 }
-MODELS = tuple(_FIELDS)
+MODELS = (*_FIELDS, "dfa")
 
 
 def valid(spec):
+    if type(spec) is dict and type(spec.get("model")) is str and spec["model"] == "dfa":
+        from .text_automaton import valid as valid_table
+        return valid_table(spec)
     if type(spec) is not dict or type(spec.get("model")) is not str or spec["model"] not in _FIELDS:
         return False
     fields = _FIELDS[spec["model"]]
@@ -33,6 +36,9 @@ def valid(spec):
 def test(text, spec):
     """Return the chosen observation, or decline an ambiguous lexical state."""
     model = spec["model"]
+    if model == "dfa":
+        from .text_automaton import predicate
+        return predicate(spec)(text)
     if model == "leader":
         token = spec["token"]
         return not text.startswith(token) or text.startswith(token, len(token))
@@ -77,6 +83,9 @@ def test(text, spec):
 def observer(spec, values):
     if sum(map(len, values)) > 65536:
         raise Exhausted("text observation work limit exceeded")
+    if spec["model"] == "dfa":
+        from .text_automaton import predicate
+        return predicate(spec)
     return lambda text: test(text, spec)
 
 

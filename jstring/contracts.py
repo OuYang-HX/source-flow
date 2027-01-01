@@ -199,6 +199,12 @@ def _bind(ev, file, node, fact, obj):
         return partial(describe, local_helpers="helpers" in obj, transforms="transforms" in obj), opts
     if fact == "text_structure":
         from .text_structure import describe, valid
+        if type(obj.get("model")) is str and obj["model"] == "dfa":
+            from .text_automaton import copy_spec
+            try:
+                return describe, copy_spec(obj)
+            except ValueError:
+                _require(False, "expected a complete bounded Unicode transition table")
         _require(valid(obj), "expected an unambiguous literal text grammar")
         return describe, dict(obj)
     if fact == "input_influence":
@@ -219,7 +225,9 @@ def _bind(ev, file, node, fact, obj):
         if model == "structure":
             spec = {k: v for k, v in obj.items() if k not in ("model", "mask", "check")}
             spec["model"] = obj.get("check")
-            _bind(ev, file, node, "text_structure", spec)
+            _, checked = _bind(ev, file, node, "text_structure", spec)
+            if checked["model"] == "dfa":
+                return describe, dict(obj, transitions=checked["transitions"])
         elif model == "symbol":
             _shape(obj, "model", "mask", "region", "symbol", "minimum")
             _bind(ev, file, node, "text_shape", {k: obj[k] for k in ("region", "symbol", "minimum")})
