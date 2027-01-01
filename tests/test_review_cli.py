@@ -91,6 +91,20 @@ class ReviewCliTests(unittest.TestCase):
         plan.write_text('{"other":{"match":true,"fact":"syntax"}}',encoding="utf-8")
         self.invoke(*args,error="unconfigured ruleId")
 
+    def test_multi_question_plan_keeps_the_input_limit_and_selection(self):
+        plan = self.client / "questions.json"
+        plan.write_text('{"caption":[{"capture":"TITLE","fact":"syntax"},'
+                        '{"match":true,"fact":"syntax"}]}',encoding="utf-8")
+        args = ("--base","HEAD~1","--head",self.head,"--before","before.json","--plan",plan.name)
+        report = self.invoke(*args,"--max-records","6")
+        self.assertEqual((report["records"],report["queries"],report["summary"]["total"]),(6,12,6))
+        pages = self.invoke(*args,"--format","context-pages",pages=True)
+        self.assertEqual([json.loads(p)["group"]["questionIndex"] for p in pages],[[0],[1]])
+        self.invoke(*args,"--max-records","5",error="record limit exceeded")
+        plan.write_text('{"caption":[{"match":true,"fact":"syntax"},'
+                        '{"capture":"MISSING","fact":"syntax"}]}',encoding="utf-8")
+        self.invoke(*args,"--format","context-pages",error="after record 1")
+
     def test_paired_array_and_ndjson_at_exact_commits(self):
         report = self.invoke("--base", "HEAD~1", "--head", self.head, "--before", "before.json",
                              "--after", "after.ndjson", "--bindings", "rules.json", "--include-values")

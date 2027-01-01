@@ -1,6 +1,6 @@
 # 多规则 PR 检视
 
-同一组 ast-grep 命中可以问不同的问题。`review --plan` 将每条规则绑定到完整匹配或单个捕获、一个事实、可选的契约和专用队列。可以先运行[两条规则的 Java 演示](../../examples/planned_review.py)。每版仅调用一次 ast-grep。目标源码只作为文本输入。
+同一组 ast-grep 命中可以问不同的问题。`review --plan` 可为每条规则指定[一个或多个问题](review_questions.md)。每个问题绑定完整匹配或单个捕获、一个事实、可选的契约和专用队列。可以先运行[两条规则的 Java 演示](../../examples/planned_review.py)。每版仅调用一次 ast-grep。目标源码只作为文本输入。
 
 ```sh
 python -m examples.planned_review
@@ -26,7 +26,7 @@ for page in context_pages(batch):
 
 ## 契约与输出
 
-- 规则必须指定 `"match": true` 或 `"capture": "X"` 之一，再用 `fact` 选择一个事实。查看 `source-flow capabilities --fact argument_transfer` 获取字段和样例。契约和队列只在对应规则下声明。CLI 不再同时接收全局事实、契约、队列或跨版对齐参数。
+- 每个问题必须指定 `"match": true` 或 `"capture": "X"` 之一，再用 `fact` 选择一个事实。查看 `source-flow capabilities --fact argument_transfer` 获取字段和样例。契约和队列只在对应规则下声明。CLI 不再同时接收全局事实、契约、队列或跨版对齐参数。
 - 记录缺少配置、范围与文件不一致或有重复 JSON 键时整批报错，避免悄悄丢弃命中。缺席的规则列在 `unusedRules`。两侧合计默认 2,048 条记录，配置文件最多 256 KiB、256 个规则名和 64 个不同问题。
 - 同一对快照只准备一次语法树。相同事实、契约、队列的命中共享一个分组，组内按文件与精确范围复用契约判定。每条记录仍保留原规则名和选择范围。普通配对、映射、源文件错误和条件性结论的判断继续由已有检视器完成。
 - 默认报告的 `records` 是两侧输入条数，`summary.total` 是配对后的条数。`groups[].report` 是普通检视报告。队列只在上下文输出时生效。`context` 为每个问题留出空间，检查每组的 `context.omitted`。`context-pages` 按组逐页输出，`group.index` 从零开始，组内的 `context.offset` 独立计数。每页受同一字节上限约束。

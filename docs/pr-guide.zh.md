@@ -1,6 +1,6 @@
 # 用已有 ast-grep 命中检视 PR
 
-同一次扫描包含多条规则时，可用 [`review --plan`](../evaluation/quality/mixed_review.md) 按规则选择捕获、问题和队列。两侧各读取一次定位结果，共享语法树。
+同一次扫描包含多条规则时，可用 [`review --plan`](../evaluation/quality/mixed_review.md) 按规则选择捕获、问题和队列。两侧各读取一次定位结果，共享语法树。也能[对同一条命中分别检查多个捕获或契约](../evaluation/quality/review_questions.md)。
 
 规则捕获了数组变量时，可在[调用实参处核对序列边界](../evaluation/quality/sequence_argument.md)，用同次调用的另一个实参作为长度。
 

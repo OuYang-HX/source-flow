@@ -1,0 +1,22 @@
+{
+  "strip": [
+    {
+      "fact": "sequence_boundary",
+      "capture": "STRIP",
+      "contract": {
+        "selection": "argument", "model": "terminated", "start": 1, "marker": 0,
+        "helpers": "locals"
+      },
+      "queue": "sequence-boundary"
+    },
+    {
+      "fact": "sequence_boundary",
+      "capture": "STRIP",
+      "contract": {
+        "selection": "argument", "model": "counted", "countArgument": 1,
+        "start": 1, "marker": 0, "helpers": "locals"
+      },
+      "queue": "sequence-boundary"
+    }
+  ]
+}

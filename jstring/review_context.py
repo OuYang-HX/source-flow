@@ -760,12 +760,14 @@ def _brief(side: dict) -> dict:
     return data
 
 
-def context_json(report: dict, *, max_bytes: int = 65536, queue: str | None = None) -> bytes:
+def context_json(report: dict, *, max_bytes: int = 65536, queue: str | None = None,
+                 include_match: bool = False) -> bytes:
     """First page of review items. Check omitted before consuming the result."""
-    return next(context_pages(report, max_bytes=max_bytes, queue=queue))
+    return next(context_pages(report, max_bytes=max_bytes, queue=queue, include_match=include_match))
 
 
-def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = None) -> Iterator[bytes]:
+def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = None,
+                 include_match: bool = False) -> Iterator[bytes]:
     """Emit one JSON document per page. The byte budget includes its final LF."""
     header = {key: report[key] for key in ("schemaVersion", "mode", "base", "head", "summary", "analyses")
               if key in report}
@@ -831,6 +833,12 @@ def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = N
         for name in ("before", "after"):
             if name in item:
                 data[name] = _brief(item[name])
+                if include_match:
+                    match = item[name]["matchByteOffset"]
+                    start,end = match["start"],match["end"]
+                    if type(start) is not int or type(end) is not int or not 0<=start<end:
+                        raise ValueError("invalid match range in review report")
+                    data[name]["matchByteOffset"] = dict(start=start,end=end)
                 if "fragmentContext" in header and "fragment" in item[name]:
                     from .review_fragments import brief
                     hint = brief(item[name]["fragment"])

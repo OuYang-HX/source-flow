@@ -56,7 +56,7 @@ def add_review(commands):
     cmd.add_argument("--stats", action="store_true", help="write evaluation counts as JSON on stderr")
     mapping.add_argument("--match", action="store_true", help="compare exact whole ast-grep matches")
     mapping.add_argument("--capture", help="single capture name, e.g. TITLE")
-    mapping.add_argument("--plan", metavar="FILE", help="JSON mapping ruleId to a fact, selection and optional contract or queue")
+    mapping.add_argument("--plan", metavar="FILE", help="JSON mapping ruleId to a question or a list of up to eight questions")
     mapping.add_argument("--bindings", help="JSON mapping each ruleId to a capture name")
     cmd.add_argument("--format", choices=("report", "context", "context-pages"), default="report")
     cmd.add_argument("--queue", choices=("boolean-change", "text-change", "observation-change", "argument-inputs", "argument-bounds",
