@@ -19,6 +19,7 @@ _EXAMPLES = {
         dict(selection="argument",argument=0,minParameter=-100,maxParameter=100,minAllowed=0,maxAllowed=7),
         dict(selection="where",column="tone",minParameter=-20,maxParameter=30,minAllowed=0,maxAllowed=7)],
     "condition_state": [
+        dict(property="can-fail",minParameter=-12,maxParameter=15),
         dict(property="always-true",minParameter=-12,maxParameter=15),
         dict(property="always-false",minParameter=-12,maxParameter=15,column="tone"),
         dict(property="always-true",minParameter=-20,maxParameter=30,helpers="locals",callers="locals")],

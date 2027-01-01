@@ -1,4 +1,4 @@
-# source-flow 0.259.0
+# source-flow 0.260.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -619,6 +619,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.260 断言条件](evaluation/quality/drawing_assert.md) 对启用的单条件断言给出可能失败的输入数和第一例，支持 C、C++、Rust、Java、Python。
 
 [0.259 条件真值分区](evaluation/quality/tone_condition.md) 计算到达 `if` 或 SQL `WHERE` 的整数输入有多少会得到真、假或 SQL 未知，按条件是否恒定筛选。
 

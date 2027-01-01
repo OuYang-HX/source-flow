@@ -11,9 +11,10 @@ from .structure import position
 
 def bind(obj):
     from .contracts import _int, _require, _shape
-    _require(type(obj) is dict and obj.get("property") in ("always-true","always-false"),
-             "choose always-true or always-false")
+    _require(type(obj) is dict and obj.get("property") in ("always-true","always-false","can-fail"),
+             "choose always-true, always-false or can-fail")
     sql = "column" in obj
+    _require(not sql or obj["property"]!="can-fail","assertions are not SQL predicates")
     extra = ["column"] if sql else [k for k in ("helpers","callers") if k in obj]
     _shape(obj,"property","minParameter","maxParameter",*extra)
     _int(obj["minParameter"],LOW,HIGH)
@@ -37,8 +38,11 @@ def _notes(policy):
         return ["one non-null PostgreSQL int4 column over the declared inclusive interval",
                 "SQL UNKNOWN is a truth value distinct from TRUE and FALSE",
                 "counts refer to key values, not physical rows"]
-    return _assumptions(dict(policy,selection="condition"))+[
+    notes = _assumptions(dict(policy,selection="condition"))+[
         "only integer inputs reaching the selected condition contribute to its truth counts"]
+    if policy["property"]=="can-fail":
+        notes.append("standard assertion enabled, false means local failure, no consequence inferred")
+    return notes
 
 
 def _collect(policy,groups):
@@ -61,7 +65,7 @@ def _collect(policy,groups):
     reached = sum(by_route)
     need(reached,"no input reaches the selected condition")
     prop = policy["property"]
-    matched = counts[prop.removeprefix("always-")]==reached
+    matched = counts["false"]>0 if prop=="can-fail" else counts[prop.removeprefix("always-")]==reached
     extra = dict(reachedByRoute=by_route) if "callers" in policy else {}
     return dict(property=prop,comparison="present" if matched else "absent",pieces=parts,
                 reached=reached,trueCount=counts["true"],falseCount=counts["false"],
@@ -111,13 +115,19 @@ def _lower(flow,file,node,unit,policy):
     from .handle_syntax import module
     from .range_syntax import Lower, Expansion
     lang = unit.lang
-    need(node.type==("if_expression" if lang=="rust" else "if_statement")
-         and not node.has_error and not node.child_by_field_name("initializer"),
-         "select a complete ordinary if without an initializer")
-    guard = node.child_by_field_name("condition")
-    need(guard,"missing comparison")
+    assertion = policy["property"]=="can-fail"
     callers,helpers = "callers" in policy,"helpers" in policy
-    table = module(flow.ev,file,lang,unit.node) if callers or helpers else None
+    index = callers or helpers or assertion and lang in ("c","cpp","rust")
+    table = module(flow.ev,file,lang,unit.node) if index else None
+    if assertion:
+        from .condition_assertions import condition
+        guard = condition(node,unit,table)
+    else:
+        need(node.type==("if_expression" if lang=="rust" else "if_statement")
+             and not node.has_error and not node.child_by_field_name("initializer"),
+             "select a complete ordinary if without an initializer")
+        guard = node.child_by_field_name("condition")
+        need(guard,"missing comparison")
     need(not table or lang!="go" or "int" not in table,"shadowed Go integer type")
     shared = Expansion(table if helpers else None)
     lower = Lower(unit.node,lang,node,expansion=shared,inner=callers,focus=guard,context="condition")
@@ -156,10 +166,12 @@ def describe(flow,file,node,unit,*,contract):
 def check(f,side,path):
     from .review_inputs import _site
     if f.get("comparison")!="absent":
-        return ("constant" if f.get("comparison")=="present" else "unknown"),None
+        reason = "failure" if f.get("property")=="can-fail" else "constant"
+        return (reason if f.get("comparison")=="present" else "unknown"),None
     try:
         policy = bind(f["policy"])
         at = f["site"]
+        need(policy["property"]!="can-fail" or side["language"] in ("java","python","rust","c","cpp"))
         need(("column" in policy)==(side["language"]=="sql") and f["assumptions"]==_notes(policy)
              and ("calls" in f)==("helpers" in policy) and _site(at) and at["file"]==path
              and at["byteOffset"]==side["byteOffset"])

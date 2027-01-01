@@ -47,7 +47,7 @@ class Lower:
         self.stack = (*stack,fn)
         self.focus,self.context = focus,context
         self.target = node.parent if node is not None and focus is None else node
-        if context=="condition" and lang=="rust" and node.parent.type=="expression_statement":
+        if context=="condition" and lang in ("rust","c","cpp") and node.parent.type=="expression_statement":
             self.target = node.parent
         self.buffer = None
         self.operands = {}

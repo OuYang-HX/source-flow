@@ -1,0 +1,80 @@
+[
+  {
+    "contract": {
+      "maxParameter": 15,
+      "minParameter": -12,
+      "property": "can-fail"
+    },
+    "cwe": 617,
+    "exact": 16,
+    "fact": "condition_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "maxParameter": 15,
+      "minParameter": -12,
+      "property": "can-fail"
+    },
+    "cwe": 617,
+    "exact": 16,
+    "fact": "condition_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "maxParameter": 15,
+      "minParameter": -12,
+      "property": "can-fail"
+    },
+    "cwe": 617,
+    "exact": 16,
+    "fact": "condition_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "macro_invocation",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]
