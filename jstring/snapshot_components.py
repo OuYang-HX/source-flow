@@ -18,7 +18,7 @@ from .structure import FUNCTIONS, SyntaxIndexExhausted, function_name
 
 def describe(callers, file, node, unit, *, argument=False, direct_names=False, scalar_writes=False,
              scalar_aliases=False, eager=False, by_name=False, scalar_calls=False, local_returns=False,
-             text_returns=False, accumulators=False):
+             text_returns=False, accumulators=False, local_writers=False):
     """Build a fresh answer. Neither unresolved nor truncated routes certify closure."""
     model = _Snapshot
     if scalar_aliases:
@@ -45,6 +45,12 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
         query.accumulators = True
         result["storage"] = "accumulators"
         result["assumptions"].append(assumption(unit.lang))
+        if local_writers:
+            from .accumulator_writes import NOTE
+            query.local_writers = True
+            query.helper_heights = {}
+            result["writes"] = "local"
+            result["assumptions"].append(NOTE)
     if eager:
         query.eager = True
         result["operators"] = "eager"
@@ -278,6 +284,9 @@ class _Snapshot(_Expressions):
             sites += sum("definition" in e or "call" in e for e in row.get("edges", ()))
             if self.accumulators:
                 sites += len(row.get("storageEvents", ()))
+                if self.local_writers:
+                    from .accumulator_writes import extra_sites
+                    sites += extra_sites(row)
             if "valueWrites" in row:
                 sites += sum(4 + 2 * len(w["path"]) if "path" in w else 5
                              for w in row["valueWrites"] if w is not None)

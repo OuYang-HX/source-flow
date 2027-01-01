@@ -18,6 +18,8 @@ _EXAMPLES = {
          "resolution": "direct-names", "callerIndex": "by-name"},
         {"boundary": "snapshot", "selection": "argument", "returns": "text", "storage":"accumulators",
          "resolution": "direct-names", "callerIndex": "by-name", "agreement":"expressions"},
+        {"boundary":"snapshot","selection":"argument","returns":"text","storage":"accumulators",
+         "writes":"local","resolution":"direct-names","callerIndex":"by-name","agreement":"expressions"},
         {"returns": "parameters"},
         {"boundary": "function"},
         {"boundary": "function", "returns": "expressions"},

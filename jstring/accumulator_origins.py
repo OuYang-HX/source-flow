@@ -109,6 +109,7 @@ class _Prefix:
         self.slots = {p:None for p in query.formals}
         self.fixed = set(query.formals)
         self.history = []
+        self.paths = {}
         self.values = []
         self.snapshots = {}
         self.cursor = 0
@@ -169,7 +170,7 @@ class _Prefix:
 
     def record(self,stmt,action,identity,items=()):
         terms = self.values[identity]
-        if len(terms)+len(items)>_TERMS:
+        if len(self.history)>=_STATEMENTS or len(terms)+len(items)>_TERMS:
             raise Exhausted(_LIMIT)
         for value in items:
             self.scalar(value)
@@ -241,6 +242,10 @@ class _Prefix:
         if stmt.type=="expression_statement":
             expr=_one(stmt)
             if expr.type in _CALL:
+                if getattr(self.q,"local_writers",False) and not candidate(expr):
+                    from .accumulator_writes import apply
+                    apply(self,stmt,expr)
+                    return
                 obj,key,args=_member(expr,self.lang)
                 identity=self.current(obj)
                 method = b"push" if self.lang in _ECMA else b"WriteString" if self.lang=="go" else b"append"
@@ -273,6 +278,9 @@ class _Prefix:
         row.update(identity=identity,storageEvents=[
             dict(action=op,identity=obj,count=count,site=_at(self.q.file,stmt))
             for op,obj,count,stmt in self.history[:end]])
+        if getattr(self.q,"local_writers",False):
+            from .accumulator_writes import attach
+            attach(self,row,end)
         return "text-join",self.values[identity][:width],None
 
 
@@ -293,26 +301,46 @@ def components(query, call, row):
         raise Unsupported(_SHAPE) from None
 
 
-def verify(row, edges, path, *, go=False):
+def verify(row, edges, path, *, go=False, writers=False):
     """Check the chronological allocation trace against every contributor."""
-    from .review_inputs import _site
+    from .review_inputs import _site, _member
     events = row.get("storageEvents")
     target = row.get("identity")
     if (type(events) is not list or not 1 <= len(events) <= _STATEMENTS or type(target) is not int
             or not 0 <= target < _OBJECTS or len(edges)>_TERMS):
         return False
+    if writers!=("storageTag" in row):
+        return False
+    previous = None
     next_id = end = 0
     shape = []
     for event in events:
-        if type(event) is not dict or event.keys() != {"action","identity","count","site"}:
+        if type(event) is not dict:
+            return False
+        via = writers and event.get("action")=="writer"
+        keys = {"action","identity","count","site"}
+        if via:
+            keys.add("path")
+        if event.keys()!=keys:
             return False
         op, obj, n, site = (event[k] for k in ("action","identity","count","site"))
-        if (not _site(site) or site["file"] != path or site["byteOffset"]["start"] < end
+        if (not _site(site) or site["file"] != path
+                or site["byteOffset"]["start"] < end and not (via and previous==site)
                 or type(n) is not int or not 0 <= n <= _TERMS or type(obj) is not int):
             return False
         if go and (op == "alias" or op == "create" and n):
             return False
-        if op == "create":
+        previous = site if via else None
+        if via:
+            chain = event["path"]
+            if (go or not 0<=obj<next_id or not n or type(chain) is not list or not 1<=len(chain)<=6):
+                return False
+            for step in chain:
+                if (type(step) is not dict or step.keys()!={"target","operation"}
+                        or not _site(step["target"]) or step["target"]["file"]!=path
+                        or not _member(step["target"],step["operation"])):
+                    return False
+        elif op == "create":
             if obj!=next_id or next_id>=_OBJECTS:
                 return False
             next_id += 1
@@ -321,5 +349,9 @@ def verify(row, edges, path, *, go=False):
         end = site["byteOffset"]["end"]
         if obj==target:
             shape.extend([site]*n)
+    if writers:
+        from .shape_schema import digest
+        if row.get("storageTag")!=digest([target,row["site"],events]):
+            return False
     return (target<next_id and end<=row["site"]["byteOffset"]["start"] and len(edges)==len(shape)
             and all(type(e) is dict and e.get("definition")==loc for e,loc in zip(edges,shape)))

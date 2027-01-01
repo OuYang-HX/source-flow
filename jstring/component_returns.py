@@ -17,10 +17,12 @@ _SHAPE = "expected one same-file scalar return with direct positional arguments"
 
 
 def describe(callers, file, node, unit, *, argument=False, eager=False, local_returns=False,
-             text_returns=False, accumulators=False):
+             text_returns=False, accumulators=False, local_writers=False):
     model = _LocalExpressions if local_returns else _Expressions
     if text_returns:
         model = _AccumulatorExpressions if accumulators else _TextExpressions
+        if local_writers:
+            model = _WriterExpressions
     result = _describe(callers, file, node, unit, model, argument=argument, eager=eager)
     result["scope"] = "function-return-components"
     result["assumptions"].append(
@@ -37,6 +39,10 @@ def describe(callers, file, node, unit, *, argument=False, eager=False, local_re
         from .accumulator_origins import assumption
         result["storage"] = "accumulators"
         result["assumptions"].append(assumption(unit.lang))
+        if local_writers:
+            from .accumulator_writes import NOTE
+            result["writes"] = "local"
+            result["assumptions"].append(NOTE)
     return result
 
 
@@ -55,6 +61,7 @@ class _Frame:
 class _Expressions(_Local):
     expand = True
     accumulators = False
+    local_writers = False
     locals_pending = None
 
     def solve(self, node, *, argument=False):
@@ -69,6 +76,9 @@ class _Expressions(_Local):
                     for row in self.nodes)
         if self.accumulators:
             total += sum(len(r.get("storageEvents", ())) for r in self.nodes)
+            if self.local_writers:
+                from .accumulator_writes import extra_sites
+                total += sum(extra_sites(r) for r in self.nodes)
         if total > self.limits.sites:
             raise Exhausted("returned component evidence limit exceeded")
         return answer
@@ -189,3 +199,7 @@ class _TextExpressions(_LocalExpressions):
 
 class _AccumulatorExpressions(_TextExpressions):
     accumulators = True
+
+
+class _WriterExpressions(_AccumulatorExpressions):
+    local_writers = True

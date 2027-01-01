@@ -81,6 +81,30 @@ class Labels {
 
 只看顺序执行的局部语句，最多 48 条前缀、8 个新建对象、每个 32 个文字片段，仍受原有分析预算限制。普通文字、复制、加法和分组可作为片段。假定标准容器行为。分支修改、通过未知函数暴露对象、其他方法或非空连接符会留给复核。详见[六种语法的对照](../evaluation/quality/accumulators.md)。
 
+## 让辅助函数写入同一对象
+
+在上述 `storage` 选项基础上添加 `"writes":"local"`，可以沿同一文件里的直接调用，区分接收对象和要追加的文字。适用于 Java、Python、JavaScript、TypeScript、TSX、ArkTS。Java 辅助函数使用普通静态 void 方法。
+
+```python
+def put(parts, label):
+    alias = parts
+    alias.append(label)
+
+def caption(name):
+    current = []
+    saved = current
+    put(saved, "top")
+    current = []
+    put(current, name)
+    draw("".join(saved))
+```
+
+对 `draw` 的完整实参使用以下契约。上述 `saved` 的文字全部来自字面量。改为读取 `current` 后，`name` 仍然开放。若两个追加实参指向同一对象，按辅助函数实际执行的先后顺序记录。未知调用、递归和无法确定的别名保留复核。详见[辅助写入对照](../evaluation/quality/caption_write.md)。
+
+```json
+{"boundary":"snapshot","selection":"argument","returns":"text","storage":"accumulators","writes":"local","resolution":"direct-names","callerIndex":"by-name","agreement":"expressions"}
+```
+
 ## 复用现有的匹配结果
 
 [准备两个提交各自的记录](pr-guide.zh.md)。文件列表须包含需要分析的源码。只给出改动文件时，未提供的调用方不在结论范围内。

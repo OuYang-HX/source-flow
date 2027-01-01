@@ -454,6 +454,10 @@ def _fact_summary(side: dict) -> dict:
                 info["integerRangeRelation"] = fact["integerBounds"]["relation"]
             if fact.get("storage") == "accumulators":
                 info["storage"] = "accumulators"
+                if fact.get("writes")=="local":
+                    info["writes"] = "local"
+                    info["writerEvents"] = sum(event.get("action")=="writer" for n in fact["nodes"]
+                                               for event in n.get("storageEvents",()) if type(event) is dict)
                 info["textAssemblies"] = sum(n["kind"]=="text-join" for n in fact["nodes"])
             if fact.get("returns") in ("locals", "text"):
                 info["returns"] = fact["returns"]

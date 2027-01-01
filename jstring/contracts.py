@@ -554,6 +554,10 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
                 _require(type(obj["storage"]) is str and obj["storage"] == "accumulators"
                          and obj.get("returns") == "text", "expected accumulator storage with text returns")
                 extra += ("storage",)
+            if "writes" in obj:
+                _require("storage" in obj and type(obj["writes"]) is str and obj["writes"]=="local",
+                         "expected direct local accumulator writes")
+                extra += ("writes",)
             if "agreement" in obj:
                 _require(type(obj["agreement"]) is str and obj["agreement"] == "expressions"
                          and "selection" in obj and not {"effects","minParameter","choices"} & obj.keys(),
@@ -1215,10 +1219,11 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                                       scalar_aliases=obj.get("effects") in ("scalar-aliases", "scalar-calls"),
                                       scalar_calls=obj.get("effects") == "scalar-calls",
                                       local_returns=obj.get("returns") == "locals",
-                                      text_returns=obj.get("returns") == "text", accumulators="storage" in obj)
+                                      text_returns=obj.get("returns") == "text", accumulators="storage" in obj,
+                                      local_writers="writes" in obj)
                 elif obj.get("returns") == "text":
                     answer = describe(service, file, node, unit, argument=True, text_returns=True,
-                                      accumulators="storage" in obj)
+                                      accumulators="storage" in obj, local_writers="writes" in obj)
                 elif obj.get("returns") == "locals":
                     answer = describe(service, file, node, unit, argument="selection" in obj,
                                       eager="operators" in obj, local_returns=True)

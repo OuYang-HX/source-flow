@@ -1,0 +1,52 @@
+{
+  "engine": "265fc87b87bb4b8177049b37df0f464350240dc21c97ffd7c27b2bf02637112e",
+  "raw": "640c90b419270e07ee25a7e5550ad03d911b8d60f834fee885631ad42d20c598",
+  "registration": {
+    "cases": "f932767f1aaeba6b9390d7463bb9f24b7d9cac5fb6c81d923605103f050311f4",
+    "models": {
+      "new": {
+        "agreement": "expressions",
+        "boundary": "snapshot",
+        "callerIndex": "by-name",
+        "resolution": "direct-names",
+        "returns": "text",
+        "selection": "argument",
+        "storage": "accumulators",
+        "writes": "local"
+      },
+      "old": {
+        "agreement": "expressions",
+        "boundary": "snapshot",
+        "callerIndex": "by-name",
+        "resolution": "direct-names",
+        "returns": "text",
+        "selection": "argument",
+        "storage": "accumulators"
+      }
+    },
+    "scripts": {
+      "argument_selector.py": "c24fc8305afdf2704098cf90a953bfc84c38cf668b284cca71686b7969b94dab",
+      "call_observations.py": "b03880e4a6ab139c32a7ed05077eeebaced7008ae60c0266210d5c4f1337c7b9",
+      "caption_write_cards.py": "2e6a7d0255f5590c52babd48dc905ddc5660aae926f0a9b24c0b247298b3a971",
+      "caption_write_cases.py": "777fd67e3a12551eee85a62e0bb98ec9c58b3084d06b5a6c51b892d8a33fa06f",
+      "caption_write_sources.py": "dd2172c41794ce5ff187cd005da3d76edf2b1118c0462ce4388e8ef0a11bedbf",
+      "caption_write_study.py": "c72677c8c122c669475d00a89cc4cfc8d25e03df45a01744a7955bfb3a1e48ad",
+      "experiment.py": "5bed0faa9e2d03f24a5e2394edd9af424ca8d396ac72d68043bc68d6331d76df",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "grammars.py": "f62dc68a15adac31f532cef5c6b12a9d06d9af7b08ac9d9912b1ec0c4fbf3624",
+      "helper_local_cases.py": "6253effbb37d5ddcd657e723045e3b74a643ffb9dc22e06cf370731c490fddce",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "origin_trial.py": "35baf2dfe720a99b443479047c193fd9b98eb04406f7cf86fec7ee6a689be658",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f"
+    },
+    "selector": "6bad64659cab8e1419ab7a83cd62c0cbff7ee4f934c52f79bccd81c81a5150ab"
+  },
+  "scores": "8b33c6a42d64b8f0fa0f2ea95758910b8efd6aaa5f6120337cb4ead12dd9a848",
+  "timesNs": {
+    "locate": 88524978,
+    "new": 310559942,
+    "newPage": 20404168,
+    "old": 119068369,
+    "oldPage": 10243993
+  }
+}
