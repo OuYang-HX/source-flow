@@ -117,6 +117,11 @@ def _fact_summary(side: dict) -> dict:
             info.update(conditional=True,comparison=fact["comparison"],model=fact["model"],
                         relation=fact["relation"],storage=fact["storage"],extent=fact["extent"],
                         first=fact["first"],markers=len(fact["offsets"]),writeCount=len(fact.get("writes",[])))
+            if fact.get("selection")=="argument":
+                info.update(selection="argument",argumentIndex=fact["argumentIndex"],
+                            argumentCount=fact["argumentCount"])
+                if "countArgument" in fact:
+                    info.update(countArgument=fact["countArgument"])
             if fact.get("helpers")=="locals":
                 info.update(helpers="locals",callCount=len(fact["calls"]),
                             callLines=[c["site"]["line"] for c in fact["calls"][:8]])

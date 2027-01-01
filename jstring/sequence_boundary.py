@@ -13,8 +13,17 @@ def bind(obj):
     model = obj.get("model")
     _require(type(model) is str and model in ("terminated","counted"),"expected terminated or counted")
     fields = ["model","start","marker"]
+    if "selection" in obj:
+        _require(obj["selection"]=="argument","expected an argument selection")
+        fields.append("selection")
     if model=="counted":
-        fields.append("countIndex")
+        _require(("countIndex" in obj)!=("countArgument" in obj),"expected one count source")
+        if "countArgument" in obj:
+            _require("selection" in obj,"count argument requires an argument selection")
+            _int(obj["countArgument"],high=15)
+            fields.append("countArgument")
+        else:
+            fields.append("countIndex")
     if "extent" in obj:
         fields.append("extent")
     if "helpers" in obj:
@@ -48,10 +57,14 @@ def _relation(first,declared):
 
 
 def describe(flow,file,node,unit,*,contract):
-    if "helpers" in contract:
-        from .sequence_helpers import recover
+    if "selection" in contract or "helpers" in contract:
         try:
-            data = recover(flow,file,node,unit)
+            if "selection" in contract:
+                from .sequence_argument import recover
+                data = recover(flow,file,node,unit,contract)
+            else:
+                from .sequence_helpers import recover
+                data = recover(flow,file,node,unit)
         except (Unsupported,Exhausted) as exc:
             return unknown(str(exc),exc.reason.value)
     else:
@@ -66,11 +79,14 @@ def describe(flow,file,node,unit,*,contract):
         return unknown("declared sequence window or count cell outside recovered storage")
     offsets = _positions(data["final"],start,extent,marker)
     first = offsets[0] if offsets else None
-    declared = data["final"][index] if index is not None else None
+    declared = data["final"][index] if index is not None else data.get("argument",{}).get("declared")
     relation = _relation(first,declared)
     notes = list(data["assumptions"])+[NOTE]
     if index is not None:
         notes.append(COUNT)
+    elif "countArgument" in contract:
+        from .sequence_argument import COUNT as argument_count
+        notes.append(argument_count)
     result = dict(kind="sequence-boundary",status="solved",complete=True,reasons=[],assumptions=notes,
                   comparison="absent" if relation=="aligned" else "present",relation=relation,
                   model=contract["model"],marker=marker,start=start,extent=extent,length=length,
@@ -78,6 +94,8 @@ def describe(flow,file,node,unit,*,contract):
                   site=_at(file,node),policy=dict(contract))
     if "helpers" in contract:
         result.update(helpers="locals",calls=data["calls"])
+    if "selection" in contract:
+        result.update(data["argument"])
     if data["storage"]!="projection":
         before = _positions(data["initial"],start,extent,marker)
         result.update(initialFirst=before[0] if before else None,allocation=data["allocation"],
@@ -125,18 +143,28 @@ def check(f,side,path):
                 prior = call["depth"]
         elif "helpers" in f or "calls" in f:
             return bad
+        count_note = [COUNT] if index is not None else []
+        if "selection" in config:
+            from . import sequence_argument
+            if lang=="sql" or not sequence_argument.valid(f,config,path):
+                return bad
+            notes.append(sequence_argument.NOTE)
+            if "countArgument" in config:
+                count_note.append(sequence_argument.COUNT)
+        elif any(k in f for k in ("selection","call","argumentIndex","argumentCount","countArgument","countSite")):
+            return bad
         if (any(f[k]!=v or type(f[k]) is not type(v) for k,v in config.items())
                 or f["countIndex"]!=index or type(f["extent"]) is not int or f["extent"]!=extent
                 or extent<=0 or start+extent>n or not _rows(offsets,extent) or not offsets
                 or type(f["first"]) is not int or f["first"]!=offsets[0] or f["relation"]!="aligned"
                 or not _site(f["site"]) or f["site"]["file"]!=path
                 or f["site"]["byteOffset"]!=side["byteOffset"]
-                or f["assumptions"]!=notes+[NOTE]+([COUNT] if index is not None else [])):
+                or f["assumptions"]!=notes+[NOTE]+count_note):
             return bad
-        if index is None:
+        if index is None and "countArgument" not in config:
             if declared is not None:
                 return bad
-        elif index>=n or type(declared) is not int or declared!=offsets[0]:
+        elif (index is not None and index>=n) or type(declared) is not int or declared!=offsets[0]:
             return bad
         if lang=="sql":
             if f["storage"]!="projection" or any(k in f for k in ("initialFirst","allocation","writes","aliasDeclarations")):

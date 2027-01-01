@@ -2,6 +2,8 @@
 
 同一次扫描包含多条规则时，可用 [`review --plan`](../evaluation/quality/mixed_review.md) 按规则选择捕获、问题和队列。两侧各读取一次定位结果，共享语法树。
 
+规则捕获了数组变量时，可在[调用实参处核对序列边界](../evaluation/quality/sequence_argument.md)，用同次调用的另一个实参作为长度。
+
 如果规则匹配整个调用，可以[直接指定显示哪些实参、追到哪个入口的哪些形参](../evaluation/quality/entry_slots.md)。
 
 假设规则匹配 `return $X`，想知道绘图标记的值由哪些局部定义和形参组成。以下命令使用已安装的 `source-flow`，在目标仓库根目录执行。

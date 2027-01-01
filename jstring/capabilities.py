@@ -11,7 +11,8 @@ from .review_contract import _FIELDS
 _EXAMPLES = {
     "sequence_boundary": [
         dict(model="terminated",marker=0,start=0),
-        dict(model="counted",marker=0,start=1,countIndex=0,extent=4,helpers="locals")],
+        dict(model="counted",marker=0,start=1,countIndex=0,extent=4,helpers="locals"),
+        dict(model="counted",marker=0,start=1,selection="argument",countArgument=1)],
     "argument_sources": [
         {"boundary": "function", "selection": "argument", "agreement": "expressions"},
         {"boundary": "snapshot", "returns": "locals", "selection": "argument", "resolution": "direct-names",

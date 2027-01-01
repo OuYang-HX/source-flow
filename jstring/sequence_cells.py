@@ -23,13 +23,14 @@ class Parameter:
 class Result:
     initial: tuple[int, ...]
     final: tuple[int, ...]
-    index: int
-    value: int
+    index: int | None
+    value: int | None
     storage: str
     aliases: tuple[Node, ...]
     origin: tuple[Node, ...]
     writes: tuple[Node, ...]
     allocation: Node
+    arguments: tuple[int | None, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -70,7 +71,7 @@ _MODES = {
         "javascript", "typescript", "tsx", "arkts", "java", "python"
     )},
 }
-_ARITY = {"new": 6, "bind": 5, "write": 5, "read": 4}
+_ARITY = {"new": 6, "bind": 5, "write": 5, "read": 4, "observe": 4}
 
 
 def _text(node):
@@ -132,7 +133,7 @@ def run(lang, ops) -> Result:
                 or _ARITY.get(op[0]) != len(op)):
             raise Unsupported("invalid operation")
         kind, stmt, target = op[:3]
-        if (kind == "read") != (pos == len(ops) - 1):
+        if (kind in ("read","observe")) != (pos == len(ops) - 1):
             raise Unsupported("expected one terminal read")
         _text(stmt)
         if kind in ("new", "bind"):
@@ -166,6 +167,24 @@ def run(lang, ops) -> Result:
             continue
 
         obj = lookup(target)
+        if kind == "observe":
+            values = []
+            _bounded(op[3])
+            for operand in op[3]:
+                if type(operand) is not tuple or len(operand) not in (2,3):
+                    raise Unsupported("invalid sequence observation")
+                if operand[0]=="cell" and len(operand)==3:
+                    row = lookup(operand[1])
+                    values.append(row.cells[row.index(operand[2])].value)
+                elif operand[0]=="integer" and len(operand)==2:
+                    values.append(_number(operand[1]))
+                elif operand[0]=="array" and len(operand)==2:
+                    lookup(operand[1])
+                    values.append(None)
+                else:
+                    raise Unsupported("unknown sequence operand")
+            return Result(obj.initial,obj.values(),None,None,obj.storage,tuple(obj.aliases),(stmt,),
+                          tuple(obj.writes),obj.allocation,tuple(values))
         index = obj.index(op[3])
         if kind == "read":
             cell = obj.cells[index]

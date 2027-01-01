@@ -147,6 +147,16 @@ def _write(lang, stmt, mutable):
     return "write", stmt, name, index, value
 
 
+def statement(lang, stmt, mutable):
+    if lang in ("c", "cpp") and stmt.type == "declaration":
+        return _native(lang, stmt)
+    if lang == "go" and stmt.type == "short_var_declaration":
+        return _go(stmt)
+    if lang == "rust" and stmt.type == "let_declaration":
+        return _rust(stmt, mutable)
+    return _write(lang, stmt, mutable)
+
+
 def parse(lang: str, function: Node, target: Node, *, expand=None) -> tuple[tuple, ...]:
     """Caller checks context, unique declarations, resolution, sizes and bounds."""
     statements = _statements(lang, function)
@@ -164,13 +174,7 @@ def parse(lang: str, function: Node, target: Node, *, expand=None) -> tuple[tupl
     mutable = set()
 
     def lower(stmt):
-        if lang in ("c", "cpp") and stmt.type == "declaration":
-            return _native(lang, stmt)
-        if lang == "go" and stmt.type == "short_var_declaration":
-            return _go(stmt)
-        if lang == "rust" and stmt.type == "let_declaration":
-            return _rust(stmt, mutable)
-        return _write(lang, stmt, mutable)
+        return statement(lang, stmt, mutable)
 
     read = ("read", last, *_slot(lang, result))
     if expand is not None:
