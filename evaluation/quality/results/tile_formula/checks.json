@@ -1,0 +1,28 @@
+{
+  "engine": "5b02b74a53ab28ced3d931ce511a0ee8bb50fb28cb1039834533cb4c74bb438d",
+  "raw": "9873ec875767893c5c89e627e2ca4d0ebf76f06a99da8aad80f0b97d5c753caf",
+  "registration": {
+    "cases": "46eb53888309c862eb778c3ff00e82557bf0f3b63c2481a25e48f0815278a28a",
+    "models": {
+      "scale": 682
+    },
+    "scripts": {
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "record_panel.py": "3457b9735cf50bdab30dd2ebf8c275adda59fd7ec0f254543bfc7624dfac92ac",
+      "site_panel.py": "a574bfe2a05efc0813752e08ad40cc374e157476fe4210b6a94d42dd508b8f46",
+      "site_trial.py": "bf40af5d03d9af505087a93e5cb6fc20eae29e30b70dbd17aef82cd1994f2429",
+      "tile_formula_cards.py": "097bb81be765e183590978db07b3b021d377bad52bdad60364e99f8171a7f129",
+      "tile_formula_study.py": "bad9d32685cfc5d45f492b90da737eda056e26bed5e7e0e44ecda2164a36ee75"
+    },
+    "selector": "507eb7ce1d863a561dbfe18cd95ef4cd45ff458e92dae34a31f558172ef1d211"
+  },
+  "scores": "39cc11ec08b7cf9aa9c39ef93dbafb9f8583edc6e77b3f82d58caae6fcc6793f",
+  "timesNs": {
+    "locate": 135303578,
+    "plain": 6294403,
+    "queue": 23039682,
+    "review": 130245167
+  }
+}

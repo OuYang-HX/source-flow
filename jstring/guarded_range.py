@@ -17,14 +17,18 @@ _SQL = ["one non-null PostgreSQL int4 column over the declared inclusive interva
 
 def bind(obj):
     from .contracts import _int, _require, _shape
-    _require(type(obj) is dict and obj.get("selection") in ("argument","capture","value","element","divisor","where"),
-             "expected a call, argument, element, divisor or WHERE clause")
-    sql = obj["selection"]=="where"
+    _require(type(obj) is dict and obj.get("selection") in
+             ("argument","capture","value","element","divisor","formula","where"),
+             "expected a call, value, element, divisor, formula or WHERE clause")
+    mode = obj["selection"]
+    sql = mode=="where" or mode=="formula" and "column" in obj
     limits = ("minParameter","maxParameter")
-    if obj["selection"] not in ("element","divisor"):
+    if mode=="formula":
+        limits += ("scale","offset")
+    elif mode not in ("element","divisor"):
         limits += ("minAllowed","maxAllowed")
     extra = [key for key in ("helpers","callers") if not sql and key in obj]
-    fields = [] if obj["selection"] in ("value","capture","element","divisor") else ["column" if sql else "argument"]
+    fields = ["column"] if sql else ["argument"] if mode=="argument" else []
     _shape(obj,"selection",*fields,*limits,*extra)
     for key in extra:
         _require(obj[key]=="locals","expected same-file integer calls")
@@ -37,6 +41,9 @@ def bind(obj):
         _int(obj[key],LOW,HIGH)
     _require(obj["minParameter"]<=obj["maxParameter"] and obj.get("minAllowed",0)<=obj.get("maxAllowed",0),
              "invalid input or allowed interval")
+    if mode=="formula":
+        _require(all(integer(obj["scale"]*obj[k]+obj["offset"]) for k in ("minParameter","maxParameter")),
+                 "expected formula exceeds signed int32")
     return dict(obj)
 
 
@@ -85,6 +92,11 @@ def _assumptions(policy):
         notes.append("only direct calls in the supplied file, no claim about other callers")
     if "helpers" in policy:
         notes.append("unique direct integer helpers in this snapshot, by-value local frames")
+    if policy["selection"]=="formula":
+        if "column" in policy:
+            notes[0] = _SQL[0]
+            notes[1] = "one single-table PostgreSQL projection with ordinary arithmetic"
+        notes.append("expected scale times the input plus offset at every reached input")
     if policy["selection"]=="element":
         notes.append("zero-based index before any Rust usize conversion, not runtime failure semantics")
     if policy["selection"]=="divisor":
@@ -94,9 +106,14 @@ def _assumptions(policy):
 
 def describe(flow,file,node,unit,*,contract):
     try:
-        sql = contract["selection"]=="where"
+        sql = "column" in contract
+        formula = contract["selection"]=="formula"
         need(sql==(unit.lang=="sql"),"selected range model incompatible with language")
-        if sql:
+        if sql and formula:
+            from . import range_formula
+            evidence = range_formula.project(flow.ev,file,node,contract)
+            result = range_formula.solve(evidence,contract)
+        elif sql:
             plan = _filter(flow.ev,file,node,contract)
             result = _sql_result(plan,contract)
             evidence = dict(filter=plan)
@@ -109,10 +126,20 @@ def describe(flow,file,node,unit,*,contract):
             need(not table or unit.lang!="go" or "int" not in table,"shadowed Go integer type")
             shared = Expansion(table if helpers else None)
             from .range_locations import locate
-            call,execution,selected = locate(node,unit.lang,contract)
+            expr = node
+            if formula and node.type in ("return_statement","return_expression"):
+                from .ticket_returns import _return_expression
+                expr = _return_expression(node,unit.lang)
+            call,execution,selected = locate(expr,unit.lang,contract)
+            if formula:
+                from . import range_formula
+                execution = range_formula.execution(execution)
+                if expr!=node:
+                    need(selected.get("context")=="return")
+                    selected["expressionSite"] = position(expr)
             context = selected.get("context")
             lower = Lower(unit.node,unit.lang,call,expansion=shared,inner=upward,
-                          focus=node if context else None,context=context)
+                          focus=expr if context else None,context=context)
             if contract["selection"]=="element":
                 from . import range_elements
                 execution,info = range_elements.bind(lower,node,execution)
@@ -134,6 +161,8 @@ def describe(flow,file,node,unit,*,contract):
                 evidence = dict(parameter=lower.parameter,program=program)
             if contract["selection"]=="divisor":
                 result = range_divisors.classify(result)
+            if formula:
+                result = range_formula.classify(result,contract)
             evidence.update(selected)
             if helpers:
                 evidence["calls"] = calls
@@ -225,13 +254,17 @@ def check(f,side,path,*,change=False):
         return ("range" if f.get("comparison")=="present" else "unknown"),None
     try:
         policy = bind(f["policy"])
-        sql = policy["selection"]=="where"
+        sql = "column" in policy
+        formula = policy["selection"]=="formula"
         at = side["byteOffset"]
         need((side["language"]=="sql")==sql and f["assumptions"]==_assumptions(policy)
              and ("calls" in f)==("helpers" in policy) and ("routes" in f)==("callers" in policy)
              and policy["selection"]==f["selection"] and _site(f["site"])
              and f["site"]["file"]==path and f["site"]["byteOffset"]==at)
-        if sql:
+        if sql and formula:
+            from . import range_formula
+            expected = range_formula.verify_projection(f,path,at,policy)
+        elif sql:
             refs = f["filter"]["references"]
             need(type(refs) is list and 1<=len(refs)<=64 and "program" not in f and "parameter" not in f)
             need(all(_point(p,path) and at["start"]<p["byteOffset"]["start"]
@@ -241,7 +274,17 @@ def check(f,side,path,*,change=False):
             need("filter" not in f)
             site = dict(line=f["site"]["line"],byteOffset=at)
             from .range_locations import verify
+            if "expressionSite" in f:
+                expr = f["expressionSite"]
+                need(formula and f["context"]=="return" and _point(expr,path)
+                     and at["start"]<expr["byteOffset"]["start"] and expr["byteOffset"]["end"]<=at["end"]
+                     and f["statementSite"]["byteOffset"]["start"]==at["start"]
+                     and at["end"]<=f["statementSite"]["byteOffset"]["end"])
+                site = expr
             site,capture,execution = verify(f,site,policy,path,side["language"])
+            if formula:
+                from . import range_formula
+                execution = range_formula.execution(execution)
             if policy["selection"]=="element":
                 from . import range_elements
                 execution = range_elements.verify(f,path,side["language"],execution)
@@ -260,6 +303,8 @@ def check(f,side,path,*,change=False):
                 expected = Machine(execution).solve(f["program"])
             if policy["selection"]=="divisor":
                 expected = range_divisors.classify(expected)
+            if formula:
+                expected = range_formula.classify(expected,policy)
             need(digest(calls)==digest(f.get("calls",[])))
         need(digest(expected)==digest({k:f[k] for k in expected}))
         need(f["evidenceTag"]==digest({k:v for k,v in f.items() if k!="evidenceTag"}))

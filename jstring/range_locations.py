@@ -53,7 +53,7 @@ def verify(f,selected,policy,path,lang):
     mode = policy["selection"]
     if "context" in f:
         context = f["context"]
-        need(mode in ("element","divisor","value") and context in ("return","local","tail")
+        need(mode in ("element","divisor","value","formula") and context in ("return","local","tail")
              and (context!="tail" or lang=="rust") and "callSite" not in f and "argumentIndex" not in f)
         site = f["statementSite"]
         need(_point(site,path) and (context=="tail")== (site==selected))
