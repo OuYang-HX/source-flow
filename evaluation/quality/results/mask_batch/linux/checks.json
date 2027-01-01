@@ -1,0 +1,52 @@
+{
+  "cases": {
+    "disjoint": {
+      "responses": "490100843f48c1a947d3d073bd997cd331bc6bd661c5673cc781f24b5e7d420b",
+      "samples": [
+        {
+          "batch": 26153170,
+          "single": 25687559
+        },
+        {
+          "batch": 27942650,
+          "single": 25838581
+        },
+        {
+          "batch": 25454592,
+          "single": 29133690
+        }
+      ]
+    },
+    "shared": {
+      "responses": "73305489a4a49f4060d3f9f8d7aede6acd194f004cf5aebaa2b9a033509c82dc",
+      "samples": [
+        {
+          "batch": 8873030,
+          "single": 25995845
+        },
+        {
+          "batch": 8856029,
+          "single": 23597746
+        },
+        {
+          "batch": 8542993,
+          "single": 24049662
+        }
+      ]
+    }
+  },
+  "engine": "ed90ab5f1cc9a5a8608b0851f53fb5970c8ff97e6374184f076c801825e83117",
+  "registration": {
+    "inputs": {
+      "disjoint": "51e019fc54f123fdbfd57af924a5815b757d57563ca3d772e1595c9c36d4110b",
+      "shared": "9a493d2e408003960d76ec713c612bf2601ed172ebd3c9f117b91e2f2f89dfb5"
+    },
+    "modes": [
+      "single",
+      "batch"
+    ],
+    "runs": 3,
+    "script": "18ecc56835ba379831ea8210bc279c6b437551d0e608ebd49b52472e623662fb",
+    "timing": "b86bb33b45cc331c29e1a4df0f8f458c27942799eb9a7401aacbc6a2587bf98a"
+  }
+}

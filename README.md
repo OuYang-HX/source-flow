@@ -1,4 +1,4 @@
-# source-flow 0.104.0
+# source-flow 0.105.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -600,6 +600,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.105 批内复用入口依赖图](evaluation/quality/mask_batch.md)让同一位置的多条规则共用一次求解。保留两种提问分布的双平台数据，Windows 分散批量仍有波动和可能的退步。
 
 [0.104 数组复制和共享](evaluation/quality/value_cells.md)补充 Go、Rust、C 和 C++。可以区分 Go 数组复制与切片共用底层数组，原生语言中的指针或未知修改继续复核。[IFSpec 22 题回放](evaluation/quality/if_indexed.md)中，合并后未知 14 → 12，待审 18 → 17，留出组没有变化。
 

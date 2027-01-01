@@ -109,9 +109,26 @@ def _returned(node, lang):
     return tuple(items)
 
 
-def describe(callers, file, node, lang, *, contract):
+def _compare(inputs, masks):
+    return "present" if any(m & inputs for m in masks) else "absent"
+
+
+def describe(callers, file, node, lang, *, contract, _plans=None):
     inputs, outputs = contract["inputMask"], contract["outputMask"]
     try:
+        if _plans is not None:
+            # Every output carries its entire input vector. A different
+            # input mask needs validation and projection, not another graph.
+            key = file, node, frozenset((k, v) for k, v in contract.items() if k != "inputMask")
+            if (old := _plans.get(key)) is not None:
+                indices(inputs, len(old["parameters"]))
+                _plans[key] = _plans.pop(key)
+                # The first result owns the graph. Each reuse gets its own
+                # response, independent of all earlier and later responses.
+                from .inspection import _detach
+                result = _detach(old)
+                result.update(inputMask=inputs, comparison=_compare(inputs, old["dependencies"]))
+                return result
         returning = contract.get("selection") == "return"
         if lang not in _LANGUAGES or not returning and node.type not in _CALL:
             raise Unsupported("expected a procedural value selection")
@@ -158,7 +175,7 @@ def describe(callers, file, node, lang, *, contract):
     except (Unsupported, CallerIndexUnavailable, Unresolved, _Unknown) as exc:
         return unknown(str(exc) or "unsupported dependency")
     result = dict(kind="argument-dependency", scope="snapshot-return-components", complete=True, status="solved",
-                comparison="present" if any(m & inputs for m in masks) else "absent", reasons=[],
+                comparison=_compare(inputs, masks), reasons=[],
                 site=_at(file, node), entry=_at(source, decl), parameters=slots,
                 arguments=[_at(file, a) for a in actuals], inputMask=inputs, outputMask=outputs,
                 dependencies=masks, indexUsed=query.indexed, invocations=query.invocations,
@@ -176,4 +193,8 @@ def describe(callers, file, node, lang, *, contract):
     if conditions:
         result.update(conditions="definitions", valueDependencies=values, conditionDependencies=tests)
         result["assumptions"][2] = "control of alternative definitions only, no hidden aliases or concurrent effects"
+    if _plans is not None:
+        if len(_plans) >= 4:
+            _plans.pop(next(iter(_plans)))
+        _plans[key] = result
     return result

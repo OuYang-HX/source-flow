@@ -179,7 +179,7 @@ def _observations(items):
         if (type(q) is not Request or type(q.fact) is not str or type(q.file) is not str
                 or type(q.contract) is not dict or type(q.start) is not int or type(q.end) is not int):
             continue
-        if q.fact in ("text_shape", "text_structure", "input_influence"):
+        if q.fact in ("text_shape", "text_structure", "input_influence", "argument_dependency"):
             key = q.file, q.start, q.end
         elif q.fact == "handle_state":
             key = q.file
@@ -248,7 +248,8 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                             row = _assess_bound(view, item.file, node, name, item.contract, solver, bound)
                             decision = _answer(row, name)
                         elif (len(items) > 1 and type(item) is Request
-                              and name in ("text_shape", "text_structure", "handle_state", "input_influence")):
+                              and name in ("text_shape", "text_structure", "handle_state", "input_influence",
+                                           "argument_dependency")):
                             if repeated is None:
                                 repeated = _observations(items)
                             if (item.file if name == "handle_state" else key) not in repeated:
@@ -260,8 +261,8 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                                 # text survives the end of this batch.
                                 describe, bound = _bind(ev, item.file, node, name, item.contract)
                                 if observations is None:
-                                    observations = {"finite": {}, "handle_state": {}}
-                                group = name if name == "handle_state" else "finite"
+                                    observations = {"finite": {}, "handle_state": {}, "argument_dependency": {}}
+                                group = name if name in observations else "finite"
                                 solver = partial(describe, _plans=observations[group])
                                 row = _assess_bound(view, item.file, node, name, item.contract, solver, bound)
                             decision = _answer(row, name)

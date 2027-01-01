@@ -1019,9 +1019,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             answer["status"] = "exhausted"
     if fact == "finite_assertions" and answer.get("complete"):
         answer = _detach_visits(answer)
-    elif fact in ("argument_sources", "boolean_outcomes"):
-        # The selector projection expands private points. The local DAG,
-        # return frames, text partitions and Boolean reports are fresh.
+    elif fact in ("argument_sources", "boolean_outcomes", "argument_dependency"):
+        # Selector projections expand private points. Graphs and Boolean
+        # reports are fresh. Repeated dependency projections detach on hit.
         # No published container belongs to an Inspector or another request.
         pass
     elif fact != "sequence_state":
