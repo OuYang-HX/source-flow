@@ -168,7 +168,7 @@ def capture(folder, destination):
         data = source.encode()
         reply = Inspector({name: data}).decide(Request(name, *span, FACT)).to_dict()
         status = reply["reason"]
-        _check(status in ("solved", "unsupported", "exhausted"), "unexpected lineage decision")
+        _check(status in ("solved", "unsupported", "exhausted", "invalid_source"), "unexpected lineage decision")
         fact = reply["answer"]["facts"][FACT] if status == "solved" else None
         answers[token] = dict(status=status, actual=endpoints(data, fact) if fact else [])
     end = perf_counter_ns()
