@@ -37,7 +37,7 @@ def _state_map(items,width):
 
 
 class _Effects:
-    def __init__(self,nodes,proof):
+    def __init__(self,nodes,proof,*,guards=None):
         self.nodes = nodes
         self.remaining = _LIMIT
         self.count = 0
@@ -48,10 +48,13 @@ class _Effects:
         _need(type(flags) is str and 1<=len(flags)<=16 and all(x in "01" for x in flags))
         self.width = len(flags)
         _need(type(initial) is int and 0<=initial<self.width)
+        self.guards,self.feasible = [],0
+        if guards is not None:
+            self.path(guards)
         self.initial = initial
         self.final = sum(1<<i for i,b in enumerate(flags) if b=="1")
         transformations = proof["generators"]
-        _need(type(transformations) is list and 1<=len(transformations)<=17
+        _need(type(transformations) is list and 1<=len(transformations)<=(65 if guards is not None else 17)
               and all(_state_map(t,self.width) for t in transformations))
         self.generators = [tuple(t) for t in transformations]
         _need(self.generators==sorted(set(self.generators)))
@@ -62,6 +65,37 @@ class _Effects:
         for i,states in zip(keys,literals,strict=True):
             _need(_state_map(states,self.width))
             self.fixed[i] = tuple(1<<j for j in states)
+        if self.guards:
+            # Every generator and constant has to preserve the disjoint state spaces.
+            bounds = [0,*(start for _,start,_ in self.guards),self.width]
+            for action in transformations+literals:
+                _need(all(lo<=action[k]<hi for lo,hi in zip(bounds,bounds[1:])
+                          for k in range(lo,hi)))
+
+    def path(self,guards):
+        from .review_inputs import _site
+        _need(type(guards) is dict and guards.keys()=={"gate","tests"})
+        tests,self.gate = guards["tests"],guards["gate"]
+        _need(type(tests) is list and len(tests)<=8 and type(self.gate) is str
+              and len(self.gate)==1<<len(tests) and all(v in "01" for v in self.gate))
+        for test in tests:
+            _need(type(test) is dict and test.keys()=={"op","node","size","site"})
+            key,n,op = test["node"],test["size"],test["op"]
+            _need(type(key) is int and 0<=key<len(self.nodes) and type(n) is int and 1<=n<=16
+                  and op in ("eq","starts","contains","ends") and _site(test["site"])
+                  and self.nodes[key]["kind"] in ("parameter","incoming-parameter"))
+            self.guards.append((key,self.width,self.width+n))
+            self.width += n+1+int(op in ("eq","starts"))
+            _need(self.width<=64)
+
+    def allowed(self,values):
+        row = 0
+        for i,(key,start,yes) in enumerate(self.guards):
+            end = values[key][start]
+            _need(end.bit_count()==1)
+            if end==1<<yes:
+                row |= 1<<i
+        return self.gate[row]=="1"
 
     def spend(self,n=1):
         self.remaining -= n
@@ -135,6 +169,9 @@ class _Effects:
         for i in roots:
             visit(i)
             use(i,1)
+        for key,_,_ in self.guards:
+            _need(key in code)
+            use(key,1)
         repeated = []
         for i in reversed(code):
             if self.nodes[i]["kind"]=="parameter" and uses[i]>1:
@@ -166,19 +203,27 @@ class _Effects:
                         right = values[ref]
                         states = tuple(self.advance(row,right) for row in states)
                     values[key] = states
+            if self.guards and not self.allowed(values):
+                continue
+            self.feasible += 1
             states = 1<<self.initial
             for root in roots:
                 states = self.advance(states,values[root])
             ends |= states
+        if not ends and self.guards:
+            return "unreachable"
         _need(ends)
         return "never" if not ends & self.final else "mixed" if ends & ~self.final else "always"
 
 
-def solve(nodes,roots,proof):
-    model = _Effects(nodes,proof)
+def solve(nodes,roots,proof,*,guards=None):
+    model = _Effects(nodes,proof,guards=guards)
     outcomes,repeats = [],[]
     for code,repeated in vectors(model,roots,"word effects"):
         outcomes.append(model.outcome(roots,code,repeated))
         repeats.append(len(repeated))
-    return dict(outcomes=outcomes,repeated=repeats,callerCases=len(outcomes),
+    if not model.feasible:
+        raise Unsupported("no caller tuple reaches the text observation")
+    extra = {} if guards is None else dict(feasible=model.feasible,guardTests=len(model.guards))
+    return dict(**extra,outcomes=outcomes,repeated=repeats,callerCases=len(outcomes),
                 combinations=model.count,transformations=len(model.classes or ()))

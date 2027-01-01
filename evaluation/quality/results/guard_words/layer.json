@@ -1,0 +1,1178 @@
+[
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "\n",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "\nab",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 117,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "\n",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "\nab",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 117,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "\n",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "\nab",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 117,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "\n",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "\nab",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 117,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "\n",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "\nab",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 117,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "\n",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "\nab",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 117,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "\n",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "\nab",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 117,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "\u0000",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "\u0000ab",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 158,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "\u0000",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "\u0000ab",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 158,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "\u0000",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "\u0000ab",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 158,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "\u0000",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "\u0000ab",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 158,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "\u0000",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "\u0000ab",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 158,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "\u0000",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "\u0000ab",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 158,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "\u0000",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "\u0000ab",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 158,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "~",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "~a",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 790,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "~",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "~a",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 790,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "~",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "~a",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 790,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "~",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "~a",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 790,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "~",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "~a",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 790,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "~",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "~a",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 790,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "01",
+      "alphabet": "~",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "~a",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cwe": 790,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "010",
+      "alphabet": "=",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "=a",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "cwe": 1236,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "010",
+      "alphabet": "=",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "=a",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "cwe": 1236,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "010",
+      "alphabet": "=",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "=a",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "cwe": 1236,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "010",
+      "alphabet": "=",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "=a",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "cwe": 1236,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "010",
+      "alphabet": "=",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "=a",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "cwe": 1236,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "010",
+      "alphabet": "=",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "=a",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "cwe": 1236,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "accepting": "010",
+      "alphabet": "=",
+      "conditions": "local",
+      "initial": 0,
+      "letters": "=a",
+      "model": "dfa",
+      "question": "possible",
+      "selection": "sequence",
+      "transitions": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "cwe": 1236,
+    "exact": 8,
+    "fact": "argument_language",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

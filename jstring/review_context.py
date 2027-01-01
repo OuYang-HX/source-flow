@@ -278,6 +278,8 @@ def _fact_summary(side: dict) -> dict:
             if "pairedObservation" in fact:
                 info["pairedLine"] = fact["pairedObservation"]["peer"]["line"]
         if name == "argument_language" and fact["complete"]:
+            if "conditions" in fact:
+                info.update(conditions=fact["conditions"],guardTests=fact["guardTests"],feasible=fact["feasible"])
             if "storage" in fact:
                 info["storage"] = fact["storage"]
             info.update(comparison=fact["comparison"], conditional=True, question=fact["question"],

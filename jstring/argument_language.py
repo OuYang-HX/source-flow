@@ -31,10 +31,13 @@ def bind(obj):
         chars = obj["letters"]
         _require(type(chars) is str and 1<=len(chars)<=16 and len(set(chars))==len(chars)
                  and all(not 0xd800<=ord(ch)<=0xdfff for ch in chars),"expected distinct input symbols")
+    if "conditions" in obj:
+        _require(type(obj["conditions"]) is str and obj["conditions"]=="local",
+                 "expected local text conditions")
     if "storage" in obj:
         _require(type(obj["storage"]) is str and obj["storage"]=="accumulators",
                  "expected accumulators for local word storage")
-    options = {k:obj[k] for k in ("question","selection","letters","storage") if k in obj}
+    options = {k:obj[k] for k in ("question","selection","letters","storage","conditions") if k in obj}
     spec = {k:v for k,v in obj.items() if k not in options}
     _require(valid(spec),"expected a bounded complete character automaton")
     return {**copy_spec(spec),**options}
@@ -117,7 +120,7 @@ def _encode(ev,nodes,options):
 
 
 def matches(question,outcomes):
-    return any(out!="never" for out in outcomes) if question=="possible" else "mixed" in outcomes
+    return any(out in ("mixed","always") for out in outcomes) if question=="possible" else "mixed" in outcomes
 
 
 def describe(callers,file,node,lang,*,contract):
@@ -137,7 +140,8 @@ def describe(callers,file,node,lang,*,contract):
         else:
             args = (node,)
         require_argument(args[0],lang)
-        query = _Words(ArgumentSources(callers),file,callers.unit_for(owner,lang))
+        unit = callers.unit_for(owner,lang)
+        query = _Words(ArgumentSources(callers),file,unit)
         query.text_returns = query.direct_names = True
         query.accumulators = "storage" in contract
         query.locals_pending = set()
@@ -147,8 +151,12 @@ def describe(callers,file,node,lang,*,contract):
             query.selected_operand = node
         roots,_ = query.trace_roots(args,True)
         pending(query)
-        proof = _encode(callers.ev,query.nodes,contract)
-        result = solve(query.nodes,roots,proof)
+        options,guards = contract,None
+        if "conditions" in contract:
+            from .word_conditions import extend
+            options,guards = extend(query,file,unit,args[0].parent.parent,contract)
+        proof = _encode(callers.ev,query.nodes,options)
+        result = solve(query.nodes,roots,proof,guards=guards)
     except (Exhausted,CallerIndexExhausted,IndexLimit,SyntaxIndexExhausted,_Limit,RecursionError) as exc:
         return dict(unknown(str(exc) or "word graph limit exceeded"),status="exhausted")
     except UnicodeError:
@@ -157,6 +165,10 @@ def describe(callers,file,node,lang,*,contract):
         return unknown(str(exc) or "unsupported word graph")
     policy = sha256(json.dumps(contract,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     extra,notes = {},[]
+    if guards is not None:
+        from .word_conditions import NOTE
+        extra.update(conditions="local",guards=guards)
+        notes.append(NOTE)
     if query.accumulators:
         from .accumulator_origins import assumption
         extra.update(storage="accumulators",returns="text")
@@ -210,8 +222,20 @@ def check(f,side,path):
         return fail
     if not _site(nodes[0].get("site")) or _graph(f,path,nodes[0]["site"]["byteOffset"],dependency=True,roots=roots):
         return fail
+    guards = None
+    if any(k in f for k in ("conditions","guards","feasible","guardTests")):
+        from .word_conditions import NOTE
+        if (f.get("conditions")!="local" or type(f.get("guards")) is not dict
+                or not all(type(f.get(k)) is int for k in ("feasible","guardTests"))
+                or NOTE not in f["assumptions"]):
+            return fail
+        guards = f["guards"]
     try:
-        result = solve(nodes,roots,f.get("proof"))
+        result = solve(nodes,roots,f.get("proof"),guards=guards)
+        if guards and any(t["site"]["file"]!=path or
+                          t["site"]["byteOffset"]["end"]>site["byteOffset"]["start"]
+                          or nodes[t["node"]]["site"]["file"]!=path for t in guards["tests"]):
+            return fail
     except (Exhausted,Unsupported,RecursionError):
         return fail
     if any(f.get(k)!=v for k,v in result.items()) or matches(q,result["outcomes"]):
