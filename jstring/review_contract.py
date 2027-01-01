@@ -18,7 +18,7 @@ _FIELDS = {
     "text_shape": {"helpers", "transforms", "region", "symbol", "minimum"},
     "argument_dependency": {"entry", "entryFile", "inputMask", "outputMask", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_policy": {"entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage", "writes", "inputs"},
-    "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra"},
+    "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra", "forms"},
     "monitor_scope": {"model"},
     "member_policy": {"model"},
     "object_sharing": {"origin", "selection", "argument"},
@@ -35,10 +35,10 @@ _WINDOW = 256
 
 
 def validate(facts, contract):
-    if (facts == ("handle_state",) or facts == ["handle_state"]) and type(contract) is dict and (
-            contract.get("model") == "typestate"):
+    if (len(facts) == 1 and type(contract) is dict and
+            (facts[0], contract.get("model")) in (("handle_state", "typestate"), ("argument_relation", "linear"))):
         # The binder validates the bounds before copying the nested rows.
-        _, snapshot = _bind(None, None, None, "handle_state", contract)
+        _, snapshot = _bind(None, None, None, facts[0], contract)
         return snapshot
     if (len(facts) != 1 or type(facts[0]) is not str or facts[0] not in _FIELDS
             or type(contract) is not dict or not contract.keys() <= _FIELDS[facts[0]]

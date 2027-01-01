@@ -1,4 +1,4 @@
-# source-flow 0.129.0
+# source-flow 0.130.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -62,7 +62,7 @@
 | [`identities`](evaluation/quality/picks.md) | 分支合并后，两个局部引用还指向同一对象吗？ | 追踪分支中的局部引用关系，可选沿简单形参返回追到实参。仅适用于 Java、Python 和 JS 系四种语法 |
 | `dependencies` | 哪些文件通过直接调用形成环？ | 已解析调用图的强连通分量，可另外提供显式分层契约 |
 | [`call_contexts`](evaluation/quality/context.md) | 指定入口能否经直接调用到达目标，能否共享或重入？ | 限快照内的声明路径 |
-| [`argument_relation`](evaluation/quality/joint.md) | 下标、区间或容量是否可能超出约定？ | 十种过程语法，实参共享形参和调用组合，可选直接调用与局部返回 |
+| [`argument_relation`](evaluation/quality/joint.md) | 下标、区间、容量或[联合不等式](evaluation/quality/inequalities.md)是否可能超出约定？ | 十种过程语法，实参共享形参和调用组合，可选直接调用与局部返回 |
 | [`handle_state`](evaluation/quality/handle.md) | 副本是否仍有效？是否已清理、正确归还或超过[峰值用量](evaluation/quality/disposition.md)？ | 十种过程语法，显式标记和同文件直线调用 |
 | [`argument_policy`](evaluation/quality/channel_map.md) | 每个输出分别引用了哪些未经许可的入口位？ | 传入一个或两个逐项许可向量，检查双方约束，复用多根依赖图 |
 | [`argument_dependency`](evaluation/quality/entry_slots.md) | 只追调用中的几个实参，它们分别依赖指定入口的哪些形参？ | 十种过程语法，按直接调用、局部赋值与返回值倒查 |
@@ -602,6 +602,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.130 多实参联合约束](evaluation/quality/inequalities.md) 允许对一次调用的多个实参同时检查多条线性不等式。80 道绘图题各渲染十种语言，联合求解比独立区间少保留 240 条已知负例，保留全部正例。
 
 [0.129 Java 写入点与同步范围](evaluation/quality/monitor_scope.md) 按指定职责检查类锁、共同监视器与判空顺序。在 60 个教学片段中，全部 75 个赋值候选保留 55 个，含 15 个未标注位置。
 

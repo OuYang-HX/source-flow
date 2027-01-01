@@ -304,12 +304,17 @@ def _bind(ev, file, node, fact, obj):
     if fact == "argument_relation":
         from .argument_relation import AXES, describe
         model = obj.get("model")
-        _require(type(model) is str and model in AXES, "expected index, window or storage")
-        extra = ("unit", "extra") if model == "storage" else ()
+        _require(type(model) is str and (model in AXES or model == "linear"),
+                 "expected index, window, storage or linear")
+        extra = ("unit", "extra") if model == "storage" else ("forms",) if model == "linear" else ()
         _shape(obj, "model", "minParameter", "maxParameter", *extra)
         _require(_int(obj["minParameter"], -32767, 32767) <= _int(obj["maxParameter"], -32767, 32767),
                  "expected ordered integer endpoints")
-        if extra:
+        if model == "linear":
+            from .inequalities import valid
+            _require(valid(obj["forms"]), "expected a bounded integer matrix with a constant column")
+            return describe, dict(obj, forms=[row.copy() for row in obj["forms"]])
+        if model == "storage":
             _int(obj["unit"], 1, 32767)
             _int(obj["extra"], 0, 32767)
         return describe, dict(obj)

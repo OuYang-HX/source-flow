@@ -66,7 +66,8 @@ def describe(callers, file, node, lang, *, contract):
         if node.descendant_count > 4096 or node.end_byte - node.start_byte > 262144:
             raise Exhausted("argument relation call limit exceeded")
         args = tuple(arguments(node, lang))
-        if len(args) != len(AXES[model]):
+        arity = len(contract["forms"][0])-1 if model == "linear" else len(AXES[model])
+        if len(args) != arity:
             raise Unsupported("unexpected number of positional arguments")
         require_argument(args[0], lang)
         owner = enclosing(node)
@@ -81,7 +82,13 @@ def describe(callers, file, node, lang, *, contract):
         roots, _ = query.trace_roots(args, True)
         pending(query)
         bounds = (contract["minParameter"], contract["maxParameter"])
-        result = _measure(_Projection(callers.ev._data, query.nodes, bounds), roots, contract)
+        projection = _Projection(callers.ev._data, query.nodes, bounds)
+        if model == "linear":
+            from .inequalities import measure
+            result = measure(projection, roots, contract["forms"])
+        else:
+            result = _measure(projection, roots, contract)
+            result["axes"] = [*AXES[model], "remaining"]
     except (Exhausted, CallerIndexExhausted, IndexLimit, SyntaxIndexExhausted, _Limit, RecursionError) as exc:
         return dict(unknown(str(exc) or "argument relation nesting limit exceeded"), status="exhausted")
     except (Unsupported, CallerIndexUnavailable, Unresolved, _Unknown) as exc:
@@ -91,7 +98,7 @@ def describe(callers, file, node, lang, *, contract):
     return dict(result, kind="argument-relation", model=model, scope="snapshot-return-components",
                 complete=True, status="solved", reasons=[], site=dict(file=file, **position(node)),
                 indexUsed=query.indexed, invocations=query.invocations, openParameters=query.open_parameters,
-                nodes=query.nodes, root=0, roots=list(roots), axes=[*AXES[model], "remaining"],
+                nodes=query.nodes, root=0, roots=list(roots),
                 assumptions=["explicit positional tuple and independent integer box per open formal",
                              "direct name-preserving snapshot calls with the same tuple for all operands",
                              "small signed eager affine expressions and single-assignment helper locals",
