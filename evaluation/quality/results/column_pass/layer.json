@@ -1,0 +1,83 @@
+[
+  {
+    "contract": {
+      "entry": "swatch",
+      "inputMask": 1,
+      "outputMask": 5,
+      "selection": "columns"
+    },
+    "cwe": 201,
+    "exact": 6,
+    "fact": "argument_dependency",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "statement",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 1,
+    "rule": "projection-sql",
+    "selector": "columns.yml",
+    "unknown": 2,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "swatch",
+      "inputMask": 6,
+      "outputMask": 2,
+      "selection": "columns"
+    },
+    "cwe": 532,
+    "exact": 6,
+    "fact": "argument_dependency",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "statement",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 1,
+    "rule": "projection-sql",
+    "selector": "columns.yml",
+    "unknown": 2,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "swatch",
+      "inputMask": 1,
+      "outputMask": 1,
+      "selection": "columns"
+    },
+    "cwe": 212,
+    "exact": 8,
+    "fact": "argument_dependency",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "statement",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "projection-sql",
+    "selector": "columns.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

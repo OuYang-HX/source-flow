@@ -111,9 +111,15 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
         edges = row.get("edges", [])
         if type(edges) is not list or len(edges) > _LINKS - links:
             return "unverified"
+        if dependency and fact["scope"] == "sql-projection-components":
+            if (site["file"] != path or kind not in ("read", "parameter", "binary", "group", "literal")
+                    or fact["indexUsed"] or kind == "read" and (
+                        len(edges) != 1 or not _clear(edges[0]) or not _site(edges[0].get("definition"))
+                        or edges[0]["definition"]["file"] != path)):
+                return "unverified"
         if operands and kind == "parameter":
             if (edges or row["comparison"] != "parameter-component"
-                    or fact["scope"] == "snapshot-return-components" and row.get("open") is not True):
+                    or fact["scope"] in ("snapshot-return-components", "sql-projection-components") and row.get("open") is not True):
                 return "unverified"
             parameters += 1
         elif operands and kind == "incoming-parameter":
@@ -178,7 +184,7 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
                 return "unverified"
     if len(seen) != len(rows):
         return "unverified"
-    if fact["scope"] == "snapshot-return-components":
+    if fact["scope"] in ("snapshot-return-components", "sql-projection-components"):
         if (type(fact.get("openParameters")) is not int or fact["openParameters"] != parameters
                 or type(fact.get("invocations")) is not int or fact["invocations"] != len(calls)
                 or set(calls) != set(range(len(calls))) or calls and not fact["indexUsed"]):

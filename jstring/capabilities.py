@@ -67,6 +67,7 @@ _EXAMPLES = {
                    for r in ("any", "leading", "trailing", "interior")] + [
         {"region": "any", "symbol": "~", "minimum": 2, "helpers": "locals", "transforms": "literal"}],
     "argument_dependency": [dict(entry="draw", inputMask=1, outputMask=5),
+                            dict(entry="palette", inputMask=1, outputMask=2, selection="columns"),
                             dict(entry="draw", inputMask=1, outputMask=2, storage="indexed"),
                             dict(entry="draw", inputMask=1, outputMask=1, storage="fields"),
                             dict(entry="draw", inputMask=1, outputMask=1, selection="return"),

@@ -1,0 +1,32 @@
+{
+  "engine": "e2bdf06a38fc23ccd7f605f3db4cd255306dd71ebc62e7f1406aebc3891b0773",
+  "raw": "83cbbdd349120840d1639a965b07bb0790b24cd7fb3ffea13e8906121a1cd333",
+  "registration": {
+    "cases": "0c08376321a350c2786f10d1ef45231fc9961d23bef9902ed4af7db9bf7f65bd",
+    "models": {
+      "card": 201,
+      "journal": 532,
+      "redact": 212
+    },
+    "scripts": {
+      "column_pass_cases.py": "42c06fe62462d97d79234bc282989ca025d3ceccb0516599f3a9b1a6611a9c97",
+      "column_pass_study.py": "44012aff07c4a3c2e07265d58ea1d6c3c3e99ef8dcdfa5df6872f566fde6038a",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f"
+    },
+    "selector": {
+      "anchors": 36,
+      "files": 36,
+      "inputs": "fb2e41540a14129838970172d0b0132323cb117aff17eddf286aa603456aec66",
+      "selectors": "3bb25ccef005bd0a7a30913dbe1743dba6bfa743f9727675258360ffc546da36"
+    }
+  },
+  "scores": "3ec0b0fbc4e71bdb5ac402c9c89d843a214787c8b64152fe2dbced5e797f5808",
+  "timesNs": {
+    "locate": 62999046,
+    "plain": 1218517,
+    "queue": 26370946,
+    "review": 58759609
+  }
+}

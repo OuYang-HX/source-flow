@@ -255,6 +255,15 @@ def _bind(ev, file, node, fact, obj):
         from .argument_dependency import describe
         from .call_contexts import _IDENTIFIER
         keys = ["entry", "inputMask", "outputMask"]
+        if obj.get("selection") == "columns":
+            from .sql_columns import describe
+            _shape(obj, *keys, "selection")
+            _require(type(obj["selection"]) is str and type(obj["entry"]) is str
+                     and len(obj["entry"]) <= 63 and _IDENTIFIER.fullmatch(obj["entry"]),
+                     "expected a simple SQL input relation name")
+            _require(all(type(obj[k]) is int and 1 <= obj[k] <= 255 for k in ("inputMask", "outputMask")),
+                     "expected nonempty SQL column masks")
+            return describe, dict(obj)
         if "storage" in obj:
             _require(type(obj["storage"]) is str and obj["storage"] in ("indexed", "fields"),
                      "expected indexed or fields storage")
@@ -949,6 +958,8 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
+        elif fact == "argument_dependency" and obj.get("selection") == "columns":
+            answer = describe(ev, file, node, lang, contract=requirement)
         elif fact in ("call_contexts", "argument_dependency", "argument_relation", "handle_state"):
             with strict_decisions():
                 answer = describe(view._ensure_callers(), file, node, lang, contract=requirement)

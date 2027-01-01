@@ -24,10 +24,15 @@ def check(f, side, path):
     site, arguments = f.get("site"), f.get("arguments")
     nodes, roots = f.get("nodes"), f.get("roots")
     masks = f.get("dependencies")
-    returning = "selection" in f
+    sql = f.get("selection") == "columns"
+    returning = f.get("selection") == "return"
+    if ("selection" in f and not sql and not returning or sql != (side.get("language") == "sql")
+            or sql and ("storage" in f or "conditions" in f or not _site(entry) or entry["file"] != path)):
+        return "unverified", None
     if "storage" in f and f["storage"] not in ("indexed", "fields"):
         return "unverified", None
-    if (f.get("scope") != "snapshot-return-components" or not _inside(entry, parameters)
+    scope = "sql-projection-components" if sql else "snapshot-return-components"
+    if (f.get("scope") != scope or not _inside(entry, parameters)
             or not _inside(site, arguments, allow_tail=returning) or site["file"] != path or site["byteOffset"] != side.get("byteOffset")
             or site["line"] != side.get("line") or type(nodes) is not list or type(roots) is not list
             or type(masks) is not list):
@@ -60,4 +65,4 @@ def check(f, side, path):
             return "unverified", None
     except Unsupported:
         return "unverified", None
-    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, conditions, returning, f.get("storage"))
+    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, conditions, returning, f.get("storage"), sql)

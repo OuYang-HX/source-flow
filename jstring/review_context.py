@@ -235,8 +235,8 @@ def _fact_summary(side: dict) -> dict:
                         dependencies=fact["dependencies"], invocations=fact["invocations"])
             if fact.get("storage") in ("indexed", "fields"):
                 info.update(storage=fact["storage"])
-            if fact.get("selection") == "return":
-                info.update(selection="return")
+            if fact.get("selection") in ("return", "columns"):
+                info.update(selection=fact["selection"])
             if "conditions" in fact:
                 info.update(valueDependencies=fact["valueDependencies"],
                             conditionDependencies=fact["conditionDependencies"])

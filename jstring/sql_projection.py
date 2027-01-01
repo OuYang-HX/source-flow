@@ -72,10 +72,10 @@ def _name(node):
     return token.lower()
 
 
-def _tokens(root, data):
+def _tokens(root, data, *, scoped=False):
     """Guard against cross-dialect tokenization and omitted source bytes."""
     pending = [(root, 0)]
-    end, word = 0, False
+    end, word = root.start_byte if scoped else 0, False
     while pending:
         node, level = pending.pop()
         _budget(level <= 64, _LIMIT)
@@ -104,7 +104,7 @@ def _tokens(root, data):
             _need(token.lower() == kind[8:].encode())
         else:
             _need(not node.is_extra)
-    _need(not data[end:].strip(b" \t\r\n\f"))
+    _need(not data[end:root.end_byte if scoped else None].strip(b" \t\r\n\f"))
 
 
 def _target(node):
