@@ -51,9 +51,34 @@ def verify(current=None):
     return dict(results=summary(score),decisions=counts,lessons=score["lessons"],timesNs=times)
 
 
+def replay_batches(source):
+    """Regression only. The full cohort is closed to calibration."""
+    files,cases = trial.load(source)
+    inventory,_ = trial.frozen()
+    expected = read(trial.ROOT/"linux.json")["answers"]
+    seen = set()
+    for file,data in sorted(files.items()):
+        if file==trial.source.HELPER:
+            continue
+        view = trial.Inspector({file:data,trial.source.HELPER:files[trial.source.HELPER]})
+        keys = [k for k,row in cases.items() if row["file"]==file and inventory["cases"][k]["located"]]
+        queries = [trial.Request(file,*cases[k]["span"],"object_paths",trial.OPTIONS) for k in keys]
+        for k,result in zip(keys,view.decide_many(queries),strict=True):
+            record = expected[k]["candidate"]
+            _check(record["reason"]==result.reason.value and
+                   trial.atlas._hash(result.answer["facts"]["object_paths"])==record["receipt"],
+                   "batch visit differs from the frozen single decision")
+            seen.add(k)
+    _check(seen=={k for k,r in inventory["cases"].items() if r["located"]},"missing batch decision")
+    return len(seen)
+
+
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source", type=Path, nargs="?")
     args = p.parse_args()
     replay = trial.capture(args.source,phase="all",fresh=True) if args.source else None
-    print(_json(verify(replay)).decode())
+    result = verify(replay)
+    if args.source:
+        result["batched"] = replay_batches(args.source)
+    print(_json(result).decode())

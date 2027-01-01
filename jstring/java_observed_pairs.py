@@ -49,11 +49,13 @@ def _entry(selected,name):
 
 
 class Observations(CaughtReferences,ObservedTypes,ReferenceArrays,ActiveMembers,Completion):
-    def __init__(self,flow,file,node,contract):
+    def __init__(self,flow,file,node,contract,*,share=False):
         super().__init__(flow)
         self.file,self.selected = file,node
         self.qualifier,_,self.role = contract["observer"].rpartition(".")
         self.observations = []
+        self.neighbors = {} if share else None
+        self.extra = 0
 
     def observer(self,node):
         if node.type!="method_invocation" or _name(_field(node,"name"))!=self.role:
@@ -88,13 +90,27 @@ class Observations(CaughtReferences,ObservedTypes,ReferenceArrays,ActiveMembers,
         args = arguments(node,"java")
         _require(len(args)==2,"expected two reference operands")
         pair = [self.expr(frame,x,depth+1) for x in args]
-        if node==self.selected and frame.file==self.file:
-            _limit(len(self.observations)<256,"observation limit exceeded")
-            _require(all(isinstance(x,_REFS) and x in self.allocations for x in pair),
-                     "null or unresolved observation operand")
-            left,right = (self.allocations[x][0] for x in pair)
-            self.observations.append(dict(mask=self.mask,left=left,right=right,
-                context=[_at(self.sites[call],call) for call in frame.context]))
+        if frame.file!=self.file or node!=self.selected and self.neighbors is None:
+            return _VOID
+        known = all(isinstance(x,_REFS) and x in self.allocations for x in pair)
+        if node==self.selected:
+            rows = self.observations
+            _limit(len(rows)<256,"observation limit exceeded")
+            _require(known,"null or unresolved observation operand")
+        else:
+            # Gathering siblings is optional. Never change the selected
+            # answer's work budget or save a truncated trace as complete.
+            self.extra += 1
+            if self.extra>512:
+                self.neighbors = None
+                return _VOID
+            rows = self.neighbors.setdefault(node,[])
+            if not known or rows is None or len(rows)>=256:
+                self.neighbors[node] = None
+                return _VOID
+        left,right = (self.allocations[x][0] for x in pair)
+        rows.append(dict(mask=self.mask,left=left,right=right,
+                         context=[_at(self.sites[call],call) for call in frame.context]))
         return _VOID
 
     def invoke(self,frame,node,depth):
@@ -132,9 +148,7 @@ class Observations(CaughtReferences,ObservedTypes,ReferenceArrays,ActiveMembers,
             else:
                 self.outcomes.append(dict(mask=self.mask,outcome="completed"))
         _require(self.observations,"no reaching observation")
-        same = {e["left"]==e["right"] for e in self.observations}
-        relation = "may" if len(same)>1 else "must" if True in same else "distinct"
-        return dict(complete=True,relation=relation,observations=self.observations,entry=_at(self.file,method),
+        return dict(complete=True,entry=_at(self.file,method),
                     inputFlags=[_at(self.file,f) for f in flags],outcomes=self.outcomes,
                     allocations=[self.allocation(ref,i,info) for ref,(i,info) in self.allocations.items()],
                     calls=[dict(site=_at(f,n),target=_at(t,d)) for f,n,t,d in self.calls],
@@ -142,12 +156,33 @@ class Observations(CaughtReferences,ObservedTypes,ReferenceArrays,ActiveMembers,
                             for f,n,t,d,w in dict.fromkeys((*self.fields,*self.static_sites))])
 
 
-def describe(flow,file,node,unit,*,contract):
+def _trace(flow,file,node,contract,plans):
+    key = file,contract["entry"],contract["observer"]
+    if plans is not None and key in plans:
+        record,sites = plans[key]
+        if rows := sites.get(node):
+            plans[key] = plans.pop(key)
+            return record,rows
+    query = Observations(flow,file,node,contract,share=plans is not None)
+    record = query.analyze(contract["entry"])
+    if plans is not None:
+        sites = query.neighbors or {}
+        sites[node] = query.observations
+        plans[key] = record,sites
+        if len(plans)>4:
+            del plans[next(iter(plans))]
+    return record,query.observations
+
+
+def describe(flow,file,node,unit,*,contract,_plans=None):
     result = dict(_base(node),scope="arguments",point="arguments",relation="unknown",observations=[],
                   status="unsupported",assumptions=list(NOTES),reasons=[])
     try:
         _require(unit and unit.lang=="java" and isinstance(flow.resolver,TypedCalls),"expected a Java observation")
-        result.update(Observations(flow,file,node,contract).analyze(contract["entry"]),status="solved")
+        record,rows = _trace(flow,file,node,contract,_plans)
+        same = {e["left"]==e["right"] for e in rows}
+        relation = "may" if len(same)>1 else "must" if True in same else "distinct"
+        result.update(record,status="solved",relation=relation,observations=rows)
     except (IndexLimit,_Capacity,SyntaxIndexExhausted,Exhausted,RecursionError) as exc:
         result.update(status="exhausted",reasons=[str(exc) or "observation budget exceeded"])
     except (Unsupported,Unresolved,UnmodeledCondition) as exc:

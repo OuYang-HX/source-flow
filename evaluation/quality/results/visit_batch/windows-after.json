@@ -1,0 +1,37 @@
+{
+  "answers": {
+    "apart": "9fb2728351c880924de2a9e99a71aa610b9a1aa1bbdb2e73ad5a15504d7532cb",
+    "same": "f5504c2d7f1ca54c9536ddda3c0d40011aa6fa10a9fe646827bb66f7924ced4b"
+  },
+  "engine": "761884283f48f54220cf8cd436a44ed4c140e65e62d07130656269b36debed54",
+  "registration": {
+    "inputs": {
+      "apart": "6d068a4f38bb99524ec88f2ff207edfcc6bf2c36a0baf706b0bdb501833ecfd3",
+      "same": "a3535de10afd61bf3809c611f5a99258024ef273af37926e37b0fd5e910364ab"
+    },
+    "scripts": {
+      "timed_batch.py": "edabda739dd35e044fa0b6870325bd535c734ef841283a68b7be0abc6ec7dcda",
+      "visit_batch.py": "496dbfd0885cf75bff43c70a6627b5bf4db56972443e68b9b4a21d6c6147e48b"
+    }
+  },
+  "samplesNs": {
+    "apart": [
+      33129000,
+      33387500,
+      31855500,
+      28314600,
+      24888200
+    ],
+    "same": [
+      9110400,
+      7277100,
+      7082800,
+      5163100,
+      5181600
+    ]
+  },
+  "timesNs": {
+    "apart": 31855500,
+    "same": 7082800
+  }
+}

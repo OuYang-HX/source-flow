@@ -169,6 +169,13 @@ def _event_decision(view, item, node, previous, plans):
     return decision
 
 
+def _pair_group(q):
+    contract = q.contract
+    if (type(contract) is dict and type(contract.get("scope")) is str and contract["scope"]=="arguments"
+            and type(contract.get("entry")) is str and type(contract.get("observer")) is str):
+        return q.file, q.fact, contract["entry"], contract["observer"]
+
+
 def _observations(items):
     """Limit setup and retention to selections that could share work.
 
@@ -184,6 +191,8 @@ def _observations(items):
             key = q.file, q.start, q.end
         elif q.fact == "handle_state":
             key = q.file
+        elif q.fact == "object_paths" and (group := _pair_group(q)) is not None:
+            key = group
         elif q.fact=="call_contexts" and q.contract.get("model") in ("exception-escape","entry","entry-use","entry-declaration"):
             key = q.file, q.fact
         else:
@@ -268,11 +277,13 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                         elif (len(items) > 1 and type(item) is Request
                               and (name in ("value_schema", "text_acceptance", "text_shape", "text_structure", "handle_state", "input_influence",
                                             "argument_dependency", "argument_policy")
+                                   or name=="object_paths" and _pair_group(item) is not None
                                    or name=="call_contexts" and type(item.contract) is dict
                                    and item.contract.get("model") in ("exception-escape","entry","entry-use","entry-declaration"))):
                             if repeated is None:
                                 repeated = _observations(items)
                             if name not in ("text_acceptance","value_schema") and (
+                                    _pair_group(item) if name == "object_paths" else
                                     item.file if name == "handle_state" else
                                     (item.file,name) if name=="call_contexts" else key) not in repeated:
                                 row = assess_node(view, item.file, node, name, item.contract)
@@ -287,7 +298,8 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                                                         recognizers=recognizers)
                                 if observations is None:
                                     observations = {"finite": {}, "handle_state": {}, "argument_dependency": {},
-                                                    "value_schema": {}, "schemas": {}, "call_contexts": {}}
+                                                    "value_schema": {}, "schemas": {}, "call_contexts": {},
+                                                    "object_paths": {}}
                                 group = "argument_dependency" if name == "argument_policy" else name
                                 group = group if group in observations else "finite"
                                 # A single-use site may still share a word grammar,
