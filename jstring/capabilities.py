@@ -109,6 +109,11 @@ _EXAMPLES = {
                              conditions="definitions", allow=[0]),
                         dict(entry="draw", storage="fields", writes="local", inputs="parameters-and-fields", allow=[2]),
                         dict(entry="swatch", allow=[1, 2], selection="columns")],
+    "argument_transfer": [dict(entry="paint", inputMask=1, outputMask=2,
+                               where=[dict(argument=0, op="eq", value="page")]),
+                          dict(entry="paint", entryFile="scene.py", inputMask=1, outputMask=2,
+                               where=[dict(argument=0, op="starts", value="a")],
+                               storage="accumulators", letters="ab", conditions="local")],
     "argument_language": [
         dict(model="text",selection="argument",question="changes",entry="paint",inputMask=1),
         dict(model="dfa",selection="sequence",question="changes",entry="paint",entryFile="Panel.py",inputMask=1,alphabet="~",

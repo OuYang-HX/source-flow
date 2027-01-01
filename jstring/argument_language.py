@@ -151,40 +151,46 @@ def matches(question,result):
     return any(out in ("mixed","always") for out in outcomes) if question=="possible" else "mixed" in outcomes
 
 
+def trace(callers,file,node,lang,selection,contract):
+    """Trace the selected text roots once, preserving shared caller choices."""
+    owner = enclosing(node)
+    if lang not in _LANGUAGES or owner is None:
+        raise Unsupported("expected a text argument inside an ordinary procedure")
+    if lang in ("c","cpp") and "\0" in contract.get("alphabet","")+contract.get("letters",""):
+        raise Unsupported("NUL is outside the native text model")
+    if selection=="sequence":
+        if node.type not in _CALL or node.descendant_count>4096:
+            raise Unsupported("expected an entire plain text call")
+        args = arguments(node,lang)
+        if not 1<=len(args)<=8:
+            raise Unsupported("expected one to eight text arguments")
+    else:
+        args = (node,)
+    require_argument(args[0],lang)
+    unit = callers.unit_for(owner,lang)
+    query = _Words(ArgumentSources(callers),file,unit)
+    entry = None
+    if "entry" in contract:
+        from .word_influence import attach
+        entry = attach(query,contract)
+    query.text_returns = query.direct_names = True
+    query.accumulators = "storage" in contract
+    query.locals_pending = set()
+    query.search = Search(callers)
+    query.excluded_calls = None
+    if selection=="argument":
+        query.selected_operand = node
+    roots,_ = query.trace_roots(args,True)
+    pending(query)
+    if entry and query.boundary not in query.owners:
+        raise Unsupported("selected word does not reach the declared entry")
+    return query,unit,args,roots,entry
+
+
 def describe(callers,file,node,lang,*,contract):
     selection,question = contract["selection"],contract["question"]
     try:
-        owner = enclosing(node)
-        if lang not in _LANGUAGES or owner is None:
-            raise Unsupported("expected a text argument inside an ordinary procedure")
-        if lang in ("c","cpp") and "\0" in contract.get("alphabet","")+contract.get("letters",""):
-            raise Unsupported("NUL is outside the native text model")
-        if selection=="sequence":
-            if node.type not in _CALL or node.descendant_count>4096:
-                raise Unsupported("expected an entire plain text call")
-            args = arguments(node,lang)
-            if not 1<=len(args)<=8:
-                raise Unsupported("expected one to eight text arguments")
-        else:
-            args = (node,)
-        require_argument(args[0],lang)
-        unit = callers.unit_for(owner,lang)
-        query = _Words(ArgumentSources(callers),file,unit)
-        entry = None
-        if "entry" in contract:
-            from .word_influence import attach
-            entry = attach(query,contract)
-        query.text_returns = query.direct_names = True
-        query.accumulators = "storage" in contract
-        query.locals_pending = set()
-        query.search = Search(callers)
-        query.excluded_calls = None
-        if selection=="argument":
-            query.selected_operand = node
-        roots,_ = query.trace_roots(args,True)
-        pending(query)
-        if entry and query.boundary not in query.owners:
-            raise Unsupported("selected word does not reach the declared entry")
+        query,unit,args,roots,entry = trace(callers,file,node,lang,selection,contract)
         options,guards = contract,None
         text = contract["model"]=="text"
         if text:

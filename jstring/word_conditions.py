@@ -172,11 +172,16 @@ def extend(query,file,unit,call,options):
     """Make one disjoint union of the observer and all local predicate automata."""
     paths = _Paths(query,file,unit)
     proof = paths.reach(call)
-    extra = "".join(paths.patterns)
+    return combined(options,proof,paths.patterns)
+
+
+def combined(options,proof,patterns):
+    """Use disjoint state ranges for independent tests on the same input values."""
+    extra = "".join(patterns)
     alphabet = "".join(dict.fromkeys(options["alphabet"]+extra))
     more = len(alphabet)-len(options["alphabet"])
     table = [row+[row[-1]]*more for row in options["transitions"]]
-    for test,word in zip(paths.tests,paths.patterns,strict=True):
+    for test,word in zip(proof["tests"],patterns,strict=True):
         offset = len(table)
         op = test["op"]
         width = len(word)+1+int(op in ("eq","starts"))

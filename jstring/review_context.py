@@ -277,6 +277,14 @@ def _fact_summary(side: dict) -> dict:
                         equivalentValues=len(fact["equivalentValues"]), nativeReadSites=len(fact["nativeReadSites"]))
             if "pairedObservation" in fact:
                 info["pairedLine"] = fact["pairedObservation"]["peer"]["line"]
+        if name == "argument_transfer" and fact["complete"]:
+            info.update(conditional=True, comparison=fact["comparison"], inputMask=fact["inputMask"],
+                        outputMask=fact["outputMask"], entryLine=fact["entry"]["line"],
+                        callerCases=fact["callerCases"], admitted=sum(fact["admitted"]),
+                        transferred=sum(fact["transferred"]), filters=len(fact["where"]))
+            if any(fact["transferred"]):
+                index = fact["transferred"].index(True)
+                info["example"] = dict(row=index, origins=fact["origins"][index])
         if name == "argument_language" and fact["complete"]:
             if "cardinality" in fact:
                 info.update(model="text",cardinality=list(fact["cardinality"]))

@@ -19,6 +19,7 @@ _FIELDS = {
     "text_shape": {"helpers", "transforms", "region", "symbol", "minimum"},
     "argument_dependency": {"entry", "entryFile", "inputMask", "outputMask", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_policy": {"entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage", "writes", "inputs"},
+    "argument_transfer": {"entry","entryFile","inputMask","outputMask","where","storage","letters","conditions"},
     "argument_language": {"model","selection","question","entry","entryFile","inputMask","conditions","storage","letters","alphabet","accepting","initial","transitions"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra", "forms"},
     "call_progress": {"model"},
@@ -41,7 +42,7 @@ _WINDOW = 256
 
 
 def validate(facts, contract):
-    if len(facts)==1 and facts[0] in ("event_requirement","argument_language") and type(contract) is dict:
+    if len(facts)==1 and facts[0] in ("event_requirement","argument_language","argument_transfer") and type(contract) is dict:
         _, options = _bind(None, None, None, facts[0], contract)
         return options
     if len(facts)==1 and facts[0]=="text_acceptance" and type(contract) is dict:

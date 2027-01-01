@@ -344,6 +344,9 @@ def _relation(f, side, path):
 
 def select_observations(report, question):
     name = question.replace("-", "_")
+    if name == "argument_transfer":
+        from .argument_transfer import check
+        return select_question(report, name, question, check)
     if name == "argument_language":
         from .argument_language import check
         return select_question(report, name, question, check)

@@ -81,6 +81,9 @@ class _Effects:
                 _need(all(lo<=action[k]<hi for lo,hi in zip(bounds,bounds[1:])
                           for k in range(lo,hi)))
 
+    def valid_operand(self,index,key):
+        return self.nodes[key]["kind"] in ("parameter","incoming-parameter")
+
     def path(self,guards):
         from .review_inputs import _site
         _need(type(guards) is dict and guards.keys()=={"gate","tests"})
@@ -92,7 +95,7 @@ class _Effects:
             key,n,op = test["node"],test["size"],test["op"]
             _need(type(key) is int and 0<=key<len(self.nodes) and type(n) is int and 1<=n<=16
                   and op in ("eq","starts","contains","ends") and _site(test["site"])
-                  and self.nodes[key]["kind"] in ("parameter","incoming-parameter"))
+                  and self.valid_operand(len(self.guards),key))
             self.guards.append((key,self.width,self.width+n))
             self.width += n+1+int(op in ("eq","starts"))
             _need(self.width<=64)

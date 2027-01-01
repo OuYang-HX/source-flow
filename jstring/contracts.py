@@ -333,6 +333,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
         _require(all(type(obj[k]) is int and 1 <= obj[k] <= 255 for k in ("inputMask", "outputMask")),
                  "expected two nonempty masks of up to eight positions")
         return describe, dict(obj)
+    if fact == "argument_transfer":
+        from .argument_transfer import bind, describe
+        return describe, bind(obj)
     if fact == "argument_language":
         from .argument_language import bind, describe
         return describe, bind(obj)
@@ -1100,7 +1103,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             with strict_decisions():
                 service = view._storage_callers(lang, obj.get("storage"))
                 answer = describe(service, file, node, lang, contract=requirement)
-        elif fact in ("call_contexts", "argument_relation", "argument_language", "handle_state"):
+        elif fact in ("call_contexts", "argument_relation", "argument_language", "argument_transfer", "handle_state"):
             with strict_decisions():
                 answer = describe(view._ensure_callers(), file, node, lang, contract=requirement)
         elif fact == "object_sharing":
