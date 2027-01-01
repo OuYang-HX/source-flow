@@ -85,8 +85,9 @@ class ReviewCliTests(unittest.TestCase):
         report = self.invoke(*args)
         self.assertEqual((report["kind"],report["mode"],report["records"]),("rule-plan","paired",6))
         self.assertEqual(report["groups"][0]["rules"],["caption"])
-        pages = self.invoke(*args,"--format","context-pages",pages=True)
+        pages = self.invoke(*args,"--pair-by-anchor","identifier","--format","context-pages",pages=True)
         self.assertEqual(json.loads(pages[0])["context"]["head"],self.head)
+        self.assertEqual(json.loads(pages[0])["context"]["anchorPairing"]["edits"],"identifier")
         plan.write_text('{"other":{"match":true,"fact":"syntax"}}',encoding="utf-8")
         self.invoke(*args,error="unconfigured ruleId")
 

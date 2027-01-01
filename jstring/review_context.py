@@ -657,6 +657,13 @@ def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = N
                 or scan.get("status") != "consistent"):
             raise ValueError("invalid scan receipt summary")
         header["scanReceipt"] = dict(schemaVersion=1, status="consistent", sides=scan["sides"])
+    if "anchorPairing" in report:
+        pair = report["anchorPairing"]
+        if (type(pair) is not dict or pair.get("edits") not in ("any","identifier","literal")
+                or type(pair.get("limited")) is not bool
+                or type(pair.get("paired")) is not int or not 0 <= pair["paired"] <= 1024):
+            raise ValueError("invalid structural anchor summary")
+        header["anchorPairing"] = dict(edits=pair["edits"],paired=pair["paired"],limited=pair["limited"])
     if "contextPairing" in report:
         pair = report["contextPairing"]
         if (type(pair) is not dict or type(pair.get("limited")) is not bool

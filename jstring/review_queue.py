@@ -44,6 +44,13 @@ def _consistent(report, pending):
         actual["unchanged"] = counts.get("unchanged", 0)
     if actual != Counter(counts):
         return False
+    if "anchorPairing" in report:
+        pair = report["anchorPairing"]
+        if (not _clear(pair) or pair.get("edits") not in ("any","identifier","literal")
+                or pair.get("limited") is not False or type(pair.get("paired")) is not int
+                or not 0 <= pair["paired"] <= min(len(pending),1024)
+                or pair["paired"] != sum(_anchor(item) for item in pending)):
+            return False
     if "contextPairing" in report:
         pair = report["contextPairing"]
         if (not _clear(pair) or pair.get("limited") is not False or type(pair.get("paired")) is not int
@@ -191,8 +198,27 @@ def _equal(item, name, order):
     return a is not None and a == b
 
 
+def _anchor(item):
+    return type(item.get("reasons")) is list and "structural-anchor" in item["reasons"]
+
+
 def select(report: dict, question: str) -> tuple[list[dict], dict]:
-    """Return original pending items in order, deferring only proved equality."""
+    """Suggested navigation links must survive even an equality queue."""
+    selected,counts = _select(report,question)
+    if "anchorPairing" not in report or not counts.get("deferred"):
+        return selected,counts
+    kept = {id(item) for item in selected}
+    result = [item for item in report["items"] if id(item) in kept or
+              (item.get("needsReview") is not False and _anchor(item))]
+    added = len(result)-len(selected)
+    if added:
+        counts = dict(counts,selected=len(result),deferred=counts["deferred"]-added)
+        if "retainedByReason" in counts:
+            counts["retainedByReason"] = dict(counts["retainedByReason"],anchor=added)
+    return result,counts
+
+
+def _select(report: dict, question: str) -> tuple[list[dict], dict]:
     if question in QUESTIONS:
         from .review_observations import select_observations
         return select_observations(report, question)

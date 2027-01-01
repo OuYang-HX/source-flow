@@ -95,7 +95,7 @@ def _compile(plan):
 
 def review_rules(before,after,after_records,*,plan,before_records=None,max_records=2048,
                  java_index="syntax",incremental_syntax=False,pending_only=False,
-                 pair_by_context=False,explain_differences=False,include_values=False,stats=None):
+                 pair_by_context=False,pair_by_anchor=False,explain_differences=False,include_values=False,stats=None):
     """Apply a ruleId-to-question map to explicit records in one or two revisions.
 
     Unknown rule IDs and invalid ranges fail the whole request. The two sides
@@ -103,7 +103,10 @@ def review_rules(before,after,after_records,*,plan,before_records=None,max_recor
     """
     if after_records is None or before is None and before_records is not None:
         raise ValueError("expected head records and a source snapshot for each side")
-    if pair_by_context and before_records is None or explain_differences and before is None:
+    if type(pair_by_anchor) is not bool and not (
+            type(pair_by_anchor) is str and pair_by_anchor in ("any","identifier","literal")):
+        raise TypeError("expected a Boolean or a structural anchor edit kind")
+    if (pair_by_context or pair_by_anchor) and before_records is None or explain_differences and before is None:
         raise ValueError("expected a baseline for differences and paired records for context pairing")
     if type(max_records) is not int or max_records<=0:
         raise ValueError("expected a positive record limit")
@@ -146,7 +149,7 @@ def review_rules(before,after,after_records,*,plan,before_records=None,max_recor
         local = {} if stats is not None else None
         report = _finish(before,after,base,head,files,changed,mode,_Maps(before,after),
                          group.old,group.new,(group.fact,),contract=group.options,stats=local,
-                         incremental_syntax=incremental_syntax,pair_by_context=pair_by_context,
+                         incremental_syntax=incremental_syntax,pair_by_context=pair_by_context,pair_by_anchor=pair_by_anchor,
                          explain_differences=explain_differences,pending_only=pending_only,
                          include_values=include_values)
         if local is not None:

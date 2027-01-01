@@ -655,6 +655,8 @@ def _classify(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
             reasons.append("position-not-mapped")
         elif method == "context":
             reasons.append("edited-selection")
+        elif method == "anchor":
+            reasons.append("structural-anchor")
         # A single explicit scalar query can compare its complete mapped
         # expression, headers and derivation. Whole-unit or mixed queries
         # retain the default requirement that the enclosing body also match.
@@ -689,7 +691,7 @@ def _classify(a: _Site | None, b: _Site | None, method: str, maps: _Maps,
                     reasons.append("missing-evidence")
                 elif not maps.equivalent_steps(old, new):
                     reasons.append("evidence-changed")
-        if method in {"scope", "context"}:
+        if method in {"scope", "context", "anchor"}:
             status = "changed"
         elif incomplete:
             status = "unresolved"
@@ -712,7 +714,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
            prepared_head: PreparedBase | None = None,
            pending_only: bool = False, contract: dict | None = None,
            whole_match: bool = False, align_text_parameters: bool = False, align_text_origins: bool = False,
-           explain_differences: bool = False, pair_by_context: bool = False,
+           explain_differences: bool = False, pair_by_context: bool = False, pair_by_anchor: bool | str = False,
            align_boolean_inputs: bool = False, align_observations: bool = False) -> dict:
     """Compare explicit records or, when omitted, functions from the supplied files.
 
@@ -739,7 +741,14 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     difference in a paired, pending item. The location does not imply cause.
     pair_by_context additionally pairs edits at unique syntax positions whose
     surrounding source bytes are identical. Such pairs still require review.
+    pair_by_anchor uses unique one-leaf edits in observed calls. Suggested
+    links remain pending and cannot be removed by a question queue.
     """
+    if type(pair_by_anchor) is not bool and not (
+            type(pair_by_anchor) is str and pair_by_anchor in ("any","identifier","literal")):
+        raise TypeError("expected a Boolean or a structural anchor edit kind")
+    if pair_by_anchor and (before is None or before_records is None or after_records is None):
+        raise ValueError("anchor pairing needs records from both snapshots")
     if type(pair_by_context) is not bool:
         raise TypeError("pair_by_context must be a bool")
     if pair_by_context and (before is None or before_records is None or after_records is None):
@@ -846,14 +855,14 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         old = _read(before_records, captures, before, base, "before", max_records - len(new))
     return _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,
                    contract=contract,stats=stats,incremental_syntax=incremental_syntax,
-                   pair_by_context=pair_by_context,explain_differences=explain_differences,
+                   pair_by_context=pair_by_context,pair_by_anchor=pair_by_anchor,explain_differences=explain_differences,
                    pending_only=pending_only,include_values=include_values,cache_dir=cache_dir,
                    max_records=max_records,alignment=alignment,boolean=boolean,
                    projection=projection,origins=origins)
 
 
 def _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,*,
-            contract,stats,incremental_syntax,pair_by_context,explain_differences,
+            contract,stats,incremental_syntax,pair_by_context,pair_by_anchor,explain_differences,
             pending_only,include_values,cache_dir=None,max_records=None,
             alignment=None,boolean=None,projection=None,origins=None):
     """Pair, evaluate and publish one homogeneous set of validated sites."""
@@ -884,12 +893,15 @@ def _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,*,
     errors = [{"side": side, "file": file, "reason": error}
               for side, ev, sources in (("before", base, before), ("after", head, after))
               for file in sorted(sources) if (error := ev.source_error(file))]
-    context_pairs = None
+    context_pairs = anchor_pairs = None
     if mode in {"paired", "units"}:
         pairs = _pair(old, new, projected)
         if pair_by_context:
             from .review_pairing import supplement
             pairs, context_pairs = supplement(pairs, before, after, base, head)
+        if pair_by_anchor:
+            from .review_anchors import supplement
+            pairs, anchor_pairs = supplement(pairs, before, after, base, head, pair_by_anchor)
         del projected
     else:
         pairs = ((p, s, "mapped" if p else "added" if s.file not in before else "unpaired")
@@ -938,6 +950,7 @@ def _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,*,
         **({"textAlignment": "position"} if alignment is not None else {}),
         **({"textAlignment": "origins"} if origins is not None else {}),
         **({"explainDifferences": True} if explain_differences else {}),
+        **({"anchorPairing": anchor_pairs} if anchor_pairs is not None else {}),
         **({"contextPairing": context_pairs} if context_pairs is not None else {}),
         "changedFiles": changed,
         "sourceErrors": errors,
