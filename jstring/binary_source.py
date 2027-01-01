@@ -60,7 +60,16 @@ def _declared(node,kind,lang):
     return v[0],v[2],fixed
 
 
-class Program:
+class Arithmetic:
+    def emit(self,op,node,exact,local,*args):
+        _bounded(len(self.history)<MAX_STEPS,_DEPTH)
+        stored = bv.rounded(local,self.bits)
+        self.history.append(dict(op=op,rounding=bv.direction(stored-local),error=bv.direction(stored-exact),
+                                 sources=[v.step for v in args],site=_at(self.file,node)))
+        return Value(exact,stored,len(self.history)-1)
+
+
+class Program(Arithmetic):
     def __init__(self,callers,file,node,lang,bits):
         _check(lang in LANGS and (lang not in WIDE or bits==64),_TYPE)
         self.callers,self.file,self.site,self.lang,self.bits = callers,file,node,lang,bits
@@ -113,13 +122,6 @@ class Program:
             _bounded(len(rows)<=96,_DEPTH)
             self.functions_seen[fn] = tuple(map(self.name,ps)),rows
         return self.functions_seen[fn]
-
-    def emit(self,op,node,exact,local,*args):
-        _bounded(len(self.history)<MAX_STEPS,_DEPTH)
-        stored = bv.rounded(local,self.bits)
-        self.history.append(dict(op=op,rounding=bv.direction(stored-local),error=bv.direction(stored-exact),
-                                 sources=[v.step for v in args],site=_at(self.file,node)))
-        return Value(exact,stored,len(self.history)-1)
 
     def literal(self,node):
         kind = {"java":"decimal_floating_point_literal","go":"float_literal","rust":"float_literal",
