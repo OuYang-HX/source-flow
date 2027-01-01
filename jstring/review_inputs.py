@@ -158,9 +158,11 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False, agreeme
             if len(edges) != 1 or row.get("operator") not in ("+", "-"):
                 return "unverified"
         elif kind == "text-join":
-            from .accumulator_origins import NOTE, verify
+            from .accumulator_origins import NOTE, assumption, verify
+            go = assumption("go") in fact["assumptions"]
             if (fact.get("storage")!="accumulators" or fact.get("returns")!="text"
-                    or NOTE not in fact["assumptions"] or not verify(row,edges,site["file"])):
+                    or go == (NOTE in fact["assumptions"])
+                    or not verify(row,edges,site["file"],go=go)):
                 return "unverified"
         elif kind == "literal":
             if bounds and row.get("literalKind") != "integer":

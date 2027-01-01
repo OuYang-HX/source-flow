@@ -54,7 +54,7 @@ def _at_entry(owner, operand):
 
 
 def check(callers, file, unit, *, components=False, direct=False, read_before=None, independent=None,
-          indexed=False):
+          indexed=False, go_builders=()):
     """Admit ordinary top-level routines and local integral or boolean slots.
 
     A structural route records written components, not a retained run-time
@@ -110,6 +110,9 @@ def check(callers, file, unit, *, components=False, direct=False, read_before=No
                 continue
             hint, _ = _parts(decl, unit.lang)
             if hint is None or (unit.lang == "cpp" and hint.text == b"auto"):
+                continue
+            if unit.lang == "go" and decl in go_builders:
+                # The accumulator solver checked this exact zero-value declaration.
                 continue
             if records and records.layout(hint):
                 continue

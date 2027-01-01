@@ -1,0 +1,8 @@
+id: call-go
+language: Go
+severity: info
+message: Observe one positional input
+rule:
+  all:
+    - kind: call_expression
+    - pattern: $F($X)

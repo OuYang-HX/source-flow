@@ -10,10 +10,17 @@ from .ticket_returns import _binding, _one
 
 NOTE = ("fresh local StringBuilder, list or array, ordinary text elements and standard methods, "
         "no implicit calls or escapes, straight-line prefix through materialization")
-LANGS = _ECMA | {"java","python"}
+LANGS = _ECMA | {"java","python","go"}
 _SHAPE = "expected isolated direct local text accumulation"
 _LIMIT = "local text accumulation limit exceeded"
 _OBJECTS, _STATEMENTS, _TERMS = 8, 48, 32
+
+
+def assumption(lang):
+    if lang == "go":
+        return ("fresh local zero-value strings.Builder, direct WriteString and String only, "
+                "ordinary text, no copies or escapes, straight-line prefix through materialization")
+    return NOTE
 
 
 def _member(call, lang):
@@ -26,7 +33,7 @@ def _member(call, lang):
     else:
         fn = call.child_by_field_name("function")
         _check(fn and args and parts(call)==[fn,args]
-               and fn.type in {"member_expression","attribute"}, _SHAPE)
+               and fn.type in {"member_expression","attribute","selector_expression"}, _SHAPE)
         items = parts(fn)
         _check(len(items)==3 and items[1].type==".", _SHAPE)
         owner, _, key = items
@@ -36,13 +43,15 @@ def _member(call, lang):
 def candidate(node):
     fn = node.child_by_field_name("function")
     return node.child_by_field_name("object") is not None or (
-        fn is not None and fn.type in {"member_expression","attribute"})
+        fn is not None and fn.type in {"member_expression","attribute","selector_expression"})
 
 
 def _receiver(call, lang):
     obj, method, args = _member(call,lang)
     if lang == "java":
         _check(method == b"toString" and not args, _SHAPE)
+    elif lang == "go":
+        _check(method == b"String" and not args, _SHAPE)
     elif lang == "python":
         _check(obj.type=="string" and obj.text in (b'""', b"''") and method==b"join"
                and len(args)==1, _SHAPE)
@@ -54,10 +63,16 @@ def _receiver(call, lang):
     return obj
 
 
+def _body(unit):
+    body = unit.node.child_by_field_name("body")
+    _check(body, _SHAPE)
+    return _one(body) if unit.lang == "go" else body
+
+
 def _focus(unit, call):
     # Demand a standalone read. Calls in other operands of the same
     # statement could mutate the object before its contents are read.
-    body = unit.node.child_by_field_name("body")
+    body = _body(unit)
     value = call
     while value.parent and value.parent.type=="parenthesized_expression":
         value = value.parent
@@ -68,7 +83,10 @@ def _focus(unit, call):
         fn = outer.child_by_field_name("name" if unit.lang=="java" else "function")
         _check(fn and fn.type=="identifier" and children(outer)==[fn,parent],_SHAPE)
         parent = outer.parent
-    if parent and parent.type in {"variable_declarator","assignment"}:
+    if unit.lang == "go" and parent and parent.type == "expression_list":
+        stmt = parent.parent
+        _check(stmt and _declaration(stmt,unit.lang)[1]==value, _SHAPE)
+    elif parent and parent.type in {"variable_declarator","assignment"}:
         stmt = parent.parent
         _check(stmt and _declaration(stmt,unit.lang)[1]==value, _SHAPE)
     elif parent and parent.type=="assignment_expression":
@@ -94,7 +112,7 @@ class _Prefix:
         self.values = []
         self.snapshots = {}
         self.cursor = 0
-        self.rows = children(self.unit.node.child_by_field_name("body"))
+        self.rows = children(_body(self.unit))
 
     def slot(self,node):
         key = _name(node)
@@ -115,9 +133,11 @@ class _Prefix:
         if node.type=="identifier":
             _check(self.current(node) is None,_SHAPE)
             slot = self.slot(node)
-            if slot in self.q.formals and self.lang in _TS | {"java"}:
+            if slot in self.q.formals and self.lang in _TS | {"java","go"}:
                 hint = slot.parent.child_by_field_name("type")
-                if self.lang=="java":
+                if self.lang=="go":
+                    _check(hint and hint.type=="type_identifier" and hint.text==b"string", _SHAPE)
+                elif self.lang=="java":
                     _check(hint and hint.text in (b"String", b"java.lang.String")
                            and not slot.parent.child_by_field_name("dimensions"), _SHAPE)
                 else:
@@ -164,18 +184,23 @@ class _Prefix:
         self.snapshots[call] = identity, len(self.values[identity]), len(self.history)
         return identity
 
+    def allocate(self,stmt,seed=()):
+        if len(self.values)>=_OBJECTS:
+            raise Exhausted(_LIMIT)
+        identity=len(self.values)
+        self.values.append([])
+        self.record(stmt,"create",identity,seed)
+        return identity
+
     def write(self,stmt,name,value,hint,declared):
         slot = self.slot(name)
         _check(declared == (slot not in self.slots) and (not declared or slot==name)
                and slot not in self.fixed,_SHAPE)
         seed = self.create(value)
         if seed is not None:
-            if len(self.values)>=_OBJECTS:
-                raise Exhausted(_LIMIT)
-            identity=len(self.values)
-            self.values.append([])
-            self.record(stmt,"create",identity,seed)
+            identity=self.allocate(stmt,seed)
         elif value.type=="identifier" and self.current(value) is not None:
+            _check(self.lang!="go", _SHAPE)
             identity=self.current(value)
             self.record(stmt,"alias",identity)
         else:
@@ -207,13 +232,19 @@ class _Prefix:
 
     def statement(self,stmt):
         self.q.spend(1+stmt.descendant_count)
+        if self.lang=="go" and stmt.type=="var_declaration":
+            spec=_one(stmt)
+            name=spec.child_by_field_name("name")
+            _check(name in self.q.go_builders and self.slot(name)==name and name not in self.slots, _SHAPE)
+            self.slots[name]=self.allocate(stmt)
+            return
         if stmt.type=="expression_statement":
             expr=_one(stmt)
             if expr.type in _CALL:
                 obj,key,args=_member(expr,self.lang)
                 identity=self.current(obj)
-                _check(identity is not None and key==(b"push" if self.lang in _ECMA else b"append")
-                       and len(args)==1,_SHAPE)
+                method = b"push" if self.lang in _ECMA else b"WriteString" if self.lang=="go" else b"append"
+                _check(identity is not None and key==method and len(args)==1,_SHAPE)
                 self.record(stmt,"append",identity,args)
                 return
             if expr.type=="assignment_expression":
@@ -262,7 +293,7 @@ def components(query, call, row):
         raise Unsupported(_SHAPE) from None
 
 
-def verify(row, edges, path):
+def verify(row, edges, path, *, go=False):
     """Check the chronological allocation trace against every contributor."""
     from .review_inputs import _site
     events = row.get("storageEvents")
@@ -278,6 +309,8 @@ def verify(row, edges, path):
         op, obj, n, site = (event[k] for k in ("action","identity","count","site"))
         if (not _site(site) or site["file"] != path or site["byteOffset"]["start"] < end
                 or type(n) is not int or not 0 <= n <= _TERMS or type(obj) is not int):
+            return False
+        if go and (op == "alias" or op == "create" and n):
             return False
         if op == "create":
             if obj!=next_id or next_id>=_OBJECTS:

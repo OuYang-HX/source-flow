@@ -24,6 +24,9 @@ def prepare(query):
         raise Unsupported("text return components unavailable for this language")
     if lang == "go":
         query.callers.resolver.types._go_builtin(query.file, "string")
+        if query.accumulators:
+            from .go_builders import slots
+            query.go_builders = slots(query)
     if lang == "java" and b"\\u" in query.unit.node.text:
         raise Unsupported("unverified Java Unicode escape")
 

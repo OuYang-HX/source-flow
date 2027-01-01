@@ -40,10 +40,10 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
         result["returns"] = "text" if text_returns else "locals"
         result["assumptions"].append(_NOTE)
     if accumulators:
-        from .accumulator_origins import NOTE
+        from .accumulator_origins import assumption
         query.accumulators = True
         result["storage"] = "accumulators"
-        result["assumptions"].append(NOTE)
+        result["assumptions"].append(assumption(unit.lang))
     if eager:
         query.eager = True
         result["operators"] = "eager"

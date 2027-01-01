@@ -34,9 +34,9 @@ def describe(callers, file, node, unit, *, argument=False, eager=False, local_re
         result["returns"] = "locals"
         result["assumptions"].append(_NOTE)
     if accumulators:
-        from .accumulator_origins import NOTE
+        from .accumulator_origins import assumption
         result["storage"] = "accumulators"
-        result["assumptions"].append(NOTE)
+        result["assumptions"].append(assumption(unit.lang))
     return result
 
 

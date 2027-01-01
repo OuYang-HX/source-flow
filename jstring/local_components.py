@@ -64,6 +64,7 @@ class _Local(_Transfer):
 
     expand = False
     text_returns = False
+    go_builders = ()
     eager = False
 
     selected_operand = None
@@ -100,7 +101,8 @@ class _Local(_Transfer):
             from .argument_native import check
             self.spend(1 + owner.descendant_count)
             check(self.callers, self.file, self.unit, components=True, direct=self.expand or argument,
-                  read_before=self.selected_operand, independent=self.native_check, indexed=self.indexed_native)
+                  read_before=self.selected_operand, independent=self.native_check, indexed=self.indexed_native,
+                  go_builders=self.go_builders)
             self.formals = parameters(owner, lang)
         else:
             self.formals = self.signature(self.file, self.unit, aliased=aliased)

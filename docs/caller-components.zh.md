@@ -73,6 +73,7 @@ class Labels {
 | Java | `new StringBuilder()` 或一个文字种子，`append(text)` | `b.toString()` |
 | Python | 列表字面量、`append(text)` | `"".join(b)` |
 | JavaScript、TypeScript、TSX、ArkTS | 数组字面量、`push(text)` | `b.join("")` |
+| Go | [标准库零值构造器](../evaluation/quality/go_caption.md) `var b strings.Builder`、`WriteString(text)`，不复制构造器 | `b.String()` |
 
 局部变量保存的文字按读取时刻取值。例如 `label = "".join(parts)` 之后再 `parts.append(label)`，早先的 `label` 只包含追加前的元素。`storageEvents` 中的 `snapshot` 标出先前保存的位置。参见[多次读取及追加](../evaluation/quality/snapshot_text.md)。
 
