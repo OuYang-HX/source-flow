@@ -268,7 +268,7 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                                            "argument_dependency", "argument_policy")):
                             if repeated is None:
                                 repeated = _observations(items)
-                            if name != "text_acceptance" and (
+                            if name not in ("text_acceptance","value_schema") and (
                                     item.file if name == "handle_state" else key) not in repeated:
                                 row = assess_node(view, item.file, node, name, item.contract)
                             else:
@@ -282,12 +282,15 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                                                         recognizers=recognizers)
                                 if observations is None:
                                     observations = {"finite": {}, "handle_state": {}, "argument_dependency": {},
-                                                    "value_schema": {}}
+                                                    "value_schema": {}, "schemas": {}}
                                 group = "argument_dependency" if name == "argument_policy" else name
                                 group = group if group in observations else "finite"
                                 # A single-use site may still share a word grammar,
                                 # but does not need a private text partition retained.
-                                if name == "text_acceptance" and key not in repeated:
+                                if name == "value_schema":
+                                    solver = partial(describe, _schemas=observations["schemas"],
+                                                     _plans=observations[group] if key in repeated else None)
+                                elif name == "text_acceptance" and key not in repeated:
                                     solver = describe
                                 else:
                                     solver = partial(describe, _plans=observations[group])

@@ -53,14 +53,14 @@ def source_key(contract):
             None if flow is None else (flow["helpers"],tuple(flow["booleanInputs"])))
 
 
-def describe(view,file,node,lang,*,contract,_plans=None):
+def describe(view,file,node,lang,*,contract,_plans=None,_schemas=None):
     try:
         key = (file,node,source_key(contract)) if _plans is not None else None
         if "flow" in contract:
             from . import shape_flow
-            return shape_flow.describe(view,file,node,lang,contract,list(_ASSUMPTIONS),_plans,key)
+            return shape_flow.describe(view,file,node,lang,contract,list(_ASSUMPTIONS),_plans,key,_schemas)
         schema = contract["schema"]
-        rule,fields,domain = spec.compile_schema(schema)
+        rule,fields,domain,tag = spec.plan(schema,_schemas)
         index = contract["index"]
         assumptions = list(_ASSUMPTIONS)
         cached = _plans.get(key) if _plans is not None else None
@@ -81,7 +81,6 @@ def describe(view,file,node,lang,*,contract,_plans=None):
             _plans[key] = arg,value,layout
         lengths = [len(k) for k in fields]
         result = spec.solve(rule,shape,lengths,domain,data)
-        tag = spec.digest(schema)
         site,argument = _at(file,node),_at(file,arg)
         if data is not None:
             result["domain"] = data
@@ -97,14 +96,14 @@ def describe(view,file,node,lang,*,contract,_plans=None):
         return unknown(str(exc))
 
 
-def check(f,side,path):
+def check(f,side,path,*,schemas=None):
     from .review_inputs import _site, _member
     from .review_observations import _point
     if f.get("comparison")=="present":
         return "match",None
     if "flow" in f:
         from . import shape_flow
-        return shape_flow.check(f,side,path,list(_ASSUMPTIONS))
+        return shape_flow.check(f,side,path,list(_ASSUMPTIONS),schemas)
     fail = "unverified",None
     index,tag = f.get("index"),f.get("schemaTag")
     site,argument = f.get("site"),f.get("argument")
@@ -132,7 +131,7 @@ def check(f,side,path):
         return fail
     try:
         data = f.get("domain")
-        rule,fields,domain = spec.compile_schema(spec.checked_copy(f.get("schema")),replay=True)
+        rule,fields,domain,_ = spec.plan(f.get("schema"),schemas,replay=True)
         result = spec.solve(rule,shape,lengths,domain,data)
         keys = {"k"+str(i) for i in range(len(lengths))}
         if (f["schema"]!=rule or not set(fields)<=keys or not domain.active and set(fields)!=keys

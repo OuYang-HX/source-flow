@@ -1,0 +1,77 @@
+{
+  "answers": {
+    "js-document": "b11c9b54f0382110c0bf61fec7eac91996b794f640ad3a376c753618aaa26caa",
+    "js-plain": "67aa9b47b52af4a39c1ff5a6e8b495b9cef92d111cd2e3fc8799222bb98450e7",
+    "js-unique": "39e12e3f3179ec4594c93606ebb24b0ceab998cbd932acf0c324a6d85da15107",
+    "py-document": "a4df02eee820b70343be0626cc0b4c63bee0bde7182964c1b874a0a2106ab911",
+    "py-plain": "8b70836ea6a5fe4d57f455923ec1a61b5705ec0425fd71a207342f2b6d6596c7",
+    "py-unique": "8c91003c7421e03ee61a6f83131eebd3b9d56bb0acef2fe9daaf0a0b2e39edef"
+  },
+  "engine": "911b33674c5fc5ff1e7065a7ff790d995067806024b07a9c1b72fb2eebed5d74",
+  "registration": {
+    "inputs": {
+      "js-document": "dee8f1c87b62554606d151f69145449e2b3595aa322348ec3533adf16e18fe0b",
+      "js-plain": "f4a733b9c2bc514daebf77c293f7bfcfcb4138d09363045cc67d7c7ac0712670",
+      "js-unique": "5f1c5cc206063d16d4f0dc115003d588204cb35ac6de2cfb34acadd7bf389c60",
+      "py-document": "f229a4e77d73011dbd7f70611b19b164707519d164121de85b32521a8f116564",
+      "py-plain": "8b53a4fff0c9e08da5ffe6b0f9f3318f9914ba223d429154c9b1dc736901583a",
+      "py-unique": "beb2d6f473dd779b679ae8cf81778f7965b688f989d41b013b37fd6fddfc35fc"
+    },
+    "scripts": {
+      "document_batch.py": "91a17d16f455b1b44879018ad89c7be37f72b2a2abae8d9e1ceda904182fea64",
+      "timed_batch.py": "edabda739dd35e044fa0b6870325bd535c734ef841283a68b7be0abc6ec7dcda"
+    }
+  },
+  "samplesNs": {
+    "js-document": [
+      11233726,
+      11272759,
+      11647952,
+      11481751,
+      11464427
+    ],
+    "js-plain": [
+      7333839,
+      7214246,
+      7144195,
+      7081477,
+      7248330
+    ],
+    "js-unique": [
+      14299700,
+      13534035,
+      13703342,
+      13951958,
+      13717489
+    ],
+    "py-document": [
+      12232857,
+      11476390,
+      11283850,
+      11381973,
+      11619638
+    ],
+    "py-plain": [
+      7378693,
+      7501995,
+      7549894,
+      7292853,
+      7391678
+    ],
+    "py-unique": [
+      13944163,
+      13875274,
+      13554553,
+      13676122,
+      14044783
+    ]
+  },
+  "timesNs": {
+    "js-document": 11464427,
+    "js-plain": 7214246,
+    "js-unique": 13717489,
+    "py-document": 11476390,
+    "py-plain": 7391678,
+    "py-unique": 13875274
+  }
+}

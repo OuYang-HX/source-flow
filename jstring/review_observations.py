@@ -375,8 +375,9 @@ def select_observations(report, question):
         from .loop_progress import check
         return select_question(report, name, question, check)
     if name == "value_schema":
+        from functools import partial
         from .value_schema import check
-        return select_question(report, name, question, check)
+        return select_question(report, name, question, partial(check, schemas={}))
     if name == "object_contract":
         from .object_contract import check
         return select_question(report, name, question, check)

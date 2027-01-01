@@ -34,7 +34,7 @@ def digest(data):
     return sha256(json.dumps(data,ensure_ascii=True,separators=(",",":"),sort_keys=True).encode()).hexdigest()
 
 
-def checked_copy(obj):
+def checked_copy(obj, *, encoded=False):
     """Limit even a cyclic or heavily shared programmatic request before encoding."""
     from .contracts import _require
     remaining = NODES*2
@@ -59,9 +59,9 @@ def checked_copy(obj):
         return x
 
     result = copy(obj,0)
-    _require(len(json.dumps(result,ensure_ascii=False,separators=(",",":")).encode())<=65536,
-             "excessive schema")
-    return result
+    data = json.dumps(result,ensure_ascii=False,separators=(",",":")).encode()
+    _require(len(data)<=65536,"excessive schema")
+    return (result,data) if encoded else result
 
 
 def compile_schema(schema, *, replay=False):
@@ -332,3 +332,29 @@ def solve(rule,shape,lengths,domain,data):
     issue = check(rule,shape)
     return dict(valid=issue is None,comparison="present" if issue else "absent",
                 issue=issue,nodes=count,steps=STEPS-remaining)
+
+
+def plan(schema,cache,*,replay=False):
+    """One template per batch. No instance projection or budget is cached."""
+    if replay:
+        # The report is untrusted even if its schemaTag matches a previous row.
+        schema,key = checked_copy(schema,encoded=True)
+        tag = None
+    else:
+        # Binding already made an isolated, typed and size-checked copy.
+        tag = key = digest(schema)
+    if cache is None:
+        return (*compile_schema(schema,replay=replay),tag)
+    saved = cache.get(key)
+    if saved is None:
+        saved = compile_schema(schema,replay=replay)
+        cache.clear()
+        cache[key] = saved
+    rule,fields,prototype = saved
+    # Pattern tables and the domain hold instance-local masks, literals
+    # and numeric ranks during evaluation. Only the read-only graph is shared.
+    from copy import copy
+    domain = copy(prototype)
+    if prototype.patterns is not None:
+        domain.patterns = copy(prototype.patterns)
+    return rule,fields.copy(),domain,tag

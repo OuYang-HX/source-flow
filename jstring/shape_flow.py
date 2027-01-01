@@ -6,7 +6,7 @@ import re
 from .arguments import _at
 from .shape_layout import ASSUMPTIONS
 from .shape_paths import FRAMES, LANGUAGES, OPERATIONS, explore
-from .shape_schema import NODES, STEPS, checked_copy, compile_schema, digest, limit, need, solve
+from .shape_schema import NODES, STEPS, digest, limit, need, plan, solve
 
 _NOTE = ("closed direct calls in the supplied snapshot with the declared boolean input positions, "
          "ordinary execution without hidden writes, deferred calls or exceptional exits")
@@ -45,9 +45,9 @@ def _summary(routes,variants,source_steps):
                 issue=issue,valid=not matching,comparison="present" if matching else "absent")
 
 
-def describe(view,file,site,lang,contract,assumptions,plans=None,source_key=None):
+def describe(view,file,site,lang,contract,assumptions,plans=None,source_key=None,schemas=None):
     schema,index,flow = contract["schema"],contract["index"],contract["flow"]
-    rule,fields,domain = compile_schema(schema)
+    rule,fields,domain,tag = plan(schema,schemas)
     routes,variants,known = [],[],{}
     cached = plans.get(source_key) if plans is not None else None
     if cached is None:
@@ -83,7 +83,7 @@ def describe(view,file,site,lang,contract,assumptions,plans=None,source_key=None
         assumptions.append(ASSUMPTIONS[contract["layout"]])
     f = dict(kind="value-schema",complete=True,status="solved",reasons=[],assumptions=assumptions+[_NOTE],
              index=index,flow=flow,site=_at(file,site),argument=argument,
-             schemaTag=digest(schema),schema=rule,annotations=sorted(domain.annotations),
+             schemaTag=tag,schema=rule,annotations=sorted(domain.annotations),
              routes=routes,helpers=helpers,sourceSteps=steps,variants=variants,**result,**extra)
     f["evidenceTag"] = _tag(f)
     return f
@@ -98,7 +98,7 @@ def _helper(row):
                for point in row.values())
 
 
-def _replay(f,side,path,assumptions):
+def _replay(f,side,path,assumptions,schemas):
     from .review_inputs import _site, _member
     from .review_observations import _point
     lang = side["language"]
@@ -115,7 +115,7 @@ def _replay(f,side,path,assumptions):
     flow = bind(f.get("flow"))
     need(type(f.get("index")) is int and 0<=f["index"]<=7 and type(f.get("schemaTag")) is str
          and re.fullmatch("[0-9a-f]{64}",f["schemaTag"]) and type(f.get("evidenceTag")) is str)
-    rule,fields,domain = compile_schema(checked_copy(f.get("schema")),replay=True)
+    rule,fields,domain,_ = plan(f.get("schema"),schemas,replay=True)
     need(f["schema"]==rule and f.get("annotations")==sorted(domain.annotations))
     cases = 1<<len(flow["booleanInputs"])
     routes,variants,helpers = f.get("routes"),f.get("variants"),f.get("helpers")
@@ -149,8 +149,8 @@ def _replay(f,side,path,assumptions):
     return None,(f["index"],f["schemaTag"],rule,layout,flow)
 
 
-def check(f,side,path,assumptions):
+def check(f,side,path,assumptions,schemas=None):
     try:
-        return _replay(f,side,path,assumptions)
+        return _replay(f,side,path,assumptions,schemas)
     except (RecursionError,ValueError,TypeError):
         return "unverified",None
