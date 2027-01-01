@@ -163,9 +163,9 @@ def describe(flow,file,node,unit,*,contract):
         return unknown("unsupported condition or procedure")
 
 
-def check(f,side,path):
+def check(f,side,path,*,change=False):
     from .review_inputs import _site
-    if f.get("comparison")!="absent":
+    if f.get("comparison")!="absent" and not (change and f.get("comparison")=="present"):
         reason = "failure" if f.get("property")=="can-fail" else "constant"
         return (reason if f.get("comparison")=="present" else "unknown"),None
     try:

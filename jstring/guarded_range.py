@@ -218,10 +218,10 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
     return invocations
 
 
-def check(f,side,path):
+def check(f,side,path,*,change=False):
     from .review_inputs import _site
     from .review_observations import _point
-    if f.get("comparison")!="absent":
+    if f.get("comparison")!="absent" and not (change and f.get("comparison")=="present"):
         return ("range" if f.get("comparison")=="present" else "unknown"),None
     try:
         policy = bind(f["policy"])

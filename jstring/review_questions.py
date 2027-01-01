@@ -5,7 +5,7 @@ from .languages import LANGUAGES
 from .review_queue import _clear, _consistent
 
 
-def _retain(item, name, check):
+def _retain(item, name, check, compare=None):
     path, status = item.get("file"), item.get("status")
     if (not _clear(item) or type(path) is not str or not path
             or status not in ("added", "changed", "unresolved")):
@@ -43,10 +43,12 @@ def _retain(item, name, check):
     if (len(reasons) != len(set(reasons)) or not expected <= set(reasons) <= allowed
             or status == "added" and "added" not in reasons):
         return "unverified"
+    if compare is not None:
+        return "unpaired" if status=="added" else compare(item)
     return None
 
 
-def select_question(report, name, question, check):
+def select_question(report, name, question, check, *, compare=None):
     if (type(report) is not dict or report.get("mode") not in ("mapped", "paired", "snapshot")
             or report.get("analyses") != [name] or report.get("contractApplied") is not True
             or "textAlignment" in report or "booleanAlignment" in report or "observationAlignment" in report
@@ -61,7 +63,7 @@ def select_question(report, name, question, check):
              and (report["mode"] != "snapshot" or all(i["status"] == "added" for i in pending)))
     selected, reasons = [], Counter()
     for item in pending:
-        reason = _retain(item, name, check) if valid else "unverified"
+        reason = _retain(item, name, check, compare) if valid else "unverified"
         if reason:
             selected.append(item)
             reasons[reason] += 1

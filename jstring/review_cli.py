@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .engine import JAVA_INDEXES
 from .inspection import FACTS_HELP
-from .observation_names import REVIEW_QUESTIONS
+from .observation_names import INTEGER_CHANGES, REVIEW_QUESTIONS
 from .records import _bindings, _records
 
 
@@ -159,7 +159,7 @@ def _run(args) -> int:
             raise ValueError("JSON input byte limit exceeded")
 
     if args.queue in REVIEW_QUESTIONS:
-        required = {"discarded-result":"routine_profile", "handle-observations":"handle_state",
+        required = {**INTEGER_CHANGES, "discarded-result":"routine_profile", "handle-observations":"handle_state",
                     "event-observations":"event_requirement"}.get(
             args.queue, args.queue.replace("-", "_"))
         if (args.format == "report" or args.facts != required or not isinstance(contract, dict)

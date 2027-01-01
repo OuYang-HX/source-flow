@@ -857,9 +857,10 @@ def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = N
                   mappingLimitedCount=len(report["mappingLimited"]))
     total = report["summary"]["needsReview"]
     items = report["items"]
+    changes = {}
     if queue is not None:
         from .review_queue import select
-        items, header["queue"] = select(report, queue)
+        items, header["queue"] = select(report, queue, _changes=changes)
         total = len(items)
     # Reserve space for the largest counts so each item is encoded only once.
     header.update(offset=total, omitted=total)
@@ -891,6 +892,8 @@ def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = N
                     hint = brief(item[name]["fragment"])
                     if hint:
                         data[name]["fragment"] = hint
+        if id(item) in changes:
+            data["integerChange"] = changes[id(item)]
         if "difference" in item and "explainDifferences" in header:
             from .review_difference import brief as difference_brief
             data["difference"] = difference_brief(item["difference"])

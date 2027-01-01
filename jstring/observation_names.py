@@ -5,4 +5,5 @@ OBSERVATIONS = ("argument_dependency", "argument_policy", "argument_transfer", "
                 "monitor_scope", "event_requirement", "call_progress", "class_hierarchy", "return_region", "loop_progress", "value_schema", "object_contract",
                 "sequence_boundary", "guarded_range", "condition_state", "boolean_contract")
 QUESTIONS = tuple(name.replace("_", "-") for name in OBSERVATIONS)
-REVIEW_QUESTIONS = ("call-contexts", "discarded-result", "handle-observations", "event-observations", *QUESTIONS)
+INTEGER_CHANGES = {"range-change":"guarded_range","condition-change":"condition_state"}
+REVIEW_QUESTIONS = (*INTEGER_CHANGES, "call-contexts", "discarded-result", "handle-observations", "event-observations", *QUESTIONS)

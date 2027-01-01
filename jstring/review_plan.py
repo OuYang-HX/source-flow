@@ -9,13 +9,13 @@ from .decisions import _REQUIRED
 from .engine import Evaluator
 from .git_snapshot import validate_path
 from .inspection import FACTS
-from .observation_names import REVIEW_QUESTIONS
+from .observation_names import INTEGER_CHANGES, REVIEW_QUESTIONS
 from .records import _check_bindings, _unique_keys
 from .review import _Maps, _finish, _read_record
 from .review_contract import validate
 
 _INPUTS = ("argument-inputs", "argument-bounds", "argument-agreement")
-_QUEUES = {"discarded-result":"routine_profile", "handle-observations":"handle_state",
+_QUEUES = {**INTEGER_CHANGES, "discarded-result":"routine_profile", "handle-observations":"handle_state",
            "event-observations":"event_requirement"}
 
 

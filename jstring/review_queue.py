@@ -2,7 +2,7 @@
 from collections import Counter
 
 from .languages import LANGUAGES
-from .observation_names import QUESTIONS, REVIEW_QUESTIONS
+from .observation_names import INTEGER_CHANGES, QUESTIONS, REVIEW_QUESTIONS
 
 _QUESTIONS = {
     "observation-change": ("input_influence", "observationAlignment", ("position", "column")),
@@ -202,9 +202,9 @@ def _anchor(item):
     return type(item.get("reasons")) is list and "structural-anchor" in item["reasons"]
 
 
-def select(report: dict, question: str) -> tuple[list[dict], dict]:
+def select(report: dict, question: str, *, _changes=None) -> tuple[list[dict], dict]:
     """Suggested navigation links must survive even an equality queue."""
-    selected,counts = _select(report,question)
+    selected,counts = _select(report,question,_changes)
     if "anchorPairing" not in report or not counts.get("deferred"):
         return selected,counts
     kept = {id(item) for item in selected}
@@ -218,7 +218,10 @@ def select(report: dict, question: str) -> tuple[list[dict], dict]:
     return result,counts
 
 
-def _select(report: dict, question: str) -> tuple[list[dict], dict]:
+def _select(report: dict, question: str, changes=None) -> tuple[list[dict], dict]:
+    if type(question) is str and question in INTEGER_CHANGES:
+        from .review_integer_change import select_changes
+        return select_changes(report,question,changes)
     if question in QUESTIONS:
         from .review_observations import select_observations
         return select_observations(report, question)
