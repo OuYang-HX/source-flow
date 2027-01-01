@@ -178,7 +178,7 @@ def _atomic(unit, site, names, function):
     return True
 
 
-def _compile(flow, file, unit, graph, boolean_inputs=False, *, boolean_locals=False):
+def _compile(flow, file, unit, graph, boolean_inputs=False, *, boolean_locals=False, markers=None):
     """Precompute disjoint edge masks once for all contracts on this function."""
     slots = _formals(flow, file, unit, boolean_inputs=boolean_inputs)
     count = 1 << len(slots)
@@ -198,14 +198,14 @@ def _compile(flow, file, unit, graph, boolean_inputs=False, *, boolean_locals=Fa
         edges[edge["from"]].append((edge["to"], edge["kind"]))
     if boolean_locals:
         from .local_flags import compile_rows
-        calls = compile_rows(unit, graph, edges, masks, full, function)
+        calls = compile_rows(unit, graph, edges, masks, full, function, markers=markers)
     else:
         calls = _fixed_rows(unit, graph, edges, masks, full, names, function)
     assumptions = ["valid ordinary function", "all parameters are immutable primitive Boolean values",
                    "normal completion of atomic evaluations", "finite visits only"]
     if boolean_locals:
         assumptions.append("acyclic control with initialized primitive Boolean locals")
-    if calls:
+    if calls and markers is None:
         assumptions.append("standalone calls terminate normally without side effects")
     if unit.lang in _TS | {"python"}:
         assumptions.append("all actual arguments satisfy the supplied Boolean annotations")

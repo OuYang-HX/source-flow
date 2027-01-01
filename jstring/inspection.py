@@ -96,6 +96,9 @@ def _incomplete(facts, reason):
     if "object_sharing" in result:
         from .object_sharing import unknown
         result["object_sharing"] = unknown(reason)
+    if "event_requirement" in result:
+        from .event_requirement import unknown
+        result["event_requirement"] = unknown(reason)
     if "monitor_scope" in result:
         from .monitor_scope import unknown
         result["monitor_scope"] = unknown(reason)
@@ -655,6 +658,9 @@ class Inspector:
         if key == "argument_relation":
             from .argument_relation import unknown
             return unknown("expected an explicit positional relation and integer domain")
+        if key == "event_requirement":
+            from .event_requirement import unknown
+            return unknown("expected an explicit transition table")
         if key == "monitor_scope":
             from .monitor_scope import unknown
             return unknown("expected a monitor question")

@@ -280,6 +280,14 @@ def _fact_summary(side: dict) -> dict:
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,
                         callerCases=fact["callerCases"], failed=failed, openParameters=fact["openParameters"],
                         arguments=[fact["nodes"][i]["site"]["byteOffset"] for i in fact["roots"]])
+        if name == "event_requirement" and fact["complete"]:
+            info.update(conditional=True, comparison=fact["comparison"], inputs=fact["inputs"],
+                        reached=len(fact["reached"]), violations=len(fact["violations"]),
+                        events=len(fact["events"]))
+            if fact["violations"]:
+                first = fact["violations"][0]
+                info["example"] = dict(row=first,lines=[step["site"]["line"] for step in fact["events"]
+                                                       if first in step["off"] or first in step["on"]])
         if name == "monitor_scope" and fact["complete"]:
             info.update(conditional=True, comparison=fact["comparison"], model=fact["model"],
                         locks=[lock["kind"] for lock in fact["locks"]], volatile=fact["volatile"],

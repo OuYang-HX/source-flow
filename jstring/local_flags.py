@@ -3,6 +3,7 @@
 Each input row follows one path, so disjoint branches can update disjoint
 bits of a single store. No Cartesian product of local values is needed.
 """
+from .decision_errors import Exhausted
 from .guarded_events import _ECMA, _TYPES, _atomic, _check, _condition, _name
 from .model import children
 from .predicates import parts
@@ -90,7 +91,20 @@ def _steps(unit, graph, edges):
         yield index, owners[index], graph["blocks"][index]["kind"], edges[index]
 
 
-def compile_rows(unit, graph, edges, masks, full, function):
+def _marker(unit, owner, active, names, function, evaluate):
+    expr = _one(owner)
+    _check(expr.type in {"call","method_invocation","call_expression"}, _SHAPE)
+    fn = expr.child_by_field_name("name") or expr.child_by_field_name("function")
+    args = _field(expr,"arguments")
+    name = _name(fn)
+    _check(name not in names and name!=function and unit.bindings.declaration(fn) is None
+           and children(expr)==[fn,args], "ambiguous marker call")
+    values = children(args)
+    _check(len(values)<=1, "expected a marker with at most one Boolean argument")
+    return expr, name.decode("ascii"), active, evaluate(values[0],active) if values else None
+
+
+def compile_rows(unit, graph, edges, masks, full, function, *, markers=None):
     """Validate every statement and compute a definite definition mask per local."""
     lang = unit.lang
     formals = set(masks)
@@ -141,6 +155,10 @@ def compile_rows(unit, graph, edges, masks, full, function):
                     result = evaluate(expr,active)
                     masks[slot] = (masks.get(slot,0)&~active) | result
                     defined[slot] = defined.get(slot,0) | active
+                elif markers is not None and owner.type=="expression_statement":
+                    if len(markers)>=64:
+                        raise Exhausted("event marker limit exceeded")
+                    markers.append(_marker(unit,owner,active,names,function,evaluate))
                 else:
                     calls |= _atomic(unit,owner,names,function)
             out[0] = out[0][0],active

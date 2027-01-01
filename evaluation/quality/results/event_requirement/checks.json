@@ -1,0 +1,40 @@
+{
+  "engine": "ba48f77edd3c4c0e415316ede11a81bdd6a38853a89406c4bb6bca8b50ff6c8d",
+  "raw": "e276f759da82a3fd73c70da5d93daea72911e1609369a1c854984fd4d32aed9f",
+  "registration": {
+    "cases": "c4df4b82e284da0a7b8f7c19d4ebdf2664ef1f5adb9eb0a4535248fc92bf99b1",
+    "models": {
+      "after-transfer": 698,
+      "alternate-path": 288,
+      "artist-confirm": 620,
+      "desk-switch": 270,
+      "fresh-label": 1469,
+      "handover": 271,
+      "insufficient-role": 274,
+      "lower-confirm": 273,
+      "normal-before-stamp": 551
+    },
+    "scripts": {
+      "call_observations.py": "b03880e4a6ab139c32a7ed05077eeebaced7008ae60c0266210d5c4f1337c7b9",
+      "event_requirement_study.py": "0ae9b8a47d1273efdd0ee53b5c5433030b77c89c607a788fde3c746497a92d34",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "gouache_cases.py": "55d56fe7995a6b082f97e048e25aca292a544ca0a5ffa524837cc0a4dbefa77c",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "palette_proof_cards.py": "8f2f882ea3cbd29f2beb263df423206531318a2809d699b81be7fe4605c0a887",
+      "palette_route_cards.py": "524d6ae1cd203a66b7412058a6967a2f8f9bbd74208e39f62e19aa87764cd879",
+      "palette_stage_cards.py": "c86858be651cedbc7fc5af797c003086f16c1c3477168fbdd49c113b61b111eb",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "record_panel.py": "3457b9735cf50bdab30dd2ebf8c275adda59fd7ec0f254543bfc7624dfac92ac",
+      "site_panel.py": "a574bfe2a05efc0813752e08ad40cc374e157476fe4210b6a94d42dd508b8f46",
+      "site_trial.py": "bf40af5d03d9af505087a93e5cb6fc20eae29e30b70dbd17aef82cd1994f2429"
+    },
+    "selector": "235a2ba9efbb252b63e75f22432eb72c42c7cae8851b9619e5c9d46dad01f256"
+  },
+  "scores": "fc82555e367607e0c23642b211595bc481df1f3e7e839b6a3a33737b099f3965",
+  "timesNs": {
+    "locate": 200708544,
+    "plain": 33315999,
+    "queue": 65509578,
+    "review": 537791594
+  }
+}

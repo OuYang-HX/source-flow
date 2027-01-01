@@ -129,7 +129,12 @@ def _statements(body, result=None, *, ticket_returns=False, defer_rust_condition
             # Unit-valued tail calls and bare transfers can omit the semicolon.
             _require(wrapped or index == len(statements) - 1, "nonterminal Rust expression")
             if expr.type == "call_expression":
-                _call(expr)
+                if defer_rust_locals:
+                    # The local-store compiler checks argument expressions.
+                    _require(wrapped)
+                    _plain_name(_field(expr, "function"))
+                else:
+                    _call(expr)
             elif expr.type == "return_expression" and result is not None:
                 _require(_return_literal(expr, result), "expected an in-range Rust return literal")
             elif expr.type in _TRANSFERS:

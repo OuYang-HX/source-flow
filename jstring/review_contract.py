@@ -20,6 +20,7 @@ _FIELDS = {
     "argument_dependency": {"entry", "entryFile", "inputMask", "outputMask", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_policy": {"entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra", "forms"},
+    "event_requirement": {"target","initial","events","allowed","booleanInputs"},
     "monitor_scope": {"model"},
     "member_policy": {"model"},
     "object_sharing": {"origin", "selection", "argument"},
@@ -37,6 +38,9 @@ _WINDOW = 256
 
 
 def validate(facts, contract):
+    if len(facts)==1 and facts[0]=="event_requirement" and type(contract) is dict:
+        _, options = _bind(None, None, None, facts[0], contract)
+        return options
     if len(facts)==1 and facts[0]=="text_acceptance" and type(contract) is dict:
         _, bound = _bind(None, None, None, facts[0], contract)
         return bound.options
