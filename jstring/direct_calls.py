@@ -229,6 +229,12 @@ class DirectCalls:
                     info = self._unit_for(unit, lang).bindings if self._unit_for else Bindings(unit, lang)
             except ValueError:
                 raise Unresolved("direct call binding limit exceeded") from None
+            # Only a direct-name lookup needs this refinement. Keep catch
+            # variables out of the ordinary lexical/IR storage model.
+            if (lang in _ECMA | {"cpp"} and not self._storage_bindings
+                    and info.issues-{"possible alias"}=={"unsupported binding construct: catch_clause"}):
+                from .call_bindings import CallBindings
+                info = CallBindings(unit,lang,max_nodes=4096)
             # Address-taking alone does not introduce another callee name.
             self._locals[unit] = None if info.issues - {"possible alias"} else {
                 normalize("NFC", name) if lang == "rust" else name for _, name, _, _ in info.locals_in_order()

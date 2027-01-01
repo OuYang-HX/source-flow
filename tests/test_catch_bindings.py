@@ -1,9 +1,23 @@
 """Catch-only names must not turn into ordinary parameters or stable values."""
 from unittest import TestCase
-from tests.test_bindings import locate
+from jstring.call_bindings import CallBindings
+from tests.test_bindings import locate as ordinary
+
+
+def locate(src, lang):
+    index, node = ordinary(src, lang)
+    return CallBindings(index.unit, lang), node
 
 
 class CatchBindings(TestCase):
+    def test_no_handler_slot_added_to_the_default_ir(self):
+        src = "class Drawing {void draw(){try {} catch(RuntimeException width){ pen(width); }}}"
+        generic, name = ordinary(src,"java")
+        self.assertFalse(generic.describe(name)["complete"])
+        self.assertEqual(list(generic.references()),[])
+        direct, _ = locate(src,"java")
+        self.assertEqual(len(list(direct.references())),1)
+
     def test_inner_name_does_not_escape(self):
         for lang,src in [
             ("javascript","function draw(width){try {} catch (width) { pen(width); } pen(width);}"),
