@@ -169,10 +169,13 @@ def _prefix(keys, branch):
 
 
 def describe(ev, file, node, *, contract=None):
-    result = dict(kind="ordered-index-prefix", complete=False, comparison="unknown", reasons=[],
+    from .sql_range_work import RangeWork, count
+    measured = type(contract) is RangeWork
+    result = dict(kind="ordered-index-range" if measured else "ordered-index-prefix",
+                  complete=False, comparison="unknown", reasons=[],
                   prefixes=[], candidates=[], assumptions=[], evidence=[])
     try:
-        _need(type(contract) is Access and type(file) is str and len(file) <= 512
+        _need((type(contract) is Access or measured) and type(file) is str and len(file) <= 512
               and type(contract.file) is str and file == contract.file and contract.node == node
               and isinstance(node, Node) and node.type == "identifier" and ev.language_of(file) == "sql"
               and ev.exact_node(file, *node.byte_range) == node, "expected a SQL table identifier")
@@ -188,6 +191,8 @@ def describe(ev, file, node, *, contract=None):
         predicate = _select(parts[-1], table, node)
         solver = _Branches(columns)
         branches = solver.solve(predicate)
+        if measured:
+            work = count(contract, columns, indexes, branches)
     except (_Unknown, RecursionError) as error:
         limited = isinstance(error, RecursionError) or str(error) in (_LIMIT, _CAP)
         return dict(result, reasons=[_CAP if limited else str(error)],
@@ -199,6 +204,13 @@ def describe(ev, file, node, *, contract=None):
     evidence = [source("table", name), source("reference", node)]
     evidence.extend(source("index", n) for _, n in indexes)
     evidence.extend(source("comparison", n) for n in solver.atoms)
+    if measured:
+        result.update(work)
+        return dict(result, complete=True, status="solved", evidence=evidence,
+                    assumptions=["every combination of non-null int values has rowsPerTuple rows",
+                                 "one declared ordered index, equality prefix then at most one range",
+                                 "one scan per feasible disjunct, residuals do not shrink scan intervals",
+                                 "threshold compares distinct scanned rows, no actual execution plan inferred"])
     candidates = [[_prefix(keys, branch) for keys, _ in indexes] for branch in branches]
     best = [max(row, default=0) for row in candidates]
     outcome = "empty" if not best else "covered" if all(best) else "uncovered"

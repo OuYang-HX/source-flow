@@ -11,11 +11,12 @@ _FIELDS = {
     "boolean_outcomes": {"inputs", "nulls"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
+    "receiver_identity": {"model"},
     "source_complexity": {"metric", "maximum"},
     "truth": {"model"},
     "number_bits": {"required", "scope", "budget"},
     "sql_logic": {"dialect", "builtins", "projection"},
-    "sql_indexes": {"access"},
+    "sql_indexes": {"access", "minKey", "maxKey", "rowsPerTuple", "maximumRows"},
 }
 _WINDOW = 256
 

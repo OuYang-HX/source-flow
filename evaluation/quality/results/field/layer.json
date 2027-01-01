@@ -1,0 +1,68 @@
+[
+  {
+    "contract": {
+      "calibration": {
+        "model": "cpp-this"
+      },
+      "heldout": {
+        "model": "cpp-this"
+      }
+    },
+    "cwe": 1082,
+    "exact": 24,
+    "fact": "receiver_identity",
+    "guardFailures": 0,
+    "guards": 8,
+    "inputs": 32,
+    "kind": "identifier",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 12,
+    "positive": 12,
+    "previous": "open",
+    "raw": "instance.json.gz",
+    "retained": 0,
+    "rule": "observe-1082-cpp",
+    "selector": "instance.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "calibration": {
+        "access": "ordered-range",
+        "maxKey": 9,
+        "maximumRows": 20000,
+        "minKey": 0,
+        "rowsPerTuple": 2000
+      },
+      "heldout": {
+        "access": "ordered-range",
+        "maxKey": 9,
+        "maximumRows": 100000,
+        "minKey": 0,
+        "rowsPerTuple": 2000
+      }
+    },
+    "cwe": 1094,
+    "exact": 24,
+    "fact": "sql_indexes",
+    "guardFailures": 0,
+    "guards": 8,
+    "inputs": 32,
+    "kind": "identifier",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 12,
+    "positive": 12,
+    "previous": "open",
+    "raw": "range.json.gz",
+    "retained": 0,
+    "rule": "observe-1094-sql",
+    "selector": "range.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

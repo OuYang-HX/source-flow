@@ -1,4 +1,4 @@
-# source-flow 0.78.0
+# source-flow 0.79.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -460,7 +460,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-[初始排他证据表](evaluation/quality/results/easel/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。208 个编号至少有一项练习，其中 7 个有公开教学组专项评分，122 个有条件事实，79 个仅有语法例对。其余 749 个保留证据缺口。运行 `python -m evaluation.quality.gaps` 查看叠加证据后的 `strongestEvidence`。0.77 在已有语法例对上增加了 22 格条件事实。按最强证据去重后仍为 208 个编号，其中教学计分 7、条件事实 124、仅语法 77。用 `python -m evaluation.quality.catalog` 查看统计，或 `python -m evaluation.quality.catalog 1104 python` 核对一项的前提与规则。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
+[原始证据表](evaluation/quality/results/easel/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。运行 `python -m evaluation.quality.layers` 查看最新统计，或 `python -m evaluation.quality.layers 1094 --language sql` 核对某个位置的契约和来源。0.79 按最强证据去重后，210 个编号至少有一项练习，其中公开教学专项计分 7、条件事实 126、仅语法例对 77。其余 747 个编号仍没有练习。原始表和 `gaps` 保留历史统计。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
 
 [固定 6 类 Java 场景的同口径对照](evaluation/quality/numeric.md)中，ast-grep 初筛后送审 47,669 项，接入默认数据流后送审 42,385 项，可选位宽与作用域分析进一步减到 39,891 项。后一组依靠场景回退保留 13,592 个原正例。取消回退、只看精确命中会漏掉 25 个，仍有 26,299 个反例进入队列。这是教学样例中的实验配置。不同编号的评分分母和单位各自独立。
 
@@ -591,6 +591,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.79 条件事实](evaluation/quality/field.md)新增 [C++ 当前实例身份](docs/receiver-identity.zh.md)和[显式均匀分布下的 SQL 索引范围](docs/sql-range-work.zh.md)。两者都只读取源码，合计验证了 48 道常规题和 16 道保护题。
 
 [0.78 C++ 调用来源](evaluation/quality/passage.md)在 32 道常规新题上从 12 道精确提高到 32 道。旧边界组仍有 13 道未决。逐题冷查耗时约为原来的 1.8 至 1.9 倍，按需启用。
 

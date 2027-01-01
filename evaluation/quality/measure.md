@@ -28,9 +28,9 @@
 
 ```sh
 python -m evaluation.quality.measure_study
-python -m evaluation.quality.gaps 1122 --language python
+python -m evaluation.quality.layers 1122 --language python
 # 如需重新定位，使用 ast-grep 0.51.4、冻结的 SQL 与 ArkTS 语法和新目录
 python -m evaluation.quality.measure_study --capture path/to/empty-new-directory
 ```
 
-[原始记录和摘要](results/measure/checks.json)绑定输入、规则、引擎和计分脚本。首条命令做离线复算。`gaps` 的 `cells` 保留原表，`strongestEvidence` 按同一格的最强证据去重，`additionalFacts` 附上新契约、来源和计数。
+[原始记录和摘要](results/measure/checks.json)绑定输入、规则、引擎和计分脚本。首条命令做离线复算。`gaps` 归档口径保持不变。`layers` 的 `baseline` 保留原表，`strongestEvidence` 按同一格的最强证据去重，`additionalFacts` 附上新契约、来源和计数。

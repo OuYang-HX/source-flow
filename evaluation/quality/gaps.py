@@ -14,7 +14,7 @@ from zipfile import ZipFile
 
 from evaluation.cwe import example, inventory, taxonomy
 from jstring.languages import canonical
-from . import catalog, layers, provenance
+from . import catalog, provenance
 from .replay import _check, _json
 
 STATUS = dict(pair="语法对照", fact="条件事实", juliet="教学计分", outside="所选练习范围外", open="未验证")
@@ -116,7 +116,6 @@ def assemble(catalog_zip=None):
     _check(Counter(c["status"] for c in cells) == totals["cells"] and
            Counter(c["status"] for c in cells if c["explicitlyNamed"]) == totals["explicitlyNamed"],
            "cell totals differ")
-    layers.attach(cells)
     return cells, totals
 
 
@@ -132,7 +131,7 @@ def summary(selected, totals):
     pending = [c for c in selected if c["status"] == "open"]
     by_number = {c["cwe"]: c for c in selected}
     return dict(version=totals["version"], statusNames=STATUS,
-                selectedNumbers=len(by_number), strongestEvidence=layers.strongest(selected),
+                selectedNumbers=len(by_number),
                 numberAbstraction=Counter(c["abstraction"] for c in by_number.values()),
                 numberMappingUsage=Counter(c["mappingUsage"] for c in by_number.values()),
                 fullCatalog={k: totals[k] for k in ("current", "anyExercise", "cells", "codes")},

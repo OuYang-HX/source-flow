@@ -225,6 +225,7 @@ def lookup(number, language, folder=CURRENT):
             _check(all(f["previous"] == result["exerciseStatus"] for f in additional),
                    "changed primary observation")
             result["additionalFacts"] = additional
+            result["strongestStatus"] = "fact"
     return result
 
 

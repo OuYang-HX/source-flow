@@ -1,0 +1,40 @@
+{
+  "engine": "74b48c209717deb17b8ec16ffdb823d5171cd695415db11bc330c5adc3a26af8",
+  "panels": {
+    "instance": {
+      "queryNs": 18550864,
+      "raw": "1e62faabf864c5d1eec9ef553baf14f4c680442dff7d0e0f72da8931a5954353",
+      "scores": "797a050db6ff54b40579c4ac5dfced4f6010120bc6337a4995f5a2cb4209bd62"
+    },
+    "range": {
+      "queryNs": 19664025,
+      "raw": "b976de039d110715f1245581a820a660bb53d2163ce449c7b2acd63c71e87cea",
+      "scores": "d9f74523927b7b8c12b7942d9a918ced0a5ef10350e6c80451a7a217e185231d"
+    }
+  },
+  "registration": {
+    "panels": {
+      "instance": {
+        "anchors": 32,
+        "files": 32,
+        "inputs": "d80fdf4937b1fbbcb081b548e79e5f84667e69798ecc3156c489e5144ac05e31",
+        "labels": "78b711872d3af18bdacd20bfc494c59253a5b9d80dbf66fab0d85f9e18c4a354",
+        "selectors": "1745d362c6a1799a705c8413aa38ad1b64ebba39a486d238d0227f6732034891"
+      },
+      "range": {
+        "anchors": 32,
+        "files": 32,
+        "inputs": "747ca79a87afa6ec3f8d52902ca9b9a41f4ed38b74b00401dad14633bddf6438",
+        "labels": "03e2edd1291419ffa9d362c34aae554865395adf1de20c9fae3ed7dbe9e1f26a",
+        "selectors": "1b05b7ec20ac49d7e7daa6530700ef3243927dee6966123ddc4d2a62b9712e9d"
+      }
+    },
+    "scripts": {
+      "field_study.py": "8f83c395b2dcce057c5285d9440f02ef27bdbdad31f14af7d89400e513117598",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "instance_cases.py": "a25809d216c47d75d6c14074c5a87310d79cb4d2c44a11452be8a4ebf5d1541e",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "range_cases.py": "08dd17275725179f82532f2930c9a6bd12e72d5ceed0d97a89085b6459f3ecce"
+    }
+  }
+}

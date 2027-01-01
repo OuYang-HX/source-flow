@@ -1,17 +1,23 @@
 """Sparse, additive observations. All previous matrices keep their original definitions."""
 from __future__ import annotations
 
+import argparse
 from collections import Counter, defaultdict
+import csv
 from hashlib import sha256
 import json
 from pathlib import Path
+import sys
+
+from jstring.languages import canonical
 
 from .replay import _check, _json
 
 BASE = Path(__file__).parent
 RESULTS = BASE / "results"
 # Receipt for the *new* evidence only. Adding observations never clones a matrix.
-LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d62153649a4"}
+LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d62153649a4",
+          "field": "0debdd638926b661906c867a9b68c8fd7c0607c51b326c2ddcb9a842487d77f5"}
 
 
 def measures(folder):
@@ -37,6 +43,29 @@ def measures(folder):
     return _json(rows)
 
 
+def fields(folder):
+    from . import field_study as study
+    rows = []
+    for name, scores in study.observations(folder).items():
+        cwe, lang, _, fact, _, _, _ = study.MODELS[name]
+        cases, _, kinds = study.panel(name)
+        label, = kinds
+        options = {}
+        for key in ("calibration", "heldout"):
+            contracts = [c["options"] for c in cases.values() if c["split"] == key]
+            _check(contracts and all(c == contracts[0] for c in contracts), "different subgroup assumptions")
+            options[key] = contracts[0]
+        total = scores["total"]
+        _check(not total.get("invalid"), "invalid responses cannot establish evidence")
+        rows.append(dict(cwe=cwe, language=lang, previous="open", fact=fact, contract=options,
+                         rule=label, kind=kinds[label], selector=name + ".yml", raw=name + ".json.gz",
+                         inputs=total["inputs"], positive=total["tp"] + total["fn"],
+                         negative=total["tn"] + total["fp"], exact=total["exact"], unknown=total["unknown"],
+                         wrong=total["wrong"], missed=total["fn"], retained=total["fp"],
+                         missing=total["missing"], guards=total["guards"], guardFailures=total["guardFailures"]))
+    return _json(rows)
+
+
 def entries():
     result = defaultdict(list)
     for name, checksum in LAYERS.items():
@@ -57,12 +86,15 @@ def entries():
 def attach(cells):
     added = entries()
     for cell in cells:
+        cell["previousStatus"] = cell["status"]
         key = cell["cwe"], cell["language"]
         if key not in added:
             continue
         facts = added.pop(key)
         _check(all(fact["previous"] == cell["status"] for fact in facts), "unexpected prior evidence")
         cell["evidence"]["additionalFacts"] = facts
+        if cell["status"] in {"open", "pair"}:
+            cell.update(status="fact", review="")
     _check(not added, "unused supplemental facts")
 
 
@@ -85,3 +117,56 @@ def strongest(selected):
                     if value in group), "open")
         codes[key] += 1
     return dict(codes=codes, cells=cells, supplemented=extra)
+
+
+def assemble():
+    """Build a new long-form view without changing the archived gaps protocol."""
+    from . import gaps
+    cells, baseline = gaps.assemble()
+    attach(cells)
+    return cells, baseline
+
+
+def summary(selected, baseline):
+    from . import gaps
+    data = gaps.summary(selected, baseline)
+    data["baseline"] = data.pop("fullCatalog")
+    data["strongestEvidence"] = strongest(selected)
+    return data
+
+
+def main(argv=None):
+    from . import gaps
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cwe", nargs="?")
+    parser.add_argument("--language")
+    parser.add_argument("--open-only", action="store_true")
+    parser.add_argument("--csv", action="store_true")
+    parser.add_argument("--abstraction", choices=("Pillar", "Class", "Base", "Variant", "Compound"))
+    parser.add_argument("--mapping", choices=("Allowed", "Allowed-with-Review", "Discouraged", "Prohibited"))
+    args = parser.parse_args(argv)
+    try:
+        cells, baseline = assemble()
+        number = int(args.cwe.upper().removeprefix("CWE-")) if args.cwe else None
+        lang = canonical(args.language) if args.language else None
+        selected = gaps.select(cells, number, lang, args.open_only)
+        if args.abstraction:
+            selected = [c for c in selected if c["abstraction"] == args.abstraction]
+        if args.mapping:
+            selected = [c for c in selected if c["mappingUsage"] == args.mapping]
+    except (ValueError, OSError, KeyError) as exc:
+        parser.error(str(exc))
+    if args.csv:
+        writer = csv.DictWriter(sys.stdout, fieldnames=tuple(cells[0]), lineterminator="\n")
+        writer.writeheader()
+        for cell in selected:
+            writer.writerow(dict(cell, evidence=json.dumps(cell["evidence"], ensure_ascii=False, sort_keys=True)))
+    else:
+        data = summary(selected, baseline)
+        if number is not None:
+            data["details"] = selected
+        sys.stdout.write(_json(data).decode())
+
+
+if __name__ == "__main__":
+    main()

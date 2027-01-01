@@ -39,6 +39,7 @@ _EXAMPLES = {
     ],
     "stable_constraints": [{"copies": "composed"}, {"copies": "piecewise"}],
     "invocations": [{"maximum": 2}],
+    "receiver_identity": [{"model": "cpp-this"}],
     "source_complexity": [{"metric": "cyclomatic", "maximum": 4},
                           {"metric": "halstead-volume", "maximum": 20}],
     "truth": [{"model": "java32"}],
@@ -51,7 +52,8 @@ _EXAMPLES = {
         {"dialect": "sqlite", "builtins": "standard"},
         {"dialect": "sqlite", "builtins": "standard", "projection": "selected"},
     ],
-    "sql_indexes": [{"access": "ordered-prefix"}],
+    "sql_indexes": [{"access": "ordered-prefix"},
+                    {"access": "ordered-range", "minKey": 0, "maxKey": 99, "rowsPerTuple": 1, "maximumRows": 1000}],
 }
 
 

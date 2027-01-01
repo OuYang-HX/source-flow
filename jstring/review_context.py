@@ -158,6 +158,9 @@ def _fact_summary(side: dict) -> dict:
                         essential=fact["essential"])
             if fact.get("nulls") in {"absent", "possible"}:
                 info["nulls"] = fact["nulls"]
+        if name == "sql_indexes" and fact["complete"] and fact.get("kind") == "ordered-index-range":
+            info.update(rows=fact["rows"], visits=fact["visits"], maximumRows=fact["maximumRows"],
+                        comparison=fact["comparison"], conditional=True)
         if name == "sql_indexes" and fact["complete"] and fact.get("kind") == "ordered-index-prefix":
             value = fact.get("comparison")
             if type(value) is str and value in {"covered", "uncovered", "empty"}:
@@ -206,6 +209,8 @@ def _fact_summary(side: dict) -> dict:
             info.update(edges=len(fact["edges"]), openParameters=len(fact["openParameters"]),
                         scope=fact["scope"], indexed=fact["indexUsed"])
             info["depth"] = max((e["depth"] for e in fact["edges"]), default=0)
+        if name == "receiver_identity" and fact["complete"]:
+            info.update(comparison=fact["comparison"], conditional=True, evidenceCount=len(fact["evidence"]))
         if name == "source_complexity" and fact["complete"]:
             info.update(metric=fact["metric"], maximum=fact["maximum"], comparison=fact["comparison"],
                         conditional=bool(fact["assumptions"]))

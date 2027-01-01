@@ -181,6 +181,11 @@ def _text_model(choice):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "receiver_identity":
+        from .receiver_identity import describe
+        _shape(obj, "model")
+        _require(type(obj["model"]) is str and obj["model"] == "cpp-this", "expected cpp-this")
+        return describe, {}
     if fact == "source_complexity":
         from .source_complexity import describe
         _shape(obj, "metric", "maximum")
@@ -675,9 +680,16 @@ def _bind(ev, file, node, fact, obj):
     if fact == "sql_indexes":
         if "access" in obj:
             from .sql_ordered_prefix import Access, describe
+            if type(obj["access"]) is str and obj["access"] == "ordered-range":
+                from .sql_range_work import RangeWork
+                _shape(obj, "access", "minKey", "maxKey", "rowsPerTuple", "maximumRows")
+                lo = _int(obj["minKey"], -(2**31), 2**31-1)
+                hi = _int(obj["maxKey"], lo, 2**31-1)
+                return describe, RangeWork(file, node, lo, hi, _int(obj["rowsPerTuple"], 1),
+                                            _int(obj["maximumRows"]))
             _shape(obj, "access")
             _require(type(obj["access"]) is str and obj["access"] == "ordered-prefix",
-                     "expected ordered-prefix access model")
+                     "expected ordered-prefix or ordered-range access model")
             return describe, Access(file, node)
         from .sql_indexes import IndexContract, describe
         _shape(obj, "rows", "largeAt", "maxExplicit")
@@ -783,7 +795,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
         elif key_ranges or ordered_index or (fact == "number_bits" and "budget" in obj):
             answer = describe(ev, file, node, contract=requirement)
-        elif fact == "source_complexity":
+        elif fact in ("source_complexity", "receiver_identity"):
             with strict_decisions():
                 answer = describe(node, lang, **requirement)
         elif fact == "truth":
@@ -830,7 +842,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         strict_issue = (transfer or compare_condition or key_ranges or ordered_index
                         or (fact == "boolean_outcomes" and type(obj.get("inputs")) is str)
                         or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth",
-                                    "source_complexity"))
+                                    "source_complexity", "receiver_identity"))
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
         reason = legacy_failure(ex)

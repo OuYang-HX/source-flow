@@ -51,9 +51,9 @@ class MeasureStudy(TestCase):
         self.assertEqual(pair["exerciseStatus"], "pair")
         self.assertTrue(pair["rules"])
         self.assertEqual(pair["additionalFacts"][0]["kind"], "binary_operator")
-        cells, totals = gaps.assemble()
+        cells, totals = layers.assemble()
         detail = gaps.select(cells, 1122, "python")[0]
         self.assertEqual(detail["evidence"]["additionalFacts"], pair["additionalFacts"])
-        view = gaps.summary(cells, totals)
+        view = layers.summary(cells, totals)
         self.assertEqual(sum(view["strongestEvidence"]["cells"].values()), 957 * 11)
         self.assertGreaterEqual(view["strongestEvidence"]["supplemented"], 22)
