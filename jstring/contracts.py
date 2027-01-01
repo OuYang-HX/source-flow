@@ -498,6 +498,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "call_contexts":
         from .call_contexts import _IDENTIFIER, describe
         model = obj.get("model")
+        if model=="entry-use":
+            from .entry_use import bind,describe
+            return describe,bind(obj)
         if model=="exception-escape":
             from .exception_calls import describe
             _shape(obj,"model","branches")

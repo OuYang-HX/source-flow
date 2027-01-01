@@ -260,6 +260,31 @@ class Symbols:
                 and (node, spelling) not in self._fields and (root, spelling) not in self._static
                 and (root, "*") not in self._static and (root, "*") not in self._imports)
 
+    def external_type(self, owner: Owner, spelling: str, expected: str):
+        """Resolve external source names under a closed class/import namespace."""
+        node,root = owner.node,owner.node.parent
+        first = spelling.partition(".")[0]
+        if (self._incomplete or node in self._inherited or (node,first) in self._nested
+                or (node,first) in self._fields or first in self._member_bindings(owner)[0]
+                or (root,first) in self._static or (root,"*") in self._static or (root,"*") in self._imports):
+            return None
+        names = self._candidates(owner,first)
+        if "." in spelling:
+            if names:
+                return None
+            name,via = spelling,"qualified"
+        elif len(names)==1 and names==self._imports.get((root,first)):
+            name,via = next(iter(names)),"import"
+        elif not names and expected=="java.lang."+first:
+            name,via = expected,"java.lang"
+        else:
+            return None
+        # A local declaration can change the interpretation of a package prefix.
+        parts = name.split(".")
+        if len(parts)>8 or any(".".join(parts[:i]) in self._types for i in range(1,len(parts)+1)):
+            return None
+        return name,via
+
     def is_util_collection(self, owner: Owner, spelling: str) -> bool:
         return self.is_util_type(owner, spelling, {"ArrayList", "HashMap"})
 
