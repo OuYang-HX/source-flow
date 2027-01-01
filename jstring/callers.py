@@ -105,7 +105,33 @@ class Callers:
         self._context_declarations = None
         self._projected_reports = None
         self._projected_scopes = None
+        self._next_scope = None
         self._weight = 0
+
+    def _known_scope(self, key):
+        scopes = self._projected_scopes
+        if scopes is not None and key in scopes:
+            self._next_scope = None
+            scopes.move_to_end(key)
+            return scopes[key]
+        return None
+
+    def _remember_scope(self, key, names):
+        # A sequential scan must not displace four busy modules. At capacity
+        # admit the next scope only on a second consecutive visit. The extra
+        # marker contains a file and node id, never a tree or a name table.
+        if len(names) > 128:
+            return
+        scopes = self._projected_scopes
+        if scopes is None:
+            scopes = self._projected_scopes = OrderedDict()
+        if len(scopes) >= 4 and key not in scopes:
+            if self._next_scope != key:
+                self._next_scope = key
+                return
+            scopes.popitem(last=False)
+        self._next_scope = None
+        scopes[key] = names
 
     def _build(self, group):
         roots, remaining = {}, self.max_nodes

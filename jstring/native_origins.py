@@ -89,6 +89,28 @@ def _result(last, rust):
     return last
 
 
+def _file_names(query, root, rust):
+    # The ordinary helper check may also index this Rust file. Its conditions
+    # differ, so never use its table as evidence for native text.
+    _need(root is not None)
+    key = query.file, root.id, "native-text"
+    cached = query.callers._known_scope(key)
+    if cached is not None:
+        query.spend(1 + root.descendant_count)
+        return cached
+    _check_file(root, rust)
+    query.spend(1 + root.descendant_count)
+    names = set()
+    for fn in children(root):
+        _need(fn.type == ("function_item" if rust else "function_definition"))
+        name = fn.child_by_field_name("name") if rust else _c_function(fn)
+        _need(name and _identifier(name).text not in names)
+        names.add(name.text)
+    result = frozenset(names)
+    query.callers._remember_scope(key, result)
+    return result
+
+
 def plan(query, unit):
     owner, lang = unit.node, unit.lang
     if query.native_plans is None:
@@ -99,18 +121,7 @@ def plan(query, unit):
     root = owner.parent
     rust = lang == "rust"
     if root not in query.native_names:
-        _check_file(root, rust)
-        query.spend(1 + root.descendant_count)
-        names = set()
-        for fn in children(root):
-            _need(fn.type == ("function_item" if rust else "function_definition"))
-            if rust:
-                name = fn.child_by_field_name("name")
-            else:
-                name = _c_function(fn)
-            _need(name and _identifier(name).text not in names)
-            names.add(name.text)
-        query.native_names[root] = names
+        query.native_names[root] = _file_names(query, root, rust)
     names = query.native_names[root]
     _limit(len(query.signatures) < query.limits.functions and owner.descendant_count <= 4096)
     query.spend(1 + owner.descendant_count)

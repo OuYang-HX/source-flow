@@ -116,11 +116,10 @@ def _scope(query, file, unit, target, key, *, field_targets=frozenset()):
         query.spend(scope.descendant_count if lang in _ECMA | {"python"} else scope.child_count)
         # Charge the full traversal on every new query even when a prior
         # complete namespace check can be reused inside this snapshot.
-        shared = query.callers._projected_scopes
         # A Node wrapper can retain the child wrappers populated by _walk.
         # The callers index owns one immutable tree per file throughout.
         scope_key = file, scope.id
-        if shared is not None and (cached := shared.get(scope_key)) is not None:
+        if not field_targets and (cached := query.callers._known_scope(scope_key)) is not None:
             query.return_scopes[scope] = cached
             _check(cached[key] == 1, _SHAPE)
             return
@@ -147,11 +146,8 @@ def _scope(query, file, unit, target, key, *, field_targets=frozenset()):
                         continue
                     _check(_name(left) not in names, _SHAPE)
         query.return_scopes[scope] = names
-        if len(names) <= 128:
-            if shared is None:
-                shared = query.callers._projected_scopes = {}
-            if len(shared) < 4:
-                shared[scope_key] = names
+        if not field_targets:
+            query.callers._remember_scope(scope_key, names)
     _check(query.return_scopes[scope][key] == 1, _SHAPE)
 
 
