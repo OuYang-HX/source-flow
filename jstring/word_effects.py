@@ -37,7 +37,13 @@ def _state_map(items,width):
 
 
 class _Effects:
-    def __init__(self,nodes,proof,*,guards=None,project=True):
+    def __init__(self,nodes,proof,*,guards=None,project=True,entry=None):
+        self.inputs = None
+        self.pinned = ()
+        self.gate = "1"
+        if entry is not None:
+            from .word_influence import Inputs
+            self.inputs = Inputs(nodes,entry)
         self.project = project
         self.nodes = nodes
         self.remaining = _LIMIT
@@ -175,6 +181,11 @@ class _Effects:
         for key,_,_ in self.guards:
             _need(key in code)
             use(key,1)
+        if self.inputs:
+            self.inputs.begin(code)
+            self.pinned = self.inputs.fixed
+            for key in self.pinned:
+                use(key,1)
         repeated = []
         for i in reversed(code):
             if self.nodes[i]["kind"]=="parameter" and uses[i]>1:
@@ -190,11 +201,11 @@ class _Effects:
         self.spend(size*len(code))
         self.count += size
         for variant in product(choices,repeat=len(repeated)):
-            yield dict(zip(repeated,variant,strict=True))
+            yield dict(zip(repeated,variant,strict=True)),0
 
     def outcome(self,roots,code,repeated):
         variants = None
-        if self.guards and self.project:
+        if (self.guards or self.pinned) and self.project:
             from .word_projection import plan
             variants = plan(self,roots,code,repeated)
         direct = variants is not None
@@ -202,7 +213,7 @@ class _Effects:
         if not direct:
             variants = self.variants(code,repeated)
         ends = 0
-        for values in variants:
+        for values,tag in variants:
             for key,refs in code.items():
                 if not refs:
                     if key in self.fixed:
@@ -223,15 +234,20 @@ class _Effects:
             states = 1<<self.initial
             for root in roots:
                 states = self.advance(states,values[root])
+            if self.inputs:
+                self.spend(len(self.pinned)+1)
+                self.inputs.observe(values,tag,states)
             ends |= states
+        if self.inputs:
+            self.inputs.finish(self.final)
         if not ends and self.guards:
             return "unreachable"
         _need(ends)
         return "never" if not ends & self.final else "mixed" if ends & ~self.final else "always"
 
 
-def solve(nodes,roots,proof,*,guards=None,project=True):
-    model = _Effects(nodes,proof,guards=guards,project=project)
+def solve(nodes,roots,proof,*,guards=None,project=True,entry=None):
+    model = _Effects(nodes,proof,guards=guards,project=project,entry=entry)
     outcomes,repeats = [],[]
     for code,repeated in vectors(model,roots,"word effects"):
         outcomes.append(model.outcome(roots,code,repeated))
@@ -239,6 +255,8 @@ def solve(nodes,roots,proof,*,guards=None,project=True):
     if not model.feasible:
         raise Unsupported("no caller tuple reaches the text observation")
     extra = {} if guards is None else dict(feasible=model.feasible,guardTests=len(model.guards))
+    if model.inputs:
+        extra.update(model.inputs.summary())
     if model.projected:
         extra["projectedStates"] = model.projected
     return dict(**extra,outcomes=outcomes,repeated=repeats,callerCases=len(outcomes),

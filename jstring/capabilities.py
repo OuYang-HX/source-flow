@@ -110,6 +110,8 @@ _EXAMPLES = {
                         dict(entry="draw", storage="fields", writes="local", inputs="parameters-and-fields", allow=[2]),
                         dict(entry="swatch", allow=[1, 2], selection="columns")],
     "argument_language": [
+        dict(model="dfa",selection="sequence",question="changes",entry="paint",entryFile="Panel.py",inputMask=1,alphabet="~",
+             transitions=[[1,0],[0,1]],initial=0,accepting="01"),
         dict(model="dfa",selection="sequence",question="possible",conditions="local",alphabet="~",
              transitions=[[1,0],[0,1]],initial=0,accepting="01"),
         dict(model="dfa",selection="argument",question="possible",storage="accumulators",alphabet="~",

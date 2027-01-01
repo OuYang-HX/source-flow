@@ -38,6 +38,9 @@ def bind(obj):
         _require(type(obj["storage"]) is str and obj["storage"]=="accumulators",
                  "expected accumulators for local word storage")
     options = {k:obj[k] for k in ("question","selection","letters","storage","conditions") if k in obj}
+    if any(k in obj for k in ("entry","entryFile","inputMask")):
+        from .word_influence import options as named
+        options.update(named(obj))
     spec = {k:v for k,v in obj.items() if k not in options}
     _require(valid(spec),"expected a bounded complete character automaton")
     return {**copy_spec(spec),**options}
@@ -77,6 +80,16 @@ def _slot(slot,lang):
 
 
 class _Words(_Snapshot):
+    boundary = None
+
+    def incoming(self,file,unit):
+        if self.boundary==(file,unit.node):
+            return ()
+        found = super().incoming(file,unit)
+        if self.boundary and not found:
+            raise Unsupported("unbound word outside the declared entry")
+        return found
+
     def writes(self,node):
         refs = super().writes(node)
         slot = self.unit.bindings.declaration(node)
@@ -119,7 +132,10 @@ def _encode(ev,nodes,options):
                 generators=list(map(list,generators)),literals=literals)
 
 
-def matches(question,outcomes):
+def matches(question,result):
+    if "influence" in result:
+        return any(result["influence"])
+    outcomes = result["outcomes"]
     return any(out in ("mixed","always") for out in outcomes) if question=="possible" else "mixed" in outcomes
 
 
@@ -142,6 +158,10 @@ def describe(callers,file,node,lang,*,contract):
         require_argument(args[0],lang)
         unit = callers.unit_for(owner,lang)
         query = _Words(ArgumentSources(callers),file,unit)
+        entry = None
+        if "entry" in contract:
+            from .word_influence import attach
+            entry = attach(query,contract)
         query.text_returns = query.direct_names = True
         query.accumulators = "storage" in contract
         query.locals_pending = set()
@@ -151,12 +171,14 @@ def describe(callers,file,node,lang,*,contract):
             query.selected_operand = node
         roots,_ = query.trace_roots(args,True)
         pending(query)
+        if entry and query.boundary not in query.owners:
+            raise Unsupported("selected word does not reach the declared entry")
         options,guards = contract,None
         if "conditions" in contract:
             from .word_conditions import extend
             options,guards = extend(query,file,unit,args[0].parent.parent,contract)
         proof = _encode(callers.ev,query.nodes,options)
-        result = solve(query.nodes,roots,proof,guards=guards)
+        result = solve(query.nodes,roots,proof,guards=guards,entry=entry)
     except (Exhausted,CallerIndexExhausted,IndexLimit,SyntaxIndexExhausted,_Limit,RecursionError) as exc:
         return dict(unknown(str(exc) or "word graph limit exceeded"),status="exhausted")
     except UnicodeError:
@@ -165,6 +187,10 @@ def describe(callers,file,node,lang,*,contract):
         return unknown(str(exc) or "unsupported word graph")
     policy = sha256(json.dumps(contract,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     extra,notes = {},[]
+    if entry:
+        from .word_influence import NOTE
+        extra.update(entry)
+        notes.append(NOTE)
     if guards is not None:
         from .word_conditions import NOTE
         extra.update(conditions="local",guards=guards)
@@ -175,7 +201,7 @@ def describe(callers,file,node,lang,*,contract):
         notes.append(assumption(lang))
     return dict(result,**extra,kind="argument-language",scope="snapshot-return-components",status="solved",
                 selection=selection,question=question,complete=True,reasons=[],model="dfa",policy=policy,
-                comparison="present" if matches(question,result["outcomes"]) else "absent",
+                comparison="present" if matches(question,result) else "absent",
                 proof=proof,site=dict(file=file,**position(node)),root=0,roots=list(roots),nodes=query.nodes,
                 invocations=query.invocations,indexUsed=query.indexed,openParameters=query.open_parameters,
                 assumptions=[_DIRECT,note(lang),OPEN,SEQUENCE if selection=="sequence" else _SINGLE,
@@ -222,6 +248,12 @@ def check(f,side,path):
         return fail
     if not _site(nodes[0].get("site")) or _graph(f,path,nodes[0]["site"]["byteOffset"],dependency=True,roots=roots):
         return fail
+    entry = None
+    if any(k in f for k in ("entry","parameters","inputMask","usedMask","influence","fixedCases")):
+        from .word_influence import validate
+        if not validate(f):
+            return fail
+        entry = f
     guards = None
     if any(k in f for k in ("conditions","guards","feasible","guardTests")):
         from .word_conditions import NOTE
@@ -233,7 +265,7 @@ def check(f,side,path):
     try:
         # Replay the representation that supplied the counts. Earlier receipts
         # used full transformations on every guarded input.
-        result = solve(nodes,roots,f.get("proof"),guards=guards,project="projectedStates" in f)
+        result = solve(nodes,roots,f.get("proof"),guards=guards,project="projectedStates" in f,entry=entry)
         if guards and any(t["site"]["file"]!=path or
                           t["site"]["byteOffset"]["end"]>site["byteOffset"]["start"]
                           or nodes[t["node"]]["site"]["file"]!=path for t in guards["tests"]):
@@ -241,6 +273,7 @@ def check(f,side,path):
     except (Exhausted,Unsupported,RecursionError):
         return fail
     if (("projectedStates" in f and (type(f["projectedStates"]) is not int or "projectedStates" not in result))
-            or any(f.get(k)!=v for k,v in result.items()) or matches(q,result["outcomes"])):
+            or any(f.get(k)!=v for k,v in result.items()) or matches(q,result)):
         return fail
-    return None,(key,choice,q)
+    boundary = (entry["entry"]["file"],len(entry["parameters"]),entry["inputMask"]) if entry else None
+    return None,(key,choice,q,boundary)

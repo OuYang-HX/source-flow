@@ -76,6 +76,9 @@ def plan(model,roots,code,repeated):
                 return None
 
     shared = _multiple(roots,code)
+    # Two observations use precisely the same word for every fixed slot.
+    shared.update(model.pinned)
+    held = sum(1<<bit for k in model.pinned for bit,_,_ in groups[k])
     columns = []
     for key in repeated:
         spec = tuple(groups[key]),key in shared
@@ -94,5 +97,5 @@ def plan(model,roots,code,repeated):
                 row |= mask
             if model.gate[row]=="1":
                 model.spend(len(code))
-                yield {key:effect for key,(_,effect) in zip(repeated,variant,strict=True)}
+                yield {key:effect for key,(_,effect) in zip(repeated,variant,strict=True)},row & held
     return allowed()
