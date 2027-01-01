@@ -10,7 +10,7 @@ _FIELDS = {
                          "callerIndex", "minParameter", "maxParameter", "minAllowed", "maxAllowed"},
     "boolean_outcomes": {"inputs", "nulls"},
     "guarded_range": {"observer", "arithmetic", "scale", "offset", "callers", "helpers", "selection", "argument", "column", "minParameter", "maxParameter", "minAllowed", "maxAllowed"},
-    "condition_state": {"arithmetic", "property", "minParameter", "maxParameter", "column", "helpers", "callers"},
+    "condition_state": {"operator", "threshold", "arithmetic", "property", "minParameter", "maxParameter", "column", "helpers", "callers"},
     "boolean_contract": {"inputs", "nulls", "relation", "expected"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},

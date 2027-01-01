@@ -24,6 +24,8 @@ _EXAMPLES = {
         dict(selection="argument",argument=0,minParameter=-100,maxParameter=100,minAllowed=0,maxAllowed=7),
         dict(selection="where",column="tone",minParameter=-20,maxParameter=30,minAllowed=0,maxAllowed=7)],
     "condition_state": [
+        dict(property="differs",operator="<",threshold=5,minParameter=-12,maxParameter=15),
+        dict(property="differs",operator="<",threshold=5,minParameter=-12,maxParameter=15,column="x"),
         dict(property="unreachable",minParameter=-12,maxParameter=15),
         dict(property="always-false",arithmetic="finite",minParameter=-8,maxParameter=8),
         dict(property="can-fail",minParameter=-12,maxParameter=15),

@@ -148,6 +148,9 @@ def _fact_summary(side: dict) -> dict:
         if name == "condition_state" and fact["complete"]:
             info.update(conditional=True,segments=len(fact["pieces"]))
             info.update({k:fact[k] for k in ("property","comparison","reached")})
+            if fact["property"]=="differs":
+                info.update(operator=fact["policy"]["operator"],threshold=fact["policy"]["threshold"],
+                            mismatches=fact["mismatches"],firstMismatch=fact["firstMismatch"])
             if fact["property"]=="unreachable":
                 info.update({k:fact[k] for k in ("notReached","firstReached","firstNotReached")})
             else:

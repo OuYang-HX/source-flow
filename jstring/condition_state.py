@@ -11,13 +11,17 @@ from .structure import position
 
 def bind(obj):
     from .contracts import _int, _require, _shape
-    _require(type(obj) is dict and obj.get("property") in ("always-true","always-false","can-fail","unreachable"),
-             "choose always-true, always-false, can-fail or unreachable")
+    _require(type(obj) is dict and obj.get("property") in ("always-true","always-false","can-fail","unreachable","differs"),
+             "choose always-true, always-false, can-fail, unreachable or differs")
     sql = "column" in obj
-    _require(not sql or obj["property"] in ("always-true","always-false"),"expected a SQL truth property")
+    _require(not sql or obj["property"] in ("always-true","always-false","differs"),"expected a SQL truth property")
     extra = ["column"] if sql else [k for k in ("helpers","callers") if k in obj]
     arithmetic = ["arithmetic"] if not sql and "arithmetic" in obj else []
-    _shape(obj,"property","minParameter","maxParameter",*extra,*arithmetic)
+    expected = ["operator","threshold"] if obj["property"]=="differs" else []
+    _shape(obj,"property","minParameter","maxParameter",*extra,*arithmetic,*expected)
+    if expected:
+        _require(obj["operator"] in ("<","<=",">",">=","==","!="),"expected an integer comparison")
+        _int(obj["threshold"],LOW,HIGH)
     _require(not arithmetic or obj["arithmetic"]=="finite","expected finite integer arithmetic")
     _int(obj["minParameter"],LOW,HIGH)
     _int(obj["maxParameter"],LOW,HIGH)
@@ -36,17 +40,39 @@ def unknown(reason):
 
 
 def _notes(policy):
+    reference = (["expected comparison of the initial input to the declared threshold, at reached inputs only"]
+                 if policy["property"]=="differs" else [])
     if "column" in policy:
         return ["one non-null PostgreSQL int4 column over the declared inclusive interval",
                 "SQL UNKNOWN is a truth value distinct from TRUE and FALSE",
-                "counts refer to key values, not physical rows"]
+                "counts refer to key values, not physical rows"]+reference
     notes = _assumptions(dict(policy,selection="condition"))+[
         "only integer inputs reaching the selected condition contribute to its truth counts"]
     if policy["property"]=="unreachable":
         notes[-1] = "counts concern arrival at this direct call within the declared input domain only"
     if policy["property"]=="can-fail":
         notes.append("standard assertion enabled, false means local failure, no consequence inferred")
-    return notes
+    return notes+reference
+
+
+def _difference(policy,parts):
+    """Intersect actual truth segments with the expected input cut, even on very wide domains."""
+    from .loop_intervals import _partition
+    from .loops import _COMPARE
+    compare,threshold = _COMPARE[policy["operator"]],policy["threshold"]
+    count = 0
+    first = None
+    for *route,low,high,value in parts:
+        for a,b in _partition(low,high,[(1,-threshold)]):
+            expected = "true" if compare(a,threshold) else "false"
+            if value==expected:
+                continue
+            count += b-a+1
+            if first is None:
+                first = dict(input=a,expected=expected,actual=value)
+                if route:
+                    first["route"] = route[0]
+    return dict(mismatches=count,firstMismatch=first)
 
 
 def _collect(policy,groups):
@@ -69,8 +95,12 @@ def _collect(policy,groups):
     reached = sum(by_route)
     need(reached,"no input reaches the selected condition")
     prop = policy["property"]
-    matched = counts["false"]>0 if prop=="can-fail" else counts[prop.removeprefix("always-")]==reached
     extra = dict(reachedByRoute=by_route) if "callers" in policy else {}
+    if prop=="differs":
+        extra.update(_difference(policy,parts))
+        matched = extra["mismatches"]>0
+    else:
+        matched = counts["false"]>0 if prop=="can-fail" else counts[prop.removeprefix("always-")]==reached
     return dict(property=prop,comparison="present" if matched else "absent",pieces=parts,
                 reached=reached,trueCount=counts["true"],falseCount=counts["false"],
                 unknownCount=counts["unknown"],firstTrue=first["true"],firstFalse=first["false"],
@@ -185,7 +215,8 @@ def check(f,side,path,*,change=False):
     from .review_inputs import _site
     if f.get("comparison")!="absent" and not (change and f.get("comparison")=="present"):
         reason = ("unreachable" if f.get("property")=="unreachable" else
-                  "failure" if f.get("property")=="can-fail" else "constant")
+                  "failure" if f.get("property")=="can-fail" else
+                  "mismatch" if f.get("property")=="differs" else "constant")
         return (reason if f.get("comparison")=="present" else "unknown"),None
     try:
         policy = bind(f["policy"])
