@@ -31,7 +31,10 @@ def bind(obj):
         chars = obj["letters"]
         _require(type(chars) is str and 1<=len(chars)<=16 and len(set(chars))==len(chars)
                  and all(not 0xd800<=ord(ch)<=0xdfff for ch in chars),"expected distinct input symbols")
-    options = {k:obj[k] for k in ("question","selection","letters") if k in obj}
+    if "storage" in obj:
+        _require(type(obj["storage"]) is str and obj["storage"]=="accumulators",
+                 "expected accumulators for local word storage")
+    options = {k:obj[k] for k in ("question","selection","letters","storage") if k in obj}
     spec = {k:v for k,v in obj.items() if k not in options}
     _require(valid(spec),"expected a bounded complete character automaton")
     return {**copy_spec(spec),**options}
@@ -136,6 +139,7 @@ def describe(callers,file,node,lang,*,contract):
         require_argument(args[0],lang)
         query = _Words(ArgumentSources(callers),file,callers.unit_for(owner,lang))
         query.text_returns = query.direct_names = True
+        query.accumulators = "storage" in contract
         query.locals_pending = set()
         query.search = Search(callers)
         query.excluded_calls = None
@@ -152,13 +156,18 @@ def describe(callers,file,node,lang,*,contract):
     except (Unsupported,CallerIndexUnavailable,Unresolved,_Unknown) as exc:
         return unknown(str(exc) or "unsupported word graph")
     policy = sha256(json.dumps(contract,sort_keys=True,separators=(",",":")).encode()).hexdigest()
-    return dict(result,kind="argument-language",scope="snapshot-return-components",status="solved",
+    extra,notes = {},[]
+    if query.accumulators:
+        from .accumulator_origins import assumption
+        extra.update(storage="accumulators",returns="text")
+        notes.append(assumption(lang))
+    return dict(result,**extra,kind="argument-language",scope="snapshot-return-components",status="solved",
                 selection=selection,question=question,complete=True,reasons=[],model="dfa",policy=policy,
                 comparison="present" if matches(question,result["outcomes"]) else "absent",
                 proof=proof,site=dict(file=file,**position(node)),root=0,roots=list(roots),nodes=query.nodes,
                 invocations=query.invocations,indexUsed=query.indexed,openParameters=query.open_parameters,
                 assumptions=[_DIRECT,note(lang),OPEN,SEQUENCE if selection=="sequence" else _SINGLE,
-                             "only the supplied input symbols" if "letters" in contract else "all ordinary text symbols"])
+                             "only the supplied input symbols" if "letters" in contract else "all ordinary text symbols"]+notes)
 
 
 def check(f,side,path):
@@ -182,6 +191,11 @@ def check(f,side,path):
             or type(f.get("repeated")) is not list or not all(type(x) is int for x in f["repeated"])
             or not all(type(f.get(k)) is int for k in ("combinations","transformations","callerCases"))):
         return fail
+    if "storage" in f or "returns" in f:
+        from .accumulator_origins import NOTE, assumption
+        if (f.get("storage")!="accumulators" or f.get("returns")!="text"
+                or (NOTE in f["assumptions"])==(assumption("go") in f["assumptions"])):
+            return fail
     if choice=="sequence":
         end = site["byteOffset"]["start"]
         for i in roots:

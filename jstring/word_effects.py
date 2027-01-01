@@ -116,6 +116,9 @@ class _Effects:
             elif kind=="literal":
                 _need(not edges and node.get("literalKind")=="string")
                 refs = ()
+            elif kind=="text-join":
+                _need(len(edges)<=32)
+                refs = tuple(edge["to"] for edge in edges)
             elif kind=="parameter":
                 _need(not edges and node.get("open") is True)
                 refs = ()
@@ -134,7 +137,7 @@ class _Effects:
             use(i,1)
         repeated = []
         for i in reversed(code):
-            if not code[i] and i not in self.fixed and uses[i]>1:
+            if self.nodes[i]["kind"]=="parameter" and uses[i]>1:
                 repeated.append(i)
             for child in code[i]:
                 use(child,uses[i])
@@ -153,13 +156,16 @@ class _Effects:
                 if not refs:
                     if key in self.fixed:
                         values[key] = self.fixed[key]
+                    elif self.nodes[key]["kind"]=="text-join":
+                        values[key] = tuple(1<<i for i in range(self.width))
                     elif key not in values:
                         values[key] = self.free()
-                elif len(refs)==1:
-                    values[key] = values[refs[0]]
                 else:
-                    left,right = map(values.__getitem__,refs)
-                    values[key] = tuple(self.advance(states,right) for states in left)
+                    states = values[refs[0]]
+                    for ref in refs[1:]:
+                        right = values[ref]
+                        states = tuple(self.advance(row,right) for row in states)
+                    values[key] = states
             states = 1<<self.initial
             for root in roots:
                 states = self.advance(states,values[root])
