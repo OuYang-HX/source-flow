@@ -53,6 +53,7 @@ def _replay(events, path, model, hidden):
     extra = ("otherAcquire",) if model == "typestate" else disposition.EXTRA.get(model, ())
     if model == "views":
         extra = ("otherAcquire","clear")
+        local_views = {}
     pending = None
     total = 0
     for event in events:
@@ -74,9 +75,15 @@ def _replay(events, path, model, hidden):
             return None
         if role=="derive" and model=="views":
             parent = event.get("parent")
-            if (idx != len(states) or len(sites)!=1 or idx>=32 or type(parent) is not int
-                    or parent not in slots.values() or states[parent]!="live"):
+            if (idx != len(states) or idx>=32 or type(parent) is not int
+                    or not 0 <= parent < idx or states[parent]!="live"
+                    or parent not in slots.values() and
+                       (len(sites)==1 or local_views.get(parent)!=sites[0])):
                 return None
+            if len(sites)>1:
+                # Only the creating call can refer to an unbound temporary.
+                # Returning a view adds a normal outer binding below.
+                local_views[idx] = sites[0]
             states.append("live")
         elif role in disposition.ACQUIRE:
             if idx != len(states) or len(sites) != 1 or idx >= 32:
@@ -87,6 +94,9 @@ def _replay(events, path, model, hidden):
         elif role == "bind":
             slot = event.get("slot")
             if type(slot) is not int or not 0 <= slot <= len(slots) or len(sites) != 2:
+                return None
+            if (model=="views" and idx in local_views and idx not in slots.values()
+                    and local_views[idx]!=sites[1]):
                 return None
             old = slots.get(slot)
             slots[slot] = idx
@@ -104,7 +114,8 @@ def _replay(events, path, model, hidden):
         elif role == "transition" and model == "typestate" and idx in slots.values():
             if states[idx] != "live":
                 return None
-        elif role in ("use", "clear", *disposition.RELEASE) and idx in slots.values():
+        elif role in ("use", "clear", *disposition.RELEASE) and (
+                idx in slots.values() or model=="views" and len(sites)>1 and local_views.get(idx)==sites[0]):
             if role in disposition.RELEASE:
                 if model == "peak-cost" and states[idx] == "released":
                     return None

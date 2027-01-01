@@ -1,8 +1,8 @@
 """Demand-driven effects on explicit, opaque handles in a straight-line prefix.
 
-Summaries map ordered events and one optional return to formal indices. Each
-call substitutes actuals, which need not be distinct. Only the caller can
-acquire fresh identities or lose its final binding by overwrite.
+Summaries map events and an optional return to formals or local view
+creations. Each invocation substitutes its own actuals and materializes
+fresh views. Only the outer function can acquire a new root.
 """
 from __future__ import annotations
 
@@ -61,6 +61,7 @@ class _Analysis:
         self.roles = {options[r]: r for r in ("acquire", "release", "use")}
         self.roles.update((name, role) for role, name in _extra(options))
         self.costs = [] if options["model"] == "peak-cost" else None
+        self.views = options["model"] == "views"
         for name, role in self.roles.items():
             _check(name in self.functions and self.functions[name] != owner,
                    "expected distinct local marker declarations")
@@ -95,7 +96,38 @@ class _Analysis:
         _check(key in env, "expected a previously bound handle")
         return env[key]
 
-    def invoke(self, node, env, *, value, root=False):
+    def _view_slot(self, root, ordinal):
+        if not root:
+            # Nonnegative indices name parameters. The one's complement of
+            # the creation's event ordinal is local to the current summary.
+            return ~ordinal
+        idx = len(self.states)
+        _bounded(idx < 32, "handle acquisition limit exceeded")
+        self.states.append("live")
+        return idx
+
+    def _instantiate(self, summary, actual, node, root, base):
+        """Rename symbolic creations while retaining the exact event order."""
+        made = {}
+        output = []
+        def project(slot):
+            if slot >= 0:
+                return actual[slot]
+            _check(slot in made, "view used before its creation")
+            return made[slot]
+        for item in summary.effects:
+            sites = (node,) + item.sites
+            if isinstance(item, _Derived):
+                parent = project(item.parent)
+                idx = self._view_slot(root, base+len(output))
+                made[item.slot] = idx
+                output.append(_Derived(item.role, idx, sites, parent))
+            else:
+                output.append(_Effect(item.role, project(item.slot), sites))
+        result = None if summary.returned is None else project(summary.returned)
+        return _Summary(tuple(output),result,summary.depth)
+
+    def invoke(self, node, env, *, value, root=False, base=0):
         self.charge()
         key, args = syntax.call(node, self.lang)
         name = key.decode("ascii")
@@ -116,25 +148,25 @@ class _Analysis:
             return _Summary((_Effect(role, idx, (node,)),), idx, 0)
         actual = tuple(self.read(env, arg) for arg in args)
         if role == "derive":
-            _check(root and value and len(actual)==1, "expected a local view of a bound drawing")
-            idx = len(self.states)
-            _bounded(idx < 32, "handle acquisition limit exceeded")
-            self.states.append("live")
+            _check(value and len(actual)==1, "expected a view of a bound drawing")
+            idx = self._view_slot(root,base)
             return _Summary((_Derived(role, idx, (node,), actual[0]),), idx, 0)
         if role:
             _check(not value and len(actual) == 1, "expected a marker statement")
             return _Summary((_Effect(role, actual[0], (node,)),), None, 0)
         summary = self.summary(target.unit, value)
         self.charge(sum(1 + len(item.sites) for item in summary.effects))
+        if self.views and summary.effects:
+            return self._instantiate(summary, actual, node, root, base)
         events = tuple(_Effect(item.role, actual[item.slot], (node,) + item.sites)
                        for item in summary.effects)
         result = None if summary.returned is None else actual[summary.returned]
         return _Summary(events, result, summary.depth)
 
-    def evaluate(self, expr, env, *, value, root=False):
+    def evaluate(self, expr, env, *, value, root=False, base=0):
         if value and expr.type == "identifier":
             return _Summary((), self.read(env, expr), 0)
-        return self.invoke(expr, env, value=value, root=root)
+        return self.invoke(expr, env, value=value, root=root, base=base)
 
     def summary(self, fn, value):
         _check(fn not in self.active, "recursive handle helper")
@@ -154,7 +186,7 @@ class _Analysis:
         for stmt in rows:
             self.charge()
             dest, expr, mode = syntax.statement(stmt, self.lang)
-            result = self.evaluate(expr, env, value=dest is not None)
+            result = self.evaluate(expr, env, value=dest is not None, base=len(effects))
             effects.extend(result.effects)
             depth = max(depth, 1 + result.depth)
             _bounded(len(effects) <= 96, "handle effect limit exceeded")
@@ -164,7 +196,7 @@ class _Analysis:
                 env[label] = result.returned
         projection = None
         if returned is not None:
-            out = self.evaluate(returned, env, value=True)
+            out = self.evaluate(returned, env, value=True, base=len(effects))
             effects.extend(out.effects)
             _bounded(len(effects) <= 96, "handle effect limit exceeded")
             depth = max(depth, 1 + out.depth)

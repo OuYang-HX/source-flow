@@ -1,0 +1,59 @@
+{
+  "answers": {
+    "counts": {
+      "nested": {
+        "calibration": {
+          "fp": 100,
+          "guardFailures": 0,
+          "guards": 70,
+          "inputs": 260,
+          "regular": 190,
+          "selected": 260,
+          "tp": 90,
+          "unknown": 190
+        },
+        "heldout": {
+          "fp": 90,
+          "guardFailures": 0,
+          "guards": 110,
+          "inputs": 300,
+          "regular": 190,
+          "selected": 300,
+          "tp": 100,
+          "unknown": 190
+        }
+      },
+      "one": {
+        "calibration": {
+          "fp": 100,
+          "guardFailures": 0,
+          "guards": 70,
+          "inputs": 260,
+          "regular": 190,
+          "selected": 260,
+          "tp": 90,
+          "unknown": 190
+        },
+        "heldout": {
+          "fp": 90,
+          "guardFailures": 0,
+          "guards": 110,
+          "inputs": 300,
+          "regular": 190,
+          "selected": 300,
+          "tp": 100,
+          "unknown": 190
+        }
+      }
+    },
+    "proof": "2bb431c37aba6d8501e1c8a8bf05ae3e4cd028d64c8c4c403186b02a70e39c82"
+  },
+  "engine": "ebce6b7c272b60e8cf78c92fe8312f320e0fea286c9d8027c1fa442bb53e3323",
+  "inputs": "85468179ee0576f57f88ea31b1be9e3942884f953c5e9c717cfd03c67361b9fe",
+  "script": "43aa53621de37f42410cb47ff7506f27750df279d48c42f743ea1713312a32a9",
+  "source": "49c2b005522eb2b360ac7b18c1279b52e771fcdec6853d3af15d5c06887a6a71",
+  "timesNs": {
+    "nested": 1057147400,
+    "one": 1099434900
+  }
+}
