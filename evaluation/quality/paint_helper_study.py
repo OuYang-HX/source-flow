@@ -6,6 +6,7 @@ from pathlib import Path
 from time import perf_counter_ns
 
 from evaluation.cwe.replay import engine_digest
+from jstring.review import review
 from jstring.review_context import context_json
 from . import atlas, branch_probe, measure_study, paint_helper_cases, question_panel as panel
 from .replay import _check
@@ -36,9 +37,15 @@ def collect(rows):
         if k not in reached:
             continue
         hit = next(h for h in hits[k] if h == panel.position(c))
+        raw = c["source"].encode()
+        a, b, lo, hi = hit
+        capture = dict(text=raw[lo:hi].decode(), range=dict(byteOffset=dict(start=lo, end=hi)))
+        record = dict(file=c["file"], ruleId=panel.calls.label(c), text=raw[a:b].decode(),
+                      range=dict(byteOffset=dict(start=a, end=b)), metaVariables=dict(single={"X": capture}))
         for mode in list(OPTIONS)[::1 if i % 2 else -1]:
             start = perf_counter_ns()
-            report = panel._review(dict(c, options=OPTIONS[mode]), hit)
+            report = review(None, {c["file"]: raw}, [record], captures="X", facts=c["fact"],
+                            contract=OPTIONS[mode], include_values=True)
             first = perf_counter_ns()
             plain = context_json(report)
             filtered = context_json(report, queue=QUEUE)
