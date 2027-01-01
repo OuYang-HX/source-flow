@@ -1,0 +1,110 @@
+"""Resolve a demanded, explicitly initialized local field or mapping item.
+
+Member names are private lookup keys. Only their source positions enter a
+report. The array and record modes share the same bounded prefix replay.
+"""
+from dataclasses import dataclass
+
+from . import object_syntax as syntax
+from .argument_sources import _at
+from .decision_errors import Exhausted
+from .model import children
+from .operand_cells import _Prefix, _need
+from .scalar import _JS
+
+
+@dataclass
+class _Record:
+    site: object
+    cells: dict
+    declared: set | None = None
+    by_value = False
+
+
+def _plain_class(query, node):
+    # Resolve a single top-level, field-only Java class from this source.
+    # Reject inheritance and hidden initialization, even on unselected fields.
+    hint = node.child_by_field_name("type")
+    _need(hint and hint.type == "type_identifier" and syntax.members(node, "java") == (),
+          "expected a plain local object creation")
+    owner = query.unit.node.parent.parent
+    root = owner.parent
+    _need(owner.type == "class_declaration" and root and root.type == "program")
+    if root.named_child_count > 256 or owner.named_child_count > 128:
+        raise Exhausted("field declaration search limit exceeded")
+    body = owner.child_by_field_name("body")
+    if body.named_child_count > 256:
+        raise Exhausted("field scope limit exceeded")
+    query.spend(root.named_child_count + body.named_child_count)
+    _need(not any(t.type.endswith("_declaration") and t.type not in {
+        "method_declaration", "field_declaration", "constructor_declaration"} for t in children(body)))
+    matches = [c for c in children(root) if c.type == "class_declaration"
+               and c.child_by_field_name("name").text == hint.text]
+    _need(len(matches) == 1 and not matches[0].has_error, "unresolved local record class")
+    cls = matches[0]
+    if cls.descendant_count > 1024:
+        raise Exhausted("field layout limit exceeded")
+    query.spend(cls.descendant_count)
+    _need(all(c.type in {"modifiers", "identifier", "class_body"} for c in children(cls)))
+    names = set()
+    for field in children(cls.child_by_field_name("body")):
+        _need(field.type == "field_declaration" and
+              field.child_by_field_name("type").text in (b"int", b"boolean", b"String"),
+              "expected only plain scalar fields")
+        for child in children(field):
+            if child.type == "modifiers":
+                _need(all(t.type in {"public", "private", "protected"} or t.is_extra for t in child.children))
+        for decl in field.children_by_field_name("declarator"):
+            name = decl.child_by_field_name("name")
+            _need(name and not decl.child_by_field_name("dimensions") and not decl.child_by_field_name("value"))
+            token = name.text.decode()
+            _need(token not in names)
+            names.add(token)
+    _need(names and len(names) <= 64)
+    return names
+
+
+class _Fields(_Prefix):
+    reads = stores = {"field_access", "member_expression", "subscript", "subscript_expression", "index_expression"}
+    allocations = {"object_creation_expression", "dictionary", "object", "composite_literal"}
+
+    def initialize(self, value):
+        if self.lang == "java":
+            return _Record(value, {}, _plain_class(self.query, value))
+        self.check(value)
+        if self.lang == "go":
+            spec = value.child_by_field_name("type")
+            _need(spec and spec.type == "map_type" and spec.child_by_field_name("key").text == b"string"
+                  and spec.child_by_field_name("value").text in (b"int", b"bool", b"string"))
+        items = syntax.members(value, self.lang)
+        _need(items is not None and all(v.type != "shorthand_property_identifier" for _, v in items),
+              "expected distinct explicit mapping entries")
+        return _Record(value, {k: (v, v) for k, v in items})
+
+    def access(self, node):
+        pair = syntax.access(node, self.lang)
+        _need(pair and pair[0].type == "identifier" and pair[1] is not None, "expected a literal field key")
+        base, key = pair
+        slot = self.bindings.declaration(base)
+        _need(slot in self.objects, "unknown record receiver")
+        record, via = self.objects[slot]
+        if self.lang == "java":
+            _need(key in record.declared, "field outside the supplied record")
+        elif self.lang in _JS:
+            _need(key != "__proto__" and key in record.cells, "expected an own data property")
+        else:
+            _need(key.startswith("s:"), "expected an explicit string key")
+        return record, via, key
+
+    def read(self, node, row, record, key):
+        _need(key in record.cells, "no verified write to this member")
+        parts = children(node)
+        _need(len(parts) == 2)
+        row["member"] = _at(self.query.file, parts[1])
+        return "field", [record.cells[key]]
+
+
+def resolve(query, node, row):
+    if node.type in _Fields.reads:
+        return _Fields(query).lookup(node, row)
+    return None

@@ -65,9 +65,11 @@ def dependencies(nodes, roots, slots, *, conditions=False):
 
 
 class _Entry(_Snapshot):
-    storage = False
+    storage = None
 
     def prepare_roots(self, roots, argument):
+        if self.storage == "fields" and self.unit.lang in {"rust", "c", "cpp"}:
+            raise Unsupported("no native field layout for this language")
         if self.storage and self.unit.lang in {"go", "rust", "c", "cpp"}:
             from .native_cells import view
             self.unit = view(self)
@@ -79,7 +81,10 @@ class _Entry(_Snapshot):
 
     def children(self, node, row):
         if self.storage:
-            from .operand_cells import resolve
+            if self.storage == "fields":
+                from .operand_fields import resolve
+            else:
+                from .operand_cells import resolve
             access = resolve(self, node, row)
             if access is not None:
                 return access
@@ -161,7 +166,7 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
         query = cls(ArgumentSources(callers), file, callers.unit_for(owner, lang))
         if conditions:
             query.controls = {}
-        query.storage = "storage" in contract
+        query.storage = contract.get("storage")
         query.boundary = (source, decl)
         query.locals_pending = set()
         query.direct_names = query.eager = True
@@ -184,7 +189,10 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
                              "direct name-preserving calls in the supplied snapshot, primitive operations",
                              "no implicit control, dynamic dispatch, hidden aliases or concurrent effects",
                              "structural occurrence only, independent of reachability and cancellation"])
-    if query.storage:
+    if query.storage == "fields":
+        result.update(storage="fields")
+        result["assumptions"].append("ordinary fresh records, scalar fields, no hidden effects, on a normal read")
+    elif query.storage:
         result.update(storage="indexed")
         result["assumptions"].append("ordinary fresh scalar arrays and lists, no hidden mutations, on a normal read")
     if returning:

@@ -247,7 +247,8 @@ def _bind(ev, file, node, fact, obj):
         from .call_contexts import _IDENTIFIER
         keys = ["entry", "inputMask", "outputMask"]
         if "storage" in obj:
-            _require(type(obj["storage"]) is str and obj["storage"] == "indexed", "expected indexed storage")
+            _require(type(obj["storage"]) is str and obj["storage"] in ("indexed", "fields"),
+                     "expected indexed or fields storage")
             keys.append("storage")
         if "selection" in obj:
             _require(type(obj["selection"]) is str and obj["selection"] == "return" and obj.get("outputMask") == 1,

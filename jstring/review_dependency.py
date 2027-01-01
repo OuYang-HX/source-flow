@@ -25,7 +25,7 @@ def check(f, side, path):
     nodes, roots = f.get("nodes"), f.get("roots")
     masks = f.get("dependencies")
     returning = "selection" in f
-    if "storage" in f and f["storage"] != "indexed":
+    if "storage" in f and f["storage"] not in ("indexed", "fields"):
         return "unverified", None
     if (f.get("scope") != "snapshot-return-components" or not _inside(entry, parameters)
             or not _inside(site, arguments, allow_tail=returning) or site["file"] != path or site["byteOffset"] != side.get("byteOffset")

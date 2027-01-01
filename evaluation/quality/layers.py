@@ -31,7 +31,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "entry_slots": "980e2d696706f774434a8b999bfbde501732c20be0cc85c10ab736687472685a",
           "choice_slots": "fe4a8f5f11f1f34847c9d35f44789ccc029fd910e080b7aebce7eeb86be0d6a1",
           "cell_flow": "bd16c2e017d434094539d6abe1b1bdc96a9cabf9b1c1b9c8e811131400ce6c81",
-          "value_cells": "f009f2e8ab851891fef95648b1e6138f5aaf9c7cbfdf6ff2d89d4f66312e7231"}
+          "value_cells": "f009f2e8ab851891fef95648b1e6138f5aaf9c7cbfdf6ff2d89d4f66312e7231",
+          "field_reads": "7b1e83f8091ef49b24abe2d085a47bf9c98c954ad642cdc0913d28d13ad53325"}
 
 
 def measures(folder):

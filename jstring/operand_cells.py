@@ -106,12 +106,16 @@ def _literal(node, lang):
 
 
 class _Prefix:
+    reads = _ACCESS | {"field_access"}
+    stores = _ACCESS
+    allocations = _ALLOC
+
     def __init__(self, query):
         self.query = query
         self.ir = query.unit.ir
         self.lang = query.unit.lang
         self.bindings = self.ir.bindings
-        self.arrays = {}
+        self.objects = {}
         self.created = 0
 
     def check(self, expr, focus=None):
@@ -125,10 +129,10 @@ class _Prefix:
                 _need(node.child_count and node.child(0).type != "delete")
             if node.type in _CALL:
                 _need(focus is not None and _contains(node, focus), "unverified call before indexed read")
-            if node.type == "identifier" and self.bindings.declaration(node) in self.arrays:
+            if node.type == "identifier" and self.bindings.declaration(node) in self.objects:
                 parent = node.parent
-                _need(parent and parent.type in _ACCESS | {"field_access"}
-                      and children(parent)[0] == node, "array reference may escape")
+                _need(parent and parent.type in self.reads
+                      and children(parent)[0] == node, "storage reference may escape")
             if node.child_count > 256:
                 raise Exhausted("indexed expression size limit exceeded")
             todo.extend(children(node))
@@ -137,8 +141,8 @@ class _Prefix:
         items = children(node)
         _need(len(items) == 2 and items[0].type == "identifier")
         slot = self.bindings.declaration(items[0])
-        _need(slot in self.arrays, "unknown indexed receiver")
-        array, via = self.arrays[slot]
+        _need(slot in self.objects, "unknown indexed receiver")
+        array, via = self.objects[slot]
         if node.type == "field_access":
             _need(self.lang == "java" and items[1].text == b"length" and array.bound)
             return array, via, None
@@ -162,7 +166,7 @@ class _Prefix:
         _need(not a.compound and not ins.conditional and a.value is not None)
         value = _strip(a.value)
         if a.kind == "store":
-            _need(a.target.type in _ACCESS)
+            _need(a.target.type in self.stores)
             array, _, index = self.access(a.target)
             self.check(value)
             if index not in array.cells and len(array.cells) >= 64:
@@ -174,22 +178,35 @@ class _Prefix:
             decl = ins.slot.parent.parent
             token = decl.child_by_field_name("kind")
             _need(not token or token.type != "const")
-        if value.type == "identifier" and self.bindings.declaration(value) in self.arrays:
-            original, _ = self.arrays[self.bindings.declaration(value)]
+        if value.type == "identifier" and self.bindings.declaration(value) in self.objects:
+            original, _ = self.objects[self.bindings.declaration(value)]
             _need(self.lang not in {"c", "cpp"}, "possible pointer conversion")
             if original.by_value:
                 self.reserve()
                 # The element expressions and their write sites are immutable.
                 # Subsequent writes to either array replace only its own entries.
                 original = replace(original, cells=original.cells.copy())
-            self.arrays[ins.slot] = original, a.target
+            self.objects[ins.slot] = original, a.target
         else:
-            self.check(value)
-            if value.type in _ALLOC:
+            if value.type in self.allocations:
                 self.reserve()
-                self.arrays[ins.slot] = _literal(value, self.lang), a.target
+                self.objects[ins.slot] = self.initialize(value), a.target
             else:
-                self.arrays.pop(ins.slot, None)
+                self.check(value)
+                self.objects.pop(ins.slot, None)
+
+    def initialize(self, value):
+        self.check(value)
+        return _literal(value, self.lang)
+
+    def read(self, node, row, array, index):
+        if index is None:
+            return "array-length", [(array.bound, None)]
+        row["index"] = index
+        if index in array.cells:
+            return "element", [array.cells[index]]
+        _need(array.bound is not None and array.length is not None)
+        return "default-element", [(array.bound, None)]
 
     def lookup(self, node, row):
         block = 0
@@ -205,13 +222,7 @@ class _Prefix:
                     array, via, index = self.access(node)
                     point = self.query.file
                     row.update(allocation=_at(point, array.site), receiver=_at(point, via))
-                    if index is None:
-                        return "array-length", [(array.bound, None)]
-                    row["index"] = index
-                    if index in array.cells:
-                        return "element", [array.cells[index]]
-                    _need(array.bound is not None and array.length is not None)
-                    return "default-element", [(array.bound, None)]
+                    return self.read(node, row, array, index)
                 self.update(ins)
             edges = self.ir.succ[block]
             _need(len(edges) == 1 and edges[0][1] == "next", "nonlinear indexed prefix")
