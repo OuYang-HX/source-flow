@@ -108,12 +108,12 @@ def inspect(evidence,path,policy,site,verify):
     return calls
 
 
-def solve(program,routes,contract):
+def solve(program,routes,contract,lang=None):
     """The same root integer on two different call paths is two observations."""
     results = []
     pieces = []
     by_route = []
-    machine = Machine(contract)
+    machine = Machine(contract,lang)
     for index,route in enumerate(routes):
         parts = machine.parts(program,route)
         if not parts:

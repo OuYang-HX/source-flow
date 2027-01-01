@@ -29,6 +29,9 @@ def bind(obj):
         limits += ("minAllowed","maxAllowed")
     extra = [key for key in ("helpers","callers") if not sql and key in obj]
     fields = ["column"] if sql else ["argument"] if mode=="argument" else []
+    if "arithmetic" in obj:
+        _require(mode!="where" and obj["arithmetic"]=="finite","expected finite integer arithmetic")
+        fields.append("arithmetic")
     _shape(obj,"selection",*fields,*limits,*extra)
     for key in extra:
         _require(obj[key]=="locals","expected same-file integer calls")
@@ -101,6 +104,8 @@ def _assumptions(policy):
         notes.append("zero-based index before any Rust usize conversion, not runtime failure semantics")
     if policy["selection"]=="divisor":
         notes.append("zero right operand only, no evaluation of division or remainder")
+    if "arithmetic" in policy:
+        notes.append("all declared integers checked individually, no fractional or signed-zero distinction")
     return notes
 
 
@@ -124,7 +129,7 @@ def describe(flow,file,node,unit,*,contract):
             upward,helpers = "callers" in contract,"helpers" in contract
             table = module(flow.ev,file,unit.lang,unit.node) if helpers or upward else None
             need(not table or unit.lang!="go" or "int" not in table,"shadowed Go integer type")
-            shared = Expansion(table if helpers else None)
+            shared = Expansion(table if helpers else None,"arithmetic" in contract)
             from .range_locations import locate
             expr = node
             if formula and node.type in ("return_statement","return_expression"):
@@ -155,9 +160,9 @@ def describe(flow,file,node,unit,*,contract):
                 routes = range_callers.lower_routes(unit.node,unit.lang,table,shared,lower.arity)
                 evidence = dict(owner=position(unit.node),parameters=lower.formals,program=program,routes=routes)
                 calls.extend(range_callers.inspect(evidence,file,contract,position(call),_program_sites))
-                result = range_callers.solve(program,routes,execution)
+                result = range_callers.solve(program,routes,execution,unit.lang)
             else:
-                result = Machine(execution).solve(program)
+                result = Machine(execution,unit.lang).solve(program)
                 evidence = dict(parameter=lower.parameter,program=program)
             if contract["selection"]=="divisor":
                 result = range_divisors.classify(result)
@@ -297,10 +302,10 @@ def check(f,side,path,*,change=False):
                 from . import range_callers
                 need("parameter" not in f)
                 calls.extend(range_callers.inspect(f,path,policy,site,_program_sites))
-                expected = range_callers.solve(f["program"],f["routes"],execution)
+                expected = range_callers.solve(f["program"],f["routes"],execution,side["language"])
             else:
                 need(_point(f["parameter"],path) and f["parameter"]["byteOffset"]["end"]<=at["start"])
-                expected = Machine(execution).solve(f["program"])
+                expected = Machine(execution,side["language"]).solve(f["program"])
             if policy["selection"]=="divisor":
                 expected = range_divisors.classify(expected)
             if formula:

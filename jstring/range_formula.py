@@ -1,6 +1,6 @@
 """Check the observed integer against a declared scale and offset."""
 from .loop_intervals import _at, _partition
-from .range_program import LOW, HIGH, Machine, limit, need, summarize
+from .range_program import LOW, HIGH, Machine, limit, merge, need, summarize
 from .structure import position
 
 
@@ -61,7 +61,8 @@ def _projection(ev,file,node,policy):
         tokens = _parts(expr)
         if expr.type=="parenthesized_expression" and len(tokens)==3:
             return term(tokens[1],depth+1)
-        need(expr.type=="binary_expression" and len(tokens)==3 and tokens[1].type in ("+","-","*"),
+        ops = ("+","-","*","/","%") if policy.get("arithmetic")=="finite" else ("+","-","*")
+        need(expr.type=="binary_expression" and len(tokens)==3 and tokens[1].type in ops,
              "unsupported integer projection")
         return [tokens[1].type,term(tokens[0],depth+1),term(tokens[2],depth+1)]
 
@@ -80,10 +81,10 @@ def project(ev,file,node,policy):
 
 
 def solve(data,contract):
-    lo,hi = contract["minParameter"],contract["maxParameter"]
     policy = execution(contract)
-    form = Machine(policy).term(data["projection"],(lo,hi,((1,0),)))
-    return classify(summarize([(lo,hi,form)],policy),contract)
+    machine = Machine(policy,"sql")
+    parts = [(*s[:2],machine.term(data["projection"],s)) for s in machine.inputs()]
+    return classify(summarize(merge(parts),policy),contract)
 
 
 def verify_projection(f,path,site,contract):

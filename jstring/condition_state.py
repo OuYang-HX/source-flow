@@ -16,7 +16,9 @@ def bind(obj):
     sql = "column" in obj
     _require(not sql or obj["property"]!="can-fail","assertions are not SQL predicates")
     extra = ["column"] if sql else [k for k in ("helpers","callers") if k in obj]
-    _shape(obj,"property","minParameter","maxParameter",*extra)
+    arithmetic = ["arithmetic"] if not sql and "arithmetic" in obj else []
+    _shape(obj,"property","minParameter","maxParameter",*extra,*arithmetic)
+    _require(not arithmetic or obj["arithmetic"]=="finite","expected finite integer arithmetic")
     _int(obj["minParameter"],LOW,HIGH)
     _int(obj["maxParameter"],LOW,HIGH)
     _require(obj["minParameter"]<=obj["maxParameter"],"empty condition input domain")
@@ -73,14 +75,14 @@ def _collect(policy,groups):
                 firstUnknown=first["unknown"],**extra)
 
 
-def _solve(policy,evidence):
+def _solve(policy,evidence,lang):
     if "column" in policy:
         plan = evidence["filter"]
         _check_partition(plan,policy)
         groups = [sorted((a,b,truth) for k,truth in (("ranges","true"),("falseRanges","false"),
                           ("unknownRanges","unknown")) for a,b in plan[k])]
     else:
-        machine = Machine(dict(policy,selection="condition",argument=0))
+        machine = Machine(dict(policy,selection="condition",argument=0),lang)
         groups = []
         for route in evidence.get("routes",[()]):
             parts = machine.parts(evidence["program"],route)
@@ -129,7 +131,7 @@ def _lower(flow,file,node,unit,policy):
         guard = node.child_by_field_name("condition")
         need(guard,"missing comparison")
     need(not table or lang!="go" or "int" not in table,"shadowed Go integer type")
-    shared = Expansion(table if helpers else None)
+    shared = Expansion(table if helpers else None,"arithmetic" in policy)
     lower = Lower(unit.node,lang,node,expansion=shared,inner=callers,focus=guard,context="condition")
     ev = dict(testSite=position(guard),program=lower.program())
     if callers:
@@ -152,7 +154,7 @@ def describe(flow,file,node,unit,*,contract):
                     _lower(flow,file,node,unit,contract))
         data = dict(kind="condition-state",complete=True,status="solved",reasons=[],
                     assumptions=_notes(contract),site=_at(file,node),policy=contract,
-                    **evidence,**_solve(contract,evidence))
+                    **evidence,**_solve(contract,evidence,unit.lang))
         data["evidenceTag"] = digest(data)
         return data
     except (Unsupported,Exhausted) as issue:
@@ -177,7 +179,7 @@ def check(f,side,path,*,change=False):
              and at["byteOffset"]==side["byteOffset"])
         calls = _inspect(f,dict(line=at["line"],byteOffset=at["byteOffset"]),path,policy)
         need(digest(calls)==digest(f.get("calls",[])))
-        expected = _solve(policy,f)
+        expected = _solve(policy,f,side["language"])
         need(digest(expected)==digest({k:f[k] for k in expected}))
         need(f["evidenceTag"]==digest({k:v for k,v in f.items() if k!="evidenceTag"}))
         return None,policy

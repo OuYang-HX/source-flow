@@ -31,8 +31,9 @@ def _contains(outer,inner):
 
 class Expansion:
     """Share budgets, never share a symbol table or parameter slots."""
-    def __init__(self,table):
+    def __init__(self,table,finite=False):
         self.table = table
+        self.finite = finite
         self.calls = self.steps = 0
 
     def charge(self):
@@ -141,7 +142,8 @@ class Lower:
         if kind in ("unary_expression","unary_operator") and len(tokens)==2 and tokens[0].text==b"-":
             return ["neg",self.term(tokens[1],depth+1)]
         need(kind in ("binary_operator","binary_expression") and len(tokens)==3
-             and tokens[1].text in (b"+",b"-",b"*"),"unsupported integer expression")
+             and (tokens[1].text in (b"+",b"-",b"*") or self.shared.finite and
+                  tokens[1].text in (b"/",b"//",b"%")),"unsupported integer expression")
         return [tokens[1].text.decode(),self.term(tokens[0],depth+1),self.term(tokens[2],depth+1)]
 
     def test(self,node,depth=0):

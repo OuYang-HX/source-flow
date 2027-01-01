@@ -10,6 +10,7 @@ from .review_contract import _FIELDS
 # Binding them here would load analysis implementations just to list names.
 _EXAMPLES = {
     "guarded_range": [
+        dict(selection="value",arithmetic="finite",minParameter=-8,maxParameter=8,minAllowed=0,maxAllowed=64),
         dict(selection="formula",scale=3,offset=2,minParameter=-12,maxParameter=15),
         dict(selection="formula",scale=3,offset=2,minParameter=-12,maxParameter=15,column="x"),
         dict(selection="value",minParameter=-20,maxParameter=30,minAllowed=0,maxAllowed=7),
@@ -21,6 +22,7 @@ _EXAMPLES = {
         dict(selection="argument",argument=0,minParameter=-100,maxParameter=100,minAllowed=0,maxAllowed=7),
         dict(selection="where",column="tone",minParameter=-20,maxParameter=30,minAllowed=0,maxAllowed=7)],
     "condition_state": [
+        dict(property="always-false",arithmetic="finite",minParameter=-8,maxParameter=8),
         dict(property="can-fail",minParameter=-12,maxParameter=15),
         dict(property="always-true",minParameter=-12,maxParameter=15),
         dict(property="always-false",minParameter=-12,maxParameter=15,column="tone"),

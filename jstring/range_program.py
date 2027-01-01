@@ -34,11 +34,36 @@ def merge(states):
 
 
 class Machine:
-    def __init__(self,contract):
+    def __init__(self,contract,lang=None):
         self.contract = contract
+        self.lang = lang
+        self.finite = contract.get("arithmetic")=="finite"
         self.work = 16384
         self.reached = []
         self.next_arity = None
+
+    def inputs(self):
+        lo,hi = self.contract["minParameter"],self.contract["maxParameter"]
+        if self.finite:
+            limit(hi-lo<256)
+            return [(x,x,((0,x),)+(None,)*31) for x in range(lo,hi+1)]
+        return [(lo,hi,((1,0),)+(None,)*31)]
+
+    def quotient(self,op,left,right):
+        need(right!=0,"reachable zero divisor in integer arithmetic")
+        if self.lang=="python":
+            need(op in ("%","//"),"floating division is outside the integer model")
+            return left%right if op=="%" else left//right
+        need(op in ("/","%"))
+        if self.lang in ("javascript","typescript","tsx","arkts"):
+            need(op=="%" or left%right==0,"non-integral Number division")
+        else:
+            need(self.lang in ("java","c","cpp","go","rust","sql"),"unknown integer division model")
+            need((left,right)!=(LOW,-1),"signed division overflow")
+        q = abs(left)//abs(right)
+        if (left<0)!=(right<0):
+            q = -q
+        return left-q*right if op=="%" else q
 
     def charge(self,depth):
         self.work -= 1
@@ -62,12 +87,15 @@ class Machine:
             need(len(expr)==2)
             form = -a,-b
         else:
-            need(len(expr)==3 and op in ("+","-","*"))
+            need(len(expr)==3 and (op in ("+","-","*") or self.finite and op in ("/","//","%")))
             c,d = self.term(expr[2],state,depth+1)
             if op=="+":
                 form = a+c,b+d
             elif op=="-":
                 form = a-c,b-d
+            elif op in ("/","//","%"):
+                need(a==c==0)
+                form = 0,self.quotient(op,b,d)
             elif not (a and c):
                 form = a*d+c*b,b*d
             elif lo==hi:
@@ -191,8 +219,7 @@ class Machine:
         return states
 
     def parts(self,program,frames=()):
-        c = self.contract
-        states = [(c["minParameter"],c["maxParameter"],((1,0),)+(None,)*31)]
+        states = self.inputs()
         for frame in frames:
             self.next_arity = frame["expected"]
             self.reached = []
