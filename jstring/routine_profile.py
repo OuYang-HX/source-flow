@@ -6,7 +6,7 @@ from .guards import _strip
 from .model import children
 from .structure import position
 
-GROUPS = ("all", "control", "switches", "exceptions", "comparisons", "calls")
+GROUPS = ("all", "control", "switches", "exceptions", "comparisons", "calls", "results")
 _BOUNDARIES = {"class_declaration", "enum_declaration", "interface_declaration", "annotation_type_declaration",
                "record_declaration", "class_body", "lambda_expression", "method_declaration",
                "constructor_declaration", "compact_constructor_declaration"}
@@ -36,7 +36,11 @@ def _events(root, group):
     out = []
     comparisons = Comparisons() if group in ("all", "comparisons") else None
     flow, switches = group in ("all", "control"), group in ("all", "switches")
-    calls, handlers = group in ("all", "calls"), group in ("all", "exceptions")
+    results = None
+    if group == "results":
+        from .result_shapes import JavaResults
+        results = JavaResults(root)
+    calls, handlers = group in ("all", "calls", "results"), group in ("all", "exceptions")
 
     def emit(tag, node, *support):
         if len(out) >= 256:
@@ -63,7 +67,12 @@ def _events(root, group):
         if calls and kind == "expression_statement":
             items = children(node)
             if len(items) == 1 and items[0].type == "method_invocation":
-                emit("discardedCall", items[0])
+                if results is None:
+                    emit("discardedCall", items[0])
+                else:
+                    shape, support = results.classify(items[0])
+                    tag = {"value":"discardedValue", "void":"voidCall", "unknown":"unknownResult"}[shape]
+                    emit(tag, items[0], *support)
         test = None
         if flow:
             if kind in _CONTROLS:
@@ -87,10 +96,12 @@ def describe(node, lang, *, group):
         if node.descendant_count > 8192 or node.end_byte-node.start_byte > 262144:
             raise Exhausted("routine profile syntax limit exceeded")
         events = _events(node, group)
+        extra = (["closed well-typed single Java file, ordinary top-level classes and explicit return types",
+                  "no implicit overload candidates or generated methods"] if group == "results" else [])
         return dict(kind="routine-profile", complete=True, status="solved", reasons=[], group=group,
                     site=position(node), events=events, counts=dict(Counter(e["tag"] for e in events)),
                     assumptions=["ordinary Java syntax, declaration spelling only, no class-path lookup",
                                  "statement shapes excluding nested types and lambdas",
-                                 "no inference of author intent, run-time reachability or effects"])
+                                 "no inference of author intent, run-time reachability or effects", *extra])
     except (Exhausted, Unsupported) as exc:
         return dict(unknown(str(exc)), status=exc.reason.value)

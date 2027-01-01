@@ -21,6 +21,7 @@ class InterleavingContract:
 
     Owners are 0 for available, 1 for the first lane and 2 for the peer.
     A signed action takes (+k) or returns (-k) token k. Zero is ordinary.
+    window_start optionally selects an earlier zero-based first-lane event.
     """
     file: str
     node: Node
@@ -28,11 +29,13 @@ class InterleavingContract:
     peer: Node
     lanes: tuple[tuple[tuple[Node, int], ...], ...]
     initial: tuple[int, ...]
+    window_start: int | None = None
 
 
 _STEPS = 12
 _TOKENS = 4
 _STATES = 2 * (_STEPS + 1) ** 2
+_REGIONS = ("before", "inside", "after", "unobserved")
 _ASSUMPTIONS = (
     "one independent entry per lane",
     "ordinary atomic steps return normally without other effects or reentry",
@@ -216,10 +219,50 @@ def _holdings(sequence, lane, initial):
     return masks
 
 
-def _search(actions, selected, initial):
+class _Window:
+    """Retain a replayable prefix per reachable peer position in the order graph.
+
+    All incoming edges precede a state in breadth-first expansion. Holdings and
+    enabled steps depend only on the two progress counts, so one representative
+    per position suffices. Before the peer there is just one history. Afterwards
+    there are at most three across both orders for a given pair of counts.
+    """
+
+    def __init__(self, start, index, end):
+        _require(type(index) is int and 0 <= index < end,
+                 "window start must precede the selected first-lane event")
+        self.index = index
+        self.end = end
+        self.paths = {start: {"unobserved": ()}}
+        self.proofs = {}
+
+    def advance(self, state, successor, lane, peer_step):
+        paths = self.paths.setdefault(successor, {})
+        for region, schedule in self.paths[state].items():
+            if peer_step:
+                # state[0] counts completed events immediately before the peer.
+                region = ("before" if state[0] <= self.index else
+                          "inside" if state[0] <= self.end else "after")
+            if region not in paths:
+                paths[region] = schedule + (lane,)
+
+    def terminal(self, state):
+        for region, schedule in self.paths[state].items():
+            if state[2] == "unobserved":
+                region = "unobserved"
+            if region not in self.proofs:
+                self.proofs[region] = dict(region=region, schedule=list(schedule), progress=list(state[:2]))
+
+    def result(self):
+        regions = [r for r in _REGIONS if r in self.proofs]
+        return dict(startIndex=self.index, regions=regions, witnesses=[self.proofs[r] for r in regions])
+
+
+def _search(actions, selected, initial, window_start=None):
     """Acyclic product of two prefixes. Distinguish both joint visit orders."""
     holdings = [_holdings(sequence, i, initial) for i, sequence in enumerate(actions, 1)]
     start = (0, 0, "unobserved")
+    window = None if window_start is None else _Window(start, window_start, selected[0])
     parents, pending = {start: None}, [start]
     witnesses, waiting = [], {}
     transitions = 0
@@ -256,18 +299,25 @@ def _search(actions, selected, initial):
                 _require(len(parents) < _STATES, "interleaving state limit exceeded")
                 parents[successor] = state, i + 1
                 pending.append(successor)
+            if window is not None:
+                window.advance(state, successor, i + 1, i == 1 and at == selected[1])
         if not advanced:
             _require(len(witnesses) < 96, "terminal witness limit exceeded")
             witnesses.append(proof(state, held, blocked))
+            if window is not None:
+                window.terminal(state)
         elif blocked and blocked[0] not in waiting:
             waiting[blocked[0]] = proof(state, held, blocked)
     _require(witnesses, "no maximal interleaving")
     statuses = {"blocked" if w["blocked"] else "finish" for w in witnesses}
     orders = {w["order"] for w in witnesses} - {"unobserved"}
-    return dict(status="mixed" if len(statuses) > 1 else next(iter(statuses)),
-                order="both" if len(orders) > 1 else next(iter(orders), "unobserved"),
-                states=len(parents), transitions=transitions, witnesses=witnesses,
-                waiting=[waiting[k] for k in sorted(waiting)])
+    result = dict(status="mixed" if len(statuses) > 1 else next(iter(statuses)),
+                  order="both" if len(orders) > 1 else next(iter(orders), "unobserved"),
+                  states=len(parents), transitions=transitions, witnesses=witnesses,
+                  waiting=[waiting[k] for k in sorted(waiting)])
+    if window is not None:
+        result["window"] = window.result()
+    return result
 
 
 def describe(flow, file, node, unit, *, contract: InterleavingContract | None = None):
@@ -275,7 +325,7 @@ def describe(flow, file, node, unit, *, contract: InterleavingContract | None = 
     try:
         lanes, selected = _validate(flow, file, node, unit, contract)
         actions = tuple(tuple(step["action"] for step in lane) for lane in lanes)
-        summary = _search(actions, selected, contract.initial)
+        summary = _search(actions, selected, contract.initial, contract.window_start)
         return dict(kind="interleavings", complete=True, reasons=[], assumptions=list(_ASSUMPTIONS),
                     target=lanes[0][selected[0]], peer=lanes[1][selected[1]],
                     lanes=lanes, initial=list(contract.initial), **summary)

@@ -770,7 +770,12 @@ def _bind(ev, file, node, fact, obj):
         return describe, model(file, node, tuple(pairs))
     if fact == "interleavings":
         from .interleavings import InterleavingContract, describe
-        _shape(obj, "peer", "lanes", "initial")
+        window = None
+        if "windowStart" in obj:
+            _shape(obj, "peer", "lanes", "initial", "windowStart")
+            window = _int(obj["windowStart"], 0, 10)
+        else:
+            _shape(obj, "peer", "lanes", "initial")
         peer = obj["peer"]
         _shape(peer, "file", "start", "end")
         other = _file(peer["file"])
@@ -784,7 +789,7 @@ def _bind(ev, file, node, fact, obj):
                 steps.append((_span(ev, source, row), _int(row["action"], -4, 4)))
             entries.append(tuple(steps))
         initial = tuple(_int(n, 0, 2) for n in _array(obj["initial"], 4))
-        return describe, InterleavingContract(file, node, other, _span(ev, other, peer), tuple(entries), initial)
+        return describe, InterleavingContract(file, node, other, _span(ev, other, peer), tuple(entries), initial, window)
     if fact == "completion_order":
         from .completion_order import CompletionContract, describe
         _shape(obj, "following")

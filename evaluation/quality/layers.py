@@ -47,7 +47,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "canvas_policy": "5e5636b88015fe0adf03af99d41d91c64d803440264516556e519b4e9b1db2c5",
           "shared_paints": "308f936b5bd484d40420c0e41cf8804d676fb60662de63a46c0833d8b4d88889",
           "monitor_scope": "55a54fa7f279ce8871f9e048417dfa7b1a721daf9dddddd058e5dec70884df6c",
-          "inequalities": "51ce234c88e9d7cd3a03afcb90be44744528b675ddc852cd9d186a183d32ad3c"}
+          "inequalities": "51ce234c88e9d7cd3a03afcb90be44744528b675ddc852cd9d186a183d32ad3c",
+          "windows": "cc77bbc566601873154c7cb772e9d649f862c049d0d1afba757ea2696017cf8f"}
 
 
 def measures(folder):

@@ -468,6 +468,8 @@ def _fact_summary(side: dict) -> dict:
                 info["parameters"] = len(fact["parameters"])
         if name in {"predicate_table", "sql_predicate", "byte_order", "interleavings", "alias_events",
                     "type_partitions"}:
+            if name == "interleavings" and "window" in fact:
+                info["regions"] = fact["window"]["regions"]
             # Input domains, witnesses, event paths and examples may expose
             # source data. Only include aggregate facts in review prompts.
             for key in ("status", "assumptions", "verdict", "inputs", "counts", "passed", "clause",

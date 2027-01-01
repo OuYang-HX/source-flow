@@ -55,6 +55,24 @@ class RoutineProfile(TestCase):
                                                    "genericCatch": 1, "returnInFinally": 1})
         self.assertEqual(solve("wash();" * 257)["reason"], "exhausted")
 
+    def test_declaration_evidence_is_separate_and_opt_in(self):
+        method = "void paint(){ load(); apply(); elsewhere(); }"
+        code = PREFIX + method + " int load(){return 1;} void apply(){} }"
+        a = len(PREFIX.encode())
+        view = Inspector({FILE:code})
+        def ask(group):
+            row = view.decide(Request(FILE,a,a+len(method),FACT,dict(group=group))).to_dict()
+            return row["answer"]["facts"][FACT]
+        self.assertEqual(ask("all")["counts"], {"discardedCall":3})
+        events = ask("results")["events"]
+        self.assertEqual([e["tag"] for e in events], ["discardedValue", "voidCall", "unknownResult"])
+        for e, decl in zip(events, (b"int",b"void")):
+            offsets = e["support"][0]["byteOffset"]
+            self.assertGreater(offsets["start"], a+len(method))
+            self.assertEqual(code.encode()[offsets["start"]:offsets["end"]], decl)
+        self.assertFalse(events[2]["support"])
+        self.assertEqual(ask("calls")["counts"], {"discardedCall":3})
+
     def test_review_summary(self):
         method = DECL + " {\n" + "wash();\n"*12 + "}"
         start = len(PREFIX.encode())
