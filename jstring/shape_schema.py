@@ -14,7 +14,8 @@ NODES, DEPTH, WIDTH, STEPS = 512, 24, 128, 32768
 TYPES = ("array","object","integer","number","string","boolean","null")
 COUNTS = ("minItems","maxItems","minProperties","maxProperties","minLength","maxLength",
           "minContains","maxContains")
-SINGLE = ("items","contains","additionalProperties","propertyNames","if","then","else","not")
+SINGLE = ("items","contains","additionalProperties","propertyNames","if","then","else","not",
+          "unevaluatedProperties","unevaluatedItems")
 GROUPS = ("prefixItems","anyOf","oneOf","allOf")
 DIALECT = "https://json-schema.org/draft/2020-12/schema"
 
@@ -68,6 +69,7 @@ def compile_schema(schema, *, replay=False):
     from .shape_domain import Domain
     domain = Domain(replay)
     fields = {}
+    pending = []
     left = NODES
 
     def field(key):
@@ -100,6 +102,11 @@ def compile_schema(schema, *, replay=False):
                 need(not replay and depth==0 and v==DIALECT)
             elif key=="$comment":
                 need(not replay and type(v) is str)
+            elif key=="$defs":
+                from .schema_links import definitions
+                out[key] = {k:lower(t,depth+1) for k,t in definitions(v,replay)}
+            elif key=="$ref":
+                pending.append((out,v))
             elif key=="type":
                 ts = v if type(v) is list else [v]
                 need(ts and all(type(t) is str and t in TYPES for t in ts) and len(ts)==len(set(ts)))
@@ -124,7 +131,11 @@ def compile_schema(schema, *, replay=False):
                 out[key] = domain.keyword(key,v)
         return out
 
-    return lower(schema,0),fields,domain
+    result = lower(schema,0)
+    if pending:
+        from .schema_links import connect
+        domain.links = connect(pending,schema,result,fields,replay)
+    return result,fields,domain
 
 
 def validate_shape(shape, lengths, domain):
@@ -185,7 +196,7 @@ def solve(rule,shape,lengths,domain,data):
         remaining -= n
         limit(remaining>=0)
 
-    def check(s,x):
+    def check(s,x,into=None):
         spend()
         if type(s) is bool:
             return None if s else "false"
@@ -203,6 +214,13 @@ def solve(rule,shape,lengths,domain,data):
                 return "min"+suffix
             if size>s.get("max"+suffix,size):
                 return "max"+suffix
+        # Annotation sets are local to one instance, and needed only under an
+        # unevaluated constraint. Publish marks to a parent only on success.
+        tail = ("unevaluatedItems" if kind=="array" else
+                "unevaluatedProperties" if kind=="object" else None)
+        marks = set() if into is not None or tail is not None and tail in s else None
+        if "$ref" in s and check(domain.links[s["$ref"]],x,marks):
+            return "$ref"
         if kind=="array":
             prefix = s.get("prefixItems",())
             for sub,value in zip(prefix,x[1]):
@@ -212,8 +230,16 @@ def solve(rule,shape,lengths,domain,data):
                 for value in x[1][len(prefix):]:
                     if failed:=check(s["items"],value):
                         return failed
+            if marks is not None:
+                end = len(x[1]) if "items" in s else min(len(prefix),len(x[1]))
+                marks.update(range(end))
             if "contains" in s:
-                hits = sum(check(s["contains"],v) is None for v in x[1])
+                hits = 0
+                for i,v in enumerate(x[1]):
+                    if check(s["contains"],v) is None:
+                        hits += 1
+                        if marks is not None:
+                            marks.add(i)
                 if hits<s.get("minContains",1) or hits>s.get("maxContains",hits):
                     return "contains"
         if kind=="object":
@@ -232,25 +258,46 @@ def solve(rule,shape,lengths,domain,data):
                         return failed
                 elif "additionalProperties" in s and check(s["additionalProperties"],v):
                     return "additionalProperties"
+                if marks is not None and (k in props or "additionalProperties" in s):
+                    marks.add(k)
                 required = s.get("dependentRequired",{}).get(k,())
                 spend(len(required))
                 if not members.issuperset(required):
                     return "dependentRequired"
-                if k in s.get("dependentSchemas",{}) and check(s["dependentSchemas"][k],x):
+                if k in s.get("dependentSchemas",{}) and check(s["dependentSchemas"][k],x,marks):
                     return "dependentSchemas"
         for sub in s.get("allOf",()):
-            if check(sub,x):
+            if check(sub,x,marks):
                 return "allOf"
-        if "anyOf" in s and not any(check(sub,x) is None for sub in s["anyOf"]):
-            return "anyOf"
-        if "oneOf" in s and sum(check(sub,x) is None for sub in s["oneOf"])!=1:
+        if "anyOf" in s:
+            match = False
+            for sub in s["anyOf"]:
+                if check(sub,x,marks) is None:
+                    match = True
+                    if marks is None:
+                        break
+            if not match:
+                return "anyOf"
+        if "oneOf" in s and sum(check(sub,x,marks) is None for sub in s["oneOf"])!=1:
             return "oneOf"
         if "not" in s and check(s["not"],x) is None:
             return "not"
         if "if" in s:
-            branch = "then" if check(s["if"],x) is None else "else"
-            if branch in s and check(s[branch],x):
+            branch = "then" if check(s["if"],x,marks) is None else "else"
+            if branch in s and check(s[branch],x,marks):
                 return branch
+        if marks is not None:
+            if tail in s:
+                spend(len(x[1]))
+                for i,value in enumerate(x[1]):
+                    key,child = (i,value) if kind=="array" else (value[0],value[2])
+                    if key not in marks:
+                        if check(s[tail],child):
+                            return tail
+                        marks.add(key)
+            if into is not None:
+                spend(len(marks))
+                into.update(marks)
         return None
 
     issue = check(rule,shape)
