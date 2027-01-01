@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
+from . import sql_window
 from .argument_sources import _at
 from .decision_errors import Exhausted, Unsupported, is_strict
 from .model import children
@@ -15,13 +16,15 @@ _LIMIT = "SQL lineage budget exceeded"
 _SCOPE = "expected unambiguous SQL value sources"
 _EXPR = "unverified SQL value expression"
 _ASSUMPTIONS = ("valid PostgreSQL SELECT or INSERT SELECT with ordinary scalar columns",
-                "structural projection references, including CASE conditions",
-                "row selection, ordering, grouping, function internals and implicit effects excluded",
+                "structural projection references, including CASE conditions and aggregate FILTER predicates",
+                "inline window partition and order keys included, row counts do not name columns",
+                "outer row selection, ordering, grouping, function internals and implicit effects excluded",
                 "labels are logical output names unless INSERT specifies target columns")
 _OPERATORS = {"+", "-", "*", "/", "%", "||", "=", "<", "<=", ">", ">=", "!=", "<>",
-              "keyword_and", "keyword_or", "keyword_is"}
+              "keyword_and", "keyword_or", "keyword_is", "is_not", "distinct_from", "not_distinct_from"}
 _CASTS = {"smallint", "int", "integer", "bigint", "real", "float", "boolean", "bool", "text",
-          "char", "varchar", "numeric", "decimal", "date", "timestamp", "time"}
+          "char", "varchar", "numeric", "decimal", "date", "timestamp", "time", "keyword_text"}
+_CLOCK = frozenset({b"current_date", b"current_time", b"current_timestamp", b"localtime", b"localtimestamp"})
 
 
 @dataclass(eq=False, slots=True)
@@ -40,7 +43,8 @@ def _operands(node):
     if kind == "parenthesized_expression" and len(parts) == 3:
         _need(parts[0].type == "(" and parts[-1].type == ")", _EXPR)
         return parts[1:2]
-    if kind == "binary_expression" and len(parts) == 3 and parts[1].type in _OPERATORS:
+    if kind == "binary_expression" and len(parts) == 3 and (
+            parts[1].type in _OPERATORS or parts[1].type == "op_other" and parts[1].text == b"||"):
         return parts[::2]
     if kind == "unary_expression" and len(parts) == 2 and parts[0].type in {"+", "-", "keyword_not"}:
         return parts[1:]
@@ -55,12 +59,26 @@ def _operands(node):
         _need(parts[0].type == "keyword_case" and parts[-1].type == "keyword_end", _EXPR)
         return tuple(x for x in parts[1:-1] if x.type not in {"keyword_when", "keyword_then", "keyword_else"})
     if kind == "invocation":
-        _need(len(parts) >= 4 and parts[1].type == "(" and parts[-1].type == ")", _EXPR)
-        _ref(parts[0])
-        args = tuple(_parts(t) for t in _items(parts[2:-1], "term"))
-        _need(all(len(arg) == 1 for arg in args), _EXPR)
-        return tuple(arg[0] for arg in args)
+        return sql_window.arguments(parts)
+    if kind == "window_function":
+        return sql_window.operands(parts)
     raise _Unknown(_EXPR)
+
+
+def _projection_name(value, fallback):
+    # A direct cast or parentheses preserve a strong field or function name.
+    while value.type in ("cast", "parenthesized_expression"):
+        value, = _operands(value)
+    if value.type == "field":
+        return value.child_by_field_name("name") or fallback
+    if value.type == "window_function":
+        value = _parts(value)[0]
+    if value.type == "invocation":
+        call = _parts(value)
+        _need(call, _EXPR)
+        _ref(call[0])
+        return _parts(call[0])[0]
+    return fallback
 
 
 def _relations(node):
@@ -175,11 +193,8 @@ class _Lineage(_Query):
                     _budget(len(values) + len(source) <= self.width, _LIMIT)
                     values.extend(source.values())
             else:
-                if alias == term and value.type == "invocation":
-                    call = _parts(value)
-                    _need(call, _EXPR)
-                    _ref(call[0])
-                    alias = _parts(call[0])[0]
+                if alias == term:
+                    alias = _projection_name(value, term)
                 values.append((value, frame, alias))
             _budget(len(values) <= self.width, _LIMIT)
         return self.heading_values(values, names, export)
@@ -223,6 +238,8 @@ class _Lineage(_Query):
     def field(self, node, scope, depth):
         parts = _parts(node)
         if len(parts) == 1:
+            if parts[0].type == "identifier" and parts[0].text.lower() in _CLOCK:
+                return {}
             _need(len(scope) == 1 and _key(parts[0]) not in scope, _SCOPE)
             source = next(iter(scope.values()))
         else:
@@ -254,8 +271,7 @@ class _Lineage(_Query):
             return value, outer
         # Assume the ordinary single-row aggregates only. An unqualified
         # read from an unknown inner schema might refer to an outer field.
-        _need(value.type == "invocation" and _ref(_parts(value)[0]) in {
-            b"min", b"max", b"sum", b"avg", b"count"}, _EXPR)
+        _need(value.type == "invocation" and _ref(_parts(value)[0]) in sql_window.AGGREGATES, _EXPR)
         _need(not any(t.type == "group_by" for t in _parts(body[1])), _EXPR)
         if outer:
             stack = [value]
@@ -322,7 +338,7 @@ def describe(flow, file, node, unit):
             statement = statement.parent
         _need(statement.type == "statement" and statement.parent == unit.node and not statement.has_error,
               "expected one complete outer SQL statement")
-        _tokens(node, ev._data[file], scoped=True)
+        _tokens(node, ev._data[file], scoped=True, cast_aliases=True)
         return _Lineage(file).answer(node, statement)
     except (_Unknown, RecursionError) as exc:
         reason = str(exc) if isinstance(exc, _Unknown) else _LIMIT

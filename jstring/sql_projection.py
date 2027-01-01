@@ -72,7 +72,11 @@ def _name(node):
     return token.lower()
 
 
-def _tokens(root, data, *, scoped=False):
+_CAST_SPELLINGS = {"int": (b"integer", b"int4"), "bigint": (b"int8",), "smallint": (b"int2",),
+                   "char": (b"character",)}
+
+
+def _tokens(root, data, *, scoped=False, cast_aliases=False):
     """Guard against cross-dialect tokenization and omitted source bytes."""
     pending = [(root, 0)]
     end, word = root.start_byte if scoped else 0, False
@@ -101,7 +105,12 @@ def _tokens(root, data, *, scoped=False):
             _need(token.startswith(b"/*") and token.endswith(b"*/")
                   and b"/*" not in token[2:-2] and b"*/" not in token[2:-2])
         elif keyword:
-            _need(token.lower() == kind[8:].encode())
+            expected = kind[8:]
+            if token.lower() != expected.encode():
+                # A few PostgreSQL aliases are tokenized as their shorter spelling.
+                _need(cast_aliases and token.lower() in _CAST_SPELLINGS.get(expected, ())
+                      and node.parent and node.parent.type == expected and node.parent.parent
+                      and node.parent.parent.type == "cast", "unsupported SQL keyword spelling")
         else:
             _need(not node.is_extra)
     _need(not data[end:root.end_byte if scoped else None].strip(b" \t\r\n\f"))
