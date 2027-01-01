@@ -3,6 +3,6 @@
 OBSERVATIONS = ("argument_dependency", "argument_policy", "argument_transfer", "argument_relation", "argument_language", "member_policy",
                 "object_sharing", "handle_state", "text_acceptance", "text_shape", "text_structure", "input_influence",
                 "monitor_scope", "event_requirement", "call_progress", "class_hierarchy", "return_region", "loop_progress", "value_schema", "object_contract",
-                "sequence_boundary", "guarded_range", "boolean_contract")
+                "sequence_boundary", "guarded_range", "condition_state", "boolean_contract")
 QUESTIONS = tuple(name.replace("_", "-") for name in OBSERVATIONS)
 REVIEW_QUESTIONS = ("call-contexts", "discarded-result", "handle-observations", "event-observations", *QUESTIONS)

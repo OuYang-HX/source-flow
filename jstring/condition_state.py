@@ -1,0 +1,173 @@
+"""Truth partitions at one reached branch or a non-null integer WHERE."""
+from .arguments import _at
+from .decision_errors import Exhausted, Unsupported
+from .direct_calls import IndexLimit, Unresolved
+from .event_order import _Unknown
+from .guarded_range import _assumptions, _check_partition, _filter, _program_sites
+from .range_program import LOW, HIGH, Machine, limit, need
+from .shape_schema import digest
+from .structure import position
+
+
+def bind(obj):
+    from .contracts import _int, _require, _shape
+    _require(type(obj) is dict and obj.get("property") in ("always-true","always-false"),
+             "choose always-true or always-false")
+    sql = "column" in obj
+    extra = ["column"] if sql else [k for k in ("helpers","callers") if k in obj]
+    _shape(obj,"property","minParameter","maxParameter",*extra)
+    _int(obj["minParameter"],LOW,HIGH)
+    _int(obj["maxParameter"],LOW,HIGH)
+    _require(obj["minParameter"]<=obj["maxParameter"],"empty condition input domain")
+    if sql:
+        from .sql_key_ranges import valid_name
+        _require(valid_name(obj["column"]),"expected a supported SQL column")
+    else:
+        _require(all(obj[k]=="locals" for k in extra),"expected local integer calls")
+    return dict(obj)
+
+
+def unknown(reason):
+    return dict(kind="condition-state",complete=False,status="unsupported",assumptions=[],
+                reasons=[reason],comparison="unknown")
+
+
+def _notes(policy):
+    if "column" in policy:
+        return ["one non-null PostgreSQL int4 column over the declared inclusive interval",
+                "SQL UNKNOWN is a truth value distinct from TRUE and FALSE",
+                "counts refer to key values, not physical rows"]
+    return _assumptions(dict(policy,selection="condition"))+[
+        "only integer inputs reaching the selected condition contribute to its truth counts"]
+
+
+def _collect(policy,groups):
+    counts = dict(true=0,false=0,unknown=0)
+    first = dict.fromkeys(counts)
+    parts,by_route = [],[]
+    for index,group in enumerate(groups):
+        n = 0
+        for low,high,value in group:
+            size = high-low+1
+            counts[value] += size
+            n += size
+            if first[value] is None:
+                first[value] = dict(input=low)
+                if "callers" in policy:
+                    first[value]["route"] = index
+            parts.append([index,low,high,value] if "callers" in policy else [low,high,value])
+            limit(len(parts)<=512)
+        by_route.append(n)
+    reached = sum(by_route)
+    need(reached,"no input reaches the selected condition")
+    prop = policy["property"]
+    matched = counts[prop.removeprefix("always-")]==reached
+    extra = dict(reachedByRoute=by_route) if "callers" in policy else {}
+    return dict(property=prop,comparison="present" if matched else "absent",pieces=parts,
+                reached=reached,trueCount=counts["true"],falseCount=counts["false"],
+                unknownCount=counts["unknown"],firstTrue=first["true"],firstFalse=first["false"],
+                firstUnknown=first["unknown"],**extra)
+
+
+def _solve(policy,evidence):
+    if "column" in policy:
+        plan = evidence["filter"]
+        _check_partition(plan,policy)
+        groups = [sorted((a,b,truth) for k,truth in (("ranges","true"),("falseRanges","false"),
+                          ("unknownRanges","unknown")) for a,b in plan[k])]
+    else:
+        machine = Machine(dict(policy,selection="condition",argument=0))
+        groups = []
+        for route in evidence.get("routes",[()]):
+            parts = machine.parts(evidence["program"],route)
+            groups.append([(a,b,"true" if form==(0,1) else "false") for a,b,form in parts])
+    return _collect(policy,groups)
+
+
+def _inspect(ev,site,path,policy):
+    from .review_observations import _point
+    target = site["byteOffset"]
+    need(("routes" in ev)==("callers" in policy))
+    if "column" in policy:
+        need("program" not in ev and "calls" not in ev)
+        refs = ev["filter"]["references"]
+        need(type(refs) is list and 1<=len(refs)<=64)
+        need(all(_point(p,path) and target["start"]<p["byteOffset"]["start"]
+                 and p["byteOffset"]["end"]<=target["end"] for p in refs))
+        return []
+    need("filter" not in ev and _point(ev["testSite"],path))
+    calls = _program_sites(ev["program"],target,path,"helpers" in policy,
+                           capture=(0,ev["testSite"]),context="condition")
+    if "callers" in policy:
+        from . import range_callers
+        need("parameter" not in ev)
+        calls.extend(range_callers.inspect(ev,path,policy,site,_program_sites))
+    else:
+        need(_point(ev["parameter"],path) and ev["parameter"]["byteOffset"]["end"]<=target["start"])
+    return calls
+
+
+def _lower(flow,file,node,unit,policy):
+    from .handle_syntax import module
+    from .range_syntax import Lower, Expansion
+    lang = unit.lang
+    need(node.type==("if_expression" if lang=="rust" else "if_statement")
+         and not node.has_error and not node.child_by_field_name("initializer"),
+         "select a complete ordinary if without an initializer")
+    guard = node.child_by_field_name("condition")
+    need(guard,"missing comparison")
+    callers,helpers = "callers" in policy,"helpers" in policy
+    table = module(flow.ev,file,lang,unit.node) if callers or helpers else None
+    need(not table or lang!="go" or "int" not in table,"shadowed Go integer type")
+    shared = Expansion(table if helpers else None)
+    lower = Lower(unit.node,lang,node,expansion=shared,inner=callers,focus=guard,context="condition")
+    ev = dict(testSite=position(guard),program=lower.program())
+    if callers:
+        from .range_callers import lower_routes
+        ev.update(owner=position(unit.node),parameters=lower.formals,
+                  routes=lower_routes(unit.node,lang,table,shared,lower.arity))
+    else:
+        ev["parameter"] = lower.parameter
+    calls = _inspect(ev,position(node),file,policy)
+    if helpers:
+        ev["calls"] = calls
+    return ev
+
+
+def describe(flow,file,node,unit,*,contract):
+    try:
+        sql = "column" in contract
+        need(sql==(unit.lang=="sql"),"condition options incompatible with language")
+        evidence = (dict(filter=_filter(flow.ev,file,node,contract)) if sql else
+                    _lower(flow,file,node,unit,contract))
+        data = dict(kind="condition-state",complete=True,status="solved",reasons=[],
+                    assumptions=_notes(contract),site=_at(file,node),policy=contract,
+                    **evidence,**_solve(contract,evidence))
+        data["evidenceTag"] = digest(data)
+        return data
+    except (Unsupported,Exhausted) as issue:
+        return dict(unknown(str(issue)),status=issue.reason.value)
+    except (IndexLimit,RecursionError):
+        return dict(unknown("condition program limit exceeded"),status="exhausted")
+    except (_Unknown,Unresolved):
+        return unknown("unsupported condition or procedure")
+
+
+def check(f,side,path):
+    from .review_inputs import _site
+    if f.get("comparison")!="absent":
+        return ("constant" if f.get("comparison")=="present" else "unknown"),None
+    try:
+        policy = bind(f["policy"])
+        at = f["site"]
+        need(("column" in policy)==(side["language"]=="sql") and f["assumptions"]==_notes(policy)
+             and ("calls" in f)==("helpers" in policy) and _site(at) and at["file"]==path
+             and at["byteOffset"]==side["byteOffset"])
+        calls = _inspect(f,dict(line=at["line"],byteOffset=at["byteOffset"]),path,policy)
+        need(digest(calls)==digest(f.get("calls",[])))
+        expected = _solve(policy,f)
+        need(digest(expected)==digest({k:f[k] for k in expected}))
+        need(f["evidenceTag"]==digest({k:v for k,v in f.items() if k!="evidenceTag"}))
+        return None,policy
+    except (KeyError,TypeError,ValueError,IndexError,AttributeError,RecursionError):
+        return "unverified",None

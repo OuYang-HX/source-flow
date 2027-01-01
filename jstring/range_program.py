@@ -163,6 +163,12 @@ class Machine:
                 args = step["arguments"]
                 i = self.contract["argument"]
                 need(type(args) is list and 1<=len(args)<=16)
+                if self.next_arity is None and self.contract["selection"]=="condition":
+                    need(len(args)==1 and type(args[0]) is list and len(args[0])==2 and args[0][0]=="truth")
+                    yes,no = self.split(args[0][1],states)
+                    self.reached.extend((a,b,(0,1)) for a,b,_ in yes)
+                    self.reached.extend((a,b,(0,0)) for a,b,_ in no)
+                    return []
                 if self.next_arity is not None:
                     need(len(args)==self.next_arity,"callee arity mismatch")
                 else:

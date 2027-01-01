@@ -140,6 +140,14 @@ def _fact_summary(side: dict) -> dict:
                 info["argument"] = fact["policy"]["argument"]
             elif "argumentIndex" in fact:
                 info.update(argument=fact["argumentIndex"],callLine=fact["callSite"]["line"])
+        if name == "condition_state" and fact["complete"]:
+            info.update(conditional=True,segments=len(fact["pieces"]))
+            info.update({k:fact[k] for k in ("property","comparison","reached","trueCount","falseCount",
+                                             "unknownCount","firstTrue","firstFalse","firstUnknown")})
+            if "routes" in fact:
+                info.update(routeCount=len(fact["routes"]),reachedByRoute=fact["reachedByRoute"])
+            if "calls" in fact:
+                info["callCount"] = len(fact["calls"])
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

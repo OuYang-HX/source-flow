@@ -161,4 +161,6 @@ python -m jstring review --match --after methods.ndjson \
 
 ## 只保留可能越过指定整数范围的调用
 
+[condition-state 队列](../evaluation/quality/tone_condition.md)按实际到达的整数输入核对恒真或恒假，SQL 的第三种真值单独记录。
+
 [guarded-range 队列](../evaluation/quality/shade_guard.md)对完整调用或单列 WHERE 放行范围重新核对。输入区间和允许区间须显式给出。没有可达输入或有未解释的前缀时保留复核。可分别开启[同文件调用方倒查](../evaluation/quality/range_callers.md)和[返回值跟踪](../evaluation/quality/range_helpers.md)。选择[完整实参](../evaluation/quality/range_capture.md)时可直接传捕获名，选择[下标](../evaluation/quality/tile_index.md)时由初始化式确定长度。

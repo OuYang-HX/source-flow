@@ -384,6 +384,9 @@ def select_observations(report, question):
     if name == "guarded_range":
         from .guarded_range import check
         return select_question(report,name,question,check)
+    if name == "condition_state":
+        from .condition_state import check
+        return select_question(report,name,question,check)
     if name == "boolean_contract":
         from .boolean_contract import check
         return select_question(report,name,question,check)

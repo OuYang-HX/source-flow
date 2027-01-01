@@ -53,7 +53,7 @@ def _filter(ev,file,node,contract):
     return {k:result[k] for k in ("ranges","falseRanges","unknownRanges","references")}
 
 
-def _sql_result(plan,contract):
+def _check_partition(plan,contract):
     coverage = []
     for key in ("ranges","falseRanges","unknownRanges"):
         items = plan[key]
@@ -70,6 +70,10 @@ def _sql_result(plan,contract):
         need(a==next_key,"incomplete or overlapping SQL partition")
         next_key = b+1
     need(next_key==contract["maxParameter"]+1)
+
+
+def _sql_result(plan,contract):
+    _check_partition(plan,contract)
     return summarize([(a,b,(1,0)) for a,b in plan["ranges"]],contract)
 
 
@@ -195,6 +199,10 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
                 if context:
                     need(len(points)==1 and _point(points[0],path))
                     span = points[0]["byteOffset"]
+                    if context=="condition":
+                        test = step["arguments"][0]
+                        need(type(test) is list and len(test)==2 and test[0]=="truth")
+                        stack.extend((p,parents) for p in _preludes(test[1]))
                     if context=="tail":
                         need(span==site)
                     else:

@@ -47,6 +47,8 @@ class Lower:
         self.stack = (*stack,fn)
         self.focus,self.context = focus,context
         self.target = node.parent if node is not None and focus is None else node
+        if context=="condition" and lang=="rust" and node.parent.type=="expression_statement":
+            self.target = node.parent
         self.buffer = None
         self.operands = {}
         if self.target is not None and focus is None:
@@ -59,7 +61,7 @@ class Lower:
         try:
             body = _signature(fn,lang,params,procedure=self.target is not None and context not in ("return","tail"))
         except _Unknown:
-            if context!="local":
+            if context not in ("local","condition"):
                 raise
             body = _signature(fn,lang,params)
         self.rows = children(body)
@@ -193,6 +195,12 @@ class Lower:
             self.buffer = code
             self.shared.charge()
             if row==self.target:
+                if self.context=="condition":
+                    self.calls += 1
+                    test = self.test(handle_guards._unwrap(self.focus))
+                    code.append(dict(op="observe",context="condition",at=position(self.node),
+                                     arguments=[["truth",test]],locations=[position(self.focus)]))
+                    break
                 extra = {}
                 if self.focus is None:
                     name,args = handle_syntax.call(self.node,self.lang)

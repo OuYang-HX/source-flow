@@ -108,6 +108,9 @@ def _incomplete(facts, reason):
     if "guarded_range" in result:
         from .guarded_range import unknown
         result["guarded_range"] = unknown(reason)
+    if "condition_state" in result:
+        from .condition_state import unknown
+        result["condition_state"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -709,6 +712,9 @@ class Inspector:
         if key == "guarded_range":
             from .guarded_range import unknown
             return unknown("expected an integer range requirement")
+        if key == "condition_state":
+            from .condition_state import unknown
+            return unknown("select an integer predicate with an explicit input interval")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")

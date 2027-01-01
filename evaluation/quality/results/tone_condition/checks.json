@@ -1,0 +1,29 @@
+{
+  "engine": "5f77f50c265eb57c30d92129780d490d631b60fb0d1c1e17dfd09ab5baa85e7a",
+  "raw": "8eb59bbf2461a638833b3c3f51a94a035c366e8d34820c531aaebfce99ac28a3",
+  "registration": {
+    "cases": "99cf07712c7d20c6713dac5da01a9c698e3eb8cd5acd6cf093933f5a9d682ef8",
+    "models": {
+      "always-false": 570,
+      "always-true": 571
+    },
+    "scripts": {
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "record_panel.py": "3457b9735cf50bdab30dd2ebf8c275adda59fd7ec0f254543bfc7624dfac92ac",
+      "site_panel.py": "a574bfe2a05efc0813752e08ad40cc374e157476fe4210b6a94d42dd508b8f46",
+      "site_trial.py": "bf40af5d03d9af505087a93e5cb6fc20eae29e30b70dbd17aef82cd1994f2429",
+      "tone_condition_cards.py": "6254d521b8e5f4d8684da0d42fe2c42f04dc12a25bba00a3f478610976b42616",
+      "tone_condition_study.py": "421b2e6004a61753bae2bd46a6da1a9ccfcf4746e9213b0ce292fb152eec884c"
+    },
+    "selector": "3265f0bf89c491d1daf0e2fb4f28559793f1b555682eb1093744873a388624c8"
+  },
+  "scores": "301336e2e57de2cc8028b0d02b3aa9e4659865723afae12a542280cb1c28ee8f",
+  "timesNs": {
+    "locate": 158732159,
+    "plain": 13226762,
+    "queue": 31883062,
+    "review": 225171803
+  }
+}

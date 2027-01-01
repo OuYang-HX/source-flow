@@ -692,6 +692,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "guarded_range":
         from .guarded_range import bind, describe
         return describe, bind(obj)
+    if fact == "condition_state":
+        from .condition_state import bind, describe
+        return describe, bind(obj)
     if fact == "boolean_contract":
         from .boolean_contract import bind, describe
         return describe, bind(obj)
