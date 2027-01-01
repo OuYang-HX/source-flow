@@ -77,10 +77,10 @@ def _binding(key, lang):
         _check(lang in _RESERVED and key not in _RESERVED[lang], _SHAPE)
 
 
-def _header(fn, lang, *, procedure=False):
+def _header(fn, lang, *, procedure=False, scalar=None):
     """Validate the containing scope and return type independently of parameter types."""
     body = fn.child_by_field_name("body")
-    expected = b"void" if procedure else b"int"
+    expected = b"void" if procedure else (scalar or b"int")
     name = fn.child_by_field_name("name")
     result = fn.child_by_field_name("return_type")
     formals = fn.child_by_field_name("parameters")
@@ -109,17 +109,17 @@ def _header(fn, lang, *, procedure=False):
     elif lang == "go":
         result = fn.child_by_field_name("result")
         _check(fn.parent.type == "source_file"
-               and (result is None if procedure else result and result.text == b"int")
+               and (result is None if procedure else result and result.text == expected)
                and children(fn) == ([name, formals, body] if procedure else [name, formals, result, body]), _SHAPE)
     elif lang == "rust":
         fields = children(fn)
         if fields[0].type == "visibility_modifier" and fields[0].text == b"pub":
             fields = fields[1:]
         _check(fn.parent.type == "source_file"
-               and (result is None if procedure else result and result.text == b"i32")
+               and (result is None if procedure else result and result.text == (scalar or b"i32"))
                and fields == ([name, formals, body] if procedure else [name, formals, result, body]), _SHAPE)
     elif lang == "python":
-        _check(fn.parent.type == "module" and (not result or result.text == (b"None" if procedure else b"int")), _SHAPE)
+        _check(fn.parent.type == "module" and (not result or result.text == (b"None" if procedure else (scalar or b"int"))), _SHAPE)
     else:
         _check(lang in _ECMA and fn.type == "function_declaration" and fn.parent.type == "program", _SHAPE)
         if lang in _TS:

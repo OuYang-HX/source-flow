@@ -87,7 +87,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "key_write": "776d949f5ccbec21f5ebe04ab652038aacf2ed2db72c1337eeb0960aa2f77b75",
           "native_key": "fe47190664a09494998e107b3231118489b33e2e6de12657eff55067a40e481d",
           "brush_unwind": "af2b31196af79772ee21f3264a1ab7cb60c4db000d2844515968f4bbd76b22d8",
-          "escape": "369e77f53985295058acb1299d99de84e1355a87c833e695ae8cf98cc733b39a"}
+          "escape": "369e77f53985295058acb1299d99de84e1355a87c833e695ae8cf98cc733b39a",
+          "precision": "9fc5991459bae369aa86f053fef8d4f71c82ae3412eb4a50c1da60a654766334"}
 
 
 def measures(folder):

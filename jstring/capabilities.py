@@ -114,6 +114,7 @@ _EXAMPLES = {
                              conditions="definitions", allow=[0]),
                         dict(entry="draw", storage="fields", writes="local", inputs="parameters-and-fields", allow=[2]),
                         dict(entry="swatch", allow=[1, 2], selection="columns"),
+                        dict(model="binary-error", index=0, format="binary64", tolerance="1e-9"),
                         dict(model="finite-choices", domains=[[0,1,2],[0,1]], inputMask=1, outputMask=3,
                              allowedTuples=[[0,1],[1,0]]),
                         dict(model="finite-choices", domains=[[0,1,2]], inputMask=1, outputMask=1,

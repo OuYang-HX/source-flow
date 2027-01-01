@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "policyCorrect": 1016,
+    "valueCorrect": 1016
+  },
+  "engine": "24da362076a3d3921054e23b60f008ca5d3b6bd0e50fcbeaa6d798d1d5d75954",
+  "outcomes": "2a95161887bb6f6a0563a2d8b145952762ca03e2cb961236221b2ec9df34b618",
+  "registration": {
+    "distinct": 1013,
+    "exact": 19,
+    "inputs": 1016,
+    "labels": "fee347e8a3d6cf4f1ec7dc00e4ca701c99ad2ea382e2c7340cf5165e61f72f68",
+    "policy": {
+      "format": "binary64",
+      "index": 0,
+      "model": "binary-error",
+      "tolerance": "0"
+    },
+    "script": "091bac884d5a5255e43013b0c05e15334e5276438fb2c3914afeea1ab6568edc",
+    "source": "9f6ff59deff9a407d6d7f7f41759eef338bb6ebb5d3abae9180efe6c9589b34f",
+    "sources": "e2e3e2ce8c549a7c88e9ecf616ade65289f8d58c78460005ec5949b97db4a429"
+  },
+  "timeNs": 203902085
+}
