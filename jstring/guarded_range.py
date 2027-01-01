@@ -277,6 +277,15 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
                 else:
                     need(step["op"]=="visit" and nesting and step["observer"]==observer and context is None)
                 calls += 1
+                if "host" in step:
+                    host = step["host"]
+                    need(context is None and observer is None and _point(host["at"],path)
+                         and host["kind"] in ("local","return","tail"))
+                    outer = host["at"]["byteOffset"]
+                    if host["kind"]=="tail":
+                        need(outer==site)
+                    else:
+                        need(outer["start"]<site["start"] and site["end"]<=outer["end"])
                 need(("receiverKey" in step)==(receiver is not None))
                 if receiver:
                     need(step["receiverKey"]==receiver["identity"])

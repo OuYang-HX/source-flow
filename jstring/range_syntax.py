@@ -59,21 +59,26 @@ class Lower:
             self.target = node.parent
         self.buffer = None
         self.operands = {}
+        self.host = None
         if self.target is not None and focus is None:
-            need(self.target.type=="expression_statement" and children(self.target)==[node],
-                 "select one complete direct call")
+            if self.target.type!="expression_statement" or children(self.target)!=[node]:
+                from .range_locations import _statement
+                need(context is None and observer is None,"expected one complete call statement")
+                self.target,self.host = _statement(node,lang)
         limit(fn.descendant_count<=2048)
         params = parameters(fn,lang)
         root = callee is not None and not inner
         need(len(params)<=1 if root else 1<=len(params)<=8 if inner or self.target is None else len(params)==1,
              "unexpected integer procedure arity")
+        returns_value = context in ("return","tail") or self.host in ("return","tail")
         try:
-            body = _signature(fn,lang,params,procedure=self.target is not None and context not in ("return","tail"),
+            body = _signature(fn,lang,params,procedure=self.target is not None and not returns_value,
                               exported=self.shared.linked)
         except _Unknown:
-            if context not in ("local","condition"):
+            if context not in ("local","condition") and self.host!="local":
                 raise
             body = _signature(fn,lang,params,exported=self.shared.linked)
+        self.value_exits = self.target is None or self.focus is not None or self.host is not None
         self.rows = children(body)
         if lang=="go" and len(self.rows)==1 and self.rows[0].type=="statement_list":
             self.rows = children(self.rows[0])
@@ -223,6 +228,18 @@ class Lower:
                                      arguments=[["truth",test]],locations=[position(self.focus)]))
                     break
                 extra = {}
+                if self.host:
+                    extra["host"] = dict(kind=self.host,at=position(row))
+                    if self.host=="local":
+                        binding,_,mode = handle_syntax.statement(row,self.lang)
+                        key = _name(binding)
+                        if mode=="assign":
+                            need(key in self.ids and key not in self.fixed,"unconfirmed local destination")
+                        elif self.lang!="python":
+                            need(key not in self.ids,"ambiguous initializer")
+                        if self.receiver is None:
+                            callee = self.node.child_by_field_name("function") or self.node.child_by_field_name("name")
+                            need(callee and callee.text!=key,"call hidden by the destination binding")
                 if self.focus is None:
                     if self.receiver:
                         from .range_targets import qualified
@@ -283,7 +300,7 @@ class Lower:
                 if self.context=="arrival" and row.end_byte<=self.target.start_byte:
                     continue
                 break
-            if (helper or self.focus is not None) and (row.type=="return_statement" or self.lang=="rust" and
+            if self.value_exits and (row.type=="return_statement" or self.lang=="rust" and
                     (row.type=="return_expression" or row.type=="expression_statement" and
                      _one(row).type=="return_expression" or not depth and row==rows[-1] and
                      row.type not in ("expression_statement","let_declaration"))):
@@ -291,7 +308,7 @@ class Lower:
                 code.append(dict(op="return" if helper else "exit",at=position(row),value=value))
                 break
             decision = handle_guards.split(row,self.lang,(),classify=self.test,bare_return=True,
-                                           value_return=helper or self.focus is not None,
+                                           value_return=self.value_exits,
                                            loop_control=nesting>0)
             if decision is None:
                 code.append(self.store(row,depth))

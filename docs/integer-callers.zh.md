@@ -51,3 +51,15 @@ uv run --no-sync python -m examples.linked_shade
 对 0 到 6 的七个入口值，第二个实参取 1 到 7。`integer_contract` 和 [整数输入影响](input-influence.zh.md) 也可加 `"receiver":"qualified"`。十种过程语法支持一个简单名称加点和成员名，C++ 与 Rust 还可选 `Canvas::emit`。这项声明只用于选中调用，助手、调用方仍按原有规则解析。默认继续要求直接调用。
 
 输出 `receiverSite` 包含接收者、成员的源码位置，以及由两者名字和运算符计算的标识。若 PR 换了接收者或方法，不能因参数相同而按相同调用暂放。此处只观察调用前的实参，无法推断运行期分派。不接受多级属性、可选链、局部同名绑定、下标取成员、函数结果充当接收者或循环多次观测。
+
+## 选中调用本身也有返回值时
+
+从 0.277 起，`guarded_range` 的参数选区、`integer_contract` 和 `input_influence` 的整数模式可直接处理 `return emit(x)`、`int v = emit(x)`、简单局部赋值和 Rust 函数末项。无需附加契约。相同规则适用于上游调用路径，例如下面三行来自三个已提供的过程。
+
+```java
+int shade = Band.mix(x);
+return Panel.show(t + 2);
+return canvas.emit(3, t + 1);
+```
+
+如果中间过程在 `t < 1` 时提前返回，从入口 `x ∈ [-1,3]` 到达最后一行的只有 1、2、3，第二个实参为 4、5、6。每帧用 `host` 记录所在语句。求解止于实参求值，不需要分析 `emit` 的实现，不会推断它返回了什么。调用必须占满返回表达式或局部右值。作为另一个调用的子表达式、赋给对象成员、参与短路或混入其他运算的调用继续保留复核。
