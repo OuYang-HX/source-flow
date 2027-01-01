@@ -1,0 +1,76 @@
+id: observe-1121-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_definition
+---
+id: observe-1121-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_definition
+---
+id: observe-1121-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: observe-1121-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: observe-1121-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: method_declaration
+---
+id: observe-1121-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: observe-1121-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_definition
+---
+id: observe-1121-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_item
+---
+id: observe-1121-sql
+language: sql
+severity: info
+message: Observe this syntax node
+rule:
+  kind: case
+---
+id: observe-1121-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration
+---
+id: observe-1121-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: function_declaration

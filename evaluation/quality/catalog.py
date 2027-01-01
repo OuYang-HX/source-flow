@@ -218,6 +218,13 @@ def lookup(number, language, folder=CURRENT):
                 result["supplementalLocator"] = dict(pack=pack, rules=rules)
             else:
                 result.update(pack=pack, rules=rules)
+    if folder == CURRENT:
+        from . import layers
+        additional = layers.entries().get((number, lang))
+        if additional:
+            _check(all(f["previous"] == result["exerciseStatus"] for f in additional),
+                   "changed primary observation")
+            result["additionalFacts"] = additional
     return result
 
 

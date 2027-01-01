@@ -11,6 +11,7 @@ _FIELDS = {
     "boolean_outcomes": {"inputs", "nulls"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
+    "source_complexity": {"metric", "maximum"},
     "truth": {"model"},
     "number_bits": {"required", "scope", "budget"},
     "sql_logic": {"dialect", "builtins", "projection"},

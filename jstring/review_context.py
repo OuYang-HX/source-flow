@@ -206,6 +206,13 @@ def _fact_summary(side: dict) -> dict:
             info.update(edges=len(fact["edges"]), openParameters=len(fact["openParameters"]),
                         scope=fact["scope"], indexed=fact["indexUsed"])
             info["depth"] = max((e["depth"] for e in fact["edges"]), default=0)
+        if name == "source_complexity" and fact["complete"]:
+            info.update(metric=fact["metric"], maximum=fact["maximum"], comparison=fact["comparison"],
+                        conditional=bool(fact["assumptions"]))
+            for key in ("decisions", "length", "vocabulary", "operators", "operands",
+                        "distinctOperators", "distinctOperands"):
+                if key in fact:
+                    info[key] = fact[key]
         if name == "invocations" and fact["complete"]:
             comparison = fact.get("comparison")
             if type(comparison) is str and comparison in {"over-limit", "within-limit", "crosses-limit"}:
@@ -459,12 +466,12 @@ def _brief(side: dict) -> dict:
     return data
 
 
-def context_json(report: dict, *, max_bytes: int = 65536) -> bytes:
+def context_json(report: dict, *, max_bytes: int = 65536, queue: str | None = None) -> bytes:
     """First page of review items. Check omitted before consuming the result."""
-    return next(context_pages(report, max_bytes=max_bytes))
+    return next(context_pages(report, max_bytes=max_bytes, queue=queue))
 
 
-def context_pages(report: dict, *, max_bytes: int = 65536) -> Iterator[bytes]:
+def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = None) -> Iterator[bytes]:
     """Emit one JSON document per page. The byte budget includes its final LF."""
     header = {key: report[key] for key in ("schemaVersion", "mode", "base", "head", "summary", "analyses")
               if key in report}
@@ -493,6 +500,11 @@ def context_pages(report: dict, *, max_bytes: int = 65536) -> Iterator[bytes]:
     header.update(sourceErrorCount=len(report["sourceErrors"]),
                   mappingLimitedCount=len(report["mappingLimited"]))
     total = report["summary"]["needsReview"]
+    items = report["items"]
+    if queue is not None:
+        from .review_queue import select
+        items, header["queue"] = select(report, queue)
+        total = len(items)
     # Reserve space for the largest counts so each item is encoded only once.
     header.update(offset=total, omitted=total)
     capacity = max_bytes - len(_json(header)) - len(b',"items":[]\n')
@@ -505,7 +517,7 @@ def context_pages(report: dict, *, max_bytes: int = 65536) -> Iterator[bytes]:
 
     offset = used = 0
     rows = []
-    for item in report["items"]:
+    for item in items:
         if not item["needsReview"]:
             continue
         data = {k: item[k] for k in ("file", "ruleId", "capture", "status", "reasons")}

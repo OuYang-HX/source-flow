@@ -181,6 +181,14 @@ def _text_model(choice):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "source_complexity":
+        from .source_complexity import describe
+        _shape(obj, "metric", "maximum")
+        _require(type(obj["metric"]) is str and obj["metric"] in ("cyclomatic", "halstead-volume"),
+                 "expected cyclomatic or halstead-volume")
+        _require(type(obj["maximum"]) is int and 0 <= obj["maximum"] <= 65535,
+                 "expected an integer maximum in 0..65535")
+        return describe, dict(obj)
     if fact == "stable_constraints":
         from .stable_constraints import describe_composed
         _shape(obj, "copies")
@@ -775,6 +783,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
         elif key_ranges or ordered_index or (fact == "number_bits" and "budget" in obj):
             answer = describe(ev, file, node, contract=requirement)
+        elif fact == "source_complexity":
+            with strict_decisions():
+                answer = describe(node, lang, **requirement)
         elif fact == "truth":
             with strict_decisions():
                 answer = describe(ev, file, node, lang)
@@ -814,7 +825,8 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         transfer = fact in ("input_transfer", "transfer_graph")
         strict_issue = (transfer or compare_condition or key_ranges or ordered_index
                         or (fact == "boolean_outcomes" and type(obj.get("inputs")) is str)
-                        or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth"))
+                        or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth",
+                                    "source_complexity"))
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
         reason = legacy_failure(ex)

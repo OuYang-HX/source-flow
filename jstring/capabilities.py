@@ -37,6 +37,8 @@ _EXAMPLES = {
     ],
     "stable_constraints": [{"copies": "composed"}, {"copies": "piecewise"}],
     "invocations": [{"maximum": 2}],
+    "source_complexity": [{"metric": "cyclomatic", "maximum": 4},
+                          {"metric": "halstead-volume", "maximum": 20}],
     "truth": [{"model": "java32"}],
     "number_bits": [
         {"required": "mathematical-integer"},

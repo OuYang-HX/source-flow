@@ -1,0 +1,48 @@
+{
+  "engine": "7afd38bc1f5a2f876a573e71aba041dea016c0e20396c573b43c00f00bdd1854",
+  "panels": {
+    "cyclomatic": {
+      "queryNs": 46490203,
+      "raw": "d5049fc4082bd615c680d01f4b0a2229d71925127ff7ba75252d93f4f633697d",
+      "scanNs": 147528038,
+      "scores": "c5206cf1ea3586fd9e60f21b1471ebb8aba4a46e97e386c4492a0484a42894a8"
+    },
+    "halstead-volume": {
+      "queryNs": 14174480,
+      "raw": "051310c610c837590e4b542db2dc4e8f9d714a86c8a0a6b0165c84e571246594",
+      "scanNs": 138889521,
+      "scores": "6f4c1842cb279560dbb62927691d3e4b3805caa2118782f192d2775963dfce81"
+    }
+  },
+  "queues": {
+    "boolean-change": "38bdc68927837cf52800e59ca693f3f1bbc7e7b270a557401c24c2bfae9dd3bc",
+    "text-change": "094f678d5eaf4428ef49bb974c8387c8818a6c9121ad6734e7fcccc2674e9c27"
+  },
+  "registration": {
+    "panels": {
+      "cyclomatic": {
+        "anchors": 176,
+        "cases": "0c8bfb5ef228e210b4d44b73d7928f17dce41745560cd41dd60d30cf3e128a7f",
+        "files": 176,
+        "inputs": "473fbaef7fb24b6b85dff0e83a4bfa4c60b490a25baa1e0166e0cd50508f2862",
+        "selectors": "7f7d061f699f31ed88b0b7f74004252af37f206aef6bf67f665a0a11b1d9d304"
+      },
+      "halstead-volume": {
+        "anchors": 176,
+        "cases": "074044b2ee5f6a1510224db54f22f137d027ca143b920f074c705aa14410707c",
+        "files": 176,
+        "inputs": "5d5a1ebdfa698c06cdb5675d359d4e820a6654332d02823ec1c9f5fe25c70437",
+        "selectors": "7126a6d6df72bbff6a5df07e3dd0765376b3ccd6e2b918f184c8e815fd85f61b"
+      }
+    },
+    "queues": {
+      "boolean-change": "e92016e642a793a4844dbe66448228ff3226f64311d8c717eb23f4c5edc58874",
+      "text-change": "85b18435c8f60460bbfc747e77848d3c3cd1a3944982e48e6347876385f28d6d"
+    },
+    "scripts": {
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "measure_cases.py": "e09f105a2f09921cd1a03a06666610da6105f22d52459505f916627d6067f903",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028"
+    }
+  }
+}

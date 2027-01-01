@@ -48,6 +48,8 @@ def add_review(commands):
     mapping.add_argument("--capture", help="single capture name, e.g. TITLE")
     mapping.add_argument("--bindings", help="JSON mapping each ruleId to a capture name")
     cmd.add_argument("--format", choices=("report", "context", "context-pages"), default="report")
+    cmd.add_argument("--queue", choices=("boolean-change", "text-change"),
+                     help="only in aligned context output, defer proven equal selections for this question")
     cmd.add_argument("--spool-pages", action="store_true",
                      help="allow temporary files for context-pages output over 256 KiB")
     cmd.add_argument("--include-values", action="store_true", help="show values and numeric intervals in report only")
@@ -104,6 +106,10 @@ def _run(args) -> int:
         raise ValueError("--before requires --base")
     if args.format != "report" and args.include_values:
         raise ValueError("--include-values is only available for --format report")
+    if args.queue is not None:
+        aligned = args.align_boolean_inputs if args.queue == "boolean-change" else args.align_text_parameters
+        if args.format == "report" or not aligned:
+            raise ValueError("--queue requires context output and the corresponding alignment")
     if args.spool_pages and args.format != "context-pages":
         raise ValueError("--spool-pages requires --format context-pages")
     if min(args.input_bytes, args.max_records, args.context_bytes) <= 0:
@@ -193,10 +199,11 @@ def _run(args) -> int:
     report.update(base=pair.base_id, head=pair.head_id)
     if receipt is not None:
         report["scanReceipt"] = receipt
+    scope = {"queue": args.queue} if args.queue else {}
     if args.format == "context":
-        _write_output(context_json(report, max_bytes=args.context_bytes))
+        _write_output(context_json(report, max_bytes=args.context_bytes, **scope))
     elif args.format == "context-pages":
-        pages = context_pages(report, max_bytes=args.context_bytes)
+        pages = context_pages(report, max_bytes=args.context_bytes, **scope)
         if args.spool_pages:
             _write_pages(pages)
         else:

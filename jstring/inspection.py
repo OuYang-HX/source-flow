@@ -36,7 +36,8 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "copy_policy", "destructor_dispatch", "serialization_methods", "doc_bindings",
                "projection_names", "local_slots", "predicate_table", "sql_predicate", "storage_values",
                "interleavings", "alias_events", "byte_order", "boolean_outcomes",
-               "query_outline", "object_relations", "guard_effects", "type_partitions", "field_mapping")
+               "query_outline", "object_relations", "guard_effects", "type_partitions", "field_mapping",
+               "source_complexity")
 _INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
 _PARTITION_FACTS = {"partition_state": "state", "partition_constraints": "constraints"}
 _RESOLVER_ONLY = frozenset({"arity", "call_binding", "declaration_binding"})
@@ -604,6 +605,8 @@ class Inspector:
             else:
                 from .sql_predicate import describe
             return describe(self._dataflow, file, node, unit)
+        if key == "source_complexity":
+            return dict(kind="source-complexity", complete=False, reasons=["expected a metric and maximum"])
         if key == "call_totals":
             from .call_totals import unknown
             return unknown(file, node, "expected explicit call sites and maximum")
