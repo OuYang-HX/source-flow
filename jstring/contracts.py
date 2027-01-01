@@ -242,6 +242,18 @@ def _bind(ev, file, node, fact, obj):
         _require(type(obj["minimum"]) is int and 1 <= obj["minimum"] <= 1024,
                  "expected a minimum from 1 to 1024")
         return describe, dict(obj)
+    if fact == "argument_dependency":
+        from .argument_dependency import describe
+        from .call_contexts import _IDENTIFIER
+        keys = ["entry", "inputMask", "outputMask"]
+        if "entryFile" in obj:
+            _file(obj["entryFile"])
+            keys.append("entryFile")
+        _shape(obj, *keys)
+        _require(type(obj["entry"]) is str and _IDENTIFIER.fullmatch(obj["entry"]), "expected a simple entry name")
+        _require(all(type(obj[k]) is int and 1 <= obj[k] <= 255 for k in ("inputMask", "outputMask")),
+                 "expected two nonempty masks of up to eight positions")
+        return describe, dict(obj)
     if fact == "argument_relation":
         from .argument_relation import AXES, describe
         model = obj.get("model")
@@ -913,7 +925,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
-        elif fact in ("call_contexts", "argument_relation", "handle_state"):
+        elif fact in ("call_contexts", "argument_dependency", "argument_relation", "handle_state"):
             with strict_decisions():
                 answer = describe(view._ensure_callers(), file, node, lang, contract=requirement)
         elif fact in ("source_complexity", "receiver_identity"):
@@ -970,7 +982,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         strict_issue = (transfer or compare_condition or key_ranges or ordered_index
                         or (fact == "boolean_outcomes" and type(obj.get("inputs")) is str)
                         or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth",
-                                    "source_complexity", "receiver_identity", "call_contexts", "argument_relation", "handle_state", "text_shape",
+                                    "source_complexity", "receiver_identity", "call_contexts", "argument_dependency", "argument_relation", "handle_state", "text_shape",
                                     "text_structure", "input_influence", "object_paths"))
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
@@ -990,7 +1002,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         if fact == "input_influence":
             from .input_influence import unknown
             answer = unknown(reason)
-        typed = (transfer or fact in ("text_shape", "text_structure", "input_influence", "object_paths")
+        typed = (transfer or fact in ("argument_dependency", "argument_relation", "text_shape", "text_structure", "input_influence", "object_paths")
                  or fact == "argument_sources" and "choices" in obj)
         if typed and isinstance(ex, (Exhausted, RecursionError)):
             answer["status"] = "exhausted"

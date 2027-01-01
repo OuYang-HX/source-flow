@@ -1,0 +1,109 @@
+"""Explicit value operands from selected call slots back to named entry slots.
+
+This is a structural relation, independent of runtime reachability or semantic
+influence. Each node contributes one small bit set, shared across all roots.
+"""
+from .argument_selection import require_argument
+from .argument_sources import ArgumentSources, _CALL, _LANGUAGES, _Limit, _at
+from .call_contexts import _Paths
+from .callers import CallerIndexExhausted, CallerIndexUnavailable
+from .component_locals import pending
+from .decision_errors import Exhausted, Unsupported
+from .direct_calls import IndexLimit, Unresolved, arguments, parameters
+from .event_order import _Unknown
+from .named_callers import Search
+from .snapshot_components import _Snapshot
+from .structure import SyntaxIndexExhausted, enclosing
+
+
+def unknown(reason):
+    return dict(kind="argument-dependency", status="unsupported", comparison="unknown",
+                complete=False, reasons=[reason], nodes=[], dependencies=[], assumptions=[])
+
+
+def indices(mask, size):
+    if type(mask) is not int or not 1 <= size <= 8 or not 0 < mask < 1 << size:
+        raise Unsupported("mask outside the written argument or parameter list")
+    return [i for i in range(size) if mask & (1 << i)]
+
+
+def dependencies(nodes, roots, slots):
+    """Project a checked acyclic graph, retaining every incoming call alternative."""
+    known = {}
+
+    def project(i):
+        if i not in known:
+            row = nodes[i]
+            kind = row["kind"]
+            if kind == "parameter":
+                k = row.get("index")
+                if type(k) is not int or not 0 <= k < len(slots) or row["site"] != slots[k]:
+                    raise Unsupported("open parameter outside the declared entry")
+                mask = 1 << k
+            else:
+                edges = row.get("edges", ())
+                if kind == "alternatives" or kind == "read" and len(edges) != 1:
+                    raise Unsupported("ambiguous local choice in an entry dependency")
+                mask = 0
+                for edge in edges:
+                    mask |= project(edge["to"])
+            known[i] = mask
+        return known[i]
+
+    return [project(i) for i in roots]
+
+
+class _Entry(_Snapshot):
+    def incoming(self, file, unit):
+        # Stop exactly here, even when a test harness calls the entry with
+        # literals. No other open formal can stand in for this boundary.
+        if (file, unit.node) == self.boundary:
+            return ()
+        found = super().incoming(file, unit)
+        if not found:
+            raise Unsupported("unbound operand outside the declared entry")
+        return found
+
+
+def describe(callers, file, node, lang, *, contract):
+    inputs, outputs = contract["inputMask"], contract["outputMask"]
+    try:
+        if lang not in _LANGUAGES or node.type not in _CALL:
+            raise Unsupported("expected an entire positional call")
+        if node.descendant_count > 4096 or node.end_byte - node.start_byte > 262144:
+            raise Exhausted("argument dependency call limit exceeded")
+        actuals = arguments(node, lang)
+        selected = indices(outputs, len(actuals))
+        args = tuple(actuals[i] for i in selected)
+        require_argument(args[0], lang)
+        owner = enclosing(node)
+        if owner is None:
+            raise Unsupported("expected a call inside a procedure")
+        source, decl = _Paths(callers, file, lang).entry(contract, "entry")
+        if decl.descendant_count > 4096 or decl.end_byte - decl.start_byte > 262144:
+            raise Exhausted("argument dependency entry limit exceeded")
+        slots = [_at(source, p) for p in parameters(decl, callers.ev.language_of(source))]
+        indices(inputs, len(slots))
+        query = _Entry(ArgumentSources(callers), file, callers.unit_for(owner, lang))
+        query.boundary = (source, decl)
+        query.locals_pending = set()
+        query.direct_names = query.eager = True
+        query.search = Search(callers)
+        query.excluded_calls = None
+        roots, _ = query.trace_roots(args, True)
+        pending(query)
+        masks = dependencies(query.nodes, roots, slots)
+    except (Exhausted, CallerIndexExhausted, IndexLimit, SyntaxIndexExhausted, _Limit, RecursionError) as exc:
+        return dict(unknown(str(exc) or "dependency expansion limit exceeded"), status="exhausted")
+    except (Unsupported, CallerIndexUnavailable, Unresolved, _Unknown) as exc:
+        return unknown(str(exc) or "unsupported dependency")
+    return dict(kind="argument-dependency", scope="snapshot-return-components", complete=True, status="solved",
+                comparison="present" if any(m & inputs for m in masks) else "absent", reasons=[],
+                site=_at(file, node), entry=_at(source, decl), parameters=slots,
+                arguments=[_at(file, a) for a in actuals], inputMask=inputs, outputMask=outputs,
+                dependencies=masks, indexUsed=query.indexed, invocations=query.invocations,
+                openParameters=query.open_parameters, root=0, roots=list(roots), nodes=query.nodes,
+                assumptions=["explicit positional value operands at a named entry boundary",
+                             "direct name-preserving calls in the supplied snapshot, primitive operations",
+                             "no implicit control, dynamic dispatch, hidden aliases or concurrent effects",
+                             "structural occurrence only, independent of reachability and cancellation"])

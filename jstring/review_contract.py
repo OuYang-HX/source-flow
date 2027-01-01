@@ -16,6 +16,7 @@ _FIELDS = {
                         "check", "token", "quote", "escape", "open", "close"},
     "object_paths": {"storage", "dispatch"},
     "text_shape": {"helpers", "transforms", "region", "symbol", "minimum"},
+    "argument_dependency": {"entry", "entryFile", "inputMask", "outputMask"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra"},
     "handle_state": {"model", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum"},
     "call_contexts": {"model", "entry", "entryFile", "other", "otherFile"},

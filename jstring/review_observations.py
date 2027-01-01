@@ -243,5 +243,9 @@ def _relation(f, side, path):
 
 def select_observations(report, question):
     name = question.replace("-", "_")
-    choices = {"argument_relation": _relation, "text_shape": _shape, "text_structure": _shape, "handle_state": _handle, "input_influence": _influence}
+    if name == "argument_dependency":
+        from .review_dependency import check
+        return select_question(report, name, question, check)
+    choices = {"argument_relation": _relation, "text_shape": _shape, "text_structure": _shape,
+               "handle_state": _handle, "input_influence": _influence}
     return select_question(report, name, question, choices[name])

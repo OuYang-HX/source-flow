@@ -65,6 +65,8 @@ _EXAMPLES = {
     "text_shape": [{"region": r, "symbol": "~", "minimum": 2}
                    for r in ("any", "leading", "trailing", "interior")] + [
         {"region": "any", "symbol": "~", "minimum": 2, "helpers": "locals", "transforms": "literal"}],
+    "argument_dependency": [dict(entry="draw", inputMask=1, outputMask=5),
+                            dict(entry="draw", entryFile="src/panel.py", inputMask=3, outputMask=2)],
     "argument_relation": [dict(model="index", minParameter=0, maxParameter=10),
                           dict(model="window", minParameter=0, maxParameter=10),
                           dict(model="storage", minParameter=0, maxParameter=10, unit=3, extra=2)],

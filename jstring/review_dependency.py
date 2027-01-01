@@ -1,0 +1,48 @@
+"""Only defer a checked absence for the same entry and positions on both sides."""
+from .argument_dependency import dependencies, indices
+from .decision_errors import Unsupported
+from .review_inputs import _graph, _site
+from .review_queue import _clear
+
+
+def _inside(outer, sites):
+    if not _site(outer) or type(sites) is not list or not 1 <= len(sites) <= 8:
+        return False
+    end = outer["byteOffset"]["start"]
+    for site in sites:
+        if (not _site(site) or site["file"] != outer["file"] or end >= site["byteOffset"]["start"]
+                or site["byteOffset"]["end"] >= outer["byteOffset"]["end"]):
+            return False
+        end = site["byteOffset"]["end"]
+    return True
+
+
+def check(f, side, path):
+    if f.get("comparison") != "absent":
+        return ("operand" if f.get("comparison") == "present" else "unknown"), None
+    entry, parameters = f.get("entry"), f.get("parameters")
+    site, arguments = f.get("site"), f.get("arguments")
+    nodes, roots = f.get("nodes"), f.get("roots")
+    masks = f.get("dependencies")
+    if (f.get("scope") != "snapshot-return-components" or not _inside(entry, parameters)
+            or not _inside(site, arguments) or site["file"] != path or site["byteOffset"] != side.get("byteOffset")
+            or site["line"] != side.get("line") or type(nodes) is not list or type(roots) is not list
+            or type(masks) is not list):
+        return "unverified", None
+    inputs, outputs = f.get("inputMask"), f.get("outputMask")
+    try:
+        indices(inputs, len(parameters))
+        selected = indices(outputs, len(arguments))
+        if (len(roots) != len(selected) or roots[0] != 0 or len(masks) != len(selected)
+                or not all(type(m) is int and 0 <= m < 1 << len(parameters) for m in masks)):
+            return "unverified", None
+        for root, arg in zip(roots, selected, strict=True):
+            if (type(root) is not int or not 0 <= root < len(nodes) or not _clear(nodes[root])
+                    or nodes[root].get("site") != arguments[arg]):
+                return "unverified", None
+        if (_graph(f, path, arguments[selected[0]]["byteOffset"], roots=roots, dependency=True)
+                or dependencies(nodes, roots, parameters) != masks or any(mask & inputs for mask in masks)):
+            return "unverified", None
+    except Unsupported:
+        return "unverified", None
+    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs)

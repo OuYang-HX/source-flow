@@ -19,7 +19,7 @@ def _site(site):
             and 0 <= span["start"] < span["end"])
 
 
-def _graph(fact, path, span, bounds=False, roots=(0,)):
+def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
     rows = fact.get("nodes")
     if (type(rows) is not list or not 1 <= len(rows) <= _NODES
             or type(fact.get("root")) is not int or fact["root"] != 0
@@ -28,7 +28,8 @@ def _graph(fact, path, span, bounds=False, roots=(0,)):
     seen, active, calls, groups = set(), set(), {}, {}
     pending = [(root, False) for root in roots]
     links = parameters = 0
-    labels = ("literal-only", "mixed", "parameter-component") if bounds else ("literal-only",)
+    operands = bounds or dependency
+    labels = ("literal-only", "mixed", "parameter-component") if operands else ("literal-only",)
     while pending:
         idx, close = pending.pop()
         if close:
@@ -40,7 +41,7 @@ def _graph(fact, path, span, bounds=False, roots=(0,)):
         row = rows[idx]
         if (idx in active or not _clear(row) or type(row.get("id")) is not int or row["id"] != idx
                 or not _site(row.get("site")) or row.get("comparison") not in labels
-                or "open" in row and (not bounds or row.get("kind") != "parameter")):
+                or "open" in row and (not operands or row.get("kind") != "parameter")):
             return "unverified"
         kind = row.get("kind")
         site = row["site"]
@@ -49,12 +50,12 @@ def _graph(fact, path, span, bounds=False, roots=(0,)):
         edges = row.get("edges", [])
         if type(edges) is not list or len(edges) > _LINKS - links:
             return "unverified"
-        if bounds and kind == "parameter":
+        if operands and kind == "parameter":
             if (edges or row["comparison"] != "parameter-component"
                     or fact["scope"] == "snapshot-return-components" and row.get("open") is not True):
                 return "unverified"
             parameters += 1
-        elif bounds and kind == "incoming-parameter":
+        elif operands and kind == "incoming-parameter":
             if not edges:
                 return "unverified"
         elif bounds and kind == "binary":

@@ -224,6 +224,11 @@ def _fact_summary(side: dict) -> dict:
                         excluded=len(fact["excluded"]),
                         changesMatch=[i for i, p in enumerate(fact["parameters"]) if p["changesMatch"]],
                         changesReach=[i for i, p in enumerate(fact["parameters"]) if p["changesReach"]])
+        if name == "argument_dependency" and fact["complete"]:
+            entry = fact["entry"]
+            info.update(conditional=True, comparison=fact["comparison"], entry=[entry["file"], entry["line"]],
+                        inputMask=fact["inputMask"], outputMask=fact["outputMask"],
+                        dependencies=fact["dependencies"], invocations=fact["invocations"])
         if name == "argument_relation" and fact["complete"]:
             failed = [axis for k, axis in enumerate(fact["axes"]) if any(not row[k] for row in fact["tests"])]
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,

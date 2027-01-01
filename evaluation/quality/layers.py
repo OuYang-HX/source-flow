@@ -27,7 +27,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "disposition": "278c81d90e3fbf9edcca0b425d07eef9745d148e7086b732de77a2889a72bcfa",
           "joint": "a5d300127e04ba6c14073910d17618ccf863d6297b90baa9888d40bba403a5f2",
           "replace": "bc8331e824509886d978c8ad8a04de3bb7b8e5bf854685849cee90ba0cd5c2cd",
-          "position": "9eff8a04164a16bdff41ec6731fbc31d2a87a8f6d83f60fe8d26e24055c7a9d2"}
+          "position": "9eff8a04164a16bdff41ec6731fbc31d2a87a8f6d83f60fe8d26e24055c7a9d2",
+          "entry_slots": "980e2d696706f774434a8b999bfbde501732c20be0cc85c10ab736687472685a"}
 
 
 def measures(folder):

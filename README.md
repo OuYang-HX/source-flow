@@ -1,4 +1,4 @@
-# source-flow 0.98.0
+# source-flow 0.99.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -64,6 +64,7 @@
 | [`call_contexts`](evaluation/quality/context.md) | 指定入口能否经直接调用到达目标，能否共享或重入？ | 限快照内的声明路径 |
 | [`argument_relation`](evaluation/quality/joint.md) | 下标、区间或容量是否可能超出约定？ | 十种过程语法，实参共享形参和调用组合，可选直接调用与局部返回 |
 | [`handle_state`](evaluation/quality/handle.md) | 副本是否仍有效？是否已清理、正确归还或超过[峰值用量](evaluation/quality/disposition.md)？ | 十种过程语法，显式标记和同文件直线调用 |
+| [`argument_dependency`](evaluation/quality/entry_slots.md) | 只追调用中的几个实参，它们分别依赖指定入口的哪些形参？ | 十种过程语法，按直接调用、局部赋值与返回值倒查 |
 | [`input_influence`](docs/input-influence.zh.md) | 只改变指定的一组输入，能否改变选区的值或到达条件？ | 过程布尔、SQL 三值逻辑和有限文本分支 |
 | [`text_structure`](evaluation/quality/structure.md) | 拼接后的一个字段会被解释成多个吗？ | 七种语法，显式给出引用和转义等格式规则 |
 | [`text_shape`](evaluation/quality/sigil.md) | 哪些布尔输入会让文本的指定部分出现某个符号？ | 七种语法，保留分支组合和未到达的行 |
@@ -599,6 +600,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.99 入口参数映射](evaluation/quality/entry_slots.md)支持在整个调用上选择多个位置，返回每个位置依赖的入口参数。联合范围和入口映射查询都会区分超预算和不支持。
 
 [0.98 文本范围](evaluation/quality/position.md)按各语言的字符或字节单位跟踪截取和去除边缘空白。无法确定下标、越界或切断字符的结果保留复核。
 
