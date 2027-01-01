@@ -14,7 +14,7 @@ _FIELDS = {
     "text_structure": {"field","reserved","dialect","nulls","helpers", "transforms", "model", "alphabet", "initial", "transitions", "accepting", "token", "quote", "escape", "open", "close"},
     "input_influence": {"helpers", "transforms", "alphabet", "initial", "transitions", "accepting", "outputMask", "storage", "model", "mask", "nulls", "symbol", "region", "minimum",
                         "check", "token", "quote", "escape", "open", "close"},
-    "object_paths": {"storage", "dispatch", "scope"},
+    "object_paths": {"storage", "dispatch", "scope", "entry", "observer"},
     "text_acceptance": {"literals", "helpers", "transforms", "actual", "expected", "relation", "nulls"},
     "text_shape": {"helpers", "transforms", "region", "symbol", "minimum"},
     "argument_dependency": {"entry", "entryFile", "inputMask", "outputMask", "conditions", "selection", "storage", "writes", "inputs"},

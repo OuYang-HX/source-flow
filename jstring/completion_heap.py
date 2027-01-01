@@ -21,6 +21,11 @@ _BANNED = {"cast_expression","instanceof_expression","explicit_constructor_invoc
 
 
 class Completion(JavaExceptions, Steps, Members):
+    frame_type = _Frame
+    catch_references = False
+    banned = _BANNED
+    handled_bindings = {"unsupported binding construct: catch_clause"}
+
     def __init__(self, flow):
         super().__init__(flow)
         self.outcomes, self.transfers, self.worlds = [], [], None
@@ -118,19 +123,23 @@ class Completion(JavaExceptions, Steps, Members):
         info = self.metadata(self.index.owner(file,node))
         unit = self.flow.unit_for(node,"java")
         params = parameters(node,"java")
-        _require(not unit.bindings.issues-{"unsupported binding construct: catch_clause"}
+        _require(not unit.bindings.issues-self.handled_bindings
                  and len(params)<=16 and len(unit.ir.slots)<=64 and tuple(unit.ir.params)==params,
                  "unresolved completion locals")
-        # Catch parameters are handled as exception identities, never as
-        # ordinary fields. Disallow all uses other than direct rethrows.
+        # Only a frame that resolves lexical catch identities can read
+        # the captured reference. Other modes allow direct rethrows only.
         pending = [(_field(node,"body"),frozenset())]
         while pending:
             part,bound = pending.pop()
-            _require(part.type not in _BANNED,"unsupported object syntax")
+            _require(part.type not in self.banned,"unsupported object syntax")
+            if part.type=="instanceof_expression":
+                hint = _field(part,"right")
+                _require(hint.type in ("type_identifier","scoped_type_identifier")
+                         and children(part)==[_field(part,"left"),hint],"unsupported pattern binding")
             if part.type=="catch_clause":
                 parameter = children(part)[0]
                 bound = bound | {_name(_field(parameter,"name"))}
-            if part.type=="identifier" and _name(part) in bound:
+            if not self.catch_references and part.type=="identifier" and _name(part) in bound:
                 _require(part.parent.type in ("throw_statement","catch_formal_parameter"),
                          "catch aliases support direct rethrow only")
             pending.extend((n,bound) for n in part.named_children)
@@ -141,7 +150,7 @@ class Completion(JavaExceptions, Steps, Members):
         info,unit,params = self.method(file,method)
         _require(len(params)==len(actuals),"argument count mismatch")
         env = {p:local(p,v) for p,v in zip(params,actuals,strict=True)}
-        frame = _Frame(file,info.owner,unit,receiver,context,env)
+        frame = self.frame_type(file,info.owner,unit,receiver,context,env)
         self.charge(method.descendant_count)
         body = _field(method,"body")
         if selected is None:

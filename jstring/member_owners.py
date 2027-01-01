@@ -16,7 +16,8 @@ def parent(node):
 
 
 class Owners:
-    def __init__(self, query, index):
+    def __init__(self, query, index, *, hierarchy=False):
+        self.hierarchy = hierarchy
         from weakref import proxy
         self.query, self.base = proxy(query), index
         self.nested = {}
@@ -38,7 +39,7 @@ class Owners:
             self.query.charge(1 + body.named_child_count)
             found = {}
             for item in children(body):
-                if item.type != "class_declaration":
+                if item.type != "class_declaration" and not (self.hierarchy and item.type == "interface_declaration"):
                     continue
                 name = _name(_field(item, "name"))
                 _require(name not in found and name != _name(_field(top.node, "name")),
@@ -73,16 +74,19 @@ class Owners:
 
 
 class Layout(_Class):
-    """Uninherited, unambiguous member declarations. No class initializer is executed."""
+    """Uninherited member declarations. Collect an initializer plan only on request."""
 
-    def __init__(self, file, owner):
+    def __init__(self, file, owner, *, initialize=False, hierarchy=False):
         node = owner.node
         _limit(node.descendant_count <= 8192 and len(file) <= 1024, "member owner limit exceeded")
         _require(node.type == "class_declaration" and not node.has_error
-                 and not any(node.child_by_field_name(k) for k in ("type_parameters", "superclass", "interfaces"))
-                 and not _modifiers(node) & {"abstract", "sealed"}, "unsupported class hierarchy")
+                 and not node.child_by_field_name("type_parameters") and "sealed" not in _modifiers(node)
+                 and (hierarchy or not node.child_by_field_name("superclass")
+                      and not node.child_by_field_name("interfaces") and "abstract" not in _modifiers(node)),
+                 "unsupported class hierarchy")
         self.file, self.owner, self.enclosing = file, owner, parent(node)
         self.fields, self.constructors, self.shared, self.methods = {}, {}, {}, {}
+        self.initializers = []
         for member in children(_field(node, "body")):
             if member.type == "field_declaration":
                 flags = _modifiers(member)
@@ -95,10 +99,15 @@ class Layout(_Class):
                     value = var.child_by_field_name("value")
                     entry = decl, _kind(decl), value
                     if "static" in flags:
-                        _require(value is None and "final" not in flags, "unsupported static initializer")
+                        _require(initialize or value is None and "final" not in flags,
+                                 "unsupported static initializer")
+                        if value is not None:
+                            self.initializers.append((key, value))
                         self.shared[key] = entry
                     else:
                         self.fields[key] = entry
+            elif initialize and member.type == "static_initializer":
+                self.initializers.append((None, member))
             elif member.type == "constructor_declaration":
                 size = len(parameters(member, "java"))
                 self.constructors.setdefault(size, []).append(member)
@@ -106,5 +115,6 @@ class Layout(_Class):
                 name = _name(_field(member, "name"))
                 self.methods.setdefault(name, []).append(member)
             else:
-                _require(member.type == "class_declaration" and self.enclosing is None,
+                _require((member.type == "class_declaration" or hierarchy and member.type == "interface_declaration")
+                         and self.enclosing is None,
                          "unsupported nesting, class initializer or member")

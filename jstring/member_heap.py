@@ -14,9 +14,12 @@ _BUILTINS = {"clone", "equals", "finalize", "getClass", "hashCode", "notify",
 
 
 class Members(_Query):
+    initialize_statics = False
+    hierarchy_enabled = False
+
     def __init__(self, flow):
         super().__init__(flow, None)
-        self.index = Owners(self, self.index)
+        self.index = Owners(self, self.index, hierarchy=self.hierarchy_enabled)
         self.mask = -1
         self.enclosures, self.static_sites = [], {}
 
@@ -26,7 +29,8 @@ class Members(_Query):
             _limit(len(self.classes) < 32, "object type limit exceeded")
             self.charge(1 + _field(owner.node, "body").named_child_count)
             root = self.index.top(owner).node.parent
-            self.classes[owner.node] = Layout(self.flow.resolver._locations[root], owner)
+            self.classes[owner.node] = Layout(self.flow.resolver._locations[root], owner,
+                                              initialize=self.initialize_statics, hierarchy=self.hierarchy_enabled)
         return self.classes[owner.node]
 
     def run(self, file, method, actuals, receiver, context, *, selected=None):

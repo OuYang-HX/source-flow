@@ -272,21 +272,25 @@ class _Query:
     def address(self, frame, node):
         return Address(frame.file, node, frame.context)
 
+    def allocated_fields(self, info):
+        return info.fields
+
     def materialize(self, frame, node, depth, info, args, ctor):
         context = self.context(frame, node)
         actual = [self.expr(frame, arg, depth + 1) for arg in args]
         ref = self.address(frame, node)
-        self.slots += len(info.fields)
+        fields = self.allocated_fields(info)
+        self.slots += len(fields)
         _require(ref not in self.heap and len(self.heap) < 32 and self.slots <= 64,
                  "repeated or excessive heap storage")
         self.allocations.setdefault(ref, (len(self.allocations), info))
         _limit(len(self.allocations) <= 96, "allocation evidence limit exceeded")
-        self.charge(1 + len(info.fields))
+        self.charge(1 + len(fields))
         values = {key: _NULL if kind == "reference" else False if kind == "boolean_type" else _NUMBER
-                  for key, (_, kind, _) in info.fields.items()}
+                  for key, (_, kind, _) in fields.items()}
         self.heap[ref] = info, values
         initial = _Frame(info.file, info.owner, None, ref, context, {})
-        for key, (decl, kind, value) in info.fields.items():
+        for key, (decl, kind, value) in fields.items():
             if value is not None:
                 values[key] = _stored(kind, self.expr(initial, value, depth + 1))
                 self.fields[info.file, value, info.file, decl, True] = None

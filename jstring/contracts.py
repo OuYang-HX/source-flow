@@ -257,6 +257,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
             _shape(obj, "model", "mask")
         return describe, dict(obj)
     if fact == "object_paths":
+        if obj.get("scope")=="arguments":
+            from .java_observed_pairs import bind,describe
+            return describe,bind(obj)
         if "scope" in obj:
             _shape(obj, "scope")
             _require(type(obj["scope"]) is str and obj["scope"] in ("members", "completion", "cycles", "iteration"),

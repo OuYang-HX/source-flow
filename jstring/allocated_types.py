@@ -14,6 +14,8 @@ _OBJECT = {"clone", "equals", "finalize", "getClass", "hashCode", "notify", "not
 
 
 class Hierarchy(Classes):
+    visible = staticmethod(_visible)
+
     def __init__(self, query):
         super().__init__(query.index)
         self.query = query
@@ -141,7 +143,7 @@ class Hierarchy(Classes):
                     surface = source, method
         _require(target is not None and surface is not None, _DISPATCH)
         if surface[0].node.type == "class_declaration":
-            _visible(caller, *surface)
+            self.visible(caller, *surface)
         else:
             _require("public" in _modifiers(target[1]), _DISPATCH)
         return target[0], target[1], signature[0]

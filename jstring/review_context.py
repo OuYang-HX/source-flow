@@ -612,6 +612,8 @@ def _fact_summary(side: dict) -> dict:
                 info.update(point=fact["point"], allocations=len(fact["allocations"]),
                             callCount=len(fact["calls"]), fields=len(fact["fields"]),
                             assumptions=fact["assumptions"])
+            if name=="object_paths" and fact.get("scope")=="arguments":
+                info.update(scope="arguments",relation=fact["relation"],visits=len(fact["observations"]))
             if name == "object_paths" and fact.get("scope") in ("completion","cycles"):
                 info.update(scope=fact["scope"], controlComplete=fact["controlComplete"])
                 if "cycles" in fact:
