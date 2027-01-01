@@ -4,6 +4,7 @@ from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
+from unittest.mock import patch
 
 from evaluation.cwe.replay import engine_digest
 from . import (atlas, branch_probe, call_observations as calls, helper_local_cases, value_cells_cases,
@@ -14,6 +15,10 @@ from .scaling import HERE, digest, read
 ROOT = HERE / "results" / "value_cells"
 QUEUE = "argument-dependency"
 MODELS = dict(redact=212)
+# The locator config enables a custom grammar only if its extension occurs.
+# Keep each rule unchanged and record the exact active subset too.
+ACTIVE = {k: v for k, v in calls.RULES.items() if k in {"call-go", "call-rs", "call-c", "call-cpp"}}
+SELECTOR = calls.finite_positions.render(ACTIVE)
 
 
 def tasks():
@@ -24,6 +29,7 @@ def tasks():
         rows[c["id"]] = dict(c, options=opt, fact="argument_dependency")
     _check(len(rows) == len({c["source"] for c in rows.values()}) == 48, "changed or repeated sources")
     _check(Counter(c["model"] for c in rows.values()) == dict.fromkeys(MODELS, 48), "changed denominator")
+    _check(set(ACTIVE) == {calls.label(c) for c in rows.values()}, "different selector inventory")
     return rows
 
 
@@ -31,7 +37,7 @@ def register():
     paths = [Path(m.__file__) for m in (value_cells_cases, helper_local_cases, panel, panel.question_panel,
                                         panel.metric, calls, calls.finite_positions, calls.operands_probe)]
     return dict(scripts={p.name: digest(p) for p in (Path(__file__), *paths)}, cases=atlas._hash(tasks()),
-                selector=sha256(calls.SELECTOR).hexdigest(), models=MODELS)
+                original=sha256(calls.SELECTOR).hexdigest(), selector=sha256(SELECTOR).hexdigest(), models=MODELS)
 
 
 def _witness(c, fact):
@@ -54,8 +60,10 @@ def layer(scores):
 
 def capture(folder):
     folder.mkdir(parents=True, exist_ok=False)
-    (folder / "calls.yml").write_bytes(calls.SELECTOR)
-    packet, times = panel.collect(tasks(), QUEUE)
+    (folder / "calls.yml").write_bytes(SELECTOR)
+    # Scope the selector configuration to this single-threaded capture.
+    with patch.object(calls, "RULES", ACTIVE):
+        packet, times = panel.collect(tasks(), QUEUE)
     scores = score(packet)
     atlas._save(folder / "checks.json", dict(engine=engine_digest(), registration=register(), timesNs=times,
                 raw=branch_probe.save(folder / "replies.json.gz", packet), scores=atlas._hash(scores)))
@@ -66,7 +74,7 @@ def capture(folder):
 
 def observations(folder=ROOT):
     checks = read(folder / "checks.json")
-    _check(register() == checks["registration"] and (folder / "calls.yml").read_bytes() == calls.SELECTOR,
+    _check(register() == checks["registration"] and (folder / "calls.yml").read_bytes() == SELECTOR,
            "different contracts or rules")
     packet = branch_probe.load(folder / "replies.json.gz", checks["raw"])
     scores = score(packet)
