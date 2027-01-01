@@ -1,0 +1,6 @@
+id: shade-selection
+language: Java
+rule:
+  pattern: emit($LAYER, $SHADE)
+message: 核对色号范围
+severity: info

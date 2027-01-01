@@ -1,0 +1,16 @@
+{
+  "shade-selection": {
+    "fact": "guarded_range",
+    "capture": "SHADE",
+    "contract": {
+      "selection": "capture",
+      "callers": "locals",
+      "helpers": "locals",
+      "minParameter": -20,
+      "maxParameter": 30,
+      "minAllowed": 0,
+      "maxAllowed": 7
+    },
+    "queue": "guarded-range"
+  }
+}

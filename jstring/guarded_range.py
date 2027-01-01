@@ -17,18 +17,19 @@ _SQL = ["one non-null PostgreSQL int4 column over the declared inclusive interva
 
 def bind(obj):
     from .contracts import _int, _require, _shape
-    _require(type(obj) is dict and obj.get("selection") in ("argument","where"),
-             "expected a call argument or a WHERE clause")
+    _require(type(obj) is dict and obj.get("selection") in ("argument","capture","where"),
+             "expected a call, its captured argument or a WHERE clause")
     sql = obj["selection"]=="where"
     limits = ("minParameter","maxParameter","minAllowed","maxAllowed")
     extra = [key for key in ("helpers","callers") if not sql and key in obj]
-    _shape(obj,"selection","column" if sql else "argument",*limits,*extra)
+    fields = [] if obj["selection"]=="capture" else ["column" if sql else "argument"]
+    _shape(obj,"selection",*fields,*limits,*extra)
     for key in extra:
         _require(obj[key]=="locals","expected same-file integer calls")
     if sql:
         from .sql_key_ranges import valid_name
         _require(valid_name(obj["column"]),"expected a supported SQL column")
-    else:
+    elif obj["selection"]=="argument":
         _int(obj["argument"],0,15)
     for key in limits:
         _int(obj[key],LOW,HIGH)
@@ -81,6 +82,21 @@ def _assumptions(policy):
     return notes
 
 
+def _selection(node,lang,contract):
+    if contract["selection"]!="capture":
+        return node,contract,{}
+    from .handle_syntax import call
+    from .structure import position
+    group = node.parent
+    need(group and group.type in ("arguments","argument_list") and group.parent,
+         "select one complete positional argument")
+    owner = group.parent
+    _,args = call(owner,lang)
+    need(args.count(node)==1 and len(args)<=16,"expected one direct argument")
+    i = args.index(node)
+    return owner,dict(contract,argument=i),dict(callSite=position(owner),argumentIndex=i)
+
+
 def describe(flow,file,node,unit,*,contract):
     try:
         sql = contract["selection"]=="where"
@@ -97,18 +113,20 @@ def describe(flow,file,node,unit,*,contract):
             table = module(flow.ev,file,unit.lang,unit.node) if helpers or upward else None
             need(not table or unit.lang!="go" or "int" not in table,"shadowed Go integer type")
             shared = Expansion(table if helpers else None)
-            lower = Lower(unit.node,unit.lang,node,expansion=shared,inner=upward)
+            call,execution,selected = _selection(node,unit.lang,contract)
+            lower = Lower(unit.node,unit.lang,call,expansion=shared,inner=upward)
             program = lower.program()
-            calls = _program_sites(program,position(node)["byteOffset"],file,helpers) if helpers else []
+            calls = _program_sites(program,position(call)["byteOffset"],file,helpers) if helpers else []
             if upward:
                 from . import range_callers
                 routes = range_callers.lower_routes(unit.node,unit.lang,table,shared,lower.arity)
                 evidence = dict(owner=position(unit.node),parameters=lower.formals,program=program,routes=routes)
-                calls.extend(range_callers.inspect(evidence,file,contract,position(node),_program_sites))
-                result = range_callers.solve(program,routes,contract)
+                calls.extend(range_callers.inspect(evidence,file,contract,position(call),_program_sites))
+                result = range_callers.solve(program,routes,execution)
             else:
-                result = Machine(contract).solve(program)
+                result = Machine(execution).solve(program)
                 evidence = dict(parameter=lower.parameter,program=program)
+            evidence.update(selected)
             if helpers:
                 evidence["calls"] = calls
         data = dict(kind="guarded-range",complete=True,status="solved",reasons=[],
@@ -136,7 +154,7 @@ def _preludes(test,depth=0):
             yield from _preludes(part,depth+1)
 
 
-def _program_sites(program,site,path,helpers,expected_arity=None):
+def _program_sites(program,site,path,helpers,expected_arity=None,capture=None):
     from .review_observations import _point
     invocations = []
     stack = [(program,())]
@@ -166,6 +184,9 @@ def _program_sites(program,site,path,helpers,expected_arity=None):
                 points = step["locations"]
                 need(type(points) is list and len(points)==len(step["arguments"]))
                 need(expected_arity is None or len(points)==expected_arity)
+                if capture is not None:
+                    index,selected = capture
+                    need(type(index) is int and 0<=index<len(points) and points[index]==selected)
                 last = site["start"]
                 for p in points:
                     need(_point(p,path) and last<p["byteOffset"]["start"]<p["byteOffset"]["end"]<site["end"])
@@ -197,16 +218,25 @@ def check(f,side,path):
             expected = _sql_result(f["filter"],policy)
         else:
             need("filter" not in f)
-            calls = _program_sites(f["program"],at,path,"helpers" in policy)
+            site = dict(line=f["site"]["line"],byteOffset=at)
+            capture = None
+            execution = policy
+            if policy["selection"]=="capture":
+                capture = f["argumentIndex"],site
+                site = f["callSite"]
+                need(_point(site,path))
+                execution = dict(policy,argument=capture[0])
+            else:
+                need("callSite" not in f and "argumentIndex" not in f)
+            calls = _program_sites(f["program"],site["byteOffset"],path,"helpers" in policy,capture=capture)
             if "callers" in policy:
                 from . import range_callers
                 need("parameter" not in f)
-                site = dict(line=f["site"]["line"],byteOffset=at)
                 calls.extend(range_callers.inspect(f,path,policy,site,_program_sites))
-                expected = range_callers.solve(f["program"],f["routes"],policy)
+                expected = range_callers.solve(f["program"],f["routes"],execution)
             else:
                 need(_point(f["parameter"],path) and f["parameter"]["byteOffset"]["end"]<=at["start"])
-                expected = Machine(policy).solve(f["program"])
+                expected = Machine(execution).solve(f["program"])
             need(digest(calls)==digest(f.get("calls",[])))
         need(digest(expected)==digest({k:f[k] for k in expected}))
         need(f["evidenceTag"]==digest({k:v for k,v in f.items() if k!="evidenceTag"}))

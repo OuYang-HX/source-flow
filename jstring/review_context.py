@@ -130,6 +130,8 @@ def _fact_summary(side: dict) -> dict:
                             callLines=[c["site"]["line"] for c in fact["calls"][:8]])
             if "argument" in fact["policy"]:
                 info["argument"] = fact["policy"]["argument"]
+            elif "argumentIndex" in fact:
+                info.update(argument=fact["argumentIndex"],callLine=fact["callSite"]["line"])
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",
