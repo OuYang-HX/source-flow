@@ -169,7 +169,13 @@ def _influence(f, side, path):
     if indices != set(range(len(digits))):
         return "unverified", None
     shape = ()
-    if kind == "symbol":
+    if kind == "returns":
+        if (f.get("scope") not in ("procedure", "single-return") or len(digits) > 8
+                or f["scope"] == "procedure" and reached != count
+                or not any(p.get("role") == "observed return" for p in evidence)):
+            return "unverified", None
+        shape = f["scope"]
+    elif kind == "symbol":
         if (not symbol(f.get("symbol")) or f.get("region") not in REGIONS
                 or type(f.get("minimum")) is not int or not 1 <= f["minimum"] <= 1024):
             return "unverified", None

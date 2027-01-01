@@ -1,0 +1,72 @@
+{
+  "engine": "ad37e291523e13826a7e7623be60ea4e00db59e5cadc7e2fd3e63849c333a44b",
+  "receipt": "9e9563d7b76c44ff0c794bfa0ca1560af49ca78758f542491390b27e5239b776",
+  "registration": {
+    "cases": "33ea7c76f88881fcf84a61440d634e1a67f853bd40df0d2d1dfaf1af5fde0e8d",
+    "inputs": {
+      "checks.json": "09478ee9a884876b242de3f74e2982572c29ab4ba5db5804e9562ef1dc615654",
+      "if_classroom.py": "0e889aecec1842e4bbec79f014504b46c0d59d80ec61187fe7af7c094a0a465f",
+      "influence_cases.py": "9fcdfb4e99c71b93a4d58dd886b75b06566ceeb2bba3138aada0eb9204530d45",
+      "influence_study.py": "41ce5331133403d1aa157f2688629690b01c5e7d85ab0b520aeb2e160265b6c3",
+      "observations.json": "f17bbdd7a3fd411d28afbdc43f856a8cb122aa61dab325da1e930fa48c7ee83d",
+      "return_trial.py": "8b1d4ef8c4f707670c6f2a08f47924229a42821ff081928a5921f1bc73c86168"
+    }
+  },
+  "scores": {
+    "attempted": 4,
+    "external": {
+      "calibration": {
+        "absent": 3,
+        "eligiblePositive": 7,
+        "fp": 5,
+        "inputs": 15,
+        "located": 12,
+        "present": 3,
+        "selected": 12,
+        "tn": 3,
+        "tp": 7,
+        "unknown": 9,
+        "unknownNegative": 5,
+        "unknownPositive": 4
+      },
+      "heldout": {
+        "absent": 1,
+        "eligiblePositive": 2,
+        "fp": 4,
+        "inputs": 7,
+        "located": 7,
+        "positiveOnNegative": 1,
+        "present": 1,
+        "selected": 6,
+        "tn": 1,
+        "tp": 2,
+        "unknown": 5,
+        "unknownNegative": 3,
+        "unknownPositive": 2
+      },
+      "total": {
+        "absent": 4,
+        "eligiblePositive": 9,
+        "fp": 9,
+        "inputs": 22,
+        "located": 19,
+        "positiveOnNegative": 1,
+        "present": 4,
+        "selected": 18,
+        "tn": 4,
+        "tp": 9,
+        "unknown": 14,
+        "unknownNegative": 8,
+        "unknownPositive": 6
+      }
+    },
+    "school": {
+      "exact": 120,
+      "guards": 20
+    }
+  },
+  "timesNs": {
+    "external": 99391383,
+    "school": 116528899
+  }
+}

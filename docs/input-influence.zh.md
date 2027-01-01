@@ -31,6 +31,7 @@ results = Inspector({"art.py": code}).decide_many(queries)
 | `text` | 七种语法下，布尔形参控制的局部文本、简单字段、拼接或同文件直接返回 | 整个值 |
 | `length` | 同上 | Unicode 码点数 |
 | `symbol` | 同上，再指定 `region`、`symbol`、`minimum` | [指定区域的计数是否达到阈值](../evaluation/quality/sigil.md) |
+| [`returns`](../evaluation/quality/return_trial.md) | 十种过程语法的整个函数或一个返回出口，至多八个布尔输入 | 正常返回值和到达性 |
 | `boolean` | 十种过程语法下，普通函数的纯布尔表达式 | 表达式在入口参数下的真值 |
 | `sql-boolean` | 简单 SQL 表达式，按列首次读取顺序。另给 `nulls` 为 `possible` 或 `absent` | 真、假或 SQL 空值。比较投影值时三者不同 |
 

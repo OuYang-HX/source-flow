@@ -344,6 +344,13 @@ class _Paths:
 
     def arrivals(self, target, universe, initial):
         """Partition inputs at the entry of one block. None means earlier exit."""
+        for i, active, env in self.stops(target, universe, initial):
+            if i != target and self.ir.blocks[i]["kind"] == "return":
+                self.note("earlier exit", self.ir.nodes[i])
+            yield active, env if i == target else None
+
+    def stops(self, target, universe, initial):
+        """Stop each path at the requested block or its first function exit."""
         ir = self.ir
         # Distinct path masks never overlap. A previously visited input bit
         # at the same statement would indicate a cycle, not a second path.
@@ -354,14 +361,9 @@ class _Paths:
             self.spend()
             _expect(not visited[i] & active, "cyclic control dependency")
             visited[i] |= active
-            if i == target:
-                yield active, env
-                continue
             kind = ir.blocks[i]["kind"]
-            if kind in {"return", "exit"}:
-                if kind == "return":
-                    self.note("earlier exit", ir.nodes[i])
-                yield active, None
+            if i == target or kind in {"return", "exit"}:
+                yield i, active, env
                 continue
             code = ir.code[i]
             if kind == "branch":

@@ -54,7 +54,7 @@ _EXAMPLES = {
                        {"model": "balance", "open": "[", "close": "]", "quote": "'", "escape": "^"}],
     "input_influence": [{"model": "text", "mask": 3}, {"model": "length", "mask": 1},
                         {"model": "text", "mask": 1, "helpers": "locals", "transforms": "literal"},
-                        {"model": "boolean", "mask": 1},
+                        {"model": "boolean", "mask": 1}, {"model": "returns", "mask": 1},
                         {"model": "structure", "check": "balance", "mask": 1,
                          "open": "[", "close": "]", "quote": "'", "escape": "^"},
                         {"model": "structure", "check": "leader", "token": "@", "mask": 1},

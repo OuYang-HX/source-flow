@@ -12,7 +12,7 @@ from .structure import SyntaxIndexExhausted
 from .structure import position
 from .text_choices import _row_ids
 
-MODELS = ("text", "length", "symbol", "boolean", "sql-boolean", "structure")
+MODELS = ("text", "length", "symbol", "boolean", "sql-boolean", "structure", "returns")
 
 
 def unknown(reason):
@@ -152,7 +152,10 @@ def _boolean(flow, file, node, unit, contract, plans):
 
 def describe(flow, file, node, unit, *, contract, _plans=None, local_helpers=False, transforms=False):
     try:
-        if contract["model"] in ("boolean", "sql-boolean"):
+        if contract["model"] == "returns":
+            from .return_influence import describe as returns
+            answer = returns(flow, file, node, unit, contract)
+        elif contract["model"] in ("boolean", "sql-boolean"):
             answer = _boolean(flow, file, node, unit, contract, _plans)
         else:
             answer = _text(flow, file, node, unit, contract, _plans, local_helpers, transforms)
