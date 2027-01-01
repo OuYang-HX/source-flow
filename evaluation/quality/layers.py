@@ -94,7 +94,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "form": "5284001bdc93a904467ed85700aafeda3949600e91c6d50e64b907e710e43d45",
           "length_words": "bb6e38c0d1374df1449c909d3983ecd735869f16cef71d05bc4ebda140fed99e",
           "entry_use": "5efb4f7bf58883a95cbb780c3e28aab6940ab08ae3af91f4f7c1abcf0d1fc885",
-          "nested_escape": "d27650f78d77c6981613c4c07097ac07b06948340bd681f86b31ea15cf9a8d11"}
+          "nested_escape": "d27650f78d77c6981613c4c07097ac07b06948340bd681f86b31ea15cf9a8d11",
+          "entry_modifier": "ade1f27a3d201c935f39dc7679a0b372fc2c25b3ca5177c9340b86032986c994"}
 
 
 def measures(folder):

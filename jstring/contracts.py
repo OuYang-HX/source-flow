@@ -498,6 +498,10 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "call_contexts":
         from .call_contexts import _IDENTIFIER, describe
         model = obj.get("model")
+        if model=="entry-declaration":
+            from .entry_declaration import bind
+            from .entry_use import describe
+            return describe,bind(obj)
         if model=="entry-use":
             from .entry_use import bind,describe
             return describe,bind(obj)

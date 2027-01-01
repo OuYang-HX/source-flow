@@ -79,8 +79,11 @@ def _resolve(callers,file,node,expected):
 
 
 def describe(callers,file,node,lang,*,contract,_plans=None):
-    f = dict(kind="call-contexts",model="entry-use",complete=False,status="unsupported",comparison="unknown",
-             assumptions=[NOTE,ROUTE],reasons=[])
+    local = contract["model"]=="entry-declaration"
+    if local:
+        from . import entry_declaration
+    f = dict(kind="call-contexts",model=contract["model"],complete=False,status="unsupported",comparison="unknown",
+             assumptions=[entry_declaration.NOTE if local else NOTE,ROUTE],reasons=[])
     try:
         _need(lang=="java",_SHAPE)
         paths = _Paths(callers,file,lang)
@@ -94,7 +97,16 @@ def describe(callers,file,node,lang,*,contract,_plans=None):
         if paths.current:
             paths.current.observe(file,node)
         paths.function((file,owner))
-        call,name,via,op = _resolve(callers,file,node,contract["ownerType"])
+        if local:
+            call = node
+            extra = entry_declaration.resolve(callers,file,node,entry,contract)
+            matches = extra["modifierMatch"]
+        else:
+            call,name,via,op = _resolve(callers,file,node,contract["ownerType"])
+            owner_ok,operation_ok = name==contract["ownerType"],op==contract["operation"]
+            matches = owner_ok and operation_ok
+            extra = dict(binding=via,expected=[_key(contract["ownerType"]),_key(contract["operation"])],
+                         observed=[_key(name),_key(op)],ownerMatch=owner_ok,operationMatch=operation_ok)
         # Type spelling, operation and lexical scope were checked for
         # this exact site. Only the predecessor subgraph can be shared.
         origin = file,owner
@@ -109,15 +121,15 @@ def describe(callers,file,node,lang,*,contract,_plans=None):
         return dict(f,status="exhausted",reasons=[str(exc) or "entry use limit exceeded"])
     except (Unsupported,Unresolved,CallerIndexUnavailable) as exc:
         return dict(f,reasons=[str(exc) or _SHAPE])
-    owner_ok,operation_ok = name==contract["ownerType"],op==contract["operation"]
     if paths.current:
         paths.current.evidence(f,f["assumptions"])
-    return dict(f,complete=True,status="solved",site=_at(file,node),call=_at(file,call),
-                entry=_at(*entry),entryKey=_key(contract["entry"]),binding=via,
-                expected=[_key(contract["ownerType"]),_key(contract["operation"])],
-                observed=[_key(name),_key(op)],ownerMatch=owner_ok,operationMatch=operation_ok,
-                linked=hops is not None,hops=hops,frames=frames,
-                comparison="present" if owner_ok and operation_ok and hops is not None else "absent")
+    f.update(**extra,complete=True,status="solved",site=_at(file,node),call=_at(file,call),
+             entry=_at(*entry),entryKey=_key(contract["entry"]),linked=hops is not None,hops=hops,frames=frames,
+             comparison="present" if matches and hops is not None else "absent")
+    if local:
+        from .shape_schema import digest
+        f["evidenceTag"] = digest(f)
+    return f
 
 
 def _digest(s):
@@ -130,14 +142,15 @@ def verify(f,side,path):
     fail = "unverified",None
     site,call = f.get("site"),f.get("call")
     notes = f["assumptions"]
-    if (side.get("language")!="java" or NOTE not in notes or ROUTE not in notes
+    local = f.get("model")=="entry-declaration"
+    if local:
+        from . import entry_declaration
+    if (side.get("language")!="java" or (entry_declaration.NOTE if local else NOTE) not in notes or ROUTE not in notes
             or not _site(site) or site["file"]!=path or site["byteOffset"]!=side.get("byteOffset")
             or site["line"]!=side.get("line") or not _site(call) or call["file"]!=path
             or call["byteOffset"]["start"]!=site["byteOffset"]["start"]
             or call["byteOffset"]["end"]>site["byteOffset"]["end"] or call["line"]!=site["line"]
-            or f.get("binding") not in ("qualified","import","java.lang") or not _digest(f.get("entryKey"))
-            or any(type(f.get(k)) is not list or len(f[k])!=2 or not all(map(_digest,f[k]))
-                   for k in ("expected","observed"))):
+            or not _digest(f.get("entryKey"))):
         return fail
     scope = f.get("receiverSite")
     if "receiver" in f:
@@ -148,6 +161,12 @@ def verify(f,side,path):
     if ("hops" not in f or not replay(f.get("frames"),site,f.get("entry"),f["hops"],scope)
             or f.get("linked") is not (f["hops"] is not None)):
         return fail
+    if local:
+        return entry_declaration.verify(f)
+    if (f.get("binding") not in ("qualified","import","java.lang")
+            or any(type(f.get(k)) is not list or len(f[k])!=2 or not all(map(_digest,f[k]))
+                   for k in ("expected","observed"))):
+        return fail
     same = [x==y for x,y in zip(f["expected"],f["observed"],strict=True)]
     if (f.get("ownerMatch") is not same[0] or f.get("operationMatch") is not same[1]
             or all(same) and f["linked"]):
@@ -156,6 +175,9 @@ def verify(f,side,path):
 
 
 def brief(f):
+    if f["model"]=="entry-declaration":
+        return dict(linked=f["linked"],hops=f["hops"],modifier=f["modifier"],modifierMatch=f["modifierMatch"],
+                    declarationLine=f["declaration"]["line"],entryLine=f["entry"]["line"],visited=len(f["frames"]))
     return dict(linked=f["linked"],hops=f["hops"],ownerMatch=f["ownerMatch"],
                 operationMatch=f["operationMatch"],binding=f["binding"],
                 entryLine=f["entry"]["line"],visited=len(f["frames"]))

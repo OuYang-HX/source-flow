@@ -1,0 +1,29 @@
+[
+  {
+    "contract": {
+      "entry": "paint",
+      "model": "entry-declaration",
+      "modifier": "native",
+      "receiver": "exact"
+    },
+    "cwe": 111,
+    "exact": 12,
+    "fact": "call_contexts",
+    "guardFailures": 0,
+    "guards": 6,
+    "inputs": 18,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 6,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

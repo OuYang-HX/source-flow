@@ -184,7 +184,7 @@ def _observations(items):
             key = q.file, q.start, q.end
         elif q.fact == "handle_state":
             key = q.file
-        elif q.fact=="call_contexts" and q.contract.get("model") in ("exception-escape","entry","entry-use"):
+        elif q.fact=="call_contexts" and q.contract.get("model") in ("exception-escape","entry","entry-use","entry-declaration"):
             key = q.file, q.fact
         else:
             continue
@@ -269,7 +269,7 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                               and (name in ("value_schema", "text_acceptance", "text_shape", "text_structure", "handle_state", "input_influence",
                                             "argument_dependency", "argument_policy")
                                    or name=="call_contexts" and type(item.contract) is dict
-                                   and item.contract.get("model") in ("exception-escape","entry","entry-use"))):
+                                   and item.contract.get("model") in ("exception-escape","entry","entry-use","entry-declaration"))):
                             if repeated is None:
                                 repeated = _observations(items)
                             if name not in ("text_acceptance","value_schema") and (
