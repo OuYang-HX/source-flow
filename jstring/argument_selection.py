@@ -13,7 +13,39 @@ _WRITES = {"assignment", "assignment_expression", "augmented_assignment", "augme
            "named_expression", "update_expression", "compound_assignment_expr"}
 
 
-def require_argument(node: Node, lang: str, *, bound=False) -> None:
+_MEMBER = {"field_access", "member_expression", "selector_expression", "attribute", "field_expression"}
+_SEGMENT = {"identifier", "property_identifier", "field_identifier"}
+
+
+def _receiver(call, fn, args, lang):
+    """A dotted observation is never a binding proof for an incoming call."""
+    if lang == "java":
+        base = call.child_by_field_name("object")
+        if (not base or fn.type != "identifier" or children(call) != [base, fn, args]
+                or not any(t.type == "." for t in call.children)):
+            raise Unsupported(_SHAPE)
+    else:
+        if children(call) != [fn, args] or fn.type not in _MEMBER:
+            raise Unsupported(_SHAPE)
+        base = _pair(fn)
+    cursor = base
+    for _ in range(6):
+        if cursor.type == "identifier":
+            return base
+        if cursor.type not in _MEMBER:
+            raise Unsupported(_SHAPE)
+        cursor = _pair(cursor)
+    raise Exhausted("observation receiver depth exceeded")
+
+
+def _pair(node):
+    tokens = [t for t in node.children if not t.is_extra]
+    if len(tokens) != 3 or tokens[1].type != "." or tokens[2].type not in _SEGMENT:
+        raise Unsupported(_SHAPE)
+    return tokens[0]
+
+
+def require_argument(node: Node, lang: str, *, bound=False, observe=False) -> Node | None:
     """Accept the entire argument only, including any grouping parentheses."""
     args = node.parent if isinstance(node, Node) else None
     if not args or args.type not in {"argument_list", "arguments"}:
@@ -24,10 +56,13 @@ def require_argument(node: Node, lang: str, *, bound=False) -> None:
     if call.descendant_count > 4096 or call.end_byte - call.start_byte > 262144 or call.child_count > 256:
         raise Exhausted("argument selection call limit exceeded")
     fn = call.child_by_field_name("name" if lang == "java" else "function")
-    # Only an already resolved incoming edge may have a qualified name.
-    if (not fn or call.child_by_field_name("arguments") != args or
-            not bound and (fn.type != "identifier" or children(call) != [fn, args])):
+    if not fn or call.child_by_field_name("arguments") != args:
         raise Unsupported(_SHAPE)
+    receiver = None
+    if not bound and (fn.type != "identifier" or children(call) != [fn, args]):
+        if not observe:
+            raise Unsupported(_SHAPE)
+        receiver = _receiver(call, fn, args, lang)
     try:
         actuals = arguments(call, lang)
     except Unresolved as exc:
@@ -36,3 +71,4 @@ def require_argument(node: Node, lang: str, *, bound=False) -> None:
         raise Unsupported(_SHAPE) from None
     if node not in actuals or any(item.type in _WRITES for item, _ in _walk(args, 4096)):
         raise Unsupported(_SHAPE)
+    return receiver

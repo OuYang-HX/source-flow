@@ -1,0 +1,106 @@
+{
+  "engine": "a0176054f0c53e77b6a0683f06c48ff4d8704e2c601b04048f23cd0489521b2b",
+  "raw": "ab5cf25c4fb408ce750768c7f38be5c64d12596897549b41b1f498d92d28d269",
+  "registration": {
+    "options": {
+      "conditions": "definitions",
+      "inputs": "parameters-and-fields",
+      "writes": "local"
+    },
+    "roster": {
+      "harness": "0e889aecec1842e4bbec79f014504b46c0d59d80ec61187fe7af7c094a0a465f",
+      "inputs": "5d971d42e855b82eae154209ab7885a67f280653e8f860d2af3e952e49489677",
+      "locator": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "selector": "a90e4e455eeff783f7ec0a56e1a258c932d0740bd3d8ae2fe61bd209e82a7c04",
+      "upstream": "916bdac9f17b25f4edf6c53151589d7ab560f9fb"
+    },
+    "script": "8b1b81c88db1cd4355c374c852d28a760b070a25b90db6cddc489375e7aa29f9",
+    "selector": "e80531a683581ab5324e80b49c396ae9d6ca8dca06d7f22c31cfa34162b615da",
+    "storage": [
+      "fields",
+      "indexed"
+    ]
+  },
+  "result": {
+    "scan": {
+      "candidates": 15,
+      "conflicts": 0,
+      "expected": 11,
+      "guarded": 3,
+      "matched": 11
+    },
+    "scores": {
+      "protected": {
+        "calibration": {
+          "eligiblePositive": 4,
+          "fp": 5,
+          "inputs": 9,
+          "located": 9,
+          "selected": 9,
+          "tp": 4,
+          "unknown": 9,
+          "unknownNegative": 5,
+          "unknownPositive": 4
+        },
+        "heldout": {
+          "eligiblePositive": 0,
+          "fp": 1,
+          "inputs": 1,
+          "located": 1,
+          "selected": 1,
+          "unknown": 1,
+          "unknownNegative": 1
+        },
+        "total": {
+          "eligiblePositive": 4,
+          "fp": 6,
+          "inputs": 10,
+          "located": 10,
+          "selected": 10,
+          "tp": 4,
+          "unknown": 10,
+          "unknownNegative": 6,
+          "unknownPositive": 4
+        }
+      },
+      "value": {
+        "calibration": {
+          "eligiblePositive": 4,
+          "fp": 5,
+          "inputs": 9,
+          "located": 9,
+          "selected": 9,
+          "tp": 4,
+          "unknown": 9,
+          "unknownNegative": 5,
+          "unknownPositive": 4
+        },
+        "heldout": {
+          "eligiblePositive": 0,
+          "fp": 1,
+          "inputs": 1,
+          "located": 1,
+          "selected": 1,
+          "unknown": 1,
+          "unknownNegative": 1
+        },
+        "total": {
+          "eligiblePositive": 4,
+          "fp": 6,
+          "inputs": 10,
+          "located": 10,
+          "selected": 10,
+          "tp": 4,
+          "unknown": 10,
+          "unknownNegative": 6,
+          "unknownPositive": 4
+        }
+      }
+    }
+  },
+  "timesNs": {
+    "fields": 55740903,
+    "indexed": 435722,
+    "locate": 10030939
+  }
+}

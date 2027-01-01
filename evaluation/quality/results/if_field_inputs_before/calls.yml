@@ -1,0 +1,6 @@
+id: calls-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: method_invocation

@@ -152,8 +152,9 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
         actuals = _returned(node, lang) if returning else arguments(node, lang)
         selected = indices(outputs, len(actuals))
         args = tuple(actuals[i] for i in selected)
+        receiver = None
         if not returning:
-            require_argument(args[0], lang)
+            receiver = require_argument(args[0], lang, observe=_arrival is None)
         owner = enclosing(node)
         if owner is None:
             raise Unsupported("expected a selection inside a procedure")
@@ -224,6 +225,9 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
                              "direct name-preserving calls in the supplied snapshot, primitive operations",
                              "no implicit control, dynamic dispatch, hidden aliases or concurrent effects",
                              "structural occurrence only, independent of reachability and cancellation"])
+    if receiver is not None:
+        result.update(observationReceiver=_at(file, receiver))
+        result["assumptions"].append("passive dotted receiver at the observation only, no callee identity inferred")
     if class_inputs:
         result.update(inputs="parameters-and-fields", staticFields=slots[formals:], inputOwner=_at(file, owner.parent.parent))
         result["assumptions"].append("static class scalars follow formals in source order, stable through this observation")

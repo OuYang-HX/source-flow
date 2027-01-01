@@ -152,6 +152,12 @@ def check(f, side, path, *, policy=False):
             or site["line"] != side.get("line") or type(nodes) is not list or type(roots) is not list
             or type(masks) is not list):
         return "unverified", None
+    if "observationReceiver" in f:
+        receiver = f["observationReceiver"]
+        if (sql or returning or not _site(receiver) or receiver["file"] != path
+                or receiver["byteOffset"]["start"] != site["byteOffset"]["start"]
+                or receiver["byteOffset"]["end"] >= arguments[0]["byteOffset"]["start"]):
+            return "unverified", None
     if returning and (f["selection"] != "return" or len(arguments) != 1):
         return "unverified", None
     inputs, outputs = f.get("inputMask"), f.get("outputMask")
@@ -194,4 +200,4 @@ def check(f, side, path, *, policy=False):
             return "unverified", None
     except Unsupported:
         return "unverified", None
-    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, conditions, returning, f.get("storage"), sql, f.get("writes"), f.get("inputs"), len(f.get("staticFields", ())))
+    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, conditions, returning, f.get("storage"), sql, f.get("writes"), f.get("inputs"), len(f.get("staticFields", ())), "observationReceiver" in f)

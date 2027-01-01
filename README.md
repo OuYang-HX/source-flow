@@ -603,6 +603,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
 
+[0.122 类级输入与成员观察](evaluation/quality/if_field_inputs.md)支持限定的 Java 构造写入、入口静态字段及普通点号接收者，并给出只看实参会漏送的公开教学对照。
+
 [0.121 Java 字段初值](evaluation/quality/if_defaults.md)区分新对象的默认值与另一对象上发生的写入。
 
 [0.120 辅助函数写入](evaluation/quality/stamp_effects.md)把同文件过程对字段和数组的改动带回调用方，支持别名、转调和参数重排。
