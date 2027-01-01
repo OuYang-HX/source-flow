@@ -17,7 +17,7 @@ from .structure import FUNCTIONS, SyntaxIndexExhausted, function_name
 
 
 def describe(callers, file, node, unit, *, argument=False, direct_names=False, scalar_writes=False,
-             scalar_aliases=False, eager=False):
+             scalar_aliases=False, eager=False, by_name=False):
     """Build a fresh answer. Neither unresolved nor truncated routes certify closure."""
     model = _Snapshot
     if scalar_aliases:
@@ -34,6 +34,13 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
         query.eager = True
         result["operators"] = "eager"
         result["assumptions"].append("primitive eager arithmetic and bitwise operands, no operator overloads")
+    query.search = None
+    if by_name:
+        if not direct_names:
+            raise ValueError("named caller search requires direct names")
+        from .named_callers import Search
+        query.search = Search(callers)
+        result["callerIndex"] = "by-name"
     query.direct_names = direct_names
     query.excluded_calls = [] if scalar_writes else None
     if direct_names:
@@ -68,6 +75,8 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
                       root=0, invocations=query.invocations, openParameters=query.open_parameters)
         if scalar_writes:
             result["independentCalls"] = query.excluded_calls
+    if query.search is not None:
+        result["callerSearch"] = query.search.report()
     result["indexUsed"] = query.indexed
     result["unresolvedSites"] = query.index.unresolved.total() if query.index is not None else None
     return result
@@ -175,6 +184,9 @@ class _Snapshot(_Expressions):
         self.prepare(roots[0], argument=argument)
 
     def incoming(self, file, unit):
+        if self.search is not None:
+            self.indexed = True
+            return self.search.incoming(file, unit)
         if self.index is None:
             self.indexed = True
             self.index = self.callers.index(unit.lang)

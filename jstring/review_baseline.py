@@ -20,10 +20,33 @@ class PreparedBase:
     No head, result, or populated analysis index is retained.
     """
 
-    __slots__ = ("_sources", "_template", "_inventory")
+    __slots__ = ("_sources", "_template", "_inventory", "_records_only")
 
     def __init__(self, before: Mapping[str, bytes], *, java_index: str = "syntax",
-                 incremental_syntax: bool = False):
+                 incremental_syntax: bool = False, records_only: bool = False):
+        if type(records_only) is not bool:
+            raise ValueError("expected a boolean records_only policy")
+        self._records_only = records_only
+        self._sources = self._snapshot(before)
+        self._template = Evaluator(self._sources, explain=True, java_index=java_index,
+                                   incremental_syntax=incremental_syntax)
+        self._index({})
+
+    def updated(self, sources: Mapping[str, bytes]) -> PreparedBase:
+        """Prepare a complete replacement snapshot with the same parsing policies.
+
+        Omitted paths disappear. Only unchanged syntax and complete unit
+        inventories can be shared. The original remains usable independently.
+        """
+        result = object.__new__(PreparedBase)
+        result._records_only = self._records_only
+        result._sources = self._snapshot(sources, self._sources)
+        result._template = self._template.updated(result._sources)
+        result._index(self._inventory)
+        return result
+
+    @staticmethod
+    def _snapshot(before, previous=None):
         sources = {}
         remaining = 4 * 1024 * 1024
         for path, data in before.items():
@@ -35,15 +58,31 @@ class PreparedBase:
             remaining -= len(path.encode("utf-8")) + len(data)
             if remaining < 0:
                 raise ValueError("prepared baseline size limit exceeded")
-            sources[path] = data
-        self._sources = sources
-        self._template = Evaluator(sources, explain=True, java_index=java_index,
-                                   incremental_syntax=incremental_syntax)
+            # Keep the same immutable bytes as the shared tree even when a
+            # caller reads an identical file into a fresh buffer each time.
+            old = previous.get(path) if previous is not None else None
+            sources[path] = old if old == data else data
+        return sources
+
+    def _index(self, previous):
         self._inventory = {}
+        if self._records_only:
+            return
         budget = _MAX_UNITS
-        for path, data in sources.items():
+        for path, data in self._sources.items():
+            if not budget:
+                return
             root = self._template.root_of(path)
             if root is None or not data:
+                continue
+            # Both templates are alive here. Root identity also accounts for
+            # a change in inferred header language with identical bytes.
+            known = previous.get(id(root))
+            if known is not None:
+                if len(known) > budget:
+                    return
+                self._inventory[id(root)] = known
+                budget -= len(known)
                 continue
             nodes = []
             try:

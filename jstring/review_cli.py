@@ -58,7 +58,9 @@ def add_review(commands):
     cmd.add_argument("--input-bytes", type=int, default=8 * 1024**2, help="combined JSON input bytes")
     cmd.add_argument("--max-records", type=int, default=2048, help="combined match count")
     cmd.add_argument("--git-timeout", type=float, default=10.0, help="total Git read time in seconds")
-    cmd.add_argument("files", nargs="+", metavar="FILE", help="source paths relative to the Git root")
+    cmd.add_argument("--files-from", metavar="FILE",
+                     help="read source paths from a UTF-8 JSON array instead of positional paths")
+    cmd.add_argument("files", nargs="*", metavar="FILE", help="source paths relative to the Git root")
 
 
 def _encode_report(report: dict, limit: int | None) -> bytes:
@@ -119,7 +121,7 @@ def _run(args) -> int:
         if remaining < 0:
             raise ValueError("JSON input byte limit exceeded")
 
-    def read(name):
+    def read(name, *, maximum=None):
         nonlocal remaining
         if name == "-":
             stream = getattr(sys.stdin, "buffer", sys.stdin)
@@ -128,7 +130,7 @@ def _run(args) -> int:
                 data = data.encode("utf-8")
         else:
             with Path(name).open("rb") as stream:
-                data = stream.read(remaining + 1)
+                data = stream.read((remaining if maximum is None else min(remaining, maximum)) + 1)
         remaining -= len(data)
         if remaining < 0:
             raise ValueError("JSON input byte limit exceeded")
@@ -150,7 +152,15 @@ def _run(args) -> int:
             rows.append(row)
         return data, rows
 
-    pair = read_pair(args.repo, args.base, args.head, args.files, max_files=args.max_files,
+    files = args.files
+    if args.files_from is not None:
+        if files or args.files_from == "-":
+            raise ValueError("--files-from requires a file and excludes positional paths")
+        from .review_files import MAX_BYTES, decode
+        files = decode(read(args.files_from, maximum=MAX_BYTES), args.max_files)
+    if not files:
+        raise ValueError("select at least one source path or use --files-from")
+    pair = read_pair(args.repo, args.base, args.head, files, max_files=args.max_files,
                      max_bytes=args.max_bytes, timeout=args.git_timeout)
     captures = args.capture
     if args.bindings is not None:

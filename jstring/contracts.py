@@ -221,6 +221,10 @@ def _bind(ev, file, node, fact, obj):
                     _require(type(obj["resolution"]) is str and obj["resolution"] == "direct-names",
                              "expected direct names without aliases")
                     extra += ("resolution",)
+                    if "callerIndex" in obj:
+                        _require(type(obj["callerIndex"]) is str and obj["callerIndex"] == "by-name",
+                                 "expected a by-name caller index")
+                        extra += ("callerIndex",)
                     if "effects" in obj:
                         _require("selection" in obj and type(obj["effects"]) is str
                                  and obj["effects"] in ("scalar-writes", "scalar-aliases"),
@@ -781,6 +785,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                 if obj.get("boundary") == "snapshot":
                     answer = describe(service, file, node, unit, argument="selection" in obj,
                                       direct_names="resolution" in obj, eager="operators" in obj,
+                                      by_name="callerIndex" in obj,
                                       scalar_writes=obj.get("effects") == "scalar-writes",
                                       scalar_aliases=obj.get("effects") == "scalar-aliases")
                 elif "operators" in obj:

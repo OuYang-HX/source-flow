@@ -235,6 +235,9 @@ def _fact_summary(side: dict) -> dict:
                             unresolvedSites=fact["unresolvedSites"])
                 if fact.get("resolution") == "direct-names":
                     info["resolution"] = "direct-names"
+                if fact.get("callerIndex") == "by-name":
+                    info["callerIndex"] = "by-name"
+                    info["callerSearch"] = {k: fact["callerSearch"][k] for k in ("sites", "candidates", "names")}
                 if fact.get("effects") == "scalar-aliases":
                     info["effects"] = "scalar-aliases"
                     if fact["complete"]:

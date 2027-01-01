@@ -100,6 +100,7 @@ class Callers:
         self.max_files, self.max_nodes, self.max_calls = max_files, max_nodes, max_calls
         self.max_depth, self.max_edges, self.max_work = max_depth, max_edges, max_work
         self._groups: dict[str, _Index | tuple[type[CallerIndexUnavailable], str]] = {}
+        self._named_directories = {}
         self._answers = OrderedDict()
         self._projected_reports = None
         self._projected_scopes = None

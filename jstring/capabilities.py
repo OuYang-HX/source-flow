@@ -27,6 +27,8 @@ _EXAMPLES = {
         {"boundary": "snapshot", "returns": "expressions", "selection": "argument", "operators": "eager"},
         {"boundary": "snapshot", "returns": "expressions", "selection": "argument",
          "resolution": "direct-names", "effects": "scalar-aliases"},
+        {"boundary": "snapshot", "returns": "expressions", "selection": "argument",
+         "resolution": "direct-names", "callerIndex": "by-name"},
     ],
     "boolean_outcomes": [
         {"inputs": "parameters"},
