@@ -1,0 +1,151 @@
+{
+  "files": 96,
+  "expectedKept": 48,
+  "expectedDeferred": 48,
+  "pageBytes": 4096,
+  "queue": "argument-inputs",
+  "rounds": 3,
+  "groups": [
+    {
+      "filesPerReport": 1,
+      "reports": 96,
+      "ordinary": {
+        "items": 96,
+        "pages": 96,
+        "emptyPages": 0,
+        "totalBytes": 71088,
+        "sentBytes": 71088,
+        "recordsSha256": "b6006a2c137400c168d60d53cb3d7431612ab5d157ccd689294e64797c0b84f3"
+      },
+      "queue": {
+        "items": 48,
+        "pages": 96,
+        "emptyPages": 48,
+        "totalBytes": 56784,
+        "sentBytes": 40944,
+        "recordsSha256": "e14f9c3df6f6a2bbcac3dc2ba8c9324910b19b097bc73cf9a8b6e2566d748c6f"
+      },
+      "kept": 48,
+      "deferred": 48,
+      "falseKeeps": [],
+      "falseDeferrals": [],
+      "correct": 96,
+      "samplesNs": {
+        "analysis": [
+          157840100,
+          41162500,
+          50459600
+        ],
+        "ordinary": [
+          3018800,
+          2839400,
+          3128800
+        ],
+        "queue": [
+          56729200,
+          6510000,
+          5330700
+        ]
+      },
+      "medianNs": {
+        "analysis": 50459600,
+        "ordinary": 3018800,
+        "queue": 6510000
+      }
+    },
+    {
+      "filesPerReport": 8,
+      "reports": 12,
+      "ordinary": {
+        "items": 96,
+        "pages": 24,
+        "emptyPages": 0,
+        "totalBytes": 54528,
+        "sentBytes": 54528,
+        "recordsSha256": "b6006a2c137400c168d60d53cb3d7431612ab5d157ccd689294e64797c0b84f3"
+      },
+      "queue": {
+        "items": 48,
+        "pages": 12,
+        "emptyPages": 0,
+        "totalBytes": 28776,
+        "sentBytes": 28776,
+        "recordsSha256": "e14f9c3df6f6a2bbcac3dc2ba8c9324910b19b097bc73cf9a8b6e2566d748c6f"
+      },
+      "kept": 48,
+      "deferred": 48,
+      "falseKeeps": [],
+      "falseDeferrals": [],
+      "correct": 96,
+      "samplesNs": {
+        "analysis": [
+          34473100,
+          50555400,
+          48793600
+        ],
+        "ordinary": [
+          2042200,
+          2512100,
+          1964800
+        ],
+        "queue": [
+          1941200,
+          3695200,
+          1936600
+        ]
+      },
+      "medianNs": {
+        "analysis": 48793600,
+        "ordinary": 2042200,
+        "queue": 1941200
+      }
+    },
+    {
+      "filesPerReport": 96,
+      "reports": 1,
+      "ordinary": {
+        "items": 96,
+        "pages": 14,
+        "emptyPages": 0,
+        "totalBytes": 52294,
+        "sentBytes": 52294,
+        "recordsSha256": "b6006a2c137400c168d60d53cb3d7431612ab5d157ccd689294e64797c0b84f3"
+      },
+      "queue": {
+        "items": 48,
+        "pages": 7,
+        "emptyPages": 0,
+        "totalBytes": 27145,
+        "sentBytes": 27145,
+        "recordsSha256": "e14f9c3df6f6a2bbcac3dc2ba8c9324910b19b097bc73cf9a8b6e2566d748c6f"
+      },
+      "kept": 48,
+      "deferred": 48,
+      "falseKeeps": [],
+      "falseDeferrals": [],
+      "correct": 96,
+      "samplesNs": {
+        "analysis": [
+          36259400,
+          44395900,
+          50723900
+        ],
+        "ordinary": [
+          1738100,
+          2822900,
+          3052600
+        ],
+        "queue": [
+          2303900,
+          2770700,
+          2584700
+        ]
+      },
+      "medianNs": {
+        "analysis": 44395900,
+        "ordinary": 2822900,
+        "queue": 2584700
+      }
+    }
+  ]
+}

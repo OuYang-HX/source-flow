@@ -244,8 +244,9 @@ def _bind(ev, file, node, fact, obj):
                                  "expected a complete C++ argument for scalar writes")
                         extra += ("effects",)
                 _shape(obj, "boundary", "returns", *extra)
-                _require(type(obj["returns"]) is str and obj["returns"] == "expressions",
-                         "expected expression returns")
+                _require(type(obj["returns"]) is str and obj["returns"] in ("expressions", "locals")
+                         and (obj["returns"] != "locals" or "effects" not in obj),
+                         "expected expression returns or local returns without scalar effects")
                 return describe, None
             if "choices" in obj:
                 _shape(obj, "boundary", "choices")
@@ -253,8 +254,9 @@ def _bind(ev, file, node, fact, obj):
             elif "returns" in obj:
                 from .component_returns import describe
                 _shape(obj, "boundary", "returns", *extra)
-                _require(type(obj["returns"]) is str and obj["returns"] == "expressions",
-                         "expected expression returns")
+                _require(type(obj["returns"]) is str and obj["returns"] in ("expressions", "locals")
+                         and (obj["returns"] != "locals" or "effects" not in obj),
+                         "expected expression returns or local returns without scalar effects")
             else:
                 from .local_components import describe
                 _shape(obj, "boundary", *extra)
@@ -814,7 +816,11 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                                       by_name="callerIndex" in obj,
                                       scalar_writes=obj.get("effects") == "scalar-writes",
                                       scalar_aliases=obj.get("effects") in ("scalar-aliases", "scalar-calls"),
-                                      scalar_calls=obj.get("effects") == "scalar-calls")
+                                      scalar_calls=obj.get("effects") == "scalar-calls",
+                                      local_returns=obj.get("returns") == "locals")
+                elif obj.get("returns") == "locals":
+                    answer = describe(service, file, node, unit, argument="selection" in obj,
+                                      eager="operators" in obj, local_returns=True)
                 elif "operators" in obj:
                     answer = describe(service, file, node, unit, argument="selection" in obj, eager=True)
                 elif "selection" in obj:

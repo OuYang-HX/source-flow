@@ -235,6 +235,8 @@ def _fact_summary(side: dict) -> dict:
                         info[key] = [i for i, axis in enumerate(axes) if axis[key]]
         if name == "argument_sources" and "nodes" in fact:
             info["nodes"] = len(fact["nodes"])
+            if fact.get("returns") == "locals":
+                info["returns"] = "locals"
             if fact.get("operators") == "eager":
                 info["operators"] = "eager"
             if fact["complete"] and (fact.get("selection") == "argument"

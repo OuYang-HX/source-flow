@@ -16,11 +16,16 @@ _CALLS = 16
 _SHAPE = "expected one same-file scalar return with direct positional arguments"
 
 
-def describe(callers, file, node, unit, *, argument=False, eager=False):
-    result = _describe(callers, file, node, unit, _Expressions, argument=argument, eager=eager)
+def describe(callers, file, node, unit, *, argument=False, eager=False, local_returns=False):
+    model = _LocalExpressions if local_returns else _Expressions
+    result = _describe(callers, file, node, unit, model, argument=argument, eager=eager)
     result["scope"] = "function-return-components"
     result["assumptions"].append(
         "same-file direct positional calls only, helper parameters substituted by occurrence")
+    if local_returns:
+        from .component_locals import _NOTE
+        result["returns"] = "locals"
+        result["assumptions"].append(_NOTE)
     return result
 
 
@@ -33,10 +38,12 @@ class _Frame:
     target: Target
     parent: object
     depth: int
+    definitions: dict | None = None
 
 
 class _Expressions(_Local):
     expand = True
+    locals_pending = None
 
     def solve(self, node, *, argument=False):
         self.return_scopes = {}
@@ -60,6 +67,11 @@ class _Expressions(_Local):
                 params = frame.target.params
                 bindings = frame.unit.bindings
                 formal = bindings.declaration(node)
+                if frame.definitions and formal in frame.definitions:
+                    rhs = frame.definitions[formal]
+                    _check(rhs.end_byte <= node.start_byte, "expected an earlier local definition")
+                    self.locals_pending.discard((frame.call, formal))
+                    return "read", [(rhs, formal)], frame
                 _check(formal in params and bindings.unchanged_parameter(node), _SHAPE)
                 index = params.index(formal)
                 actual = frame.target.arguments[index]
@@ -84,7 +96,8 @@ class _Expressions(_Local):
         _check(children(call) == [fn, call.child_by_field_name("arguments")]
                and not owner.bindings.issues and not owner.bindings.declaration(fn), _SHAPE)
         target = self.callers.resolver.resolve(file, call)
-        _check(target.file == file and 1 <= len(target.arguments) <= 8, _SHAPE)
+        minimum = 0 if self.locals_pending is not None else 1
+        _check(target.file == file and minimum <= len(target.arguments) <= 8, _SHAPE)
         current = frame
         while current is not None:
             _check(target.unit != current.unit.node, "recursive component return")
@@ -93,7 +106,13 @@ class _Expressions(_Local):
         callee = self.callers.unit_for(target.unit, lang)
         _check(self.signature(file, callee) == target.params and not callee.bindings.issues, _SHAPE)
         _scope(self, file, owner, target, key)
-        returned = _return_value(target, lang)
+        definitions = None
+        if self.locals_pending is not None:
+            from .component_locals import bindings
+            returned, definitions = bindings(self, target, lang)
+            self.locals_pending.update((row["id"], decl) for decl in definitions)
+        else:
+            returned = _return_value(target, lang)
         # Validate all arguments, including ignored ones. Only a formal that
         # occurs in the returned expression can add an actual as a data leaf.
         check = _actual
@@ -103,5 +122,14 @@ class _Expressions(_Local):
         for actual in target.arguments:
             check(self, owner, actual)
         row.update(target=_at(file, target.unit), returned=_at(file, returned))
-        child = _Frame(row["id"], callee, target, frame, depth)
+        child = _Frame(row["id"], callee, target, frame, depth, definitions)
         return "call-return", [(returned, None)], child
+
+
+class _LocalExpressions(_Expressions):
+    def solve(self, node, *, argument=False):
+        from .component_locals import pending
+        self.locals_pending = set()
+        answer = super().solve(node, argument=argument)
+        pending(self)
+        return answer

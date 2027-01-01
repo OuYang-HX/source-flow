@@ -145,6 +145,10 @@ def _return_value(target, lang):
     statement = _one(_signature(target.unit, lang, target.params))
     if lang == "go" and statement.type == "statement_list":
         statement = _one(statement)
+    return _return_expression(statement, lang)
+
+
+def _return_expression(statement, lang):
     if lang == "rust":
         if statement.type == "expression_statement":
             statement = _one(statement)
