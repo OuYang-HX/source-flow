@@ -1,0 +1,2400 @@
+{
+  "cases": {
+    "0": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/cfa/CFA1k0.java",
+      "id": "0",
+      "located": true,
+      "page": "Page0.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1110,
+        1133
+      ],
+      "split": "calibration"
+    },
+    "1": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/cfa/CFA1k0.java",
+      "id": "1",
+      "located": true,
+      "page": "Page0.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1143,
+        1166
+      ],
+      "split": "calibration"
+    },
+    "10": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/collections/HashMap0.java",
+      "id": "10",
+      "located": true,
+      "page": "Page5.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1410,
+        1433
+      ],
+      "split": "heldout"
+    },
+    "100": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/global/StaticLoad.java",
+      "id": "100",
+      "located": true,
+      "page": "Page59.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1025,
+        1046
+      ],
+      "split": "heldout"
+    },
+    "101": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/global/StaticStore.java",
+      "id": "101",
+      "located": true,
+      "page": "Page60.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1038,
+        1059
+      ],
+      "split": "heldout"
+    },
+    "102": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/global/StringConstant.java",
+      "id": "102",
+      "located": true,
+      "page": "Page61.java",
+      "shape": [
+        "identifier",
+        "string_literal"
+      ],
+      "span": [
+        1002,
+        1027
+      ],
+      "split": "heldout"
+    },
+    "103": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/natives/ArrayCopy.java",
+      "id": "103",
+      "located": true,
+      "page": "Page62.java",
+      "shape": [
+        "array_access",
+        "array_access"
+      ],
+      "span": [
+        1058,
+        1090
+      ],
+      "split": "calibration"
+    },
+    "104": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/natives/CurrentThread.java",
+      "id": "104",
+      "located": true,
+      "page": "Page63.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1082,
+        1103
+      ],
+      "split": "calibration"
+    },
+    "105": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/natives/CurrentThread.java",
+      "id": "105",
+      "located": true,
+      "page": "Page63.java",
+      "shape": [
+        "identifier",
+        "this"
+      ],
+      "span": [
+        1224,
+        1250
+      ],
+      "split": "calibration"
+    },
+    "106": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/natives/CurrentThread.java",
+      "id": "106",
+      "located": true,
+      "page": "Page63.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1731,
+        1754
+      ],
+      "split": "calibration"
+    },
+    "107": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/natives/Finalize.java",
+      "id": "107",
+      "located": true,
+      "page": "Page64.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1056,
+        1077
+      ],
+      "split": "calibration"
+    },
+    "108": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/natives/ObjectClone.java",
+      "id": "108",
+      "located": true,
+      "page": "Page65.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1048,
+        1069
+      ],
+      "split": "calibration"
+    },
+    "109": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/natives/PrivilegedActions0.java",
+      "id": "109",
+      "located": true,
+      "page": "Page66.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1115,
+        1138
+      ],
+      "split": "calibration"
+    },
+    "11": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/collections/HashSet0.java",
+      "id": "11",
+      "located": true,
+      "page": "Page6.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1387,
+        1410
+      ],
+      "split": "heldout"
+    },
+    "110": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/natives/PrivilegedActions1.java",
+      "id": "110",
+      "located": true,
+      "page": "Page67.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1229,
+        1252
+      ],
+      "split": "calibration"
+    },
+    "111": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/natives/PrivilegedActions2.java",
+      "id": "111",
+      "located": true,
+      "page": "Page68.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1316,
+        1339
+      ],
+      "split": "calibration"
+    },
+    "112": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/natives/PrivilegedActions2.java",
+      "id": "112",
+      "located": true,
+      "page": "Page68.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1349,
+        1372
+      ],
+      "split": "calibration"
+    },
+    "113": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/natives/RefArrayGet.java",
+      "id": "113",
+      "located": true,
+      "page": "Page69.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1200,
+        1223
+      ],
+      "split": "calibration"
+    },
+    "114": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/natives/RefArrayGet.java",
+      "id": "114",
+      "located": true,
+      "page": "Page69.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1233,
+        1256
+      ],
+      "split": "calibration"
+    },
+    "115": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/natives/RefArraySet.java",
+      "id": "115",
+      "located": true,
+      "page": "Page70.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1199,
+        1222
+      ],
+      "split": "calibration"
+    },
+    "116": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/natives/RefArraySet.java",
+      "id": "116",
+      "located": true,
+      "page": "Page70.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1232,
+        1255
+      ],
+      "split": "calibration"
+    },
+    "117": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/natives/SystemErr.java",
+      "id": "117",
+      "located": true,
+      "page": "Page71.java",
+      "shape": [
+        "identifier",
+        "field_access"
+      ],
+      "span": [
+        1110,
+        1142
+      ],
+      "split": "calibration"
+    },
+    "118": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/natives/SystemIn.java",
+      "id": "118",
+      "located": true,
+      "page": "Page72.java",
+      "shape": [
+        "identifier",
+        "field_access"
+      ],
+      "span": [
+        1143,
+        1173
+      ],
+      "split": "calibration"
+    },
+    "119": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/natives/SystemOut.java",
+      "id": "119",
+      "located": true,
+      "page": "Page73.java",
+      "shape": [
+        "identifier",
+        "field_access"
+      ],
+      "span": [
+        1110,
+        1142
+      ],
+      "split": "calibration"
+    },
+    "12": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/collections/HashSet0.java",
+      "id": "12",
+      "located": true,
+      "page": "Page6.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1420,
+        1443
+      ],
+      "split": "heldout"
+    },
+    "120": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/natives/ThreadRun.java",
+      "id": "120",
+      "located": true,
+      "page": "Page74.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1112,
+        1133
+      ],
+      "split": "calibration"
+    },
+    "121": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/reflog/ArrayNewInstance.java",
+      "id": "121",
+      "located": true,
+      "page": "Page75.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1079,
+        1112
+      ],
+      "split": "calibration"
+    },
+    "122": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/reflog/ClassForName.java",
+      "id": "122",
+      "located": true,
+      "page": "Page76.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1317,
+        1339
+      ],
+      "split": "calibration"
+    },
+    "123": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/reflog/ClassForName.java",
+      "id": "123",
+      "located": true,
+      "page": "Page76.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1349,
+        1371
+      ],
+      "split": "calibration"
+    },
+    "124": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/reflog/ClassForName1.java",
+      "id": "124",
+      "located": true,
+      "page": "Page77.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1446,
+        1468
+      ],
+      "split": "calibration"
+    },
+    "125": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/reflog/ClassForName1.java",
+      "id": "125",
+      "located": true,
+      "page": "Page77.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1478,
+        1500
+      ],
+      "split": "calibration"
+    },
+    "126": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/reflog/ClassNewInstance.java",
+      "id": "126",
+      "located": true,
+      "page": "Page78.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1104,
+        1125
+      ],
+      "split": "calibration"
+    },
+    "127": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/reflog/ConstructorNewInstance.java",
+      "id": "127",
+      "located": true,
+      "page": "Page79.java",
+      "shape": [
+        "identifier",
+        "field_access"
+      ],
+      "span": [
+        1288,
+        1311
+      ],
+      "split": "calibration"
+    },
+    "128": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/reflog/DoopRefBug.java",
+      "id": "128",
+      "located": true,
+      "page": "Page80.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1326,
+        1347
+      ],
+      "split": "calibration"
+    },
+    "129": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/reflog/FieldGet.java",
+      "id": "129",
+      "located": true,
+      "page": "Page81.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1122,
+        1143
+      ],
+      "split": "calibration"
+    },
+    "13": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/collections/HashTable0.java",
+      "id": "13",
+      "located": true,
+      "page": "Page7.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1381,
+        1404
+      ],
+      "split": "heldout"
+    },
+    "130": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/reflog/FieldGetStatic.java",
+      "id": "130",
+      "located": true,
+      "page": "Page82.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1117,
+        1138
+      ],
+      "split": "calibration"
+    },
+    "131": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/reflog/FieldSet.java",
+      "id": "131",
+      "located": true,
+      "page": "Page83.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1263,
+        1286
+      ],
+      "split": "calibration"
+    },
+    "132": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/reflog/FieldSet.java",
+      "id": "132",
+      "located": true,
+      "page": "Page83.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1296,
+        1319
+      ],
+      "split": "calibration"
+    },
+    "133": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/reflog/FieldSetStatic.java",
+      "id": "133",
+      "located": true,
+      "page": "Page84.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1101,
+        1122
+      ],
+      "split": "calibration"
+    },
+    "134": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/reflog/MethodInvoke.java",
+      "id": "134",
+      "located": true,
+      "page": "Page85.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1098,
+        1119
+      ],
+      "split": "calibration"
+    },
+    "135": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/reflog/MethodInvokeStatic.java",
+      "id": "135",
+      "located": true,
+      "page": "Page86.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1240,
+        1261
+      ],
+      "split": "calibration"
+    },
+    "136": {
+      "expected": "alias",
+      "file": "src/qilin/microben/flowsens/Branching1.java",
+      "id": "136",
+      "located": true,
+      "page": "Page87.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1164,
+        1185
+      ],
+      "split": "heldout"
+    },
+    "137": {
+      "expected": "alias",
+      "file": "src/qilin/microben/flowsens/FlowSens0.java",
+      "id": "137",
+      "located": true,
+      "page": "Page88.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1251,
+        1274
+      ],
+      "split": "heldout"
+    },
+    "138": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/flowsens/FlowSens0.java",
+      "id": "138",
+      "located": true,
+      "page": "Page88.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1284,
+        1307
+      ],
+      "split": "heldout"
+    },
+    "139": {
+      "expected": "alias",
+      "file": "src/qilin/microben/flowsens/FlowSens0.java",
+      "id": "139",
+      "located": true,
+      "page": "Page88.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1362,
+        1385
+      ],
+      "split": "heldout"
+    },
+    "14": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/collections/HashTable0.java",
+      "id": "14",
+      "located": true,
+      "page": "Page7.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1414,
+        1437
+      ],
+      "split": "heldout"
+    },
+    "140": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/flowsens/FlowSens0.java",
+      "id": "140",
+      "located": true,
+      "page": "Page88.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1395,
+        1418
+      ],
+      "split": "heldout"
+    },
+    "141": {
+      "expected": "alias",
+      "file": "src/qilin/microben/flowsens/InstanceOf0.java",
+      "id": "141",
+      "located": true,
+      "page": "Page89.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1041,
+        1063
+      ],
+      "split": "heldout"
+    },
+    "142": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/flowsens/InstanceOf0.java",
+      "id": "142",
+      "located": true,
+      "page": "Page89.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1094,
+        1116
+      ],
+      "split": "heldout"
+    },
+    "143": {
+      "expected": "alias",
+      "file": "src/qilin/microben/flowsens/Loops.java",
+      "id": "143",
+      "located": true,
+      "page": "Page90.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1231,
+        1252
+      ],
+      "split": "heldout"
+    },
+    "144": {
+      "expected": "alias",
+      "file": "src/qilin/microben/flowsens/StrongUpdate1.java",
+      "id": "144",
+      "located": true,
+      "page": "Page91.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1160,
+        1183
+      ],
+      "split": "heldout"
+    },
+    "145": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/flowsens/StrongUpdate1.java",
+      "id": "145",
+      "located": true,
+      "page": "Page91.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1193,
+        1216
+      ],
+      "split": "heldout"
+    },
+    "146": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/flowsens/StrongUpdate2.java",
+      "id": "146",
+      "located": true,
+      "page": "Page92.java",
+      "shape": [
+        "field_access",
+        "field_access"
+      ],
+      "span": [
+        1361,
+        1388
+      ],
+      "split": "heldout"
+    },
+    "147": {
+      "expected": "alias",
+      "file": "src/qilin/microben/flowsens/StrongUpdate2.java",
+      "id": "147",
+      "located": true,
+      "page": "Page92.java",
+      "shape": [
+        "field_access",
+        "identifier"
+      ],
+      "span": [
+        1398,
+        1423
+      ],
+      "split": "heldout"
+    },
+    "15": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/collections/LinkedList0.java",
+      "id": "15",
+      "located": true,
+      "page": "Page8.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1368,
+        1391
+      ],
+      "split": "heldout"
+    },
+    "16": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/collections/LinkedList0.java",
+      "id": "16",
+      "located": true,
+      "page": "Page8.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1401,
+        1424
+      ],
+      "split": "heldout"
+    },
+    "17": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/collections/PriorityQueue0.java",
+      "id": "17",
+      "located": true,
+      "page": "Page9.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1370,
+        1393
+      ],
+      "split": "heldout"
+    },
+    "18": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/collections/PriorityQueue0.java",
+      "id": "18",
+      "located": true,
+      "page": "Page9.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1403,
+        1426
+      ],
+      "split": "heldout"
+    },
+    "19": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/collections/Stack0.java",
+      "id": "19",
+      "located": true,
+      "page": "Page10.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1295,
+        1318
+      ],
+      "split": "heldout"
+    },
+    "2": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/cfa/CFA1k1.java",
+      "id": "2",
+      "located": true,
+      "page": "Page1.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1150,
+        1172
+      ],
+      "split": "calibration"
+    },
+    "20": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/collections/Stack0.java",
+      "id": "20",
+      "located": true,
+      "page": "Page10.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1328,
+        1351
+      ],
+      "split": "heldout"
+    },
+    "21": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/collections/TreeMap0.java",
+      "id": "21",
+      "located": true,
+      "page": "Page11.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1391,
+        1414
+      ],
+      "split": "heldout"
+    },
+    "22": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/collections/TreeMap0.java",
+      "id": "22",
+      "located": true,
+      "page": "Page11.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1424,
+        1447
+      ],
+      "split": "heldout"
+    },
+    "23": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/collections/TreeSet0.java",
+      "id": "23",
+      "located": true,
+      "page": "Page12.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1342,
+        1365
+      ],
+      "split": "heldout"
+    },
+    "24": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/collections/TreeSet0.java",
+      "id": "24",
+      "located": true,
+      "page": "Page12.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1375,
+        1398
+      ],
+      "split": "heldout"
+    },
+    "25": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/collections/Vector0.java",
+      "id": "25",
+      "located": true,
+      "page": "Page13.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1321,
+        1344
+      ],
+      "split": "heldout"
+    },
+    "26": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/collections/Vector0.java",
+      "id": "26",
+      "located": true,
+      "page": "Page13.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1354,
+        1377
+      ],
+      "split": "heldout"
+    },
+    "27": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/hyb/Hyb0.java",
+      "id": "27",
+      "located": true,
+      "page": "Page14.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1170,
+        1193
+      ],
+      "split": "calibration"
+    },
+    "28": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/hyb/Hyb0.java",
+      "id": "28",
+      "located": true,
+      "page": "Page14.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1203,
+        1226
+      ],
+      "split": "calibration"
+    },
+    "29": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/hyb/Hyb1.java",
+      "id": "29",
+      "located": true,
+      "page": "Page15.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1319,
+        1342
+      ],
+      "split": "calibration"
+    },
+    "3": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/cfa/CFA1k2.java",
+      "id": "3",
+      "located": true,
+      "page": "Page2.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1392,
+        1415
+      ],
+      "split": "calibration"
+    },
+    "30": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/hyb/Hyb1.java",
+      "id": "30",
+      "located": true,
+      "page": "Page15.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1352,
+        1375
+      ],
+      "split": "calibration"
+    },
+    "31": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/hyb/Hyb2.java",
+      "id": "31",
+      "located": true,
+      "page": "Page16.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1417,
+        1440
+      ],
+      "split": "calibration"
+    },
+    "32": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/hyb/Hyb2.java",
+      "id": "32",
+      "located": true,
+      "page": "Page16.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1450,
+        1473
+      ],
+      "split": "calibration"
+    },
+    "33": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/obj/OBJ1k0.java",
+      "id": "33",
+      "located": true,
+      "page": "Page17.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1403,
+        1426
+      ],
+      "split": "heldout"
+    },
+    "34": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/obj/OBJ1k0.java",
+      "id": "34",
+      "located": true,
+      "page": "Page17.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1437,
+        1460
+      ],
+      "split": "heldout"
+    },
+    "35": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/obj/OBJ1k1.java",
+      "id": "35",
+      "located": true,
+      "page": "Page18.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1464,
+        1487
+      ],
+      "split": "heldout"
+    },
+    "36": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/obj/OBJ1k1.java",
+      "id": "36",
+      "located": true,
+      "page": "Page18.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1497,
+        1520
+      ],
+      "split": "heldout"
+    },
+    "37": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/obj/OBJ1k2.java",
+      "id": "37",
+      "located": true,
+      "page": "Page19.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1392,
+        1415
+      ],
+      "split": "heldout"
+    },
+    "38": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/obj/OBJ1k2.java",
+      "id": "38",
+      "located": true,
+      "page": "Page19.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1425,
+        1448
+      ],
+      "split": "heldout"
+    },
+    "39": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/obj/OBJ1k3.java",
+      "id": "39",
+      "located": true,
+      "page": "Page20.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1158,
+        1181
+      ],
+      "split": "heldout"
+    },
+    "4": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/cfa/CFA1k2.java",
+      "id": "4",
+      "located": true,
+      "page": "Page2.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1425,
+        1448
+      ],
+      "split": "calibration"
+    },
+    "40": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/obj/OBJ1k4.java",
+      "id": "40",
+      "located": true,
+      "page": "Page21.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1337,
+        1360
+      ],
+      "split": "heldout"
+    },
+    "41": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/obj/OBJ1k4.java",
+      "id": "41",
+      "located": true,
+      "page": "Page21.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1370,
+        1393
+      ],
+      "split": "heldout"
+    },
+    "42": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/obj/OBJ1k5.java",
+      "id": "42",
+      "located": true,
+      "page": "Page22.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1284,
+        1307
+      ],
+      "split": "heldout"
+    },
+    "43": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/obj/OBJ2k0.java",
+      "id": "43",
+      "located": true,
+      "page": "Page23.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1353,
+        1376
+      ],
+      "split": "heldout"
+    },
+    "44": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/obj/OBJ2k0.java",
+      "id": "44",
+      "located": true,
+      "page": "Page23.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1386,
+        1409
+      ],
+      "split": "heldout"
+    },
+    "45": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/obj/OBJ2k1.java",
+      "id": "45",
+      "located": true,
+      "page": "Page24.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1360,
+        1383
+      ],
+      "split": "heldout"
+    },
+    "46": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/obj/OBJ2k1.java",
+      "id": "46",
+      "located": true,
+      "page": "Page24.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1393,
+        1416
+      ],
+      "split": "heldout"
+    },
+    "47": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/obj/OBJ2k2.java",
+      "id": "47",
+      "located": true,
+      "page": "Page25.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1434,
+        1457
+      ],
+      "split": "heldout"
+    },
+    "48": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/obj/OBJ2k2.java",
+      "id": "48",
+      "located": true,
+      "page": "Page25.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1467,
+        1490
+      ],
+      "split": "heldout"
+    },
+    "49": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/type/Type1k0.java",
+      "id": "49",
+      "located": true,
+      "page": "Page26.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1527,
+        1550
+      ],
+      "split": "calibration"
+    },
+    "5": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/cfa/CFA2k.java",
+      "id": "5",
+      "located": true,
+      "page": "Page3.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1174,
+        1197
+      ],
+      "split": "calibration"
+    },
+    "50": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/type/Type1k0.java",
+      "id": "50",
+      "located": true,
+      "page": "Page26.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1560,
+        1583
+      ],
+      "split": "calibration"
+    },
+    "51": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/type/Type2k0.java",
+      "id": "51",
+      "located": true,
+      "page": "Page27.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1694,
+        1717
+      ],
+      "split": "calibration"
+    },
+    "52": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/type/Type2k0.java",
+      "id": "52",
+      "located": true,
+      "page": "Page27.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1727,
+        1750
+      ],
+      "split": "calibration"
+    },
+    "53": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/array/ArrayCopy.java",
+      "id": "53",
+      "located": true,
+      "page": "Page28.java",
+      "shape": [
+        "identifier",
+        "array_access"
+      ],
+      "span": [
+        1172,
+        1198
+      ],
+      "split": "calibration"
+    },
+    "54": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/array/ArrayCopy.java",
+      "id": "54",
+      "located": true,
+      "page": "Page28.java",
+      "shape": [
+        "identifier",
+        "array_access"
+      ],
+      "span": [
+        1208,
+        1234
+      ],
+      "split": "calibration"
+    },
+    "55": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/array/ArrayElemTypeFiltering.java",
+      "id": "55",
+      "located": true,
+      "page": "Page29.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1200,
+        1221
+      ],
+      "split": "calibration"
+    },
+    "56": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/array/ArrayElemTypeFiltering.java",
+      "id": "56",
+      "located": true,
+      "page": "Page29.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1231,
+        1252
+      ],
+      "split": "calibration"
+    },
+    "57": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/array/ArrayElemTypeFiltering.java",
+      "id": "57",
+      "located": true,
+      "page": "Page29.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1366,
+        1388
+      ],
+      "split": "calibration"
+    },
+    "58": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/array/ArrayElemTypeFiltering.java",
+      "id": "58",
+      "located": true,
+      "page": "Page29.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1398,
+        1420
+      ],
+      "split": "calibration"
+    },
+    "59": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/array/ArrayIndex.java",
+      "id": "59",
+      "located": true,
+      "page": "Page30.java",
+      "shape": [
+        "array_access",
+        "identifier"
+      ],
+      "span": [
+        1090,
+        1115
+      ],
+      "split": "calibration"
+    },
+    "6": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/cfa/CFA2k.java",
+      "id": "6",
+      "located": true,
+      "page": "Page3.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1207,
+        1230
+      ],
+      "split": "calibration"
+    },
+    "60": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/array/ArrayIndex.java",
+      "id": "60",
+      "located": true,
+      "page": "Page30.java",
+      "shape": [
+        "array_access",
+        "identifier"
+      ],
+      "span": [
+        1219,
+        1244
+      ],
+      "split": "calibration"
+    },
+    "61": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/array/MultiArrayComplex.java",
+      "id": "61",
+      "located": true,
+      "page": "Page31.java",
+      "shape": [
+        "array_access",
+        "identifier"
+      ],
+      "span": [
+        1287,
+        1319
+      ],
+      "split": "calibration"
+    },
+    "62": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/array/MultiArrayComplex.java",
+      "id": "62",
+      "located": true,
+      "page": "Page31.java",
+      "shape": [
+        "array_access",
+        "identifier"
+      ],
+      "span": [
+        1329,
+        1361
+      ],
+      "split": "calibration"
+    },
+    "63": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/array/MultiArraySimple.java",
+      "id": "63",
+      "located": true,
+      "page": "Page32.java",
+      "shape": [
+        "array_access",
+        "identifier"
+      ],
+      "span": [
+        1047,
+        1078
+      ],
+      "split": "calibration"
+    },
+    "64": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/assign/CastFail.java",
+      "id": "64",
+      "located": true,
+      "page": "Page33.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1038,
+        1059
+      ],
+      "split": "calibration"
+    },
+    "65": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/assign/CastSucc.java",
+      "id": "65",
+      "located": true,
+      "page": "Page34.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        991,
+        1012
+      ],
+      "split": "calibration"
+    },
+    "66": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/assign/InterAssign.java",
+      "id": "66",
+      "located": true,
+      "page": "Page35.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1177,
+        1198
+      ],
+      "split": "calibration"
+    },
+    "67": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/assign/NullPointer.java",
+      "id": "67",
+      "located": true,
+      "page": "Page36.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1131,
+        1152
+      ],
+      "split": "calibration"
+    },
+    "68": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/assign/Receiver2This.java",
+      "id": "68",
+      "located": true,
+      "page": "Page37.java",
+      "shape": [
+        "this",
+        "identifier"
+      ],
+      "span": [
+        1100,
+        1124
+      ],
+      "split": "calibration"
+    },
+    "69": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/assign/Receiver2This.java",
+      "id": "69",
+      "located": true,
+      "page": "Page37.java",
+      "shape": [
+        "this",
+        "identifier"
+      ],
+      "span": [
+        1221,
+        1245
+      ],
+      "split": "calibration"
+    },
+    "7": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/collections/ArrayList0.java",
+      "id": "7",
+      "located": true,
+      "page": "Page4.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1363,
+        1386
+      ],
+      "split": "heldout"
+    },
+    "70": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/assign/Recursion.java",
+      "id": "70",
+      "located": true,
+      "page": "Page38.java",
+      "shape": [
+        "identifier",
+        "this"
+      ],
+      "span": [
+        1030,
+        1055
+      ],
+      "split": "calibration"
+    },
+    "71": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/assign/ReturnValue0.java",
+      "id": "71",
+      "located": true,
+      "page": "Page39.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1094,
+        1115
+      ],
+      "split": "calibration"
+    },
+    "72": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/assign/ReturnValue1.java",
+      "id": "72",
+      "located": true,
+      "page": "Page40.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1071,
+        1092
+      ],
+      "split": "calibration"
+    },
+    "73": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/assign/ReturnValue2.java",
+      "id": "73",
+      "located": true,
+      "page": "Page41.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1047,
+        1068
+      ],
+      "split": "calibration"
+    },
+    "74": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/assign/ReturnValue3.java",
+      "id": "74",
+      "located": true,
+      "page": "Page42.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1170,
+        1191
+      ],
+      "split": "calibration"
+    },
+    "75": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/assign/SimpleAssign.java",
+      "id": "75",
+      "located": true,
+      "page": "Page43.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1022,
+        1043
+      ],
+      "split": "calibration"
+    },
+    "76": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/assign/StaticParameter.java",
+      "id": "76",
+      "located": true,
+      "page": "Page44.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        979,
+        1000
+      ],
+      "split": "calibration"
+    },
+    "77": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/call/StaticCall.java",
+      "id": "77",
+      "located": true,
+      "page": "Page45.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1024,
+        1045
+      ],
+      "split": "calibration"
+    },
+    "78": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/call/VirtualCall0.java",
+      "id": "78",
+      "located": true,
+      "page": "Page46.java",
+      "shape": [
+        "this",
+        "identifier"
+      ],
+      "span": [
+        1133,
+        1157
+      ],
+      "split": "calibration"
+    },
+    "79": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/call/VirtualCall0.java",
+      "id": "79",
+      "located": true,
+      "page": "Page46.java",
+      "shape": [
+        "this",
+        "identifier"
+      ],
+      "span": [
+        1285,
+        1309
+      ],
+      "split": "calibration"
+    },
+    "8": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/context/collections/ArrayList0.java",
+      "id": "8",
+      "located": true,
+      "page": "Page4.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1396,
+        1419
+      ],
+      "split": "heldout"
+    },
+    "80": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/call/VirtualCall1.java",
+      "id": "80",
+      "located": true,
+      "page": "Page47.java",
+      "shape": [
+        "this",
+        "identifier"
+      ],
+      "span": [
+        956,
+        980
+      ],
+      "split": "calibration"
+    },
+    "81": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/clinit/ClinitNewExpr.java",
+      "id": "81",
+      "located": true,
+      "page": "Page48.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1176,
+        1205
+      ],
+      "split": "calibration"
+    },
+    "82": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/clinit/ClinitStaticCall.java",
+      "id": "82",
+      "located": true,
+      "page": "Page49.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1052,
+        1073
+      ],
+      "split": "calibration"
+    },
+    "83": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/clinit/ClinitStaticLoad.java",
+      "id": "83",
+      "located": true,
+      "page": "Page50.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1010,
+        1031
+      ],
+      "split": "calibration"
+    },
+    "84": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/clinit/ClinitStaticLoad.java",
+      "id": "84",
+      "located": true,
+      "page": "Page50.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1209,
+        1230
+      ],
+      "split": "calibration"
+    },
+    "85": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/clinit/ClinitStaticStore.java",
+      "id": "85",
+      "located": true,
+      "page": "Page51.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1009,
+        1030
+      ],
+      "split": "calibration"
+    },
+    "86": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/exception/ExceptionChain.java",
+      "id": "86",
+      "located": true,
+      "page": "Page52.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1168,
+        1191
+      ],
+      "split": "calibration"
+    },
+    "87": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/exception/ExceptionChain.java",
+      "id": "87",
+      "located": true,
+      "page": "Page52.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1213,
+        1236
+      ],
+      "split": "calibration"
+    },
+    "88": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/exception/ExceptionChain.java",
+      "id": "88",
+      "located": true,
+      "page": "Page52.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1417,
+        1439
+      ],
+      "split": "calibration"
+    },
+    "89": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/exception/ExceptionChain.java",
+      "id": "89",
+      "located": true,
+      "page": "Page52.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1453,
+        1475
+      ],
+      "split": "calibration"
+    },
+    "9": {
+      "expected": "alias",
+      "file": "src/qilin/microben/context/collections/HashMap0.java",
+      "id": "9",
+      "located": true,
+      "page": "Page5.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1377,
+        1400
+      ],
+      "split": "heldout"
+    },
+    "90": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/exception/ExceptionChain.java",
+      "id": "90",
+      "located": true,
+      "page": "Page52.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1522,
+        1545
+      ],
+      "split": "calibration"
+    },
+    "91": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/exception/ExceptionChain.java",
+      "id": "91",
+      "located": true,
+      "page": "Page52.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1559,
+        1582
+      ],
+      "split": "calibration"
+    },
+    "92": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/exception/MethodThrow.java",
+      "id": "92",
+      "located": true,
+      "page": "Page53.java",
+      "shape": [
+        "field_access",
+        "identifier"
+      ],
+      "span": [
+        1197,
+        1220
+      ],
+      "split": "calibration"
+    },
+    "93": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/exception/SimpleException.java",
+      "id": "93",
+      "located": true,
+      "page": "Page54.java",
+      "shape": [
+        "identifier",
+        "identifier"
+      ],
+      "span": [
+        1137,
+        1160
+      ],
+      "split": "calibration"
+    },
+    "94": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/field/FieldSensitivity1.java",
+      "id": "94",
+      "located": true,
+      "page": "Page55.java",
+      "shape": [
+        "field_access",
+        "identifier"
+      ],
+      "span": [
+        1213,
+        1237
+      ],
+      "split": "heldout"
+    },
+    "95": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/field/FieldSensitivity1.java",
+      "id": "95",
+      "located": true,
+      "page": "Page55.java",
+      "shape": [
+        "field_access",
+        "identifier"
+      ],
+      "span": [
+        1247,
+        1271
+      ],
+      "split": "heldout"
+    },
+    "96": {
+      "expected": "distinct",
+      "file": "src/qilin/microben/core/field/FieldSensitivity2.java",
+      "id": "96",
+      "located": true,
+      "page": "Page56.java",
+      "shape": [
+        "field_access",
+        "identifier"
+      ],
+      "span": [
+        1139,
+        1163
+      ],
+      "split": "heldout"
+    },
+    "97": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/field/FieldSensitivity2.java",
+      "id": "97",
+      "located": true,
+      "page": "Page56.java",
+      "shape": [
+        "field_access",
+        "identifier"
+      ],
+      "span": [
+        1173,
+        1197
+      ],
+      "split": "heldout"
+    },
+    "98": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/field/InstanceLoad.java",
+      "id": "98",
+      "located": true,
+      "page": "Page57.java",
+      "shape": [
+        "identifier",
+        "field_access"
+      ],
+      "span": [
+        1067,
+        1090
+      ],
+      "split": "heldout"
+    },
+    "99": {
+      "expected": "alias",
+      "file": "src/qilin/microben/core/field/InstanceStore.java",
+      "id": "99",
+      "located": true,
+      "page": "Page58.java",
+      "shape": [
+        "field_access",
+        "identifier"
+      ],
+      "span": [
+        1082,
+        1105
+      ],
+      "split": "heldout"
+    }
+  },
+  "masked": "d347a088063acc6c8098ff33c464616e4da7caa886120c1d590097cbb586e350",
+  "revision": "92851612b0a41a6c979efb2d6caac3b282a45077",
+  "scan": {
+    "anchors": 148,
+    "astGrep": "ast-grep 0.51.4",
+    "files": 93,
+    "inputs": "40ee861bedbe52a5e822fec6dbe3c8bbbcb8f7590b63b01b5ec3cb29d5da9ce5",
+    "perExtension": {
+      "java": {
+        "candidates": 347,
+        "complete": 93,
+        "inputs": 93,
+        "reached": 148,
+        "required": 148,
+        "unlabelled": 199
+      }
+    },
+    "selectors": "0ea6db8190072505cf03e38e23c4fa6c7fa921b13489fbdfe12fcfb355f43ab7",
+    "totals": {
+      "candidates": 347,
+      "complete": 93,
+      "inputs": 93,
+      "reached": 148,
+      "required": 148,
+      "unlabelled": 199
+    }
+  },
+  "source": "aa97aeae64db1947be3fb28571b0e29b1552c3462cbbb38ce7ee1ded493ef306"
+}
