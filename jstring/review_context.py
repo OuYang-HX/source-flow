@@ -118,6 +118,12 @@ def _fact_summary(side: dict) -> dict:
             info["operands"] = [{k: row[k] for k in ("sourceType", "convertedType", "signednessChanged",
                                                       "rangePreserved", "constantPreserved")}
                                 for row in fact["operands"]]
+        if name == "guarded_range" and fact["complete"]:
+            info["conditional"] = True
+            info.update({k:fact[k] for k in ("selection","comparison","reached","below","above","minimum","maximum")})
+            info["segments"] = len(fact["pieces"])
+            if "argument" in fact["policy"]:
+                info["argument"] = fact["policy"]["argument"]
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

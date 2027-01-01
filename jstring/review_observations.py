@@ -381,6 +381,9 @@ def select_observations(report, question):
         from functools import partial
         from .value_schema import check
         return select_question(report, name, question, partial(check, schemas={}))
+    if name == "guarded_range":
+        from .guarded_range import check
+        return select_question(report,name,question,check)
     if name == "boolean_contract":
         from .boolean_contract import check
         return select_question(report,name,question,check)

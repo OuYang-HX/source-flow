@@ -105,6 +105,9 @@ def _incomplete(facts, reason):
     if "value_schema" in result:
         from .value_schema import unknown
         result["value_schema"] = unknown(reason)
+    if "guarded_range" in result:
+        from .guarded_range import unknown
+        result["guarded_range"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -703,6 +706,9 @@ class Inspector:
         if key == "value_schema":
             from .value_schema import unknown
             return unknown("expected a call value contract")
+        if key == "guarded_range":
+            from .guarded_range import unknown
+            return unknown("expected an integer range requirement")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")

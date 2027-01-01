@@ -158,3 +158,7 @@ python -m jstring review --match --after methods.ndjson \
 ```
 
 队列只暂缓有独立调用、且每一条都能证明确实返回 void 的方法。若声明缺失、候选返回类别冲突或存在未解决的接收者，继续复核。两个版本中任一版本保留疑问就会留下记录。
+
+## 只保留可能越过指定整数范围的调用
+
+[guarded-range 队列](../evaluation/quality/shade_guard.md)对完整调用或单列 WHERE 放行范围重新核对。输入区间和允许区间须显式给出。没有可达输入或有未解释的前缀时保留复核。

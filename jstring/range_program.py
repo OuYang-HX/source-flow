@@ -1,0 +1,162 @@
+"""Exact affine integer transfer within a bounded, single-input branch program."""
+from .decision_errors import Exhausted, Unsupported
+from .loop_intervals import _at, _partition, _sub
+from .loops import _COMPARE
+
+LOW,HIGH = -(1<<31),(1<<31)-1
+
+
+def need(ok,reason="unconfirmed integer flow"):
+    if not ok:
+        raise Unsupported(reason)
+
+
+def limit(ok):
+    if not ok:
+        raise Exhausted("interval program budget exceeded")
+
+
+def integer(n):
+    return type(n) is int and LOW<=n<=HIGH
+
+
+def merge(states):
+    """A disjoint interval cover. Equal states on touching pieces may coalesce."""
+    merged = []
+    for lo,hi,env in sorted(states,key=lambda row:row[0]):
+        need(lo<=hi and (not merged or merged[-1][1]<lo))
+        if merged and merged[-1][1]+1==lo and merged[-1][2]==env:
+            merged[-1] = merged[-1][0],hi,env
+        else:
+            merged.append((lo,hi,env))
+            limit(len(merged)<=256)
+    return merged
+
+
+class Machine:
+    def __init__(self,contract):
+        self.contract = contract
+        self.work = 16384
+        self.reached = []
+
+    def charge(self,depth):
+        self.work -= 1
+        limit(self.work>=0 and depth<=48)
+
+    def term(self,expr,state,depth=0):
+        self.charge(depth)
+        lo,hi,env = state
+        need(type(expr) is list and len(expr) in (2,3))
+        op = expr[0]
+        if op=="int":
+            need(len(expr)==2 and integer(expr[1]))
+            return 0,expr[1]
+        if op=="read":
+            i = expr[1]
+            need(len(expr)==2 and type(i) is int and 0<=i<len(env) and env[i] is not None,
+                 "missing integer definition on a reachable branch")
+            return env[i]
+        a,b = self.term(expr[1],state,depth+1)
+        if op=="neg":
+            need(len(expr)==2)
+            form = -a,-b
+        else:
+            need(len(expr)==3 and op in ("+","-","*"))
+            c,d = self.term(expr[2],state,depth+1)
+            if op=="+":
+                form = a+c,b+d
+            elif op=="-":
+                form = a-c,b-d
+            elif not (a and c):
+                form = a*d+c*b,b*d
+            elif lo==hi:
+                form = 0,(a*lo+b)*(c*lo+d)
+            else:
+                raise Unsupported("non-affine product over multiple inputs")
+        need(integer(_at(form,lo)) and integer(_at(form,hi)),"intermediate outside signed int32")
+        limit(all(abs(k)<1<<53 for k in form))
+        return form
+
+    def split(self,expr,states,depth=0):
+        self.charge(depth)
+        need(type(expr) is list and len(expr) in (2,3))
+        op = expr[0]
+        if op=="not":
+            need(len(expr)==2)
+            yes,no = self.split(expr[1],states,depth+1)
+            return no,yes
+        need(len(expr)==3)
+        if op in ("and","or"):
+            yes,no = self.split(expr[1],states,depth+1)
+            if op=="and":
+                hit,miss = self.split(expr[2],yes,depth+1)
+                return hit,merge(no+miss)
+            hit,miss = self.split(expr[2],no,depth+1)
+            return merge(yes+hit),miss
+        need(type(op) is str and op in _COMPARE)
+        yes,no = [],[]
+        for state in states:
+            lo,hi,env = state
+            diff = _sub(self.term(expr[1],state),self.term(expr[2],state))
+            for a,b in _partition(lo,hi,[diff]):
+                (yes if _COMPARE[op](_at(diff,a),0) else no).append((a,b,env))
+        return merge(yes),merge(no)
+
+    def run(self,code,states,depth=0):
+        limit(depth<=12)
+        need(type(code) is list)
+        for step in code:
+            self.charge(depth)
+            need(type(step) is dict)
+            op = step["op"]
+            if op=="if":
+                yes,no = self.split(step["test"],states)
+                states = merge(self.run(step["then"],yes,depth+1)+self.run(step["else"],no,depth+1))
+            elif op=="exit":
+                return []
+            elif op=="observe":
+                args = step["arguments"]
+                i = self.contract["argument"]
+                need(type(args) is list and i<len(args)<=16)
+                for state in states:
+                    values = [self.term(arg,state) for arg in args]
+                    self.reached.append((*state[:2],values[i]))
+                return []
+            else:
+                need(op=="set" and type(step["slot"]) is int and 0<=step["slot"]<32)
+                dest = step["slot"]
+                changed = []
+                for state in states:
+                    env = list(state[2])
+                    env[dest] = self.term(step["value"],state)
+                    changed.append((*state[:2],tuple(env)))
+                states = merge(changed)
+        return states
+
+    def solve(self,program):
+        c = self.contract
+        self.run(program,[(c["minParameter"],c["maxParameter"],((1,0),)+(None,)*31)])
+        return summarize(merge(self.reached),c)
+
+
+def summarize(parts,contract):
+    need(parts,"no input reaches the observation")
+    reached = below = above = 0
+    minimum,maximum = HIGH,LOW
+    low,high = contract["minAllowed"],contract["maxAllowed"]
+    pieces = []
+    for a,b,(m,n) in parts:
+        need(contract["minParameter"]<=a<=b<=contract["maxParameter"])
+        x,y = m*a+n,m*b+n
+        need(integer(x) and integer(y))
+        minimum,maximum = min(minimum,x,y),max(maximum,x,y)
+        reached += b-a+1
+        pieces.append([a,b,m,n])
+        for first,last in _partition(a,b,[(m,n-low),(m,n-high)]):
+            v = first*m+n
+            if v<low:
+                below += last-first+1
+            elif v>high:
+                above += last-first+1
+    return dict(reached=reached,below=below,above=above,minimum=minimum,maximum=maximum,
+                comparison="present" if below or above else "absent",pieces=pieces)

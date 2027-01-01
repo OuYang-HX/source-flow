@@ -9,6 +9,9 @@ from .review_contract import _FIELDS
 # Illustrative alternatives, checked against review_contract.validate in tests.
 # Binding them here would load analysis implementations just to list names.
 _EXAMPLES = {
+    "guarded_range": [
+        dict(selection="argument",argument=0,minParameter=-100,maxParameter=100,minAllowed=0,maxAllowed=7),
+        dict(selection="where",column="tone",minParameter=-20,maxParameter=30,minAllowed=0,maxAllowed=7)],
     "boolean_contract": [
         dict(inputs="parameters",relation="truth",expected=["and",["input",0],["input",1]]),
         dict(inputs="columns",nulls="possible",relation="where",expected=["is",["input",0],True])],
