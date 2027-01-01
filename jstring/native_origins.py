@@ -161,20 +161,9 @@ def plan(query, unit):
             for item in actuals:
                 expression(item, depth + 1)
 
-    for slot in params:
-        declare(slot)
-    for stmt in body[:-1]:
-        slot, value = _binding(stmt, rust)
-        expression(value)
-        declare(slot)
-        result.values[slot] = value
-    last = body[-1]
-    if returns:
-        result.result = _result(last, rust)
-        expression(result.result)
-    else:
-        _need(last.type == "expression_statement")
-        call, _ = _shape(last, "call_expression", ";")
+    def observation(stmt):
+        _need(stmt.type == "expression_statement")
+        call, _ = _shape(stmt, "call_expression", ";")
         target, _ = _shape(call, "identifier", "arguments" if rust else "argument_list")
         key = _identifier(target).text
         binding_name(key, lang)
@@ -189,6 +178,28 @@ def plan(query, unit):
         _need(expected == target.params and 1 <= len(actuals) == len(expected) <= 8)
         for arg in actuals:
             expression(arg)
+
+    for slot in params:
+        declare(slot)
+    # In a procedure every statement after the declarations may be a
+    # checked text observation. No assignments or other statements may
+    # intervene. A returning helper still has just its final return.
+    observing = False
+    for stmt in body[:-1] if returns else body:
+        if not returns and stmt.type == "expression_statement":
+            observing = True
+            observation(stmt)
+            continue
+        _need(not observing)
+        slot, value = _binding(stmt, rust)
+        expression(value)
+        declare(slot)
+        result.values[slot] = value
+    if returns:
+        result.result = _result(body[-1], rust)
+        expression(result.result)
+    else:
+        _need(observing)
     query.signatures[owner] = params
     query.native_plans[owner] = result
     return result

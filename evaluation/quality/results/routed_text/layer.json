@@ -1,0 +1,2282 @@
+[
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 4,
+      "where": [
+        {
+          "argument": 0,
+          "op": "eq",
+          "value": "folio"
+        },
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 313,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 4,
+      "where": [
+        {
+          "argument": 0,
+          "op": "eq",
+          "value": "folio"
+        },
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 313,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 4,
+      "where": [
+        {
+          "argument": 0,
+          "op": "eq",
+          "value": "folio"
+        },
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 313,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 4,
+      "where": [
+        {
+          "argument": 0,
+          "op": "eq",
+          "value": "folio"
+        },
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 313,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 4,
+      "where": [
+        {
+          "argument": 0,
+          "op": "eq",
+          "value": "folio"
+        },
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 313,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 4,
+      "where": [
+        {
+          "argument": 0,
+          "op": "eq",
+          "value": "folio"
+        },
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 313,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 4,
+      "where": [
+        {
+          "argument": 0,
+          "op": "eq",
+          "value": "folio"
+        },
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 313,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 4,
+      "where": [
+        {
+          "argument": 0,
+          "op": "eq",
+          "value": "folio"
+        },
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 313,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 4,
+      "where": [
+        {
+          "argument": 0,
+          "op": "eq",
+          "value": "folio"
+        },
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 313,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 4,
+      "where": [
+        {
+          "argument": 0,
+          "op": "eq",
+          "value": "folio"
+        },
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 313,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 0,
+          "op": "starts",
+          "value": "label"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "shown"
+        }
+      ]
+    },
+    "cwe": 317,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 0,
+          "op": "starts",
+          "value": "label"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "shown"
+        }
+      ]
+    },
+    "cwe": 317,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 0,
+          "op": "starts",
+          "value": "label"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "shown"
+        }
+      ]
+    },
+    "cwe": 317,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 0,
+          "op": "starts",
+          "value": "label"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "shown"
+        }
+      ]
+    },
+    "cwe": 317,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 0,
+          "op": "starts",
+          "value": "label"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "shown"
+        }
+      ]
+    },
+    "cwe": 317,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 0,
+          "op": "starts",
+          "value": "label"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "shown"
+        }
+      ]
+    },
+    "cwe": 317,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 0,
+          "op": "starts",
+          "value": "label"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "shown"
+        }
+      ]
+    },
+    "cwe": 317,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 0,
+          "op": "starts",
+          "value": "label"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "shown"
+        }
+      ]
+    },
+    "cwe": 317,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 0,
+          "op": "starts",
+          "value": "label"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "shown"
+        }
+      ]
+    },
+    "cwe": 317,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 0,
+          "op": "starts",
+          "value": "label"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "shown"
+        }
+      ]
+    },
+    "cwe": 317,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 9,
+      "where": [
+        {
+          "argument": 1,
+          "op": "ends",
+          "value": "air"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "open"
+        }
+      ]
+    },
+    "cwe": 319,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 9,
+      "where": [
+        {
+          "argument": 1,
+          "op": "ends",
+          "value": "air"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "open"
+        }
+      ]
+    },
+    "cwe": 319,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 9,
+      "where": [
+        {
+          "argument": 1,
+          "op": "ends",
+          "value": "air"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "open"
+        }
+      ]
+    },
+    "cwe": 319,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 9,
+      "where": [
+        {
+          "argument": 1,
+          "op": "ends",
+          "value": "air"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "open"
+        }
+      ]
+    },
+    "cwe": 319,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 9,
+      "where": [
+        {
+          "argument": 1,
+          "op": "ends",
+          "value": "air"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "open"
+        }
+      ]
+    },
+    "cwe": 319,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 9,
+      "where": [
+        {
+          "argument": 1,
+          "op": "ends",
+          "value": "air"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "open"
+        }
+      ]
+    },
+    "cwe": 319,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 9,
+      "where": [
+        {
+          "argument": 1,
+          "op": "ends",
+          "value": "air"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "open"
+        }
+      ]
+    },
+    "cwe": 319,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 9,
+      "where": [
+        {
+          "argument": 1,
+          "op": "ends",
+          "value": "air"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "open"
+        }
+      ]
+    },
+    "cwe": 319,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 9,
+      "where": [
+        {
+          "argument": 1,
+          "op": "ends",
+          "value": "air"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "open"
+        }
+      ]
+    },
+    "cwe": 319,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 9,
+      "where": [
+        {
+          "argument": 1,
+          "op": "ends",
+          "value": "air"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "open"
+        }
+      ]
+    },
+    "cwe": 319,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 8,
+      "where": [
+        {
+          "argument": 0,
+          "op": "contains",
+          "value": "shelf"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "guest"
+        }
+      ]
+    },
+    "cwe": 524,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 8,
+      "where": [
+        {
+          "argument": 0,
+          "op": "contains",
+          "value": "shelf"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "guest"
+        }
+      ]
+    },
+    "cwe": 524,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 8,
+      "where": [
+        {
+          "argument": 0,
+          "op": "contains",
+          "value": "shelf"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "guest"
+        }
+      ]
+    },
+    "cwe": 524,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 8,
+      "where": [
+        {
+          "argument": 0,
+          "op": "contains",
+          "value": "shelf"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "guest"
+        }
+      ]
+    },
+    "cwe": 524,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 8,
+      "where": [
+        {
+          "argument": 0,
+          "op": "contains",
+          "value": "shelf"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "guest"
+        }
+      ]
+    },
+    "cwe": 524,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 8,
+      "where": [
+        {
+          "argument": 0,
+          "op": "contains",
+          "value": "shelf"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "guest"
+        }
+      ]
+    },
+    "cwe": 524,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 8,
+      "where": [
+        {
+          "argument": 0,
+          "op": "contains",
+          "value": "shelf"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "guest"
+        }
+      ]
+    },
+    "cwe": 524,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 8,
+      "where": [
+        {
+          "argument": 0,
+          "op": "contains",
+          "value": "shelf"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "guest"
+        }
+      ]
+    },
+    "cwe": 524,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 8,
+      "where": [
+        {
+          "argument": 0,
+          "op": "contains",
+          "value": "shelf"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "guest"
+        }
+      ]
+    },
+    "cwe": 524,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 8,
+      "where": [
+        {
+          "argument": 0,
+          "op": "contains",
+          "value": "shelf"
+        },
+        {
+          "argument": 2,
+          "op": "eq",
+          "value": "guest"
+        }
+      ]
+    },
+    "cwe": 524,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 2,
+          "op": "starts",
+          "value": "frame"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 526,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 2,
+          "op": "starts",
+          "value": "frame"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 526,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 2,
+          "op": "starts",
+          "value": "frame"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 526,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 2,
+          "op": "starts",
+          "value": "frame"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 526,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 2,
+          "op": "starts",
+          "value": "frame"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 526,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 2,
+          "op": "starts",
+          "value": "frame"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 526,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 2,
+          "op": "starts",
+          "value": "frame"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 526,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 2,
+          "op": "starts",
+          "value": "frame"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 526,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 2,
+          "op": "starts",
+          "value": "frame"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 526,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [
+        {
+          "argument": 2,
+          "op": "starts",
+          "value": "frame"
+        },
+        {
+          "argument": 3,
+          "op": "eq",
+          "value": "plain"
+        }
+      ]
+    },
+    "cwe": 526,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 5,
+      "where": [
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "badge"
+        },
+        {
+          "argument": 3,
+          "op": "ends",
+          "value": "kept"
+        }
+      ]
+    },
+    "cwe": 539,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 5,
+      "where": [
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "badge"
+        },
+        {
+          "argument": 3,
+          "op": "ends",
+          "value": "kept"
+        }
+      ]
+    },
+    "cwe": 539,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 5,
+      "where": [
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "badge"
+        },
+        {
+          "argument": 3,
+          "op": "ends",
+          "value": "kept"
+        }
+      ]
+    },
+    "cwe": 539,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 5,
+      "where": [
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "badge"
+        },
+        {
+          "argument": 3,
+          "op": "ends",
+          "value": "kept"
+        }
+      ]
+    },
+    "cwe": 539,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 5,
+      "where": [
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "badge"
+        },
+        {
+          "argument": 3,
+          "op": "ends",
+          "value": "kept"
+        }
+      ]
+    },
+    "cwe": 539,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 5,
+      "where": [
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "badge"
+        },
+        {
+          "argument": 3,
+          "op": "ends",
+          "value": "kept"
+        }
+      ]
+    },
+    "cwe": 539,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 5,
+      "where": [
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "badge"
+        },
+        {
+          "argument": 3,
+          "op": "ends",
+          "value": "kept"
+        }
+      ]
+    },
+    "cwe": 539,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 5,
+      "where": [
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "badge"
+        },
+        {
+          "argument": 3,
+          "op": "ends",
+          "value": "kept"
+        }
+      ]
+    },
+    "cwe": 539,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 5,
+      "where": [
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "badge"
+        },
+        {
+          "argument": 3,
+          "op": "ends",
+          "value": "kept"
+        }
+      ]
+    },
+    "cwe": 539,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "entry": "paint",
+      "inputMask": 1,
+      "outputMask": 5,
+      "where": [
+        {
+          "argument": 1,
+          "op": "eq",
+          "value": "badge"
+        },
+        {
+          "argument": 3,
+          "op": "ends",
+          "value": "kept"
+        }
+      ]
+    },
+    "cwe": 539,
+    "exact": 8,
+    "fact": "argument_transfer",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

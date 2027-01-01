@@ -111,3 +111,20 @@ class RoutedText(TestCase):
         revised = reader.updated({"A.py":body,"B.py":other.replace('",y)','",x)')})
         self.assertEqual(answer(revised),"present")
         self.assertEqual(answer(reader),"absent")
+
+    def test_straight_line_native_calls_require_immutable_definitions(self):
+        source = ('void post(const char *a, const char *b) {}\n'
+                  'void paint(const char *x, const char *y) { post("box", x); post("paper", y); }\n')
+        def ask(src,call):
+            a = src.rindex(call)
+            q = Request("Art.cpp",a,a+len(call),FACT,RULE)
+            return Inspector({"Art.cpp":src}).decide(q).answer["facts"][FACT]
+        call = 'post("paper", y)'
+        self.assertEqual(ask(source,call)["comparison"],"absent")
+        for src in (source.replace("post(\"box", "absent(\"box"),
+                    source.replace("const char *b","char *b"),
+                    source.replace("; post", "; x = y; post"),
+                    source.replace("; post", "; const char *z = y; post"),
+                    source.replace("post(\"box\", x)", "post(\"box\")"),
+                    source.replace("post(\"box\", x)", "post(\"box\", missing())")):
+            self.assertEqual(ask(src,call)["comparison"],"unknown",src)
