@@ -48,6 +48,12 @@ class _Analysis:
         self.states = []
         self.events = []
         self.sites = 0
+        params, self.rows, _ = syntax.procedure(owner, lang, False)
+        self.reserved = {self.local(p) for p in params}
+        _check(len(self.reserved) == len(params), "duplicate formal")
+        self.env, self.slots, self.fixed = {}, {}, set()
+        self.cursor = 0
+        self.observed = {}
 
     def charge(self, n=1):
         self.work += n
@@ -142,30 +148,37 @@ class _Analysis:
             self.states[idx] = "lost"
         self.events.append(dict(role=role, handle=idx, sites=[position(n) for n in sites], **fields))
 
-    def solve(self, owner, node, model):
-        params, rows, _ = syntax.procedure(owner, self.lang, False)
-        reserved = {self.local(p) for p in params}
-        _check(len(reserved) == len(params), "duplicate formal")
-        env, slots, fixed = {}, {}, set()
-        for stmt in rows:
+    def answer(self, node, model):
+        selected, states, count, summaries = self.observed[node]
+        found = (states[selected] == "released" if model == "released-use" else "lost" in states)
+        return dict(complete=True, status="solved", comparison="present" if found else "absent",
+                    selectedHandle=selected, handles=states, events=self.events[:count], summaries=summaries)
+
+    def solve(self, node, model):
+        if node in self.observed:
+            return self.answer(node, model)
+        env, slots, fixed = self.env, self.slots, self.fixed
+        while self.cursor < len(self.rows):
+            stmt = self.rows[self.cursor]
+            self.cursor += 1
             self.charge()
             dest, expr, mode = syntax.statement(stmt, self.lang)
             effect = self.evaluate(expr, env, value=dest is not None, root=True)
             for event in effect.effects:
                 self.emit(*event)
+            if (dest is None and len(effect.effects) == 1 and effect.effects[0].role == "use"
+                    and len(effect.effects[0].sites) == 1):
+                # Only immutable evidence prefixes are shared. State and the
+                # number of summaries must be as they were at this exact use.
+                self.observed[expr] = (effect.effects[0].slot, list(self.states), len(self.events),
+                                       len(self.summaries))
             if expr == node:
-                _check(dest is None and len(effect.effects) == 1 and effect.effects[0].role == "use"
-                       and len(effect.effects[0].sites) == 1, "expected a direct use marker")
-                selected = effect.effects[0].slot
-                found = (self.states[selected] == "released" if model == "released-use"
-                         else "lost" in self.states)
-                return dict(complete=True, status="solved", comparison="present" if found else "absent",
-                            selectedHandle=selected, handles=self.states, events=self.events,
-                            summaries=len(self.summaries))
+                _check(expr in self.observed, "expected a direct use marker")
+                return self.answer(node, model)
             if dest is None:
                 continue
             label = self.local(dest)
-            _check(label not in reserved and label not in fixed and (
+            _check(label not in self.reserved and label not in fixed and (
                 mode == "bind" or (mode == "assign") == (label in env)), "invalid handle rebind")
             if mode == "fixed":
                 fixed.add(label)
@@ -178,7 +191,7 @@ class _Analysis:
         raise Unsupported("expected a selected top-level use marker")
 
 
-def describe(callers, file, node, lang, *, contract):
+def describe(callers, file, node, lang, *, contract, _plans=None):
     answer = dict(kind="handle-state", model=contract["model"], status="unsupported",
                   comparison="unknown", complete=False, reasons=[], handles=[], events=[],
                   assumptions=["explicit markers with fresh identities and by-value copies",
@@ -186,8 +199,18 @@ def describe(callers, file, node, lang, *, contract):
                                "through the selected use only, no external aliases or implicit releases"])
     try:
         owner = enclosing(node)
-        analysis = _Analysis(callers, file, lang, owner, contract)
-        answer.update(analysis.solve(owner, node, contract["model"]))
+        key = file, owner, contract["acquire"], contract["release"], contract["use"]
+        # Check a plan out of the batch before mutating it. A failure, even
+        # after many successful observations, can never expose partial state.
+        analysis = _plans.pop(key, None) if _plans is not None else None
+        if analysis is None or (node not in analysis.observed
+                                and node.start_byte < analysis.rows[analysis.cursor - 1].end_byte):
+            analysis = _Analysis(callers, file, lang, owner, contract)
+        answer.update(analysis.solve(node, contract["model"]))
+        if _plans is not None:
+            if len(_plans) >= 4:
+                _plans.pop(next(iter(_plans)))
+            _plans[key] = analysis
     except (Exhausted, IndexLimit, SyntaxIndexExhausted, RecursionError) as exc:
         answer.update(status="exhausted", reasons=[str(exc) or "handle nesting limit exceeded"])
     except (_Unknown, Unsupported, Unresolved) as exc:

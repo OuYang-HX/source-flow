@@ -167,6 +167,29 @@ def _event_decision(view, item, node, previous, plans):
     return decision
 
 
+def _observations(items):
+    """Limit setup and retention to selections that could share work.
+
+    Only read plain typed fields. A rejected request is still validated and
+    diagnosed in its original position, independently of this cheap filter.
+    """
+    seen, repeated = set(), set()
+    for q in items:
+        if (type(q) is not Request or type(q.fact) is not str or type(q.file) is not str
+                or type(q.contract) is not dict or type(q.start) is not int or type(q.end) is not int):
+            continue
+        if q.fact == "text_shape":
+            key = q.file, q.start, q.end
+        elif q.fact == "handle_state":
+            key = q.file
+        else:
+            continue
+        if key in seen:
+            repeated.add(key)
+        seen.add(key)
+    return repeated
+
+
 def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[Decision]:
     """Preserve order, validate each contract separately and share only within this call.
 
@@ -182,7 +205,7 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
     ev = view.evaluator
     nodes = {}
     answers = {}
-    events = plans = None
+    events = plans = observations = repeated = None
     decisions = []
     with strict_decisions():
         for item, ready in _prepare(view, items, nodes, answers, FACTS):
@@ -222,6 +245,23 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                                 raise InvalidInput("alignment requires the composed-text contract")
                             solver = partial(describe, alignment=_alignment)
                             row = _assess_bound(view, item.file, node, name, item.contract, solver, bound)
+                            decision = _answer(row, name)
+                        elif (len(items) > 1 and type(item) is Request
+                              and name in ("text_shape", "handle_state")):
+                            if repeated is None:
+                                repeated = _observations(items)
+                            if (key if name == "text_shape" else item.file) not in repeated:
+                                row = assess_node(view, item.file, node, name, item.contract)
+                            else:
+                                from functools import partial
+                                from .contracts import _assess_bound, _bind
+                                # Bind even on hits. No snapshot state or private
+                                # text survives the end of this batch.
+                                describe, bound = _bind(ev, item.file, node, name, item.contract)
+                                if observations is None:
+                                    observations = {"text_shape": {}, "handle_state": {}}
+                                solver = partial(describe, _plans=observations[name])
+                                row = _assess_bound(view, item.file, node, name, item.contract, solver, bound)
                             decision = _answer(row, name)
                         else:
                             row = assess_node(view, item.file, node, name, item.contract)

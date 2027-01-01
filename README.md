@@ -1,4 +1,4 @@
-# source-flow 0.87.0
+# source-flow 0.88.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -594,6 +594,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.88 批内复用](evaluation/quality/observation_batch.md)在 `decide_many` 内复用同一选区的文本分支和同一函数的句柄事件，附双平台的重复、分散负载对照。
 
 [0.87 文本形状](evaluation/quality/sigil.md)把形参对文本内容、符号出现和到达条件的影响分开。`--queue text-shape` 和 `--queue handle-state` 只对选定问题分流。
 

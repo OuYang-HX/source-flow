@@ -26,16 +26,16 @@ def count(text, mark, region):
 
 
 class _Observation:
-    def __init__(self, contract):
-        self.contract = contract
-
     def record(self, data, values):
-        region = self.contract["region"]
-        mark = self.contract["symbol"]
-        minimum = self.contract["minimum"]
+        self.values = values
+
+    def apply(self, data, contract):
+        region = contract["region"]
+        mark = contract["symbol"]
+        minimum = contract["minimum"]
         matching = 0
         reached = 0
-        for text, mask in values.items():
+        for text, mask in self.values.items():
             reached |= mask
             if count(text, mark, region) >= minimum:
                 matching |= mask
@@ -62,9 +62,25 @@ def unknown(reason=None):
     return _public(return_text.unknown(reason))
 
 
-def describe(flow, file, node, unit, *, contract):
-    answer = return_text.describe(flow, file, node, unit, alignment=_Observation(contract),
-                                  observe_argument=True)
+def describe(flow, file, node, unit, *, contract, _plans=None):
+    key = file, node
+    saved = _plans.pop(key, None) if _plans is not None else None
+    if saved is None:
+        observe = _Observation()
+        base = return_text.describe(flow, file, node, unit, alignment=observe, observe_argument=True)
+    else:
+        base, observe = saved
+    answer = base
+    if base["complete"]:
+        if _plans is not None and (saved is not None or sum(map(len, observe.values)) <= 8192):
+            if len(_plans) >= 4:
+                _plans.pop(next(iter(_plans)))
+            _plans[key] = base, observe
+            # The standard contract boundary detaches the entire public
+            # result. Only fields modified below need copying at this point.
+            answer = dict(base, parameters=[p.copy() for p in base["parameters"]],
+                          assumptions=list(base["assumptions"]))
+        observe.apply(answer, contract)
     if unit.lang == "go":
         answer["assumptions"].append("an unbound final destination accepts the selected single string argument")
     # No selected values, intermediate strings or spellings of identifiers.
