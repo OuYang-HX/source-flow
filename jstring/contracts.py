@@ -689,6 +689,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
             raise issue(ev.source_error(source))
         _require(entry is not None, "expected an exact entry parameter selection")
         return describe, (source, entry)
+    if fact == "boolean_contract":
+        from .boolean_contract import bind, describe
+        return describe, bind(obj)
     if fact == "boolean_outcomes":
         from .boolean_outcomes import bind, describe
         return describe, bind(obj)

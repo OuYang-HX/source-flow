@@ -105,6 +105,9 @@ def _incomplete(facts, reason):
     if "value_schema" in result:
         from .value_schema import unknown
         result["value_schema"] = unknown(reason)
+    if "boolean_contract" in result:
+        from .boolean_contract import unknown
+        result["boolean_contract"] = unknown(reason)
     if "sequence_boundary" in result:
         from .sequence_boundary import unknown
         result["sequence_boundary"] = unknown(reason)
@@ -700,6 +703,9 @@ class Inspector:
         if key == "value_schema":
             from .value_schema import unknown
             return unknown("expected a call value contract")
+        if key == "boolean_contract":
+            from .boolean_contract import unknown
+            return unknown("expected an explicit Boolean requirement")
         if key == "sequence_boundary":
             from .sequence_boundary import unknown
             return unknown("expected a sequence boundary contract")

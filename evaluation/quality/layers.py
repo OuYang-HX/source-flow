@@ -102,7 +102,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "pattern_delta": "81dbe55c3684d7d6d6a7a26f84908f7a47db25573c6b4aa40d48722442e56f67",
           "sequence_boundary": "ed052ee85353a59aa6c6ca29888903ce2e2b259226a1da7631ff5ed58151018f",
           "native_sharing": "4791f5c4140c84c7b68a873646adb3ce5e939d016e5404efb95e8e12146c81ee",
-          "fixed_handoff": "23c01dd0359e49a891f9f9795fa5b6388a6d68f1d3ed291b9e092daa4a533298"}
+          "fixed_handoff": "23c01dd0359e49a891f9f9795fa5b6388a6d68f1d3ed291b9e092daa4a533298",
+          "palette_logic": "2d73f6c2d8607ac93ddda541c22da1ba15bd3cec8f0a92c090bfd2a4413dde39"}
 
 
 def measures(folder):

@@ -9,6 +9,9 @@ from .review_contract import _FIELDS
 # Illustrative alternatives, checked against review_contract.validate in tests.
 # Binding them here would load analysis implementations just to list names.
 _EXAMPLES = {
+    "boolean_contract": [
+        dict(inputs="parameters",relation="truth",expected=["and",["input",0],["input",1]]),
+        dict(inputs="columns",nulls="possible",relation="where",expected=["is",["input",0],True])],
     "sequence_boundary": [
         dict(model="terminated",marker=0,start=0),
         dict(model="counted",marker=0,start=1,countIndex=0,extent=4,helpers="locals"),

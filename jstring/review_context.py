@@ -118,6 +118,11 @@ def _fact_summary(side: dict) -> dict:
             info["operands"] = [{k: row[k] for k in ("sourceType", "convertedType", "signednessChanged",
                                                       "rangePreserved", "constantPreserved")}
                                 for row in fact["operands"]]
+        if name == "boolean_contract" and fact["complete"]:
+            info["conditional"] = True
+            info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",
+                         "rows","different","whereChanged","added","removed","firstDifference")})
+            info["inputLines"] = [p["line"] for p in fact["declarations"]]
         if name == "sequence_boundary" and fact["complete"]:
             info.update(conditional=True,comparison=fact["comparison"],model=fact["model"],
                         relation=fact["relation"],storage=fact["storage"],extent=fact["extent"],
