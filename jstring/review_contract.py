@@ -32,7 +32,7 @@ _FIELDS = {
     "monitor_scope": {"model"},
     "member_policy": {"model"},
     "object_sharing": {"origin", "selection", "argument"},
-    "handle_state": {"model", "check", "derive", "refresh", "mark", "withdraw", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum", "allowed", "transitions", "branches", "classify", "exits"},
+    "handle_state": {"model", "entry", "check", "derive", "refresh", "mark", "withdraw", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum", "allowed", "transitions", "branches", "classify", "exits"},
     "call_contexts": {"query","read","write","enter","leave","protection","modifier","ownerType","receiver","model", "entry", "entryFile", "other", "otherFile", "register", "branches", "operation"},
     "receiver_identity": {"model"},
     "routine_profile": {"group"},

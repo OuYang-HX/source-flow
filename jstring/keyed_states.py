@@ -38,23 +38,16 @@ def _classes(keys,target,arity,row):
     return full,aliases,colors,width,subsets
 
 
-def _one(machine,events,keys,arity,row):
-    active,aliases,colors,width,subsets = _classes(keys,events[-1]["key"],arity,row)
-    table = machine["transitions"]
-    states = [active]+[0]*(len(table[0])-1)
-    for event in events[:-1]:
-        if event["role"]=="use":
-            continue
-        hit = aliases.get(event["key"],0)
-        if not hit:
-            continue
-        step = table[event["operation"]]
-        after = [0]*len(states)
-        for state,bits in enumerate(states):
-            if bits:
-                after[state] |= bits & ~hit
-                after[step[state]] |= bits & hit
-        states = after
+def _advance(states,step,hit):
+    after = [0]*len(states)
+    for state,bits in enumerate(states):
+        if bits:
+            after[state] |= bits & ~hit
+            after[step[state]] |= bits & hit
+    return after
+
+
+def _outcome(machine,states,colors,width,subsets):
     mask = sum(1<<s for s,v in enumerate(states) if v)
     bad = mask & ~machine["allowed"]
     witness = None
@@ -65,6 +58,42 @@ def _one(machine,events,keys,arity,row):
         group,instance = divmod(i,width)
         witness = dict(state=state,constant=colors[group],equalMask=subsets[instance])
     return mask,witness
+
+
+def _one(machine,events,keys,arity,row):
+    active,aliases,colors,width,subsets = _classes(keys,events[-1]["key"],arity,row)
+    table = machine["transitions"]
+    states = [active]+[0]*(len(table[0])-1)
+    for event in events[:-1]:
+        if event["role"]=="use":
+            continue
+        hit = aliases.get(event["key"],0)
+        if not hit:
+            continue
+        states = _advance(states,table[event["operation"]],hit)
+    return _outcome(machine,states,colors,width,subsets)
+
+
+def visits(machine,events,arity,row):
+    """One pass per distinct target token, reusing all visits to that token."""
+    keys = {e["key"] for e in events}
+    last = {e["key"]:i for i,e in enumerate(events) if e["role"]=="selected"}
+    table = machine["transitions"]
+    mask,first = 0,None
+    for target,end in last.items():
+        active,aliases,colors,width,subsets = _classes(keys,target,arity,row)
+        states = [active]+[0]*(len(table[0])-1)
+        for i,event in enumerate(events):
+            if i>end:
+                break
+            if event["role"]=="selected" and event["key"]==target:
+                seen,witness = _outcome(machine,states,colors,width,subsets)
+                mask |= seen
+                if witness and (first is None or i<first["event"]):
+                    first = dict(witness,event=i,sites=event["sites"])
+            elif event["role"]=="transition" and (hit:=aliases.get(event["key"],0)):
+                states = _advance(states,table[event["operation"]],hit)
+    return mask,first
 
 
 def summarize(machine,paths,arity):

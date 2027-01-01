@@ -17,13 +17,17 @@ NOTES = ["independent numeric identifiers, equality and zero tests only, values 
 def bind(obj):
     from .call_contexts import _IDENTIFIER
     from .contracts import _require,_shape
-    _shape(obj,"model","branches","use","allowed","transitions")
+    extra = ("entry",) if "entry" in obj else ()
+    _shape(obj,"model","branches","use","allowed","transitions",*extra)
     table = obj["transitions"]
     _require(type(table) is dict and type(obj["use"]) is str and _IDENTIFIER.fullmatch(obj["use"])
              and obj["branches"]=="zero-tests" and obj["use"] not in table
              and handle_typestate._table(list(table.values()),False,obj["allowed"])
              and all(type(name) is str and _IDENTIFIER.fullmatch(name) for name in table),
              "expected distinct unary key operations and a bounded state table")
+    if extra:
+        _require(type(obj["entry"]) is str and _IDENTIFIER.fullmatch(obj["entry"])
+                 and obj["entry"]!=obj["use"] and obj["entry"] not in table,"expected a distinct key entry")
     return dict(obj,transitions={k:list(table[k]) for k in sorted(table)})
 
 
@@ -72,17 +76,24 @@ class _Path(calls._Path):
         return [position(p) for p in params],paths
 
 
-def describe(callers,file,node,lang,*,contract):
+def describe(callers,file,node,lang,*,contract,_plans=None):
     f = dict(kind="handle-state",model="keyed",branches="zero-tests",complete=False,
              comparison="unknown",status="unsupported",assumptions=list(NOTES),reasons=[])
     try:
         owner = enclosing(node)
         _check(owner is not None,"expected a local key observation")
-        params,paths = _Path(callers,file,lang,owner,contract).trace(node)
+        query = _Path(callers,file,lang,owner,contract)
         machine = handle_typestate.machine(contract)
-        f.update(**keyed_states.summarize(machine,paths,len(params)),parameters=params,paths=paths,
-                 inputs=1<<len(params),machine=machine,site=_at(file,node),owner=_at(file,owner),
-                 complete=True,status="solved",policyTag=digest(contract))
+        if "entry" in contract:
+            from . import keyed_calls
+            program = keyed_calls.compile_slice(query,contract["entry"],node)
+            f["assumptions"].append(keyed_calls.NOTE)
+            f.update(**keyed_calls.summarize(program,machine),entry=program[0]["scope"],program=program)
+        else:
+            params,paths = query.trace(node)
+            f.update(**keyed_states.summarize(machine,paths,len(params)),parameters=params,paths=paths,
+                     inputs=1<<len(params),owner=_at(file,owner))
+        f.update(machine=machine,site=_at(file,node),complete=True,status="solved",policyTag=digest(contract))
         f["evidenceTag"] = digest(f)
     except (Exhausted,IndexLimit,SyntaxIndexExhausted,RecursionError) as exc:
         f.update(status="exhausted",reasons=[str(exc) or "keyed protocol limit exceeded"])

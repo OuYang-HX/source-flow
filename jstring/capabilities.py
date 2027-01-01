@@ -204,6 +204,8 @@ _EXAMPLES = {
                        dict(origin="palette", selection="return")],
     "handle_state": [{"model": mode, "acquire": "issue", "use": "color", "release": "retire"}
                      for mode in ("released-use", "lost-reference", "double-release", "outstanding-end")] + [
+        dict(model="keyed",branches="zero-tests",entry="paint",use="mark",allowed=2,
+             transitions={"verify":[1,1],"revoke":[0,0]}),
         dict(model="keyed",branches="zero-tests",use="mark",allowed=2,
              transitions={"verify":[1,1],"revoke":[0,0]}),
         dict(model="release-exit",acquire="issue",release="retire",use="color",branches="zero-tests"),
