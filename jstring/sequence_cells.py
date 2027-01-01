@@ -13,6 +13,13 @@ class Node(Protocol):
 
 
 @dataclass(frozen=True)
+class Parameter:
+    """A copied parameter has no name in the caller's source namespace."""
+    invocation: int
+    text: bytes
+
+
+@dataclass(frozen=True)
 class Result:
     initial: tuple[int, ...]
     final: tuple[int, ...]
@@ -95,7 +102,7 @@ def run(lang, ops) -> Result:
     if type(lang) is not str or lang not in _MODES:
         raise Unsupported("unknown language")
     _bounded(ops)
-    names: dict[bytes, _Array] = {}
+    names: dict[bytes | Parameter, _Array] = {}
     used = 0
 
     def name(node):
@@ -106,7 +113,7 @@ def run(lang, ops) -> Result:
             raise Unsupported("invalid name")
         if lang == "go" and raw in (b"_", b"int"):
             raise Unsupported("reserved Go name")
-        return raw
+        return node if isinstance(node, Parameter) else raw
 
     def lookup(node):
         obj = names.get(name(node))

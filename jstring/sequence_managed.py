@@ -129,7 +129,7 @@ def _statement(lang: str, stmt: Node) -> tuple:
     return "write", stmt, name, index, value
 
 
-def parse(lang: str, function: Node, target: Node) -> tuple[tuple, ...]:
+def parse(lang: str, function: Node, target: Node, *, expand=None) -> tuple[tuple, ...]:
     """Require the selected access to be the entire final return expression."""
     _require(not function.has_error)
     body = _body(lang, function)
@@ -139,4 +139,6 @@ def parse(lang: str, function: Node, target: Node) -> tuple[tuple, ...]:
     expr = _shape(last, "return", "*", *semi)[1]
     _require(expr == target)
     read = ("read", last, *_access(lang, expr))
+    if expand is not None:
+        return expand(body[:-1], read, lambda stmt: _statement(lang, stmt))
     return (*(_statement(lang, stmt) for stmt in body[:-1]), read)

@@ -117,6 +117,9 @@ def _fact_summary(side: dict) -> dict:
             info.update(conditional=True,comparison=fact["comparison"],model=fact["model"],
                         relation=fact["relation"],storage=fact["storage"],extent=fact["extent"],
                         first=fact["first"],markers=len(fact["offsets"]),writeCount=len(fact.get("writes",[])))
+            if fact.get("helpers")=="locals":
+                info.update(helpers="locals",callCount=len(fact["calls"]),
+                            callLines=[c["site"]["line"] for c in fact["calls"][:8]])
         if name == "sequence_state":
             for key in ("status", "metric", "storage", "assumptions", "comparison"):
                 if key in fact:

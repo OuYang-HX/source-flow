@@ -1,6 +1,7 @@
 """A selected array read or projection viewed through a marker-delimited window."""
 from . import sequence_state
 from .arguments import _at
+from .decision_errors import Exhausted, Unsupported
 from .shape_schema import digest
 
 NOTE = "first marker in the supplied element window, using zero-based offsets"
@@ -16,6 +17,9 @@ def bind(obj):
         fields.append("countIndex")
     if "extent" in obj:
         fields.append("extent")
+    if "helpers" in obj:
+        _require(obj["helpers"]=="locals","expected direct local sequence helpers")
+        fields.append("helpers")
     _shape(obj,*fields)
     _int(obj["marker"],high=32767)
     _int(obj["start"],high=63)
@@ -44,7 +48,14 @@ def _relation(first,declared):
 
 
 def describe(flow,file,node,unit,*,contract):
-    data = sequence_state.describe(flow,file,node,unit)
+    if "helpers" in contract:
+        from .sequence_helpers import recover
+        try:
+            data = recover(flow,file,node,unit)
+        except (Unsupported,Exhausted) as exc:
+            return unknown(str(exc),exc.reason.value)
+    else:
+        data = sequence_state.describe(flow,file,node,unit)
     if not data["complete"]:
         return unknown(data["reasons"][0],data["status"])
     length = data["length"]
@@ -65,6 +76,8 @@ def describe(flow,file,node,unit,*,contract):
                   model=contract["model"],marker=marker,start=start,extent=extent,length=length,
                   countIndex=index,declared=declared,offsets=offsets,first=first,storage=data["storage"],
                   site=_at(file,node),policy=dict(contract))
+    if "helpers" in contract:
+        result.update(helpers="locals",calls=data["calls"])
     if data["storage"]!="projection":
         before = _positions(data["initial"],start,extent,marker)
         result.update(initialFirst=before[0] if before else None,allocation=data["allocation"],
@@ -95,13 +108,30 @@ def check(f,side,path):
         lang = side["language"]
         index = config.get("countIndex")
         declared = f["declared"]
+        notes = sequence_state._assumptions(lang)
+        if "helpers" in config:
+            from .sequence_helpers import NOTE as helper_note
+            notes.append(helper_note)
+            if lang=="sql" or type(f["calls"]) is not list or len(f["calls"])>32:
+                return bad
+            prior = 0
+            for call in f["calls"]:
+                if (type(call) is not dict or type(call["depth"]) is not int
+                        or not 1<=call["depth"]<=min(8,prior+1) or type(call["arguments"]) is not list
+                        or not 1<=len(call["arguments"])<=8
+                        or not all(k in ("integer","shared","native","copy","borrow") for k in call["arguments"])
+                        or not all(_site(call[k]) and call[k]["file"]==path for k in ("site","target"))):
+                    return bad
+                prior = call["depth"]
+        elif "helpers" in f or "calls" in f:
+            return bad
         if (any(f[k]!=v or type(f[k]) is not type(v) for k,v in config.items())
                 or f["countIndex"]!=index or type(f["extent"]) is not int or f["extent"]!=extent
                 or extent<=0 or start+extent>n or not _rows(offsets,extent) or not offsets
                 or type(f["first"]) is not int or f["first"]!=offsets[0] or f["relation"]!="aligned"
                 or not _site(f["site"]) or f["site"]["file"]!=path
                 or f["site"]["byteOffset"]!=side["byteOffset"]
-                or f["assumptions"]!=sequence_state._assumptions(lang)+[NOTE]+([COUNT] if index is not None else [])):
+                or f["assumptions"]!=notes+[NOTE]+([COUNT] if index is not None else [])):
             return bad
         if index is None:
             if declared is not None:

@@ -147,7 +147,7 @@ def _write(lang, stmt, mutable):
     return "write", stmt, name, index, value
 
 
-def parse(lang: str, function: Node, target: Node) -> tuple[tuple, ...]:
+def parse(lang: str, function: Node, target: Node, *, expand=None) -> tuple[tuple, ...]:
     """Caller checks context, unique declarations, resolution, sizes and bounds."""
     statements = _statements(lang, function)
     _require(bool(statements))
@@ -161,17 +161,18 @@ def parse(lang: str, function: Node, target: Node) -> tuple[tuple, ...]:
     else:
         _, result, _ = _parts(last, "return_statement", "return", None, ";")
     _require(result == target)
-    ops = []
     mutable = set()
-    for stmt in statements:
+
+    def lower(stmt):
         if lang in ("c", "cpp") and stmt.type == "declaration":
-            op = _native(lang, stmt)
-        elif lang == "go" and stmt.type == "short_var_declaration":
-            op = _go(stmt)
-        elif lang == "rust" and stmt.type == "let_declaration":
-            op = _rust(stmt, mutable)
-        else:
-            op = _write(lang, stmt, mutable)
-        ops.append(op)
-    ops.append(("read", last, *_slot(lang, result)))
-    return tuple(ops)
+            return _native(lang, stmt)
+        if lang == "go" and stmt.type == "short_var_declaration":
+            return _go(stmt)
+        if lang == "rust" and stmt.type == "let_declaration":
+            return _rust(stmt, mutable)
+        return _write(lang, stmt, mutable)
+
+    read = ("read", last, *_slot(lang, result))
+    if expand is not None:
+        return expand(statements, read, lower)
+    return (*(lower(stmt) for stmt in statements), read)

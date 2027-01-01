@@ -1308,7 +1308,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             answer = view._local_query(fact, file, node, unit, assertion_options=requirement)
         else:
             unit = view._unit(enclosing(node), lang)
-            flow = None if fact in {"loop_work", "sequence_state", "sequence_boundary"} else view._ensure_flow()
+            flow = ev if fact=="sequence_boundary" else None if fact in {"loop_work", "sequence_state"} else view._ensure_flow()
             if event_plans is not None and fact in ("event_protocol", "event_balance"):
                 answer = describe(flow, file, node, unit, contract=requirement, _plans=event_plans)
             else:
