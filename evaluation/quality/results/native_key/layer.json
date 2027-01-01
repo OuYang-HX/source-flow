@@ -1,0 +1,329 @@
+[
+  {
+    "contract": {
+      "allowedKeys": [
+        "rim",
+        "fill"
+      ],
+      "flow": {
+        "booleanInputs": [
+          2
+        ],
+        "helpers": "direct"
+      },
+      "handles": {
+        "create": "fresh",
+        "write": "stamp"
+      },
+      "index": 0,
+      "keyInputs": [
+        {
+          "index": 0,
+          "values": [
+            "rim",
+            "edge"
+          ]
+        },
+        {
+          "index": 1,
+          "values": [
+            "fill"
+          ]
+        }
+      ],
+      "model": "write-keys"
+    },
+    "cwe": 914,
+    "exact": 20,
+    "fact": "object_contract",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 24,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 10,
+    "positive": 10,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allowedKeys": [
+        "rim",
+        "fill"
+      ],
+      "flow": {
+        "booleanInputs": [
+          2
+        ],
+        "helpers": "direct"
+      },
+      "handles": {
+        "create": "fresh",
+        "write": "stamp"
+      },
+      "index": 0,
+      "keyInputs": [
+        {
+          "index": 0,
+          "values": [
+            "rim",
+            "edge"
+          ]
+        },
+        {
+          "index": 1,
+          "values": [
+            "fill"
+          ]
+        }
+      ],
+      "model": "write-keys"
+    },
+    "cwe": 914,
+    "exact": 20,
+    "fact": "object_contract",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 24,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 10,
+    "positive": 10,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allowedKeys": [
+        "rim",
+        "fill"
+      ],
+      "flow": {
+        "booleanInputs": [
+          2
+        ],
+        "helpers": "direct"
+      },
+      "handles": {
+        "create": "fresh",
+        "write": "stamp"
+      },
+      "index": 0,
+      "keyInputs": [
+        {
+          "index": 0,
+          "values": [
+            "rim",
+            "edge"
+          ]
+        },
+        {
+          "index": 1,
+          "values": [
+            "fill"
+          ]
+        }
+      ],
+      "model": "write-keys"
+    },
+    "cwe": 914,
+    "exact": 20,
+    "fact": "object_contract",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 24,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 10,
+    "positive": 10,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allowedKeys": [
+        "rim",
+        "fill"
+      ],
+      "flow": {
+        "booleanInputs": [
+          2
+        ],
+        "helpers": "direct"
+      },
+      "handles": {
+        "create": "fresh",
+        "write": "stamp"
+      },
+      "index": 0,
+      "keyInputs": [
+        {
+          "index": 0,
+          "values": [
+            "rim",
+            "edge"
+          ]
+        },
+        {
+          "index": 1,
+          "values": [
+            "fill",
+            "tag"
+          ]
+        }
+      ],
+      "model": "write-keys"
+    },
+    "cwe": 915,
+    "exact": 20,
+    "fact": "object_contract",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 24,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 10,
+    "positive": 10,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allowedKeys": [
+        "rim",
+        "fill"
+      ],
+      "flow": {
+        "booleanInputs": [
+          2
+        ],
+        "helpers": "direct"
+      },
+      "handles": {
+        "create": "fresh",
+        "write": "stamp"
+      },
+      "index": 0,
+      "keyInputs": [
+        {
+          "index": 0,
+          "values": [
+            "rim",
+            "edge"
+          ]
+        },
+        {
+          "index": 1,
+          "values": [
+            "fill",
+            "tag"
+          ]
+        }
+      ],
+      "model": "write-keys"
+    },
+    "cwe": 915,
+    "exact": 20,
+    "fact": "object_contract",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 24,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 10,
+    "positive": 10,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allowedKeys": [
+        "rim",
+        "fill"
+      ],
+      "flow": {
+        "booleanInputs": [
+          2
+        ],
+        "helpers": "direct"
+      },
+      "handles": {
+        "create": "fresh",
+        "write": "stamp"
+      },
+      "index": 0,
+      "keyInputs": [
+        {
+          "index": 0,
+          "values": [
+            "rim",
+            "edge"
+          ]
+        },
+        {
+          "index": 1,
+          "values": [
+            "fill",
+            "tag"
+          ]
+        }
+      ],
+      "model": "write-keys"
+    },
+    "cwe": 915,
+    "exact": 20,
+    "fact": "object_contract",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 24,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 10,
+    "positive": 10,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

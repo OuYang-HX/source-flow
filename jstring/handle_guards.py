@@ -58,7 +58,7 @@ def _block(node, lang, colon=None):
     return tuple(rows)
 
 
-def split(stmt, lang, params):
+def split(stmt, lang, params, *, boolean=False):
     """Return (formal index, equality, true statements, false statements) or None."""
     if lang == "rust" and stmt.type == "expression_statement":
         wrapper = parts(stmt)
@@ -83,7 +83,12 @@ def split(stmt, lang, params):
     prefix = [tokens[0], condition] + ([tokens[2]] if py else []) + [yes]
     _check(tokens[:len(prefix)] == prefix, _BRANCH)
     rest = tokens[len(prefix):]
-    index, equal = _comparison(condition, lang, params)
+    if boolean:
+        key = _name(_unwrap(condition))
+        _check(params.count(key) == 1, "expected a declared flag")
+        index, equal = params.index(key), True
+    else:
+        index, equal = _comparison(condition, lang, params)
     first = _block(yes, lang, tokens[2] if py else None)
     if no is None:
         _check(not rest, _BRANCH)

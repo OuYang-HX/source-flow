@@ -162,7 +162,10 @@ _EXAMPLES = {
                        for layout in ("counted","pairs"))],
     "object_contract": [dict(model="defaultFields",index=0,flow=dict(helpers="direct",booleanInputs=[0])),
                         dict(model="write-keys",index=0,flow=dict(helpers="direct",booleanInputs=[1]),
-                             keyInputs=[dict(index=0,values=["rim","ink"])],allowedKeys=["rim"])],
+                             keyInputs=[dict(index=0,values=["rim","ink"])],allowedKeys=["rim"]),
+                        dict(model="write-keys",index=0,flow=dict(helpers="direct",booleanInputs=[]),
+                             keyInputs=[dict(index=0,values=["sky","sand"])],allowedKeys=["sky"],
+                             handles=dict(create="fresh",write="stamp"))],
     "class_hierarchy": [dict(model="parentCall",base="Panel",method="draw",arity=1)] +
                        [dict(model=m, base="Panel") for m in ("ancestry","privateFields")] +
                        [dict(model=m, maximum=2) for m in ("depth", "children")] +

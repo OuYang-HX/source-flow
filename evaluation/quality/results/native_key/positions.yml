@@ -1,0 +1,20 @@
+id: site-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: site-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: site-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression

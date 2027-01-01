@@ -6,6 +6,7 @@ from . import shape_flow
 from .arguments import _at
 from .decision_errors import Exhausted, Unsupported
 from .direct_calls import IndexLimit, Unresolved
+from .event_order import _Unknown
 from .shape_paths import FRAMES, LANGUAGES, OPERATIONS, Run
 from .shape_schema import digest, limit, need
 from .structure import SyntaxIndexExhausted
@@ -15,12 +16,25 @@ _ASSUMPTIONS = [shape_flow._NOTE,
     "key domains in declaration order, then boolean flags, final axis varies fastest",
     "only explicit direct writes to the observed mapping, including history before overwrites",
     "vary keys at fixed flags, compare corresponding writes, at least one changed key outside the allowed set"]
+_NATIVE = ("c","cpp","rust")
+_HANDLE_ASSUMPTIONS = [_ASSUMPTIONS[0],
+    "declared constructor returns a fresh identity, scalar copies preserve identity",
+    "declared writer assigns its second parameter as a text key on its first parameter only",
+    "no hidden aliases, conversions, invalid handles, lifetime or encoding changes", *_ASSUMPTIONS[2:]]
 _MAX_EVENTS = 512
 
 
 def bind(obj):
     from .contracts import _array, _int, _require, _shape
-    _shape(obj,"model","index","flow","keyInputs","allowedKeys")
+    extra = {}
+    if "handles" in obj:
+        from .call_contexts import _IDENTIFIER
+        roles = obj["handles"]
+        _shape(roles,"create","write")
+        _require(all(type(v) is str and _IDENTIFIER.fullmatch(v) for v in roles.values())
+                 and roles["create"]!=roles["write"],"expected distinct handle operations")
+        extra["handles"] = dict(roles)
+    _shape(obj,"model","index","flow","keyInputs","allowedKeys",*extra)
     flow = shape_flow.bind(obj["flow"])
 
     def names(items,n):
@@ -40,7 +54,7 @@ def bind(obj):
     _require(ids and ids==sorted(set(ids)) and set(ids).isdisjoint(fixed),"expected distinct input positions")
     _require(prod(len(a["values"]) for a in axes)*(1<<len(fixed))<=32,"too many name combinations")
     return dict(model=obj["model"],index=_int(obj["index"],0,7),flow=flow,
-                keyInputs=axes,allowedKeys=names(obj["allowedKeys"],32))
+                keyInputs=axes,allowedKeys=names(obj["allowedKeys"],32),**extra)
 
 
 class _KeyRun(Run):
@@ -85,13 +99,19 @@ def _summary(routes,admitted,boolean_inputs):
 def describe(view,file,node,lang,*,contract):
     from .object_contract import unknown
     try:
-        need(lang in LANGUAGES,"unsupported mapping language")
-        run = _KeyRun(view,file,node,lang,contract)
+        native = "handles" in contract
+        if native:
+            from .native_write_keys import NativeRun
+            need(lang in _NATIVE,"unsupported handle language")
+            run = NativeRun(view,file,node,lang,contract)
+        else:
+            need(lang in LANGUAGES,"unsupported mapping language")
+            run = _KeyRun(view,file,node,lang,contract)
         rows,keys = [],{}
         for reached,root,hops,writes in run.rows():
             events = []
             if reached:
-                need(type(root) is dict,"expected a selected mapping")
+                need(type(root) is (object if native else dict),"expected a selected mapping")
                 for target,key,site in run.log:
                     if target is root:
                         events.append(dict(site=site,key=keys.setdefault(key,len(keys))))
@@ -100,17 +120,19 @@ def describe(view,file,node,lang,*,contract):
         admitted = [k in allowed for k in keys]
         flow,index = contract["flow"],contract["index"]
         answer = dict(kind="object-contract",model="write-keys",status="solved",complete=True,reasons=[],
-                      index=index,flow=flow,assumptions=list(_ASSUMPTIONS),site=_at(file,node),
+                      index=index,flow=flow,assumptions=list(_HANDLE_ASSUMPTIONS if native else _ASSUMPTIONS),site=_at(file,node),
                       argument=_at(file,run.args[index]),helpers=run.helpers(),sourceSteps=run.steps,
                       keyPositions=[v["index"] for v in contract["keyInputs"]],
                       radices=[len(v["values"]) for v in contract["keyInputs"]],
                       admitted=admitted,routes=rows,policyTag=digest(contract),
                       **_summary(rows,admitted,flow["booleanInputs"]))
+        if native:
+            answer["storage"] = "handles"
         answer["evidenceTag"] = digest(answer)
         return answer
     except (Exhausted,IndexLimit,SyntaxIndexExhausted,RecursionError) as exc:
         return dict(unknown(str(exc) or "key history limit exceeded"),status="exhausted")
-    except (Unsupported,Unresolved) as exc:
+    except (Unsupported,Unresolved,_Unknown) as exc:
         return unknown(str(exc) or "unverified key history")
 
 
@@ -129,10 +151,12 @@ def verify(f,side,path):
     from .review_inputs import _site, _member
     from .review_observations import _point
     from .review_queue import _clear
-    need(side["language"] in LANGUAGES and _point(side,path) and side.get("matchByteOffset")==side["byteOffset"]
+    native = side["language"] in _NATIVE
+    need(f.get("storage")=="handles" if native else "storage" not in f and side["language"] in LANGUAGES)
+    need(_point(side,path) and side.get("matchByteOffset")==side["byteOffset"]
          and _site(f.get("site")) and f["site"]["file"]==path and f["site"]["line"]==side["line"]
          and f["site"]["byteOffset"]==side["byteOffset"] and _member(f["site"],f.get("argument"))
-         and f.get("assumptions")==_ASSUMPTIONS and type(f.get("index")) is int and 0<=f["index"]<=7
+         and f.get("assumptions")==(_HANDLE_ASSUMPTIONS if native else _ASSUMPTIONS) and type(f.get("index")) is int and 0<=f["index"]<=7
          and type(f.get("policyTag")) is str and len(f["policyTag"])==64)
     flags = shape_flow.bind(f["flow"])["booleanInputs"]
     ids,axes = f["keyPositions"],f["radices"]
