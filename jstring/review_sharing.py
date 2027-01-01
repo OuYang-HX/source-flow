@@ -52,6 +52,9 @@ def _closed(graph, roots, outer, path):
 
 
 def check(f, side, path):
+    if "branches" in f:
+        from . import storage_branches
+        return storage_branches.check(f,side,path,check)
     if f.get("comparison") == "present":
         return "match", None
     lang = side["language"]

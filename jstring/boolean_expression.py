@@ -213,7 +213,12 @@ def extract(flow, file, node, unit, names):
         declarations = tuple(params)
         raw = tuple(n.encode() for n in names)
         _require(tuple(d.text for d in declarations) == raw, "boolean input mismatch")
-    index = {name: i for i, name in enumerate(raw)}
+    return parse_condition(flow,file,lang,expr,declarations)
+
+
+def parse_condition(flow,file,lang,expr,declarations):
+    """Lower a pure expression after its enclosing bindings have been validated."""
+    index = {node.text: i for i, node in enumerate(declarations)}
     uses = []
     remaining = 512
 

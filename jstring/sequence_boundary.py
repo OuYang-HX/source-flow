@@ -16,6 +16,9 @@ def bind(obj):
     if "selection" in obj:
         _require(obj["selection"]=="argument","expected an argument selection")
         fields.append("selection")
+        if "branches" in obj:
+            _require(obj["branches"] in ("zero-tests","booleans"),"expected zero-tests or booleans")
+            fields.append("branches")
     if model=="counted":
         _require(("countIndex" in obj)!=("countArgument" in obj),"expected one count source")
         if "countArgument" in obj:
@@ -56,12 +59,23 @@ def _relation(first,declared):
     return "early" if first<declared else "late"
 
 
-def describe(flow,file,node,unit,*,contract):
+def describe(flow,file,node,unit,*,contract,_prefix=None):
+    if "branches" in contract:
+        from . import storage_branches
+        arglist = node.parent
+        call = arglist.parent if arglist else None
+        if not call or unit.lang=="sql":
+            return unknown("expected an argument in an ordinary procedure")
+        settings = {k:v for k,v in contract.items() if k!="branches"}
+
+        def one(prefix):
+            return describe(flow,file,node,unit,contract=settings,_prefix=prefix)
+        return storage_branches.describe(unit.node,unit.lang,call.parent,node,"sequence-boundary",one,unknown,contract["branches"],flow,file)
     if "selection" in contract or "helpers" in contract:
         try:
             if "selection" in contract:
                 from .sequence_argument import recover
-                data = recover(flow,file,node,unit,contract)
+                data = recover(flow,file,node,unit,contract,_prefix)
             else:
                 from .sequence_helpers import recover
                 data = recover(flow,file,node,unit)
@@ -110,6 +124,9 @@ def check(f,side,path):
     from .review_queue import _rows
     from .sequence_cells import _MODES
 
+    if "branches" in f:
+        from . import storage_branches
+        return storage_branches.check(f,side,path,check)
     if f.get("comparison")!="absent":
         return ("boundary" if f.get("comparison")=="present" else "unknown"),None
     bad = "unverified",None

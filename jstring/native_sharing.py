@@ -98,8 +98,7 @@ class Prefix:
         return dict(op="store",at=position(left),**self.ref(*syntax._slot(self.lang,left)))
 
 
-def describe(fn,node,lang,origin,selection,argument,origin_argument=None):
-    rows = _rows(fn,selection)
+def describe(fn,node,lang,origin,selection,argument,origin_argument=None,prefix=None):
     if selection=="return":
         _,value,_ = syntax._parts(node,"return_statement","return",None,";")
         args,stmt,pick = [value],node,0
@@ -108,6 +107,7 @@ def describe(fn,node,lang,origin,selection,argument,origin_argument=None):
         _need(stmt and stmt.type=="expression_statement" and children(stmt)==[node])
         _,args = call(node,lang)
         _need(pick<len(args)<=8,"invalid storage argument position")
+    rows = _rows(fn,selection) if prefix is None else (*prefix,stmt)
     _need(stmt in rows,"expected an unconditional hand-off")
     limit = rows.index(stmt)
     _bounded(limit<=128)

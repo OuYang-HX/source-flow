@@ -44,7 +44,9 @@ def _comparison(condition, lang, params):
     return params.index(name), op.type in {"==", "==="}
 
 
-def _block(node, lang, colon=None):
+def _block(node, lang, colon=None, *, bare_return=False):
+    if bare_return and node.type=="return_statement" and not children(node):
+        return (node,)
     _check(node.type == _BLOCK[lang], _BRANCH)
     rows = children(node)
     if lang == "python":
@@ -58,7 +60,7 @@ def _block(node, lang, colon=None):
     return tuple(rows)
 
 
-def split(stmt, lang, params, *, boolean=False):
+def split(stmt, lang, params, *, boolean=False, classify=None, bare_return=False):
     """Return (formal index, equality, true statements, false statements) or None."""
     if lang == "rust" and stmt.type == "expression_statement":
         wrapper = parts(stmt)
@@ -83,13 +85,15 @@ def split(stmt, lang, params, *, boolean=False):
     prefix = [tokens[0], condition] + ([tokens[2]] if py else []) + [yes]
     _check(tokens[:len(prefix)] == prefix, _BRANCH)
     rest = tokens[len(prefix):]
-    if boolean:
+    if classify is not None:
+        index, equal = classify(_unwrap(condition)), True
+    elif boolean:
         key = _name(_unwrap(condition))
         _check(params.count(key) == 1, "expected a declared flag")
         index, equal = params.index(key), True
     else:
         index, equal = _comparison(condition, lang, params)
-    first = _block(yes, lang, tokens[2] if py else None)
+    first = _block(yes, lang, tokens[2] if py else None,bare_return=bare_return)
     if no is None:
         _check(not rest, _BRANCH)
         return index, equal, first, ()
@@ -98,4 +102,4 @@ def split(stmt, lang, params, *, boolean=False):
         rest = parts(no)
     _check(len(rest) == (3 if py else 2) and rest[0].type == "else"
            and (not py or rest[1].type == ":"), _BRANCH)
-    return index, equal, first, _block(rest[-1], lang, rest[1] if py else None)
+    return index, equal, first, _block(rest[-1], lang, rest[1] if py else None,bare_return=bare_return)

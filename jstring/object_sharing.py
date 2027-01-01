@@ -95,11 +95,13 @@ class _Arrays(Transfer):
         finally:
             self.depth -= 1
 
-    def before(self, selected):
+    def before(self, selected, prefix=None):
         body = self.unit.bindings.body
         seq = children(body)
         if self.lang == "go" and len(seq) == 1 and seq[0].type == "statement_list":
             seq = children(seq[0])
+        if prefix is not None:
+            seq = (*prefix,selected)
         state = self.initial()
         for i, statement in enumerate(seq):
             if statement == selected:
@@ -157,19 +159,27 @@ def assumptions(notes, by_position):
     return list(notes)
 
 
-def describe(view, file, node, lang, *, selection, origin=None, argument=None, originArgument=None):
+def describe(view, file, node, lang, *, selection, origin=None, argument=None, originArgument=None,
+             branches=None, _prefix=None):
     try:
         _need(lang in (*_LANGS,"c","cpp","rust"), "unsupported sharing language")
         anchor = enclosing(node)
         _need(anchor is not None and anchor.type in FUNCTIONS and not anchor.has_error)
         _bounded(anchor.descendant_count <= 4096 and anchor.end_byte-anchor.start_byte <= 65536)
+        if branches is not None:
+            from . import storage_branches
+
+            def one(prefix):
+                return describe(view,file,node,lang,selection=selection,origin=origin,argument=argument,
+                                originArgument=originArgument,_prefix=prefix)
+            return storage_branches.describe(anchor,lang,node.parent,node,"object-sharing",one,unknown,branches,view.evaluator,file)
         if lang in ("c","cpp"):
             from . import native_sharing
-            return native_sharing.describe(anchor,node,lang,origin,selection,argument,originArgument)
+            return native_sharing.describe(anchor,node,lang,origin,selection,argument,originArgument,_prefix)
         if lang in ("rust","go"):
             from . import fixed_sharing
             if lang=="rust" or fixed_sharing.go_fixed(anchor):
-                return fixed_sharing.describe(anchor,node,lang,origin,selection,argument,originArgument)
+                return fixed_sharing.describe(anchor,node,lang,origin,selection,argument,originArgument,_prefix)
         stmt, exprs, pick = _observation(node, lang, selection, argument)
         unit = view._unit(anchor, lang)
         flow = _Arrays(view._ensure_aliases(), file, unit)
@@ -184,7 +194,7 @@ def describe(view, file, node, lang, *, selection, origin=None, argument=None, o
                      and stmt.end_byte <= scope.end_byte]
             _need(len(found) == 1, "expected one visible local at observation")
             index, decl = found[0]
-        state = flow.before(stmt)
+        state = flow.before(stmt,_prefix)
         exposed = [flow.expr(state, expr) for expr in exprs]
         source = exposed[originArgument] if originArgument is not None else state.bindings[index]
         proof = flow.snapshot(state, source, exposed[pick])

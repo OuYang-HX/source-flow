@@ -158,9 +158,9 @@ class Lower:
         return dict(op="write",at=position(left),slot=self.slot(name),index=_number(index))
 
 
-def describe(fn,node,lang,origin,selection,argument,other):
-    rows = _body(lang,fn)
+def describe(fn,node,lang,origin,selection,argument,other,prefix=None):
     stmt,args,result = _observe(lang,node,fn,selection,argument)
+    rows = _body(lang,fn) if prefix is None else (*prefix,stmt)
     _need(stmt in rows,"expected a direct array hand-off")
     limit = rows.index(stmt)
     _bounded(limit<=128)

@@ -20,7 +20,7 @@ def _operand(lang,node):
     return "integer",helpers._integer(lang,node,{})
 
 
-def _inspect(ev,file,node,unit,policy):
+def _inspect(ev,file,node,unit,policy,prefix):
     lang,fn = unit.lang,unit.node
     storage._require(lang!="sql" and fn.parent and fn.parent.type==storage._TOP.get(lang,"program")
                      and node.type=="identifier","expected an array argument in a plain function")
@@ -41,19 +41,22 @@ def _inspect(ev,file,node,unit,policy):
     if lang in storage._NATIVE:
         if lang=="go":
             storage._require(fn.child_by_field_name("name").text!=b"int","ambiguous Go int")
-        rows = native._statements(lang,fn)
+        if prefix is None:
+            rows = native._statements(lang,fn)
         mutable = set()
 
         def lower(row):
             return native.statement(lang,row,mutable)
     else:
-        rows = managed._body(lang,fn)
+        if prefix is None:
+            rows = managed._body(lang,fn)
 
         def lower(row):
             return managed._statement(lang,row)
 
-    storage._require(stmt in rows,"expected an unconditional argument observation")
-    prefix = rows[:rows.index(stmt)]
+    if prefix is None:
+        storage._require(stmt in rows,"expected an unconditional argument observation")
+        prefix = rows[:rows.index(stmt)]
     read = ("observe",stmt,node,operands)
     plan = None
     if "helpers" in policy:
@@ -92,9 +95,9 @@ def valid(f,config,path):
     return left["byteOffset"]["end"]<right["byteOffset"]["start"]
 
 
-def recover(ev,file,node,unit,policy):
+def recover(ev,file,node,unit,policy,prefix=None):
     try:
-        return _inspect(ev,file,node,unit,policy)
+        return _inspect(ev,file,node,unit,policy,prefix)
     except IndexLimit as issue:
         raise Exhausted("sequence argument index limit exceeded") from issue
     except (_Unknown,Unresolved) as issue:
