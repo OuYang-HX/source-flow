@@ -138,6 +138,7 @@ _EXAMPLES = {
                        dict(model="bodyUpdate"), dict(model="operation", operation="mark"))] +
                      [dict(model="inputLimit", minParameter=0, maxParameter=30000, maximum=100, summary="ranges")],
     "value_schema": [dict(index=0, schema={"type": "object", "required": ["ink"]}),
+                     dict(index=0, schema={"type":"object"},flow=dict(helpers="direct",booleanInputs=[0])),
                      *(dict(index=0, schema={"type":"array"}, layout=layout)
                        for layout in ("java-collections","go-composite","sqlite-json")),
                      *(dict(index=0, schema={"type":"array"}, layout=layout, constructors=dict(

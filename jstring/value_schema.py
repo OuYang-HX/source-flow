@@ -12,12 +12,20 @@ _ASSUMPTIONS = ("JSON data model with ordinary own fields and arrays, Unicode sc
 
 def bind(obj):
     from .contracts import _int, _require, _shape
+    flow = None
+    if "flow" in obj:
+        from . import shape_flow
+        obj = obj.copy()
+        flow = shape_flow.bind(obj.pop("flow"))
     extra = {}
     if "layout" in obj:
         from .shape_layout import options
         extra = options(obj)
     else:
         _shape(obj,"index","schema")
+    if flow is not None:
+        _require(extra.get("layout") in (None,"go-composite","java-collections"),"unsupported flow layout")
+        extra["flow"] = flow
     _int(obj["index"],0,7)
     _require(type(obj["schema"]) in (dict,bool),"expected an object or boolean schema")
     return dict(index=obj["index"],schema=spec.checked_copy(obj["schema"]),**extra)
@@ -39,6 +47,9 @@ def _tag(tag,index,rule,lengths,shape,site,argument,data,layout):
 
 def describe(view,file,node,lang,*,contract):
     try:
+        if "flow" in contract:
+            from . import shape_flow
+            return shape_flow.describe(view,file,node,lang,contract,list(_ASSUMPTIONS))
         schema = contract["schema"]
         rule,fields,domain = spec.compile_schema(schema)
         index = contract["index"]
@@ -74,6 +85,9 @@ def check(f,side,path):
     from .review_observations import _point
     if f.get("comparison")=="present":
         return "match",None
+    if "flow" in f:
+        from . import shape_flow
+        return shape_flow.check(f,side,path,list(_ASSUMPTIONS))
     fail = "unverified",None
     index,tag = f.get("index"),f.get("schemaTag")
     site,argument = f.get("site"),f.get("argument")

@@ -326,10 +326,17 @@ def _fact_summary(side: dict) -> dict:
                 info["firstRepeatingInput"] = fact["minParameter"]+counts.index(-1)
         if name == "value_schema" and fact["complete"]:
             info.update(conditional=True, index=fact["index"], comparison=fact["comparison"],
-                        valueType=fact["shape"][0], valid=fact["valid"], steps=fact["steps"])
+                        valid=fact["valid"], steps=fact["steps"])
+            if "flow" in fact:
+                info.update(inputs=fact["inputs"], reached=len(fact["reached"]),
+                            matching=len(fact["matching"]), helpers=len(fact["helpers"]))
+                if "layout" in fact:
+                    info["layout"] = fact["layout"]
+            else:
+                info["valueType"] = fact["shape"][0]
             if fact["issue"]:
                 info["issue"] = fact["issue"]
-            if "layout" in fact:
+            if "layout" in fact and "flow" not in fact:
                 info.update(layout=fact["layout"],bindings=fact["bindings"],writes=fact["writes"])
             if fact.get("annotations"):
                 info["annotations"] = fact["annotations"]

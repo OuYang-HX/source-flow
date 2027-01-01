@@ -1,0 +1,35 @@
+{
+  "answers": {
+    "calibration": "E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1G1G1G1G1G1G1G1G1G1G1G1G1G1G1",
+    "heldout": "E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E0E1E1E1E1E1E1E1E0E0E0E0E0E0E0E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1G1G1G1G1G1G1G1G1G1G1G1G1G1G1"
+  },
+  "enabled": true,
+  "engine": "3e6492141d33ca5cdf2574321b4d6a717dba665af67c3fa5207f851e35b132ad",
+  "registration": {
+    "inputs": "378709cd61c4d8f36d1cf452926f9eaf16e023fdd23d6f904f8c584452c00bfc",
+    "options": {
+      "flow": {
+        "booleanInputs": [
+          0,
+          1
+        ],
+        "helpers": "direct"
+      }
+    },
+    "queue": "value-schema",
+    "sources": {
+      "ink_route_cards.py": "d1002b574e3d1298e8a79a659ca614987f3291eb2b64eef86766ec5509bab757",
+      "ink_route_sources.py": "01a23f268cec9759d5eb75ffa7e2e8cae193c87f95549f063f7f6a5e8ae15a37",
+      "ink_route_study.py": "169c5f72b480f213ec987f3a3046a832768bd9b2bdea60c07a1e121f59af716c",
+      "paired_sites.py": "3a85c91daa79d4c6a24a40b565ea40802c69966fd79dd0cb89b5225d4bdb9230"
+    }
+  },
+  "reports": {
+    "calibration": "b520ceb5bda3c1894d1b57fb7640acf990a59f862675ae9d3abbff538280bcc0",
+    "heldout": "7f6e4fc310070dae44049f83233e6d55955cb3fa9af50278d3f0d8707a007514"
+  },
+  "timesNs": {
+    "calibration": 145266689,
+    "heldout": 108125148
+  }
+}
