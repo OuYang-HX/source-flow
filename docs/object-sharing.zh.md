@@ -15,6 +15,8 @@ print(answer["answer"]["facts"]["object_sharing"]["relation"])  # nested
 
 现有 ast-grep 记录用于整条直接调用时，在 review 命令增加 `--match --facts object_sharing --contract '{"origin":"base","selection":"argument","argument":0}' --queue object-sharing --format context`。每个契约针对同一局部名和同一位置角色。无角色的位置保留。选择的是传出当时的绑定，变量重绑后可能与其第一次分配的对象不同。
 
+[C 和 C++ 整数数组](../evaluation/quality/native_sharing.md)支持局部指针改绑、数组内偏移以及静态存储返回。
+
 支持 Java 显式数组、Go 非空切片字面量、Python 列表、JS / TS / TSX / ArkTS 的普通数组。要求过程体的直线前缀、普通内置赋值和下标语义，观察前无外部别名或隐藏写入。调用仅作观察点。保护的局部和交出的值都须能追溯到显式局部分配。动态下标、切片操作、展开、含未知调用的前缀、分支、无法定位的同名绑定等保留待审。
 
 最多 128 条前缀语句，64 个对象、128 个元素位置、24 层表达式，超过预算报告 exhausted。复用别名状态，对单个已知对象上的已知元素做强更新。先验证每个元素，再算两个根的可达集合。返回同一根 same、内部共享 nested、完全分离 separate。完整报告包含位置、序号和引用边，不含数组内容。标量槽记为 null。队列重放两边的图并校验可达性，只推迟具有完整分离证据的结果。调用方可信性和是否实际修改对象需要另行判断。

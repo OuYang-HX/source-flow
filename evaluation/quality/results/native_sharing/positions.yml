@@ -1,0 +1,27 @@
+id: argument-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: argument-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: return-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: return_statement
+---
+id: return-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: return_statement

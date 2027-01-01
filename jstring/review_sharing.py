@@ -54,8 +54,15 @@ def _closed(graph, roots, outer, path):
 def check(f, side, path):
     if f.get("comparison") == "present":
         return "match", None
+    lang = side["language"]
+    native = lang in ("c","cpp")
+    if native:
+        from .native_sharing import ASSUMPTIONS as assumptions, verified
+    else:
+        assumptions = _ASSUMPTIONS
     if (f.get("comparison") != "absent" or f.get("relation") != "separate" or f.get("shared") != []
-            or f["assumptions"] != list(_ASSUMPTIONS) or side["language"] not in _LANGS):
+            or f["assumptions"] != list(assumptions) or not native and lang not in _LANGS
+            or native != ("storageTrace" in f)):
         return "unverified", None
     selection, argument = f.get("selection"), f.get("argument")
     if (selection not in ("argument", "return") or selection == "return" and "argument" in f
@@ -67,5 +74,7 @@ def check(f, side, path):
             or not _inside(value, site) or not _inside(origin, scope)
             or origin["byteOffset"]["end"] > site["byteOffset"]["start"]
             or not _closed(f.get("objects"), f.get("roots"), scope, path)):
+        return "unverified", None
+    if native and not verified(f):
         return "unverified", None
     return None, (selection, argument)
