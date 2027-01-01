@@ -461,7 +461,7 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
         if model=="release-exit":
             from .handle_exits import describe
             _require("classify" not in obj and obj.get("branches")=="zero-tests",
-                     "expected explicit zero-tests on ordinary exits")
+                     "expected zero-tests on handle exits")
         if model == "views":
             from .handle_views import bind
             return describe, bind(obj)
@@ -476,6 +476,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
         if "branches" in obj:
             _require(type(obj["branches"]) is str and obj["branches"] == "zero-tests",
                      "expected zero-tests on numeric formals")
+        if "exits" in obj:
+            _require(model=="release-exit" and obj["exits"]=="explicit","expected explicit exits")
+            optional += ("exits",)
         if model == "peak-cost":
             _shape(obj, "model", *markers, "maximum", *optional)
             _require(type(obj["maximum"]) is int and 0 <= obj["maximum"] <= 32 * 32767,

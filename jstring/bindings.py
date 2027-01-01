@@ -71,6 +71,7 @@ class Bindings:
         self.body = unit.child_by_field_name("body") or unit
         self.exhausted = False
         self._issues: set[str] = set()
+        self._catch_names = None
         self._symbols: dict[tuple[Node, str], _Symbol] = {}
         self._refs: dict[Node, _Symbol] = {}
         self._writes: dict[Node, bool] = {}  # True for read-modify-write.
@@ -208,6 +209,44 @@ class Bindings:
                         name = name.named_child(0)
                 self._declare(name, self.body)
 
+    def _catch(self, node):
+        """Keep the handler name local. It has no expression initializer."""
+        get = node.child_by_field_name
+        if self.lang in _ECMA:
+            target = get("parameter")
+            if target is None:
+                return all(c.is_extra or c==get("body") for c in node.named_children)
+        elif self.lang=="java":
+            formal = next((c for c in node.named_children if c.type=="catch_formal_parameter"),None)
+            target = formal and formal.child_by_field_name("name")
+        elif self.lang=="cpp":
+            params = get("parameters")
+            items = [c for c in params.children if not c.is_extra] if params else []
+            if len(items)!=3:
+                return False
+            item = items[1]
+            if item.type=="...":
+                return True
+            if item.type!="parameter_declaration":
+                return False
+            target = item.child_by_field_name("declarator")
+            typ = item.child_by_field_name("type")
+            if not typ or typ.type!="primitive_type" or any(
+                    c not in (typ,target) and not c.is_extra for c in item.named_children):
+                return False
+            if not target:
+                return True
+        else:
+            return False
+        if not target or target.type!="identifier":
+            return False
+        if self.lang in _ECMA:
+            if self._catch_names is None:
+                self._catch_names = set()
+            self._catch_names.add(self._name(target))
+        self._declare(target,node,node,eligible=False)
+        return True
+
     def _statement(self, node: Node, scope: Node):
         kind = node.type
         # These contribute only through their children. The indexer still
@@ -222,6 +261,15 @@ class Bindings:
         if kind == "variable_declarator":
             stmt = node.parent
             if stmt.type == "variable_declaration":  # JS var
+                # A var initializer under a same-named catch can update the
+                # handler slot even though the declaration is function-scoped.
+                if self._catch_names and get("name") and self._name(get("name")) in self._catch_names:
+                    ancestor = scope
+                    while ancestor is not None and ancestor!=self.body:
+                        if ancestor.type=="catch_clause" and (ancestor,self._name(get("name"))) in self._symbols:
+                            self._issues.add("ambiguous catch var initializer")
+                            break
+                        ancestor = self._parent.get(ancestor)
                 scope = self.body
             self._declare(get("name"), scope, stmt, get("value"))
         elif kind in {"const_item", "let_declaration"}:
@@ -279,6 +327,8 @@ class Bindings:
                     self._writes[name] = False
                 else:
                     self._declare(name, scope, node, iteration=get("right") or get("value"))
+        elif kind=="catch_clause" and scope==node and self._catch(node):
+            return
         elif kind in _UNCERTAIN or kind.startswith("preproc_"):
             self._issues.add("unsupported binding construct: " + kind)
         elif (kind in {"reference_expression", "reference_declarator"}

@@ -15,7 +15,7 @@ def walk(initial,formals):
     return sorted(finished,key=lambda pair:pair[0].inputs[0])
 
 
-def checked(f,side,path,assumptions,*,detached=False):
+def checked(f,side,path,assumptions,*,detached=False,structured=False):
     """Verify the whole decision tree, returning the last parameter end on success."""
     from .review_inputs import _site, _member
     from .review_observations import _point
@@ -70,7 +70,7 @@ def checked(f,side,path,assumptions,*,detached=False):
         seen.update(allowed)
         stop = part["exit"]
         if stop is not None and (not _point(stop,path)
-                or not end<stop["byteOffset"]["start"]<stop["byteOffset"]["end"]<=owner["byteOffset"]["end"]):
+                or not (prev if structured else end)<stop["byteOffset"]["start"]<stop["byteOffset"]["end"]<=owner["byteOffset"]["end"]):
             return bad
         events += len(part["events"])
         for e in part["events"]:

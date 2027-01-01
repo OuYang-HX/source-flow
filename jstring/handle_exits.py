@@ -1,4 +1,4 @@
-"""Discharge one selected acquisition on the ordinary exits that actually reach it."""
+"""Discharge one selected acquisition on the selected exits that reach it."""
 from . import conditional_handles as branches, handle_syntax, normal_paths
 from .arguments import _at
 from .decision_errors import Exhausted, Unsupported
@@ -14,6 +14,9 @@ _ASSUMPTIONS = [branches.ASSUMPTION,
                 "supplied direct operation names have only their declared effects and return normally",
                 "fresh identities, copies preserve identity, no implicit release or outside aliases",
                 "only the selected identity must be released at least once before every reached normal exit"]
+_EXPLICIT = [*_ASSUMPTIONS[:-1],
+             "explicit throws only, standard unshadowed exceptions, no implicit transfers or destructors",
+             "release the selected identity before each reached fallthrough, return or escaping throw"]
 
 
 def bare_return(stmt,lang):
@@ -29,6 +32,9 @@ def bare_return(stmt,lang):
 
 
 def _exits(callers,file,lang,owner,options):
+    if options.get("exits")=="explicit":
+        from .handle_unwind import exits
+        return exits(callers,file,lang,owner,options)
     initial = branches._Path(callers,file,lang,owner,options)
     formals = parameters(owner,lang)
     paths = []
@@ -65,13 +71,15 @@ def describe(callers,file,node,lang,*,contract,_plans=None):
     reply = dict(kind="handle-state",model="release-exit",branches="zero-tests",status="unsupported",
                  comparison="unknown",complete=False,reasons=[],handles=[],events=[],
                  assumptions=list(_ASSUMPTIONS))
+    if contract.get("exits")=="explicit":
+        reply.update(exits="explicit",assumptions=list(_EXPLICIT))
     try:
         _,key = handle_syntax.callee(node)
         _check(key.decode("ascii")==contract["acquire"],"select the acquisition call")
         owner = enclosing(node)
         _check(owner is not None,"expected a procedure")
         tag = digest(contract)
-        cache = "ordinary-exits",file,owner,tag
+        cache = "handle-exits",file,owner,tag
         saved = _plans.get(cache) if _plans is not None else None
         if saved is None:
             saved = _exits(callers,file,lang,owner,contract)
@@ -102,6 +110,9 @@ def brief(f):
         j = path["selectedHandle"]
         out["example"] = dict(row=i,state=path["handles"][j],
                               exitLine=exit_point["line"] if exit_point else None)
+        if "exits" in f:
+            out["example"].update(termination=path["termination"],
+                                  throws=sum(j["kind"]=="throw" for j in path["jumps"]))
     return out
 
 
@@ -111,7 +122,12 @@ def _verify(f,side,path):
     if (type(f.get("summaries")) is not int or not 0<=f["summaries"]<=16
             or f.get("events")!=[] or f.get("handles")!=[]):
         return bad
-    prev = normal_paths.checked(f,side,path,_ASSUMPTIONS)
+    explicit = "exits" in f
+    if explicit:
+        from .handle_unwind import LANGUAGES, verified
+        if side["language"] not in LANGUAGES or f["exits"]!="explicit":
+            return bad
+    prev = normal_paths.checked(f,side,path,_EXPLICIT if explicit else _ASSUMPTIONS,structured=explicit)
     if prev is None:
         return bad
     site,owner,active = f["site"],f["owner"],[]
@@ -120,8 +136,13 @@ def _verify(f,side,path):
         states = _replay(part["events"],path,"release-exit",False)
         if states is None or states!=part.get("handles"):
             return bad
+        if explicit:
+            if not verified(part,path,prev,owner):
+                return bad
+        elif "jumps" in part or "termination" in part:
+            return bad
         limit = (stop or owner)["byteOffset"]["start" if stop else "end"]
-        for e in part["events"]:
+        for e in (() if explicit else part["events"]):
             # Helper sites may lie outside the owner. The outer call and
             # both sides of a local binding must precede this path's exit.
             for point in (e["sites"] if e["role"]=="bind" else e["sites"][:1]):
@@ -133,7 +154,7 @@ def _verify(f,side,path):
                 or part["selectedHandle"]!=idx):
             return bad
         if idx is not None:
-            if states[idx]!="released" or stop and site["byteOffset"]["end"]>stop["byteOffset"]["start"]:
+            if states[idx]!="released" or not explicit and stop and site["byteOffset"]["end"]>stop["byteOffset"]["start"]:
                 return bad
             active.extend(part['rows'])
     if (not active or sorted(active)!=f.get("reached")

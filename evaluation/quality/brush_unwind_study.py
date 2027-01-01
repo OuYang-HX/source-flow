@@ -1,9 +1,10 @@
 """Exit obligations across explicit throws, handlers and cleanup blocks."""
 from itertools import product
+import json
 
 from . import (brush_finally_cards as cleanup, brush_unwind_cards as catches,
                brush_unwind_sources as source, helper_local_cases, site_trial)
-from .replay import _check
+from .replay import _check, _json
 from .scaling import HERE
 
 ROOT = HERE/"results"/"brush_unwind"
@@ -114,7 +115,14 @@ def witness(c,f):
                     for r in f["paths"] for i in r["rows"]))
 
 
-trial = site_trial.Trial(script=__file__,dependencies=(catches,cleanup,source,helper_local_cases),
+class Trial(site_trial.Trial):
+    def layer(self,scores):
+        rows = json.loads(super().layer(scores))
+        # The original exception-route inventory already includes two grammars.
+        return _json([dict(r,previous="fact") if r["language"] in ("java","python") else r for r in rows])
+
+
+trial = Trial(script=__file__,dependencies=(catches,cleanup,source,helper_local_cases),
             models=MODELS,rules=RULES,prefix="site",queue=QUEUE,tasks=tasks,witness=witness,root=ROOT)
 register,capture,observations = trial.register,trial.capture,trial.observations
 
