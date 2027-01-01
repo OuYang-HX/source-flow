@@ -42,6 +42,9 @@ def bind(obj):
         from .word_influence import options as named
         options.update(named(obj))
     spec = {k:v for k,v in obj.items() if k not in options}
+    if spec=={"model":"text"} and type(spec["model"]) is str:
+        _require("inputMask" in options,"expected a named entry for exact text")
+        return {**spec,**options}
     _require(valid(spec),"expected a bounded complete character automaton")
     return {**copy_spec(spec),**options}
 
@@ -128,8 +131,17 @@ def _encode(ev,nodes,options):
             i = columns.get(char,default)
             effect = [table[s][i] for s in effect]
         literals.append(effect)
-    return dict(initial=options["initial"],accepting=options["accepting"],
-                generators=list(map(list,generators)),literals=literals)
+    proof = dict(initial=options["initial"],accepting=options["accepting"],
+                 generators=list(map(list,generators)),literals=literals)
+    if options["model"]=="text":
+        from collections import Counter
+        # Different characters can induce the same transition. The default
+        # class represents at least two symbols in the unrestricted domain.
+        available = ([columns.get(c,default) for c in options["letters"]]
+                     if "letters" in options else [*range(default+1),default])
+        counts = Counter(tuple(row[i] for row in table) for i in available)
+        proof["symbols"] = [min(2,counts[g]) for g in generators]
+    return proof
 
 
 def matches(question,result):
@@ -145,7 +157,7 @@ def describe(callers,file,node,lang,*,contract):
         owner = enclosing(node)
         if lang not in _LANGUAGES or owner is None:
             raise Unsupported("expected a text argument inside an ordinary procedure")
-        if lang in ("c","cpp") and "\0" in contract["alphabet"]+contract.get("letters",""):
+        if lang in ("c","cpp") and "\0" in contract.get("alphabet","")+contract.get("letters",""):
             raise Unsupported("NUL is outside the native text model")
         if selection=="sequence":
             if node.type not in _CALL or node.descendant_count>4096:
@@ -174,11 +186,16 @@ def describe(callers,file,node,lang,*,contract):
         if entry and query.boundary not in query.owners:
             raise Unsupported("selected word does not reach the declared entry")
         options,guards = contract,None
+        text = contract["model"]=="text"
+        if text:
+            from . import word_identity
+            options = dict(contract,alphabet="",initial=0,transitions=[[0]],accepting="0")
         if "conditions" in contract:
             from .word_conditions import extend
-            options,guards = extend(query,file,unit,args[0].parent.parent,contract)
+            options,guards = extend(query,file,unit,args[0].parent.parent,options)
         proof = _encode(callers.ev,query.nodes,options)
-        result = solve(query.nodes,roots,proof,guards=guards,entry=entry)
+        solver = word_identity.solve if text else solve
+        result = solver(query.nodes,roots,proof,guards=guards,entry=entry)
     except (Exhausted,CallerIndexExhausted,IndexLimit,SyntaxIndexExhausted,_Limit,RecursionError) as exc:
         return dict(unknown(str(exc) or "word graph limit exceeded"),status="exhausted")
     except UnicodeError:
@@ -187,6 +204,8 @@ def describe(callers,file,node,lang,*,contract):
         return unknown(str(exc) or "unsupported word graph")
     policy = sha256(json.dumps(contract,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     extra,notes = {},[]
+    if text:
+        notes.append(word_identity.NOTE)
     if entry:
         from .word_influence import NOTE
         extra.update(entry)
@@ -200,7 +219,7 @@ def describe(callers,file,node,lang,*,contract):
         extra.update(storage="accumulators",returns="text")
         notes.append(assumption(lang))
     return dict(result,**extra,kind="argument-language",scope="snapshot-return-components",status="solved",
-                selection=selection,question=question,complete=True,reasons=[],model="dfa",policy=policy,
+                selection=selection,question=question,complete=True,reasons=[],model=contract["model"],policy=policy,
                 comparison="present" if matches(question,result) else "absent",
                 proof=proof,site=dict(file=file,**position(node)),root=0,roots=list(roots),nodes=query.nodes,
                 invocations=query.invocations,indexUsed=query.indexed,openParameters=query.open_parameters,
@@ -218,7 +237,7 @@ def check(f,side,path):
     site,choice,q = f.get("site"),f.get("selection"),f.get("question")
     roots,nodes = f.get("roots"),f.get("nodes")
     key = f.get("policy")
-    if (f.get("comparison")!="absent" or f.get("model")!="dfa" or f.get("kind")!="argument-language"
+    if (f.get("comparison")!="absent" or f.get("model") not in ("dfa","text") or f.get("kind")!="argument-language"
             or f.get("scope")!="snapshot-return-components" or choice not in ("sequence","argument")
             or q not in ("changes","possible") or not _site(site) or site["file"]!=path
             or site["byteOffset"]!=side.get("byteOffset") or site["line"]!=side.get("line")
@@ -265,7 +284,17 @@ def check(f,side,path):
     try:
         # Replay the representation that supplied the counts. Earlier receipts
         # used full transformations on every guarded input.
-        result = solve(nodes,roots,f.get("proof"),guards=guards,project="projectedStates" in f,entry=entry)
+        if f["model"]=="text":
+            from . import word_identity
+            if (entry is None or word_identity.NOTE not in f["assumptions"]
+                    or type(f.get("cardinality")) is not list
+                    or not all(type(x) is int for x in f["cardinality"])):
+                return fail
+            result = word_identity.solve(nodes,roots,f.get("proof"),guards=guards,entry=entry)
+        else:
+            if "cardinality" in f:
+                return fail
+            result = solve(nodes,roots,f.get("proof"),guards=guards,project="projectedStates" in f,entry=entry)
         if guards and any(t["site"]["file"]!=path or
                           t["site"]["byteOffset"]["end"]>site["byteOffset"]["start"]
                           or nodes[t["node"]]["site"]["file"]!=path for t in guards["tests"]):
@@ -276,4 +305,4 @@ def check(f,side,path):
             or any(f.get(k)!=v for k,v in result.items()) or matches(q,result)):
         return fail
     boundary = (entry["entry"]["file"],len(entry["parameters"]),entry["inputMask"]) if entry else None
-    return None,(key,choice,q,boundary)
+    return None,(key,choice,q,boundary,f["model"])

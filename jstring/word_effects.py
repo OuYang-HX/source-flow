@@ -203,6 +203,22 @@ class _Effects:
         for variant in product(choices,repeat=len(repeated)):
             yield dict(zip(repeated,variant,strict=True)),0
 
+    def compose(self,values,code,width):
+        for key,refs in code.items():
+            if not refs:
+                if key in self.fixed:
+                    values[key] = self.fixed[key][:width]
+                elif self.nodes[key]["kind"]=="text-join":
+                    values[key] = tuple(1<<i for i in range(width))
+                elif key not in values:
+                    values[key] = self.free()[:width]
+            else:
+                states = values[refs[0]]
+                for ref in refs[1:]:
+                    right = values[ref]
+                    states = tuple(self.advance(row,right) for row in states)
+                values[key] = states
+
     def outcome(self,roots,code,repeated):
         variants = None
         if (self.guards or self.pinned) and self.project:
@@ -214,20 +230,7 @@ class _Effects:
             variants = self.variants(code,repeated)
         ends = 0
         for values,tag in variants:
-            for key,refs in code.items():
-                if not refs:
-                    if key in self.fixed:
-                        values[key] = self.fixed[key][:width]
-                    elif self.nodes[key]["kind"]=="text-join":
-                        values[key] = tuple(1<<i for i in range(width))
-                    elif key not in values:
-                        values[key] = self.free()[:width]
-                else:
-                    states = values[refs[0]]
-                    for ref in refs[1:]:
-                        right = values[ref]
-                        states = tuple(self.advance(row,right) for row in states)
-                    values[key] = states
+            self.compose(values,code,width)
             if self.guards and not direct and not self.allowed(values):
                 continue
             self.feasible += 1

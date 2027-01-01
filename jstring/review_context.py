@@ -278,6 +278,8 @@ def _fact_summary(side: dict) -> dict:
             if "pairedObservation" in fact:
                 info["pairedLine"] = fact["pairedObservation"]["peer"]["line"]
         if name == "argument_language" and fact["complete"]:
+            if "cardinality" in fact:
+                info.update(model="text",cardinality=list(fact["cardinality"]))
             if "inputMask" in fact:
                 info.update(inputMask=fact["inputMask"],usedMask=fact["usedMask"],influence=list(fact["influence"]),
                             fixedCases=list(fact["fixedCases"]),entryLine=fact["entry"]["line"])

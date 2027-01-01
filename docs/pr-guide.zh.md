@@ -4,6 +4,30 @@
 
 假设规则匹配 `return $X`，想知道绘图标记的值由哪些局部定义和形参组成。以下命令使用已安装的 `source-flow`，在目标仓库根目录执行。
 
+## 直接问指定参数能否改变最终文本
+
+[例子](../examples/word_review.py) 使用仓库的 [Java 标题规则](../examples/caption.yml) 两次扫描，除 ast-grep 外不需要项目工具链。在已安装项目依赖的仓库根目录运行 `python -m examples.word_review`。它只写临时源码。若二进制不在 PATH 上，可设置 `AST_GREP` 为其完整路径。
+
+入口 `paint(String ink, String paper)` 中，只允许第一项变化。PR 把外层 `ink.equals("blue")` 改为 `ink.startsWith("blue")`，三个接收点的源码没改。
+
+| 调用 | 旧版 → 新版 | 处理 |
+| --- | --- | --- |
+| `caption(ink + paper)` | 固定 → 可变 | 留审 |
+| `caption(paper + ink)` | 固定 → 固定 | 内层相等条件仍在，暂缓 |
+| `caption(ink.trim())` | 未知 → 未知 | 未建模的方法，留审 |
+
+对两次扫描分别保存的真实记录，可以这样选择同一问题。
+
+```sh
+source-flow review --base HEAD~1 --head HEAD \
+  --before before.ndjson --after after.ndjson \
+  --capture TITLE --facts argument_language \
+  --contract '{"model":"text","question":"changes","selection":"argument","entry":"paint","inputMask":1,"conditions":"local"}' \
+  --queue argument-language --format context-pages -- Palette.java
+```
+
+[原文变化](../evaluation/quality/exact_words.md)是同一个版本里固定其他输入后的变化。旧版和新版分别求解。两版均固定不能证明两版常量相等，若要检查常量是否被改动，应另行[比较跨版文字](review-queue.zh.md)。
+
 ## 1. 先核对新版的一条记录
 
 假设新版 `draw.py` 使用 UTF-8、LF 换行，无 BOM。

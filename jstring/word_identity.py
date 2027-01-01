@@ -1,0 +1,127 @@
+"""Count distinct input words up to two, without retaining their spelling."""
+from collections import Counter
+from itertools import product
+from math import prod
+
+from .decision_errors import Unsupported
+from .invocation_vectors import vectors
+from .word_effects import _CLASSES, _ROWS, _Effects, _limit, _need
+from .word_projection import group_tests
+
+NOTE = ("exact text of concatenated words at two admitted inputs, "
+        "other entry slots fixed, no normalization or implicit conversion")
+
+
+class _Text(_Effects):
+    def __init__(self,nodes,proof,guards,entry):
+        _need(type(proof) is dict and proof.get("accepting")=="0" and entry is not None)
+        proof = proof.copy()
+        self.weights = proof.pop("symbols",None)
+        super().__init__(nodes,proof,guards=guards,entry=entry)
+        _need(type(self.weights) is list and len(self.weights)==len(self.generators)
+              and all(type(v) is int and 1<=v<=2 for v in self.weights))
+
+    def classes_for(self,tests):
+        """Walk one path per word, expanding at most two arrivals per state.
+
+        Two different prefixes reaching a state accept exactly the same
+        suffixes. Extending them by a common suffix keeps the words distinct.
+        """
+        if tests in self.partitions:
+            return self.partitions[tests]
+        full = tests is None
+        initial = tuple(range(self.width)) if full else tuple(start for _,start,_ in tests)
+        queue,hits,counts = [initial],Counter({initial:1}),Counter()
+        for row in queue:
+            self.spend((len(row)+1)*len(self.generators))
+            if full:
+                key = tuple(1<<i for i in row)
+            else:
+                key = sum(1<<bit for k,(bit,_,yes) in enumerate(tests) if row[k]==yes)
+            counts[key] = min(2,counts[key]+1)
+            for gen,n in zip(self.generators,self.weights,strict=True):
+                after = tuple(gen[i] for i in row)
+                copies = min(n,2-hits[after])
+                if copies:
+                    hits[after] += copies
+                    _limit(len(hits)<=_CLASSES)
+                    queue.extend([after]*copies)
+        if full:
+            self.max_maps = len(hits)
+        else:
+            self.projected += len(hits)
+        result = tuple(counts.items())
+        self.partitions[tests] = result
+        return result
+
+    def cardinality(self,code):
+        # In a concatenation of fixed pieces and copies, changing just
+        # one participating word always changes the output. Different
+        # lengths change the total length. Equal lengths differ at the
+        # first copy of the changed word.
+        keys = [k for k in code if k in self.inputs.positions]
+        moving = [i for i,k in enumerate(keys) if self.inputs.positions[k] & self.inputs.mask]
+        fixed = [i for i in range(len(keys)) if i not in moving]
+        if not self.guards:
+            self.count += 1
+            self.feasible += 1
+            return (2 if moving else 1),int(bool(moving))
+        mapped = group_tests(self,code,keys)
+        if mapped is None:
+            columns = [self.classes_for(None)]*len(keys)
+        else:
+            tests,known = mapped
+            columns = [self.classes_for(tuple(tests[k])) for k in keys]
+        size = prod(map(len,columns))
+        _limit(self.count+size<=_ROWS)
+        self.spend(size*(len(keys)+1))
+        self.count += size
+        by_fixed = {}
+        uncertain = False
+        for variant in product(*columns):
+            if mapped is None:
+                values = {k:effect for k,(effect,_) in zip(keys,variant,strict=True)}
+                self.spend(len(code))
+                self.compose(values,code,self.width)
+                if not self.allowed(values):
+                    continue
+            else:
+                row = known
+                for mask,_ in variant:
+                    row |= mask
+                if self.gate[row]!="1":
+                    continue
+            self.feasible += 1
+            stable = tuple(variant[i][0] for i in fixed)
+            chosen = tuple(variant[i][0] for i in moving)
+            many = any(variant[i][1]>=2 for i in moving)
+            if stable in by_fixed:
+                prior,count = by_fixed[stable]
+                # Different singleton assignments to several slots can
+                # cancel at a concatenation boundary. Never guess equality.
+                differences = sum(a!=b for a,b in zip(prior,chosen,strict=True))
+                many |= count==2 or differences==1
+                uncertain |= differences>1
+            by_fixed[stable] = chosen,2 if many else 1
+        maximum = max((n for _,n in by_fixed.values()),default=0)
+        if maximum<2 and uncertain:
+            raise Unsupported("coupled singleton text choices need joint word equality")
+        return maximum,len(by_fixed) if moving else 0
+
+
+def solve(nodes,roots,proof,*,guards,entry):
+    model = _Text(nodes,proof,guards,entry)
+    counts,fixed,repeats = [],[],[]
+    for code,repeated in vectors(model,roots,"word identity"):
+        number,groups = model.cardinality(code)
+        counts.append(number)
+        fixed.append(groups)
+        repeats.append(len(repeated))
+    if not model.feasible:
+        raise Unsupported("no caller tuple reaches the text observation")
+    extra = {} if guards is None else dict(guardTests=len(model.guards),feasible=model.feasible)
+    if model.projected:
+        extra["projectedStates"] = model.projected
+    return dict(**extra,outcomes=[("unreachable","stable","variable")[n] for n in counts],cardinality=counts,
+                influence=[n==2 for n in counts],fixedCases=fixed,usedMask=model.inputs.used,
+                repeated=repeats,callerCases=len(counts),combinations=model.count,transformations=model.max_maps)

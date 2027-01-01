@@ -54,7 +54,7 @@ def _multiple(roots,code):
     return {k for k in uses if uses[k]>1}
 
 
-def plan(model,roots,code,repeated):
+def group_tests(model,code,repeated):
     """Return None for a tested expression whose internal joins need full effects."""
     groups = {k:[] for k in repeated}
     fixed = 0
@@ -75,6 +75,14 @@ def plan(model,roots,code,repeated):
             if model.nodes[key]["kind"]!="text-join":
                 return None
 
+    return groups,fixed
+
+
+def plan(model,roots,code,repeated):
+    mapped = group_tests(model,code,repeated)
+    if mapped is None:
+        return None
+    groups,fixed = mapped
     shared = _multiple(roots,code)
     # Two observations use precisely the same word for every fixed slot.
     shared.update(model.pinned)
