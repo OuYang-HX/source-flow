@@ -45,6 +45,10 @@ _EXAMPLES = {
     ],
     "stable_constraints": [{"copies": "composed"}, {"copies": "piecewise"}],
     "invocations": [{"maximum": 2}],
+    "input_influence": [{"model": "text", "mask": 3}, {"model": "length", "mask": 1},
+                        {"model": "boolean", "mask": 1},
+                        {"model": "sql-boolean", "nulls": "possible", "mask": 1},
+                        {"model": "symbol", "symbol": "~", "region": "leading", "minimum": 1, "mask": 1}],
     "object_paths": [{"storage": "indexed"}],
     "text_shape": [{"region": r, "symbol": "~", "minimum": 2}
                    for r in ("any", "leading", "trailing", "interior")],

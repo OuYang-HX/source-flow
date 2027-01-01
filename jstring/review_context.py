@@ -209,6 +209,11 @@ def _fact_summary(side: dict) -> dict:
             info.update(edges=len(fact["edges"]), openParameters=len(fact["openParameters"]),
                         scope=fact["scope"], indexed=fact["indexUsed"])
             info["depth"] = max((e["depth"] for e in fact["edges"]), default=0)
+        if name == "input_influence" and fact["complete"]:
+            info.update(conditional=True, comparison=fact["comparison"], model=fact["model"],
+                        selected=fact["selected"], inputOrder=fact["inputOrder"], rows=fact["rows"],
+                        reached=fact["reached"], changesValue=fact["changesValue"],
+                        changesReach=fact["changesReach"])
         if name == "text_shape" and fact["complete"]:
             info.update(conditional=True, comparison=fact["comparison"], region=fact["region"],
                         minimum=fact["minimum"], matching=len(fact["matching"]), inputs=fact["inputs"],

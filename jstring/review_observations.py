@@ -101,6 +101,46 @@ def _handle(f, side, path):
     return None, model
 
 
+def _influence(f, side, path):
+    from .input_influence import MODELS
+    if f.get("comparison") in ("changes", "reach-only"):
+        return "influence", None
+    if f.get("comparison") != "stable":
+        return "unknown", None
+    kind = f.get("model")
+    digits, selected = f.get("radices"), f.get("selected")
+    sql = kind == "sql-boolean"
+    if (kind not in MODELS or sql != (side["language"] == "sql")
+            or f.get("inputOrder") != ("columns" if sql else "parameters")
+            or f.get("witnessOrder") != "last-fastest" or f.get("changesValue") is not False
+            or f.get("changesReach") is not False or f.get("changeWitness") is not None
+            or f.get("reachWitness") is not None or type(digits) is not list or not 1 <= len(digits) <= 16
+            or not all(type(r) is int and (r == 2 or sql and r == 3) for r in digits)
+            or len(set(digits)) != 1 or not _rows(selected, len(digits)) or not selected
+            or not _site(f.get("point")) or f["point"]["file"] != path
+            or f["point"]["byteOffset"] != side.get("byteOffset")):
+        return "unverified", None
+    count, reached, evidence = f.get("rows"), f.get("reached"), f.get("evidence")
+    if (type(count) is not int or count > 65536 or count != digits[0] ** len(digits)
+            or type(reached) is not int or not 0 < reached <= count or reached % (digits[0] ** len(selected))
+            or kind in ("boolean", "sql-boolean") and reached != count
+            or type(evidence) is not list or not 1 <= len(evidence) <= 1024 or not all(map(_site, evidence))):
+        return "unverified", None
+    role = "column" if sql else "parameter"
+    indices = {p["index"] for p in evidence if p.get("role") == role and type(p.get("index")) is int
+               and p["file"] == path}
+    if indices != set(range(len(digits))):
+        return "unverified", None
+    shape = ()
+    if kind == "symbol":
+        if (not symbol(f.get("symbol")) or f.get("region") not in REGIONS
+                or type(f.get("minimum")) is not int or not 1 <= f["minimum"] <= 1024):
+            return "unverified", None
+        shape = f["symbol"], f["region"], f["minimum"]
+    return None, (kind, digits, selected, shape)
+
+
 def select_observations(report, question):
     name = question.replace("-", "_")
-    return select_question(report, name, question, _shape if name == "text_shape" else _handle)
+    choices = {"text_shape": _shape, "handle_state": _handle, "input_influence": _influence}
+    return select_question(report, name, question, choices[name])

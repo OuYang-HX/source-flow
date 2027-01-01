@@ -1,0 +1,41 @@
+# 指定输入能改变结果吗
+
+选择一个表达式，给出要允许变化的输入位置，其他输入在两次求值中保持相同。`input_influence` 在有限域内找一对能改变结果的赋值，同时单列到达选区与否的变化。最适合已经知道哪些形参对应所关心的上游输入的场景。输入的信任边界要由调用方提供。
+
+```python
+from jstring import Inspector, Request
+
+code = """def card(a, b):
+    label = "ground"
+    if a:
+        label = "flower"
+        if not b: return "end"
+    else:
+        if b: return "end"
+    draw(label)
+"""
+pos = code.encode().rindex(b"label")
+queries = [Request("art.py", pos, pos + 5, "input_influence",
+                   {"model": "text", "mask": m}) for m in (1, 2, 3)]
+results = Inspector({"art.py": code}).decide_many(queries)
+```
+
+`mask` 每一位选择一个输入，最低位选第一个。上例单独允许 `a` 或 `b` 改变时都只能令调用从到达变成不到达，结果为 `reach-only`。两位都选时第 0 和第 3 行都能到达，且结果不同，返回 `changes`。单独检查每个参数后取并集会漏掉这个关系。
+
+## 模型和条件
+
+| model | 选区和输入 | 比较对象 |
+|---|---|---|
+| `text` | 七种语法下，布尔形参控制的局部文本、简单字段、拼接或同文件直接返回 | 整个值 |
+| `length` | 同上 | Unicode 码点数 |
+| `symbol` | 同上，再指定 `region`、`symbol`、`minimum` | [指定区域的计数是否达到阈值](../evaluation/quality/sigil.md) |
+| `boolean` | 十种过程语法下，普通函数的纯布尔表达式 | 表达式在入口参数下的真值 |
+| `sql-boolean` | 简单 SQL 表达式，按列首次读取顺序。另给 `nulls` 为 `possible` 或 `absent` | 真、假或 SQL 空值。比较投影值时三者不同 |
+
+文本组支持 Java、JavaScript、TypeScript、TSX、ArkTS、Python、Go。过程布尔组还包括 C、C++、Rust。文本最多 8 个布尔形参，布尔公式最多 16 项输入，整个域最多 65,536 行。文本先对未选中的形参分组，每组只保留一个到达的代表和一个未到达的代表。完整真值域使用整数位集，按坐标比较真假和空值。纯布尔模型不推断表达式外的控制流。输入按独立布尔量建模，不会推断调用链以外的真实可控性。
+
+`changeWitness` 给出两条都能到达而结果不同的输入行，`reachWitness` 给出一条到达和一条未到达的行。此接口的证据编号按 `radices` 的混合进制读取，最后一个输入变化最快，0 为假，1 为真，2 为 SQL 空值。编号与选择参数的掩码独立。`stable` 表示至少有一行到达，且指定组不能改变结果或到达条件。所有行均未到达时为 `unreachable`，不支持或超限为 `unknown`。
+
+已有 ast-grep 规则时，沿用 `review` 的提交、文件和记录参数。例如使用 `--capture X --facts input_influence --contract '{"model":"text","mask":3}' --queue input-influence --format context`。SQL 或其他规则也可用 `--match` 选完整表达式。只有得到可核验的 `stable` 才暂缓所问问题，成对记录要求两边条件一致且都稳定。值即使不受指定组影响，也可能受其他输入影响或随提交发生变化。这个队列不判断整个 PR 是否可免审。需要完整证据行时可对原始报告用 `--include-values`。
+
+[分组与测评结果](../evaluation/quality/influence.md)

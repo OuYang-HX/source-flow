@@ -11,6 +11,7 @@ _FIELDS = {
     "boolean_outcomes": {"inputs", "nulls"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
+    "input_influence": {"model", "mask", "nulls", "symbol", "region", "minimum"},
     "object_paths": {"storage"},
     "text_shape": {"region", "symbol", "minimum"},
     "handle_state": {"model", "acquire", "use", "release"},

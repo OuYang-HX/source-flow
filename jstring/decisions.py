@@ -38,8 +38,8 @@ _LIMIT = 2048
 _EVENT_FACTS = frozenset({"event_order", "event_protocol", "guarded_events", "alias_events", "event_balance"})
 _TRANSFERS = frozenset({"input_transfer", "transfer_graph"})
 _STATUS_FACTS = frozenset({"local_assertions", "finite_assertions", "stable_constraints",
-                           "loop_work", "sequence_state", "argument_sources", "truth", "sql_indexes", "call_contexts", "handle_state", "text_shape", "object_paths"})
-_REQUIRED = frozenset({"boolean_outcomes", "call_totals", "source_complexity", "receiver_identity", "call_contexts", "handle_state", "text_shape", *_TRANSFERS})
+                           "loop_work", "sequence_state", "argument_sources", "truth", "sql_indexes", "call_contexts", "handle_state", "text_shape", "input_influence", "object_paths"})
+_REQUIRED = frozenset({"boolean_outcomes", "call_totals", "source_complexity", "receiver_identity", "call_contexts", "handle_state", "text_shape", "input_influence", *_TRANSFERS})
 
 
 def _validate(item, valid):
@@ -178,7 +178,7 @@ def _observations(items):
         if (type(q) is not Request or type(q.fact) is not str or type(q.file) is not str
                 or type(q.contract) is not dict or type(q.start) is not int or type(q.end) is not int):
             continue
-        if q.fact == "text_shape":
+        if q.fact in ("text_shape", "input_influence"):
             key = q.file, q.start, q.end
         elif q.fact == "handle_state":
             key = q.file
@@ -247,10 +247,10 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                             row = _assess_bound(view, item.file, node, name, item.contract, solver, bound)
                             decision = _answer(row, name)
                         elif (len(items) > 1 and type(item) is Request
-                              and name in ("text_shape", "handle_state")):
+                              and name in ("text_shape", "handle_state", "input_influence")):
                             if repeated is None:
                                 repeated = _observations(items)
-                            if (key if name == "text_shape" else item.file) not in repeated:
+                            if (item.file if name == "handle_state" else key) not in repeated:
                                 row = assess_node(view, item.file, node, name, item.contract)
                             else:
                                 from functools import partial
@@ -259,8 +259,9 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                                 # text survives the end of this batch.
                                 describe, bound = _bind(ev, item.file, node, name, item.contract)
                                 if observations is None:
-                                    observations = {"text_shape": {}, "handle_state": {}}
-                                solver = partial(describe, _plans=observations[name])
+                                    observations = {"finite": {}, "handle_state": {}}
+                                group = name if name == "handle_state" else "finite"
+                                solver = partial(describe, _plans=observations[group])
                                 row = _assess_bound(view, item.file, node, name, item.contract, solver, bound)
                             decision = _answer(row, name)
                         else:

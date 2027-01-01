@@ -80,6 +80,9 @@ class _Site:
                     data["scoped_symbols"] = dict(data["scoped_symbols"], symbols=[
                         {k: v for k, v in symbol.items() if k != "name"}
                         for symbol in data["scoped_symbols"]["symbols"]])
+                if "input_influence" in data:
+                    data["input_influence"] = {k: v for k, v in data["input_influence"].items()
+                                               if k not in {"changeWitness", "reachWitness"}}
                 if "finite_influence" in data:
                     data["finite_influence"] = {k: v for k, v in data["finite_influence"].items()
                                                 if k not in {"inputs", "parameters"}}

@@ -62,7 +62,7 @@ def unknown(reason=None):
     return _public(return_text.unknown(reason))
 
 
-def describe(flow, file, node, unit, *, contract, _plans=None):
+def partition(flow, file, node, unit, _plans):
     key = file, node
     saved = _plans.pop(key, None) if _plans is not None else None
     if saved is None:
@@ -80,9 +80,15 @@ def describe(flow, file, node, unit, *, contract, _plans=None):
             # result. Only fields modified below need copying at this point.
             answer = dict(base, parameters=[p.copy() for p in base["parameters"]],
                           assumptions=list(base["assumptions"]))
-        observe.apply(answer, contract)
     if unit.lang == "go":
         answer["assumptions"].append("an unbound final destination accepts the selected single string argument")
+    return answer, observe
+
+
+def describe(flow, file, node, unit, *, contract, _plans=None):
+    answer, observe = partition(flow, file, node, unit, _plans)
+    if answer["complete"]:
+        observe.apply(answer, contract)
     # No selected values, intermediate strings or spellings of identifiers.
     answer.update(region=contract["region"], minimum=contract["minimum"], symbol=contract["symbol"])
     return _public(answer)
