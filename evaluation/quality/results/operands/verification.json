@@ -1,0 +1,213 @@
+{
+  "baseline": "e0fa1170ddfd0412668eb672d1ad3db9710a2306ad3eb1f276b5f61556f6c33d",
+  "catalogArchive": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
+  "commits": {
+    "before": "6c9eba934507e53bcde80324d117f21f8350aae4",
+    "collected": "c34c8e504af0a855d68431fefa3d84b1f1f9c397",
+    "fixed": "47256321d0401b0fc403541520869688cd3b78be",
+    "freeze": "e2f373f6c61a7d21fb958b4bccabbdef7bd26259"
+  },
+  "engine": "a55fc5bb6802d2f6e96418db97e882e5fb2c3555cca8b9f504286aa951025395",
+  "engineTree": "6eb77d10578661f0935972f67fae6b065fa1f5f5",
+  "experiments": {
+    "evaluation/quality/charcoal_cases.md": "506aa4e9a5f8397963c938cdf872a290ea4fb33fabe9d5e55a613c6a6fe0ce79",
+    "evaluation/quality/charcoal_cases.py": "430949bf4be54516bbe3cfbcccbaef36d6fcd90ea0c4edf8252568e4028c5316",
+    "evaluation/quality/layer_cases.md": "22cf2b84a948727daa07e598e21803bd90903c7da29e041a189bda715571b6ad",
+    "evaluation/quality/layer_cases.py": "1ef037b59bb0098104d08749fbef0d3afc951ad957911929ba3f115d15097557",
+    "evaluation/quality/motif_cases.md": "55b152a9d3ba32c89fb13c6242e334c1c81fbd00f3cfa0c8b22ba4a44b9c5002",
+    "evaluation/quality/motif_cases.py": "41092bb7922b79a076ec736222a85b245e6fb636580648d6065bd94405f4bf9c",
+    "evaluation/quality/operands_cost.py": "578e5e61f2036253e5953a2c136f027407ed058d544fa84319151a79e2804d3d",
+    "evaluation/quality/operands_plan.md": "282f28ea2f089530531ee16fc73c8ba3bc1ad6f1aecb77fe0b3f151fec2ae7ec",
+    "evaluation/quality/operands_probe.py": "c696aa8f9edf60666764b81fb64299bc5d36b44885ef3dc67f5ed871274b0680",
+    "evaluation/quality/operands_study.py": "774617c93dcf47cd9d5d4b57126c4c87a3ba253d12e15df42b82d2900c19e407",
+    "evaluation/quality/results/operands_cases/registration.json": "14b2941cd5e305d5e1870ed4523ff602a7ee769b7ec36991f4bcb31d5805f166",
+    "tests/test_boolean_alignment.py": "7a43f41bb8fa488b40a0601a2e86ca4b2c7ac74ab0d7f8be630421d2bac86083",
+    "tests/test_boolean_alignment_cli.py": "b4fc95f714a1a8183fd7052665ef3f947a2488ed33776d29f3af96c5917f98d8",
+    "tests/test_boolean_pair.py": "a0890465a0f8992dfeaad46bd97da0e4ce4a2760725fc79e3c7b22491458dca8",
+    "tests/test_charcoal_cases.py": "4edda02f327bb994a7b6c15e06bfac1b7f3bcb6bda97b59e263e5f329e505574",
+    "tests/test_eager_components.py": "1f08db436ea523123b007d3e4ad738c9ee07258610cdd6c8bd8a98ba04d55a92",
+    "tests/test_layer_cases.py": "1470a74976dd83981c49590243c765d2b04b657e26be02001671a1b1cac7a7cc",
+    "tests/test_motif_cases.py": "6b709e646557c3aaa13e3cbea72069e071891484479a0b4c7fc77cedac8076e5",
+    "tests/test_operands_probe.py": "4ef65436996aecd9c8f8a60f4c776769bd0b4802918b928cd93239386750a022",
+    "tests/test_scalar_aliases.py": "b958ffbe77b76741cda588a4ad4c98bc0e8839f16212c2668f77de77aa8ce224",
+    "tests/test_scalar_components.py": "bf95d426635954c1b12f71371fc89be2b1a4c067ee987300096119b959335c07",
+    "tests/test_structural_literals.py": "dfd2bb0ec2283997900155c9dbd64297fb6716a8014b85e365c13ac2ebcfa118"
+  },
+  "files": {
+    "border.json.gz": "e2426933ad186d7f62e734d780ac163a7f63a390b4be7a56a436d756ca8a5a9d",
+    "charcoal.json.gz": "8a0991323124854319f7f0f2b6b73a7a44c94fc2277de6aa60cd5ca46c4dfba6",
+    "checks.json": "7402f4daed78d5b300ba235454c4768de6b7d27269560a93ecb3e3cd9071b60d",
+    "controls.json": "cc164a2493f6671550031741246feeb989e1f24c3c8dd2822864355458dbbef5",
+    "first-checks.json": "66a9f4f7acd71f9d79bac8cc1b355feb45931112e7cb714d98aa601a86781f07",
+    "layer.json.gz": "e2f72fc725d297c1252fa6447380f36559bbef2d25a903a525e2d21c452475a9",
+    "linux-a/charcoal.json.gz": "9cfe5bf63591b8607316ca86ad4ce4e1e1a3b19209052a2b804fdb45c34adc64",
+    "linux-a/glaze.json.gz": "558b6951958eff8bdb6908bea4cf69b8dd3533b81dda1103aa6748470c6b67f0",
+    "linux-a/layer.json.gz": "d04f77c88c2a5c892c1fc5b2fb258c051674b6c7642c6889cf8c1ca7f4f039d2",
+    "linux-a/motif.json.gz": "50ba7924325298f52d711820a975a63b284b61488ef289513f5c39c3cb81f3e4",
+    "linux-a/patina.json.gz": "952b42f675a1653c2f92c3eab77a78208420dcc85ab9095f5dd6855ec16e1abc",
+    "linux-a/varnish.json.gz": "db23cc426360dbd239a25f466c9593d76e98be17f80a1c58548232edbc16ac6b",
+    "linux-b/charcoal.json.gz": "c3ac43438b2c7f779f20fef88731aec33dce6d5e34b269ecd5e95e5800203bb5",
+    "linux-b/glaze.json.gz": "e9b44f900edf8370c60e6bebb8819925b5713dd7b4ea6ef35e8110c37feec308",
+    "linux-b/layer.json.gz": "509e2c6b8a5c54c967f3c866b7d10d6059f1f8e3627fa8195d0e9a677a764251",
+    "linux-b/motif.json.gz": "badecd8403c294c74265572d00b296ff3e4fb19b205ec7d416f26806a53e872c",
+    "linux-b/patina.json.gz": "1e67d16ed1daf66125f5d9d77f73404514e3414dc0accc9542b3934ff2376188",
+    "linux-b/varnish.json.gz": "fdbead4f3c4bbd2147828f0402431df48fc1086bdea4447a21fcfbba35bb60f2",
+    "motif.json.gz": "1adc3f2c35564023c5227bd0b9249bbfa3abe947cc88dbc0fdfc2a8c2bd08d79",
+    "rules/arkts.yml": "9601c81daf7c403582e9ce5eee154b53f6acd1b966297df2381016ea176b410d",
+    "rules/border.yml": "46af7822022031db7058c2306d3ede67ccdea77fffde3e49fc996846191a8ca7",
+    "rules/c.yml": "b11c55e7834634a66e91afd25501152ac91639e291706f1edbfad456ef9fb977",
+    "rules/charcoal.yml": "46af7822022031db7058c2306d3ede67ccdea77fffde3e49fc996846191a8ca7",
+    "rules/cpp.yml": "779d334286d1db80015038876b71413857f90750ff07fe7b50ded7f1886682b1",
+    "rules/go.yml": "3d51b83b6c4f4ea22366cb4bc84bad5d7a0e51ceefe1cbec421a5c7e9b4cae53",
+    "rules/java.yml": "ec702ce6fea8ff50296d79a10938b1159596f5cb5e40e42f2ea2faef908f8f16",
+    "rules/javascript.yml": "c7a1ba12b6421266827f78b0fa7c34a683297f4bb942fa363f8757917a616207",
+    "rules/motif.yml": "235a2ba9efbb252b63e75f22432eb72c42c7cae8851b9619e5c9d46dad01f256",
+    "rules/python.yml": "d8b8a214d5b15b94c488454da5292cd2b3e91d77828c21228283ce05dbba0596",
+    "rules/rust.yml": "25319c3e000d4635b74141a6033b48310cb74591757da179457f0bdf36c6f7da",
+    "rules/sql.yml": "9565622f2451e7eef4f5c5eda2d5835793db9bf84b0fdc1d244fe2d9beab96f5",
+    "rules/stencil.yml": "46af7822022031db7058c2306d3ede67ccdea77fffde3e49fc996846191a8ca7",
+    "rules/tsx.yml": "32f7ac3cabc89a66f4f5da46e6e6f4ce09501854c8037a4413aa4ffeeef7109d",
+    "rules/typescript.yml": "e12be7b16679aeeca892966780f9323f39d22645042e047488d916bd0eaeea19",
+    "scores.json": "e74395537608061595539d388e71764e9774bdc88a7cf18f8827cb8255d264c9",
+    "stencil.json.gz": "b2394073700377cbc5985f8607960c3b95474bbd951ee1cd1d949957f4330136",
+    "timings.json": "ad08981776d2b54a0db6e1c92c5e8dc5a8a7f99da2d308b96a0702b47ab80d88",
+    "windows/charcoal.json.gz": "8608bda38f47de81a718fb823710e6ce0ab0b578b8e92618a39eeee9f0036f83",
+    "windows/glaze.json.gz": "2380e92eb4aba7ca4a18f3df367735f85708e0791a0cf525befddc2cd0f1989b",
+    "windows/layer.json.gz": "43761e2af12a66f0e24482b9987e477573aea10884482562334bd044ddabe9b7",
+    "windows/motif.json.gz": "b9c606508cb85dc9a71ecba8bcb023bf45b2491e9c55814954dcf5a0a25d7d3f",
+    "windows/patina.json.gz": "a6fa4f6a500f8f33b9a02e2310796f54e7c544edc219e6d0e23e88853acda836",
+    "windows/varnish.json.gz": "1afb424c1eee0b5aeff21041277d8f0de119a01961b71b5a08270860a63294a1"
+  },
+  "firstEngine": "2921d0f03e47ec38e4ed0bb37284f0ca226612b4604e284a48e3a88021b99227",
+  "firstHosts": {
+    "linux-a": {
+      "answers": "66a9f4f7acd71f9d79bac8cc1b355feb45931112e7cb714d98aa601a86781f07",
+      "arch": "x86_64",
+      "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+      "astGrep": "ast-grep 0.51.4",
+      "controls": "cc164a2493f6671550031741246feeb989e1f24c3c8dd2822864355458dbbef5",
+      "currentEngineSha256": "2921d0f03e47ec38e4ed0bb37284f0ca226612b4604e284a48e3a88021b99227",
+      "git": "git version 2.54.0",
+      "os": "Linux",
+      "packages": {
+        "tree-sitter": "0.25.2",
+        "tree-sitter-java": "0.23.5"
+      },
+      "python": "3.13.18",
+      "sortedSourceSha256": "c3b1e334f9349346347ed58fa9c19a986ff389017ffd69b1c047b290912cb9a9",
+      "trackedFiles": 4388,
+      "tree": "731db4a42e1b60a4cfeef9607d59712c5bb219dd"
+    },
+    "linux-b": {
+      "answers": "66a9f4f7acd71f9d79bac8cc1b355feb45931112e7cb714d98aa601a86781f07",
+      "arch": "x86_64",
+      "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+      "astGrep": "ast-grep 0.51.4",
+      "controls": "cc164a2493f6671550031741246feeb989e1f24c3c8dd2822864355458dbbef5",
+      "currentEngineSha256": "2921d0f03e47ec38e4ed0bb37284f0ca226612b4604e284a48e3a88021b99227",
+      "git": "git version 2.47.3",
+      "os": "Linux",
+      "packages": {
+        "tree-sitter": "0.25.2",
+        "tree-sitter-java": "0.23.5"
+      },
+      "python": "3.13.5",
+      "sortedSourceSha256": "c3b1e334f9349346347ed58fa9c19a986ff389017ffd69b1c047b290912cb9a9",
+      "trackedFiles": 4388,
+      "tree": "731db4a42e1b60a4cfeef9607d59712c5bb219dd"
+    },
+    "windows": {
+      "answers": "66a9f4f7acd71f9d79bac8cc1b355feb45931112e7cb714d98aa601a86781f07",
+      "arch": "AMD64",
+      "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+      "astGrep": "ast-grep 0.51.4",
+      "controls": "cc164a2493f6671550031741246feeb989e1f24c3c8dd2822864355458dbbef5",
+      "currentEngineSha256": "2921d0f03e47ec38e4ed0bb37284f0ca226612b4604e284a48e3a88021b99227",
+      "git": "git version 2.56.1.windows.2",
+      "os": "Windows",
+      "packages": {
+        "tree-sitter": "0.25.2",
+        "tree-sitter-java": "0.23.5"
+      },
+      "python": "3.13.5",
+      "sortedSourceSha256": "c3b1e334f9349346347ed58fa9c19a986ff389017ffd69b1c047b290912cb9a9",
+      "trackedFiles": 4388,
+      "tree": "731db4a42e1b60a4cfeef9607d59712c5bb219dd"
+    }
+  },
+  "firstTree": "731db4a42e1b60a4cfeef9607d59712c5bb219dd",
+  "history": {
+    "paint_columns": {
+      "raw": "cb14b5acf39be420ca19c0efb673641901328276d36157792350c4404ef4e1c8",
+      "scores": "bfcf5e1a5324cb721abffe9d38ae387a951ff14eccf042b63b93af57219c4854"
+    },
+    "stencil": {
+      "raw": "9e97e794514a4c844661bdcdfdd75e0b3e38996ac958533f7c708b1ce678defa",
+      "scores": "456c3c09f4512ea21210dd7832b33cce5b181859134c073945fdcf951130d5bd"
+    },
+    "toggle": {
+      "raw": "c1eaa175a58d5c50af248029749fda7b241167869ff00ae855ee50318a33e44a",
+      "scores": "da4dd21dc84a056df1746f3d5ff84eedf63e212f1e1b0f06ace37ddabd14bbf5"
+    }
+  },
+  "schema": 1,
+  "verifiedHosts": {
+    "linux-a": {
+      "answers": "7402f4daed78d5b300ba235454c4768de6b7d27269560a93ecb3e3cd9071b60d",
+      "arch": "x86_64",
+      "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+      "astGrep": "ast-grep 0.51.4",
+      "controls": "cc164a2493f6671550031741246feeb989e1f24c3c8dd2822864355458dbbef5",
+      "currentEngineSha256": "a55fc5bb6802d2f6e96418db97e882e5fb2c3555cca8b9f504286aa951025395",
+      "git": "git version 2.54.0",
+      "os": "Linux",
+      "packages": {
+        "tree-sitter": "0.25.2",
+        "tree-sitter-java": "0.23.5"
+      },
+      "python": "3.13.18",
+      "sortedSourceSha256": "4f203d3244c108bec1a781586804fc48c3728d3bb95ead237590b6e9cf301617",
+      "timings": "2f9d616c880d174407f252137bdaca9b276f636259b3a316c6f5fb3c1fac5fb9",
+      "trackedFiles": 4389,
+      "tree": "6eb77d10578661f0935972f67fae6b065fa1f5f5"
+    },
+    "linux-b": {
+      "answers": "7402f4daed78d5b300ba235454c4768de6b7d27269560a93ecb3e3cd9071b60d",
+      "arch": "x86_64",
+      "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+      "astGrep": "ast-grep 0.51.4",
+      "controls": "cc164a2493f6671550031741246feeb989e1f24c3c8dd2822864355458dbbef5",
+      "currentEngineSha256": "a55fc5bb6802d2f6e96418db97e882e5fb2c3555cca8b9f504286aa951025395",
+      "git": "git version 2.47.3",
+      "os": "Linux",
+      "packages": {
+        "tree-sitter": "0.25.2",
+        "tree-sitter-java": "0.23.5"
+      },
+      "python": "3.13.5",
+      "sortedSourceSha256": "4f203d3244c108bec1a781586804fc48c3728d3bb95ead237590b6e9cf301617",
+      "timings": "f29c8cdbb89ab523369436212c41a4d15a63529a7b61d9179f83cccd1a5a756e",
+      "trackedFiles": 4389,
+      "tree": "6eb77d10578661f0935972f67fae6b065fa1f5f5"
+    },
+    "windows": {
+      "answers": "7402f4daed78d5b300ba235454c4768de6b7d27269560a93ecb3e3cd9071b60d",
+      "arch": "AMD64",
+      "archiveSha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60",
+      "astGrep": "ast-grep 0.51.4",
+      "controls": "cc164a2493f6671550031741246feeb989e1f24c3c8dd2822864355458dbbef5",
+      "currentEngineSha256": "a55fc5bb6802d2f6e96418db97e882e5fb2c3555cca8b9f504286aa951025395",
+      "git": "git version 2.56.1.windows.2",
+      "os": "Windows",
+      "packages": {
+        "tree-sitter": "0.25.2",
+        "tree-sitter-java": "0.23.5"
+      },
+      "python": "3.13.5",
+      "sortedSourceSha256": "4f203d3244c108bec1a781586804fc48c3728d3bb95ead237590b6e9cf301617",
+      "timings": "4172b77fd1b089c070aeb60f3f8462bdbb8d9889b7360c0c4ef2d2d07c265997",
+      "trackedFiles": 4389,
+      "tree": "6eb77d10578661f0935972f67fae6b065fa1f5f5"
+    }
+  }
+}
