@@ -532,7 +532,7 @@ class Inspector:
         self._calls = {}
         self._scopes = _SnapshotScopes()
         self._resolver = self._call_values = self._roles = self._aliases = self._dataflow = None
-        self._dependencies = self._callers = self._scalar_callers = self._record_callers = None
+        self._dependencies = self._callers = self._scalar_callers = self._record_callers = self._array_callers = None
         self._contexts = self._allocation_contexts = self._argument_sources = None
         self._special = self._python = self._packed_relations = None
         self._projections = self._integer_flow = self._partition_flow = self._inferred_flow = None
@@ -878,13 +878,21 @@ class Inspector:
             self._callers = Callers(self.evaluator, self._resolver, self._unit)
         return self._callers
 
-    def _ensure_record_callers(self):
-        if self._record_callers is None:
-            from .callers import Callers
-            from .native_records import RecordCalls
-            resolver = RecordCalls(self.evaluator, unit_for=self._unit)
-            self._record_callers = Callers(self.evaluator, resolver, self._unit)
-        return self._record_callers
+    def _storage_callers(self, lang, storage):
+        from .callers import Callers
+        if storage == "fields" and lang in ("c", "cpp", "rust"):
+            if self._record_callers is None:
+                from .native_records import RecordCalls
+                resolver = RecordCalls(self.evaluator, unit_for=self._unit)
+                self._record_callers = Callers(self.evaluator, resolver, self._unit)
+            return self._record_callers
+        if storage == "indexed" and lang == "cpp":
+            if self._array_callers is None:
+                from .native_cells import ArrayCalls
+                resolver = ArrayCalls(self.evaluator, unit_for=self._unit)
+                self._array_callers = Callers(self.evaluator, resolver, self._unit)
+            return self._array_callers
+        return self._ensure_callers()
 
     def _ensure_scalar_callers(self):
         if self._scalar_callers is None:

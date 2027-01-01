@@ -10,6 +10,7 @@ from .model import children
 from .object_syntax import Action
 from .decision_errors import Exhausted
 from .operand_cells import _number
+from .typed_calls import TypedCalls
 
 _C = {"c", "cpp"}
 
@@ -38,6 +39,13 @@ class _Bindings(Bindings):
             self._declare(name, scope, node, body, eligible=False)
         else:
             super()._statement(node, scope)
+
+
+class ArrayCalls(TypedCalls):
+    # The same declaration test is used for shadowing and for element access.
+    # Only call resolution changes here. A reference parameter still fails
+    # the ordinary C++ by-value check.
+    _storage_bindings = _Bindings
 
 
 def _embedded(node, kind, bindings):

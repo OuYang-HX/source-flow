@@ -956,8 +956,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             answer = describe(ev, file, node, contract=requirement)
         elif fact == "input_influence" and obj["model"] == "arguments":
             with strict_decisions():
-                use_fields = obj.get("storage") == "fields" and lang in ("c", "cpp", "rust")
-                service = view._ensure_record_callers() if use_fields else view._ensure_callers()
+                service = view._storage_callers(lang, obj.get("storage"))
                 answer = describe(service, file, node, lang, contract=requirement)
         elif fact in ("object_paths", "text_shape", "text_structure", "input_influence"):
             with strict_decisions():
@@ -965,11 +964,11 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
         elif fact in ("argument_dependency", "argument_policy") and obj.get("selection") == "columns":
             answer = describe(ev, file, node, lang, contract=requirement)
-        elif (fact in ("argument_dependency", "argument_policy") and obj.get("storage") == "fields"
-              and lang in ("c", "cpp", "rust")):
+        elif fact in ("argument_dependency", "argument_policy"):
             with strict_decisions():
-                answer = describe(view._ensure_record_callers(), file, node, lang, contract=requirement)
-        elif fact in ("call_contexts", "argument_dependency", "argument_policy", "argument_relation", "handle_state"):
+                service = view._storage_callers(lang, obj.get("storage"))
+                answer = describe(service, file, node, lang, contract=requirement)
+        elif fact in ("call_contexts", "argument_relation", "handle_state"):
             with strict_decisions():
                 answer = describe(view._ensure_callers(), file, node, lang, contract=requirement)
         elif fact in ("source_complexity", "receiver_identity"):

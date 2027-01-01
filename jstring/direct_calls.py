@@ -166,6 +166,7 @@ class DirectCalls:
 
     _java_receivers = {"identifier", "field_access", "this"}
     _record_fields = False
+    _storage_bindings = None
 
     def __init__(self, evaluator: Evaluator, *, max_nodes: int = 200_000, unit_for=None):
         _require(type(max_nodes) is int and max_nodes >= 0, "invalid direct call budget")
@@ -222,9 +223,8 @@ class DirectCalls:
         if unit not in self._locals:
             from .bindings import Bindings
             try:
-                if self._record_fields and lang in _C:
-                    from .native_records import FieldBindings
-                    info = FieldBindings(unit, lang, max_nodes=4096)
+                if self._storage_bindings and lang in _C:
+                    info = self._storage_bindings(unit, lang, max_nodes=4096)
                 else:
                     info = self._unit_for(unit, lang).bindings if self._unit_for else Bindings(unit, lang)
             except ValueError:

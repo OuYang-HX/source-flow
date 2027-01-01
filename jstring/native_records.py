@@ -18,10 +18,6 @@ _SCALARS = {"c": {b"int", b"_Bool"}, "cpp": {b"int", b"bool"},
             "rust": {b"i8", b"i16", b"i32", b"i64", b"u8", b"u16", b"u32", b"u64", b"bool"}}
 
 
-class RecordCalls(TypedCalls):
-    _record_fields = True
-
-
 def copy_marker(node):
     return (node.type == "attribute_item" and node.end_byte-node.start_byte <= 128 and _COPY.fullmatch(node.text)
             and node.next_named_sibling and node.next_named_sibling.type == "struct_item")
@@ -37,6 +33,11 @@ class FieldBindings(Bindings):
             _need(not node.child_by_field_name("body") and node.child_by_field_name("name"), _PLAIN)
             return
         super()._statement(node, scope)
+
+
+class RecordCalls(TypedCalls):
+    _record_fields = True
+    _storage_bindings = FieldBindings
 
 
 def _token(node):
