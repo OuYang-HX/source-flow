@@ -81,6 +81,9 @@ class _Entry(_Snapshot):
 
     def children(self, node, row):
         if self.storage:
+            if node.type == "projected-actual":
+                from .operand_projection import lookup
+                return lookup(self, node, row)
             if self.storage == "fields":
                 from .operand_fields import resolve
             else:
@@ -167,6 +170,11 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
         if conditions:
             query.controls = {}
         query.storage = contract.get("storage")
+        if query.storage:
+            from .operand_projection import actuals as project, parameter
+            query.projections = {}
+            query.project_actuals = project
+            query.project_parameter = parameter
         query.boundary = (source, decl)
         query.locals_pending = set()
         query.direct_names = query.eager = True

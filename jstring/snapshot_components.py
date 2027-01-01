@@ -100,6 +100,7 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
 
 class _Snapshot(_Expressions):
     alias_sites = 0
+    project_actuals = None
     call_effects = None
     helper_heights = None
 
@@ -194,6 +195,8 @@ class _Snapshot(_Expressions):
                 actuals = tuple(edge.target.arguments[n["index"]] for n in formals)
                 self.spend(1 + edge.site.descendant_count)
                 require_argument(actuals[0], lang, bound=True)
+                if self.project_actuals:
+                    actuals = self.project_actuals(self, actuals, formals)
                 targets, options = self.segment(edge.file, parent, actuals, True)
                 invocation = self.invocations
                 self.invocations += 1

@@ -19,6 +19,38 @@ def _site(site):
             and 0 <= span["start"] < span["end"])
 
 
+def _member(site, key):
+    return (_site(key) and key["file"] == site["file"]
+            and site["byteOffset"]["start"] < key["byteOffset"]["start"]
+            and key["byteOffset"]["end"] <= site["byteOffset"]["end"])
+
+
+def _projection(fact, row, rows):
+    origin = row["component"]
+    if type(origin) is not int or not 0 <= origin <= row["id"]:
+        return False
+    source = rows[origin]
+    if (not _clear(source) or source.get("kind") != "incoming-parameter" or source.get("component") != origin
+            or not _site(source.get("site"))):
+        return False
+    kind = row["kind"]
+    if kind == "incoming-parameter":
+        slot = row.get("formal")
+        if (not _site(slot) or slot["file"] != row["site"]["file"]
+                or slot["byteOffset"]["end"] > row["site"]["byteOffset"]["start"]
+                or type(row.get("index")) is not int or row["index"] < 0):
+            return False
+    if fact.get("storage") == "fields":
+        return kind in ("field", "incoming-parameter") and _member(source["site"], source.get("member"))
+    if fact.get("storage") != "indexed":
+        return False
+    if source.get("length") is True:
+        return kind in ("incoming-parameter", "array-length") and "elementIndex" not in source
+    key = source.get("elementIndex")
+    return (type(key) is int and key >= 0 and (kind == "incoming-parameter"
+            or kind in ("element", "default-element") and row.get("index") == key))
+
+
 def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
     rows = fact.get("nodes")
     if (type(rows) is not list or not 1 <= len(rows) <= _NODES
@@ -44,6 +76,8 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
                 or "open" in row and (not operands or row.get("kind") != "parameter")):
             return "unverified"
         kind = row.get("kind")
+        if "component" in row and (not dependency or not kind or not _projection(fact, row, rows)):
+            return "unverified"
         site = row["site"]
         if idx == 0 and (site["file"] != path or site["byteOffset"] != span):
             return "unverified"
@@ -68,10 +102,7 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
                     or kind in ("field", "element") and not _site(edges[0].get("definition"))):
                 return "unverified"
             if kind == "field":
-                member = row.get("member")
-                if (not _site(member) or member["file"] != site["file"]
-                        or not site["byteOffset"]["start"] < member["byteOffset"]["start"]
-                        or member["byteOffset"]["end"] > site["byteOffset"]["end"]
+                if ("component" not in row and not _member(site, row.get("member"))
                         or edges[0]["definition"]["file"] != site["file"]
                         or edges[0]["definition"]["byteOffset"]["end"] > site["byteOffset"]["start"]):
                     return "unverified"
@@ -115,6 +146,10 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
                     or ("definition" in edge and not _site(edge["definition"]))):
                 return "unverified"
             if kind == "incoming-parameter":
+                if "component" in row:
+                    target = rows[edge["to"]]
+                    if not _clear(target) or target.get("component") != row["component"]:
+                        return "unverified"
                 k = edge.get("invocation")
                 if (type(k) is not int or not 0 <= k < _LINKS or not _site(edge.get("call"))
                         or calls.setdefault(k, edge["call"]) != edge["call"]):

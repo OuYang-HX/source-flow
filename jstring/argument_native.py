@@ -108,6 +108,20 @@ def check(callers, file, unit, *, components=False, direct=False, read_before=No
             hint, _ = _parts(decl, unit.lang)
             if hint is None or (unit.lang == "cpp" and hint.text == b"auto"):
                 continue
+            if indexed and unit.lang in {"go", "rust"}:
+                if hint.type == "array_type":
+                    from .operand_cells import _number
+                    size = hint.child_by_field_name("length")
+                    _require(size and _number(size) is not None, "expected a fixed-size array")
+                    hint = hint.child_by_field_name("element")
+                elif unit.lang == "go" and hint.type == "slice_type":
+                    hint = hint.child_by_field_name("element")
+                elif unit.lang == "go" and hint.type == "map_type":
+                    key = hint.child_by_field_name("key")
+                    _require(key and key.text == b"string" and not query.declared(file, key).hint,
+                             "expected ordinary Go string keys")
+                    hint = hint.child_by_field_name("value")
+                _require(hint is not None, "missing storage type")
             item = query.declared(file, hint)
             _require(not item.hint and _KINDS.get(item.token, "integer") in {"integer", "boolean", "string"},
                      "expected local scalar slots")

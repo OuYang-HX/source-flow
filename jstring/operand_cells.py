@@ -129,7 +129,7 @@ class _Prefix:
                 _need(node.child_count and node.child(0).type != "delete")
             if node.type in _CALL:
                 _need(focus is not None and _contains(node, focus), "unverified call before indexed read")
-            if node.type == "identifier" and self.bindings.declaration(node) in self.objects:
+            if node.type == "identifier" and node != focus and self.bindings.declaration(node) in self.objects:
                 parent = node.parent
                 _need(parent and parent.type in self.reads
                       and children(parent)[0] == node, "storage reference may escape")
@@ -208,7 +208,7 @@ class _Prefix:
         _need(array.bound is not None and array.length is not None)
         return "default-element", [(array.bound, None)]
 
-    def lookup(self, node, row):
+    def before(self, node):
         block = 0
         seen = set()
         while block not in seen:
@@ -219,15 +219,19 @@ class _Prefix:
                     value = ins.action.value
                     _need(value and _contains(value, node))
                     self.check(value, node)
-                    array, via, index = self.access(node)
-                    point = self.query.file
-                    row.update(allocation=_at(point, array.site), receiver=_at(point, via))
-                    return self.read(node, row, array, index)
+                    return
                 self.update(ins)
             edges = self.ir.succ[block]
             _need(len(edges) == 1 and edges[0][1] == "next", "nonlinear indexed prefix")
             block = edges[0][0]
         raise Unsupported("cyclic indexed prefix")
+
+    def lookup(self, node, row):
+        self.before(node)
+        array, via, index = self.access(node)
+        point = self.query.file
+        row.update(allocation=_at(point, array.site), receiver=_at(point, via))
+        return self.read(node, row, array, index)
 
 
 def resolve(query, node, row):

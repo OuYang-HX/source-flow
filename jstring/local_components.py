@@ -68,6 +68,7 @@ class _Local(_Transfer):
     selected_operand = None
     native_check = None
     indexed_native = False
+    project_parameter = None
 
     def __init__(self, limits, file, unit):
         super().__init__(limits)
@@ -137,6 +138,8 @@ class _Local(_Transfer):
             row["frame"] = frame.call
         if frame is None and node in self.formals:
             row.update(kind="parameter", index=self.formals.index(node))
+            mask, height = _PARAM, 0
+        elif frame is None and self.project_parameter and self.project_parameter(self, node, row):
             mask, height = _PARAM, 0
         elif kind := self.literal(node, self.unit.lang):
             if frame is not None and kind != "integer":

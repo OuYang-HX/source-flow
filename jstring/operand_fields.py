@@ -88,13 +88,16 @@ class _Fields(_Prefix):
         slot = self.bindings.declaration(base)
         _need(slot in self.objects, "unknown record receiver")
         record, via = self.objects[slot]
+        self.verify(record, key)
+        return record, via, key
+
+    def verify(self, record, key):
         if self.lang == "java":
             _need(key in record.declared, "field outside the supplied record")
         elif self.lang in _JS:
             _need(key != "__proto__" and key in record.cells, "expected an own data property")
         else:
             _need(key.startswith("s:"), "expected an explicit string key")
-        return record, via, key
 
     def read(self, node, row, record, key):
         _need(key in record.cells, "no verified write to this member")
