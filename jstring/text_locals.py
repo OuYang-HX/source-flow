@@ -4,9 +4,9 @@ from __future__ import annotations
 from .component_locals import _initializer
 from .decision_errors import Exhausted
 from .guard_values import expect
-from .guarded_events import _ECMA, _TS, _name
+from .name_checks import _ECMA, _TS, _name
 from .model import children
-from .predicates import parts
+from .scalar import _parts as parts
 from .ticket_returns import _binding, _one
 
 _SHAPE = "expected a fresh Boolean or text local with one initializer"

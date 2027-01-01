@@ -7,7 +7,7 @@ from .argument_sources import _CALL, _at
 from .decision_errors import Exhausted, Unsupported
 from .direct_calls import Target
 from .event_order import _Unknown
-from .guarded_events import _check, _name
+from .name_checks import _check, _name
 from .local_components import _Local, _describe
 from .model import children
 from .ticket_returns import _return_value

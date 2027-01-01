@@ -3,9 +3,9 @@ from collections import Counter
 from keyword import iskeyword
 
 from .callers import _span
-from .guarded_events import _ECMA, _TS, _check, _name
+from .name_checks import _ECMA, _TS, _check, _name
 from .model import children
-from .predicates import parts
+from .scalar import _parts as parts
 
 _SHAPE = "expected a plain scalar parameter return"
 

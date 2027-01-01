@@ -7,7 +7,6 @@ of a parameter. A finite visit does not imply eventual termination.
 from __future__ import annotations
 
 from collections import OrderedDict
-import re
 
 from tree_sitter import Node
 
@@ -17,28 +16,16 @@ from .direct_calls import Unresolved, parameters
 from .event_order import _Unknown
 from .event_protocol import ProtocolContract, _anchors, _validate
 from .model import children
+from .name_checks import _TS, _ECMA, _check, _name
 from .predicates import parts
 from .py_bindings import _Scope, _Unknown as _ScopeUnknown
 
 
-_TS = {"typescript", "tsx", "arkts"}
-_ECMA = _TS | {"javascript"}
 _TYPES = {"java": b"boolean", "python": b"bool", "go": b"bool", "c": b"_Bool", "cpp": b"bool", "rust": b"bool",
           **dict.fromkeys(_TS, b"boolean")}
 _SIMPLE = "expected a pure atomic statement"
 _TEST = "expected a condition over immutable Boolean parameters"
 _SHAPE = "expected a plain Boolean signature"
-
-
-def _check(test, reason):
-    if not test:
-        raise _Unknown(reason)
-
-
-def _name(node):
-    _check(node and node.type == "identifier" and node.end_byte - node.start_byte <= 128
-           and re.fullmatch(rb"[A-Za-z_][A-Za-z_0-9]*", node.text), "expected a simple local identifier")
-    return node.text
 
 
 def _formals(flow, file, unit, *, boolean_inputs=False):

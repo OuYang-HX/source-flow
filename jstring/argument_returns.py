@@ -5,7 +5,7 @@ from typing import NamedTuple
 from .argument_sources import ArgumentSources, _LANGUAGES, _Limit, _Query, _result
 from .direct_calls import Unresolved
 from .event_order import _Unknown
-from .guarded_events import _ECMA, _check, _name
+from .name_checks import _ECMA, _check, _name
 from .model import children
 from .structure import FUNCTIONS, _walk
 from .ticket_returns import _binding, _one, _selection

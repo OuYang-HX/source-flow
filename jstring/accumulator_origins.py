@@ -2,9 +2,9 @@
 from .argument_sources import _CALL, _at
 from .decision_errors import Exhausted, Unsupported
 from .guard_values import UnmodeledCondition
-from .guarded_events import _ECMA, _TS, _check, _name
+from .name_checks import _ECMA, _TS, _check, _name
 from .model import children, text
-from .predicates import parts
+from .scalar import _parts as parts
 from .text_locals import _declaration
 from .ticket_returns import _binding, _one
 

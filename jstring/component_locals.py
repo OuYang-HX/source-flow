@@ -1,8 +1,8 @@
 """Recognize one straight-line scalar binding per statement in a direct helper."""
 from .decision_errors import Exhausted, Unsupported
-from .guarded_events import _ECMA, _TS, _check, _name
+from .name_checks import _ECMA, _TS, _check, _name
 from .model import children
-from .predicates import parts
+from .scalar import _parts as parts
 from .ticket_returns import _binding, _number, _one, _return_expression, _signature
 
 _SHAPE = "expected a simple scalar initializer before the return"

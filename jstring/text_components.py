@@ -3,10 +3,8 @@ from .argument_returns import _actual
 from .argument_sources import _CALL
 from .decision_errors import Exhausted, Unsupported
 from .guard_values import UnmodeledCondition
-from .guarded_events import _ECMA, _TS, _check, _name
-from .predicates import parts
-from .return_text import _body, _hint
-from .text_locals import statements
+from .name_checks import _ECMA, _TS, _check, _name
+from .scalar import _parts as parts
 from .ticket_returns import _binding
 
 _NOTE = ("ordinary primitive text and concatenation, no coercion or overloads, "
@@ -48,6 +46,8 @@ def bindings(query, target, lang):
             _check(fn.parent.type == "module", _SHAPE)
         else:
             _check(fn.parent.type == "program", _SHAPE)
+    from .primitive_returns import _body, _hint
+    from .text_locals import statements
     try:
         terminal, prefix = statements(target, lang, _hint)
         value, hints, result = _body(target, lang, terminal)
