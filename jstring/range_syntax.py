@@ -75,7 +75,10 @@ class Lower:
         if lang in ("c","cpp"):
             root = fn.parent
             limit(root.end_byte<=262144 and root.descendant_count<=8192)
-            need(not root.has_error and not any(t in root.text for t in (b"#",b"??",b"%:",b"\\")),
+            # A snapshot book has already validated the complete unit and
+            # admits only explicit declaration headers before this function.
+            region = fn if self.shared.links is not None else root
+            need(not root.has_error and not any(t in region.text for t in (b"#",b"??",b"%:",b"\\")),
                  "uncertain preprocessing")
         if lang in _ECMA:
             pending = [fn.child_by_field_name("body")]

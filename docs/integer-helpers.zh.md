@@ -31,5 +31,9 @@ for view in (old,new):
 | [Python](../tests/test_range_python_links.py) | 同目录单项 `from hue import gain`、`import hue` 和别名。假定同目录为解析根，拒绝包、存根竞争和动态绑定。 |
 | [Go](../tests/test_range_go_links.py) | 同目录同包的普通函数。构建条件、测试文件、同名竞争或不明确的包成员会保留复核。 |
 | [JavaScript、TypeScript、TSX、ArkTS](../tests/test_range_ecma_links.py) | 同语法相邻模块的单项具名导入、别名和直接函数导出。需要唯一目标，不推测打包器配置、路径别名或重导出。 |
+| [C、C++](../tests/test_range_c_links.py) | 同目录同语言的 .c 或 .cpp 文件。调用前需有一致的整数原型或定义，也可用同目录、只含普通声明的双引号头文件。拒绝条件编译、宏、重载和跨文件静态函数。 |
+| [Rust](../tests/test_range_rust_links.py) | 从 main.rs 或 lib.rs 到明确声明的文件模块，可用模块限定名或单项 use 别名。跨模块只访问公开函数。 |
 
 每个返回值在独立局部环境中计算，嵌套引用按定义文件解析。契约假定给定的声明快照完整且加载无额外副作用，使用仓库相对路径。初始入口仍为单个整数参数。不能与 `callers="locals"` 合并。最多六层、24 次静态展开，沿用整数求解的状态、工作量与语法预算。递归、未解析依赖、不能确认的间接调用、超限或有未解释的执行效果时不据此过滤。
+
+[同一组 PR 回归](../tests/test_range_snapshot_review.py)覆盖十种语法。只改辅助函数的写法且输出不变时可从变化队列移出。删去定义文件后转为未知。对于 C 和 C++，假设提供的同目录源文件为本次选定的完整链接单元，未运行预处理器或链接器。

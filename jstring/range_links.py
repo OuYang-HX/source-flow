@@ -39,6 +39,10 @@ def declarations(ev,file,lang,owner,policy,*,index=False):
         from .range_go_links import Book
     elif lang in _ECMA:
         from .range_ecma_links import Book
+    elif lang in ("c","cpp"):
+        from .range_c_links import Book
+    elif lang=="rust":
+        from .range_rust_links import Book
     else:
         need(False,"unsupported snapshot integer language")
     return None,Expansion(None,finite,links=Book(ev,file,owner))
