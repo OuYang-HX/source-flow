@@ -10,6 +10,7 @@ from .review_contract import _FIELDS
 # Binding them here would load analysis implementations just to list names.
 _EXAMPLES = {
     "guarded_range": [
+        dict(selection="argument",argument=0,helpers="locals",minParameter=-20,maxParameter=30,minAllowed=0,maxAllowed=7),
         dict(selection="argument",argument=0,minParameter=-100,maxParameter=100,minAllowed=0,maxAllowed=7),
         dict(selection="where",column="tone",minParameter=-20,maxParameter=30,minAllowed=0,maxAllowed=7)],
     "boolean_contract": [

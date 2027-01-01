@@ -2,7 +2,10 @@
 import re
 
 from . import handle_guards, handle_syntax
+from .argument_sources import _CALL
+from .direct_calls import parameters
 from .model import children
+from .ticket_returns import _return_expression, _signature
 from .name_checks import _ECMA, _name
 from .predicates import parts
 from .range_program import HIGH, limit, need
@@ -25,14 +28,37 @@ def _contains(outer,inner):
     return outer.start_byte<=inner.start_byte and inner.end_byte<=outer.end_byte
 
 
+class Expansion:
+    """Share budgets, never share a symbol table or parameter slots."""
+    def __init__(self,table):
+        self.table = table
+        self.calls = self.steps = 0
+
+    def charge(self):
+        self.steps += 1
+        limit(self.steps<=128)
+
+
 class Lower:
-    def __init__(self,fn,lang,node):
+    def __init__(self,fn,lang,node,*,expansion=None,stack=()):
         self.lang,self.node = lang,node
-        self.target = node.parent
-        need(self.target and self.target.type=="expression_statement" and children(self.target)==[node],
-             "select one complete direct call")
-        params,self.rows,_ = handle_syntax.procedure(fn,lang,False)
-        need(len(params)==1,"expected one ordinary integer parameter")
+        self.shared = expansion or Expansion(None)
+        self.stack = (*stack,fn)
+        self.target = node.parent if node is not None else None
+        self.buffer = None
+        if self.target is not None:
+            need(self.target.type=="expression_statement" and children(self.target)==[node],
+                 "select one complete direct call")
+            params,self.rows,_ = handle_syntax.procedure(fn,lang,False)
+            need(len(params)==1,"expected one ordinary integer parameter")
+        else:
+            limit(fn.descendant_count<=2048)
+            params = parameters(fn,lang)
+            need(1<=len(params)<=8,"expected one to eight integer formals")
+            self.rows = children(_signature(fn,lang,params))
+            if lang=="go" and len(self.rows)==1 and self.rows[0].type=="statement_list":
+                self.rows = children(self.rows[0])
+            limit(len(self.rows)<=48)
         if lang in ("c","cpp"):
             root = fn.parent
             limit(root.end_byte<=262144 and root.descendant_count<=8192)
@@ -46,12 +72,40 @@ class Lower:
                      "unconfirmed variable binding")
                 pending.extend(children(part))
         self.parameter = position(params[0])
-        name = _name(params[0])
-        self.ids = {name:0}
-        self.fixed = {name} if lang=="rust" else set()
+        self.ids = {_name(param):i for i,param in enumerate(params)}
+        self.arity = len(params)
+        need(len(self.ids)==self.arity,"ambiguous parameter binding")
+        self.fixed = set(self.ids) if lang=="rust" else set()
         self.remaining = 512
         self.calls = 0
-        self.statements = 0
+
+    def invoke(self,node,depth):
+        need(self.shared.table is not None,"local integer helpers are disabled")
+        name,args = handle_syntax.call(node,self.lang)
+        fn = self.shared.table.get(name.decode())
+        need(fn is not None and name not in self.ids and fn not in self.stack,
+             "missing, shadowed or recursive helper")
+        self.shared.calls += 1
+        self.shared.charge()
+        limit(len(self.stack)<=6 and self.shared.calls<=24)
+        if self.lang=="python" or self.lang in _ECMA:
+            # A later local declaration can bind earlier uses, too.
+            pending = [self.stack[-1].child_by_field_name("body")]
+            while pending:
+                item = pending.pop()
+                if item.type=="identifier" and item.text==name:
+                    need(item.parent.type in _CALL and item==item.parent.child_by_field_name("function"),
+                         "ambiguous local helper name")
+                pending.extend(children(item))
+        child = Lower(fn,self.lang,None,expansion=self.shared,stack=self.stack)
+        need(len(args)==child.arity,"helper arity mismatch")
+        arguments = [self.term(a,depth+1) for a in args]
+        slot = len(self.ids)
+        limit(slot<32)
+        self.ids[slot] = slot
+        self.buffer.append(dict(op="invoke",at=position(node),target=position(fn),slot=slot,
+                                arguments=arguments,body=child.block(child.rows)))
+        return ["read",slot]
 
     def charge(self,depth):
         self.remaining -= 1
@@ -60,12 +114,15 @@ class Lower:
     def term(self,node,depth=0):
         self.charge(depth)
         kind = node.type
+        if kind in _CALL:
+            return self.invoke(node,depth)
         if kind=="identifier":
             key = _name(node)
             need(key in self.ids,"unresolved integer name")
             return ["read",self.ids[key]]
         if kind==_LITERALS.get(self.lang,"number"):
-            need(re.fullmatch(rb"0|[1-9][0-9]{0,9}",node.text) and int(node.text)<=HIGH,
+            # C-family grammars can include the minus in number_literal.
+            need(re.fullmatch(rb"-?(?:0|[1-9][0-9]{0,9})",node.text) and abs(int(node.text))<=HIGH,
                  "expected a signed decimal int32 operand")
             return ["int",int(node.text)]
         if kind=="parenthesized_expression":
@@ -90,7 +147,11 @@ class Lower:
         if op in _CONNECT:
             return [_CONNECT[op],self.test(items[0],depth+1),self.test(items[2],depth+1)]
         need(op in _COMPARE,"unsupported integer predicate")
-        return [_COMPARE[op],self.term(items[0],depth+1),self.term(items[2],depth+1)]
+        # Calls in the right side of a short-circuit test execute only there.
+        outer,self.buffer = self.buffer,[]
+        comparison = [_COMPARE[op],self.term(items[0],depth+1),self.term(items[2],depth+1)]
+        prelude,self.buffer = self.buffer,outer
+        return ["with",prelude,comparison] if prelude else comparison
 
     def store(self,row,depth):
         target,value,mode = handle_syntax.statement(row,self.lang)
@@ -115,8 +176,8 @@ class Lower:
         limit(depth<=12)
         code = []
         for row in rows:
-            self.statements += 1
-            limit(self.statements<=128)
+            self.buffer = code
+            self.shared.charge()
             if row==self.target:
                 name,args = handle_syntax.call(self.node,self.lang)
                 need(name not in self.ids and 1<=len(args)<=16,"expected a direct call with scalar arguments")
@@ -124,15 +185,25 @@ class Lower:
                 code.append(dict(op="observe",at=position(self.node),arguments=[self.term(a) for a in args],
                                  locations=[position(a) for a in args]))
                 break
+            helper = self.target is None
             if _bare_return(row,self.lang):
+                need(not helper,"value helper returned no value")
                 code.append(dict(op="exit",at=position(row)))
                 break
-            decision = handle_guards.split(row,self.lang,(),classify=self.test,bare_return=True)
+            if helper and (row.type=="return_statement" or self.lang=="rust" and
+                    (row.type=="return_expression" or row.type=="expression_statement" and
+                     _one(row).type=="return_expression" or not depth and row==rows[-1] and
+                     row.type not in ("expression_statement","let_declaration"))):
+                value = self.term(_return_expression(row,self.lang))
+                code.append(dict(op="return",at=position(row),value=value))
+                break
+            decision = handle_guards.split(row,self.lang,(),classify=self.test,bare_return=True,
+                                           value_return=helper)
             if decision is None:
                 code.append(self.store(row,depth))
                 continue
             test,_,yes,no = decision
-            inside = _contains(row,self.target)
+            inside = not helper and _contains(row,self.target)
 
             def arm(seq):
                 if inside and not any(_contains(child,self.target) for child in seq):

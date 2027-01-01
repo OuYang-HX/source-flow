@@ -9,7 +9,7 @@ _FIELDS = {
     "argument_sources": {"writes", "storage", "agreement", "helpers", "transforms", "boundary", "returns", "choices", "selection", "resolution", "effects", "operators",
                          "callerIndex", "minParameter", "maxParameter", "minAllowed", "maxAllowed"},
     "boolean_outcomes": {"inputs", "nulls"},
-    "guarded_range": {"selection", "argument", "column", "minParameter", "maxParameter", "minAllowed", "maxAllowed"},
+    "guarded_range": {"helpers", "selection", "argument", "column", "minParameter", "maxParameter", "minAllowed", "maxAllowed"},
     "boolean_contract": {"inputs", "nulls", "relation", "expected"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},

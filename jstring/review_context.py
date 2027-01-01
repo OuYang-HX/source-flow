@@ -122,6 +122,9 @@ def _fact_summary(side: dict) -> dict:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("selection","comparison","reached","below","above","minimum","maximum")})
             info["segments"] = len(fact["pieces"])
+            if "calls" in fact:
+                info.update(callCount=len(fact["calls"]),
+                            callLines=[c["site"]["line"] for c in fact["calls"][:8]])
             if "argument" in fact["policy"]:
                 info["argument"] = fact["policy"]["argument"]
         if name == "boolean_contract" and fact["complete"]:

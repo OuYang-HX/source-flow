@@ -86,6 +86,10 @@ class Machine:
             yes,no = self.split(expr[1],states,depth+1)
             return no,yes
         need(len(expr)==3)
+        if op=="with":
+            code = expr[1]
+            need(type(code) is list and code and all(step["op"]=="invoke" for step in code))
+            return self.split(expr[2],self.run(code,states,depth+1),depth+1)
         if op in ("and","or"):
             yes,no = self.split(expr[1],states,depth+1)
             if op=="and":
@@ -102,8 +106,28 @@ class Machine:
                 (yes if _COMPARE[op](_at(diff,a),0) else no).append((a,b,env))
         return merge(yes),merge(no)
 
-    def run(self,code,states,depth=0):
-        limit(depth<=12)
+    def invoke(self,step,states,depth):
+        need(self.contract.get("helpers")=="locals")
+        args,dest = step["arguments"],step["slot"]
+        need(type(args) is list and 1<=len(args)<=8 and type(dest) is int and 0<=dest<32)
+        changed = []
+        for state in states:
+            lo,hi,env = state
+            need(env[dest] is None,"helper temporary is already bound")
+            frame = tuple(self.term(a,state) for a in args)+(None,)*(32-len(args))
+            returned = []
+            residual = self.run(step["body"],[(lo,hi,frame)],depth+1,returned)
+            need(not residual,"a reachable helper path falls through")
+            cursor = lo
+            for a,b,result in merge(returned):
+                need(a==cursor and b<=hi,"incomplete helper return partition")
+                changed.append((a,b,env[:dest]+(result,)+env[dest+1:]))
+                cursor = b+1
+            need(cursor==hi+1,"incomplete helper return partition")
+        return merge(changed)
+
+    def run(self,code,states,depth=0,returns=None):
+        limit(depth<=48)
         need(type(code) is list)
         for step in code:
             self.charge(depth)
@@ -111,10 +135,20 @@ class Machine:
             op = step["op"]
             if op=="if":
                 yes,no = self.split(step["test"],states)
-                states = merge(self.run(step["then"],yes,depth+1)+self.run(step["else"],no,depth+1))
+                states = merge(self.run(step["then"],yes,depth+1,returns)
+                               +self.run(step["else"],no,depth+1,returns))
+            elif op=="invoke":
+                states = self.invoke(step,states,depth)
+            elif op=="return":
+                need(returns is not None)
+                for state in states:
+                    returns.append((*state[:2],self.term(step["value"],state)))
+                return []
             elif op=="exit":
+                need(returns is None)
                 return []
             elif op=="observe":
+                need(returns is None)
                 args = step["arguments"]
                 i = self.contract["argument"]
                 need(type(args) is list and i<len(args)<=16)
