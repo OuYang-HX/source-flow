@@ -254,6 +254,12 @@ def _fact_summary(side: dict) -> dict:
             if "conditions" in fact:
                 info.update(valueDependencies=fact["valueDependencies"],
                             conditionDependencies=fact["conditionDependencies"])
+        if (name in ("argument_dependency", "argument_policy") and fact["complete"]
+                and fact.get("conditions") == "outcomes"):
+            info.update(conditions="outcomes", structuralDependencies=fact["structuralDependencies"],
+                        equivalentValues=len(fact["equivalentValues"]), nativeReadSites=len(fact["nativeReadSites"]))
+            if "pairedObservation" in fact:
+                info["pairedLine"] = fact["pairedObservation"]["peer"]["line"]
         if name == "argument_relation" and fact["complete"]:
             failed = [axis for k, axis in enumerate(fact["axes"]) if any(not row[k] for row in fact["tests"])]
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,

@@ -1,0 +1,119 @@
+{
+  "engine": "285794d976919260965e22d0a9d259b563ca2d5dc35a814e5c5b5022a50fef8f",
+  "raw": "2c3e2692a53c4cd5d756f53ec6091887aa55413e61a20644a92f32e761a3710f",
+  "registration": {
+    "prior": "0e87d021163f0e1409d90ef07887b6bb3296af1a72ddb8de536d2e66e325129b",
+    "question": {
+      "conditions": "outcomes",
+      "inputs": "parameters-and-fields",
+      "writes": "local"
+    },
+    "script": "d4fe7056edf96828301534a7a30c806008bef82038b19e84bcd12733349c2e27",
+    "source": {
+      "baseline": {
+        "options": {
+          "conditions": "definitions",
+          "inputs": "parameters-and-fields",
+          "writes": "local"
+        },
+        "roster": {
+          "harness": "0e889aecec1842e4bbec79f014504b46c0d59d80ec61187fe7af7c094a0a465f",
+          "inputs": "5d971d42e855b82eae154209ab7885a67f280653e8f860d2af3e952e49489677",
+          "locator": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+          "selector": "a90e4e455eeff783f7ec0a56e1a258c932d0740bd3d8ae2fe61bd209e82a7c04",
+          "upstream": "916bdac9f17b25f4edf6c53151589d7ab560f9fb"
+        },
+        "script": "8b1b81c88db1cd4355c374c852d28a760b070a25b90db6cddc489375e7aa29f9",
+        "selector": "e80531a683581ab5324e80b49c396ae9d6ca8dca06d7f22c31cfa34162b615da",
+        "storage": [
+          "fields",
+          "indexed"
+        ]
+      },
+      "contract": {
+        "conditions": "observation",
+        "inputs": "parameters-and-fields",
+        "writes": "local"
+      },
+      "script": "a21463cfe7da575146eed33f93067d667fbe7f02f8bc423cb96497692665085c",
+      "source": "7ffdf798c813b7c513efec920dee660162d079fe25d3cc6853ea704b3e23af3d"
+    }
+  },
+  "scores": {
+    "counts": {
+      "calls": 11,
+      "conflicts": 0,
+      "lost": 0,
+      "merged": 1,
+      "pairs": 2
+    },
+    "outcomes": {
+      "calibration": {
+        "absent": 5,
+        "eligiblePositive": 4,
+        "inputs": 9,
+        "located": 9,
+        "present": 4,
+        "selected": 4,
+        "tn": 5,
+        "tp": 4
+      },
+      "heldout": {
+        "absent": 1,
+        "eligiblePositive": 0,
+        "inputs": 1,
+        "located": 1,
+        "selected": 0,
+        "tn": 1
+      },
+      "total": {
+        "absent": 6,
+        "eligiblePositive": 4,
+        "inputs": 10,
+        "located": 10,
+        "present": 4,
+        "selected": 4,
+        "tn": 6,
+        "tp": 4
+      }
+    },
+    "prior": {
+      "calibration": {
+        "absent": 3,
+        "eligiblePositive": 4,
+        "fp": 2,
+        "inputs": 9,
+        "located": 9,
+        "positiveOnNegative": 2,
+        "present": 6,
+        "selected": 6,
+        "tn": 3,
+        "tp": 4
+      },
+      "heldout": {
+        "absent": 1,
+        "eligiblePositive": 0,
+        "inputs": 1,
+        "located": 1,
+        "selected": 0,
+        "tn": 1
+      },
+      "total": {
+        "absent": 4,
+        "eligiblePositive": 4,
+        "fp": 2,
+        "inputs": 10,
+        "located": 10,
+        "positiveOnNegative": 2,
+        "present": 6,
+        "selected": 6,
+        "tn": 4,
+        "tp": 4
+      }
+    }
+  },
+  "timesNs": {
+    "fields": 20445034,
+    "indexed": 3735645
+  }
+}

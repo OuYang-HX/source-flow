@@ -27,7 +27,7 @@ def indices(mask, size):
     return [i for i in range(size) if mask & (1 << i)]
 
 
-def dependencies(nodes, roots, slots, *, conditions=False):
+def dependencies(nodes, roots, slots, *, conditions=False, merged=()):
     """Project a checked acyclic graph, retaining every incoming call alternative."""
     known = {}
 
@@ -51,6 +51,8 @@ def dependencies(nodes, roots, slots, *, conditions=False):
                         raise Unsupported("incomplete alternatives or controlling predicates")
                 value = guard = 0
                 for pos, edge in enumerate(edges):
+                    if pos >= count and i in merged:
+                        continue
                     data, tests = project(edge["to"])
                     if pos < count:
                         value |= data
@@ -219,8 +221,14 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
         query.direct_names = query.eager = True
         query.search = Search(callers)
         query.excluded_calls = None
-        occurrence = contract.get("conditions") == "observation"
+        outcomes = contract.get("conditions") == "outcomes"
+        occurrence = outcomes or contract.get("conditions") == "observation"
         guards = query.observation(node, returning=returning) if occurrence else ()
+        if outcomes:
+            from . import equivalent_outcomes as eq
+            twin = eq.paired(query, node, guards, actuals, returning)
+            exemptions = (eq.native_reads(query, node)
+                          if lang == "cpp" and not returning and not query.storage else [])
         roots, _ = query.trace_roots(args + guards, True)
         pending(query)
         if _arrival is not None:
@@ -233,6 +241,11 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
         if occurrence:
             masks, tests, presence = with_occurrence(masks, tests, len(args))
             values = values[:len(args)]
+            if outcomes:
+                structural = masks
+                equivalent = eq.values(query, callers.ev._data)
+                if equivalent or twin:
+                    masks, values, tests, presence = eq.project(query.nodes, roots, slots, len(args), equivalent, twin)
             roots, controls = roots[:len(args)], roots[len(args):]
     except (Exhausted, CallerIndexExhausted, IndexLimit, SyntaxIndexExhausted, _Limit, RecursionError) as exc:
         return dict(unknown(str(exc) or "dependency expansion limit exceeded"), status="exhausted")
@@ -292,6 +305,16 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
             result["assumptions"][2] = "ordinary acyclic control of definitions and this statement, no hidden events"
             if returning:
                 result["assumptions"][-1] = "selected return value and whether this return runs, not other return values"
+    if outcomes:
+        result.update(structuralDependencies=structural, equivalentValues=equivalent,
+                      nativeReadSites=exemptions, evidenceSizes=[len(equivalent), int(bool(twin)), len(exemptions)])
+        if twin:
+            result.update(pairedObservation=twin)
+        result["assumptions"][3] = "same primitive values and identical direct observations across two exclusive arms"
+        if returning:
+            result["assumptions"][-1] = "selected return outcome, including an explicitly paired sibling if present"
+        if exemptions:
+            result["assumptions"].append("C++ reads at call entry, no hidden writes before the selected operand")
     if _plans is not None:
         if len(_plans) >= 4:
             _plans.pop(next(iter(_plans)))

@@ -68,7 +68,7 @@ def _storage(fact, row, edges):
                 or any(type(v) is not bool for v in flags)):
             return False
     if "valueCount" in row:
-        if (fact.get("conditions") not in ("definitions", "observation") or kind not in ("element", "field")
+        if (fact.get("conditions") not in ("definitions", "observation", "outcomes") or kind not in ("element", "field")
                 or type(count) is not int or not 2 <= count <= 16 or not 1 <= len(edges) - count <= 8
                 or any("definition" in e for e in edges[count:])):
             return False
@@ -141,7 +141,7 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
                     or row["comparison"] != "literal-only"):
                 return "unverified"
         elif dependency and kind in ("guarded-values", "predicate"):
-            if fact.get("conditions") not in ("definitions", "observation"):
+            if fact.get("conditions") not in ("definitions", "observation", "outcomes"):
                 return "unverified"
             if kind == "predicate":
                 from . import definition_conditions as predicates

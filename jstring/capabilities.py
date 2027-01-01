@@ -73,6 +73,7 @@ _EXAMPLES = {
                             dict(entry="draw", inputMask=1, outputMask=1, storage="fields", writes="local", inputs="parameters-and-fields"),
                             dict(entry="draw", inputMask=1, outputMask=1, selection="return"),
                             dict(entry="draw", inputMask=1, outputMask=1, conditions="observation"),
+                            dict(entry="draw", inputMask=1, outputMask=1, conditions="outcomes"),
                             dict(entry="draw", entryFile="src/panel.py", inputMask=3, outputMask=2, conditions="definitions")],
     "argument_policy": [dict(entry="draw", allow=[1, 2], baseline=[3, 2]),
                         dict(entry="draw", entryFile="drawing.py", storage="indexed",

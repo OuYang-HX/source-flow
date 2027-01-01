@@ -290,8 +290,8 @@ def _bind(ev, file, node, fact, obj):
                      "expected a single return expression as output")
             keys.append("selection")
         if "conditions" in obj:
-            _require(type(obj["conditions"]) is str and obj["conditions"] in ("definitions", "observation"),
-                     "expected definition or observation conditions")
+            _require(type(obj["conditions"]) is str and obj["conditions"] in ("definitions", "observation", "outcomes"),
+                     "expected definition, observation or outcome conditions")
             keys.append("conditions")
         if "entryFile" in obj:
             _file(obj["entryFile"])

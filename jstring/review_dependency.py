@@ -173,7 +173,7 @@ def _writes(f, nodes, lang):
 
 
 def _guards(f, nodes, entry, site):
-    if f.get("conditions") != "observation":
+    if f.get("conditions") not in ("observation", "outcomes"):
         if "observationGuards" in f or "occurrenceDependencies" in f:
             raise Unsupported("unexpected guard evidence")
         return []
@@ -269,7 +269,7 @@ def check(f, side, path, *, policy=False):
                 return "unverified", None
         conditions = "conditions" in f
         all_roots = roots + _guards(f, nodes, entry, site)
-        if (conditions and f.get("conditions") not in ("definitions", "observation") or
+        if (conditions and f.get("conditions") not in ("definitions", "observation", "outcomes") or
                 _graph(f, path, arguments[selected[0]]["byteOffset"], roots=all_roots, dependency=True)):
             return "unverified", None
         if not _writes(f, nodes, side["language"]):
@@ -278,9 +278,16 @@ def check(f, side, path, *, policy=False):
                 and not all(_native_field(row) for row in nodes)):
             return "unverified", None
         result, values, guards = dependencies(nodes, all_roots, parameters, conditions=conditions)
-        if f.get("conditions") == "observation":
+        outcomes = f.get("conditions") == "outcomes"
+        if not outcomes and any(k in f for k in ("structuralDependencies", "equivalentValues",
+                                                "pairedObservation", "nativeReadSites", "evidenceSizes")):
+            return "unverified", None
+        if outcomes or f.get("conditions") == "observation":
             result, guards, presence = with_occurrence(result, guards, len(roots))
             values = values[:len(roots)]
+            if outcomes:
+                from .equivalent_outcomes import replay
+                result, values, guards, presence = replay(f, side, nodes, all_roots, parameters, len(roots), result)
             if f["occurrenceDependencies"] != presence:
                 return "unverified", None
         for key, expected in (("valueDependencies", values), ("conditionDependencies", guards)):
