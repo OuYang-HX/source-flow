@@ -70,7 +70,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "class_chart": "73e56d2e67e95f7630a75e36f610178d4361f702064d5a48441d2bf56c052d0a",
           "paper_region": "d33c164dbe19a61bf2183128be705bd1bd3359faf3868ad41300781d42f22a83",
           "strip_loop": "3ff920ceeb076b6331253537e8e70afa85292dc93c8ab2d9183355c24cc9d6bf",
-          "ink_shape": "5f210cdc472eb75b17ea7da40413f0bde8513783de7ac23490bd495026fb5758"}
+          "ink_shape": "5f210cdc472eb75b17ea7da40413f0bde8513783de7ac23490bd495026fb5758",
+          "ink_layout": "8e7c1f2fe03538d7f11ce275d39374df832dee1a16f7d112dc8c9aa27bf52c3c"}
 
 
 def measures(folder):

@@ -1,0 +1,1340 @@
+[
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "counted",
+      "schema": {
+        "properties": {
+          "shade": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cwe": 230,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "counted",
+      "schema": {
+        "properties": {
+          "shade": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cwe": 230,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "go-composite",
+      "schema": {
+        "properties": {
+          "shade": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cwe": 230,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "java-collections",
+      "schema": {
+        "properties": {
+          "shade": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cwe": 230,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "pairs",
+      "schema": {
+        "properties": {
+          "shade": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cwe": 230,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "sqlite-json",
+      "schema": {
+        "properties": {
+          "shade": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cwe": 230,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "invocation",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "counted",
+      "schema": {
+        "properties": {
+          "width": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "cwe": 241,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "counted",
+      "schema": {
+        "properties": {
+          "width": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "cwe": 241,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "go-composite",
+      "schema": {
+        "properties": {
+          "width": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "cwe": 241,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "java-collections",
+      "schema": {
+        "properties": {
+          "width": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "cwe": 241,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "pairs",
+      "schema": {
+        "properties": {
+          "width": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "cwe": 241,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "sqlite-json",
+      "schema": {
+        "properties": {
+          "width": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "cwe": 241,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "invocation",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "counted",
+      "schema": {
+        "properties": {
+          "inks": {
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        }
+      }
+    },
+    "cwe": 229,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "counted",
+      "schema": {
+        "properties": {
+          "inks": {
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        }
+      }
+    },
+    "cwe": 229,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "go-composite",
+      "schema": {
+        "properties": {
+          "inks": {
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        }
+      }
+    },
+    "cwe": 229,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "java-collections",
+      "schema": {
+        "properties": {
+          "inks": {
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        }
+      }
+    },
+    "cwe": 229,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "pairs",
+      "schema": {
+        "properties": {
+          "inks": {
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        }
+      }
+    },
+    "cwe": 229,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "sqlite-json",
+      "schema": {
+        "properties": {
+          "inks": {
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        }
+      }
+    },
+    "cwe": 229,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "invocation",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "counted",
+      "schema": {
+        "required": [
+          "paper",
+          "ink"
+        ],
+        "type": "object"
+      }
+    },
+    "cwe": 233,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "counted",
+      "schema": {
+        "required": [
+          "paper",
+          "ink"
+        ],
+        "type": "object"
+      }
+    },
+    "cwe": 233,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "go-composite",
+      "schema": {
+        "required": [
+          "paper",
+          "ink"
+        ],
+        "type": "object"
+      }
+    },
+    "cwe": 233,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "java-collections",
+      "schema": {
+        "required": [
+          "paper",
+          "ink"
+        ],
+        "type": "object"
+      }
+    },
+    "cwe": 233,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "pairs",
+      "schema": {
+        "required": [
+          "paper",
+          "ink"
+        ],
+        "type": "object"
+      }
+    },
+    "cwe": 233,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "sqlite-json",
+      "schema": {
+        "required": [
+          "paper",
+          "ink"
+        ],
+        "type": "object"
+      }
+    },
+    "cwe": 233,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "invocation",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "counted",
+      "schema": {
+        "items": {
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "cwe": 239,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "counted",
+      "schema": {
+        "items": {
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "cwe": 239,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "go-composite",
+      "schema": {
+        "items": {
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "cwe": 239,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "java-collections",
+      "schema": {
+        "items": {
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "cwe": 239,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "pairs",
+      "schema": {
+        "items": {
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "cwe": 239,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "sqlite-json",
+      "schema": {
+        "items": {
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "cwe": 239,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "invocation",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "counted",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "level": true,
+          "tone": true
+        },
+        "type": "object"
+      }
+    },
+    "cwe": 236,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "counted",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "level": true,
+          "tone": true
+        },
+        "type": "object"
+      }
+    },
+    "cwe": 236,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "go-composite",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "level": true,
+          "tone": true
+        },
+        "type": "object"
+      }
+    },
+    "cwe": 236,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "java-collections",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "level": true,
+          "tone": true
+        },
+        "type": "object"
+      }
+    },
+    "cwe": 236,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "constructors": {
+        "array": "series",
+        "boolean": "flag",
+        "integer": "whole",
+        "null": "blank",
+        "object": "record",
+        "string": "text"
+      },
+      "index": 0,
+      "layout": "pairs",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "level": true,
+          "tone": true
+        },
+        "type": "object"
+      }
+    },
+    "cwe": 236,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "layout": "sqlite-json",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "level": true,
+          "tone": true
+        },
+        "type": "object"
+      }
+    },
+    "cwe": 236,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "invocation",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

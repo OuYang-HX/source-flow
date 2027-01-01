@@ -1,0 +1,41 @@
+id: call-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: call-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: call-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: call-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: method_invocation
+---
+id: call-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: call-sql
+language: sql
+severity: info
+message: Observe this syntax node
+rule:
+  kind: invocation

@@ -12,10 +12,15 @@ _ASSUMPTIONS = ("JSON data model with ordinary own fields and arrays, Unicode sc
 
 def bind(obj):
     from .contracts import _int, _require, _shape
-    _shape(obj,"index","schema")
+    extra = {}
+    if "layout" in obj:
+        from .shape_layout import options
+        extra = options(obj)
+    else:
+        _shape(obj,"index","schema")
     _int(obj["index"],0,7)
     _require(type(obj["schema"]) in (dict,bool),"expected an object or boolean schema")
-    return dict(index=obj["index"],schema=spec.checked_copy(obj["schema"]))
+    return dict(index=obj["index"],schema=spec.checked_copy(obj["schema"]),**extra)
 
 
 def unknown(reason):
@@ -23,10 +28,12 @@ def unknown(reason):
                 assumptions=[],reasons=[reason])
 
 
-def _tag(tag,index,rule,lengths,shape,site,argument,data):
+def _tag(tag,index,rule,lengths,shape,site,argument,data,layout):
     payload = [tag,index,rule,lengths,shape,site["byteOffset"],argument["byteOffset"]]
     if data is not None:
         payload.append(data)
+    if layout:
+        payload.append(layout)
     return spec.digest(payload)
 
 
@@ -35,7 +42,14 @@ def describe(view,file,node,lang,*,contract):
         schema = contract["schema"]
         rule,fields,domain = spec.compile_schema(schema)
         index = contract["index"]
-        arg,value = shape_source.read(node,lang,index)
+        assumptions = list(_ASSUMPTIONS)
+        layout = {}
+        if "layout" in contract:
+            from . import shape_layout
+            arg,value,layout = shape_layout.read(node,lang,index,contract)
+            assumptions.append(shape_layout.ASSUMPTIONS[contract["layout"]])
+        else:
+            arg,value = shape_source.read(node,lang,index)
         shape,data = domain.project(value,fields)
         lengths = [len(k) for k in fields]
         result = spec.solve(rule,shape,lengths,domain,data)
@@ -46,9 +60,9 @@ def describe(view,file,node,lang,*,contract):
         if domain.annotations:
             result["annotations"] = sorted(domain.annotations)
         return dict(kind="value-schema",complete=True,status="solved",reasons=[],site=site,
-                    argument=argument,index=index,assumptions=list(_ASSUMPTIONS),schemaTag=tag,
+                    argument=argument,index=index,assumptions=assumptions,schemaTag=tag,**layout,
                     schema=rule,lengths=lengths,shape=shape,
-                    evidenceTag=_tag(tag,index,rule,lengths,shape,site,argument,data),**result)
+                    evidenceTag=_tag(tag,index,rule,lengths,shape,site,argument,data,layout),**result)
     except (RecursionError,Exhausted):
         return dict(unknown("value schema budget exceeded"),status="exhausted")
     except Unsupported as exc:
@@ -64,8 +78,19 @@ def check(f,side,path):
     index,tag = f.get("index"),f.get("schemaTag")
     site,argument = f.get("site"),f.get("argument")
     shape,lengths = f.get("shape"),f.get("lengths")
+    assumptions = list(_ASSUMPTIONS)
+    layout = {}
+    if "layout" in f:
+        from . import shape_layout
+        try:
+            layout = shape_layout.evidence(f,side["language"])
+        except Unsupported:
+            return fail
+        assumptions.append(shape_layout.ASSUMPTIONS[layout["layout"]])
+    elif side["language"] not in shape_source.LANGUAGES:
+        return fail
     if (f.get("comparison")!="absent" or f.get("valid") is not True or "issue" not in f
-            or f["assumptions"]!=list(_ASSUMPTIONS) or side["language"] not in shape_source.LANGUAGES
+            or f["assumptions"]!=assumptions
             or type(index) is not int or not 0<=index<=7 or type(tag) is not str
             or not re.fullmatch("[0-9a-f]{64}",tag) or type(f.get("evidenceTag")) is not str
             or not _point(side,path) or side.get("matchByteOffset")!=side["byteOffset"]
@@ -81,9 +106,9 @@ def check(f,side,path):
         keys = {"k"+str(i) for i in range(len(lengths))}
         if (f["schema"]!=rule or not set(fields)<=keys or not domain.active and set(fields)!=keys
                 or f.get("annotations",[])!=sorted(domain.annotations)
-                or _tag(tag,index,rule,lengths,shape,site,argument,data)!=f["evidenceTag"]
+                or _tag(tag,index,rule,lengths,shape,site,argument,data,layout)!=f["evidenceTag"]
                 or any(f.get(k)!=v for k,v in result.items())):
             return fail
     except (RecursionError,ValueError):
         return fail
-    return None,(index,tag,rule)
+    return None,(index,tag,rule,layout.get("layoutTag"))
