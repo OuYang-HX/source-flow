@@ -16,7 +16,7 @@
     "windows/names/large.json.gz": "bf4dd465aa5e1112ca096de07e9836b5c2be16db4f5a019d0c1941365b2b4462",
     "windows/names/medium.json.gz": "0bd77952290a6c7d9819ecaad69a2b88180fbd75300d21ce38326716deb62abb",
     "windows/names/small.json.gz": "6906cf84c56ff77390ec9341631196fdd70cfcf59f8b13f0dc1cebc5588e18c7",
-    "windows/rolling/pairs.json": "938572cd4ec481a5ebc9a83dd751e0e0c04146a15b66bb4b2107226ec26d59c3"
+    "windows/rolling/pairs.json": "623e15f8335c9984098e489d9d6a39710ea98e40dcdad5fd4ac615f32a616ad4"
   },
   "measurements": {
     "linux-a": {
@@ -40,6 +40,7 @@
       "tree": "cbffbbd07241ec93170507d03f2bd6f34288b1a9"
     }
   },
+  "originalCRLF": {"windows/rolling/pairs.json": "938572cd4ec481a5ebc9a83dd751e0e0c04146a15b66bb4b2107226ec26d59c3"},
   "replay": {
     "arch": "x86_64",
     "astGrep": "ast-grep 0.51.4",

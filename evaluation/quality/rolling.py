@@ -128,7 +128,7 @@ def session(output: Path) -> dict:
         pairs.append(pair)
     raw = dict(seed=SEED, system=sys.platform, python=list(sys.version_info[:3]),
                tickets=tickets, pairs=pairs)
-    (output / "pairs.json").write_text(json.dumps(raw, indent=2), encoding="utf-8")
+    (output / "pairs.json").write_bytes(json.dumps(raw, indent=2).encode("utf-8"))
     return summary(output)
 
 

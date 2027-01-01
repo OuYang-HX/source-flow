@@ -33,7 +33,7 @@
 
 在另一台 Linux 上用 ast-grep 0.51.4 重放 [0.75](operands.md) 五组共 726 道教学题。原选区、答案和评分摘要全部一致。四组实参题中的 396 道另加 `callerIndex="by-name"`，核对单独、正序和逆序请求。排除索引工作量元数据后，完整结论及证据无差异。累计收录 1,228 处调用，检查 900 处候选。14 道 C++ 普通未决仍保留。所有题目已见，不增加 CWE 覆盖或留出成绩。
 
-两项耗时均排除进程启动、Git 读取、扫描和模型。输入清单选项 `--files-from` 另做平台测试。参见[固定方法](canopy_plan.md)、[核对清单](results/canopy/verification.json)、[逐组计分](results/canopy/scores.json)和[完整耗时](results/canopy/timings.json)。离线读取原始记录并重算可运行以下命令。
+两项耗时均排除进程启动、Git 读取、扫描和模型。输入清单选项 `--files-from` 另做平台测试。参见[固定方法](canopy_plan.md)、[核对清单](results/canopy/verification.json)、[逐组计分](results/canopy/scores.json)和[完整耗时](results/canopy/timings.json)。Windows 滚动计时原件由系统写入 CRLF。随仓文本按 Git 约定统一为 LF，清单中保留原件及仓库文件两个 SHA-256 值，读数未变。离线读取原始记录并重算可运行以下命令。
 
 ```sh
 python -m evaluation.quality.canopy_study check
