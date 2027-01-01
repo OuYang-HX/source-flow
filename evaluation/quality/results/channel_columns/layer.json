@@ -1,0 +1,107 @@
+[
+  {
+    "contract": {
+      "allow": [
+        1,
+        2,
+        4
+      ],
+      "baseline": [
+        3,
+        6,
+        5
+      ],
+      "entry": "swatch",
+      "selection": "columns"
+    },
+    "cwe": 213,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "statement",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "projection-sql",
+    "selector": "columns.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        7,
+        5,
+        4
+      ],
+      "baseline": [
+        7,
+        5,
+        4
+      ],
+      "entry": "swatch",
+      "selection": "columns"
+    },
+    "cwe": 497,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "statement",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "projection-sql",
+    "selector": "columns.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allow": [
+        0,
+        1,
+        6
+      ],
+      "baseline": [
+        0,
+        1,
+        6
+      ],
+      "entry": "swatch",
+      "selection": "columns"
+    },
+    "cwe": 1295,
+    "exact": 8,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "statement",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "projection-sql",
+    "selector": "columns.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

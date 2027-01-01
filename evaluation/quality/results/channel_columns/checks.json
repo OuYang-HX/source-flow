@@ -1,0 +1,47 @@
+{
+  "engine": "88cd6e2044c2ad765547618ef25b7152c32fb944d3cc5eeabce41e7ba9f28332",
+  "prior": {
+    "raw": "c353ea79a0f7d4068ba78c51dc70596eb184b2898525e6f043952af5adeb88c6",
+    "scores": "11ac8bba0bb538b9009cc452a0f6e13367aedcaa7edfe9c16c9d7cce676ff2e6",
+    "timesNs": {
+      "plain": 1305087,
+      "queue": 2227129,
+      "review": 11375938
+    }
+  },
+  "raw": "455e2517385b3504b033f37d4ee6a04671d089b8e438ace4ad5d38a00123bc20",
+  "registration": {
+    "cases": "3a9c84ad17cb43d3fb5b34688d0b12a8f755721002e526aa544a241fe5503289",
+    "models": {
+      "board": 497,
+      "gallery": 213,
+      "trace": 1295
+    },
+    "original": "13335d4ed038cce004a60a59d22cf2f1e9f34d31677b20b2cd9014ce5653a8cf",
+    "scripts": {
+      "channel_columns_cases.py": "4063cc36930cf84afa6257b668820503d171e5da46ab057c5add717e7b5b0aa9",
+      "channel_columns_study.py": "b22bd6f3419b5c191c118eb82258b43a38ac0dc7284331c88bc65a04e7dc4732",
+      "channel_map_cases.py": "59aa54b80652ebafa5503869d4e3a704faa07d212a9370a078aead5025d17b01",
+      "channel_map_study.py": "03c4e1a0c413d411c33f8890250677eac2428071ab075c7cb110b063a0e92446",
+      "column_pass_cases.py": "42c06fe62462d97d79234bc282989ca025d3ceccb0516599f3a9b1a6611a9c97",
+      "column_pass_study.py": "44012aff07c4a3c2e07265d58ea1d6c3c3e99ef8dcdfa5df6872f566fde6038a",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "record_panel.py": "3457b9735cf50bdab30dd2ebf8c275adda59fd7ec0f254543bfc7624dfac92ac"
+    },
+    "selector": {
+      "anchors": 36,
+      "files": 36,
+      "inputs": "3f390b53043c7d8774060b4e0690ce08bbdb81d127ecdcfccf5e6df337e36730",
+      "selectors": "3bb25ccef005bd0a7a30913dbe1743dba6bfa743f9727675258360ffc546da36"
+    }
+  },
+  "scores": "d9d5cd21e39cea8bcdd1fe232655d7632a5b02029e40314a76355d9eaa07a16a",
+  "timesNs": {
+    "locate": 60727675,
+    "plain": 1091251,
+    "queue": 26742768,
+    "review": 62176759
+  }
+}
