@@ -75,7 +75,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "ink_json_fixed": "90d9845bc9a12bc9ae3514ef5fc0583f758a2056d0767db080ace3d818c79693",
           "ink_json_sql": "758ed8cd327a1760e3106a187c2800dcf438247d8114f298d00b7429417ebea7",
           "pen_tail": "c4a55b5682b79f73ce7ba69fe16a894b81cb5e04d6569c0950105d7e4d1a8fca",
-          "pen_sql": "4371d0e17e6498b84f97635398106dcd7f070fb4cdfb724d4f22737a37556ee8"}
+          "pen_sql": "4371d0e17e6498b84f97635398106dcd7f070fb4cdfb724d4f22737a37556ee8",
+          "panel_base": "3a86237557d706ddc0cc256ee836b87331787b1cdf2bdd58a589a1bffb5f63a3"}
 
 
 def measures(folder):

@@ -347,8 +347,15 @@ def _fact_summary(side: dict) -> dict:
             if fact.get("annotations"):
                 info["annotations"] = fact["annotations"]
         if name == "class_hierarchy" and fact["complete"]:
-            info.update(conditional=True, model=fact["model"], comparison=fact["comparison"],
-                        depth=fact["depth"], children=fact["children"])
+            info.update(conditional=True, model=fact["model"], comparison=fact["comparison"], depth=fact["depth"])
+            if fact.get("scope")=="java-ancestors":
+                info.update(derived=fact["derived"],base=fact["baseSite"])
+                if "fields" in fact:
+                    info.update(fieldCount=len(fact["fields"]),exposed=len(fact["exposed"]))
+                    if fact["exposed"]:
+                        info["example"] = fact["fields"][fact["exposed"][0]]["site"]
+            else:
+                info["children"] = fact["children"]
             for key in ("maximum", "concreteBases", "polymorphic", "virtualDestructor", "diagnostic"):
                 if key in fact:
                     info[key] = fact[key]

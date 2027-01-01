@@ -1,0 +1,52 @@
+[
+  {
+    "contract": {
+      "base": "PanelBase",
+      "model": "ancestry"
+    },
+    "cwe": 104,
+    "exact": 12,
+    "fact": "class_hierarchy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 16,
+    "kind": "class_declaration",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 6,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "type-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "base": "PanelBase",
+      "model": "privateFields"
+    },
+    "cwe": 608,
+    "exact": 12,
+    "fact": "class_hierarchy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 16,
+    "kind": "class_declaration",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 6,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "type-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

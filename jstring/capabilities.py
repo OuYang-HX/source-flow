@@ -150,7 +150,8 @@ _EXAMPLES = {
                      *(dict(index=0, schema={"type":"array"}, layout=layout, constructors=dict(
                          object="record",array="series",integer="whole",string="text",boolean="flag",null="blank"))
                        for layout in ("counted","pairs"))],
-    "class_hierarchy": [dict(model=m, maximum=2) for m in ("depth", "children")] +
+    "class_hierarchy": [dict(model=m, base="Panel") for m in ("ancestry","privateFields")] +
+                       [dict(model=m, maximum=2) for m in ("depth", "children")] +
                        [dict(model=m) for m in ("concreteBases", "parentDestructor", "virtualDestructor", "destructorAccess")],
     "call_progress": [dict(model="boolean")],
     "event_requirement": [dict(target="show", initial=0, allowed=[1], events={"shade":[1,1]}),
