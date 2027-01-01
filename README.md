@@ -1,4 +1,4 @@
-# source-flow 0.109.0
+# source-flow 0.110.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -84,6 +84,7 @@
 | [`binding_paths`](evaluation/quality/binding_paths.md) | 到达这个 Python 读取位置的执行分支里，哪些给局部名赋过值？ | 单函数，区分已赋值、缺失、两者都有和未知 |
 | [`event_order`](evaluation/quality/event_order.md) | 到达一个语句时，另一个语句是否已经执行？ | 十种过程语法的普通语句路径，含 [Rust 的限定子集](evaluation/quality/rust_events.md)。指定前序位置，区分首次与再次到达。[批内复用与错误分类](evaluation/quality/hue.md)保留每个请求的独立校验 |
 | [`comparands`](jstring/comparands.py) | 比较两侧的语法结构是否相同？ | 十一种语法，保留操作数位置，不推导值、纯度或真假 |
+| [`sql_lineage`](evaluation/quality/public_lineage.md) | 这条 SELECT 或 INSERT SELECT 的每个输出读了哪些列？ | SQL 按位置绑定 CTE、派生表、限定 JOIN 与 UNION，不查询数据库 |
 | [`sql_projection`](evaluation/quality/sql_projection.md) | 这个排序或分组引用对应哪一个投影项？ | PostgreSQL 直接序号或独立名称。需要数据库元数据才能判定时保留未知 |
 | [`copy_members`](evaluation/quality/copy_members.md) | 这个类的复制构造与赋值如何声明？ | C++23 顶层无继承类的有限成员，分别给出形式、删除条件和位置 |
 | [`text_comparison`](evaluation/quality/text_comparison.md) | 比较了整段文本还是一个范围？ | Python、Java、Go 已知文本。可要求全文相等并验证匹配结果 |
@@ -600,6 +601,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.110 SQL 列来源](evaluation/quality/public_lineage.md)对照 SQLLineage 的 105 处独立断言，47 处端点集合完全一致，58 处未知。
 
 [0.109 SQL 输出列倒查](evaluation/quality/column_pass.md)支持显式输入列、非递归 CTE 与派生表。36 条教学语句中待审 36 → 26，留出组仍有 4 个常规未知。
 

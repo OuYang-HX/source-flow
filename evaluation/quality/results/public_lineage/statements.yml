@@ -1,0 +1,6 @@
+id: lineage-sql
+language: sql
+severity: info
+message: Observe this syntax node
+rule:
+  kind: statement

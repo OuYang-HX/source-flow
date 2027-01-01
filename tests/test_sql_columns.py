@@ -40,6 +40,15 @@ class SQLColumns(TestCase):
             self.assertEqual(fact(DIRECT, prefix=prefix, tail=tail, entry="p")["dependencies"], [2])
         self.assertEqual(fact(DIRECT.replace("p.y", "3"), entry="p")["dependencies"], [0])
 
+    def test_renamed_prefix_preserves_remaining_slots(self):
+        for sql in ("WITH src (x,y,z) AS (SELECT a,b,c FROM ink), "
+                    "board(i) AS (SELECT z,y,x FROM src) SELECT i,y FROM board",
+                    PREFIX+" SELECT a,c FROM src AS stage(b,c,a)",
+                    PREFIX+" SELECT i,y FROM (SELECT z,y,x FROM src) AS stage(i)"):
+            self.assertEqual(fact(sql, outputMask=3)["dependencies"], [4, 2])
+        for suffix in (" AS s(y)", " AS s(i,j,k,l)", " AS s(i,i)"):
+            self.assertEqual(fact(PREFIX+" SELECT i FROM src"+suffix)["comparison"], "unknown")
+
     def test_no_catalog_or_guessing(self):
         for rename in ("q.y", "p.*", "p.z", "mix(p.y)", '"y"', "p.y::text"):
             with self.subTest(rename=rename):

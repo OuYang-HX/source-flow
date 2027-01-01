@@ -1,0 +1,83 @@
+{
+  "engine": "bf103105df96842640d815d0a40f601db0dd7cb123dbfd5ba5638496e6667da0",
+  "receipt": "378bf2b619dcae4431b4bf74782c589a678d770cae5d0fd694ca657fd77fb09d",
+  "registration": {
+    "adapter": "f314a68ae2365fcf6ce27384d8d68f0b80beee25a1d6be88bbcf481527389346",
+    "files": {
+      "LICENSE": "feb87a2e0c305de3464cc44077da5393c52d8ca6362d37427157d04ec6f4510d",
+      "tests/helpers.py": "602f3e05ca9fe0547307c526a218976505a9c8a1377b97c059005cfda726c357",
+      "tests/sql/column/test_column_select_case_when.py": "4f195972f6614758a6c640589272c8965e46012539194fcc9fe63e9007c2b8fc",
+      "tests/sql/column/test_column_select_cast.py": "e001e0bb31984912f69b8f25d1777eefe267b0c01fd1f1436e027a509484f581",
+      "tests/sql/column/test_column_select_column.py": "bf9c900cf59dcfa8312e478c714e8b139e1e6fd950db881b9fb838d6153d8d18",
+      "tests/sql/column/test_column_select_expression.py": "91409a1863ec97fe86524801ee0adfae18a56f7c4e38ec2994fd8302553d3162",
+      "tests/sql/column/test_column_select_from_cte.py": "67f87e7007460b1126809e9417f0c0fd249d8b8756a2af3a02c05c64c6c3a654",
+      "tests/sql/column/test_column_select_from_join.py": "1a9892cfcc1999988de26112ae23d1650121da87ff349702a7d85a5d8e9a9cba",
+      "tests/sql/column/test_column_select_from_subquery.py": "22db2fb5c6fad0400f332d9ba832856f3b0d43ef223bdae5b1af44b32e1e2145",
+      "tests/sql/column/test_column_select_function.py": "e15a9c8a103a2aabea75ab77cf9b9ecf6ad0eb9e48ed22efb4b104f88a2ac0e4",
+      "tests/sql/column/test_column_select_lateral_alias_ref.py": "79936e2eaf2dc5a301c22f6c195e4aeae1ef48169e3ad533ffae83913790188e",
+      "tests/sql/column/test_column_select_union.py": "db3676792cebacc20c2ecdab78ac6b6e9ce6c2febe2c2bdc80cafa46c8c6b9a7"
+    },
+    "locator": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+    "selector": "d0d4c9937452f873f15ed626c1eff61cb870abdde38431f6c7f62c589f7b9e83",
+    "source": "adca5a3458486ac79bfbf1823b34438f556be2b2"
+  },
+  "scores": {
+    "groups": {
+      "calibration": {
+        "exact": 36,
+        "expected": 147,
+        "fn": 0,
+        "fp": 0,
+        "inputs": 80,
+        "invalid_source": 5,
+        "located": 80,
+        "solved": 36,
+        "tp": 55,
+        "unknown": 44,
+        "unresolved": 92,
+        "unsupported": 39,
+        "wrong": 0
+      },
+      "heldout": {
+        "exact": 11,
+        "expected": 38,
+        "fn": 0,
+        "fp": 0,
+        "inputs": 25,
+        "invalid_source": 1,
+        "located": 25,
+        "solved": 11,
+        "tp": 17,
+        "unknown": 14,
+        "unresolved": 21,
+        "unsupported": 13,
+        "wrong": 0
+      },
+      "total": {
+        "exact": 47,
+        "expected": 185,
+        "fn": 0,
+        "fp": 0,
+        "inputs": 105,
+        "invalid_source": 6,
+        "located": 105,
+        "solved": 47,
+        "tp": 72,
+        "unknown": 58,
+        "unresolved": 113,
+        "unsupported": 52,
+        "wrong": 0
+      }
+    },
+    "roster": {
+      "decorated-or-nested": 13,
+      "eligible": 105,
+      "external-configuration": 1,
+      "unqualified-label": 2
+    }
+  },
+  "timesNs": {
+    "evaluate": 89306915,
+    "locate": 69559993
+  }
+}

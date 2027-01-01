@@ -169,6 +169,9 @@ def _fact_summary(side: dict) -> dict:
             info.update(rows=fact["rowCount"], filterTruth=fact["filterTruth"])
             if "ordinal" in fact:
                 info.update(ordinal=fact["ordinal"], columns=fact["columns"], conditional=True)
+        if name == "sql_lineage" and fact["complete"]:
+            info.update(columns=len(fact["outputs"]), references=sum(len(o["sources"]) for o in fact["outputs"]),
+                        conditional=True, assumptions=fact["assumptions"])
         if name == "sql_projection" and fact["complete"]:
             info.update(clause=fact["clause"], via=fact["via"], ordinal=fact["ordinal"],
                         projection=fact["projection"], assumptions=fact["assumptions"])

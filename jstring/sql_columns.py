@@ -36,10 +36,23 @@ def _distinct(pairs):
     return result
 
 
+def _columns(node):
+    columns = _parts(node)
+    _need(node.type == "list" and columns and columns[0].type == "(" and columns[-1].type == ")", _LAYOUT)
+    names = []
+    for col in _items(columns[1:-1], "column"):
+        parts = _parts(col)
+        _need(_kinds(parts) == ("identifier",), _LAYOUT)
+        names.append(parts[0])
+    return names
+
+
 class _Query:
+    width = 8
+
     def __init__(self, file, entry):
         self.file = file
-        self.boundary = entry.lower().encode()
+        self.boundary = entry.lower().encode() if entry is not None else None
         self.ctes, self.ids, self.nodes = {}, {}, []
         self.entry = None
         self.blocks = self.links = 0
@@ -50,10 +63,14 @@ class _Query:
         return _distinct((name, (name, None, name)) for name in names)
 
     def source(self, node):
+        _need(node is not None, _LAYOUT)
         parts = _parts(node)
         _need(_kinds(parts) == ("keyword_from", "relation"), _LAYOUT)
-        relation = parts[1]
+        return self.relation(parts[1])
+
+    def relation(self, relation):
         terms = _parts(relation)
+        _need(relation.type == "relation" and terms, _LAYOUT)
         alias = relation.child_by_field_name("alias")
         base = terms[0]
         rest = terms[1:]
@@ -62,24 +79,28 @@ class _Query:
                 rest = rest[1:]
             _need(rest and rest[0] == alias, _LAYOUT)
             rest = rest[1:]
+        _need(not rest or (alias and len(rest) == 1), _LAYOUT)
+        names = _columns(rest[0]) if rest else ()
         if base.type == "subquery":
             nested = _parts(base)
-            _need(alias and not rest and len(nested) >= 3 and nested[0].type == "(" and nested[-1].type == ")", _LAYOUT)
-            cols = self.layout(nested[1:-1], export=True)
-            return _key(alias), cols
+            _need(alias and len(nested) >= 3 and nested[0].type == "(" and nested[-1].type == ")", _LAYOUT)
+            return _key(alias), self.layout(nested[1:-1], export=True, names=names)
         name = _ref(base)
-        if rest:
-            _need(len(rest) == 1 and rest[0].type == "list" and alias and _key(alias) == self.boundary
-                  and name not in self.ctes, _LAYOUT)
-            columns = _parts(rest[0])
-            _need(columns and columns[0].type == "(" and columns[-1].type == ")", _LAYOUT)
-            names = []
-            for col in _items(columns[1:-1], "column"):
-                _need(len(_parts(col)) == 1, _LAYOUT)
-                names.append(_parts(col)[0])
-            return self.boundary, self.bind(relation, names)
-        _need(name in self.ctes, "SQL source has no declared columns")
-        return _key(alias) if alias else name, self.ctes[name]
+        owner = _key(alias) if alias else name
+        if name not in self.ctes:
+            return owner, self.table(base, owner, names, relation)
+        cols = self.ctes[name]
+        if names:
+            # A relation alias can rename a prefix of an ordered CTE heading.
+            _need(len(names) <= len(cols), _LAYOUT)
+            cols = _distinct((names[i] if i < len(names) else proof,
+                              (value, frame, names[i] if i < len(names) else proof))
+                             for i, (value, frame, proof) in enumerate(cols.values()))
+        return owner, cols
+
+    def table(self, base, owner, names, relation):
+        _need(names and owner == self.boundary, "SQL source has no declared columns")
+        return self.bind(relation, names)
 
     def layout(self, parts, *, export=False, names=(), boundary=None):
         self.blocks += 1
@@ -88,8 +109,9 @@ class _Query:
         select = parts[0]
         _need(_kinds(_parts(select)) == ("keyword_select", "select_expression"), _LAYOUT)
         terms = _terms(select)
-        _need(1 <= len(terms) <= 8 and (not names or len(names) == len(terms)), _LAYOUT)
+        _need(1 <= len(terms) <= self.width and len(names) <= len(terms), _LAYOUT)
         if boundary:
+            _need(len(names) == len(terms), _LAYOUT)
             if len(parts) == 2:
                 src = _parts(parts[1])
                 _need(_kinds(src) == ("keyword_from", "relation"), _LAYOUT)
@@ -98,8 +120,7 @@ class _Query:
                                          ("object_reference", "keyword_as", "identifier")), _LAYOUT)
                 _ref(tables[0])
             return self.bind(boundary, names)
-        _need(len(parts) == 2, _LAYOUT)
-        scope = self.source(parts[1])
+        scope = self.source(parts[1] if len(parts) == 2 else None)
         outputs = []
         for i, term in enumerate(terms):
             expr = term.child_by_field_name("value")
@@ -108,7 +129,7 @@ class _Query:
             _need(tokens == (expr,) or alias and (tokens == (expr, alias) or
                   len(tokens) == 3 and tokens[0] == expr and tokens[1].type == "keyword_as"
                   and tokens[2] == alias), _LAYOUT)
-            name = names[i] if names else alias
+            name = names[i] if i < len(names) else alias
             if not name and expr.type == "field":
                 name = expr.child_by_field_name("name")
             outputs.append((name, (expr, scope, name or term)))
@@ -116,8 +137,7 @@ class _Query:
             return _distinct(outputs)
         return [value for _, value in outputs]
 
-    def heading(self, statement):
-        parts = _parts(statement)
+    def body(self, parts):
         if parts and parts[0].type == "keyword_with":
             parts = parts[1:]
             while True:
@@ -136,7 +156,10 @@ class _Query:
                 if not parts or parts[0].type != ",":
                     break
                 parts = parts[1:]
-        outputs = self.layout(parts)
+        return parts
+
+    def heading(self, statement):
+        outputs = self.layout(self.body(_parts(statement)))
         _need(self.entry, "missing named SQL input")
         return outputs
 
