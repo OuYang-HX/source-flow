@@ -96,6 +96,8 @@ def check_types(flow, file, fn, selected, bindings, imports, tail, *, observe_ar
             from .literal_text import plan
             op = plan(expr, "go", bindings)
             expect(op and all(expression(arg, depth + 1) is str for arg in op.arguments), _SHAPE)
+            if op.kind == "path-split":
+                return (str, str)
             return bool if op.kind == "path-absolute" else str
         expect(callee and callee.type == "identifier" and callee.text not in imports
                and not bindings.declaration(callee), "uncertain Go callee")
@@ -127,11 +129,16 @@ def check_types(flow, file, fn, selected, bindings, imports, tail, *, observe_ar
             slot = get("name")
             hint = _type(slot) if get("type") else None
             value = expression(get("value")) if get("value") else hint
-            expect(value and (not hint or value is hint), _SHAPE)
+            expect(value in (str,bool) and (not hint or value is hint), _SHAPE)
             slots[slot] = value
         elif kind in {"short_var_declaration", "assignment_statement"}:
+            if item in getattr(bindings,"groups",{}):
+                from .go_parallel import check
+                check(item, bindings, slots, expression)
+                continue
             left = _one(get("left"))
             value = expression(get("right"))
+            expect(value in (str,bool), _SHAPE)
             if kind == "short_var_declaration":
                 slots[left] = value
             else:

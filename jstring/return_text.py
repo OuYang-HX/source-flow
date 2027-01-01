@@ -41,6 +41,12 @@ class _Returns(_RecordPaths):
         self.bodies = {}
         self.prefixes = {} if local_helpers else None
 
+    def store(self, ins, env, active):
+        if ins.action.kind == "parallel":
+            from .go_parallel import store
+            return store(self,ins.action.value,env,active)
+        return super().store(ins,env,active)
+
     def _operation(self, node):
         if node.type in _CALL:
             return True
@@ -171,6 +177,9 @@ def describe(flow, file, node, unit, *, alignment=None, observe_argument=False, 
         data["assumptions"].append("up to eight single-assignment primitive locals before each helper return")
     try:
         expect(unit.lang in _ECMA | {"python", "java", "go"}, _SHAPE)
+        if unit.lang=="go" and transforms and unit.bindings.issues:
+            from .go_parallel import prepare
+            unit = prepare(unit)
         formals = _domain(flow, file, node, unit, expressions=True, composed=True,
                           observe_argument=observe_argument, allow_exit=local_helpers, transforms=transforms)
         paths = _Returns(file, unit, flow, local_helpers, transforms)

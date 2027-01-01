@@ -203,6 +203,8 @@ def apply(paths, call, operation, env, active, depth):
             value = evaluate(paths, operation.kind, values)
             if type(value) is str:
                 _charge(paths, len(value))
+            elif type(value) is tuple:
+                _charge(paths, sum(map(len,value)))
         else:
             paths.spend(1 + len(values[0]) // 16)
             value = _cut(paths.lang, operation, values[0])

@@ -4,7 +4,7 @@ from .guard_values import expect
 from .word_hierarchy import reduce_name
 
 _OPERATIONS = {b"Clean":"path-clean", b"Join":"path-join", b"Dir":"path-dir",
-               b"Base":"path-base", b"Ext":"path-ext", b"IsAbs":"path-absolute"}
+               b"Base":"path-base", b"Ext":"path-ext", b"IsAbs":"path-absolute", b"Split":"path-split"}
 
 
 def operation(name, args):
@@ -28,6 +28,9 @@ def evaluate(paths, op, values):
     value, = values
     if op == "path-absolute":
         return value.startswith("/")
+    if op == "path-split":
+        cut = value.rfind("/")+1
+        return value[:cut],value[cut:]
     if op == "path-base":
         if not value:
             return "."

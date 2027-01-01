@@ -68,6 +68,7 @@ def check(flow, file, fn, selected, bindings, *, composed=False, observe_argumen
     expect(helper or tail.start_byte <= selected.start_byte and selected.end_byte <= tail.end_byte,
            "expected a final Go read")
     calls = []
+    groups = getattr(bindings, "groups", {})
     checked_imports = set()
     for item, _ in _walk(fn, 4096):
         kind = item.type
@@ -92,7 +93,7 @@ def check(flow, file, fn, selected, bindings, *, composed=False, observe_argumen
             elif item.parent.type not in {"function_declaration", "call_expression"}:
                 expect(bindings.declaration(item) is not None, "expected a local Go binding")
         elif kind == "expression_list":
-            expect(len(_children(item)) == 1, "expected a single Go expression")
+            expect(item.parent in groups or len(_children(item)) == 1, "expected a single Go expression")
         elif kind == "if_statement":
             expect(not item.child_by_field_name("initializer"), "unexpected Go if initializer")
         elif kind == "unary_expression":
@@ -102,6 +103,8 @@ def check(flow, file, fn, selected, bindings, *, composed=False, observe_argumen
             op = item.child_by_field_name("operator")
             expect(op and op.type in {"+", "&&", "||"}, "unsupported Go operator")
         elif kind in {"short_var_declaration", "assignment_statement"}:
+            if item in groups:
+                continue
             left = _children(item.child_by_field_name("left"))
             op = item.child_by_field_name("operator")
             expect(len(left) == 1 and left[0].type == "identifier"

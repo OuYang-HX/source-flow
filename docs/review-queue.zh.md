@@ -58,7 +58,7 @@ source-flow review --base HEAD~1 --head HEAD \
 
 每侧最多四步。替换支持 `all`、`first`、`last`、`prefix`、`suffix`，旧文本需非空，新旧各最多 16 个码点。每步按字面且非重叠替换，生成的内容只会参与后续步骤。`{"op":"normalize","form":"NFC"}` 可用于 NFC、NFD、NFKC、NFKD 规范化，报告附所用的 Unicode 数据版本。各步最多得到 4096 个码点，另有累计工作限制。最终 `test` 可选 `allow`、`deny`、`pattern`、`counted`、[`hierarchy`](../evaluation/quality/album_names.md)。最后一种按分段起点、上行上限和规整要求检查虚拟名称，也可以直接作为两侧条件。文字和替换参数不会写入报告。
 
-这些转换由查询方指定。要解析已支持的源码替换，可另给 `"transforms":"literal"`。SQL CASE 需改用显式 `nulls` 约定。详见[手标题与限制](../evaluation/quality/rewrites.md)及[公开 Unicode 对照](../evaluation/quality/normal_forms.md)。
+这些转换由查询方指定。要解析已支持的源码替换，可另给 `"transforms":"literal"`。Go 还可解析[标准包 path 操作和局部多值赋值](../evaluation/quality/go_path.md)。SQL CASE 需改用显式 `nulls` 约定。详见[手标题与限制](../evaluation/quality/rewrites.md)及[公开 Unicode 对照](../evaluation/quality/normal_forms.md)。
 
 ## 对齐输入后，PR 是否改变观察结果
 
