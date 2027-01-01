@@ -1,0 +1,296 @@
+{
+  "engine": "ac2316b9d9d61866a84c3cc185fea6cdfd901bb6f805b0757122c098702286e9",
+  "receipt": "46a74a116c9d1997e844e16e4f6b16cd323a50c899f05cc52f3da7d1eb13c8d8",
+  "registration": {
+    "baseline": "fd4acbb90bbafe814e19f2f41fc2a5f37cfa46fdbc322ed81e5e74a311a41936",
+    "labels": "fe90f51e22bcd13a4cb9312854bf466d7473d2c2c3b825219b0d442044b93b78",
+    "registration": {
+      "columns": "642ab5ab287c387c8474f7473380a25ee4ccca2943cadc514e40f67500cd111c",
+      "overlay": "021f0dd4b100bed71bb16b994ab18375bd0815b80c0eae095e44f889e77882e8",
+      "policy": {
+        "adapter": "cee1d476d0fe5c97e04ffc50b0b453175e01d67121150e2d75a74d82566ec7a8",
+        "baseline": "378bf2b619dcae4431b4bf74782c589a678d770cae5d0fd694ca657fd77fb09d",
+        "upstream": {
+          "adapter": "f314a68ae2365fcf6ce27384d8d68f0b80beee25a1d6be88bbcf481527389346",
+          "files": {
+            "LICENSE": "feb87a2e0c305de3464cc44077da5393c52d8ca6362d37427157d04ec6f4510d",
+            "tests/helpers.py": "602f3e05ca9fe0547307c526a218976505a9c8a1377b97c059005cfda726c357",
+            "tests/sql/column/test_column_select_case_when.py": "4f195972f6614758a6c640589272c8965e46012539194fcc9fe63e9007c2b8fc",
+            "tests/sql/column/test_column_select_cast.py": "e001e0bb31984912f69b8f25d1777eefe267b0c01fd1f1436e027a509484f581",
+            "tests/sql/column/test_column_select_column.py": "bf9c900cf59dcfa8312e478c714e8b139e1e6fd950db881b9fb838d6153d8d18",
+            "tests/sql/column/test_column_select_expression.py": "91409a1863ec97fe86524801ee0adfae18a56f7c4e38ec2994fd8302553d3162",
+            "tests/sql/column/test_column_select_from_cte.py": "67f87e7007460b1126809e9417f0c0fd249d8b8756a2af3a02c05c64c6c3a654",
+            "tests/sql/column/test_column_select_from_join.py": "1a9892cfcc1999988de26112ae23d1650121da87ff349702a7d85a5d8e9a9cba",
+            "tests/sql/column/test_column_select_from_subquery.py": "22db2fb5c6fad0400f332d9ba832856f3b0d43ef223bdae5b1af44b32e1e2145",
+            "tests/sql/column/test_column_select_function.py": "e15a9c8a103a2aabea75ab77cf9b9ecf6ad0eb9e48ed22efb4b104f88a2ac0e4",
+            "tests/sql/column/test_column_select_lateral_alias_ref.py": "79936e2eaf2dc5a301c22f6c195e4aeae1ef48169e3ad533ffae83913790188e",
+            "tests/sql/column/test_column_select_union.py": "db3676792cebacc20c2ecdab78ac6b6e9ce6c2febe2c2bdc80cafa46c8c6b9a7"
+          },
+          "locator": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+          "selector": "d0d4c9937452f873f15ed626c1eff61cb870abdde38431f6c7f62c589f7b9e83",
+          "source": "adca5a3458486ac79bfbf1823b34438f556be2b2"
+        }
+      }
+    },
+    "script": "274f6c01940043ac11652399318f6fc0c9fc8a09c986ed544f5d34155ececde3"
+  },
+  "scores": {
+    "classroom": {
+      "calibration": {
+        "exact": 13,
+        "guardFailures": 0,
+        "guards": 6,
+        "inputs": 19
+      },
+      "heldout": {
+        "exact": 13,
+        "guardFailures": 0,
+        "guards": 6,
+        "inputs": 19
+      }
+    },
+    "columns": {
+      "after": {
+        "calibration": {
+          "exact": 69,
+          "expected": 147,
+          "fn": 5,
+          "fp": 5,
+          "inputs": 80,
+          "invalid_source": 5,
+          "located": 80,
+          "solved": 74,
+          "tp": 132,
+          "unknown": 6,
+          "unresolved": 10,
+          "unsupported": 1,
+          "wrong": 5
+        },
+        "heldout": {
+          "exact": 19,
+          "expected": 38,
+          "fn": 1,
+          "fp": 1,
+          "inputs": 25,
+          "invalid_source": 1,
+          "located": 25,
+          "solved": 20,
+          "tp": 30,
+          "unknown": 5,
+          "unresolved": 7,
+          "unsupported": 4,
+          "wrong": 1
+        },
+        "total": {
+          "exact": 88,
+          "expected": 185,
+          "fn": 6,
+          "fp": 6,
+          "inputs": 105,
+          "invalid_source": 6,
+          "located": 105,
+          "solved": 94,
+          "tp": 162,
+          "unknown": 11,
+          "unresolved": 17,
+          "unsupported": 5,
+          "wrong": 6
+        }
+      },
+      "before": {
+        "calibration": {
+          "exact": 55,
+          "expected": 147,
+          "fn": 5,
+          "fp": 3,
+          "inputs": 80,
+          "invalid_source": 5,
+          "located": 80,
+          "solved": 58,
+          "tp": 103,
+          "unknown": 22,
+          "unresolved": 39,
+          "unsupported": 17,
+          "wrong": 3
+        },
+        "heldout": {
+          "exact": 16,
+          "expected": 38,
+          "fn": 1,
+          "fp": 1,
+          "inputs": 25,
+          "invalid_source": 1,
+          "located": 25,
+          "solved": 17,
+          "tp": 24,
+          "unknown": 8,
+          "unresolved": 13,
+          "unsupported": 7,
+          "wrong": 1
+        },
+        "total": {
+          "exact": 71,
+          "expected": 185,
+          "fn": 6,
+          "fp": 4,
+          "inputs": 105,
+          "invalid_source": 6,
+          "located": 105,
+          "solved": 75,
+          "tp": 127,
+          "unknown": 30,
+          "unresolved": 52,
+          "unsupported": 24,
+          "wrong": 4
+        }
+      },
+      "previouslySolvedChanged": 0,
+      "transitions": {
+        "calibration": {
+          "exact-exact": 55,
+          "unknown-exact": 14,
+          "unknown-unknown": 6,
+          "unknown-wrong": 2,
+          "wrong-wrong": 3
+        },
+        "heldout": {
+          "exact-exact": 16,
+          "unknown-exact": 3,
+          "unknown-unknown": 5,
+          "wrong-wrong": 1
+        },
+        "total": {
+          "exact-exact": 71,
+          "unknown-exact": 17,
+          "unknown-unknown": 11,
+          "unknown-wrong": 2,
+          "wrong-wrong": 4
+        }
+      }
+    },
+    "withMarkers": {
+      "after": {
+        "calibration": {
+          "exact": 70,
+          "expected": 147,
+          "fn": 4,
+          "fp": 6,
+          "inputs": 80,
+          "invalid_source": 5,
+          "located": 80,
+          "solved": 74,
+          "tp": 133,
+          "unknown": 6,
+          "unresolved": 10,
+          "unsupported": 1,
+          "wrong": 4
+        },
+        "heldout": {
+          "exact": 19,
+          "expected": 38,
+          "fn": 1,
+          "fp": 1,
+          "inputs": 25,
+          "invalid_source": 1,
+          "located": 25,
+          "solved": 20,
+          "tp": 30,
+          "unknown": 5,
+          "unresolved": 7,
+          "unsupported": 4,
+          "wrong": 1
+        },
+        "total": {
+          "exact": 89,
+          "expected": 185,
+          "fn": 5,
+          "fp": 7,
+          "inputs": 105,
+          "invalid_source": 6,
+          "located": 105,
+          "solved": 94,
+          "tp": 163,
+          "unknown": 11,
+          "unresolved": 17,
+          "unsupported": 5,
+          "wrong": 5
+        }
+      },
+      "before": {
+        "calibration": {
+          "exact": 56,
+          "expected": 147,
+          "fn": 4,
+          "fp": 4,
+          "inputs": 80,
+          "invalid_source": 5,
+          "located": 80,
+          "solved": 58,
+          "tp": 104,
+          "unknown": 22,
+          "unresolved": 39,
+          "unsupported": 17,
+          "wrong": 2
+        },
+        "heldout": {
+          "exact": 16,
+          "expected": 38,
+          "fn": 1,
+          "fp": 1,
+          "inputs": 25,
+          "invalid_source": 1,
+          "located": 25,
+          "solved": 17,
+          "tp": 24,
+          "unknown": 8,
+          "unresolved": 13,
+          "unsupported": 7,
+          "wrong": 1
+        },
+        "total": {
+          "exact": 72,
+          "expected": 185,
+          "fn": 5,
+          "fp": 5,
+          "inputs": 105,
+          "invalid_source": 6,
+          "located": 105,
+          "solved": 75,
+          "tp": 128,
+          "unknown": 30,
+          "unresolved": 52,
+          "unsupported": 24,
+          "wrong": 3
+        }
+      },
+      "previouslySolvedChanged": 0,
+      "transitions": {
+        "calibration": {
+          "exact-exact": 56,
+          "unknown-exact": 14,
+          "unknown-unknown": 6,
+          "unknown-wrong": 2,
+          "wrong-wrong": 2
+        },
+        "heldout": {
+          "exact-exact": 16,
+          "unknown-exact": 3,
+          "unknown-unknown": 5,
+          "wrong-wrong": 1
+        },
+        "total": {
+          "exact-exact": 72,
+          "unknown-exact": 17,
+          "unknown-unknown": 11,
+          "unknown-wrong": 2,
+          "wrong-wrong": 3
+        }
+      }
+    }
+  },
+  "timesNs": {
+    "classroom": 8332428,
+    "sql_lineage": 97112472,
+    "sql_output_segments": 20161475
+  }
+}

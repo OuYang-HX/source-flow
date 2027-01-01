@@ -26,7 +26,7 @@ STANDARD = (*DEFAULT_FACTS, "interproc", "parameters", "aliases", "ir", "reachin
 _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "invocations", "call_totals", "path_counts", "serial_fields", "sql_indexes",
                "number_formats", "array_ownership", "declared_truth", "data_models", "record_comparison",
-               "argument_origins", "sql_projection", "sql_lineage", "comparands", "binding_paths", "event_order",
+               "argument_origins", "sql_projection", "sql_lineage", "sql_output_segments", "comparands", "binding_paths", "event_order",
                "copy_members", "text_comparison", "return_origins", "call_binding", "size_measure",
                "object_paths", "event_protocol", "declaration_binding", "exception_routes",
                "assertion_paths", "local_assertions", "finite_assertions", "module_bindings", "int_summaries",
@@ -618,6 +618,10 @@ class Inspector:
         return dict(complete=True, reasons=[], kind="return-sites", value=known, sites=sites)
 
     def _local_query(self, key, file, node, unit, *, assertion_options=None):
+        if key == "sql_output_segments":
+            from .sql_lineage import describe
+            from .sql_segments import Segments
+            return describe(self._dataflow, file, node, unit, query=Segments)
         if key == "sql_lineage":
             from .sql_lineage import describe
             return describe(self._dataflow, file, node, unit)

@@ -136,6 +136,14 @@ def _bare_select(parts):
 
 class _Lineage(_Query):
     width = 32
+    kind = "sql-lineage"
+
+    def physical_star(self, value, table):
+        raise _Unknown("physical wildcard needs a catalog")
+
+    def bare_source(self, scope, key):
+        _need(len(scope) == 1 and key not in scope, _SCOPE)
+        return next(iter(scope.values()))
 
     def __init__(self, file, *, track_rows):
         super().__init__(file, None)
@@ -195,9 +203,11 @@ class _Lineage(_Query):
                     if isinstance(source, Node):
                         # An outer named read can cross a transparent wildcard.
                         # Never invent a complete heading for a physical table.
-                        _need(export and len(terms) == len(sources) == 1 and not names,
-                              "physical wildcard needs a catalog")
-                        return source
+                        if export and len(terms) == len(sources) == 1 and not names:
+                            return source
+                        _budget(len(values) < self.width, _LIMIT)
+                        values.append(self.physical_star(value, source))
+                        continue
                     _budget(len(values) + len(source) <= self.width, _LIMIT)
                     values.extend(source.values())
             else:
@@ -225,6 +235,8 @@ class _Lineage(_Query):
             arm = super().layout(terms, names=() if arms else names)
             if owner:
                 tables.update(self.rows.selects[terms[0]])
+            _need(all(alias.type != "*" for _, _, alias in arm),
+                  "set operation needs known projection widths")
             _need(not arms or len(arms[0]) == len(arm), _SCOPE)
             arms.append(arm)
             tail = tail[n:]
@@ -258,8 +270,7 @@ class _Lineage(_Query):
         if len(parts) == 1:
             if parts[0].type == "identifier" and parts[0].text.lower() in _CLOCK:
                 return {}
-            _need(len(scope) == 1 and _key(parts[0]) not in scope, _SCOPE)
-            source = next(iter(scope.values()))
+            source = self.bare_source(scope, _key(parts[0]))
         else:
             _need(_kinds(parts) == ("object_reference", ".", "identifier"), _SCOPE)
             source = _lookup(scope, parts[0])
@@ -267,7 +278,7 @@ class _Lineage(_Query):
         _need(source is not None, _SCOPE)
         if isinstance(source, Node):
             return {(source, key): parts[-1]}
-        _need(key in source, _SCOPE)
+        _need(isinstance(source, dict) and key in source, _SCOPE)
         value, inner, _ = source[key]
         return self.resolve(value, inner, depth+1)
 
@@ -287,6 +298,9 @@ class _Lineage(_Query):
         value, frame, _ = terms[0]
         if len(body) == 1:
             return value, outer
+        return self.scalar_source(value, frame, body, outer)
+
+    def scalar_source(self, value, frame, body, outer):
         # Assume the ordinary single-row aggregates only. An unqualified
         # read from an unknown inner schema might refer to an outer field.
         _need(value.type == "invocation" and _ref(_parts(value)[0]) in sql_window.AGGREGATES, _EXPR)
@@ -334,16 +348,19 @@ class _Lineage(_Query):
         self.ids[value] = result
         return result
 
+    def output(self, value, scope, label):
+        _key(label)
+        return self.resolve(value, scope), {}
+
     def answer(self, node, statement):
         target, names, values = self.query(statement)
         outputs, total = [], 0
         for value, scope, label in values:
-            _key(label)
-            refs = self.resolve(value, scope)
+            refs, extra = self.output(value, scope, label)
             total += len(refs)
             _budget(total <= 256, _LIMIT)
             expressions = [v for v, _, _ in value.values] if isinstance(value, _Branches) else [value]
-            outputs.append(dict(label=_at(self.file, label),
+            outputs.append(dict(label=_at(self.file, label), **extra,
                                 expressions=[_at(self.file, n) for n in expressions],
                                 sources=[dict(table=_at(self.file, t), column=_at(self.file, col))
                                          for (t, key), col in refs.items() if key is not None]))
@@ -352,12 +369,12 @@ class _Lineage(_Query):
                 total += sum(len(m["tables"]) for m in markers)
                 _budget(total <= 256, _LIMIT)
                 outputs[-1]["rowSets"] = markers
-        return dict(kind="sql-lineage", complete=True, reasons=[], site=_at(self.file, node),
+        return dict(kind=self.kind, complete=True, reasons=[], site=_at(self.file, node),
                     target=_at(self.file, target) if target else None, explicitTargetColumns=bool(names),
                     outputs=outputs, assumptions=list(_ASSUMPTIONS))
 
 
-def describe(flow, file, node, unit):
+def describe(flow, file, node, unit, *, query=_Lineage):
     try:
         ev = flow.ev
         _need(isinstance(node, Node) and getattr(unit, "lang", None) == ev.language_of(file) == "sql"
@@ -371,10 +388,10 @@ def describe(flow, file, node, unit):
         _need(statement.type == "statement" and statement.parent == unit.node and not statement.has_error,
               "expected one complete outer SQL statement")
         _tokens(node, ev._data[file], scoped=True, cast_aliases=True)
-        return _Lineage(file, track_rows=b"*" in node.text).answer(node, statement)
+        return query(file, track_rows=b"*" in node.text).answer(node, statement)
     except (_Unknown, RecursionError) as exc:
         reason = str(exc) if isinstance(exc, _Unknown) else _LIMIT
         if is_strict():
             raise (Exhausted if isinstance(exc, (_Budget, RecursionError)) else Unsupported)(reason) from exc
-        return dict(kind="sql-lineage", complete=False, reasons=[reason], target=None,
+        return dict(kind=query.kind, complete=False, reasons=[reason], target=None,
                     explicitTargetColumns=False, outputs=[], assumptions=[])

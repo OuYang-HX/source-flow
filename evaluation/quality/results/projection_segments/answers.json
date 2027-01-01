@@ -1,0 +1,3959 @@
+{
+  "classroom": {
+    "projection-segment-calibration-copy-strip": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": true,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 47,
+                  "start": 39
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 24,
+                "start": 20
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 43,
+                    "start": 39
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 71,
+                    "start": 65
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 52,
+                  "start": 49
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 30,
+                "start": 26
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 52,
+                    "start": 49
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 71,
+                    "start": 65
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 71,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": {
+          "byteOffset": {
+            "end": 18,
+            "start": 12
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "widthKnown": true
+      },
+      "status": "solved"
+    },
+    "projection-segment-calibration-edging": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 12,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 22,
+                "start": 16
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 12,
+                    "start": 9
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 58,
+                    "start": 45
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 27,
+                  "start": 24
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 27,
+                "start": 26
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 27,
+                    "start": 26
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 58,
+                    "start": 45
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 39,
+                  "start": 29
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "expression",
+            "label": {
+              "byteOffset": {
+                "end": 39,
+                "start": 29
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 35,
+                    "start": 31
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 58,
+                    "start": 45
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 63,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-calibration-empty-wall": {
+      "fact": null,
+      "status": "unsupported"
+    },
+    "projection-segment-calibration-extra-note": {
+      "fact": null,
+      "status": "unsupported"
+    },
+    "projection-segment-calibration-mount": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 26,
+                  "start": 22
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 33,
+                "start": 30
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 26,
+                    "start": 22
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 51,
+                    "start": 46
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 40,
+                  "start": 35
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 40,
+                "start": 35
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 40,
+                    "start": 35
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 51,
+                    "start": 46
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 61,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": true
+      },
+      "status": "solved"
+    },
+    "projection-segment-calibration-narrow-slot": {
+      "fact": null,
+      "status": "unsupported"
+    },
+    "projection-segment-calibration-one-tray": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 10,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 10,
+                "start": 9
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 10,
+                    "start": 9
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 43,
+                    "start": 38
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 17,
+                  "start": 12
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 17,
+                "start": 14
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 17,
+                    "start": 14
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 31,
+                    "start": 23
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 48,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-calibration-paired-colors": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 21,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "expression",
+            "label": {
+              "byteOffset": {
+                "end": 21,
+                "start": 7
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 12,
+                    "start": 9
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 57,
+                    "start": 51
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              },
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 21,
+                    "start": 17
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 57,
+                    "start": 51
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 37,
+                  "start": 23
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 45,
+                "start": 41
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 28,
+                    "start": 25
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 57,
+                    "start": 51
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              },
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 37,
+                    "start": 33
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 57,
+                    "start": 51
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 62,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": true
+      },
+      "status": "solved"
+    },
+    "projection-segment-calibration-paper": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 14,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 14,
+                "start": 13
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 14,
+                    "start": 13
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 41,
+                    "start": 35
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 51,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-calibration-paper-copy": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 33,
+                  "start": 30
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 33,
+                "start": 32
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 33,
+                    "start": 32
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 60,
+                    "start": 55
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 41,
+                  "start": 35
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 49,
+                "start": 45
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 41,
+                    "start": 37
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 60,
+                    "start": 55
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 65,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": {
+          "byteOffset": {
+            "end": 19,
+            "start": 13
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-calibration-shade": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 44,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "expression",
+            "label": {
+              "byteOffset": {
+                "end": 44,
+                "start": 7
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 20,
+                    "start": 17
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 58,
+                    "start": 50
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              },
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 30,
+                    "start": 26
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 58,
+                    "start": 50
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              },
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 40,
+                    "start": 36
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 58,
+                    "start": 50
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 58,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": true
+      },
+      "status": "solved"
+    },
+    "projection-segment-calibration-shared-name": {
+      "fact": null,
+      "status": "unsupported"
+    },
+    "projection-segment-calibration-small-note": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 10,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 10,
+                "start": 7
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 10,
+                    "start": 7
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 65,
+                    "start": 61
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 46,
+                  "start": 12
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 55,
+                "start": 50
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 27,
+                    "start": 22
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 40,
+                    "start": 33
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 65,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": true
+      },
+      "status": "solved"
+    },
+    "projection-segment-calibration-stripe": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 31,
+                  "start": 28
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 41,
+                "start": 35
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 31,
+                    "start": 28
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 58,
+                    "start": 52
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 46,
+                  "start": 43
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 46,
+                "start": 45
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 46,
+                    "start": 45
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 58,
+                    "start": 52
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 73,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-calibration-tool": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 10,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 10,
+                "start": 9
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 10,
+                    "start": 9
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 23,
+                    "start": 16
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 28,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-calibration-two-trays": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 8,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 8,
+                "start": 7
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 8,
+                    "start": 7
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 22,
+                    "start": 14
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 8,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 8,
+                "start": 7
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 8,
+                    "start": 7
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 34,
+                    "start": 29
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 39,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-calibration-unbound-shade": {
+      "fact": null,
+      "status": "unsupported"
+    },
+    "projection-segment-calibration-unmeasured-pair": {
+      "fact": null,
+      "status": "unsupported"
+    },
+    "projection-segment-calibration-wash": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 8,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 8,
+                "start": 7
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 8,
+                    "start": 7
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 20,
+                    "start": 14
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 20,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-heldout-ambiguous-board": {
+      "fact": null,
+      "status": "unsupported"
+    },
+    "projection-segment-heldout-archive": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 10,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 10,
+                "start": 9
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 10,
+                    "start": 9
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 30,
+                    "start": 16
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 35,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-heldout-archive-sheet": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 43,
+                  "start": 38
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 43,
+                "start": 40
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 43,
+                    "start": 40
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 75,
+                    "start": 62
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 56,
+                  "start": 45
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "expression",
+            "label": {
+              "byteOffset": {
+                "end": 56,
+                "start": 45
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 52,
+                    "start": 47
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 75,
+                    "start": 62
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 80,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": {
+          "byteOffset": {
+            "end": 27,
+            "start": 13
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "widthKnown": true
+      },
+      "status": "solved"
+    },
+    "projection-segment-heldout-boxed-sheet": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": true,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 67,
+                  "start": 64
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 32,
+                "start": 28
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 67,
+                    "start": 64
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 106,
+                    "start": 101
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 84,
+                  "start": 77
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 38,
+                "start": 34
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 80,
+                    "start": 77
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 106,
+                    "start": 101
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 112,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": {
+          "byteOffset": {
+            "end": 26,
+            "start": 12
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "widthKnown": true
+      },
+      "status": "solved"
+    },
+    "projection-segment-heldout-copy-panels": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 48,
+                  "start": 45
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 56,
+                "start": 52
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 48,
+                    "start": 45
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 80,
+                    "start": 76
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 62,
+                  "start": 58
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 70,
+                "start": 66
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 62,
+                    "start": 58
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 80,
+                    "start": 76
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 90,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": {
+          "byteOffset": {
+            "end": 19,
+            "start": 13
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "widthKnown": true
+      },
+      "status": "solved"
+    },
+    "projection-segment-heldout-edge-choice": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 50,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 58,
+                "start": 54
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 22,
+                    "start": 19
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 74,
+                    "start": 69
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              },
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 34,
+                    "start": 30
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 74,
+                    "start": 69
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              },
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 46,
+                    "start": 42
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 74,
+                    "start": 69
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 63,
+                  "start": 60
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 63,
+                "start": 62
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 63,
+                    "start": 62
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 74,
+                    "start": 69
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 79,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-heldout-ink-span": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 25,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "expression",
+            "label": {
+              "byteOffset": {
+                "end": 25,
+                "start": 7
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 12,
+                    "start": 9
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 35,
+                    "start": 31
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              },
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 25,
+                    "start": 21
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 46,
+                    "start": 42
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 51,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": true
+      },
+      "status": "solved"
+    },
+    "projection-segment-heldout-layered-wash": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 42,
+                  "start": 39
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 42,
+                "start": 41
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 42,
+                    "start": 41
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 78,
+                    "start": 71
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 58,
+                  "start": 44
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 65,
+                "start": 62
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 49,
+                    "start": 46
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 78,
+                    "start": 71
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              },
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 58,
+                    "start": 54
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 78,
+                    "start": 71
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 17,
+                  "start": 12
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 25,
+                "start": 21
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 17,
+                    "start": 14
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 96,
+                    "start": 91
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 101,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-heldout-lost-board": {
+      "fact": null,
+      "status": "unsupported"
+    },
+    "projection-segment-heldout-reversed-racks": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 10,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 10,
+                "start": 9
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 10,
+                    "start": 9
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 38,
+                    "start": 34
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 15,
+                  "start": 12
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 15,
+                "start": 14
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 15,
+                    "start": 14
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 27,
+                    "start": 21
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 43,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-heldout-sample-paper": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 40,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 50,
+                "start": 44
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 21,
+                    "start": 17
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 34,
+                    "start": 27
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 55,
+                  "start": 52
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 55,
+                "start": 54
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 55,
+                    "start": 54
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 61
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 71,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-heldout-selected-rack": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 14,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 22,
+                "start": 18
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 14,
+                    "start": 9
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 39,
+                    "start": 33
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 27,
+                  "start": 24
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 27,
+                "start": 26
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 27,
+                    "start": 26
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 58,
+                    "start": 46
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 63,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-heldout-stacked-sheets": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 8,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 8,
+                "start": 7
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 8,
+                    "start": 7
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 58,
+                    "start": 46
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 74,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-heldout-trim-size": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 47,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 55,
+                "start": 51
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 12,
+                    "start": 9
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 67,
+                    "start": 61
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              },
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 30,
+                    "start": 25
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 41,
+                    "start": 36
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 72,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": true
+      },
+      "status": "solved"
+    },
+    "projection-segment-heldout-two-panes": {
+      "fact": {
+        "assumptions": [
+          "valid PostgreSQL SELECT, INSERT SELECT or CREATE TABLE AS, ordinary columns",
+          "structural projection references, including CASE conditions and aggregate FILTER predicates",
+          "inline window partition and order keys included, row counts do not name columns",
+          "outer row selection, ordering, grouping, function internals and implicit effects excluded",
+          "labels are logical names, expression sites or physical stars, not catalog column names",
+          "a wildcard stands for a whole unknown-width heading, not an individual column",
+          "scalar subqueries yield at most one row and with FROM bind their bare columns locally"
+        ],
+        "complete": true,
+        "explicitTargetColumns": false,
+        "kind": "sql-output-segments",
+        "outputs": [
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 25,
+                  "start": 22
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 25,
+                "start": 22
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 25,
+                    "start": 22
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 52,
+                    "start": 46
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 33,
+                  "start": 27
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "named",
+            "label": {
+              "byteOffset": {
+                "end": 40,
+                "start": 37
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 33,
+                    "start": 27
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 52,
+                    "start": 46
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "expressions": [
+              {
+                "byteOffset": {
+                  "end": 8,
+                  "start": 7
+                },
+                "file": "page.sql",
+                "line": 1
+              }
+            ],
+            "kind": "wildcard",
+            "label": {
+              "byteOffset": {
+                "end": 8,
+                "start": 7
+              },
+              "file": "page.sql",
+              "line": 1
+            },
+            "sources": [
+              {
+                "column": {
+                  "byteOffset": {
+                    "end": 8,
+                    "start": 7
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                },
+                "table": {
+                  "byteOffset": {
+                    "end": 66,
+                    "start": 60
+                  },
+                  "file": "page.sql",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "reasons": [],
+        "site": {
+          "byteOffset": {
+            "end": 71,
+            "start": 0
+          },
+          "file": "page.sql",
+          "line": 1
+        },
+        "target": null,
+        "widthKnown": false
+      },
+      "status": "solved"
+    },
+    "projection-segment-heldout-unmeasured-name": {
+      "fact": null,
+      "status": "unsupported"
+    },
+    "projection-segment-heldout-unmeasured-slot": {
+      "fact": null,
+      "status": "unsupported"
+    },
+    "projection-segment-heldout-unmeasured-union": {
+      "fact": null,
+      "status": "unsupported"
+    },
+    "projection-segment-heldout-wide-swatch": {
+      "fact": null,
+      "status": "unsupported"
+    }
+  },
+  "public": {
+    "test_column_select_case_when.py#L10": {
+      "columns": {
+        "actual": [
+          "c463e16389a8bbb88aa8587d23738aa5c6109da655c47c07ef3f14470bc337a6"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_case_when.py#L24": {
+      "columns": {
+        "actual": [
+          "1cf24a52c8915cd2e8ec87cfd9654c0ccb1328ddb1ddc4a92927e52959f5471c"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_case_when.py#L35": {
+      "columns": {
+        "actual": [
+          "7ecc687816cc5560489388c575a8feb3b3618d8846b8c112f47cba131c60c501",
+          "97e25ebf9d9fc382a8d98ca4c9880a80d84c8b642273077074114d43dc871b6a"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_case_when.py#L57": {
+      "columns": {
+        "actual": [
+          "7ecc687816cc5560489388c575a8feb3b3618d8846b8c112f47cba131c60c501",
+          "8ec42a61c26ccc18fda69bc067f2d58d2fbe380371f6417795d5b6a3cd8b6424",
+          "97e25ebf9d9fc382a8d98ca4c9880a80d84c8b642273077074114d43dc871b6a"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_cast.py#L116": {
+      "columns": {
+        "actual": [],
+        "status": "unsupported"
+      },
+      "wildcards": []
+    },
+    "test_column_select_cast.py#L12": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_cast.py#L123": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_cast.py#L24": {
+      "columns": {
+        "actual": [
+          "1cf24a52c8915cd2e8ec87cfd9654c0ccb1328ddb1ddc4a92927e52959f5471c"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_cast.py#L34": {
+      "columns": {
+        "actual": [
+          "4ca94a22690d41dd4e2e498ef556ae1e291c670587702161f7bae43e094d57ca",
+          "c502ac9d2405551abc75ad1bc5802c9fdc3849ecad2e60e79a7fa25731a6d381",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L10": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L104": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L111": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L118": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L129": {
+      "columns": {
+        "actual": [
+          "c502ac9d2405551abc75ad1bc5802c9fdc3849ecad2e60e79a7fa25731a6d381",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L146": {
+      "columns": {
+        "actual": [
+          "428db77dbb2378ce49250b37ef049b50904966e4bd2cc1fcb36bb5183e3402b0",
+          "ef5bd06ffaf9bc743846889fa66a8bc36654eee619d9dd1b14012ddd56ed4bc1"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L167": {
+      "columns": {
+        "actual": [
+          "17c8f042a11318fd52c743216cf598416e7e693f35c0b597f948ba35954e43c7",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L17": {
+      "columns": {
+        "actual": [
+          "1cf24a52c8915cd2e8ec87cfd9654c0ccb1328ddb1ddc4a92927e52959f5471c"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L188": {
+      "columns": {
+        "actual": [
+          "17c8f042a11318fd52c743216cf598416e7e693f35c0b597f948ba35954e43c7",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L208": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L223": {
+      "columns": {
+        "actual": [
+          "dfaa2ecb0c573b43ccb77c2d951571a74aa2a43040dd495b0e69659490484b83"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L24": {
+      "columns": {
+        "actual": [
+          "1cf24a52c8915cd2e8ec87cfd9654c0ccb1328ddb1ddc4a92927e52959f5471c"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L245": {
+      "columns": {
+        "actual": [
+          "17c8f042a11318fd52c743216cf598416e7e693f35c0b597f948ba35954e43c7",
+          "c502ac9d2405551abc75ad1bc5802c9fdc3849ecad2e60e79a7fa25731a6d381"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L268": {
+      "columns": {
+        "actual": [],
+        "status": "invalid_source"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L34": {
+      "columns": {
+        "actual": [
+          "54a7112a7ded9d44896be230b2357da609eb99e9501133f35bb9050f2543ecfb"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L43": {
+      "columns": {
+        "actual": [
+          "54a7112a7ded9d44896be230b2357da609eb99e9501133f35bb9050f2543ecfb",
+          "60f6582251e56ff408c9473dffb5636de4203bbcb3d57cdce5dfa06586f81d18"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L58": {
+      "columns": {
+        "actual": [],
+        "status": "unsupported"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L67": {
+      "columns": {
+        "actual": [
+          "54a7112a7ded9d44896be230b2357da609eb99e9501133f35bb9050f2543ecfb"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L77": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L87": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_column.py#L94": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_expression.py#L10": {
+      "columns": {
+        "actual": [
+          "3d77a6cdd71586e8067c284dd3f7727b7d4f6d809b4bbff93b42727e80657256",
+          "59d21d6d509292a08031dc58b03253f7cad043bb9d9a58e1b6450e12292071be"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_expression.py#L114": {
+      "columns": {
+        "actual": [
+          "9b60422531240593392b193484d6aef4e75403ac4cfc51fa0ecb9c58ab0a9f0a",
+          "9bfecc8a4cc77d7e4d79944b52c17b1a95c6003f3a5efdad3613fba6d165431e",
+          "a212611048dd085b272f2dd24293784896ee25b526311a72882e9a083c8e31d3",
+          "c5ace292ece1200eb142ffcf80e6db6011364a2dae9a09a5287edd35567e39ec"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_expression.py#L138": {
+      "columns": {
+        "actual": [
+          "5ad99b29eb63d57a13df22f7af975c967e34c216ec45241faec423e6695d2436",
+          "745aa9a0b4d908e19ce5bb0c5fe5ce7472e3e8acff0f8ce9d0f7a5d4063347e5"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_expression.py#L26": {
+      "columns": {
+        "actual": [
+          "4c42f8a2a1006c81f5d896a3e7f401b3055d5ab940278a8a45d427abc2783651",
+          "5275f35e2cf7ae4e9bdf31937bf46f895600bcaefe148a5421437d43afe566a5"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_expression.py#L45": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_expression.py#L60": {
+      "columns": {
+        "actual": [
+          "4041b7b1464132a03e719c711d7da72f6d7bb3b3ffddb280e803b3bc9bfce077",
+          "c32069ed0e617bc7a164e9500f458587764a89702478bc067c5e6084b1515916"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_expression.py#L76": {
+      "columns": {
+        "actual": [
+          "4c42f8a2a1006c81f5d896a3e7f401b3055d5ab940278a8a45d427abc2783651",
+          "5275f35e2cf7ae4e9bdf31937bf46f895600bcaefe148a5421437d43afe566a5"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_expression.py#L95": {
+      "columns": {
+        "actual": [
+          "4c42f8a2a1006c81f5d896a3e7f401b3055d5ab940278a8a45d427abc2783651",
+          "5275f35e2cf7ae4e9bdf31937bf46f895600bcaefe148a5421437d43afe566a5"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L10": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L116": {
+      "columns": {
+        "actual": [
+          "ee9b4d4d81fd3cef8afe80e245de6a0100e31334cd9ec6f095050ffa7aa4b198",
+          "ef684d4734997283d2f94eabc26fa55fa3328abae96f9ec7e74939905abfbb36"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L129": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L136": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L143": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L155": {
+      "columns": {
+        "actual": [
+          "bb0f0e3e7c9cdc1af7a7df554e5c6dd325ba901475c9e4c326b8df82138401a5",
+          "cb2025d6013a3df74265960b26e5f6792aef5f6308c3c96f89304fbccc491001"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L168": {
+      "columns": {
+        "actual": [
+          "c502ac9d2405551abc75ad1bc5802c9fdc3849ecad2e60e79a7fa25731a6d381",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L187": {
+      "columns": {
+        "actual": [
+          "c502ac9d2405551abc75ad1bc5802c9fdc3849ecad2e60e79a7fa25731a6d381",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L20": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L206": {
+      "columns": {
+        "actual": [
+          "c502ac9d2405551abc75ad1bc5802c9fdc3849ecad2e60e79a7fa25731a6d381",
+          "cb6573156187aaddd541db6caaecdba5452b15fae69aae1bec37d3610c69ef3c",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L232": {
+      "columns": {
+        "actual": [
+          "97e25ebf9d9fc382a8d98ca4c9880a80d84c8b642273077074114d43dc871b6a",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L252": {
+      "columns": {
+        "actual": [
+          "c502ac9d2405551abc75ad1bc5802c9fdc3849ecad2e60e79a7fa25731a6d381",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L273": {
+      "columns": {
+        "actual": [],
+        "status": "invalid_source"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L293": {
+      "columns": {
+        "actual": [
+          "4c42f8a2a1006c81f5d896a3e7f401b3055d5ab940278a8a45d427abc2783651",
+          "9cf89cc8b6a901e65ae6500710b2e810b69b56038bf8b46921e5eeb3d47c67f9"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L32": {
+      "columns": {
+        "actual": [
+          "6071763da2fb9cff42ee63189d340a67cc1a61ee52eec235e087d3db5c864068"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L45": {
+      "columns": {
+        "actual": [],
+        "status": "invalid_source"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L62": {
+      "columns": {
+        "actual": [
+          "50add58bc15ada5e980e677bd92017b2b1b0151ecf5bc26ba403be7d25942c92",
+          "f6cb6a29837dfb86a6c352fe2f89a6565297d457044b1537729eed9873a4c032"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L84": {
+      "columns": {
+        "actual": [],
+        "status": "invalid_source"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_cte.py#L95": {
+      "columns": {
+        "actual": [],
+        "status": "invalid_source"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_join.py#L119": {
+      "columns": {
+        "actual": [
+          "36fb73f26775e50ecf66ce644b6aafdf034cf6fe14d35b88e5b7fb5fac9f92dc",
+          "5165a7d7c3807b5a32911b7f0a9addf81ddcc879c9589ff52054f75e3c2cfbe7",
+          "e8a64a7e847d08b1b25ef3567bcbfb4ffd8466f140e81b191c32c691868a3af2"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_join.py#L14": {
+      "columns": {
+        "actual": [
+          "bd72fa35b220c719a60b845405931dafbebba927ee6c29fe1ccdcc5c8ecb385c",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_join.py#L146": {
+      "columns": {
+        "actual": [
+          "849a14174827c06820632e1aee815c292847af653597d23a44b3a7e2654b0fac",
+          "bef76c86b1c9cbde3383d0f469e1df49d2e146e409d4296154972bb16dfbdc7f"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_join.py#L169": {
+      "columns": {
+        "actual": [],
+        "status": "invalid_source"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_join.py#L181": {
+      "columns": {
+        "actual": [
+          "438c090f06424e5f1bb94e66f77835c2b2e14ee34e7dc143167a07bd4fe5c831",
+          "de00fee1d70b4afc80e6f091b4326be94dec9d2699cc635e3a79aedef13f89c3"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_join.py#L205": {
+      "columns": {
+        "actual": [
+          "1b02abb73dc6884880c20ca0da56c4a437f9cad35d117ab838c4e38bec41d1e9",
+          "54a7112a7ded9d44896be230b2357da609eb99e9501133f35bb9050f2543ecfb"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_join.py#L33": {
+      "columns": {
+        "actual": [
+          "4c42f8a2a1006c81f5d896a3e7f401b3055d5ab940278a8a45d427abc2783651",
+          "f8288516bcb63b6e9704ee3d61a87352c2b7c1dd61b16b37c2531156a979b1de"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_join.py#L52": {
+      "columns": {
+        "actual": [
+          "4c42f8a2a1006c81f5d896a3e7f401b3055d5ab940278a8a45d427abc2783651",
+          "f8288516bcb63b6e9704ee3d61a87352c2b7c1dd61b16b37c2531156a979b1de"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_join.py#L72": {
+      "columns": {
+        "actual": [],
+        "status": "unsupported"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_join.py#L94": {
+      "columns": {
+        "actual": [
+          "1cf24a52c8915cd2e8ec87cfd9654c0ccb1328ddb1ddc4a92927e52959f5471c",
+          "4c42f8a2a1006c81f5d896a3e7f401b3055d5ab940278a8a45d427abc2783651"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L10": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L106": {
+      "columns": {
+        "actual": [
+          "74e0f8633d7223bab50e0bdf4166e04cbc7afc5635eec34c1a02d74252b297e3",
+          "fd59f79e38d7ab136de28da7a6ea317bcc080e859e5f0b24a686bbf84eaa57e7"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L119": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L126": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L133": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L143": {
+      "columns": {
+        "actual": [],
+        "status": "unsupported"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L153": {
+      "columns": {
+        "actual": [
+          "e5c5bac4709b1548a25399f3d56dab0798ed83f26a0cdd076ebfe0fe0ce0ab53",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L169": {
+      "columns": {
+        "actual": [
+          "e5c5bac4709b1548a25399f3d56dab0798ed83f26a0cdd076ebfe0fe0ce0ab53",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L17": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L188": {
+      "columns": {
+        "actual": [
+          "6650d9f6b6df499b30ad666b59e7ef105de6987433259f389873c122e60fd754",
+          "6fba072807c24b891b3f8efd1ee42491b6a850511c7beeedb9344883b205471a"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L207": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L217": {
+      "columns": {
+        "actual": [
+          "54a7112a7ded9d44896be230b2357da609eb99e9501133f35bb9050f2543ecfb",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L227": {
+      "columns": {
+        "actual": [
+          "4c42f8a2a1006c81f5d896a3e7f401b3055d5ab940278a8a45d427abc2783651",
+          "9cf89cc8b6a901e65ae6500710b2e810b69b56038bf8b46921e5eeb3d47c67f9"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L24": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L247": {
+      "columns": {
+        "actual": [
+          "4c42f8a2a1006c81f5d896a3e7f401b3055d5ab940278a8a45d427abc2783651",
+          "9cf89cc8b6a901e65ae6500710b2e810b69b56038bf8b46921e5eeb3d47c67f9"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L271": {
+      "columns": {
+        "actual": [
+          "099159fed0b3b6d7174cd6083d515a3af944655926a72cd790a49f1b7315ca00",
+          "4c42f8a2a1006c81f5d896a3e7f401b3055d5ab940278a8a45d427abc2783651",
+          "9cf89cc8b6a901e65ae6500710b2e810b69b56038bf8b46921e5eeb3d47c67f9",
+          "f8288516bcb63b6e9704ee3d61a87352c2b7c1dd61b16b37c2531156a979b1de"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L301": {
+      "columns": {
+        "actual": [
+          "1b02abb73dc6884880c20ca0da56c4a437f9cad35d117ab838c4e38bec41d1e9",
+          "46b97b07c6a4758da60eb3a38d3816ed307e1b908367516b987c3adecab60e0f"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L34": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L46": {
+      "columns": {
+        "actual": [
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L60": {
+      "columns": {
+        "actual": [
+          "97e25ebf9d9fc382a8d98ca4c9880a80d84c8b642273077074114d43dc871b6a",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_from_subquery.py#L83": {
+      "columns": {
+        "actual": [
+          "97e25ebf9d9fc382a8d98ca4c9880a80d84c8b642273077074114d43dc871b6a",
+          "e6121a75a286bdd4310a79a6777c46a4c7901c77aef293e44ef405cceda18946"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_function.py#L11": {
+      "columns": {
+        "actual": [
+          "ef5bd06ffaf9bc743846889fa66a8bc36654eee619d9dd1b14012ddd56ed4bc1"
+        ],
+        "status": "solved"
+      },
+      "wildcards": [
+        "60939171865ac333a5597befddca2220df08e509ba392171c0bb8f711f845681"
+      ]
+    },
+    "test_column_select_function.py#L116": {
+      "columns": {
+        "actual": [
+          "7ca3ce84be741e863da0fe25223cad3c2e7cb82b939fc27771db75b08468aa1b",
+          "bef76c86b1c9cbde3383d0f469e1df49d2e146e409d4296154972bb16dfbdc7f"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_function.py#L140": {
+      "columns": {
+        "actual": [
+          "4c42f8a2a1006c81f5d896a3e7f401b3055d5ab940278a8a45d427abc2783651",
+          "5275f35e2cf7ae4e9bdf31937bf46f895600bcaefe148a5421437d43afe566a5"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_function.py#L28": {
+      "columns": {
+        "actual": [
+          "1cf24a52c8915cd2e8ec87cfd9654c0ccb1328ddb1ddc4a92927e52959f5471c"
+        ],
+        "status": "solved"
+      },
+      "wildcards": [
+        "2175f79997ce5f6a08bd917d49ac1fedeec58c8efb899d154dfe7ca9844b1e8e"
+      ]
+    },
+    "test_column_select_function.py#L44": {
+      "columns": {
+        "actual": [
+          "db1cf5d8d925612b56f9d89b99d9872df02c8a006e87efb88c593bb93fc6c63c",
+          "f6c04e424c12ca27409d829260fa76afa281990ca6cf516ce8b7490a60269165"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_function.py#L63": {
+      "columns": {
+        "actual": [
+          "2ad824729565b91918f25a7802f189d481d127c85f37303cc194682b78b11e7e",
+          "70f56545f127f21c4898c7b3bd2b674faf05628fa7d19f35648daaf1797113ef"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_function.py#L84": {
+      "columns": {
+        "actual": [
+          "0fe9685fe4871eedf3ff070724c0ac3851ea110d117e9570fc69749280cdca36",
+          "2ad824729565b91918f25a7802f189d481d127c85f37303cc194682b78b11e7e",
+          "70f56545f127f21c4898c7b3bd2b674faf05628fa7d19f35648daaf1797113ef",
+          "75fa2a9089c618f975ce91af6040fbc4257ce5d1a265b6025c10b51e002aaaae",
+          "d376af3e251f0f7af23fb867ec5449c869f6ad1ab18d1df91583da7e0497ea28"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_lateral_alias_ref.py#L331": {
+      "columns": {
+        "actual": [
+          "2591f8c298d36b2333ea448a1f4f04c575ecc451dd196ddb6cf51b5fbe33b8c1",
+          "b57e7b6d4369069cada8269251772c1fd0434a706d5397a13a58e668c44ba950",
+          "edec35bc9450a4482a1de95890387cbc04934322ba566777363b4d2b4f1f3229"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_lateral_alias_ref.py#L361": {
+      "columns": {
+        "actual": [
+          "9dcd331dfce254c73cdd11f7964fc23b371abc8890e97404ff32a27c8db1bfda",
+          "9fac46c8077d48a9ad9c6a9c913b6b1149a71af85eade539cd59279e0f19f848",
+          "e8b487035c2ab4b1406e534bd49217e1627bfdfee88e8bf9c3d3dc4469ab4ebb"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_lateral_alias_ref.py#L391": {
+      "columns": {
+        "actual": [
+          "5175aecc6f10826af72f704d113797ed59afa5c6b833af67e9168fe1a7636db2",
+          "b418987f7f0da73ed87a6a5ac32b2e56a7e23e75f73930e2eceaf72ec50ccf5f"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_lateral_alias_ref.py#L418": {
+      "columns": {
+        "actual": [
+          "14bb4c1645bceef9fb26d548a89b24186464aeae7d35bc4cd26c2ad2979977a2",
+          "2ba9156de0626fb610995caa73dc645f8b527b7ce88fc6e0b03b26c26340702c",
+          "434c8a31295703369eb4ca3fe9ee0633822f8612df8db80d3098dd8ee2a2ca1a",
+          "627e2825ebb70bf3c4e28534e79f42fa2323a79e45750a13e5a04fb25d080004",
+          "cae5dbc1e63388d8e7c209516f94740604c83b30106a1aa2b1c4fd499a2ca512"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_lateral_alias_ref.py#L462": {
+      "columns": {
+        "actual": [
+          "404ad58198642127f849f00f88434956e3fc37f798e8e680f1ccb27b69b48cd5",
+          "f34aee12d016fd063ed5db4c0794fb67de08d1dc1f8a3a670d94f79c14d4bc16"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_union.py#L110": {
+      "columns": {
+        "actual": [
+          "36fb73f26775e50ecf66ce644b6aafdf034cf6fe14d35b88e5b7fb5fac9f92dc",
+          "5fe79576625ab0f585e67411081b03f506d19c6655476dd350218cc4eb6f4f1d"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_union.py#L13": {
+      "columns": {
+        "actual": [
+          "50add58bc15ada5e980e677bd92017b2b1b0151ecf5bc26ba403be7d25942c92",
+          "f6cb6a29837dfb86a6c352fe2f89a6565297d457044b1537729eed9873a4c032"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_union.py#L32": {
+      "columns": {
+        "actual": [
+          "50add58bc15ada5e980e677bd92017b2b1b0151ecf5bc26ba403be7d25942c92",
+          "f6cb6a29837dfb86a6c352fe2f89a6565297d457044b1537729eed9873a4c032"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_union.py#L51": {
+      "columns": {
+        "actual": [
+          "2460b69866db4172f018b77a398bd4e703afb9adba30631c8aef80e7c3dfd311",
+          "a59131cb9423abe85981d1995924bf46f3690dadf136e187192d69a8cf67f03f"
+        ],
+        "status": "solved"
+      },
+      "wildcards": []
+    },
+    "test_column_select_union.py#L81": {
+      "columns": {
+        "actual": [],
+        "status": "unsupported"
+      },
+      "wildcards": []
+    }
+  }
+}

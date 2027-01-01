@@ -169,6 +169,12 @@ def _fact_summary(side: dict) -> dict:
             info.update(rows=fact["rowCount"], filterTruth=fact["filterTruth"])
             if "ordinal" in fact:
                 info.update(ordinal=fact["ordinal"], columns=fact["columns"], conditional=True)
+        if name == "sql_output_segments" and fact["complete"]:
+            kinds = [output["kind"] for output in fact["outputs"]]
+            info.update(segments=len(kinds), widthKnown=fact["widthKnown"], wildcards=kinds.count("wildcard"),
+                        expressions=kinds.count("expression"), conditional=True, assumptions=fact["assumptions"],
+                        references=sum(len(o["sources"]) for o in fact["outputs"] if o["kind"]!="wildcard"),
+                        rowSets=sum(len(o.get("rowSets", ())) for o in fact["outputs"]))
         if name == "sql_lineage" and fact["complete"]:
             info.update(columns=len(fact["outputs"]), references=sum(len(o["sources"]) for o in fact["outputs"]),
                         conditional=True, assumptions=fact["assumptions"])
