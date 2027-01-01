@@ -212,6 +212,8 @@ class _Prefix:
         if isinstance(item, tuple):
             return [item]
         row["valueCount"] = len(item.values)
+        if item.write_on_true:
+            row["writeOnTrue"] = list(item.write_on_true)
         return [*item.values, *((test, None) for test in item.conditions)]
 
     def read(self, node, row, array, index):

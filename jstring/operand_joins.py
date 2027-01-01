@@ -13,6 +13,7 @@ from .guards import _strip
 class Choice:
     values: tuple
     conditions: tuple
+    write_on_true: tuple[bool, ...] = ()
 
 
 def _need(ok):
@@ -47,20 +48,22 @@ def _writes(prefix, blocks):
 
 
 def _merge(guard, left, right):
-    values, tests = {}, {guard: None}
-    for item in (left, right):
-        if isinstance(item, Choice):
-            values.update(dict.fromkeys(item.values))
-            tests.update(dict.fromkeys(item.conditions))
-        elif item is not None:
-            values[item] = None
-        else:
-            # Missing initialization does not imply an absent input.
-            raise Unsupported("missing prior value on a component branch")
-    if len(values) > 16 or len(tests) > 8:
+    if left is None or right is None:
+        raise Unsupported("missing prior value on a component branch")
+    # Only one arm can inherit the old choice. The other is a direct
+    # write. Two new writes kill the earlier choice and its guards.
+    if isinstance(left, Choice):
+        _need(not isinstance(right, Choice))
+        prior, positive, values = left, False, (*left.values, right)
+    elif isinstance(right, Choice):
+        prior, positive, values = right, True, (left, *right.values)
+    else:
+        _need(left != right)
+        return Choice((left, right), (guard,))
+    if len(prior.conditions) >= 8:
         raise Exhausted("component alternative limit exceeded")
-    _need(len(values) >= 2)
-    return Choice(tuple(values), tuple(tests))
+    # Preserve true-before-false value edges and newest-first test edges.
+    return Choice(values, (guard, *prior.conditions), (positive, *prior.write_on_true))
 
 
 def join(prefix, block, test):

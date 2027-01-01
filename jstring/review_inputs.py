@@ -62,6 +62,12 @@ def _storage(fact, row, edges):
             or kind == "field" and "component" not in row and not _member(site, row.get("member"))):
         return False
     count = row.get("valueCount", 1)
+    if "writeOnTrue" in row:
+        flags = row["writeOnTrue"]
+        if (type(flags) is not list or type(count) is not int or not 1 <= len(flags) <= 7
+                or len(flags) != count - 2 or len(edges) != 2 * count - 1
+                or any(type(v) is not bool for v in flags)):
+            return False
     if "valueCount" in row:
         if (fact.get("conditions") != "definitions" or kind not in ("element", "field")
                 or type(count) is not int or not 2 <= count <= 16 or not 1 <= len(edges) - count <= 8

@@ -1,7 +1,7 @@
 """Finite observations of selected integer arguments, over one local entry.
 
 Reinterpret an existing component DAG. True/false order is known for a
-single storage join and conditional expressions, never guessed for an
+sequence of ordered storage joins and conditional expressions, never guessed for an
 unordered list of reaching definitions.
 """
 import operator
@@ -51,14 +51,47 @@ def _arrival(ir, node):
     check(0)
 
 
+def _ordered(row, parts, lang):
+    """Choose one value per input row, following the last write first."""
+    count = row["valueCount"]
+    flags = row.get("writeOnTrue", [])
+    _need(type(count) is int and 2 <= count <= 9 and len(parts) == 2 * count - 1
+          and type(flags) is list and len(flags) == count - 2 and all(type(v) is bool for v in flags),
+          "missing or inconsistent component write order")
+    tests = parts[count:]
+    if lang not in _JS and lang not in {"c", "cpp", "python"}:
+        _need(all(type(v) is bool for column in tests for v in column))
+    if not flags:
+        return [a if t else b for a, b, t in zip(*parts, strict=True)]
+
+    # The inherited choices form a contiguous range of value edges.
+    # Each newer true write adds a left endpoint, a false write a right
+    # endpoint. Repeated tests still read exactly the same input row.
+    def choose(i):
+        first, last = 0, count - 1
+        for level, positive in enumerate(flags):
+            if bool(tests[level][i]) == positive:
+                return parts[first if positive else last][i]
+            if positive:
+                first += 1
+            else:
+                last -= 1
+        return parts[first if tests[-1][i] else last][i]
+
+    return [choose(i) for i in range(len(tests[-1]))]
+
+
 def _columns(graph, contents, lang, budget):
     n = len(graph["parameters"])
     total = 1 << n
-    if total * len(graph["nodes"]) > min(budget, 16384):
+    work = total * len(graph["nodes"])
+    limit = min(budget, 16384)
+    if work > limit:
         raise Exhausted("argument input table limit exceeded")
     memo = {}
 
     def visit(i):
+        nonlocal work
         if i in memo:
             return memo[i]
         row = graph["nodes"][i]
@@ -75,12 +108,14 @@ def _columns(graph, contents, lang, budget):
             _need(row["literalKind"] == "integer" and _DECIMAL.fullmatch(raw))
             values = [int(raw)] * total
         elif kind in ("field", "element", "guarded-values") and "valueCount" in row:
-            _need(row["valueCount"] == 2 and len(parts) == 3 and
-                  (kind != "guarded-values" or all("definition" not in e for e in edges)),
-                  "expected one ordered pair of value alternatives")
-            yes, no, tests = parts
-            _need(all(type(v) is bool or lang in _JS | {"c", "cpp", "python"} for v in tests))
-            values = [a if guard else b for a, b, guard in zip(yes, no, tests, strict=True)]
+            if kind == "guarded-values":
+                _need(row["valueCount"] == 2 and all("definition" not in e for e in edges),
+                      "expected an ordered conditional expression")
+            else:
+                work += total * max(0, len(parts) // 2 - 1)
+                if work > limit:
+                    raise Exhausted("argument choice table limit exceeded")
+            values = _ordered(row, parts, lang)
         elif kind in ("field", "element", "read", "group") and len(parts) == 1:
             values = parts[0]
         elif kind in ("predicate", "binary") and op in _BINARY and len(parts) == 2:
