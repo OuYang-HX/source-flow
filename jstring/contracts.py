@@ -368,11 +368,17 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
         model = obj.get("model")
         _require(type(model) is str and model in MODELS, "expected a loop question")
         extra = ("maximum",) if model=="inputLimit" else ("operation",) if model=="operation" else ()
+        bound,ceiling = 32767,65535
+        if "summary" in obj:
+            from .loop_intervals import MAX_INPUT, MAX_INT
+            _require(type(obj["summary"]) is str and obj["summary"]=="ranges", "expected ranges")
+            bound,ceiling = MAX_INPUT,MAX_INT
+            extra += ("summary",)
         _shape(obj, "model", "minParameter", "maxParameter", *extra)
-        _require(_int(obj["minParameter"], -32767, 32767) <= _int(obj["maxParameter"], -32767, 32767),
+        _require(_int(obj["minParameter"], -bound, bound) <= _int(obj["maxParameter"], -bound, bound),
                  "expected ordered loop bounds")
         if model=="inputLimit":
-            _int(obj["maximum"], 0, 65535)
+            _int(obj["maximum"], 0, ceiling)
         if model=="operation":
             name = obj["operation"]
             _require(type(name) is str and 1<=len(name)<=128 and name.isascii() and name.isidentifier(),

@@ -27,40 +27,40 @@ def _unparen(node):
     return node
 
 
-def _leaf(node,arg,var):
+def _leaf(node,arg,var,limit):
     node = _unparen(node)
     if node.type=="identifier" and node.text in (arg,var):
         return [int(node.text==arg),int(node.text==var),0]
     _require(node.type in ("integer","int_literal","integer_literal","decimal_integer_literal",
                            "number_literal","number") and node.text.isdigit()
-             and 1<=len(node.text)<=5 and (len(node.text)==1 or not node.text.startswith(b"0"))
-             and int(node.text)<=32767)
+             and 1<=len(node.text)<=10 and (len(node.text)==1 or not node.text.startswith(b"0"))
+             and int(node.text)<=limit)
     return [0,0,int(node.text)]
 
 
-def _form(node,arg,var=None):
+def _form(node,arg,limit,var=None):
     # One primitive operation, so a folded expression cannot hide overflow.
     node = _unparen(node)
     if node.type in ("binary_expression","binary_operator"):
         left,op,right = _expect(node,None,None,None)
         _require(op.type in ("+","-"))
         sign = 1 if op.type=="+" else -1
-        return [x+sign*y for x,y in zip(_leaf(left,arg,var),_leaf(right,arg,var))]
+        return [x+sign*y for x,y in zip(_leaf(left,arg,var,limit),_leaf(right,arg,var,limit))]
     if node.type in ("unary_operator","unary_expression"):
         _,value = _expect(node,"-",None)
-        return [-x for x in _leaf(value,arg,var)]
-    return _leaf(node,arg,var)
+        return [-x for x in _leaf(value,arg,var,limit)]
+    return _leaf(node,arg,var,limit)
 
 
-def _comparison(node,expected,arg):
+def _comparison(node,expected,arg,limit):
     left,op,right = _expect(_unparen(node),None,None,None)
     _require(left.type=="identifier" and left.text==expected)
     operator = {"===":"==","!==":"!="}.get(op.type,op.type)
     _require(operator in _COMPARE)
-    return [operator,_form(right,arg)]
+    return [operator,_form(right,arg,limit)]
 
 
-def _guard(node,arg,lang):
+def _guard(node,arg,lang,limit):
     branch = _expression(node)
     _require(branch.type in ("if_statement","if_expression"))
     if lang=="python":
@@ -71,7 +71,7 @@ def _guard(node,arg,lang):
     _require(len(rows)==1)
     ret = _expression(rows[0])
     _require(ret.type in ("return_statement","return_expression") and not children(ret))
-    return _comparison(condition,arg,arg)
+    return _comparison(condition,arg,arg,limit)
 
 
 def _assign(node):
@@ -100,7 +100,7 @@ def _action(expr,lang):
     return _identifier(name,lang)
 
 
-def _write(node,lang,arg,var):
+def _write(node,lang,arg,var,limit):
     stmt = _expression(node)
     if stmt.type in ("update_expression","inc_statement","dec_statement"):
         seq = _parts(stmt)
@@ -111,28 +111,28 @@ def _write(node,lang,arg,var):
         return [0,1,1 if seq[1].type=="++" else -1]
     name,value = _assign(node)
     _require(_identifier(name,lang)==var)
-    result = _form(value,arg,var)
+    result = _form(value,arg,limit,var)
     _require(abs(result[1])<=1)
     return result
 
 
-def describe(file,loop,lang,operation):
+def describe(file,loop,lang,operation,limit):
     _require(loop.type=={"go":"for_statement","rust":"while_expression"}.get(lang,"while_statement"))
     root = _unit(lang,loop)
     fn,arg,body = _function(lang,root)
     statements = _items(body)
     _require(len(statements) in (2,3) and _expression(statements[-1])==loop)
-    admission = _guard(statements[0],arg,lang) if len(statements)==3 else None
+    admission = _guard(statements[0],arg,lang,limit) if len(statements)==3 else None
     init = statements[-2]
     name,value = _start(init,lang)
     var = _identifier(name,lang)
     _require(len({fn,var,arg})==3)
-    start = _form(value,arg)
+    start = _form(value,arg,limit)
     if lang=="python":
         _,condition,_,block = _expect(loop,"while",None,":","block")
     else:
         _,condition,block = _expect(loop,"for" if lang=="go" else "while",None,None)
-    guard = _comparison(condition,var,arg)
+    guard = _comparison(condition,var,arg,limit)
     steps = _items(block)
     action = written = None
     _require(1<=len(steps)<=2)
@@ -147,7 +147,7 @@ def describe(file,loop,lang,operation):
         matches = False
     if steps:
         _require(len(steps)==1)
-        update = _write(steps[0],lang,arg,var)
+        update = _write(steps[0],lang,arg,var,limit)
         written = _at(file,steps[0])
     else:
         update = [0,1,0]

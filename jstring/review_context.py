@@ -313,7 +313,11 @@ def _fact_summary(side: dict) -> dict:
                 obj = fact["regions"][index]
                 info["example"] = dict(row=row, line=obj["site"]["line"], storage=obj["storage"],
                                        extent=obj["extent"], offset=offset)
-        if name == "loop_progress" and fact["complete"]:
+        if name == "loop_progress" and fact["complete"] and fact.get("summary")=="ranges":
+            info.update(conditional=True, model=fact["model"], comparison=fact["comparison"],
+                        varies=fact["varies"], skipped=fact["skippedInputs"], segments=len(fact["segments"]),
+                        highestFinite=fact["highestFinite"], firstRepeatingInput=fact["firstRepeatingInput"])
+        elif name == "loop_progress" and fact["complete"]:
             counts = fact["counts"]
             info.update(conditional=True, model=fact["model"], comparison=fact["comparison"],
                         varies=fact["varies"], skipped=counts.count(-2), repeating=counts.count(-1),

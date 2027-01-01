@@ -23,7 +23,7 @@ _FIELDS = {
     "argument_language": {"model","selection","question","entry","entryFile","inputMask","conditions","storage","letters","alphabet","accepting","initial","transitions"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra", "forms"},
     "return_region": {"model","minParameter","maxParameter"},
-    "loop_progress": {"model","minParameter","maxParameter","maximum","operation"},
+    "loop_progress": {"model","minParameter","maxParameter","maximum","operation","summary"},
     "class_hierarchy": {"model","maximum"},
     "call_progress": {"model"},
     "event_requirement": {"target","initial","events","allowed","booleanInputs","classify","helpers"},

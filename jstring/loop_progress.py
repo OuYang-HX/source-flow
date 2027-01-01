@@ -1,4 +1,5 @@
 """Finite interval of input values, closed-form progress for each admitted row."""
+from . import loop_intervals as intervals
 from .arguments import _at
 from .decision_errors import Exhausted, Unsupported
 from .iterations import _count
@@ -77,36 +78,48 @@ def _solve(plan,model,low,high,maximum):
     return dict(counts=counts,varies=varies,reached=reached,comparison="present" if match else "absent")
 
 
+def _limit(lang,ranges):
+    return intervals.MAX_INT if ranges and lang not in ("c","cpp") else 32767
+
+
+def _assumptions(lang,ranges):
+    if not ranges:
+        return list(_ASSUMPTIONS)
+    limit = _limit(lang,ranges)
+    return [*_ASSUMPTIONS,f"integer magnitudes at most {limit}, inclusive piecewise floor formulas"]
+
+
 def describe(view,file,node,lang,*,contract):
     try:
         if lang not in LANGS:
             raise Unsupported("unsupported loop language")
-        plan = syntax(file,node,lang,contract.get("operation"))
-        values = _solve(plan,contract["model"],contract["minParameter"],contract["maxParameter"],
-                        contract.get("maximum"))
+        ranges = contract.get("summary")=="ranges"
+        plan = syntax(file,node,lang,contract.get("operation"),_limit(lang,ranges))
+        options = plan,contract["model"],contract["minParameter"],contract["maxParameter"],contract.get("maximum")
+        values = intervals.solve(*options,lang) if ranges else _solve(*options)
         return dict(kind="loop-progress",status="solved",complete=True,reasons=[],site=_at(file,node),
-                    assumptions=list(_ASSUMPTIONS),plan=plan,**contract,**values)
+                    assumptions=_assumptions(lang,ranges),plan=plan,**contract,**values)
     except Exhausted as issue:
         return dict(unknown(str(issue)),status="exhausted")
     except Unsupported as issue:
         return unknown(str(issue))
 
 
-def _form(v,update=False):
+def _form(v,limit,update=False):
     return (type(v) is list and len(v)==3 and all(type(x) is int for x in v)
-            and abs(v[0])<=2 and abs(v[1])<=int(update) and abs(v[2])<=65534)
+            and abs(v[0])<=2 and abs(v[1])<=int(update) and abs(v[2])<=2*limit)
 
 
-def _test(v):
-    return type(v) is list and len(v)==2 and type(v[0]) is str and v[0] in _COMPARE and _form(v[1])
+def _test(v,limit):
+    return type(v) is list and len(v)==2 and type(v[0]) is str and v[0] in _COMPARE and _form(v[1],limit)
 
 
-def _valid(plan,site,path,model):
+def _valid(plan,site,path,model,limit):
     from .review_inputs import _site
     from .review_queue import _clear
-    if (not _clear(plan) or not _form(plan.get("start")) or not _test(plan.get("test"))
-            or not _form(plan.get("update"),True) or "admission" not in plan
-            or plan["admission"] is not None and not _test(plan["admission"])
+    if (not _clear(plan) or not _form(plan.get("start"),limit) or not _test(plan.get("test"),limit)
+            or not _form(plan.get("update"),limit,True) or "admission" not in plan
+            or plan["admission"] is not None and not _test(plan["admission"],limit)
             or type(plan.get("selectedAction")) is not bool
             or not {"write","action","initializer"}<=plan.keys()
             or not _site(plan["initializer"]) or plan["initializer"]["file"]!=path
@@ -135,23 +148,28 @@ def check(f,side,path):
     model,low,high = f.get("model"),f.get("minParameter"),f.get("maxParameter")
     maximum,operation = f.get("maximum"),f.get("operation")
     site,plan,counts = f.get("site"),f.get("plan"),f.get("counts")
-    if (f.get("comparison")!="absent" or f["assumptions"]!=list(_ASSUMPTIONS)
+    ranges = f.get("summary")=="ranges"
+    bound,ceiling = (intervals.MAX_INPUT,intervals.MAX_INT) if ranges else (32767,65535)
+    if (f.get("comparison")!="absent" or f["assumptions"]!=_assumptions(side["language"],ranges)
+            or ("summary" in f)!=ranges
             or side["language"] not in LANGS or model not in MODELS
-            or type(low) is not int or type(high) is not int or not -32767<=low<=high<=32767
+            or type(low) is not int or type(high) is not int or not -bound<=low<=high<=bound
             or ("maximum" in f)!=(model=="inputLimit") or ("operation" in f)!=(model=="operation")
-            or model=="inputLimit" and (type(maximum) is not int or not 0<=maximum<=65535)
+            or model=="inputLimit" and (type(maximum) is not int or not 0<=maximum<=ceiling)
             or model=="operation" and (type(operation) is not str or not 1<=len(operation)<=128
                                        or not operation.isascii() or not operation.isidentifier())
-            or type(counts) is not list or len(counts)>_MAX_ROWS or any(type(n) is not int for n in counts)
+            or (not intervals.certificate(f) if ranges else
+                "segments" in f or type(counts) is not list or len(counts)>_MAX_ROWS or any(type(n) is not int for n in counts))
             or type(f.get("varies")) is not bool or type(f.get("reached")) is not bool
             or not _point(side,path) or side.get("matchByteOffset")!=side["byteOffset"]
             or not _site(site) or site["file"]!=path or site["line"]!=side["line"]
-            or site["byteOffset"]!=side["byteOffset"] or not _valid(plan,site,path,model)):
+            or site["byteOffset"]!=side["byteOffset"] or not _valid(plan,site,path,model,_limit(side["language"],ranges))):
         return fail
     try:
-        result = _solve(plan,model,low,high,maximum)
+        result = (intervals.solve(plan,model,low,high,maximum,side["language"]) if ranges else
+                  _solve(plan,model,low,high,maximum))
     except (Unsupported,Exhausted):
         return fail
     if any(f.get(k)!=v for k,v in result.items()):
         return fail
-    return None,(model,low,high,maximum,operation)
+    return None,(model,low,high,maximum,operation,ranges)
