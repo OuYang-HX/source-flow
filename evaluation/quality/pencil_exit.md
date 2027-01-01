@@ -35,6 +35,6 @@ def sketch(p, q):
 
 每张跨 Java、Python、JavaScript、TypeScript、TSX、ArkTS、C、C++、Go 和 Rust 共 10 个语法适配器。校准和留出各 120 个位置，各含 50 个未关闭、50 个已关闭及 20 个保护样例。200 个常规位置的到达集合、未关闭集合和显式返回集合符合标注，40 个保护全部保留。指定位置从 240 降到 140。计入 830 个未标注调用后从 1070 降到 970，减少 9.3%。
 
-[Linux 复用定位的回放](results/pencil_exit/checks.json)求解约 176 ms，生成队列约 20 ms。Linux 首次独立定位约 100 ms。Windows 独立定位约 2951 ms，求解约 430 ms，生成队列约 55 ms。两端计分摘要相同。这是按文件分开定位的教学集批次，不能直接外推到项目耗时。
+[Linux 复用定位的回放](results/pencil_exit/checks.json)求解约 176 ms，生成队列约 20 ms。Linux 首次独立定位约 100 ms。Windows 独立定位约 2951 ms，求解约 430 ms，生成队列约 55 ms。两端计分摘要相同。定位时间包括把各题写入临时文件和批量调用 ast-grep，不能直接外推到项目耗时。
 
 [CWE-619 的条件证据](results/pencil_exit/layer.json)依赖显式的游标和释放约定。这里没有推断实际数据库行为，也没有将十种过程语法的结果外推给 SQL 存储过程。
