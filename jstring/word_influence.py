@@ -7,7 +7,7 @@ from .direct_calls import parameters
 
 NOTE = ("vary only selected text slots of the named entry, keep one caller tuple and "
         "all other input words fixed, both observations must occur")
-KEYS = ("entry","entryFile","inputMask")
+KEYS = ("entry","entryFile","inputMask","receiver")
 
 
 def options(obj):
@@ -15,6 +15,8 @@ def options(obj):
     _require(obj.get("question")=="changes" and type(obj.get("entry")) is str
              and _IDENTIFIER.fullmatch(obj["entry"]) and type(obj.get("inputMask")) is int
              and 1<=obj["inputMask"]<=255, "expected a named entry and a nonempty mask for changes")
+    if "receiver" in obj:
+        _require(type(obj["receiver"]) is str and obj["receiver"]=="exact","expected an exact receiver")
     if "entryFile" in obj:
         _file(obj["entryFile"])
     return {k:obj[k] for k in KEYS if k in obj}
@@ -22,7 +24,10 @@ def options(obj):
 
 def attach(query,contract):
     service = query.callers
-    file,decl = _Paths(service,query.file,query.unit.lang).entry(contract,"entry")
+    paths = _Paths(service,query.file,query.unit.lang)
+    file,decl = paths.entry(contract,"entry")
+    query.search = paths.search
+    query.current = paths.current
     if decl.descendant_count>4096 or decl.end_byte-decl.start_byte>262144:
         raise Exhausted("text entry declaration limit exceeded")
     slots = [_at(file,p) for p in parameters(decl,service.ev.language_of(file))]

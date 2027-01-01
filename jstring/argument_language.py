@@ -89,7 +89,7 @@ def _slot(slot,lang):
 
 
 class _Words(_Snapshot):
-    boundary = None
+    boundary = current = None
 
     def incoming(self,file,unit):
         if self.boundary==(file,unit.node):
@@ -182,20 +182,23 @@ def trace(callers,file,node,lang,selection,contract):
             raise Unsupported("expected one to eight text arguments")
     else:
         args = (node,)
-    require_argument(args[0],lang)
+    require_argument(args[0],lang,current="receiver" in contract)
     unit = callers.unit_for(owner,lang)
     query = _Words(ArgumentSources(callers),file,unit)
     entry = None
     if "entry" in contract:
         from .word_influence import attach
         entry = attach(query,contract)
+        if query.current:
+            query.current.observe(file,node)
+    else:
+        query.search = Search(callers)
     query.text_returns = query.direct_names = True
     query.accumulators = "storage" in contract
     if "writes" in contract:
         query.local_writers = True
         query.helper_heights = {}
     query.locals_pending = set()
-    query.search = Search(callers)
     query.excluded_calls = None
     if selection=="argument":
         query.selected_operand = node
@@ -205,6 +208,8 @@ def trace(callers,file,node,lang,selection,contract):
     else:
         roots,_ = query.trace_roots(args,True)
     pending(query)
+    if query.current:
+        query.current.require_local_nodes(query.nodes)
     if entry and query.boundary not in query.owners:
         raise Unsupported("selected word does not reach the declared entry")
     return query,unit,args,roots,entry
@@ -239,6 +244,8 @@ def describe(callers,file,node,lang,*,contract):
         from .word_influence import NOTE
         extra.update(entry)
         notes.append(NOTE)
+        if query.current:
+            query.current.evidence(extra,notes)
     if guards is not None:
         from .word_conditions import NOTE,evidence
         evidence(contract,extra,notes)
@@ -307,6 +314,10 @@ def check(f,side,path):
     if (all_roots is None or not _site(nodes[0].get("site"))
             or _graph(f,path,nodes[0]["site"]["byteOffset"],dependency=True,roots=all_roots)):
         return fail
+    if "receiver" in f or "receiverSite" in f or side.get("language")=="java":
+        from .current_instance import valid as valid_receiver
+        if not valid_receiver(f,side,path):
+            return fail
     entry = None
     if any(k in f for k in ("entry","parameters","inputMask","usedMask","influence","fixedCases")):
         from .word_influence import validate

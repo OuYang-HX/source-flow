@@ -76,6 +76,7 @@ class _Paths:
     def __init__(self, callers, file, lang):
         self.callers = callers
         self.search = Search(callers)
+        self.current = None
         self.ev = callers.ev
         self.group = analysis_group(lang)
         self.edges = {}
@@ -95,7 +96,10 @@ class _Paths:
     def function(self, pair):
         file, method = pair
         root, lang = self.source(file)
-        _ordinary(root, lang, method)
+        if self.current is None:
+            _ordinary(root, lang, method)
+        else:
+            self.current.member(file,method)
         return lang
 
     def entry(self, options, key):
@@ -103,7 +107,15 @@ class _Paths:
         root, lang = self.source(file)
         decl = _declarations(self.callers, file, root, lang).get(options[key])
         _need(decl, "missing or ambiguous entry declaration")
-        _ordinary(root, lang, decl)
+        if "receiver" in options:
+            from .current_instance import Current
+            if self.current is None:
+                self.current = Current(self.callers,file,decl)
+                self.search.resolver = self.current
+            else:
+                self.current.member(file,decl)
+        else:
+            _ordinary(root, lang, decl)
         return file, decl
 
     def parents(self, pair):
@@ -155,7 +167,7 @@ class _Paths:
         self.function(owner)
         _need(node.type in {"call", "call_expression", "method_invocation"},
               "expected a whole ordinary direct call")
-        resolved = self.callers.resolver.resolve(self.file, node)
+        resolved = self.search.resolver.resolve(self.file, node)
         target = resolved.file, resolved.unit
         self.function(target)
         model = options["model"]
@@ -181,7 +193,10 @@ def describe(callers, file, node, lang, *, contract):
                                "syntactic invocation routes, no path feasibility or scheduler inference"])
     try:
         _need(lang in _FUNCTIONS, "expected an ordinary procedure language")
-        answer.update(_Paths(callers, file, lang).solve(node, contract))
+        paths = _Paths(callers,file,lang)
+        answer.update(paths.solve(node,contract))
+        if paths.current:
+            paths.current.evidence(answer,answer["assumptions"])
     except (Exhausted, IndexLimit, CallerIndexExhausted, SyntaxIndexExhausted, RecursionError) as exc:
         answer.update(status="exhausted", reasons=[str(exc) or "context nesting limit exceeded"])
     except (Unsupported, Unresolved, CallerIndexUnavailable) as exc:

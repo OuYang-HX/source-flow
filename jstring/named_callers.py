@@ -198,6 +198,7 @@ class Search:
 
     def __init__(self, callers):
         self.callers = callers
+        self.resolver = callers.resolver
         self.directory = None
         self.names = set()
         self.targets = defaultdict(list)
@@ -231,7 +232,7 @@ class Search:
         for row in merge(rows, extra, key=lambda s: s.order):
             self.cost += 1
             try:
-                target = self.callers.resolver.resolve(row.file, row.node)
+                target = self.resolver.resolve(row.file, row.node)
             except IndexLimit:
                 raise
             except Unresolved as exc:

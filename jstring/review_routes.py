@@ -40,6 +40,10 @@ def _check(fact, side, path):
         entries.append(route["declaration"]["file"])
     if not missing:
         return "unverified", None
+    if "receiver" in fact or "receiverSite" in fact or side.get("language")=="java":
+        from .current_instance import valid
+        if not valid(fact,side,path):
+            return "unverified",None
     return None, (model, entries)
 
 

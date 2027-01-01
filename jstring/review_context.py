@@ -289,6 +289,8 @@ def _fact_summary(side: dict) -> dict:
                         equivalentValues=len(fact["equivalentValues"]), nativeReadSites=len(fact["nativeReadSites"]))
             if "pairedObservation" in fact:
                 info["pairedLine"] = fact["pairedObservation"]["peer"]["line"]
+        if name in ("argument_transfer","argument_language","call_contexts") and fact["complete"] and "receiver" in fact:
+            info.update(receiver=fact["receiver"],receiverLine=fact["receiverSite"]["line"])
         if name in ("argument_transfer","argument_language") and fact["complete"]:
             if "guardInputs" in fact:
                 info.update(guardInputs=fact["guardInputs"])

@@ -23,7 +23,7 @@ _SCOPE = "snapshot-return-components"
 
 def bind(obj):
     from .contracts import _array, _int, _require, _shape
-    allowed = {"entry","entryFile","inputMask","outputMask","where","storage","letters","conditions","writes","guardInputs"}
+    allowed = {"entry","entryFile","inputMask","outputMask","where","storage","letters","conditions","writes","guardInputs","receiver"}
     _require(obj.keys()<=allowed and all(type(k) is str for k in obj),"unexpected transfer option")
     base = {k:v for k,v in obj.items() if k not in {"outputMask","where"}}
     # Share the text boundary, storage and symbol validation without exposing
@@ -135,6 +135,8 @@ def describe(callers,file,node,lang,*,contract):
     notes = [_ROLE,words._DIRECT,note(lang),words.OPEN,
              "only the supplied input symbols" if "letters" in contract else "all ordinary text symbols"]
     extra = {}
+    if query.current:
+        query.current.evidence(extra,notes)
     if "conditions" in contract:
         paths.evidence(contract,extra,notes)
         notes.append(paths.NOTE)
@@ -186,6 +188,10 @@ def check(f,side,path):
             or any(type(row) is not list or len(row)!=len(roots) or any(type(x) is not int for x in row)
                    for row in f["origins"])):
         return fail
+    if "receiver" in f or "receiverSite" in f or side.get("language")=="java":
+        from .current_instance import valid as valid_receiver
+        if not valid_receiver(f,side,path):
+            return fail
     if "storage" in f or "returns" in f:
         from .accumulator_origins import assumption
         if (f.get("storage")!="accumulators" or f.get("returns")!="text"

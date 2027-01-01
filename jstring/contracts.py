@@ -514,6 +514,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
         _require(type(model) is str and model in ("entry", "reentry", "shared-target"),
                  "expected entry, reentry or shared-target")
         keys = ["model"]
+        if "receiver" in obj:
+            _require(type(obj["receiver"]) is str and obj["receiver"]=="exact","expected an exact receiver")
+            keys.append("receiver")
         for key in (("entry", "other") if model == "shared-target" else ("entry",)):
             _require(type(obj.get(key)) is str and _IDENTIFIER.fullmatch(obj[key]),
                      "expected a simple context entry name")

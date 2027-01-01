@@ -45,7 +45,7 @@ def _pair(node):
     return tokens[0]
 
 
-def require_argument(node: Node, lang: str, *, bound=False, observe=False) -> Node | None:
+def require_argument(node: Node, lang: str, *, bound=False, observe=False, current=False) -> Node | None:
     """Accept the entire argument only, including any grouping parentheses."""
     args = node.parent if isinstance(node, Node) else None
     if not args or args.type not in {"argument_list", "arguments"}:
@@ -60,9 +60,15 @@ def require_argument(node: Node, lang: str, *, bound=False, observe=False) -> No
         raise Unsupported(_SHAPE)
     receiver = None
     if not bound and (fn.type != "identifier" or children(call) != [fn, args]):
-        if not observe:
+        if current and lang=="java":
+            receiver = call.child_by_field_name("object")
+            if (not receiver or receiver.type!="this" or fn.type!="identifier"
+                    or children(call)!=[receiver,fn,args]):
+                raise Unsupported(_SHAPE)
+        elif observe:
+            receiver = _receiver(call, fn, args, lang)
+        else:
             raise Unsupported(_SHAPE)
-        receiver = _receiver(call, fn, args, lang)
     try:
         actuals = arguments(call, lang)
     except Unresolved as exc:
