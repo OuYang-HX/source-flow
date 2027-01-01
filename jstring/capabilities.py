@@ -233,6 +233,7 @@ _EXAMPLES = {
                       {"model": "shared-target", "entry": "tick", "other": "peer",
                        "entryFile": "panel.py", "otherFile": "brush.py"},
                       dict(model="exception-escape", branches="zero-tests"),
+                      dict(model="exception-escape", branches="zero-tests",entry="service",receiver="exact"),
                       dict(model="shared-callback", register="listen", branches="zero-tests"),
                       dict(model="callback-operation", register="listen", operation="stamp", branches="zero-tests")],
     "receiver_identity": [{"model": "cpp-this"}],

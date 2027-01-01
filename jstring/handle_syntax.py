@@ -60,13 +60,13 @@ def check_marker(decl, lang, acquire, checked):
         checked.add(key)
 
 
-def procedure(fn, lang, value):
+def procedure(fn, lang, value, *, instance=False):
     if fn.descendant_count > 2048:
         raise Exhausted("handle function limit exceeded")
     params = parameters(fn, lang)
     if len(params) > 8:
         raise Exhausted("handle parameter limit exceeded")
-    body = _signature(fn, lang, params, procedure=not value)
+    body = _signature(fn, lang, params, procedure=not value, instance=instance)
     rows = children(body)
     if lang == "go" and len(rows) == 1 and rows[0].type == "statement_list":
         rows = children(rows[0])
@@ -95,9 +95,13 @@ def callee(node):
     return fn, _name(fn)
 
 
-def call(node, lang):
+def call(node, lang, *, instance=False):
     fn, name = callee(node)
-    _check(children(node) == [fn, node.child_by_field_name("arguments")], "indirect handle call")
+    prefix = []
+    if instance and lang=="java" and (obj := node.child_by_field_name("object")):
+        _check(obj.type=="this","expected a current instance call")
+        prefix.append(obj)
+    _check(children(node) == [*prefix,fn,node.child_by_field_name("arguments")], "indirect handle call")
     return name, arguments(node, lang)
 
 

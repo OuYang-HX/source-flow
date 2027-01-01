@@ -2,7 +2,7 @@
 from itertools import product
 
 from .event_order import _Unknown
-from .exception_calls import ASSUMPTIONS, DEPTH, FRAMES, LIMIT, STEPS, project
+from .exception_calls import ASSUMPTIONS, BOUNDARY, DEPTH, FRAMES, LIMIT, STEPS, nested_project, project
 from .handle_unwind import LANGUAGES
 from .review_inputs import _member, _site
 from .review_observations import _point
@@ -88,10 +88,27 @@ def _frame(frame,frames,index,path,seen,depths):
 def verify(f,side,path):
     try:
         site,owner = f["site"],f["owner"]
+        entry,nested = f.get("entry",owner),"entry" in f
+        notes = list(BOUNDARY if nested else ASSUMPTIONS)
+        if nested:
+            key = f["entryKey"]
+            _require(_site(entry) and entry["file"]==path and type(key) is str and len(key)==64
+                     and all(c in "0123456789abcdef" for c in key) and type(f["visits"]) is list
+                     and all(type(v) is int and 0<=v<=2 for v in f["visits"]))
+        else:
+            _require("visits" not in f and "entryKey" not in f)
+        if "receiver" in f:
+            from .current_instance import NOTE
+            scope = f["receiverSite"]
+            _require(nested and side["language"]=="java" and f["receiver"]=="exact" and _site(scope)
+                     and _member(scope,owner) and _member(scope,entry))
+            notes.append(NOTE)
+        else:
+            _require("receiverSite" not in f)
         _require(side["language"] in LANGUAGES and _point(side,path) and _site(owner)
                  and owner["file"]==path and _member(owner,site) and site["line"]==side["line"]
                  and side["matchByteOffset"]==side["byteOffset"]==site["byteOffset"]
-                 and f["assumptions"]==ASSUMPTIONS and f["branches"]=="zero-tests"
+                 and f["assumptions"]==notes and f["branches"]=="zero-tests"
                  and type(f["sourceSteps"]) is int and 0<f["sourceSteps"]<=8192)
         frames,roots,count = f["frames"],f["roots"],f["inputs"]
         _require(type(frames) is list and 1<=len(frames)<=FRAMES and type(count) is int
@@ -100,6 +117,8 @@ def verify(f,side,path):
         seen,depths,total,keys = set(roots),[],0,set()
         for i,frame in enumerate(frames):
             depths.append(_frame(frame,frames,i,path,seen,depths))
+            if "receiver" in f:
+                _require(_member(scope,dict(file=path,**frame["unit"])))
             key = frame["unit"]["byteOffset"]["start"],tuple(frame["inputs"])
             total += len(frame["actions"])
             _require(key not in keys and total<=STEPS)
@@ -107,11 +126,11 @@ def verify(f,side,path):
         _require(len(seen)==len(frames))
         for k,bits in zip(roots,product((0,1),repeat=count.bit_length()-1),strict=True):
             unit = frames[k]["unit"]
-            _require(dict(file=path,**unit)==owner and frames[k]["inputs"]==list(bits))
-        expected = project(f,site)
+            _require(dict(file=path,**unit)==entry and frames[k]["inputs"]==list(bits))
+        expected = nested_project(f,site,owner) if nested else project(f,site)
         _require(expected["comparison"]=="absent" and all(f[k]==v for k,v in expected.items())
                  and all(type(i) is int for k in ("reached","propagated","matching","exceptional") for i in f[k])
                  and f["evidenceTag"]==digest({k:v for k,v in f.items() if k!="evidenceTag"}))
-        return None,("exception-escape",count)
+        return None,("exception-escape",count,f.get("entryKey"),f.get("receiver"))
     except (KeyError,TypeError,ValueError,IndexError,_Unknown,RecursionError):
         return "unverified",None

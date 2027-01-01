@@ -22,6 +22,8 @@ ASSUMPTIONS = [unwind.branches.ASSUMPTION,
                "ordinary direct procedures with no implicit exceptions or outside effects",
                "standard unshadowed exception classes, no implicit transfers or destruction",
                "escaping means the selected call itself passes on the same throw occurrence to the enclosing exit"]
+BOUNDARY = ASSUMPTIONS[:-1]+[
+    "same explicit throw occurrence from any visit to the selected call through the named entry exit"]
 LIMIT,FRAMES,DEPTH,STEPS = 96,128,6,1536
 
 
@@ -35,7 +37,7 @@ class _Function(unwind._Walk):
         self.run = runner
         initial = SimpleNamespace(functions=runner.functions,external=(),resolver=runner.callers.resolver)
         super().__init__(runner.callers,runner.file,runner.lang,owner,initial)
-        _,self.rows,_ = syntax.procedure(owner,self.lang,False)
+        _,self.rows,_ = syntax.procedure(owner,self.lang,False,instance=runner.current is not None)
         _check(all(p.decode("ascii") not in runner.functions for p in self.params),
                "shadowed procedure identifier")
         self.lowered = {}
@@ -61,8 +63,9 @@ class _Function(unwind._Walk):
         if stmt not in self.lowered:
             dst,node,mode = syntax.statement(stmt,self.lang)
             _check(dst is None and mode=="call","expected a direct procedure statement")
-            name,args = syntax.call(node,self.lang)
-            target = self.run.callers.resolver.resolve(self.run.file,node)
+            name,args = syntax.call(node,self.lang,instance=self.run.current is not None)
+            resolver = self.run.current or self.run.callers.resolver
+            target = resolver.resolve(self.run.file,node)
             _check(target.file==self.run.file and target.unit==self.run.functions.get(name.decode("ascii"))
                    and len(target.params)==len(args) and target.arguments==args,"unverified exception callee")
             self.lowered[stmt] = node,target.unit,tuple(self.argument(a) for a in args)
@@ -111,7 +114,8 @@ class _Function(unwind._Walk):
 
 
 class _Run:
-    def __init__(self,callers,file,owner,lang):
+    def __init__(self,callers,file,owner,lang,current=None):
+        self.current = current
         self.callers,self.file,self.lang = callers,file,lang
         self.functions = syntax.module(callers.ev,file,lang,owner)
         self.cache,self.programs,self.stack,self.frames = {},{},set(),[]
@@ -173,24 +177,74 @@ def project(solution,site):
                 comparison="present" if matching else "absent")
 
 
+def nested_project(solution,site,owner):
+    """Summarize arrivals per frame. Never unfold all paths through a shared child."""
+    visits,thrown,escaped = [],[],[]
+    frames = solution["frames"]
+    for frame in frames:
+        number,sent,crossed = 0,False,False
+        result = frame["result"]
+        for j,event in enumerate(frame["actions"]):
+            if event["kind"]!="call":
+                continue
+            child = event["child"]
+            focus = event["site"]["byteOffset"]==site["byteOffset"]
+            if focus:
+                _check(dict(file=site["file"],**frame["unit"])==owner,"wrong enclosing exception procedure")
+            number = min(2,number+visits[child]+int(focus))
+            sent |= thrown[child] or (focus and frames[child]["result"] is not None)
+            if result and result[0]==j:
+                # The local ordinal distinguishes two visits to the same
+                # child summary. A later replacement has a different route.
+                _check(frames[child]["result"]==result[1:],"changed exception origin")
+                crossed = focus or escaped[child]
+        visits.append(number)
+        thrown.append(sent)
+        escaped.append(crossed)
+    roots = solution["roots"]
+    reached = [i for i,k in enumerate(roots) if visits[k]]
+    _check(reached,"no selected invocation reached from the named entry")
+    matching = [i for i,k in enumerate(roots) if escaped[k]]
+    return dict(reached=reached,visits=[visits[k] for k in roots],matching=matching,
+                propagated=[i for i,k in enumerate(roots) if thrown[k]],
+                exceptional=[i for i,k in enumerate(roots) if frames[k]["result"] is not None],
+                comparison="present" if matching else "absent")
+
+
 def describe(callers,file,node,lang,*,contract,_plans=None):
     reply = dict(kind="call-contexts",model=contract["model"],branches="zero-tests",status="unsupported",
                  comparison="unknown",complete=False,reasons=[],assumptions=list(ASSUMPTIONS))
     try:
         _check(lang in unwind.LANGUAGES,"unsupported exception language")
-        syntax.call(node,lang)
+        syntax.call(node,lang,instance="receiver" in contract)
         owner = enclosing(node)
-        site = _at(file,node)
-        key = file,owner,lang
+        site,point = _at(file,node),_at(file,owner)
+        root,current = owner,None
+        nested = "entry" in contract
+        if nested:
+            from .call_contexts import _Paths
+            paths = _Paths(callers,file,lang)
+            _,root = paths.entry(contract,"entry")
+            current = paths.current
+            if current:
+                current.observe(file,node)
+            else:
+                paths.function((file,owner))
+        key = "exception",file,root,lang,contract.get("receiver")
         solution = _plans.get(key) if _plans is not None else None
         if solution is None:
-            solution = _Run(callers,file,owner,lang).solve(owner)
+            solution = _Run(callers,file,root,lang,current).solve(root)
             if _plans is not None:
-                if len(_plans)>=4:
-                    _plans.pop(next(iter(_plans)))
-                _plans[key] = solution
-        reply.update(**solution,**project(solution,site),site=site,owner=_at(file,owner),
-                     complete=True,status="solved")
+                from .call_contexts import remember
+                remember(_plans,key,solution)
+        if nested:
+            projected = nested_project(solution,site,point)
+            reply.update(entry=_at(file,root),entryKey=digest(contract["entry"]),assumptions=list(BOUNDARY))
+            if current:
+                current.evidence(reply,reply["assumptions"])
+        else:
+            projected = project(solution,site)
+        reply.update(**solution,**projected,site=site,owner=point,complete=True,status="solved")
         reply["evidenceTag"] = digest(reply)
     except (Exhausted,IndexLimit,SyntaxIndexExhausted,RecursionError) as exc:
         reply.update(status="exhausted",reasons=[str(exc) or "exception propagation limit exceeded"])
@@ -202,6 +256,8 @@ def describe(callers,file,node,lang,*,contract,_plans=None):
 def brief(f):
     result = dict(inputs=f["inputs"],reached=len(f["reached"]),sent=len(f["propagated"]),
                   exceptional=len(f["exceptional"]),matching=len(f["matching"]),frames=len(f["frames"]))
+    if "visits" in f:
+        result.update(entryLine=f["entry"]["line"],repeated=f["visits"].count(2))
     if f["matching"]:
         i = f["matching"][0]
         frame = f["frames"][f["roots"][i]]

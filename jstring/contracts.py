@@ -503,7 +503,15 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
             return describe,bind(obj)
         if model=="exception-escape":
             from .exception_calls import describe
-            _shape(obj,"model","branches")
+            keys = ["model","branches"]
+            if "entry" in obj:
+                _require(type(obj["entry"]) is str and _IDENTIFIER.fullmatch(obj["entry"]),
+                         "expected a simple exception boundary")
+                keys.append("entry")
+                if "receiver" in obj:
+                    _require(type(obj["receiver"]) is str and obj["receiver"]=="exact","expected an exact receiver")
+                    keys.append("receiver")
+            _shape(obj,*keys)
             _require(obj["branches"]=="zero-tests","expected zero-tests on direct exception calls")
             return describe,dict(obj)
         if model in ("shared-callback", "callback-operation"):

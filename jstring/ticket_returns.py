@@ -77,7 +77,7 @@ def _binding(key, lang):
         _check(lang in _RESERVED and key not in _RESERVED[lang], _SHAPE)
 
 
-def _header(fn, lang, *, procedure=False, scalar=None):
+def _header(fn, lang, *, procedure=False, scalar=None, instance=False):
     """Validate the containing scope and return type independently of parameter types."""
     body = fn.child_by_field_name("body")
     expected = b"void" if procedure else (scalar or b"int")
@@ -97,15 +97,16 @@ def _header(fn, lang, *, procedure=False, scalar=None):
         _check(children(decl) == [name, formals], _SHAPE)
     elif lang == "java":
         mods = fn.child(0)
-        modifiers = [c.type for c in parts(mods)]
+        prefix = [mods] if mods.type=="modifiers" else []
+        modifiers = [c.type for c in parts(mods)] if prefix else []
         unique = set(modifiers)
         access = {"public", "private", "protected"}
         typ = fn.child_by_field_name("type")
         _check(fn.type == "method_declaration" and fn.parent.type == "class_body"
-               and fn.parent.parent.parent.type == "program" and mods.type == "modifiers"
-               and "static" in unique and unique <= access | {"static", "final"}
+               and fn.parent.parent.parent.type == "program" and ("static" in unique) != instance
+               and unique <= access | {"static", "final"}
                and len(unique) == len(modifiers) and len(unique & access) <= 1
-               and children(fn) == [mods, typ, name, formals, body] and typ.text == expected, _SHAPE)
+               and children(fn) == [*prefix, typ, name, formals, body] and typ and typ.text == expected, _SHAPE)
     elif lang == "go":
         result = fn.child_by_field_name("result")
         _check(fn.parent.type == "source_file"
@@ -130,9 +131,9 @@ def _header(fn, lang, *, procedure=False, scalar=None):
     return body, formals
 
 
-def _signature(fn, lang, params, *, procedure=False):
+def _signature(fn, lang, params, *, procedure=False, instance=False):
     """DirectCalls already checked positional formals, arity and unique names."""
-    body, formals = _header(fn, lang, procedure=procedure)
+    body, formals = _header(fn, lang, procedure=procedure, instance=instance)
     for p in params:
         _binding(_name(p), lang)
         if p.parent == formals:
