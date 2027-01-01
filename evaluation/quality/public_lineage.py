@@ -32,6 +32,7 @@ FILES = {
 RULE = "lineage-sql"
 RULES = {RULE: "statement"}
 FACT = "sql_lineage"
+_DECISIONS = {"solved", "unsupported", "exhausted", "invalid_source"}
 
 
 def _hash(o):
@@ -134,7 +135,7 @@ def score(packet):
         expected = set(row["expected"])
         actual = set(ans["actual"])
         found = ans["status"] == "solved"
-        _check(ans["status"] in {"solved", "unsupported", "exhausted", "unlocated"}
+        _check(ans["status"] in _DECISIONS | {"unlocated"}
                and bool(loc) == (ans["status"] != "unlocated") and (found or not actual),
                "invalid observation")
         for key in ("total", row["split"]):
@@ -168,7 +169,7 @@ def capture(folder, destination):
         data = source.encode()
         reply = Inspector({name: data}).decide(Request(name, *span, FACT)).to_dict()
         status = reply["reason"]
-        _check(status in ("solved", "unsupported", "exhausted", "invalid_source"), "unexpected lineage decision")
+        _check(status in _DECISIONS, "unexpected lineage decision")
         fact = reply["answer"]["facts"][FACT] if status == "solved" else None
         answers[token] = dict(status=status, actual=endpoints(data, fact) if fact else [])
     end = perf_counter_ns()
