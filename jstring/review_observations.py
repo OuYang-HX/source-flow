@@ -387,6 +387,9 @@ def select_observations(report, question):
     if name == "condition_state":
         from .condition_state import check
         return select_question(report,name,question,check)
+    if name == "integer_contract":
+        from .integer_contract import check
+        return select_question(report,name,question,check)
     if name == "boolean_contract":
         from .boolean_contract import check
         return select_question(report,name,question,check)

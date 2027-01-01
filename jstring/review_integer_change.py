@@ -21,7 +21,11 @@ def _routes(f):
 def _compare(old,new,policy):
     if not all(old.get(k)==new.get(k) for k in ("argumentIndex","context","extent","operator","beforeUsize")):
         return None
-    lo,hi = policy["minParameter"],policy["maxParameter"]
+    if "domains" in policy:
+        from .integer_contract import size
+        lo,hi = 0,size(policy)-1
+    else:
+        lo,hi = policy["minParameter"],policy["maxParameter"]
     if "routes" not in old:
         return compare(old["pieces"],new["pieces"],lo,hi)
     if policy["callers"]!="snapshot" and (len(old["routes"])!=1 or len(new["routes"])!=1):
@@ -57,6 +61,8 @@ def select_changes(report,question,changes=None):
     name = INTEGER_CHANGES[question]
     if name=="condition_state":
         from .condition_state import check
+    elif name=="integer_contract":
+        from .integer_contract import check
     else:
         from .guarded_range import check
 
@@ -70,7 +76,8 @@ def select_changes(report,question,changes=None):
         if result["first"] is None:
             return None
         if changes is not None:
-            kind = ("arrival" if policy.get("property")=="unreachable" else "truth" if name=="condition_state" else
+            kind = ("arguments" if name=="integer_contract" else
+                    "arrival" if policy.get("property")=="unreachable" else "truth" if name=="condition_state" else
                     {"where":"admission","divisor":"divisor","element":"index"}.get(policy["selection"],"value"))
             if "observer" in policy:
                 from .range_visits import first_change
@@ -78,6 +85,15 @@ def select_changes(report,question,changes=None):
                 kind = "visits"
             order = ("named-routes" if "routePairs" in result else "column" if "column" in policy else
                      "single-route" if routed else "parameter")
+            if name=="integer_contract":
+                index = result["first"].pop("input")
+                inputs = []
+                for a,b in reversed(policy["domains"]):
+                    index,remainder = divmod(index,b-a+1)
+                    inputs.append(a+remainder)
+                result["first"]["inputs"] = inputs[::-1]
+                if not routed:
+                    order = "parameters"
             changes[id(item)] = dict(result,alignment=order,observation=kind)
         return "reachability" if result["added"] or result["removed"] else "value"
 

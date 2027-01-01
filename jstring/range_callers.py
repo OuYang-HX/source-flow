@@ -50,7 +50,7 @@ def _paths(owner,lang,table):
     return paths
 
 
-def lower_routes(owner,lang,table,shared,arity):
+def lower_routes(owner,lang,table,shared,arity,*,root_arity=None):
     routes = []
     reverse = shared.reverse
     paths = reverse.paths(owner) if reverse else _paths(owner,lang,table)
@@ -60,7 +60,10 @@ def lower_routes(owner,lang,table,shared,arity):
         target = owner
         for index in reversed(range(len(path))):
             caller,call = path[index]
-            lower = Lower(caller,lang,call,expansion=shared,inner=index>0,callee=target if reverse else None)
+            lower = Lower(caller,lang,call,expansion=shared,inner=index>0 or root_arity is not None,
+                          callee=target if reverse else None)
+            if index==0 and root_arity is not None:
+                need(lower.arity==root_arity,"entry parameters differ from the declared domains")
             edge = reverse.edge(caller,target) if reverse else {}
             args = (reverse.resolve(caller,call,{})[2] if reverse else handle_syntax.call(call,lang)[1])
             need(len(args)==expected,"incoming call arity mismatch")
@@ -118,11 +121,12 @@ def inspect(evidence,path,policy,site,verify):
             occupied.append(identity)
             need(type(frame["expected"]) is int and frame["expected"]==expected)
             expected = _frame(frame,frame["at"],source,
-                              allow_empty=policy["callers"]=="snapshot" and frame is route[0])
+                              allow_empty="domains" not in policy and policy["callers"]=="snapshot" and frame is route[0])
             calls.extend(verify(frame["program"],frame["at"]["byteOffset"],source,policy.get("helpers"),
                                 expected_arity=frame["expected"]))
         key = tuple((f.get("sourceFile",path),f["at"]["byteOffset"]["start"]) for f in route)
-        need(key not in seen and expected in (0,1),"duplicate or incomplete caller path")
+        valid = expected==len(policy["domains"]) if "domains" in policy else expected in (0,1)
+        need(key not in seen and valid,"duplicate or incomplete caller path")
         seen.add(key)
     return calls
 

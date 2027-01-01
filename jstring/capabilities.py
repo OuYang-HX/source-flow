@@ -39,6 +39,13 @@ _EXAMPLES = {
         dict(property="always-true",minParameter=-12,maxParameter=15),
         dict(property="always-false",minParameter=-12,maxParameter=15,column="tone"),
         dict(property="always-true",minParameter=-20,maxParameter=30,helpers="locals",callers="locals")],
+    "integer_contract": [
+        dict(domains=[[0,4],[0,4]],constraints=[
+            dict(arguments=[1,0,0],operator=">=",constant=0),
+            dict(arguments=[0,1,0],operator=">=",constant=0),
+            dict(arguments=[1,1,-1],operator="<=",constant=0)]),
+        dict(domains=[[0,4],[0,4]],callers="snapshot",helpers="snapshot",
+             constraints=[dict(arguments=[1,0],parameters=[-1,0],operator="==",constant=0)])],
     "boolean_contract": [
         dict(inputs="parameters",relation="truth",expected=["and",["input",0],["input",1]]),
         dict(inputs="columns",nulls="possible",relation="where",expected=["is",["input",0],True])],

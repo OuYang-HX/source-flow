@@ -174,6 +174,21 @@ def _fact_summary(side: dict) -> dict:
             info["inputCountByRoute"] = fact["inputCountByRoute"]
             info["callerSites"] = [[dict(file=checked_path(frame["sourceFile"]),line=frame["at"]["line"])
                                     for frame in route] for route in fact["routes"]]
+        if name == "integer_contract" and fact["complete"]:
+            info.update(conditional=True,domains=fact["policy"]["domains"])
+            info.update({k:fact[k] for k in ("comparison","total","reached","notReached","violations",
+                                               "failedByConstraint","firstViolation")})
+            if "routes" in fact:
+                info.update(routeCount=len(fact["routes"]),reachedByRoute=fact["reachedByRoute"])
+                if fact["policy"]["callers"]=="snapshot":
+                    from .range_links import path as checked_path
+                    info["callerSites"] = [[dict(file=checked_path(s["sourceFile"]),line=s["at"]["line"])
+                                            for s in r] for r in fact["routes"]]
+            if "calls" in fact:
+                info["callCount"] = len(fact["calls"])
+                if fact["policy"]["helpers"]=="snapshot":
+                    from .range_links import context
+                    context(fact,info)
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

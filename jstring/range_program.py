@@ -164,6 +164,11 @@ class Machine:
             need(cursor==hi+1,"incomplete helper return partition")
         return merge(changed)
 
+    def observation(self,values,index,arrival):
+        if self.next_arity is not None:
+            return values+(None,)*(32-len(values))
+        return (0,1) if arrival else values[index]
+
     def run(self,code,states,depth=0,returns=None,control=None):
         limit(depth<=48)
         need(type(code) is list)
@@ -218,8 +223,7 @@ class Machine:
                 for state in states:
                     values = tuple(self.argument(arg,state,self.next_arity is None and j==i)
                                    for j,arg in enumerate(args))
-                    result = ((0,1) if arrival else values[i] if self.next_arity is None
-                              else values+(None,)*(32-len(args)))
+                    result = self.observation(values,i,arrival)
                     self.reached.append((*state[:2],result))
                 return []
             else:

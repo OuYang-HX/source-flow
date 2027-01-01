@@ -111,6 +111,9 @@ def _incomplete(facts, reason):
     if "condition_state" in result:
         from .condition_state import unknown
         result["condition_state"] = unknown(reason)
+    if "integer_contract" in result:
+        from .integer_contract import unknown
+        result["integer_contract"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -715,6 +718,9 @@ class Inspector:
         if key == "condition_state":
             from .condition_state import unknown
             return unknown("select an integer predicate with an explicit input interval")
+        if key == "integer_contract":
+            from .integer_contract import unknown
+            return unknown("expected finite integer inputs and joint argument constraints")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")
