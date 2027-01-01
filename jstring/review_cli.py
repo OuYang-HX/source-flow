@@ -39,6 +39,8 @@ def add_review(commands):
                      help="compare paired Boolean rows by parameter position or SQL column name")
     cmd.add_argument("--align-observations", action="store_true",
                      help="compare finite text observations on corresponding inputs in paired reviews")
+    cmd.add_argument("--align-text-origins", action="store_true",
+                     help="compare closed text argument origins in paired reviews")
     cmd.add_argument("--align-text-parameters", action="store_true",
                      help="compare composed text using positionally aligned Boolean inputs in paired reviews")
     cmd.add_argument("--java-index", choices=JAVA_INDEXES, default="syntax",
@@ -111,7 +113,8 @@ def _run(args) -> int:
         raise ValueError("--before requires --base")
     if args.format != "report" and args.include_values:
         raise ValueError("--include-values is only available for --format report")
-    aligned_queues = {"boolean-change": args.align_boolean_inputs, "text-change": args.align_text_parameters,
+    aligned_queues = {"boolean-change": args.align_boolean_inputs,
+                      "text-change": args.align_text_parameters or args.align_text_origins,
                       "observation-change": args.align_observations}
     if args.queue in aligned_queues:
         aligned = aligned_queues[args.queue]
@@ -221,6 +224,7 @@ def _run(args) -> int:
                     current, facts=args.facts, contract=contract, before_records=earlier,
                     captures=captures, whole_match=args.match, include_values=args.include_values,
                     max_records=args.max_records, align_text_parameters=args.align_text_parameters,
+                    align_text_origins=args.align_text_origins,
                     align_boolean_inputs=args.align_boolean_inputs, align_observations=args.align_observations,
                     explain_differences=args.explain_differences, pair_by_context=args.pair_by_context,
                     cache_dir=args.cache_dir, stats=stats, java_index=args.java_index,

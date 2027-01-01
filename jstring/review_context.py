@@ -620,8 +620,8 @@ def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = N
     order = report.get("observationAlignment")
     if type(order) is str and order in ("position", "column"):
         header["observationAlignment"] = order
-    if report.get("textAlignment") == "position":
-        header["textAlignment"] = "position"
+    if report.get("textAlignment") in ("position", "origins"):
+        header["textAlignment"] = report["textAlignment"]
     header.update(sourceErrorCount=len(report["sourceErrors"]),
                   mappingLimitedCount=len(report["mappingLimited"]))
     total = report["summary"]["needsReview"]
@@ -659,7 +659,10 @@ def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = N
             from .review_projection import brief as projection_brief
             data["observationDelta"] = projection_brief(item["observationDelta"])
         if "textDelta" in item and "textAlignment" in header:
-            from .review_text import brief
+            if header["textAlignment"] == "origins":
+                from .review_origin_delta import brief
+            else:
+                from .review_text import brief
             data["textDelta"] = brief(item["textDelta"])
         row = _json(data)
         if rows and used + 1 + len(row) > capacity:

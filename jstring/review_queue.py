@@ -7,7 +7,7 @@ from .observation_names import QUESTIONS, REVIEW_QUESTIONS
 _QUESTIONS = {
     "observation-change": ("input_influence", "observationAlignment", ("position", "column")),
     "boolean-change": ("boolean_outcomes", "booleanAlignment", ("position", "column")),
-    "text-change": ("argument_sources", "textAlignment", ("position",)),
+    "text-change": ("argument_sources", "textAlignment", ("position", "origins")),
 }
 _STATUSES = {"changed", "impacted", "unresolved", "unchanged", "added", "removed", "unpaired"}
 
@@ -112,6 +112,9 @@ def _text(fact, size, excluded):
 
 
 def _equal(item, name, order):
+    if order == "origins":
+        from .review_origin_delta import equal
+        return equal(item)
     path, reasons = item.get("file"), item.get("reasons")
     conditional = {side + "-" + name + "-conditional-domain" for side in ("before", "after")}
     allowed = conditional | {"scope-changed", "position-not-mapped", "edited-selection", name + "-changed"}

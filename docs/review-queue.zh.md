@@ -22,6 +22,20 @@ python -m jstring review --base HEAD~1 --head HEAD \
 
 相等仅限所选位置及指定输入契约。参数调序、调用方约束、副作用和其他位置仍需单独检查。暂缓不代表变更安全。
 
+## 多处调用拼出的固定文字，在 PR 前后是否相同
+
+```sh
+source-flow review --base HEAD~1 --head HEAD \
+  --before before.ndjson --after after.ndjson --capture X \
+  --facts argument_sources \
+  --contract '{"boundary":"snapshot","selection":"argument","returns":"text","resolution":"direct-names","callerIndex":"by-name"}' \
+  --align-text-origins --queue text-change --format context-pages -- sketch.py
+```
+
+在 `draw(left + right)` 捕获 `left + right`。两个调用方分别传 `("co", "ral")` 和 `("cor", "al")` 时，实参保持成对，得到唯一的 `coral`。新版本只传 `("", "coral")` 时，文字比较相等。改成另一种颜色、任一版本有多种可能值或参数保持开放时继续待审。
+
+此开关需要前后成对记录和[文字辅助函数契约](caller-components.zh.md)。`textAlignment` 为 `origins`，`textDelta` 包含结论，完成时附两个版本各自的调用组合数。只有两边都能证明唯一结果并且内容相同时才暂缓。原始票数不变。只比较无转义文字和普通拼接，不比较其他运行效果。见[跨调用固定文字实测](../evaluation/quality/constant_pairs.md)。
+
 ## 对齐输入后，PR 是否改变观察结果
 
 ```sh

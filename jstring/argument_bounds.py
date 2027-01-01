@@ -10,9 +10,9 @@ from dataclasses import dataclass
 import re
 
 from .decision_errors import Exhausted, Unsupported
+from .invocation_vectors import incoming, vectors
 
 _MAX = 32_767
-_CASES = 64
 _DECIMAL = re.compile(rb"-?(?:0|[1-9][0-9]{0,4})")
 _PASSTHROUGH = {"group", "read", "return-argument", "call-return"}
 
@@ -53,10 +53,6 @@ class _Form:
         return low, high
 
 
-class _Choose(Exception):
-    """A variable-length caller path, encountered only on an active branch."""
-
-
 class _Projection:
     def __init__(self, contents, nodes, parameter):
         self.contents = contents
@@ -93,16 +89,7 @@ class _Projection:
                     raise Unsupported("expected a small decimal integer operand")
                 form = _Form(int(token), {})
             elif kind == "incoming-parameter":
-                # All the formals in a segment have the same ordered invocation
-                # ids. A single choice therefore fixes all of their arguments.
-                if len(edges) == 1:
-                    edge = edges[0]
-                else:
-                    group = edges[0]["invocation"]
-                    if group not in binding:
-                        raise _Choose(group, len(edges))
-                    edge = edges[binding[group]]
-                form = visit(edge["to"])
+                form = visit(incoming(edges, binding)["to"])
             elif kind in _PASSTHROUGH and len(edges) == 1:
                 form = visit(edges[0]["to"])
             elif kind == "unary" and row["operator"] in ("+", "-"):
@@ -122,21 +109,7 @@ class _Projection:
         return tuple(visit(root) for root in roots)
 
     def vectors(self, roots):
-        pending = [{}]
-        count = 0
-        while pending:
-            binding = pending.pop()
-            try:
-                forms = self.forms(binding, roots)
-            except _Choose as choice:
-                group, size = choice.args
-                if count + len(pending) + size > _CASES:
-                    raise Exhausted("integer projection caller limit exceeded")
-                self.spend(size)
-                pending.extend({**binding, group: i} for i in reversed(range(size)))
-                continue
-            count += 1
-            yield forms
+        return vectors(self, roots, "integer projection")
 
     def extrema(self):
         low, high = _MAX, -_MAX

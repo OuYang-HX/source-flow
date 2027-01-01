@@ -707,7 +707,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
            incremental_syntax: bool = False, prepared_base: PreparedBase | None = None,
            prepared_head: PreparedBase | None = None,
            pending_only: bool = False, contract: dict | None = None,
-           whole_match: bool = False, align_text_parameters: bool = False,
+           whole_match: bool = False, align_text_parameters: bool = False, align_text_origins: bool = False,
            explain_differences: bool = False, pair_by_context: bool = False,
            align_boolean_inputs: bool = False, align_observations: bool = False) -> dict:
     """Compare explicit records or, when omitted, functions from the supplied files.
@@ -726,6 +726,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     both sides. Explicit assumptions and incomplete facts still need review.
     align_text_parameters compares text on corresponding Boolean input rows
     in a paired composed-text review. It never changes the review decision.
+    align_text_origins compares closed text argument graphs across two revisions.
     align_observations compares text projections and reachability for
     every input row by parameter position or ordered SQL column identity.
     align_boolean_inputs compares full Boolean tables by parameter index
@@ -747,6 +748,8 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         raise TypeError("align_observations must be a bool")
     if type(align_boolean_inputs) is not bool:
         raise TypeError("align_boolean_inputs must be a bool")
+    if type(align_text_origins) is not bool:
+        raise TypeError("align_text_origins must be a bool")
     if type(align_text_parameters) is not bool:
         raise TypeError("align_text_parameters must be a bool")
     if type(whole_match) is not bool:
@@ -783,6 +786,10 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
             raise ValueError("review contracts require explicit records without a persistent cache")
         from .review_contract import validate
         contract = validate(selected, contract)
+    origins = None
+    if align_text_origins:
+        from .review_origin_delta import Alignment as OriginAlignment
+        origins = OriginAlignment(mode, selected, contract)
     alignment = None
     if align_text_parameters:
         from .review_text import Alignment
@@ -888,6 +895,8 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
                 item["difference"] = observation
         if alignment is not None:
             item["textDelta"] = alignment.compare(a, b, bad_files)
+        if origins is not None:
+            item["textDelta"] = origins.compare(a, b, bad_files, before, after)
         if projection is not None:
             item["observationDelta"] = projection.compare(a, b, bad_files)
         if boolean is not None:
@@ -909,6 +918,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         **({"observationAlignment": projection.order} if projection is not None else {}),
         **({"booleanAlignment": boolean.order} if boolean is not None else {}),
         **({"textAlignment": "position"} if alignment is not None else {}),
+        **({"textAlignment": "origins"} if origins is not None else {}),
         **({"explainDifferences": True} if explain_differences else {}),
         **({"contextPairing": context_pairs} if context_pairs is not None else {}),
         "changedFiles": changed,
