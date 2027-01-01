@@ -248,9 +248,13 @@ def _fact_summary(side: dict) -> dict:
             info.update(conditional=True, comparison=fact["comparison"], relation=fact["relation"],
                         scope=fact["scope"], inputs=fact["inputs"], actualKind=fact["actualKind"],
                         expectedKind=fact["expectedKind"], inputOrder=fact["inputOrder"],
-                        actualCount=len(fact["actualRows"]), expectedCount=len(fact["expectedRows"]),
                         disputed=len(fact["disputed"]), firstDisputed=fact["disputed"][:3],
                         excluded=len(fact["excluded"]))
+            if fact["actualKind"]=="source-pattern":
+                info.update(excessCount=len(fact["excessRows"]),missingCount=len(fact["missingRows"]),
+                            patternCount=len(fact["languages"]))
+            else:
+                info.update(actualCount=len(fact["actualRows"]),expectedCount=len(fact["expectedRows"]))
             if "nulls" in fact:
                 info["nulls"] = fact["nulls"]
         if name == "argument_policy" and fact["complete"] and fact.get("model") == "integer-event":

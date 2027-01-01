@@ -154,7 +154,8 @@ class _Compiler:
     def ready(self, start, accept, *, first=False):
         return self.closure(start, accept)
 
-    def build(self):
+    def automaton(self):
+        """Initial closure, accepting bit and labelled moves for whole words."""
         start, accept = self.choice(0)
         _require(self.peek() is None)
         initial = self.ready(start, accept, first=True)
@@ -162,6 +163,10 @@ class _Compiler:
         # A transition already includes every following zero-width step.
         moves = {1 << state: (test, self.ready(dest, accept))
                  for state, (test, dest) in self.edges.items()}
+        return initial, final, moves
+
+    def build(self):
+        initial, final, moves = self.automaton()
 
         def match(text):
             if type(text) is not str:

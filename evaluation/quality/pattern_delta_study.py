@@ -1,7 +1,7 @@
 """Whole-language differences for branch-selected classroom patterns."""
 from collections import Counter
 
-from . import pattern_canvas as deck, framing_cases as family, native_ribbons_study as native, site_trial
+from . import pattern_canvas as deck, framing_cases as family, native_ribbons_study as native, site_trial, site_panel
 from .replay import _check
 from .scaling import HERE
 
@@ -59,7 +59,18 @@ def witness(c,f):
             and f["excessRows"]==extra and f["missingRows"]==missing)
 
 
-trial = site_trial.Trial(script=__file__,dependencies=(deck,family,native),models=MODELS,rules=RULES,
+class PerPattern(site_trial.Trial):
+    def layer(self,scores):
+        # A policy is part of the case. Preserve the actual contract for
+        # every id instead of picking one arbitrary example as the cell.
+        rows,policies = self.tasks(),{}
+        for key,row in rows.items():
+            policies.setdefault(row["language"],{})[key] = row["options"]
+        grouped = {key:dict(row,options=dict(byCase=policies[row["language"]])) for key,row in rows.items()}
+        return site_trial._json(list(site_panel.layer(scores,grouped,self.models,self.rules,"positions.yml")))
+
+
+trial = PerPattern(script=__file__,dependencies=(deck,family,native),models=MODELS,rules=RULES,
                         prefix="site",queue="text-acceptance",tasks=tasks,witness=witness,root=ROOT)
 register,capture,observations = trial.register,trial.capture,trial.observations
 

@@ -1,0 +1,2497 @@
+[
+  {
+    "contract": {
+      "byCase": {
+        "arkts-calibration-blank-swatch": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "."
+          },
+          "relation": "excess"
+        },
+        "arkts-calibration-blue-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "arkts-calibration-brush-label": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab)+"
+          },
+          "relation": "excess"
+        },
+        "arkts-calibration-gold-trim": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "金{0,1}"
+          },
+          "relation": "excess"
+        },
+        "arkts-calibration-hazy-ink": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[墨蓝]"
+          },
+          "relation": "excess"
+        },
+        "arkts-calibration-hazy-tile": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[12]"
+          },
+          "relation": "excess"
+        },
+        "arkts-calibration-ink-count": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨+"
+          },
+          "relation": "excess"
+        },
+        "arkts-calibration-paired-digits": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[0-9]{2,2}"
+          },
+          "relation": "excess"
+        },
+        "arkts-calibration-red-blue": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "arkts-calibration-tile-number": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[2-5]"
+          },
+          "relation": "excess"
+        },
+        "arkts-heldout-fine-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "arkts-heldout-foggy-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[蓝绿][白金]"
+          },
+          "relation": "excess"
+        },
+        "arkts-heldout-foggy-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "ab墨"
+          },
+          "relation": "excess"
+        },
+        "arkts-heldout-hidden-green": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[^绿]{2,3}"
+          },
+          "relation": "excess"
+        },
+        "arkts-heldout-layered-hues": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝[^红]+白"
+          },
+          "relation": "excess"
+        },
+        "arkts-heldout-long-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "arkts-heldout-nested-stamps": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(蓝{2,2})*"
+          },
+          "relation": "excess"
+        },
+        "arkts-heldout-numbered-wash": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨[0-9][0-9]蓝"
+          },
+          "relation": "excess"
+        },
+        "arkts-heldout-split-ruler": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[0-9]+b"
+          },
+          "relation": "excess"
+        },
+        "arkts-heldout-wide-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab){3,6}"
+          },
+          "relation": "excess"
+        }
+      }
+    },
+    "cwe": 625,
+    "exact": 16,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "identifier",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "byCase": {
+        "c-calibration-blank-swatch": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "."
+          },
+          "relation": "excess"
+        },
+        "c-calibration-blue-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "c-calibration-brush-label": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab)+"
+          },
+          "relation": "excess"
+        },
+        "c-calibration-gold-trim": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "金{0,1}"
+          },
+          "relation": "excess"
+        },
+        "c-calibration-hazy-ink": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[墨蓝]"
+          },
+          "relation": "excess"
+        },
+        "c-calibration-hazy-tile": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[12]"
+          },
+          "relation": "excess"
+        },
+        "c-calibration-ink-count": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨+"
+          },
+          "relation": "excess"
+        },
+        "c-calibration-paired-digits": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[0-9]{2,2}"
+          },
+          "relation": "excess"
+        },
+        "c-calibration-red-blue": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "c-calibration-tile-number": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[2-5]"
+          },
+          "relation": "excess"
+        },
+        "c-heldout-fine-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "c-heldout-foggy-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[蓝绿][白金]"
+          },
+          "relation": "excess"
+        },
+        "c-heldout-foggy-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "ab墨"
+          },
+          "relation": "excess"
+        },
+        "c-heldout-hidden-green": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[^绿]{2,3}"
+          },
+          "relation": "excess"
+        },
+        "c-heldout-layered-hues": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝[^红]+白"
+          },
+          "relation": "excess"
+        },
+        "c-heldout-long-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "c-heldout-nested-stamps": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(蓝{2,2})*"
+          },
+          "relation": "excess"
+        },
+        "c-heldout-numbered-wash": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨[0-9][0-9]蓝"
+          },
+          "relation": "excess"
+        },
+        "c-heldout-split-ruler": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[0-9]+b"
+          },
+          "relation": "excess"
+        },
+        "c-heldout-wide-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab){3,6}"
+          },
+          "relation": "excess"
+        }
+      }
+    },
+    "cwe": 625,
+    "exact": 16,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "identifier",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "byCase": {
+        "cpp-calibration-blank-swatch": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "."
+          },
+          "relation": "excess"
+        },
+        "cpp-calibration-blue-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "cpp-calibration-brush-label": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab)+"
+          },
+          "relation": "excess"
+        },
+        "cpp-calibration-gold-trim": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "金{0,1}"
+          },
+          "relation": "excess"
+        },
+        "cpp-calibration-hazy-ink": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[墨蓝]"
+          },
+          "relation": "excess"
+        },
+        "cpp-calibration-hazy-tile": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[12]"
+          },
+          "relation": "excess"
+        },
+        "cpp-calibration-ink-count": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨+"
+          },
+          "relation": "excess"
+        },
+        "cpp-calibration-paired-digits": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[0-9]{2,2}"
+          },
+          "relation": "excess"
+        },
+        "cpp-calibration-red-blue": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "cpp-calibration-tile-number": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[2-5]"
+          },
+          "relation": "excess"
+        },
+        "cpp-heldout-fine-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "cpp-heldout-foggy-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[蓝绿][白金]"
+          },
+          "relation": "excess"
+        },
+        "cpp-heldout-foggy-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "ab墨"
+          },
+          "relation": "excess"
+        },
+        "cpp-heldout-hidden-green": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[^绿]{2,3}"
+          },
+          "relation": "excess"
+        },
+        "cpp-heldout-layered-hues": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝[^红]+白"
+          },
+          "relation": "excess"
+        },
+        "cpp-heldout-long-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "cpp-heldout-nested-stamps": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(蓝{2,2})*"
+          },
+          "relation": "excess"
+        },
+        "cpp-heldout-numbered-wash": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨[0-9][0-9]蓝"
+          },
+          "relation": "excess"
+        },
+        "cpp-heldout-split-ruler": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[0-9]+b"
+          },
+          "relation": "excess"
+        },
+        "cpp-heldout-wide-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab){3,6}"
+          },
+          "relation": "excess"
+        }
+      }
+    },
+    "cwe": 625,
+    "exact": 16,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "identifier",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "byCase": {
+        "go-calibration-blank-swatch": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "."
+          },
+          "relation": "excess"
+        },
+        "go-calibration-blue-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "go-calibration-brush-label": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab)+"
+          },
+          "relation": "excess"
+        },
+        "go-calibration-gold-trim": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "金{0,1}"
+          },
+          "relation": "excess"
+        },
+        "go-calibration-hazy-ink": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[墨蓝]"
+          },
+          "relation": "excess"
+        },
+        "go-calibration-hazy-tile": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[12]"
+          },
+          "relation": "excess"
+        },
+        "go-calibration-ink-count": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨+"
+          },
+          "relation": "excess"
+        },
+        "go-calibration-paired-digits": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[0-9]{2,2}"
+          },
+          "relation": "excess"
+        },
+        "go-calibration-red-blue": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "go-calibration-tile-number": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[2-5]"
+          },
+          "relation": "excess"
+        },
+        "go-heldout-fine-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "go-heldout-foggy-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[蓝绿][白金]"
+          },
+          "relation": "excess"
+        },
+        "go-heldout-foggy-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "ab墨"
+          },
+          "relation": "excess"
+        },
+        "go-heldout-hidden-green": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[^绿]{2,3}"
+          },
+          "relation": "excess"
+        },
+        "go-heldout-layered-hues": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝[^红]+白"
+          },
+          "relation": "excess"
+        },
+        "go-heldout-long-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "go-heldout-nested-stamps": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(蓝{2,2})*"
+          },
+          "relation": "excess"
+        },
+        "go-heldout-numbered-wash": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨[0-9][0-9]蓝"
+          },
+          "relation": "excess"
+        },
+        "go-heldout-split-ruler": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[0-9]+b"
+          },
+          "relation": "excess"
+        },
+        "go-heldout-wide-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab){3,6}"
+          },
+          "relation": "excess"
+        }
+      }
+    },
+    "cwe": 625,
+    "exact": 16,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "identifier",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-go",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "byCase": {
+        "java-calibration-blank-swatch": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "."
+          },
+          "relation": "excess"
+        },
+        "java-calibration-blue-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "java-calibration-brush-label": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab)+"
+          },
+          "relation": "excess"
+        },
+        "java-calibration-gold-trim": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "金{0,1}"
+          },
+          "relation": "excess"
+        },
+        "java-calibration-hazy-ink": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[墨蓝]"
+          },
+          "relation": "excess"
+        },
+        "java-calibration-hazy-tile": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[12]"
+          },
+          "relation": "excess"
+        },
+        "java-calibration-ink-count": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨+"
+          },
+          "relation": "excess"
+        },
+        "java-calibration-paired-digits": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[0-9]{2,2}"
+          },
+          "relation": "excess"
+        },
+        "java-calibration-red-blue": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "java-calibration-tile-number": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[2-5]"
+          },
+          "relation": "excess"
+        },
+        "java-heldout-fine-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "java-heldout-foggy-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[蓝绿][白金]"
+          },
+          "relation": "excess"
+        },
+        "java-heldout-foggy-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "ab墨"
+          },
+          "relation": "excess"
+        },
+        "java-heldout-hidden-green": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[^绿]{2,3}"
+          },
+          "relation": "excess"
+        },
+        "java-heldout-layered-hues": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝[^红]+白"
+          },
+          "relation": "excess"
+        },
+        "java-heldout-long-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "java-heldout-nested-stamps": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(蓝{2,2})*"
+          },
+          "relation": "excess"
+        },
+        "java-heldout-numbered-wash": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨[0-9][0-9]蓝"
+          },
+          "relation": "excess"
+        },
+        "java-heldout-split-ruler": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[0-9]+b"
+          },
+          "relation": "excess"
+        },
+        "java-heldout-wide-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab){3,6}"
+          },
+          "relation": "excess"
+        }
+      }
+    },
+    "cwe": 625,
+    "exact": 16,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "identifier",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "byCase": {
+        "javascript-calibration-blank-swatch": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "."
+          },
+          "relation": "excess"
+        },
+        "javascript-calibration-blue-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "javascript-calibration-brush-label": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab)+"
+          },
+          "relation": "excess"
+        },
+        "javascript-calibration-gold-trim": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "金{0,1}"
+          },
+          "relation": "excess"
+        },
+        "javascript-calibration-hazy-ink": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[墨蓝]"
+          },
+          "relation": "excess"
+        },
+        "javascript-calibration-hazy-tile": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[12]"
+          },
+          "relation": "excess"
+        },
+        "javascript-calibration-ink-count": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨+"
+          },
+          "relation": "excess"
+        },
+        "javascript-calibration-paired-digits": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[0-9]{2,2}"
+          },
+          "relation": "excess"
+        },
+        "javascript-calibration-red-blue": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "javascript-calibration-tile-number": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[2-5]"
+          },
+          "relation": "excess"
+        },
+        "javascript-heldout-fine-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "javascript-heldout-foggy-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[蓝绿][白金]"
+          },
+          "relation": "excess"
+        },
+        "javascript-heldout-foggy-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "ab墨"
+          },
+          "relation": "excess"
+        },
+        "javascript-heldout-hidden-green": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[^绿]{2,3}"
+          },
+          "relation": "excess"
+        },
+        "javascript-heldout-layered-hues": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝[^红]+白"
+          },
+          "relation": "excess"
+        },
+        "javascript-heldout-long-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "javascript-heldout-nested-stamps": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(蓝{2,2})*"
+          },
+          "relation": "excess"
+        },
+        "javascript-heldout-numbered-wash": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨[0-9][0-9]蓝"
+          },
+          "relation": "excess"
+        },
+        "javascript-heldout-split-ruler": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[0-9]+b"
+          },
+          "relation": "excess"
+        },
+        "javascript-heldout-wide-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab){3,6}"
+          },
+          "relation": "excess"
+        }
+      }
+    },
+    "cwe": 625,
+    "exact": 16,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "identifier",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "byCase": {
+        "python-calibration-blank-swatch": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "."
+          },
+          "relation": "excess"
+        },
+        "python-calibration-blue-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "python-calibration-brush-label": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab)+"
+          },
+          "relation": "excess"
+        },
+        "python-calibration-gold-trim": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "金{0,1}"
+          },
+          "relation": "excess"
+        },
+        "python-calibration-hazy-ink": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[墨蓝]"
+          },
+          "relation": "excess"
+        },
+        "python-calibration-hazy-tile": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[12]"
+          },
+          "relation": "excess"
+        },
+        "python-calibration-ink-count": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨+"
+          },
+          "relation": "excess"
+        },
+        "python-calibration-paired-digits": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[0-9]{2,2}"
+          },
+          "relation": "excess"
+        },
+        "python-calibration-red-blue": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "python-calibration-tile-number": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[2-5]"
+          },
+          "relation": "excess"
+        },
+        "python-heldout-fine-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "python-heldout-foggy-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[蓝绿][白金]"
+          },
+          "relation": "excess"
+        },
+        "python-heldout-foggy-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "ab墨"
+          },
+          "relation": "excess"
+        },
+        "python-heldout-hidden-green": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[^绿]{2,3}"
+          },
+          "relation": "excess"
+        },
+        "python-heldout-layered-hues": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝[^红]+白"
+          },
+          "relation": "excess"
+        },
+        "python-heldout-long-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "python-heldout-nested-stamps": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(蓝{2,2})*"
+          },
+          "relation": "excess"
+        },
+        "python-heldout-numbered-wash": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨[0-9][0-9]蓝"
+          },
+          "relation": "excess"
+        },
+        "python-heldout-split-ruler": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[0-9]+b"
+          },
+          "relation": "excess"
+        },
+        "python-heldout-wide-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab){3,6}"
+          },
+          "relation": "excess"
+        }
+      }
+    },
+    "cwe": 625,
+    "exact": 16,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "identifier",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "byCase": {
+        "rust-calibration-blank-swatch": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "."
+          },
+          "relation": "excess"
+        },
+        "rust-calibration-blue-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "rust-calibration-brush-label": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab)+"
+          },
+          "relation": "excess"
+        },
+        "rust-calibration-gold-trim": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "金{0,1}"
+          },
+          "relation": "excess"
+        },
+        "rust-calibration-hazy-ink": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[墨蓝]"
+          },
+          "relation": "excess"
+        },
+        "rust-calibration-hazy-tile": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[12]"
+          },
+          "relation": "excess"
+        },
+        "rust-calibration-ink-count": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨+"
+          },
+          "relation": "excess"
+        },
+        "rust-calibration-paired-digits": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[0-9]{2,2}"
+          },
+          "relation": "excess"
+        },
+        "rust-calibration-red-blue": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "rust-calibration-tile-number": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[2-5]"
+          },
+          "relation": "excess"
+        },
+        "rust-heldout-fine-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "rust-heldout-foggy-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[蓝绿][白金]"
+          },
+          "relation": "excess"
+        },
+        "rust-heldout-foggy-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "ab墨"
+          },
+          "relation": "excess"
+        },
+        "rust-heldout-hidden-green": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[^绿]{2,3}"
+          },
+          "relation": "excess"
+        },
+        "rust-heldout-layered-hues": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝[^红]+白"
+          },
+          "relation": "excess"
+        },
+        "rust-heldout-long-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "rust-heldout-nested-stamps": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(蓝{2,2})*"
+          },
+          "relation": "excess"
+        },
+        "rust-heldout-numbered-wash": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨[0-9][0-9]蓝"
+          },
+          "relation": "excess"
+        },
+        "rust-heldout-split-ruler": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[0-9]+b"
+          },
+          "relation": "excess"
+        },
+        "rust-heldout-wide-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab){3,6}"
+          },
+          "relation": "excess"
+        }
+      }
+    },
+    "cwe": 625,
+    "exact": 16,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "identifier",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-rs",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "byCase": {
+        "sql-calibration-blank-swatch": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "."
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-calibration-blue-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-calibration-brush-label": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab)+"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-calibration-gold-trim": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "金{0,1}"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-calibration-hazy-ink": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[墨蓝]"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-calibration-hazy-tile": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[12]"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-calibration-ink-count": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨+"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-calibration-paired-digits": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[0-9]{2,2}"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-calibration-red-blue": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-calibration-tile-number": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[2-5]"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-heldout-fine-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-heldout-foggy-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[蓝绿][白金]"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-heldout-foggy-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "ab墨"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-heldout-hidden-green": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[^绿]{2,3}"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-heldout-layered-hues": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝[^红]+白"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-heldout-long-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-heldout-nested-stamps": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(蓝{2,2})*"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-heldout-numbered-wash": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨[0-9][0-9]蓝"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-heldout-split-ruler": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[0-9]+b"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        },
+        "sql-heldout-wide-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab){3,6}"
+          },
+          "nulls": "possible",
+          "relation": "excess"
+        }
+      }
+    },
+    "cwe": 625,
+    "exact": 16,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "byCase": {
+        "tsx-calibration-blank-swatch": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "."
+          },
+          "relation": "excess"
+        },
+        "tsx-calibration-blue-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "tsx-calibration-brush-label": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab)+"
+          },
+          "relation": "excess"
+        },
+        "tsx-calibration-gold-trim": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "金{0,1}"
+          },
+          "relation": "excess"
+        },
+        "tsx-calibration-hazy-ink": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[墨蓝]"
+          },
+          "relation": "excess"
+        },
+        "tsx-calibration-hazy-tile": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[12]"
+          },
+          "relation": "excess"
+        },
+        "tsx-calibration-ink-count": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨+"
+          },
+          "relation": "excess"
+        },
+        "tsx-calibration-paired-digits": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[0-9]{2,2}"
+          },
+          "relation": "excess"
+        },
+        "tsx-calibration-red-blue": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "tsx-calibration-tile-number": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[2-5]"
+          },
+          "relation": "excess"
+        },
+        "tsx-heldout-fine-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "tsx-heldout-foggy-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[蓝绿][白金]"
+          },
+          "relation": "excess"
+        },
+        "tsx-heldout-foggy-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "ab墨"
+          },
+          "relation": "excess"
+        },
+        "tsx-heldout-hidden-green": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[^绿]{2,3}"
+          },
+          "relation": "excess"
+        },
+        "tsx-heldout-layered-hues": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝[^红]+白"
+          },
+          "relation": "excess"
+        },
+        "tsx-heldout-long-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "tsx-heldout-nested-stamps": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(蓝{2,2})*"
+          },
+          "relation": "excess"
+        },
+        "tsx-heldout-numbered-wash": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨[0-9][0-9]蓝"
+          },
+          "relation": "excess"
+        },
+        "tsx-heldout-split-ruler": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[0-9]+b"
+          },
+          "relation": "excess"
+        },
+        "tsx-heldout-wide-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab){3,6}"
+          },
+          "relation": "excess"
+        }
+      }
+    },
+    "cwe": 625,
+    "exact": 16,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "identifier",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "byCase": {
+        "typescript-calibration-blank-swatch": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "."
+          },
+          "relation": "excess"
+        },
+        "typescript-calibration-blue-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "typescript-calibration-brush-label": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab)+"
+          },
+          "relation": "excess"
+        },
+        "typescript-calibration-gold-trim": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "金{0,1}"
+          },
+          "relation": "excess"
+        },
+        "typescript-calibration-hazy-ink": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[墨蓝]"
+          },
+          "relation": "excess"
+        },
+        "typescript-calibration-hazy-tile": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[12]"
+          },
+          "relation": "excess"
+        },
+        "typescript-calibration-ink-count": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨+"
+          },
+          "relation": "excess"
+        },
+        "typescript-calibration-paired-digits": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[0-9]{2,2}"
+          },
+          "relation": "excess"
+        },
+        "typescript-calibration-red-blue": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝"
+          },
+          "relation": "excess"
+        },
+        "typescript-calibration-tile-number": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[2-5]"
+          },
+          "relation": "excess"
+        },
+        "typescript-heldout-fine-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "typescript-heldout-foggy-border": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[蓝绿][白金]"
+          },
+          "relation": "excess"
+        },
+        "typescript-heldout-foggy-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "ab墨"
+          },
+          "relation": "excess"
+        },
+        "typescript-heldout-hidden-green": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "[^绿]{2,3}"
+          },
+          "relation": "excess"
+        },
+        "typescript-heldout-layered-hues": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "蓝[^红]+白"
+          },
+          "relation": "excess"
+        },
+        "typescript-heldout-long-fringe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(金a){8,12}"
+          },
+          "relation": "excess"
+        },
+        "typescript-heldout-nested-stamps": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(蓝{2,2})*"
+          },
+          "relation": "excess"
+        },
+        "typescript-heldout-numbered-wash": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "墨[0-9][0-9]蓝"
+          },
+          "relation": "excess"
+        },
+        "typescript-heldout-split-ruler": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "a[0-9]+b"
+          },
+          "relation": "excess"
+        },
+        "typescript-heldout-wide-stripe": {
+          "actual": {
+            "kind": "source-pattern"
+          },
+          "expected": {
+            "kind": "counted",
+            "pattern": "(ab){3,6}"
+          },
+          "relation": "excess"
+        }
+      }
+    },
+    "cwe": 625,
+    "exact": 16,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "identifier",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

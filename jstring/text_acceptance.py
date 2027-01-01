@@ -86,6 +86,12 @@ def bind(obj, *, recognizers=None):
                  "expected only a SQL NULL policy")
     for key, value in (("helpers","locals"), ("transforms","literal"), ("literals","common")):
         _require(key not in obj or type(obj[key]) is str and obj[key]==value, "invalid text option")
+    if type(obj["actual"]) is dict and obj["actual"].get("kind")=="source-pattern":
+        _shape(obj["actual"],"kind")
+        _require(type(obj["expected"]) is dict and obj["expected"].get("kind") in ("pattern","counted"),
+                 "source patterns need a whole-word reference pattern")
+        b,_,_ = _compile(obj["expected"],recognizers)
+        return _Bound(dict(obj,actual=dict(kind="source-pattern"),expected=b),None,None,0)
     a, actual, ac = _compile(obj["actual"], recognizers)
     b, expected, bc = _compile(obj["expected"], recognizers)
     return _Bound(dict(obj,actual=a,expected=b),actual,expected,ac+bc)
@@ -176,6 +182,9 @@ def describe(flow,file,node,unit,*,contract,_plans=None):
             if "literals" in opts:
                 data["literals"] = "common"
                 data["assumptions"].append(_COMMON)
+        if opts["actual"]["kind"]=="source-pattern":
+            from . import pattern_rows
+            return pattern_rows.describe(data,values,opts)
         return _accept(data,values,contract)
     except (Unsupported, Exhausted) as issue:
         return dict(unknown(str(issue)), status=issue.reason.value)
@@ -193,8 +202,10 @@ def check(f, side, path):
     scope, direction = f.get("scope"), f.get("relation")
     kinds = (f.get("actualKind"), f.get("expectedKind"))
     proof = f.get("evidence")
-    if (_NOTE not in f["assumptions"] or direction not in _DIRECTIONS
-            or any(k not in ("allow","deny","pattern","counted","rewrite","hierarchy","form") for k in kinds)
+    patterns = kinds[0]=="source-pattern"
+    if (direction not in _DIRECTIONS
+            or not patterns and (_NOTE not in f["assumptions"]
+                or any(k not in ("allow","deny","pattern","counted","rewrite","hierarchy","form") for k in kinds))
             or type(params) is not list or len(params)>16 or type(size) is not int or not 1 <= size <= _LIMIT
             or not all(_point(p,path) for p in params)
             or type(proof) is not list or not 1 <= len(proof) <= 256
@@ -209,6 +220,9 @@ def check(f, side, path):
     elif (scope!="composed-text" or side["language"]=="sql" or f.get("inputOrder")!="parameters"
           or "nulls" in f or len(params)>8 or size!=1<<len(params)):
         return bad
+    if patterns:
+        from . import pattern_rows
+        return pattern_rows.check(f,size,_COMMON)
     if any(not _rows(f.get(k),size) for k in ("actualRows","expectedRows","excluded","disputed")):
         return bad
     a,b = set(f["actualRows"]), set(f["expectedRows"])
