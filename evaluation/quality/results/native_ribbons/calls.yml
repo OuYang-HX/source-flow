@@ -1,0 +1,26 @@
+id: call-c
+language: C
+severity: info
+message: Observe one positional input
+rule:
+  all:
+    - kind: call_expression
+    - pattern: $F($X)
+---
+id: call-cpp
+language: Cpp
+severity: info
+message: Observe one positional input
+rule:
+  all:
+    - kind: call_expression
+    - pattern: $F($X)
+---
+id: call-rs
+language: Rust
+severity: info
+message: Observe one positional input
+rule:
+  all:
+    - kind: call_expression
+    - pattern: $F($X)
