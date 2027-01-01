@@ -313,6 +313,13 @@ def _fact_summary(side: dict) -> dict:
                 obj = fact["regions"][index]
                 info["example"] = dict(row=row, line=obj["site"]["line"], storage=obj["storage"],
                                        extent=obj["extent"], offset=offset)
+        if name == "loop_progress" and fact["complete"]:
+            counts = fact["counts"]
+            info.update(conditional=True, model=fact["model"], comparison=fact["comparison"],
+                        varies=fact["varies"], skipped=counts.count(-2), repeating=counts.count(-1),
+                        highestFinite=max((n for n in counts if n>=0), default=None))
+            if -1 in counts:
+                info["firstRepeatingInput"] = fact["minParameter"]+counts.index(-1)
         if name == "class_hierarchy" and fact["complete"]:
             info.update(conditional=True, model=fact["model"], comparison=fact["comparison"],
                         depth=fact["depth"], children=fact["children"])

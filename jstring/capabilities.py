@@ -133,6 +133,9 @@ _EXAMPLES = {
                           dict(model="linear", minParameter=0, maxParameter=10,
                                forms=[[1, -1, 0, 0], [-1, 0, 1, -1]])],
     "return_region": [dict(model=m, minParameter=0, maxParameter=1) for m in ("automatic", "element")],
+    "loop_progress": [dict(minParameter=0, maxParameter=5, **opts) for opts in (
+                       dict(model="inputLimit", maximum=3), dict(model="recurrence"),
+                       dict(model="bodyUpdate"), dict(model="operation", operation="mark"))],
     "class_hierarchy": [dict(model=m, maximum=2) for m in ("depth", "children")] +
                        [dict(model=m) for m in ("concreteBases", "parentDestructor", "virtualDestructor", "destructorAccess")],
     "call_progress": [dict(model="boolean")],

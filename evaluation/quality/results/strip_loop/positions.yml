@@ -1,0 +1,69 @@
+id: loop-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: while_statement
+---
+id: loop-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: while_statement
+---
+id: loop-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: while_statement
+---
+id: loop-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: for_statement
+---
+id: loop-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: while_statement
+---
+id: loop-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: while_statement
+---
+id: loop-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: while_statement
+---
+id: loop-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: while_expression
+---
+id: loop-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: while_statement
+---
+id: loop-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: while_statement

@@ -99,6 +99,9 @@ def _incomplete(facts, reason):
     if "return_region" in result:
         from .return_region import unknown
         result["return_region"] = unknown(reason)
+    if "loop_progress" in result:
+        from .loop_progress import unknown
+        result["loop_progress"] = unknown(reason)
     if "class_hierarchy" in result:
         from .class_hierarchy import unknown
         result["class_hierarchy"] = unknown(reason)
@@ -682,6 +685,9 @@ class Inspector:
         if key == "return_region":
             from .return_region import unknown
             return unknown("expected a return model and integer input domain")
+        if key == "loop_progress":
+            from .loop_progress import unknown
+            return unknown("expected an integer input interval and loop model")
         if key == "class_hierarchy":
             from .class_hierarchy import unknown
             return unknown("expected a class model and applicable threshold")

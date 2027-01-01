@@ -363,6 +363,21 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
         _require(_int(obj["minParameter"], -32767, 32767) <= _int(obj["maxParameter"], -32767, 32767),
                  "expected ordered integer bounds")
         return describe, dict(obj)
+    if fact == "loop_progress":
+        from .loop_progress import MODELS, describe
+        model = obj.get("model")
+        _require(type(model) is str and model in MODELS, "expected a loop question")
+        extra = ("maximum",) if model=="inputLimit" else ("operation",) if model=="operation" else ()
+        _shape(obj, "model", "minParameter", "maxParameter", *extra)
+        _require(_int(obj["minParameter"], -32767, 32767) <= _int(obj["maxParameter"], -32767, 32767),
+                 "expected ordered loop bounds")
+        if model=="inputLimit":
+            _int(obj["maximum"], 0, 65535)
+        if model=="operation":
+            name = obj["operation"]
+            _require(type(name) is str and 1<=len(name)<=128 and name.isascii() and name.isidentifier(),
+                     "expected a simple operation name")
+        return describe, dict(obj)
     if fact == "class_hierarchy":
         from .class_hierarchy import METRICS, POLICIES, describe
         model = obj.get("model")
@@ -1111,6 +1126,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             with strict_decisions():
                 answer = describe(view._ensure_flow(),file,node,view._unit(ev.root_of(file),lang),contract=requirement)
         elif fact == "return_region":
+            with strict_decisions():
+                answer = describe(view, file, node, lang, contract=requirement)
+        elif fact == "loop_progress":
             with strict_decisions():
                 answer = describe(view, file, node, lang, contract=requirement)
         elif fact == "class_hierarchy":

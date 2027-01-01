@@ -353,6 +353,9 @@ def select_observations(report, question):
     if name == "return_region":
         from .return_region import check
         return select_question(report, name, question, check)
+    if name == "loop_progress":
+        from .loop_progress import check
+        return select_question(report, name, question, check)
     if name == "class_hierarchy":
         from .class_hierarchy import check
         return select_question(report, name, question, check)
