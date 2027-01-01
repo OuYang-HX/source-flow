@@ -97,6 +97,7 @@ class _Effects:
             key,n,op = test["node"],test["size"],test["op"]
             _need(type(key) is int and 0<=key<len(self.nodes) and type(n) is int
                   and (op in ("eq","starts","contains","ends") and 1<=n<=16
+                       or op=="eq" and n==0 and getattr(self,"joint",False)
                        or op in ("length-eq","length-min") and 0<=n<=16+int(op=="length-min"))
                   and _site(test["site"]) and self.valid_operand(len(self.guards),key))
             self.guards.append((key,self.width,self.width+n))

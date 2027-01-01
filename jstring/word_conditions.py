@@ -26,10 +26,10 @@ def _need(ok):
         raise Unsupported("expected a local path guarded by plain text predicates")
 
 
-def _literal(node):
+def _literal(node,allow_empty=False):
     _need(node.type in {"string","string_literal","interpreted_string_literal"})
     raw = node.text
-    _need(len(raw)>2 and raw[:1] in (b"'",b'"') and raw[:1]==raw[-1:] and raw[:1] not in raw[1:-1]
+    _need(len(raw)>=(2 if allow_empty else 3) and raw[:1] in (b"'",b'"') and raw[:1]==raw[-1:] and raw[:1] not in raw[1:-1]
           and not any(c in raw for c in (b"\\",b"\0",b"\n",b"\r")))
     value = raw[1:-1].decode()
     if len(value)>16:
@@ -38,6 +38,8 @@ def _literal(node):
 
 
 class _Paths:
+    joint = False
+
     def __init__(self,query,file,unit):
         self.query,self.file,self.unit = query,file,unit
         self.tests,self.patterns = [],[]
@@ -48,7 +50,7 @@ class _Paths:
         ident,pattern = _unwrap(ident),_unwrap(pattern)
         if op=="eq" and pattern.type=="identifier":
             ident,pattern = pattern,ident
-        value = _literal(pattern)
+        value = _literal(pattern,self.joint and op=="eq")
         return self.record(node,op,ident,value,len(value))
 
     def record(self,node,op,ident,value,size):
@@ -245,8 +247,11 @@ def proof_roots(f,roots):
 def local_paths(query,file,unit,options):
     if options.get("conditions")=="lengths":
         from .word_lengths import LengthPaths
-        return LengthPaths(query,file,unit)
-    return _Paths(query,file,unit)
+        paths = LengthPaths(query,file,unit)
+    else:
+        paths = _Paths(query,file,unit)
+    paths.joint = options.get("identity")=="joint"
+    return paths
 
 
 def combined(options,proof,patterns,lang=None):

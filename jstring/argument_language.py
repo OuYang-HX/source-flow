@@ -47,6 +47,11 @@ def bind(obj):
     if any(k in obj for k in ("entry","entryFile","inputMask")):
         from .word_influence import options as named
         options.update(named(obj))
+    if "identity" in obj:
+        _require(type(obj["identity"]) is str and obj["identity"]=="joint" and obj.get("model")=="text"
+                 and "conditions" in options and "inputMask" in options and obj["question"]=="changes",
+                 "expected joint text identity with guarded input changes")
+        options["identity"] = obj["identity"]
     spec = {k:v for k,v in obj.items() if k not in options}
     if spec=={"model":"text"} and type(spec["model"]) is str:
         _require("inputMask" in options,"expected a named entry for exact text")
@@ -129,6 +134,7 @@ def _encode(ev,nodes,options):
                if "letters" in options else range(default+defaults))
     generators = sorted({tuple(row[i] for row in table) for i in indices})
     literals = []
+    joint = [] if "identity" in options else None
     remaining = 131072
     for node in nodes:
         if node["kind"]!="literal":
@@ -143,7 +149,10 @@ def _encode(ev,nodes,options):
         if remaining<0:
             raise Exhausted("word literal work limit exceeded")
         effect = list(range(width))
-        for char in raw[1:-1].decode("utf-8"):
+        text = raw[1:-1].decode("utf-8")
+        if joint is not None:
+            joint.append(text)
+        for char in text:
             i = column(char)
             effect = [table[s][i] for s in effect]
         literals.append(effect)
@@ -157,6 +166,9 @@ def _encode(ev,nodes,options):
                      if "letters" in options else [*range(default+defaults),*range(default,default+defaults)])
         counts = Counter(tuple(row[i] for row in table) for i in available)
         proof["symbols"] = [min(2,counts[g]) for g in generators]
+        if joint is not None:
+            from .joint_words import encode
+            proof["joint"] = encode(joint,options,column,proof)
     return proof
 
 
@@ -240,6 +252,11 @@ def describe(callers,file,node,lang,*,contract):
     extra,notes = {},[]
     if text:
         notes.append(word_identity.NOTE)
+        if "identity" in contract:
+            from .joint_words import NOTE as joint_note
+            from .shape_schema import digest
+            extra.update(identity="joint",identityTag=digest([proof,guards,roots,policy]))
+            notes.append(joint_note)
     if entry:
         from .word_influence import NOTE
         extra.update(entry)
@@ -335,6 +352,16 @@ def check(f,side,path):
     try:
         # Replay the representation that supplied the counts. Earlier receipts
         # used full transformations on every guarded input.
+        proof = f.get("proof")
+        if not isinstance(proof,dict):
+            return fail
+        if "identity" in f or "joint" in proof or "identityTag" in f:
+            from .joint_words import NOTE as joint_note
+            from .shape_schema import digest
+            if (f.get("identity")!="joint" or f["model"]!="text" or guards is None
+                    or "joint" not in proof or joint_note not in f["assumptions"]
+                    or f.get("identityTag")!=digest([proof,guards,roots,key])):
+                return fail
         if f["model"]=="text":
             from . import word_identity
             if (entry is None or word_identity.NOTE not in f["assumptions"]

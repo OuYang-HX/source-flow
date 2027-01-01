@@ -17,9 +17,16 @@ class _Text(_Effects):
         _need(type(proof) is dict and proof.get("accepting")=="0" and entry is not None)
         proof = proof.copy()
         self.weights = proof.pop("symbols",None)
+        self.joint = "joint" in proof
+        joint = proof.pop("joint",None)
         super().__init__(nodes,proof,guards=guards,entry=entry)
         _need(type(self.weights) is list and len(self.weights)==len(self.generators)
               and all(type(v) is int and 1<=v<=2 for v in self.weights))
+        if self.joint:
+            from .joint_words import literal_words
+            _need(guards is not None)
+            self.spellings = {}
+            self.literal_words = literal_words(self,joint)
 
     def classes_for(self,tests):
         """Walk one path per word, expanding at most two arrivals per state.
@@ -32,20 +39,29 @@ class _Text(_Effects):
         full = tests is None
         initial = tuple(range(self.width)) if full else tuple(start for _,start,_ in tests)
         queue,hits,counts = [initial],Counter({initial:1}),Counter()
-        for row in queue:
+        if self.joint:
+            trail,first = [None],{}
+        for index,row in enumerate(queue):
             self.spend((len(row)+1)*len(self.generators))
             if full:
                 key = tuple(1<<i for i in row)
             else:
                 key = sum(1<<bit for k,(bit,_,yes) in enumerate(tests) if row[k]==yes)
             counts[key] = min(2,counts[key]+1)
-            for gen,n in zip(self.generators,self.weights,strict=True):
+            if self.joint:
+                first.setdefault(key,index)
+            for token,(gen,n) in enumerate(zip(self.generators,self.weights,strict=True)):
                 after = tuple(gen[i] for i in row)
                 copies = min(n,2-hits[after])
                 if copies:
                     hits[after] += copies
                     _limit(len(hits)<=_CLASSES)
                     queue.extend([after]*copies)
+                    if self.joint:
+                        trail.extend([(index,token)]*copies)
+        if self.joint:
+            from .joint_words import unique
+            self.spellings[tests] = unique(self,trail,first,counts)
         if full:
             self.max_maps = len(hits)
         else:
@@ -54,7 +70,7 @@ class _Text(_Effects):
         self.partitions[tests] = result
         return result
 
-    def cardinality(self,code):
+    def cardinality(self,code,roots):
         # In a concatenation of fixed pieces and copies, changing just
         # one participating word always changes the output. Different
         # lengths change the total length. Equal lengths differ at the
@@ -71,10 +87,13 @@ class _Text(_Effects):
             return (2 if moving else 1),int(bool(moving))
         mapped = group_tests(self,code,keys)
         if mapped is None:
-            columns = [self.classes_for(None)]*len(keys)
+            partitions = [None]*len(keys)
         else:
             tests,known = mapped
-            columns = [self.classes_for(tuple(tests[k])) for k in keys]
+            partitions = [tuple(tests[k]) for k in keys]
+        columns = [self.classes_for(p) for p in partitions]
+        if self.joint:
+            spellings = [self.spellings[p] for p in partitions]
         size = prod(map(len,columns))
         _limit(self.count+size<=_ROWS)
         self.spend(size*(len(keys)+1))
@@ -96,16 +115,19 @@ class _Text(_Effects):
                     continue
             self.feasible += 1
             stable = tuple(variant[i][0] for i in fixed)
-            chosen = tuple(variant[i][0] for i in moving)
             many = any(variant[i][1]>=2 for i in moving)
             if stable in by_fixed:
                 prior,count = by_fixed[stable]
-                # Different singleton assignments to several slots can
-                # cancel at a concatenation boundary. Never guess equality.
-                differences = sum(a!=b for a,b in zip(prior,chosen,strict=True))
+                differences = sum(prior[i][0]!=variant[i][0] for i in moving)
                 many |= count==2 or differences==1
-                uncertain |= differences>1
-            by_fixed[stable] = chosen,2 if many else 1
+                if differences>1 and not many:
+                    different = None
+                    if self.joint:
+                        from .joint_words import compare
+                        different = compare(self,code,roots,keys,spellings,prior,variant)
+                    many = different is True
+                    uncertain |= different is None
+            by_fixed[stable] = variant,2 if many else 1
         maximum = max((n for _,n in by_fixed.values()),default=0)
         if maximum<2 and uncertain:
             raise Unsupported("coupled singleton text choices need joint word equality")
@@ -116,7 +138,7 @@ def solve(nodes,roots,proof,*,guards,entry):
     model = _Text(nodes,proof,guards,entry)
     counts,fixed,repeats = [],[],[]
     for code,repeated in vectors(model,roots,"word identity"):
-        number,groups = model.cardinality(code)
+        number,groups = model.cardinality(code,roots)
         counts.append(number)
         fixed.append(groups)
         repeats.append(len(repeated))
