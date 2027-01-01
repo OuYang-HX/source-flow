@@ -83,6 +83,18 @@ class _Returns(_RecordPaths):
         self.bodies = {}
         self.prefixes = {} if local_helpers else None
 
+    def _operation(self, node):
+        if node.type in _CALL:
+            return True
+        if self.operations is None:
+            return False
+        if self.lang == "go":
+            return node.type == "slice_expression"
+        if self.lang == "python" and node.type == "subscript":
+            sub = node.child_by_field_name("subscript")
+            return sub is not None and sub.type == "slice"
+        return False
+
     def prepare(self, call, owner, stack):
         if call in self.sites:
             return self.sites[call]
@@ -143,7 +155,7 @@ class _Returns(_RecordPaths):
                          "interpreted_string_literal"}:
             expect(not any(c.type == "interpolation" for c in children(node)), _SHAPE)
             return
-        if node.type in _CALL:
+        if self._operation(node):
             items = self.prepare(node, owner, stack).arguments
         else:
             expect(node.type in _PURE, _SHAPE)
@@ -154,7 +166,7 @@ class _Returns(_RecordPaths):
             self.validate(item, owner, stack, depth + 1, readable)
 
     def evaluate(self, node, env, active, depth=0):
-        if not active or node is None or _strip(node).type not in _CALL:
+        if not active or node is None or not self._operation(_strip(node)):
             return super().evaluate(node, env, active, depth)
         if depth > _MAX_DEPTH or node.child_count > 16:
             raise Exhausted("text helper expression limit exceeded")

@@ -71,7 +71,7 @@ def check(flow, file, fn, selected, bindings, *, composed=False, observe_argumen
     checked_import = False
     for item, _ in _walk(fn, 4096):
         kind = item.type
-        if transforms and kind in {"selector_expression", "field_identifier", "int_literal"}:
+        if transforms and kind in {"selector_expression", "field_identifier", "int_literal", "slice_expression"}:
             if kind == "selector_expression" and not checked_import:
                 from .literal_text import go_import
                 go_import(root)

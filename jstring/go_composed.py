@@ -85,6 +85,11 @@ def check_types(flow, file, fn, selected, bindings, imports, tail, *, observe_ar
             sort = str if expr.child_by_field_name("operator").type == "+" else bool
             expect(all(expression(c, depth + 1) is sort for c in children(expr)), _SHAPE)
             return sort
+        if transforms and kind == "slice_expression":
+            from .literal_text import plan
+            op = plan(expr, "go", bindings)
+            expect(expression(op.arguments[0], depth + 1) is str, _SHAPE)
+            return str
         expect(kind == "call_expression", _SHAPE)
         callee = expr.child_by_field_name("function")
         if transforms and callee and callee.type == "selector_expression":
