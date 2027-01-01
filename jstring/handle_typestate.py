@@ -18,7 +18,11 @@ def bind(obj):
 
     second = "otherAcquire" in obj
     markers = ("acquire", "use", "release") + (("otherAcquire",) if second else ())
-    _shape(obj, "model", *markers, "allowed", "transitions")
+    extra = ("branches",) if "branches" in obj else ()
+    _shape(obj, "model", *markers, "allowed", "transitions", *extra)
+    if extra:
+        _require(type(obj["branches"]) is str and obj["branches"] == "zero-tests",
+                 "expected zero-tests on numeric formals")
     table = obj["transitions"]
     _require(type(table) is dict and 1 <= len(table) <= 8, "expected one to eight transition markers")
     names = [obj[k] for k in markers] + list(table)

@@ -108,6 +108,13 @@ def _handle(f, side, path):
         return "event", None
     if f.get("comparison") != "absent":
         return "unknown", None
+    if "branches" in f or "paths" in f:
+        from .conditional_handles import verify
+        return verify(f, side, path, _single_handle)
+    return _single_handle(f, side, path)
+
+
+def _single_handle(f, side, path):
     events, model = f.get("events"), f.get("model")
     idx = f.get("selectedHandle")
     if (model not in disposition.MODELS or type(events) is not list

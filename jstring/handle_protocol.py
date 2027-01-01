@@ -179,40 +179,46 @@ class _Analysis:
         return dict(complete=True, status="solved", comparison="present" if found else "absent",
                     selectedHandle=selected, handles=states, events=events, summaries=summaries, **fields)
 
+    def advance(self, stmt, *, arm=False):
+        """Execute one ordinary statement, sharing helper and identity semantics."""
+        env, slots, fixed = self.env, self.slots, self.fixed
+        self.charge()
+        dest, expr, mode = syntax.statement(stmt, self.lang)
+        effect = self.evaluate(expr, env, value=dest is not None, root=True)
+        for event in effect.effects:
+            self.emit(*event)
+        if (dest is None and len(effect.effects) == 1 and effect.effects[0].role in ("use", *disposition.RELEASE)
+                and len(effect.effects[0].sites) == 1):
+            # Only immutable evidence prefixes are shared. State and the
+            # number of summaries must be as they were at this exact observation.
+            self.observed[expr] = (effect.effects[0].slot, list(self.states), len(self.events),
+                                   len(self.summaries), self.cursor == len(self.rows))
+        if dest is None:
+            return expr
+        label = self.local(dest)
+        _check(not arm or label in env and mode in ("assign", "bind"),
+               "expected an existing outer binding in a handle branch")
+        _check(label not in self.reserved and label not in fixed and (
+            mode == "bind" or (mode == "assign") == (label in env)), "invalid handle rebind")
+        if mode == "fixed":
+            fixed.add(label)
+        old = env.get(label)
+        slot = slots.setdefault(label, len(slots))
+        env[label] = effect.returned
+        self.emit("bind", effect.returned, (dest, expr), slot=slot)
+        if old is not None and old not in env.values() and self.states[old] == "live":
+            self.emit("lost", old, (dest,), slot=slot)
+        return expr
+
     def solve(self, node, options):
         if node in self.observed:
             return self.answer(node, options)
-        env, slots, fixed = self.env, self.slots, self.fixed
         while self.cursor < len(self.rows):
             stmt = self.rows[self.cursor]
             self.cursor += 1
-            self.charge()
-            dest, expr, mode = syntax.statement(stmt, self.lang)
-            effect = self.evaluate(expr, env, value=dest is not None, root=True)
-            for event in effect.effects:
-                self.emit(*event)
-            if (dest is None and len(effect.effects) == 1 and effect.effects[0].role in ("use", *disposition.RELEASE)
-                    and len(effect.effects[0].sites) == 1):
-                # Only immutable evidence prefixes are shared. State and the
-                # number of summaries must be as they were at this exact observation.
-                self.observed[expr] = (effect.effects[0].slot, list(self.states), len(self.events),
-                                       len(self.summaries), self.cursor == len(self.rows))
-            if expr == node:
-                _check(expr in self.observed, "expected a direct observation marker")
+            if self.advance(stmt) == node:
+                _check(node in self.observed, "expected a direct observation marker")
                 return self.answer(node, options)
-            if dest is None:
-                continue
-            label = self.local(dest)
-            _check(label not in self.reserved and label not in fixed and (
-                mode == "bind" or (mode == "assign") == (label in env)), "invalid handle rebind")
-            if mode == "fixed":
-                fixed.add(label)
-            old = env.get(label)
-            slot = slots.setdefault(label, len(slots))
-            env[label] = effect.returned
-            self.emit("bind", effect.returned, (dest, expr), slot=slot)
-            if old is not None and old not in env.values() and self.states[old] == "live":
-                self.emit("lost", old, (dest,), slot=slot)
         raise Unsupported("expected a selected top-level observation marker")
 
 
@@ -244,6 +250,12 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
         _check(any(contract.get(role) == marker for role in terminals),
                "expected a direct observation marker")
         owner = enclosing(node)
+        if "branches" in contract:
+            from .conditional_handles import solve, ASSUMPTION
+            answer.update(branches=contract["branches"])
+            answer["assumptions"].append(ASSUMPTION)
+            answer.update(solve(callers, file, lang, owner, node, contract))
+            return answer
         extra = _extra(contract)
         key = file, owner, contract["acquire"], contract["release"], contract["use"], extra, model == "peak-cost"
         # Check a plan out of the batch before mutating it. A failure, even
@@ -266,6 +278,9 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
 
 def brief(fact):
     """Use the same file as the selected call, omitting raw source and names."""
+    if "branches" in fact:
+        from .conditional_handles import brief as compact
+        return compact(fact)
     model = fact["model"]
     found = fact["comparison"] == "present"
     selected, events = fact["selectedHandle"], fact["events"]
