@@ -53,7 +53,8 @@ def _at_entry(owner, operand):
     return None
 
 
-def check(callers, file, unit, *, components=False, direct=False, read_before=None, independent=None):
+def check(callers, file, unit, *, components=False, direct=False, read_before=None, independent=None,
+          indexed=False):
     """Admit ordinary top-level routines and local integral or boolean slots.
 
     A structural route records written components, not a retained run-time
@@ -69,9 +70,13 @@ def check(callers, file, unit, *, components=False, direct=False, read_before=No
                          for n in root.named_children), "conditional native declarations")
     calls = 0
     entry = _at_entry(owner, read_before) if unit.lang == "cpp" else None
+    excluded = _INDIRECT
+    if indexed and components:
+        excluded = excluded - ({"array_declarator", "subscript_expression"} if unit.lang in {"c", "cpp"}
+                               else {"index_expression"})
     for node, scope in _walk(owner,4096):
         kind = node.type
-        _require(scope == owner and kind not in _INDIRECT and not kind.startswith("preproc_"),
+        _require(scope == owner and kind not in excluded and not kind.startswith("preproc_"),
                  "indirect native storage")
         if kind == "unary_expression" and unit.lang == "go":
             _require(node.child_count and node.child(0).type not in {"&","*","<-"},
@@ -97,6 +102,9 @@ def check(callers, file, unit, *, components=False, direct=False, read_before=No
             # Unannotated locals are followed to their written data leaves;
             # explicit types must still identify ordinary scalar storage.
             from .type_facts import _parts
+            if indexed and decl.parent.type == "array_declarator":
+                # Only a declaration validated by the dedicated binding pass.
+                continue
             hint, _ = _parts(decl, unit.lang)
             if hint is None or (unit.lang == "cpp" and hint.text == b"auto"):
                 continue

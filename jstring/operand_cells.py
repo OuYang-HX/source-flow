@@ -3,7 +3,7 @@
 Replay only the straight-line prefix ending at the demanded access. A stored
 source expression is evaluated at its own site by the normal component graph.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from .argument_sources import _CALL, _at
 from .decision_errors import Exhausted, Unsupported
@@ -11,8 +11,9 @@ from .guards import _strip
 from .model import children
 from .scalar import _JS
 
-_ACCESS = {"array_access", "subscript_expression", "subscript"}
-_ALLOC = {"array_creation_expression", "array_initializer", "list", "array"}
+_ACCESS = {"array_access", "subscript_expression", "subscript", "index_expression"}
+_ALLOC = {"array_creation_expression", "array_initializer", "list", "array",
+          "array_expression", "composite_literal", "initializer_list"}
 _EXCLUDE = {"update_expression", "assignment_expression", "named_expression", "augmented_assignment",
             "spread_element", "list_splat", "await", "await_expression", "yield", "new_expression",
             "object_creation_expression", "lambda", "lambda_expression", "arrow_function",
@@ -30,7 +31,8 @@ def _contains(a, b):
 
 
 def _number(node):
-    if (node.type not in ("integer", "number", "decimal_integer_literal") or
+    if (node.type not in ("integer", "number", "decimal_integer_literal", "int_literal",
+                          "integer_literal", "number_literal") or
             node.end_byte - node.start_byte > 6 or not node.text.isdigit()):
         return None
     raw = node.text
@@ -43,11 +45,33 @@ class _Array:
     length: int | None
     bound: object = None
     cells: dict = field(default_factory=dict)
+    by_value: bool = False
 
 
 def _literal(node, lang):
     body = node
-    if lang == "java":
+    by_value = False
+    length = None
+    if lang == "go":
+        hint = node.child_by_field_name("type")
+        body = node.child_by_field_name("body")
+        _need(node.type == "composite_literal" and hint and body and hint.type in {"array_type", "slice_type"})
+        element = hint.child_by_field_name("element")
+        _need(element and element.text in (b"int", b"bool", b"string"))
+        if hint.type == "array_type":
+            length = hint.child_by_field_name("length")
+            _need(length)
+            by_value = True
+    elif lang == "rust":
+        _need(node.type == "array_expression" and not any(c.type == ";" for c in node.children))
+        by_value = True
+    elif lang in {"c", "cpp"}:
+        _need(node.type == "initializer_list")
+        decl = node.parent.child_by_field_name("declarator")
+        _need(decl and decl.type == "array_declarator")
+        length = decl.child_by_field_name("size")
+        _need(length)
+    elif lang == "java":
         if node.type == "array_creation_expression":
             element = node.child_by_field_name("type")
             dims = node.children_by_field_name("dimensions")
@@ -69,7 +93,14 @@ def _literal(node, lang):
     commas = [i for i, c in enumerate(body.children) if c.type == ","]
     _need(len(commas) == max(0, len(items)-1) or
           items and len(commas) == len(items) and body.child(commas[-1]).start_byte >= items[-1].end_byte)
-    result = _Array(node, len(items))
+    if lang == "go":
+        _need(all(i.type == "literal_element" and len(children(i)) == 1 for i in items))
+        items = [children(i)[0] for i in items]
+    if lang in {"c", "cpp"}:
+        _need(not any(i.type in {"initializer_pair", "initializer_list"} for i in items))
+    size = _number(length) if length else len(items)
+    _need(size is not None and len(items) <= size)
+    result = _Array(node, size, length, by_value=by_value)
     result.cells = {i: (v, v) for i, v in enumerate(items)}
     return result
 
@@ -112,10 +143,19 @@ class _Prefix:
             _need(self.lang == "java" and items[1].text == b"length" and array.bound)
             return array, via, None
         _need(node.type in _ACCESS and not any(c.type in {",", "optional_chain", "?."} for c in node.children))
-        index = _number(_strip(items[1]))
+        key = items[1]
+        if self.lang == "cpp" and key.type == "subscript_argument_list":
+            _need(len(children(key)) == 1 and not any(c.type == "," for c in key.children))
+            key = children(key)[0]
+        index = _number(_strip(key))
         _need(index is not None and array.length is not None and index < array.length,
               "unverified or out-of-range element index")
         return array, via, index
+
+    def reserve(self):
+        self.created += 1
+        if self.created > 16:
+            raise Exhausted("indexed allocation limit exceeded")
 
     def update(self, ins):
         a = ins.action
@@ -136,13 +176,17 @@ class _Prefix:
             _need(not token or token.type != "const")
         if value.type == "identifier" and self.bindings.declaration(value) in self.arrays:
             original, _ = self.arrays[self.bindings.declaration(value)]
+            _need(self.lang not in {"c", "cpp"}, "possible pointer conversion")
+            if original.by_value:
+                self.reserve()
+                # The element expressions and their write sites are immutable.
+                # Subsequent writes to either array replace only its own entries.
+                original = replace(original, cells=original.cells.copy())
             self.arrays[ins.slot] = original, a.target
         else:
             self.check(value)
             if value.type in _ALLOC:
-                self.created += 1
-                if self.created > 16:
-                    raise Exhausted("indexed allocation limit exceeded")
+                self.reserve()
                 self.arrays[ins.slot] = _literal(value, self.lang), a.target
             else:
                 self.arrays.pop(ins.slot, None)
@@ -178,5 +222,5 @@ class _Prefix:
 def resolve(query, node, row):
     if node.type not in _ACCESS | {"field_access"}:
         return None
-    _need(query.unit.lang in _JS | {"java", "python"})
+    _need(query.unit.lang in _JS | {"java", "python", "go", "c", "cpp", "rust"})
     return _Prefix(query).lookup(node, row)

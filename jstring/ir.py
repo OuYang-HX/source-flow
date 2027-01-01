@@ -130,6 +130,8 @@ def _region(action, node):
     if node.type in {"declaration", "init_statement", "local_variable_declaration", "lexical_declaration",
                      "variable_declaration", "var_declaration", "const_declaration"}:
         parent = action.target.parent
+        if parent and parent.type == "array_declarator":
+            parent = parent.parent
         if parent and parent.type in {"init_declarator", "variable_declarator", "var_spec", "const_spec"}:
             return parent
         return action.target

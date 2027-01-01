@@ -67,6 +67,16 @@ def dependencies(nodes, roots, slots, *, conditions=False):
 class _Entry(_Snapshot):
     storage = False
 
+    def prepare_roots(self, roots, argument):
+        if self.storage and self.unit.lang in {"go", "rust", "c", "cpp"}:
+            from .native_cells import view
+            self.unit = view(self)
+            self.indexed_native = True
+            # The only argument is read before the callee can take a reference.
+            # _at_entry still excludes nested statements, jumps and multiple arguments.
+            self.selected_operand = roots[0] if len(roots) == 1 else None
+        super().prepare_roots(roots, argument)
+
     def children(self, node, row):
         if self.storage:
             from .operand_cells import resolve
