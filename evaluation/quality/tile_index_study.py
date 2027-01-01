@@ -1,9 +1,10 @@
 """Whole-subscript questions for a four-tile, zero-based drawing contract."""
 from collections import Counter
+import json
 import operator
 
 from . import site_trial, tile_index_cards
-from .replay import _check
+from .replay import _check, _json
 from .scaling import HERE
 
 
@@ -98,7 +99,12 @@ def witness(c, f):
             and f["extent"] == 4 and tuple(f[key] for key in FIELDS) == tuple(c["summary"]))
 
 
-trial = site_trial.Trial(script=__file__, dependencies=(tile_index_cards,), models=MODELS,
+class Trial(site_trial.Trial):
+    def layer(self,scores):
+        return _json([dict(row,previous="pair") for row in json.loads(super().layer(scores))])
+
+
+trial = Trial(script=__file__, dependencies=(tile_index_cards,), models=MODELS,
                          rules=RULES, prefix="site", queue="guarded-range", tasks=tasks,
                          witness=witness, root=ROOT, include=lambda row: row["language"] != "java")
 register, capture, observations = trial.register, trial.capture, trial.observations

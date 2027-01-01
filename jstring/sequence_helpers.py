@@ -38,7 +38,7 @@ def _integer(lang,node,env):
     return node
 
 
-def _slot(lang,node,env,*,write=False):
+def subscript(lang,node):
     if lang=="cpp":
         _require(node.type=="subscript_expression")
         name,args = managed._shape(node,"identifier","subscript_argument_list")
@@ -48,6 +48,11 @@ def _slot(lang,node,env,*,write=False):
                     python="subscript").get(lang,"subscript_expression")
         _require(node.type==kind,"expected an indexed sequence operand")
         name,_,index,_ = managed._shape(node,"identifier","[","*","]")
+    return name,index
+
+
+def _slot(lang,node,env,*,write=False):
+    name,index = subscript(lang,node)
     ref = env.get(name.text)
     _require(isinstance(ref,Array) and (not write or ref.mutable),"unknown or immutable array")
     return ref.node,_integer(lang,index,env)

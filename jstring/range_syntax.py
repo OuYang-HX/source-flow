@@ -46,6 +46,7 @@ class Lower:
         self.stack = (*stack,fn)
         self.target = node.parent if node is not None else None
         self.buffer = None
+        self.operands = {}
         if self.target is not None:
             need(self.target.type=="expression_statement" and children(self.target)==[node],
                  "select one complete direct call")
@@ -183,7 +184,7 @@ class Lower:
                 name,args = handle_syntax.call(self.node,self.lang)
                 need(name not in self.ids and 1<=len(args)<=16,"expected a direct call with scalar arguments")
                 self.calls += 1
-                code.append(dict(op="observe",at=position(self.node),arguments=[self.term(a) for a in args],
+                code.append(dict(op="observe",at=position(self.node),arguments=[self.term(self.operands.get(a,a)) for a in args],
                                  locations=[position(a) for a in args]))
                 break
             helper = self.target is None

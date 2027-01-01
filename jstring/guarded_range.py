@@ -17,12 +17,14 @@ _SQL = ["one non-null PostgreSQL int4 column over the declared inclusive interva
 
 def bind(obj):
     from .contracts import _int, _require, _shape
-    _require(type(obj) is dict and obj.get("selection") in ("argument","capture","where"),
-             "expected a call, its captured argument or a WHERE clause")
+    _require(type(obj) is dict and obj.get("selection") in ("argument","capture","element","where"),
+             "expected a call, argument, element or WHERE clause")
     sql = obj["selection"]=="where"
-    limits = ("minParameter","maxParameter","minAllowed","maxAllowed")
+    limits = ("minParameter","maxParameter")
+    if obj["selection"]!="element":
+        limits += ("minAllowed","maxAllowed")
     extra = [key for key in ("helpers","callers") if not sql and key in obj]
-    fields = [] if obj["selection"]=="capture" else ["column" if sql else "argument"]
+    fields = [] if obj["selection"] in ("capture","element") else ["column" if sql else "argument"]
     _shape(obj,"selection",*fields,*limits,*extra)
     for key in extra:
         _require(obj[key]=="locals","expected same-file integer calls")
@@ -33,7 +35,7 @@ def bind(obj):
         _int(obj["argument"],0,15)
     for key in limits:
         _int(obj[key],LOW,HIGH)
-    _require(obj["minParameter"]<=obj["maxParameter"] and obj["minAllowed"]<=obj["maxAllowed"],
+    _require(obj["minParameter"]<=obj["maxParameter"] and obj.get("minAllowed",0)<=obj.get("maxAllowed",0),
              "invalid input or allowed interval")
     return dict(obj)
 
@@ -79,11 +81,13 @@ def _assumptions(policy):
         notes.append("only direct calls in the supplied file, no claim about other callers")
     if "helpers" in policy:
         notes.append("unique direct integer helpers in this snapshot, by-value local frames")
+    if policy["selection"]=="element":
+        notes.append("zero-based index before any Rust usize conversion, not runtime failure semantics")
     return notes
 
 
 def _selection(node,lang,contract):
-    if contract["selection"]!="capture":
+    if contract["selection"] not in ("capture","element"):
         return node,contract,{}
     from .handle_syntax import call
     from .structure import position
@@ -115,6 +119,10 @@ def describe(flow,file,node,unit,*,contract):
             shared = Expansion(table if helpers else None)
             call,execution,selected = _selection(node,unit.lang,contract)
             lower = Lower(unit.node,unit.lang,call,expansion=shared,inner=upward)
+            if contract["selection"]=="element":
+                from . import range_elements
+                execution,info = range_elements.bind(lower,node,execution)
+                selected.update(info)
             program = lower.program()
             calls = _program_sites(program,position(call)["byteOffset"],file,helpers) if helpers else []
             if upward:
@@ -221,11 +229,14 @@ def check(f,side,path):
             site = dict(line=f["site"]["line"],byteOffset=at)
             capture = None
             execution = policy
-            if policy["selection"]=="capture":
+            if policy["selection"] in ("capture","element"):
                 capture = f["argumentIndex"],site
                 site = f["callSite"]
                 need(_point(site,path))
                 execution = dict(policy,argument=capture[0])
+                if policy["selection"]=="element":
+                    from . import range_elements
+                    execution = range_elements.verify(f,path,side["language"],execution)
             else:
                 need("callSite" not in f and "argumentIndex" not in f)
             calls = _program_sites(f["program"],site["byteOffset"],path,"helpers" in policy,capture=capture)
