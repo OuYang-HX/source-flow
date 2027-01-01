@@ -60,6 +60,14 @@ def _shape(obj, *keys):
              "expected contract fields " + ", ".join(keys))
 
 
+def _component_return_mode(obj):
+    mode = obj["returns"]
+    _require(type(mode) is str and mode in ("expressions", "locals", "text")
+             and (mode == "expressions" or "effects" not in obj)
+             and (mode != "text" or "selection" in obj and "operators" not in obj),
+             "expected expression, local or text return components with compatible options")
+
+
 def _file(file):
     _require(type(file) is str and 0 < len(file) <= 1024 and "\0" not in file,
              "invalid declaration file")
@@ -476,9 +484,7 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
                                  "expected a complete C++ argument for scalar writes")
                         extra += ("effects",)
                 _shape(obj, "boundary", "returns", *extra)
-                _require(type(obj["returns"]) is str and obj["returns"] in ("expressions", "locals")
-                         and (obj["returns"] != "locals" or "effects" not in obj),
-                         "expected expression returns or local returns without scalar effects")
+                _component_return_mode(obj)
                 return describe, None
             if "choices" in obj:
                 _shape(obj, "boundary", "choices")
@@ -486,9 +492,7 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
             elif "returns" in obj:
                 from .component_returns import describe
                 _shape(obj, "boundary", "returns", *extra)
-                _require(type(obj["returns"]) is str and obj["returns"] in ("expressions", "locals")
-                         and (obj["returns"] != "locals" or "effects" not in obj),
-                         "expected expression returns or local returns without scalar effects")
+                _component_return_mode(obj)
             else:
                 from .local_components import describe
                 _shape(obj, "boundary", *extra)
@@ -1077,7 +1081,10 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                                       scalar_writes=obj.get("effects") == "scalar-writes",
                                       scalar_aliases=obj.get("effects") in ("scalar-aliases", "scalar-calls"),
                                       scalar_calls=obj.get("effects") == "scalar-calls",
-                                      local_returns=obj.get("returns") == "locals")
+                                      local_returns=obj.get("returns") == "locals",
+                                      text_returns=obj.get("returns") == "text")
+                elif obj.get("returns") == "text":
+                    answer = describe(service, file, node, unit, argument=True, text_returns=True)
                 elif obj.get("returns") == "locals":
                     answer = describe(service, file, node, unit, argument="selection" in obj,
                                       eager="operators" in obj, local_returns=True)

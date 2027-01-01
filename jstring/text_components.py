@@ -1,0 +1,80 @@
+"""A text-only helper grammar for structural origin graphs, without value evaluation."""
+from .argument_returns import _actual
+from .argument_sources import _CALL
+from .decision_errors import Exhausted, Unsupported
+from .guard_values import UnmodeledCondition
+from .guarded_events import _ECMA, _TS, _check, _name
+from .predicates import parts
+from .return_text import _body, _hint
+from .text_locals import statements
+from .ticket_returns import _binding
+
+_NOTE = ("ordinary primitive text and concatenation, no coercion or overloads, "
+         "same-file synchronous single-return helpers, single-assignment text locals")
+_SHAPE = "expected an ordinary direct helper with text arguments and one text return"
+_LANGUAGES = _ECMA | {"java", "python", "go"}
+
+
+def prepare(query):
+    lang = query.unit.lang
+    if lang not in _LANGUAGES:
+        raise Unsupported("text return components unavailable for this language")
+    if lang == "go":
+        query.callers.resolver.types._go_builtin(query.file, "string")
+    if lang == "java" and b"\\u" in query.unit.node.text:
+        raise Unsupported("unverified Java Unicode escape")
+
+
+def bindings(query, target, lang):
+    fn = target.unit
+    query.spend(1 + fn.child_count)
+    if lang == "java":
+        mods = fn.child(0)
+        _check(mods.type == "modifiers" and any(n.type == "static" for n in parts(mods))
+               and b"\\u" not in fn.text, _SHAPE)
+    elif lang == "go":
+        _check(fn.type == "function_declaration" and fn.parent.type == "source_file", _SHAPE)
+        _binding(_name(fn.child_by_field_name("name")), lang)
+        for p in target.params:
+            _binding(_name(p), lang)
+    else:
+        _check(fn.type in {"function_definition", "function_declaration"}
+               and not any(c.type in {"async", "*"} for c in fn.children), _SHAPE)
+        if lang == "python":
+            _check(fn.parent.type == "module", _SHAPE)
+        else:
+            _check(fn.parent.type == "program", _SHAPE)
+    try:
+        terminal, prefix = statements(target, lang, _hint)
+        value, hints, result = _body(target, lang, terminal)
+    except UnmodeledCondition:
+        raise Unsupported(_SHAPE) from None
+    allowed = (str,) if lang in _TS | {"java", "go"} else (str, None)
+    _check(result in allowed and all(t in allowed for t in hints)
+           and all(t in (str, None) for _, _, t in prefix), _SHAPE)
+    query.spend(1 + len(prefix))
+    return value, {slot: expr for slot, expr, _ in prefix}
+
+
+def validate_actual(query, owner, node, depth=0):
+    """Return whether this argument must be visited to validate nested calls."""
+    if depth > 32:
+        raise Exhausted("text argument nesting limit exceeded")
+    query.spend()
+    if node.type in _CALL:
+        return True
+    if node.type == "identifier":
+        _actual(query, owner, node)
+        return False
+    if node.type == "parenthesized_expression":
+        tokens = parts(node)
+        _check(len(tokens) == 3 and tokens[0].type == "(" and tokens[2].type == ")", _SHAPE)
+        return validate_actual(query, owner, tokens[1], depth + 1)
+    if node.type in {"binary_operator", "binary_expression"}:
+        tokens = parts(node)
+        _check(len(tokens) == 3 and tokens[1].type == "+", _SHAPE)
+        left = validate_actual(query, owner, tokens[0], depth + 1)
+        right = validate_actual(query, owner, tokens[2], depth + 1)
+        return left or right
+    _check(query.literal(node, owner.lang) == "string", _SHAPE)
+    return False

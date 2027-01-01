@@ -21,6 +21,30 @@ def board(): return picture(7)
 
 对于 `draw(x, y)` 中的 `x + y`，若来处分别是 `draw(p, 1)` 和 `draw(2, q)`，两种调用各有一个开放参数。调用编号 `invocation` 让同一次调用的实参保持在一起，不会拼出从未出现的 `draw(2, 1)`。返回式中的形参也只展开到当前调用的实参。查看完整报告的 `nodes` 可沿 `edges[].to` 回到每一处源码。
 
+## 倒查同文件的文字辅助函数
+
+```java
+class Labels {
+    static String badge(String name) {
+        final String tag = "plot-" + name;
+        return tag;
+    }
+    static void paint(String title) { draw(badge(title)); }
+    static void first() { paint("red"); }
+    static void second() { paint("blue"); }
+}
+```
+
+捕获 `badge(title)`，使用下面的 `argument_sources` 契约。
+
+```json
+{"boundary":"snapshot","selection":"argument","returns":"text","resolution":"direct-names","callerIndex":"by-name","agreement":"expressions"}
+```
+
+两位调用方的值都能追到字面量，来源分类为 `literal-only`。两棵有序表达式树的字面量拼写不同，`agreement.comparison` 为 `divergent`，`--queue argument-agreement` 仍保留。把两处都改成同一拼写才会合并。要止于当前函数形参，可改用 `{"boundary":"function","selection":"argument","returns":"text"}`，本例会留下开放形参。
+
+适用于 Java 静态方法、JavaScript、TypeScript、TSX、ArkTS、Python、Go 的普通直接函数。假定普通文字拼接，没有隐式转换和重载。只接受同文件可唯一绑定的同步辅助函数、最多八条单次初始化和一处返回，也核对被丢弃的实参及未使用的初始化。存在无法解释的调用、递归、动态写入或预算不足时保留未决。此选项不与整数运算、范围和 C++ 写效果模型混用。详见[七种语法的手标对照](../evaluation/quality/text_origin.md)。
+
 ## 复用现有的匹配结果
 
 [准备两个提交各自的记录](pr-guide.zh.md)。文件列表须包含需要分析的源码。只给出改动文件时，未提供的调用方不在结论范围内。

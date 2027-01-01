@@ -16,13 +16,19 @@ _CALLS = 16
 _SHAPE = "expected one same-file scalar return with direct positional arguments"
 
 
-def describe(callers, file, node, unit, *, argument=False, eager=False, local_returns=False):
+def describe(callers, file, node, unit, *, argument=False, eager=False, local_returns=False, text_returns=False):
     model = _LocalExpressions if local_returns else _Expressions
+    if text_returns:
+        model = _TextExpressions
     result = _describe(callers, file, node, unit, model, argument=argument, eager=eager)
     result["scope"] = "function-return-components"
     result["assumptions"].append(
         "same-file direct positional calls only, helper parameters substituted by occurrence")
-    if local_returns:
+    if text_returns:
+        from .text_components import _NOTE
+        result["returns"] = "text"
+        result["assumptions"].append(_NOTE)
+    elif local_returns:
         from .component_locals import _NOTE
         result["returns"] = "locals"
         result["assumptions"].append(_NOTE)
@@ -75,6 +81,8 @@ class _Expressions(_Local):
                 _check(formal in params and bindings.unchanged_parameter(node), _SHAPE)
                 index = params.index(formal)
                 actual = frame.target.arguments[index]
+                if self.text_returns:
+                    self.locals_pending.discard((frame.call, actual))
                 row.update(index=index, formal=_at(self.file, formal), argument=_at(self.file, actual))
                 return "return-argument", [(actual, None)], frame.parent
             _check(node.type in {"parenthesized_expression", "binary_operator", "binary_expression"}
@@ -114,7 +122,10 @@ class _Expressions(_Local):
         _scope(self, file, owner, target, key)
         definitions = None
         if self.locals_pending is not None:
-            from .component_locals import bindings
+            if self.text_returns:
+                from .text_components import bindings
+            else:
+                from .component_locals import bindings
             returned, definitions = bindings(self, target, lang)
             self.locals_pending.update((row["id"], decl) for decl in definitions)
         else:
@@ -122,11 +133,18 @@ class _Expressions(_Local):
         # Validate all arguments, including ignored ones. Only a formal that
         # occurs in the returned expression can add an actual as a data leaf.
         check = _actual
-        if self.eager:
+        if self.text_returns:
+            from .text_components import validate_actual
+            check = validate_actual
+        elif self.eager:
             from .eager_operators import validate_actual
             check = validate_actual
         for actual in target.arguments:
-            check(self, owner, actual)
+            required = check(self, owner, actual)
+            if self.text_returns and required:
+                # A discarded call could have effects. Only discharge it when
+                # substitution below visits that entire actual expression.
+                self.locals_pending.add((row["id"], actual))
         row.update(target=_at(file, target.unit), returned=_at(file, returned))
         child = _Frame(row["id"], callee, target, frame, depth, definitions)
         return "call-return", [(returned, None)], child
@@ -139,3 +157,7 @@ class _LocalExpressions(_Expressions):
         answer = super().solve(node, argument=argument)
         pending(self)
         return answer
+
+
+class _TextExpressions(_LocalExpressions):
+    text_returns = True

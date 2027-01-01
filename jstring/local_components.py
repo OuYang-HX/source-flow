@@ -63,6 +63,7 @@ class _Local(_Transfer):
     """Share syntax suffixes. Track both alternative and simultaneous dependencies."""
 
     expand = False
+    text_returns = False
     eager = False
 
     selected_operand = None
@@ -91,6 +92,9 @@ class _Local(_Transfer):
             raise Exhausted("local component function limit exceeded")
         # The default read requires an isolated native routine. A C++ write
         # proof, when requested, is scoped to these complete arguments only.
+        if self.text_returns:
+            from .text_components import prepare
+            prepare(self)
         aliased = self.unit.component_alias
         if lang in _NATIVE:
             from .argument_native import check
@@ -145,7 +149,10 @@ class _Local(_Transfer):
             row.update(kind="default-value", initial=node.kind, allocation=_at(self.file, node.allocation))
             mask, height = _LITERAL, 0
         elif kind := self.literal(node, self.unit.lang):
-            if frame is not None and kind != "integer":
+            if self.text_returns:
+                if kind != "string":
+                    raise Unsupported("expected a text literal in the component graph")
+            elif frame is not None and kind != "integer":
                 raise Unsupported("expected an integer literal in the returned expression")
             row.update(kind="literal", literalKind=kind)
             mask, height = _LITERAL, 0

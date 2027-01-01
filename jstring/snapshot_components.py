@@ -17,7 +17,8 @@ from .structure import FUNCTIONS, SyntaxIndexExhausted, function_name
 
 
 def describe(callers, file, node, unit, *, argument=False, direct_names=False, scalar_writes=False,
-             scalar_aliases=False, eager=False, by_name=False, scalar_calls=False, local_returns=False):
+             scalar_aliases=False, eager=False, by_name=False, scalar_calls=False, local_returns=False,
+             text_returns=False):
     """Build a fresh answer. Neither unresolved nor truncated routes certify closure."""
     model = _Snapshot
     if scalar_aliases:
@@ -30,10 +31,13 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
                                "a parameter without such callers remains open",
                                "same-file helpers, ordinary scalar operations, no indirect writes",
                                "structural data only, no path, value or external control inference"])
-    if local_returns:
+    if local_returns or text_returns:
         from .component_locals import _NOTE, pending
+        if text_returns:
+            from .text_components import _NOTE
+            query.text_returns = True
         query.locals_pending = set()
-        result["returns"] = "locals"
+        result["returns"] = "text" if text_returns else "locals"
         result["assumptions"].append(_NOTE)
     if eager:
         query.eager = True
@@ -78,7 +82,7 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
             result["selection"] = "argument"
             require_argument(node, unit.lang)
         mask = query.trace(node, argument)
-        if local_returns:
+        if local_returns or text_returns:
             pending(query)
     except (Exhausted, CallerIndexExhausted, IndexLimit, SyntaxIndexExhausted, _Limit, RecursionError) as exc:
         result.update(status="exhausted", reasons=[str(exc) or "snapshot component nesting limit exceeded"])

@@ -340,8 +340,8 @@ def _fact_summary(side: dict) -> dict:
                     info["originAgreement"] = a["comparison"]
             if "integerBounds" in fact:
                 info["integerRangeRelation"] = fact["integerBounds"]["relation"]
-            if fact.get("returns") == "locals":
-                info["returns"] = "locals"
+            if fact.get("returns") in ("locals", "text"):
+                info["returns"] = fact["returns"]
             if fact.get("operators") == "eager":
                 info["operators"] = "eager"
             if fact["complete"] and (fact.get("selection") == "argument"
