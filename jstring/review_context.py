@@ -240,6 +240,15 @@ def _fact_summary(side: dict) -> dict:
                         excluded=len(fact["excluded"]),
                         changesMatch=[i for i, p in enumerate(fact["parameters"]) if p["changesMatch"]],
                         changesReach=[i for i, p in enumerate(fact["parameters"]) if p["changesReach"]])
+        if name == "text_acceptance" and fact["complete"]:
+            info.update(conditional=True, comparison=fact["comparison"], relation=fact["relation"],
+                        scope=fact["scope"], inputs=fact["inputs"], actualKind=fact["actualKind"],
+                        expectedKind=fact["expectedKind"], inputOrder=fact["inputOrder"],
+                        actualCount=len(fact["actualRows"]), expectedCount=len(fact["expectedRows"]),
+                        disputed=len(fact["disputed"]), firstDisputed=fact["disputed"][:3],
+                        excluded=len(fact["excluded"]))
+            if "nulls" in fact:
+                info["nulls"] = fact["nulls"]
         if name == "argument_policy" and fact["complete"]:
             entry = fact["entry"]
             info.update(conditional=True, comparison=fact["comparison"], entry=[entry["file"], entry["line"]],

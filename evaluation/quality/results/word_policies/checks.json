@@ -1,0 +1,45 @@
+{
+  "engine": "ece21116bdab5c987218238a2c7c34947e073e0d39aecf30eb09d43e3b5278cb",
+  "raw": "cf47d178e3dab9ad73869286fd6f8208b299ec0f962e361019885c0b0bb501fa",
+  "registration": {
+    "calls": "0af3469ce02dbb5e7605b4cd6ffeb7df186c0f7e2f2b03d7b963a77d162f166a",
+    "cases": "f33548c9147a41d6fad869e30f6cab9bf3ce04271df0b2b87e33400098a24c61",
+    "casesRule": "42903c384578a809f77634c0b7824f009ff7bd3726cff37390d723a5ccdd76d1",
+    "models": {
+      "allow": 183,
+      "case": 178,
+      "deny": 184,
+      "narrow": 186,
+      "pattern": 185
+    },
+    "scripts": {
+      "argument_selector.py": "c24fc8305afdf2704098cf90a953bfc84c38cf668b284cca71686b7969b94dab",
+      "call_observations.py": "b03880e4a6ab139c32a7ed05077eeebaced7008ae60c0266210d5c4f1337c7b9",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "framing_cases.py": "311599cca53ecf07a8ce45a51b35fe8d15558feb69a4a6b5ac3d011959965454",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "native_ribbons_fixed_study.py": "7a8b15c6c4764501ce13097983bd94cfc081c64ed6debe091b5411516fd8252c",
+      "native_ribbons_study.py": "45b2da4d77f666565ad8e742f9188d11ecfdc4070a2367516265762c8f853d48",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "record_panel.py": "3457b9735cf50bdab30dd2ebf8c275adda59fd7ec0f254543bfc7624dfac92ac",
+      "site_panel.py": "a574bfe2a05efc0813752e08ad40cc374e157476fe4210b6a94d42dd508b8f46",
+      "word_policies_study.py": "cd9d03dd07391ed480c5c9be8f91df76ecef90017479fbd482c4925cbaa112b4",
+      "word_policy_cards.py": "9a636f543520ba171ac0bfcc7a24be4ff4671e459085e3e94a4138b9320650f7"
+    }
+  },
+  "scores": "80b7dc37b7f7b32aec0eb2d1603df20664a8ce135891e8db5279b8cd0fc03a06",
+  "timesNs": {
+    "proc": {
+      "locate": 132519567,
+      "plain": 23263039,
+      "queue": 41550286,
+      "review": 479421196
+    },
+    "sql": {
+      "locate": 69298588,
+      "plain": 1937012,
+      "queue": 2896965,
+      "review": 33978386
+    }
+  }
+}

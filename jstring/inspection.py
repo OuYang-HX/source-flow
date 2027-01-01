@@ -634,6 +634,9 @@ class Inspector:
             else:
                 from .sql_predicate import describe
             return describe(self._dataflow, file, node, unit)
+        if key == "text_acceptance":
+            from .text_acceptance import unknown
+            return unknown("two acceptance conditions required")
         if key == "text_structure":
             from .text_structure import unknown
             return unknown("expected an explicit text grammar")

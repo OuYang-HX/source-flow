@@ -74,6 +74,13 @@ _EXAMPLES = {
                         {"model": "symbol", "symbol": "~", "region": "leading", "minimum": 1, "mask": 1}],
     "object_paths": [{"scope": "members"}, {"scope": "completion"}, {"storage": "indexed"}, {"dispatch": "allocated"},
                      {"storage": "indexed", "dispatch": "allocated"}],
+    "text_acceptance": [
+        dict(actual=dict(kind="allow",case="exact",words=["ochre","blue"]),
+             expected=dict(kind="pattern",pattern="red|blue"),relation="excess"),
+        dict(actual=dict(kind="pattern",pattern="blue"),
+             expected=dict(kind="deny",case="ascii",words=["red"]),relation="missing",nulls="possible"),
+        dict(actual=dict(kind="pattern",pattern="(blue|red)"),
+             expected=dict(kind="pattern",pattern="red"),relation="different",helpers="locals",transforms="literal")],
     "text_shape": [{"region": r, "symbol": "~", "minimum": 2}
                    for r in ("any", "leading", "trailing", "interior")] + [
         {"region": "any", "symbol": "~", "minimum": 2, "helpers": "locals", "transforms": "literal"}],

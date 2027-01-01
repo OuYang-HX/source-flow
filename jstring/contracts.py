@@ -197,6 +197,9 @@ def _bind(ev, file, node, fact, obj):
                      "text options require a text observation")
         describe, opts = _bind(ev, file, node, fact, {k: v for k, v in obj.items() if k not in ("helpers", "transforms")})
         return partial(describe, local_helpers="helpers" in obj, transforms="transforms" in obj), opts
+    if fact == "text_acceptance":
+        from .text_acceptance import describe, bind
+        return describe, bind(obj)
     if fact == "text_structure":
         from .text_structure import describe, valid
         if type(obj.get("model")) is str and obj["model"] == "dfa":
@@ -1035,7 +1038,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             with strict_decisions():
                 service = view._storage_callers(lang, obj.get("storage"))
                 answer = describe(service, file, node, lang, contract=requirement)
-        elif fact in ("object_paths", "text_shape", "text_structure", "input_influence"):
+        elif fact in ("object_paths", "text_shape", "text_structure", "text_acceptance", "input_influence"):
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
@@ -1123,6 +1126,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             answer = _text_model(obj["choices"]).unknown(reason)
         if fact == "text_shape":
             from .text_shape import unknown
+            answer = unknown(reason)
+        if fact == "text_acceptance":
+            from .text_acceptance import unknown
             answer = unknown(reason)
         if fact == "text_structure":
             from .text_structure import unknown

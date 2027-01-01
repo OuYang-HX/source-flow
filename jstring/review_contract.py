@@ -15,6 +15,7 @@ _FIELDS = {
     "input_influence": {"helpers", "transforms", "alphabet", "initial", "transitions", "accepting", "outputMask", "storage", "model", "mask", "nulls", "symbol", "region", "minimum",
                         "check", "token", "quote", "escape", "open", "close"},
     "object_paths": {"storage", "dispatch", "scope"},
+    "text_acceptance": {"helpers", "transforms", "actual", "expected", "relation", "nulls"},
     "text_shape": {"helpers", "transforms", "region", "symbol", "minimum"},
     "argument_dependency": {"entry", "entryFile", "inputMask", "outputMask", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_policy": {"entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage", "writes", "inputs"},
@@ -36,6 +37,9 @@ _WINDOW = 256
 
 
 def validate(facts, contract):
+    if len(facts)==1 and facts[0]=="text_acceptance" and type(contract) is dict:
+        _, bound = _bind(None, None, None, facts[0], contract)
+        return bound.options
     if (len(facts) == 1 and type(contract) is dict and
             (facts[0] == "text_structure" and contract.get("model") == "dfa" or
              facts[0] == "input_influence" and contract.get("model") in ("structure", "sql-structure")

@@ -1,0 +1,2130 @@
+[
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green",
+          "gold",
+          "rose",
+          "mint"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 183,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green",
+          "gold",
+          "rose",
+          "mint"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 183,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green",
+          "gold",
+          "rose",
+          "mint"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 183,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green",
+          "gold",
+          "rose",
+          "mint"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 183,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green",
+          "gold",
+          "rose",
+          "mint"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 183,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green",
+          "gold",
+          "rose",
+          "mint"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 183,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green",
+          "gold",
+          "rose",
+          "mint"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 183,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green",
+          "gold",
+          "rose",
+          "mint"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 183,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green",
+          "gold",
+          "rose",
+          "mint"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 183,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green",
+          "gold",
+          "rose",
+          "mint"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 183,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink",
+          "chalk",
+          "pen"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 184,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink",
+          "chalk",
+          "pen"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 184,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink",
+          "chalk",
+          "pen"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 184,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink",
+          "chalk",
+          "pen"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 184,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink",
+          "chalk",
+          "pen"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 184,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink",
+          "chalk",
+          "pen"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 184,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink",
+          "chalk",
+          "pen"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 184,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink",
+          "chalk",
+          "pen"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 184,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink",
+          "chalk",
+          "pen"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 184,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink",
+          "chalk",
+          "pen"
+        ]
+      },
+      "relation": "excess"
+    },
+    "cwe": 184,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "expected": {
+        "case": "ascii",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "relation": "different"
+    },
+    "cwe": 178,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "expected": {
+        "case": "ascii",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "relation": "different"
+    },
+    "cwe": 178,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "expected": {
+        "case": "ascii",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "relation": "different"
+    },
+    "cwe": 178,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "expected": {
+        "case": "ascii",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "relation": "different"
+    },
+    "cwe": 178,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "expected": {
+        "case": "ascii",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "relation": "different"
+    },
+    "cwe": 178,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "expected": {
+        "case": "ascii",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "relation": "different"
+    },
+    "cwe": 178,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "expected": {
+        "case": "ascii",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "relation": "different"
+    },
+    "cwe": 178,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "expected": {
+        "case": "ascii",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "relation": "different"
+    },
+    "cwe": 178,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "expected": {
+        "case": "ascii",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "relation": "different"
+    },
+    "cwe": 178,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "expected": {
+        "case": "ascii",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "relation": "different"
+    },
+    "cwe": 178,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(red|blue)(dot|line)"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(red|gold)(dot|line)"
+      },
+      "relation": "different"
+    },
+    "cwe": 185,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(red|blue)(dot|line)"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(red|gold)(dot|line)"
+      },
+      "relation": "different"
+    },
+    "cwe": 185,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(red|blue)(dot|line)"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(red|gold)(dot|line)"
+      },
+      "relation": "different"
+    },
+    "cwe": 185,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(red|blue)(dot|line)"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(red|gold)(dot|line)"
+      },
+      "relation": "different"
+    },
+    "cwe": 185,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(red|blue)(dot|line)"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(red|gold)(dot|line)"
+      },
+      "relation": "different"
+    },
+    "cwe": 185,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(red|blue)(dot|line)"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(red|gold)(dot|line)"
+      },
+      "relation": "different"
+    },
+    "cwe": 185,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(red|blue)(dot|line)"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(red|gold)(dot|line)"
+      },
+      "relation": "different"
+    },
+    "cwe": 185,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(red|blue)(dot|line)"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(red|gold)(dot|line)"
+      },
+      "relation": "different"
+    },
+    "cwe": 185,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(red|blue)(dot|line)"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(red|gold)(dot|line)"
+      },
+      "relation": "different"
+    },
+    "cwe": 185,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(red|blue)(dot|line)"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(red|gold)(dot|line)"
+      },
+      "relation": "different"
+    },
+    "cwe": 185,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)mark"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)marks?"
+      },
+      "relation": "missing"
+    },
+    "cwe": 186,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)mark"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)marks?"
+      },
+      "relation": "missing"
+    },
+    "cwe": 186,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)mark"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)marks?"
+      },
+      "relation": "missing"
+    },
+    "cwe": 186,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)mark"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)marks?"
+      },
+      "relation": "missing"
+    },
+    "cwe": 186,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)mark"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)marks?"
+      },
+      "relation": "missing"
+    },
+    "cwe": 186,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)mark"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)marks?"
+      },
+      "relation": "missing"
+    },
+    "cwe": 186,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)mark"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)marks?"
+      },
+      "relation": "missing"
+    },
+    "cwe": 186,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)mark"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)marks?"
+      },
+      "relation": "missing"
+    },
+    "cwe": 186,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)mark"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)marks?"
+      },
+      "relation": "missing"
+    },
+    "cwe": 186,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)mark"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)marks?"
+      },
+      "relation": "missing"
+    },
+    "cwe": 186,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green",
+          "gold",
+          "rose",
+          "mint"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "nulls": "possible",
+      "relation": "excess"
+    },
+    "cwe": 183,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink"
+        ]
+      },
+      "expected": {
+        "case": "exact",
+        "kind": "deny",
+        "words": [
+          "brush",
+          "ink",
+          "chalk",
+          "pen"
+        ]
+      },
+      "nulls": "possible",
+      "relation": "excess"
+    },
+    "cwe": 184,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "case": "exact",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "expected": {
+        "case": "ascii",
+        "kind": "allow",
+        "words": [
+          "Sky",
+          "Sea",
+          "Cloud"
+        ]
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 178,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(red|blue)(dot|line)"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(red|gold)(dot|line)"
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 185,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)mark"
+      },
+      "expected": {
+        "kind": "pattern",
+        "pattern": "(ink|paint)marks?"
+      },
+      "nulls": "possible",
+      "relation": "missing"
+    },
+    "cwe": 186,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

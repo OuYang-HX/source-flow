@@ -180,7 +180,7 @@ def _observations(items):
         if (type(q) is not Request or type(q.fact) is not str or type(q.file) is not str
                 or type(q.contract) is not dict or type(q.start) is not int or type(q.end) is not int):
             continue
-        if q.fact in ("text_shape", "text_structure", "input_influence", "argument_dependency", "argument_policy"):
+        if q.fact in ("text_acceptance", "text_shape", "text_structure", "input_influence", "argument_dependency", "argument_policy"):
             key = q.file, q.start, q.end
         elif q.fact == "handle_state":
             key = q.file
@@ -259,7 +259,7 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                                 _alignment.record(row["facts"][name], *projected.pop())
                             decision = _answer(row, name)
                         elif (len(items) > 1 and type(item) is Request
-                              and name in ("text_shape", "text_structure", "handle_state", "input_influence",
+                              and name in ("text_acceptance", "text_shape", "text_structure", "handle_state", "input_influence",
                                            "argument_dependency", "argument_policy")):
                             if repeated is None:
                                 repeated = _observations(items)
