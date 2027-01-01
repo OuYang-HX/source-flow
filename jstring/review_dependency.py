@@ -195,6 +195,9 @@ def _guards(f, nodes, entry, site):
 
 
 def check_policy(f, side, path):
+    if f.get("model") == "integer-event":
+        from .integer_event import verify
+        return verify(f, side, path)
     if f.get("model")=="binary-error":
         from .binary_error import verify
         return verify(f,side,path)

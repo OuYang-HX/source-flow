@@ -251,7 +251,11 @@ def _fact_summary(side: dict) -> dict:
                         excluded=len(fact["excluded"]))
             if "nulls" in fact:
                 info["nulls"] = fact["nulls"]
-        if name == "argument_policy" and fact["complete"] and fact.get("model") == "binary-error":
+        if name == "argument_policy" and fact["complete"] and fact.get("model") == "integer-event":
+            info.update(conditional=True, comparison=fact["comparison"], model=fact["model"],
+                        index=fact["index"], abi=fact["abi"], event=fact["event"],
+                        steps=len(fact["steps"]), occurrences=fact["occurrences"])
+        elif name == "argument_policy" and fact["complete"] and fact.get("model") == "binary-error":
             from .binary_error import brief
             info.update(conditional=True,comparison=fact["comparison"],**brief(fact))
         elif name == "argument_policy" and fact["complete"] and fact.get("model") == "finite-choices":

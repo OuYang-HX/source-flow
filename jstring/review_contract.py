@@ -18,7 +18,7 @@ _FIELDS = {
     "text_acceptance": {"helpers", "transforms", "actual", "expected", "relation", "nulls"},
     "text_shape": {"helpers", "transforms", "region", "symbol", "minimum"},
     "argument_dependency": {"entry", "entryFile", "inputMask", "outputMask", "conditions", "selection", "storage", "writes", "inputs"},
-    "argument_policy": {"model", "format", "index", "tolerance", "dialect", "domains", "allowedTuples", "inputMask", "outputMask", "entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage", "writes", "inputs"},
+    "argument_policy": {"model", "abi", "event", "format", "index", "tolerance", "dialect", "domains", "allowedTuples", "inputMask", "outputMask", "entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_transfer": {"writes","entry","entryFile","inputMask","outputMask","where","storage","letters","conditions"},
     "argument_language": {"writes","model","selection","question","entry","entryFile","inputMask","conditions","storage","letters","alphabet","accepting","initial","transitions"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra", "forms", "fixed", "countIndex", "dialect", "nulls", "entry"},

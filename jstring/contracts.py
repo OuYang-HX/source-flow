@@ -290,6 +290,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
                  "expected a minimum from 1 to 1024")
         return describe, dict(obj)
     if fact == "argument_policy":
+        if obj.get("model") == "integer-event":
+            from .integer_event import bind
+            return bind(obj)
         if obj.get("model")=="binary-error":
             from .binary_error import bind
             return bind(obj)

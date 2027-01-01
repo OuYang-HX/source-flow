@@ -114,6 +114,7 @@ _EXAMPLES = {
                              conditions="definitions", allow=[0]),
                         dict(entry="draw", storage="fields", writes="local", inputs="parameters-and-fields", allow=[2]),
                         dict(entry="swatch", allow=[1, 2], selection="columns"),
+                        dict(model="integer-event", index=0, abi="c8-s16-i32", event="shift-count"),
                         dict(model="binary-error", index=0, format="binary64", tolerance="1e-9"),
                         dict(model="binary-error", index=1, format="binary32", tolerance="0",
                              selection="columns", dialect="postgresql"),

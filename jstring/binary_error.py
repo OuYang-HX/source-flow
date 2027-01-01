@@ -1,6 +1,7 @@
 """Absolute difference at a single argument under a declared floating model."""
 from . import binary_value as bv
 from .arguments import _at
+from .argument_steps import slice_steps
 from .binary_source import FORMATS, LANGS, MAX_STEPS, WIDE, Program
 from .decision_errors import Exhausted, Unsupported
 from .direct_calls import IndexLimit, Unresolved
@@ -38,18 +39,6 @@ def bind(obj):
     return describe,dict(obj)
 
 
-def _slice(history,last):
-    needed,remap,steps = {last},{},[]
-    for i in range(last,-1,-1):
-        if i in needed:
-            needed.update(history[i]["sources"])
-    for i in sorted(needed):
-        step = history[i]
-        remap[i] = len(steps)
-        steps.append(dict(step,sources=[remap[k] for k in step["sources"]]))
-    return steps
-
-
 def describe(callers,file,node,lang,*,contract,_plans=None):
     fmt,index = contract["format"],contract["index"]
     f = dict(kind="argument-policy",model="binary-error",format=fmt,index=index,status="unsupported",
@@ -69,7 +58,7 @@ def describe(callers,file,node,lang,*,contract,_plans=None):
                 run = Program(callers,file,node,lang,FORMATS[fmt])
             result = run.execute(run.owner,index=index)
             saved = dict(site=_at(file,node),argument=_at(file,run.args[index]),owner=_at(file,run.owner),
-                         calls=run.calls,steps=_slice(run.history,result.step),sourceSteps=run.work),result
+                         calls=run.calls,steps=slice_steps(run.history,result.step),sourceSteps=run.work),result
             if _plans is not None:
                 if len(_plans)>=8:
                     _plans.pop(next(iter(_plans)))
