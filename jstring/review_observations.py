@@ -169,7 +169,21 @@ def _influence(f, side, path):
     if indices != set(range(len(digits))):
         return "unverified", None
     shape = ()
-    if kind == "returns":
+    if kind == "arguments":
+        mask, size = f.get("outputMask"), f.get("argumentCount")
+        if (f.get("scope") != "call-arguments" or f.get("domain") != "binary-integers" or len(digits) > 8
+                or reached != count or type(mask) is not int or type(size) is not int
+                or not 1 <= size <= 8 or not 0 < mask < 1 << size
+                or "storage" in f and f["storage"] not in ("indexed", "fields")):
+            return "unverified", None
+        outputs = [p for p in evidence if p.get("role") == "observed argument"]
+        if ([p.get("index") for p in outputs] != [j for j in range(size) if mask & (1 << j)]
+                or any(type(p.get("index")) is not int or p["file"] != path
+                       or not side["byteOffset"]["start"] < p["byteOffset"]["start"]
+                       or p["byteOffset"]["end"] >= side["byteOffset"]["end"] for p in outputs)):
+            return "unverified", None
+        shape = mask, size, f.get("storage")
+    elif kind == "returns":
         if (f.get("scope") not in ("procedure", "single-return") or len(digits) > 8
                 or f["scope"] == "procedure" and reached != count
                 or not any(p.get("role") == "observed return" for p in evidence)):

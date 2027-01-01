@@ -51,6 +51,33 @@ def _projection(fact, row, rows):
             or kind in ("element", "default-element") and row.get("index") == key))
 
 
+def _storage(fact, row, edges):
+    kind, site = row["kind"], row["site"]
+    if (fact.get("storage") != ("fields" if kind == "field" else "indexed") or not all(map(_clear, edges))
+            or any(not _site(row.get(k)) or row[k]["file"] != site["file"]
+                   or row[k]["byteOffset"]["end"] > site["byteOffset"]["start"]
+                   for k in ("receiver", "allocation"))
+            or kind in ("element", "default-element") and (
+                type(row.get("index")) is not int or row["index"] < 0)
+            or kind == "field" and "component" not in row and not _member(site, row.get("member"))):
+        return False
+    count = row.get("valueCount", 1)
+    if "valueCount" in row:
+        if (fact.get("conditions") != "definitions" or kind not in ("element", "field")
+                or type(count) is not int or not 2 <= count <= 16 or not 1 <= len(edges) - count <= 8
+                or any("definition" in e for e in edges[count:])):
+            return False
+    elif len(edges) != 1:
+        return False
+    if kind in ("element", "field"):
+        for edge in edges[:count]:
+            loc = edge.get("definition")
+            if (not _site(loc) or loc["file"] != site["file"]
+                    or loc["byteOffset"]["end"] > site["byteOffset"]["start"]):
+                return False
+    return True
+
+
 def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
     rows = fact.get("nodes")
     if (type(rows) is not list or not 1 <= len(rows) <= _NODES
@@ -93,19 +120,8 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
             if not edges:
                 return "unverified"
         elif dependency and kind in ("element", "default-element", "array-length", "field"):
-            if (fact.get("storage") != ("fields" if kind == "field" else "indexed") or len(edges) != 1 or not _clear(edges[0])
-                    or any(not _site(row.get(k)) or row[k]["file"] != site["file"]
-                           or row[k]["byteOffset"]["end"] > site["byteOffset"]["start"]
-                           for k in ("receiver", "allocation"))
-                    or kind in ("element", "default-element") and (
-                        type(row.get("index")) is not int or row["index"] < 0)
-                    or kind in ("field", "element") and not _site(edges[0].get("definition"))):
+            if not _storage(fact, row, edges):
                 return "unverified"
-            if kind == "field":
-                if ("component" not in row and not _member(site, row.get("member"))
-                        or edges[0]["definition"]["file"] != site["file"]
-                        or edges[0]["definition"]["byteOffset"]["end"] > site["byteOffset"]["start"]):
-                    return "unverified"
         elif dependency and kind in ("guarded-values", "predicate"):
             if fact.get("conditions") != "definitions":
                 return "unverified"

@@ -1,6 +1,6 @@
 """Recover the last value of a local, fixed-index element at the time of its read.
 
-Replay only the straight-line prefix ending at the demanded access. A stored
+Replay only the bounded prefix ending at the demanded access. A stored
 source expression is evaluated at its own site by the normal component graph.
 """
 from dataclasses import dataclass, field, replace
@@ -161,17 +161,23 @@ class _Prefix:
         if self.created > 16:
             raise Exhausted("indexed allocation limit exceeded")
 
+    def store(self, ins):
+        a = ins.action
+        _need(a.kind == "store" and not a.compound and not ins.conditional and a.value is not None
+              and a.target.type in self.stores)
+        obj, _, key = self.access(a.target)
+        self.check(a.value)
+        return obj, key, (a.value, a.target)
+
     def update(self, ins):
         a = ins.action
         _need(not a.compound and not ins.conditional and a.value is not None)
         value = _strip(a.value)
         if a.kind == "store":
-            _need(a.target.type in self.stores)
-            array, _, index = self.access(a.target)
-            self.check(value)
+            array, index, item = self.store(ins)
             if index not in array.cells and len(array.cells) >= 64:
                 raise Exhausted("indexed write limit exceeded")
-            array.cells[index] = a.value, a.target
+            array.cells[index] = item
             return
         _need(a.kind == "bind" and ins.slot is not None and a.target.type == "identifier")
         if self.lang in _JS and ins.slot != a.target and ins.slot.parent.type == "variable_declarator":
@@ -199,12 +205,18 @@ class _Prefix:
         self.check(value)
         return _literal(value, self.lang)
 
+    def sources(self, item, row):
+        if isinstance(item, tuple):
+            return [item]
+        row["valueCount"] = len(item.values)
+        return [*item.values, *((test, None) for test in item.conditions)]
+
     def read(self, node, row, array, index):
         if index is None:
             return "array-length", [(array.bound, None)]
         row["index"] = index
         if index in array.cells:
-            return "element", [array.cells[index]]
+            return "element", self.sources(array.cells[index], row)
         _need(array.bound is not None and array.length is not None)
         return "default-element", [(array.bound, None)]
 
@@ -214,7 +226,13 @@ class _Prefix:
         while block not in seen:
             seen.add(block)
             self.query.spend()
-            for ins in self.ir.code[block]:
+            code = self.ir.code[block]
+            if (len(code) == 1 and code[0].action.kind == "test" and code[0].action.value
+                    and not _contains(code[0].region, node) and hasattr(self.query, "controls")):
+                from .operand_joins import join
+                block = join(self, block, code[0].action.value)
+                continue
+            for ins in code:
                 if _contains(ins.region, node):
                     value = ins.action.value
                     _need(value and _contains(value, node))

@@ -12,7 +12,7 @@ _FIELDS = {
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
     "text_structure": {"helpers", "transforms", "model", "token", "quote", "escape", "open", "close"},
-    "input_influence": {"helpers", "transforms", "model", "mask", "nulls", "symbol", "region", "minimum",
+    "input_influence": {"helpers", "transforms", "outputMask", "storage", "model", "mask", "nulls", "symbol", "region", "minimum",
                         "check", "token", "quote", "escape", "open", "close"},
     "object_paths": {"storage", "dispatch"},
     "text_shape": {"helpers", "transforms", "region", "symbol", "minimum"},

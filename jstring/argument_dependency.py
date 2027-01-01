@@ -45,7 +45,7 @@ def dependencies(nodes, roots, slots, *, conditions=False):
                 if kind == "alternatives" or kind == "read" and len(edges) != 1:
                     raise Unsupported("ambiguous local choice in an entry dependency")
                 count = len(edges)
-                if kind == "guarded-values":
+                if kind == "guarded-values" or kind in ("field", "element") and "valueCount" in row:
                     count = row.get("valueCount")
                     if not conditions or type(count) is not int or not 2 <= count < len(edges):
                         raise Unsupported("incomplete alternatives or controlling predicates")

@@ -104,7 +104,7 @@ class _Fields(_Prefix):
         parts = children(node)
         _need(len(parts) == 2)
         row["member"] = _at(self.query.file, parts[1])
-        return "field", [record.cells[key]]
+        return "field", self.sources(record.cells[key], row)
 
 
 def resolve(query, node, row):

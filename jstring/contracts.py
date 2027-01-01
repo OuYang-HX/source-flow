@@ -206,6 +206,15 @@ def _bind(ev, file, node, fact, obj):
         _require(type(model) is str and model in MODELS, "expected a finite input observation")
         _require(type(mask) is int and 1 <= mask <= (65535 if model in ("boolean", "sql-boolean") else 255),
                  "expected a positive input bit mask")
+        if model == "arguments":
+            from .slot_influence import describe as observe
+            _shape(obj, "model", "mask", "outputMask", *(("storage",) if "storage" in obj else ()))
+            _require(type(obj["outputMask"]) is int and 1 <= obj["outputMask"] <= 255,
+                     "expected a nonempty output mask")
+            if "storage" in obj:
+                _require(type(obj["storage"]) is str and obj["storage"] in ("indexed", "fields"),
+                         "expected indexed or fields storage")
+            return observe, dict(obj)
         if model == "structure":
             spec = {k: v for k, v in obj.items() if k not in ("model", "mask", "check")}
             spec["model"] = obj.get("check")
@@ -933,6 +942,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
         elif key_ranges or ordered_index or (fact == "number_bits" and "budget" in obj):
             answer = describe(ev, file, node, contract=requirement)
+        elif fact == "input_influence" and obj["model"] == "arguments":
+            with strict_decisions():
+                answer = describe(view._ensure_callers(), file, node, lang, contract=requirement)
         elif fact in ("object_paths", "text_shape", "text_structure", "input_influence"):
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)

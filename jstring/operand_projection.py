@@ -104,7 +104,7 @@ def lookup(q, node, row):
     if q.storage == "fields":
         prefix.verify(record, key)
         _need(key in record.cells, "unknown passed field")
-        return "field", [record.cells[key]]
+        return "field", prefix.sources(record.cells[key], row)
     if key is None:
         _need(q.unit.lang == "java" and record.bound, "no verified array length")
     else:

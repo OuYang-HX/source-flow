@@ -12,7 +12,7 @@ from .structure import SyntaxIndexExhausted
 from .structure import position
 from .text_choices import _row_ids
 
-MODELS = ("text", "length", "symbol", "boolean", "sql-boolean", "structure", "returns")
+MODELS = ("text", "length", "symbol", "boolean", "sql-boolean", "structure", "returns", "arguments")
 
 
 def unknown(reason):

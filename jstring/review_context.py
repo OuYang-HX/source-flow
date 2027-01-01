@@ -214,6 +214,10 @@ def _fact_summary(side: dict) -> dict:
                         selected=fact["selected"], inputOrder=fact["inputOrder"], rows=fact["rows"],
                         reached=fact["reached"], changesValue=fact["changesValue"],
                         changesReach=fact["changesReach"])
+            if fact["model"] == "arguments":
+                info.update(domain=fact["domain"], outputMask=fact["outputMask"])
+                if "storage" in fact:
+                    info["storage"] = fact["storage"]
         if name in ("text_shape", "text_structure") and fact["complete"]:
             if name == "text_shape":
                 info.update(region=fact["region"], minimum=fact["minimum"])
