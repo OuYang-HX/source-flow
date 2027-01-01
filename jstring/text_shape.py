@@ -33,11 +33,14 @@ class _Observation:
         region = contract["region"]
         mark = contract["symbol"]
         minimum = contract["minimum"]
+        self.project(data, lambda text: count(text, mark, region) >= minimum)
+
+    def project(self, data, predicate):
         matching = 0
         reached = 0
         for text, mask in self.values.items():
             reached |= mask
-            if count(text, mark, region) >= minimum:
+            if predicate(text):
                 matching |= mask
         for j, axis in enumerate(data["parameters"]):
             step = 1 << j

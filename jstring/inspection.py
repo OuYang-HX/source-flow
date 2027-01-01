@@ -37,7 +37,7 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "projection_names", "local_slots", "predicate_table", "sql_predicate", "storage_values",
                "interleavings", "alias_events", "byte_order", "boolean_outcomes",
                "query_outline", "object_relations", "guard_effects", "type_partitions", "field_mapping",
-               "source_complexity", "receiver_identity", "call_contexts", "handle_state", "text_shape", "input_influence")
+               "source_complexity", "receiver_identity", "call_contexts", "handle_state", "text_shape", "text_structure", "input_influence")
 _INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
 _PARTITION_FACTS = {"partition_state": "state", "partition_constraints": "constraints"}
 _RESOLVER_ONLY = frozenset({"arity", "call_binding", "declaration_binding"})
@@ -605,6 +605,9 @@ class Inspector:
             else:
                 from .sql_predicate import describe
             return describe(self._dataflow, file, node, unit)
+        if key == "text_structure":
+            from .text_structure import unknown
+            return unknown("expected an explicit text grammar")
         if key == "input_influence":
             from .input_influence import unknown
             return unknown("expected an explicit input group and model")

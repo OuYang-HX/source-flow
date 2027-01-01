@@ -181,13 +181,21 @@ def _text_model(choice):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "text_structure":
+        from .text_structure import describe, valid
+        _require(valid(obj), "expected an unambiguous literal text grammar")
+        return describe, dict(obj)
     if fact == "input_influence":
         from .input_influence import MODELS, describe
         model, mask = obj.get("model"), obj.get("mask")
         _require(type(model) is str and model in MODELS, "expected a finite input observation")
         _require(type(mask) is int and 1 <= mask <= (65535 if model in ("boolean", "sql-boolean") else 255),
                  "expected a positive input bit mask")
-        if model == "symbol":
+        if model == "structure":
+            spec = {k: v for k, v in obj.items() if k not in ("model", "mask", "check")}
+            spec["model"] = obj.get("check")
+            _bind(ev, file, node, "text_structure", spec)
+        elif model == "symbol":
             _shape(obj, "model", "mask", "region", "symbol", "minimum")
             _bind(ev, file, node, "text_shape", {k: obj[k] for k in ("region", "symbol", "minimum")})
         elif model == "sql-boolean":
@@ -858,7 +866,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
         elif key_ranges or ordered_index or (fact == "number_bits" and "budget" in obj):
             answer = describe(ev, file, node, contract=requirement)
-        elif fact in ("object_paths", "text_shape", "input_influence"):
+        elif fact in ("object_paths", "text_shape", "text_structure", "input_influence"):
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
@@ -920,7 +928,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                         or (fact == "boolean_outcomes" and type(obj.get("inputs")) is str)
                         or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth",
                                     "source_complexity", "receiver_identity", "call_contexts", "handle_state", "text_shape",
-                                    "input_influence", "object_paths"))
+                                    "text_structure", "input_influence", "object_paths"))
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
         reason = legacy_failure(ex)
@@ -933,10 +941,13 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         if fact == "text_shape":
             from .text_shape import unknown
             answer = unknown(reason)
+        if fact == "text_structure":
+            from .text_structure import unknown
+            answer = unknown(reason)
         if fact == "input_influence":
             from .input_influence import unknown
             answer = unknown(reason)
-        typed = (transfer or fact in ("text_shape", "input_influence", "object_paths")
+        typed = (transfer or fact in ("text_shape", "text_structure", "input_influence", "object_paths")
                  or fact == "argument_sources" and "choices" in obj)
         if typed and isinstance(ex, (Exhausted, RecursionError)):
             answer["status"] = "exhausted"

@@ -22,7 +22,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "role": "0c4a9ff702cd539dd8ff8987e1efa1788004269e352dd45abdc05382b4e0f060",
           "context": "2c4156c3792b6802ee9cd1cd1bf9b5145a6129391552692f99879f7db638b601",
           "handle": "d2220d065579d9c4bd87696128ccdb36fa36fbf59b1e3a6a1f4ed8fc93da829a",
-          "sigil": "f8fe83232e353c8ec998517f8546a515c364522170809ab70a00fd3edfb10fc7"}
+          "sigil": "f8fe83232e353c8ec998517f8546a515c364522170809ab70a00fd3edfb10fc7",
+          "structure": "fcbf0df5c136a594b6aa62932d1ab2c155ee1505dbb8331433e55099ceeb040e"}
 
 
 def measures(folder):

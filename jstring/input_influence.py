@@ -5,14 +5,14 @@ arriving rows. Neither establishes input provenance outside the declared box.
 """
 from __future__ import annotations
 
-from . import boolean_domain, boolean_outcomes, text_shape
+from . import boolean_domain, boolean_outcomes, text_shape, text_structure
 from .decision_errors import Exhausted, Unsupported
 from .direct_calls import IndexLimit, Unresolved
 from .structure import SyntaxIndexExhausted
 from .structure import position
 from .text_choices import _row_ids
 
-MODELS = ("text", "length", "symbol", "boolean", "sql-boolean")
+MODELS = ("text", "length", "symbol", "boolean", "sql-boolean", "structure")
 
 
 def unknown(reason):
@@ -78,8 +78,15 @@ def _text(flow, file, node, unit, contract, plans):
     size = len(data["parameters"])
     selected = _inputs(size, contract["mask"])
     values = [None] * data["inputs"]
+    parse = None
+    if contract["model"] == "structure":
+        spec = {k: v for k, v in contract.items() if k not in ("model", "mask", "check")}
+        spec["model"] = contract["check"]
+        parse = text_structure.observer(spec, partition.values)
     for group, (text, bits) in enumerate(partition.values.items()):
-        if contract["model"] == "length":
+        if parse:
+            value = parse(text)
+        elif contract["model"] == "length":
             value = len(text)
         elif contract["model"] == "symbol":
             value = text_shape.count(text, contract["symbol"], contract["region"]) >= contract["minimum"]
@@ -92,6 +99,9 @@ def _text(flow, file, node, unit, contract, plans):
     result["evidence"] = [*result["evidence"], *(
         dict(file=file, role="parameter", index=i, line=p["line"], byteOffset=p["byteOffset"])
         for i, p in enumerate(data["parameters"]))]
+    if parse:
+        result["syntax"] = spec
+        result["assumptions"].append("only the supplied literal grammar over complete Unicode text")
     if contract["model"] == "length":
         result["assumptions"].append("Unicode code point length, without normalization")
     if contract["model"] == "symbol":

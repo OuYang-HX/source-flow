@@ -19,9 +19,17 @@ def _shape(f, side, path):
         return "unknown", None
     params, items, size = f.get("parameters"), f.get("evidence"), f.get("inputs")
     other, excluded = f.get("other"), f.get("excluded")
-    if (f.get("region") not in REGIONS or not symbol(f.get("symbol"))
-            or type(f.get("minimum")) is not int or not 1 <= f["minimum"] <= 1024
-            or f.get("scope") != "composed-text" or type(params) is not list or len(params) > _MAX_PARAMS
+    if f["kind"] == "text-structure":
+        from .text_structure import valid
+        if not valid(f.get("syntax")):
+            return "unverified", None
+        policy = f["syntax"]
+    else:
+        if (f.get("region") not in REGIONS or not symbol(f.get("symbol"))
+                or type(f.get("minimum")) is not int or not 1 <= f["minimum"] <= 1024):
+            return "unverified", None
+        policy = f["region"], f["symbol"], f["minimum"]
+    if (f.get("scope") != "composed-text" or type(params) is not list or len(params) > _MAX_PARAMS
             or type(size) is not int or size != 1 << len(params) or f.get("matching") != []
             or not _rows(other, size) or not other or not _rows(excluded, size)
             or sorted(other + excluded) != list(range(size))
@@ -34,7 +42,7 @@ def _shape(f, side, path):
         if (not _point(p, path) or p.get("changesMatch") is not False
                 or type(p.get("changesReach")) is not bool or type(p.get("changesValue")) is not bool):
             return "unverified", None
-    return None, (f["region"], f["symbol"], f["minimum"])
+    return None, policy
 
 
 def _replay(events, path):
@@ -137,10 +145,15 @@ def _influence(f, side, path):
                 or type(f.get("minimum")) is not int or not 1 <= f["minimum"] <= 1024):
             return "unverified", None
         shape = f["symbol"], f["region"], f["minimum"]
+    elif kind == "structure":
+        from .text_structure import valid
+        if not valid(f.get("syntax")):
+            return "unverified", None
+        shape = f["syntax"]
     return None, (kind, digits, selected, shape)
 
 
 def select_observations(report, question):
     name = question.replace("-", "_")
-    choices = {"text_shape": _shape, "handle_state": _handle, "input_influence": _influence}
+    choices = {"text_shape": _shape, "text_structure": _shape, "handle_state": _handle, "input_influence": _influence}
     return select_question(report, name, question, choices[name])

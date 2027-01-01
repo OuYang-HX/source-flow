@@ -1,0 +1,105 @@
+"""Deterministic observers on whole, finite text results. No host parsing or regex."""
+from __future__ import annotations
+
+from . import return_text, text_shape
+from .decision_errors import Exhausted, Unsupported
+
+_FIELDS = {
+    "separator": ("token", "quote", "escape"),
+    "leader": ("token",),
+    "quote": ("quote", "escape"),
+    "escape": ("escape",),
+    "balance": ("open", "close", "quote", "escape"),
+}
+MODELS = tuple(_FIELDS)
+
+
+def valid(spec):
+    if type(spec) is not dict or type(spec.get("model")) is not str or spec["model"] not in _FIELDS:
+        return False
+    fields = _FIELDS[spec["model"]]
+    if spec.keys() != {"model", *fields}:
+        return False
+    controls = [spec[k] for k in fields if k != "token"]
+    if not all(map(text_shape.symbol, controls)) or len(set(controls)) != len(controls):
+        return False
+    if "token" not in fields:
+        return True
+    token = spec["token"]
+    return (type(token) is str and 1 <= len(token) <= 8 and all(map(text_shape.symbol, token))
+            and all(ch not in token for ch in controls))
+
+
+def test(text, spec):
+    """Return the chosen observation, or decline an ambiguous lexical state."""
+    model = spec["model"]
+    if model == "leader":
+        token = spec["token"]
+        return not text.startswith(token) or text.startswith(token, len(token))
+    if model == "escape":
+        return (len(text) - len(text.rstrip(spec["escape"]))) % 2 == 1
+    escape, quote = spec["escape"], spec["quote"]
+    quoted = observed = False
+    i = depth = 0
+    while i < len(text):
+        ch = text[i]
+        if ch == escape:
+            if i + 1 == len(text):
+                raise Unsupported("unpaired final escape")
+            i += 2
+            continue
+        if ch == quote:
+            quoted = not quoted
+        elif not quoted:
+            if model == "separator":
+                if text.startswith(spec["token"], i):
+                    observed = True
+                    i += len(spec["token"])
+                    continue
+            elif model == "balance":
+                if ch == spec["open"]:
+                    depth += 1
+                    if depth > 32:
+                        raise Exhausted("text grouping depth limit exceeded")
+                elif ch == spec["close"]:
+                    if depth:
+                        depth -= 1
+                    else:
+                        observed = True
+        i += 1
+    if model == "quote":
+        return quoted
+    if quoted:
+        raise Unsupported("unclosed quoted region")
+    return observed or depth != 0
+
+
+def observer(spec, values):
+    if sum(map(len, values)) > 65536:
+        raise Exhausted("text observation work limit exceeded")
+    return lambda text: test(text, spec)
+
+
+def unknown(reason):
+    data = return_text.unknown(reason)
+    data.pop("groups")
+    return dict(data, kind="text-structure", matching=[], other=[])
+
+
+def describe(flow, file, node, unit, *, contract, _plans=None):
+    data, projection = text_shape.partition(flow, file, node, unit, _plans)
+    if data["complete"]:
+        try:
+            # Always inspect the full set of arriving values. One unsupported
+            # suffix must invalidate even an already observed separator.
+            projection.project(data, observer(contract, projection.values))
+        except Exhausted as exc:
+            return dict(unknown(str(exc)), status="exhausted")
+        except Unsupported as exc:
+            return unknown(str(exc))
+    data.pop("groups")
+    data.update(kind="text-structure", syntax=dict(contract))
+    data.setdefault("matching", [])
+    data.setdefault("other", [])
+    data["assumptions"].append("only the supplied literal grammar over complete Unicode text")
+    return data

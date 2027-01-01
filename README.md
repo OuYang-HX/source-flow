@@ -1,4 +1,4 @@
-# source-flow 0.90.0
+# source-flow 0.91.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -62,6 +62,7 @@
 | [`call_contexts`](evaluation/quality/context.md) | 指定入口能否经直接调用到达目标，能否共享或重入？ | 限快照内的声明路径 |
 | [`handle_state`](evaluation/quality/handle.md) | 所选使用点的句柄已经释放吗？覆盖时丢失了最后一个引用吗？ | 十种过程语法，显式标记和同文件直线调用 |
 | [`input_influence`](docs/input-influence.zh.md) | 只改变指定的一组输入，能否改变选区的值或到达条件？ | 过程布尔、SQL 三值逻辑和有限文本分支 |
+| [`text_structure`](evaluation/quality/structure.md) | 拼接后的一个字段会被解释成多个吗？ | 七种语法，显式给出引用和转义等格式规则 |
 | [`text_shape`](evaluation/quality/sigil.md) | 哪些布尔输入会让文本的指定部分出现某个符号？ | 七种语法，保留分支组合和未到达的行 |
 | [`callers`](evaluation/quality/caller_oracle.md) | 读点依赖的形参来自哪些调用、哪些实参？ | 按快照中的直接调用向上追溯，支持重排、改名和部分跨文件调用。未解析的边界单列 |
 | [`contexts`](evaluation/quality/contextual.md) | 同一读点在各条直接调用链上分别取什么值？ | 分开求解成组实参、调用方的局部计算和短路分支。整数与布尔子集，保留未闭合的边界 |
@@ -595,6 +596,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.91 接收端文本格式](evaluation/quality/structure.md)识别拼接后可见的分隔符、引导标记、引用、转义及平衡分组，支持按显式输入组核对影响。
 
 [0.90 输入组影响](docs/input-influence.zh.md)对比两组保持其他输入相同的取值，区分结果变化、仅到达条件变化与稳定。可按这个问题给 PR 分流。
 
