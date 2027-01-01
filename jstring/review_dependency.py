@@ -40,9 +40,19 @@ def check(f, side, path):
             if (type(root) is not int or not 0 <= root < len(nodes) or not _clear(nodes[root])
                     or nodes[root].get("site") != arguments[arg]):
                 return "unverified", None
-        if (_graph(f, path, arguments[selected[0]]["byteOffset"], roots=roots, dependency=True)
-                or dependencies(nodes, roots, parameters) != masks or any(mask & inputs for mask in masks)):
+        conditions = "conditions" in f
+        if (conditions and f.get("conditions") != "definitions" or
+                _graph(f, path, arguments[selected[0]]["byteOffset"], roots=roots, dependency=True)):
+            return "unverified", None
+        result, values, guards = dependencies(nodes, roots, parameters, conditions=conditions)
+        for key, expected in (("valueDependencies", values), ("conditionDependencies", guards)):
+            if conditions:
+                if f.get(key) != expected or not all(type(m) is int for m in f[key]):
+                    return "unverified", None
+            elif key in f:
+                return "unverified", None
+        if result != masks or any(mask & inputs for mask in masks):
             return "unverified", None
     except Unsupported:
         return "unverified", None
-    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs)
+    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, conditions)

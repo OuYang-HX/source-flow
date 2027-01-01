@@ -27,7 +27,7 @@ def indices(mask, size):
     return [i for i in range(size) if mask & (1 << i)]
 
 
-def dependencies(nodes, roots, slots):
+def dependencies(nodes, roots, slots, *, conditions=False):
     """Project a checked acyclic graph, retaining every incoming call alternative."""
     known = {}
 
@@ -39,18 +39,29 @@ def dependencies(nodes, roots, slots):
                 k = row.get("index")
                 if type(k) is not int or not 0 <= k < len(slots) or row["site"] != slots[k]:
                     raise Unsupported("open parameter outside the declared entry")
-                mask = 1 << k
+                value, guard = 1 << k, 0
             else:
                 edges = row.get("edges", ())
                 if kind == "alternatives" or kind == "read" and len(edges) != 1:
                     raise Unsupported("ambiguous local choice in an entry dependency")
-                mask = 0
-                for edge in edges:
-                    mask |= project(edge["to"])
-            known[i] = mask
+                count = len(edges)
+                if kind == "guarded-values":
+                    count = row.get("valueCount")
+                    if not conditions or type(count) is not int or not 2 <= count < len(edges):
+                        raise Unsupported("incomplete alternatives or controlling predicates")
+                value = guard = 0
+                for pos, edge in enumerate(edges):
+                    data, tests = project(edge["to"])
+                    if pos < count:
+                        value |= data
+                    else:
+                        guard |= data
+                    guard |= tests
+            known[i] = value, guard
         return known[i]
 
-    return [project(i) for i in roots]
+    pairs = [project(i) for i in roots]
+    return [a | b for a, b in pairs], [a for a, _ in pairs], [b for _, b in pairs]
 
 
 class _Entry(_Snapshot):
@@ -84,7 +95,14 @@ def describe(callers, file, node, lang, *, contract):
             raise Exhausted("argument dependency entry limit exceeded")
         slots = [_at(source, p) for p in parameters(decl, callers.ev.language_of(source))]
         indices(inputs, len(slots))
-        query = _Entry(ArgumentSources(callers), file, callers.unit_for(owner, lang))
+        conditions = "conditions" in contract
+        cls = _Entry
+        if conditions:
+            from .definition_conditions import Conditional
+            cls = Conditional
+        query = cls(ArgumentSources(callers), file, callers.unit_for(owner, lang))
+        if conditions:
+            query.controls = {}
         query.boundary = (source, decl)
         query.locals_pending = set()
         query.direct_names = query.eager = True
@@ -92,12 +110,12 @@ def describe(callers, file, node, lang, *, contract):
         query.excluded_calls = None
         roots, _ = query.trace_roots(args, True)
         pending(query)
-        masks = dependencies(query.nodes, roots, slots)
+        masks, values, tests = dependencies(query.nodes, roots, slots, conditions=conditions)
     except (Exhausted, CallerIndexExhausted, IndexLimit, SyntaxIndexExhausted, _Limit, RecursionError) as exc:
         return dict(unknown(str(exc) or "dependency expansion limit exceeded"), status="exhausted")
     except (Unsupported, CallerIndexUnavailable, Unresolved, _Unknown) as exc:
         return unknown(str(exc) or "unsupported dependency")
-    return dict(kind="argument-dependency", scope="snapshot-return-components", complete=True, status="solved",
+    result = dict(kind="argument-dependency", scope="snapshot-return-components", complete=True, status="solved",
                 comparison="present" if any(m & inputs for m in masks) else "absent", reasons=[],
                 site=_at(file, node), entry=_at(source, decl), parameters=slots,
                 arguments=[_at(file, a) for a in actuals], inputMask=inputs, outputMask=outputs,
@@ -107,3 +125,7 @@ def describe(callers, file, node, lang, *, contract):
                              "direct name-preserving calls in the supplied snapshot, primitive operations",
                              "no implicit control, dynamic dispatch, hidden aliases or concurrent effects",
                              "structural occurrence only, independent of reachability and cancellation"])
+    if conditions:
+        result.update(conditions="definitions", valueDependencies=values, conditionDependencies=tests)
+        result["assumptions"][2] = "control of alternative definitions only, no hidden aliases or concurrent effects"
+    return result

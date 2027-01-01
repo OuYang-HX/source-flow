@@ -58,6 +58,17 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
         elif operands and kind == "incoming-parameter":
             if not edges:
                 return "unverified"
+        elif dependency and kind in ("guarded-values", "predicate"):
+            if fact.get("conditions") != "definitions":
+                return "unverified"
+            if kind == "predicate":
+                from . import definition_conditions as predicates
+                op = row.get("operator")
+                if (type(op) is not str or op not in predicates._BINARY | predicates._UNARY
+                        or len(edges) != (1 if op in predicates._UNARY else 2)):
+                    return "unverified"
+            elif type(row.get("valueCount")) is not int or not 2 <= row["valueCount"] < len(edges):
+                return "unverified"
         elif bounds and kind == "binary":
             if len(edges) != 2 or row.get("operator") not in ("+", "-", "*"):
                 return "unverified"

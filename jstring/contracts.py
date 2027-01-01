@@ -246,6 +246,10 @@ def _bind(ev, file, node, fact, obj):
         from .argument_dependency import describe
         from .call_contexts import _IDENTIFIER
         keys = ["entry", "inputMask", "outputMask"]
+        if "conditions" in obj:
+            _require(type(obj["conditions"]) is str and obj["conditions"] == "definitions",
+                     "expected conditions of alternative definitions")
+            keys.append("conditions")
         if "entryFile" in obj:
             _file(obj["entryFile"])
             keys.append("entryFile")
