@@ -346,6 +346,14 @@ def _fact_summary(side: dict) -> dict:
                 info.update(layout=fact["layout"],bindings=fact["bindings"],writes=fact["writes"])
             if fact.get("annotations"):
                 info["annotations"] = fact["annotations"]
+        if name == "object_contract" and fact["complete"]:
+            info.update(model=fact["model"],conditional=True,comparison=fact["comparison"],
+                        index=fact["index"],argument=fact["argument"]["byteOffset"],inputs=fact["inputs"],
+                        reached=len(fact["reached"]),matching=len(fact["matching"]),
+                        classes=len(fact["classes"]),helpers=len(fact["helpers"]))
+            if fact["matching"]:
+                info["example"] = dict(row=fact["matching"][0],trace=fact["witness"][:4],
+                                       length=len(fact["witness"]))
         if name == "class_hierarchy" and fact["complete"]:
             info.update(conditional=True, model=fact["model"], comparison=fact["comparison"], depth=fact["depth"])
             if fact.get("scope")=="java-ancestors":

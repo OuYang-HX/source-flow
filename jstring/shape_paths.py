@@ -124,7 +124,7 @@ class Frame:
         self.lang = run.lang
         self.parameters = set(formals)
         if self.lang=="java":
-            reader = _Java(self.lang,run.contract)
+            reader = run.java_reader(self.lang,run.contract)
             reader.mutable = run.heap
         elif self.lang=="go":
             reader = _Go(self.lang,run.contract)
@@ -275,13 +275,16 @@ class Frame:
 
 
 class Run:
+    java_reader = _Java
+    accept_site = staticmethod(_direct)
+
     def __init__(self,view,file,site,lang,contract):
         self.view,self.file,self.site,self.lang,self.contract = view,file,site,lang,contract
         self.stack,self.events = [],{}
         self.calls,self.steps = 0,0
         self.args = positional(site,lang)
         need(site.parent and site.parent.type in ("expression_statement","return_statement")
-             and _direct(site,lang) and contract["index"]<len(self.args)<=8,
+             and self.accept_site(site,lang) and contract["index"]<len(self.args)<=8,
              "expected an exact direct call statement")
 
     def spend(self):

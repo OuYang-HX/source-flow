@@ -401,6 +401,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "value_schema":
         from .value_schema import bind, describe
         return describe, bind(obj)
+    if fact == "object_contract":
+        from .object_contract import bind, describe
+        return describe,bind(obj)
     if fact == "class_hierarchy":
         from .class_hierarchy import METRICS, POLICIES, describe
         model = obj.get("model")
@@ -1158,6 +1161,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             with strict_decisions():
                 answer = describe(view, file, node, lang, contract=requirement)
         elif fact == "value_schema":
+            with strict_decisions():
+                answer = describe(view, file, node, lang, contract=requirement)
+        elif fact == "object_contract":
             with strict_decisions():
                 answer = describe(view, file, node, lang, contract=requirement)
         elif fact == "class_hierarchy":

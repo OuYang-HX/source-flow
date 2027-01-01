@@ -374,6 +374,9 @@ def select_observations(report, question):
     if name == "value_schema":
         from .value_schema import check
         return select_question(report, name, question, check)
+    if name == "object_contract":
+        from .object_contract import check
+        return select_question(report, name, question, check)
     if name == "class_hierarchy":
         from .class_hierarchy import check
         return select_question(report, name, question, check)

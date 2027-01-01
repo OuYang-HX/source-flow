@@ -1,0 +1,66 @@
+[
+  {
+    "contract": {
+      "flow": {
+        "booleanInputs": [
+          0,
+          1
+        ],
+        "helpers": "direct"
+      },
+      "index": 1,
+      "model": "defaultFields"
+    },
+    "cwe": 579,
+    "exact": 20,
+    "fact": "object_contract",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 24,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 10,
+    "positive": 10,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "flow": {
+        "booleanInputs": [
+          0,
+          1
+        ],
+        "helpers": "direct"
+      },
+      "index": 0,
+      "model": "defaultFields"
+    },
+    "cwe": 594,
+    "exact": 20,
+    "fact": "object_contract",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 24,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 10,
+    "positive": 10,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

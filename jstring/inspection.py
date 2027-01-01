@@ -105,6 +105,9 @@ def _incomplete(facts, reason):
     if "value_schema" in result:
         from .value_schema import unknown
         result["value_schema"] = unknown(reason)
+    if "object_contract" in result:
+        from .object_contract import unknown
+        result["object_contract"] = unknown(reason)
     if "class_hierarchy" in result:
         from .class_hierarchy import unknown
         result["class_hierarchy"] = unknown(reason)
@@ -694,6 +697,9 @@ class Inspector:
         if key == "value_schema":
             from .value_schema import unknown
             return unknown("expected a call value contract")
+        if key == "object_contract":
+            from .object_contract import unknown
+            return unknown("object values require an explicit argument contract")
         if key == "class_hierarchy":
             from .class_hierarchy import unknown
             return unknown("expected a class model and applicable threshold")
