@@ -1,0 +1,257 @@
+"""Fresh local text collections with explicit identity, sharing and rebinding."""
+from .argument_sources import _CALL, _at
+from .decision_errors import Exhausted, Unsupported
+from .guard_values import UnmodeledCondition
+from .guarded_events import _ECMA, _TS, _check, _name
+from .model import children, text
+from .predicates import parts
+from .text_locals import _declaration
+from .ticket_returns import _binding, _one
+
+NOTE = ("fresh local StringBuilder, list or array, ordinary text elements and standard methods, "
+        "no implicit calls or escapes, straight-line prefix through materialization")
+LANGS = _ECMA | {"java","python"}
+_SHAPE = "expected isolated direct local text accumulation"
+_LIMIT = "local text accumulation limit exceeded"
+_OBJECTS, _STATEMENTS, _TERMS = 8, 48, 32
+
+
+def _member(call, lang):
+    _check(call.type in _CALL, _SHAPE)
+    args = call.child_by_field_name("arguments")
+    if lang == "java":
+        owner = call.child_by_field_name("object")
+        key = call.child_by_field_name("name")
+        _check(owner and key and args and children(call) == [owner,key,args], _SHAPE)
+    else:
+        fn = call.child_by_field_name("function")
+        _check(fn and args and parts(call)==[fn,args]
+               and fn.type in {"member_expression","attribute"}, _SHAPE)
+        items = parts(fn)
+        _check(len(items)==3 and items[1].type==".", _SHAPE)
+        owner, _, key = items
+    return owner,key.text,children(args)
+
+
+def candidate(node):
+    fn = node.child_by_field_name("function")
+    return node.child_by_field_name("object") is not None or (
+        fn is not None and fn.type in {"member_expression","attribute"})
+
+
+def _receiver(call, lang):
+    obj, method, args = _member(call,lang)
+    if lang == "java":
+        _check(method == b"toString" and not args, _SHAPE)
+    elif lang == "python":
+        _check(obj.type=="string" and obj.text in (b'""', b"''") and method==b"join"
+               and len(args)==1, _SHAPE)
+        obj = args[0]
+    else:
+        _check(method==b"join" and len(args)==1 and args[0].type=="string"
+               and args[0].text in (b'""', b"''"), _SHAPE)
+    _check(obj.type=="identifier",_SHAPE)
+    return obj
+
+
+def _prefix(unit, call):
+    # Demand a standalone read. Calls in other operands of the same
+    # statement could mutate the object before its contents are read.
+    body = unit.node.child_by_field_name("body")
+    value = call
+    while value.parent and value.parent.type=="parenthesized_expression":
+        value = value.parent
+    parent = value.parent
+    if parent and parent.type in {"arguments","argument_list"}:
+        outer = parent.parent
+        _check(outer and outer.type in _CALL and children(parent)==[value], _SHAPE)
+        fn = outer.child_by_field_name("name" if unit.lang=="java" else "function")
+        _check(fn and fn.type=="identifier" and children(outer)==[fn,parent],_SHAPE)
+        parent = outer.parent
+    if parent and parent.type in {"variable_declarator","assignment"}:
+        stmt = parent.parent
+        _check(stmt and _declaration(stmt,unit.lang)[1]==value, _SHAPE)
+    else:
+        _check(parent and parent.type in {"expression_statement","return_statement"},_SHAPE)
+        stmt = parent
+    _check(body and stmt.parent==body,_SHAPE)
+    for index,statement in enumerate(children(body)):
+        if statement==stmt:
+            return
+        if index >= _STATEMENTS:
+            raise Exhausted(_LIMIT)
+        yield statement
+    raise Unsupported(_SHAPE)
+
+
+class _Prefix:
+    def __init__(self, query):
+        self.q = query
+        self.unit = query.unit
+        self.lang = query.unit.lang
+        self.slots = {p:None for p in query.formals}
+        self.fixed = set(query.formals)
+        self.history = []
+        self.values = []
+
+    def slot(self,node):
+        key = _name(node)
+        _binding(key,self.lang)
+        slot = self.unit.bindings.declaration(node)
+        _check(slot is not None and slot.start_byte <= node.start_byte,_SHAPE)
+        return slot
+
+    def current(self,node):
+        slot = self.slot(node)
+        _check(slot in self.slots,_SHAPE)
+        return self.slots[slot]
+
+    def scalar(self,node,depth=0):
+        if depth>32:
+            raise Exhausted(_LIMIT)
+        self.q.spend()
+        if node.type=="identifier":
+            _check(self.current(node) is None,_SHAPE)
+            slot = self.slot(node)
+            if slot in self.q.formals and self.lang in _TS | {"java"}:
+                hint = slot.parent.child_by_field_name("type")
+                if self.lang=="java":
+                    _check(hint and hint.text in (b"String", b"java.lang.String")
+                           and not slot.parent.child_by_field_name("dimensions"), _SHAPE)
+                else:
+                    _check(not hint or hint.text.lstrip(b":").strip()==b"string", _SHAPE)
+        elif node.type=="parenthesized_expression":
+            self.scalar(_one(node),depth+1)
+        elif node.type in {"binary_expression","binary_operator"}:
+            seq = parts(node)
+            _check(len(seq)==3 and seq[1].type=="+",_SHAPE)
+            self.scalar(seq[0],depth+1)
+            self.scalar(seq[2],depth+1)
+        else:
+            _check(self.q.literal(node,self.lang)=="string",_SHAPE)
+
+    def create(self,expr):
+        if self.lang == "java" and expr.type=="object_creation_expression":
+            typ,args = (expr.child_by_field_name(key) for key in ("type","arguments"))
+            _check(typ and args and children(expr)==[typ,args] and len(children(args))<=1,_SHAPE)
+            symbols = self.q.callers.resolver._index("java")
+            _check(not symbols._incomplete, "incomplete Java declaration context")
+            owner = symbols.owner(self.q.file,expr)
+            _check(not isinstance(owner,str) and symbols.is_jdk_builder(owner,text(typ)),_SHAPE)
+            return children(args)
+        if (self.lang=="python" and expr.type=="list") or (self.lang in _ECMA and expr.type=="array"):
+            items = parts(expr)[1:-1]
+            _check(not items or len(items)%2==1 and all(c.type=="," for c in items[1::2]),_SHAPE)
+            return items[::2]
+        return None
+
+    def record(self,stmt,action,identity,items=()):
+        terms = self.values[identity]
+        if len(terms)+len(items)>_TERMS:
+            raise Exhausted(_LIMIT)
+        for value in items:
+            self.scalar(value)
+            terms.append((value,stmt))
+        self.history.append(dict(action=action, identity=identity, count=len(items),
+                                 site=_at(self.q.file,stmt)))
+
+    def write(self,stmt,name,value,hint,declared):
+        slot = self.slot(name)
+        _check(declared == (slot not in self.slots) and (not declared or slot==name)
+               and slot not in self.fixed,_SHAPE)
+        seed = self.create(value)
+        if seed is not None:
+            if len(self.values)>=_OBJECTS:
+                raise Exhausted(_LIMIT)
+            identity=len(self.values)
+            self.values.append([])
+            self.record(stmt,"create",identity,seed)
+        elif value.type=="identifier" and self.current(value) is not None:
+            identity=self.current(value)
+            self.record(stmt,"alias",identity)
+        else:
+            self.scalar(value)
+            identity=None
+        if not declared:
+            _check((self.slots[slot] is None)==(identity is None),_SHAPE)
+        if hint:
+            token = hint.text.lstrip(b":").strip()
+            if self.lang=="java":
+                allowed = (b"StringBuilder",b"java.lang.StringBuilder") if identity is not None else (
+                           b"String",b"java.lang.String")
+                _check(token in allowed,_SHAPE)
+            elif self.lang in _TS:
+                _check(token==(b"string[]" if identity is not None else b"string"),_SHAPE)
+            else:
+                raise Unsupported(_SHAPE)
+        self.slots[slot]=identity
+        if ((self.lang in _ECMA and parts(stmt)[0].type=="const") or
+                (self.lang=="java" and parts(stmt)[0].type=="modifiers")):
+            self.fixed.add(slot)
+
+    def statement(self,stmt):
+        self.q.spend(1+stmt.descendant_count)
+        if stmt.type=="expression_statement":
+            expr=_one(stmt)
+            if expr.type in _CALL:
+                obj,key,args=_member(expr,self.lang)
+                identity=self.current(obj)
+                _check(identity is not None and key==(b"push" if self.lang in _ECMA else b"append")
+                       and len(args)==1,_SHAPE)
+                self.record(stmt,"append",identity,args)
+                return
+            if expr.type=="assignment_expression":
+                seq=parts(expr)
+                _check(len(seq)==3 and seq[1].type=="=",_SHAPE)
+                self.write(stmt,seq[0],seq[2],None,False)
+                return
+        name,value,hint=_declaration(stmt,self.lang)
+        declared = self.lang!="python" or name==self.slot(name)
+        self.write(stmt,name,value,hint,declared)
+
+    def read(self,call,row):
+        target = _receiver(call,self.lang)
+        _check(not self.unit.bindings.issues,_SHAPE)
+        for stmt in _prefix(self.unit,call):
+            self.statement(stmt)
+        identity=self.current(target)
+        _check(identity is not None,_SHAPE)
+        row.update(identity=identity,storageEvents=self.history)
+        return "text-join",self.values[identity],None
+
+
+def components(query, call, row):
+    try:
+        return _Prefix(query).read(call,row)
+    except UnmodeledCondition:
+        raise Unsupported(_SHAPE) from None
+
+
+def verify(row, edges, path):
+    """Check the chronological allocation trace against every contributor."""
+    from .review_inputs import _site
+    events = row.get("storageEvents")
+    target = row.get("identity")
+    if (type(events) is not list or not 1 <= len(events) <= _STATEMENTS or type(target) is not int
+            or not 0 <= target < _OBJECTS or len(edges)>_TERMS):
+        return False
+    next_id = end = 0
+    shape = []
+    for event in events:
+        if type(event) is not dict or event.keys() != {"action","identity","count","site"}:
+            return False
+        op, obj, n, site = (event[k] for k in ("action","identity","count","site"))
+        if (not _site(site) or site["file"] != path or site["byteOffset"]["start"] < end
+                or type(n) is not int or not 0 <= n <= _TERMS or type(obj) is not int):
+            return False
+        if op == "create":
+            if obj!=next_id or next_id>=_OBJECTS:
+                return False
+            next_id += 1
+        elif (not 0 <= obj < next_id or op not in ("alias","append") or n!=int(op=="append")):
+            return False
+        end = site["byteOffset"]["end"]
+        if obj==target:
+            shape.extend([site]*n)
+    return (target<next_id and end<=row["site"]["byteOffset"]["start"] and len(edges)==len(shape)
+            and all(type(e) is dict and e.get("definition")==loc for e,loc in zip(edges,shape)))

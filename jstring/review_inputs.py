@@ -157,6 +157,11 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False, agreeme
         elif bounds and kind == "unary":
             if len(edges) != 1 or row.get("operator") not in ("+", "-"):
                 return "unverified"
+        elif kind == "text-join":
+            from .accumulator_origins import NOTE, verify
+            if (fact.get("storage")!="accumulators" or fact.get("returns")!="text"
+                    or NOTE not in fact["assumptions"] or not verify(row,edges,site["file"])):
+                return "unverified"
         elif kind == "literal":
             if bounds and row.get("literalKind") != "integer":
                 return "unverified"
@@ -239,7 +244,7 @@ def select_inputs(report, *, bounds=False, agreement=False):
     def check(f, side, path):
         if f.get("selection") != "argument" or f.get("scope") not in _SCOPES:
             return "unverified", None
-        model = (f["scope"],)
+        model = (f["scope"], f.get("storage"))
         if bounds:
             reason = _in_bounds(f)
             if reason is not None:

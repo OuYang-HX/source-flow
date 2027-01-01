@@ -17,6 +17,10 @@ _LANGUAGES = _ECMA | {"java", "python", "go"}
 
 def prepare(query):
     lang = query.unit.lang
+    if query.accumulators:
+        from .accumulator_origins import LANGS
+        if lang not in LANGS:
+            raise Unsupported("text accumulators unavailable for this language")
     if lang not in _LANGUAGES:
         raise Unsupported("text return components unavailable for this language")
     if lang == "go":

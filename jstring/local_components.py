@@ -162,13 +162,13 @@ class _Local(_Transfer):
                 op, refs, child_frame = self.expand_children(node, row, frame)
             else:
                 op, refs = self.children(node, row)
-            if not refs:
+            if not refs and op != "text-join":
                 raise Unsupported("no complete component")
             self.links += len(refs)
             if self.links > _LINKS:
                 raise Exhausted("local component edge limit exceeded")
             row.update(kind=op, edges=[])
-            mask = height = 0
+            mask, height = (0 if refs else _LITERAL), 0
             # Alternatives take union. A parameter-free eager expression
             # requires a parameter-free expansion of every operand.
             only_literals_possible = True
@@ -181,7 +181,7 @@ class _Local(_Transfer):
                 height = max(height, level+1)
                 only_literals_possible &= bool(part & _LITERAL)
                 mask |= part
-            if op in {"plus", "binary", "scalar-sources"} and not only_literals_possible:
+            if op in {"plus", "binary", "scalar-sources", "text-join"} and not only_literals_possible:
                 mask &= ~_LITERAL
         row["comparison"] = _CLASS[mask]
         self.done[key] = idx, mask, height

@@ -45,6 +45,37 @@ class Labels {
 
 适用于 Java 静态方法、JavaScript、TypeScript、TSX、ArkTS、Python、Go 的普通直接函数。假定普通文字拼接，没有隐式转换和重载。只接受同文件可唯一绑定的同步辅助函数、最多八条单次初始化和一处返回，也核对被丢弃的实参及未使用的初始化。存在无法解释的调用、递归、动态写入或预算不足时保留未决。此选项不与整数运算、范围和 C++ 写效果模型混用。详见[七种语法的手标对照](../evaluation/quality/text_origin.md)。
 
+## 追踪局部容器的别名与追加顺序
+
+```java
+class Labels {
+    static void paint(String tone) {
+        StringBuilder label = new StringBuilder("plot-");
+        StringBuilder other = label;
+        other.append(tone);
+        other = new StringBuilder("unused");
+        draw(label.toString());
+    }
+    static void example() { paint("red"); }
+}
+```
+
+捕获 `label.toString()`，使用以下 `argument_sources` 契约。
+
+```json
+{"boundary":"snapshot","selection":"argument","returns":"text","storage":"accumulators","resolution":"direct-names","callerIndex":"by-name","agreement":"expressions"}
+```
+
+从末行倒查，第二个名称第一次追加写入原对象，再次赋值时改指新对象。第一个对象的结果由开头的字面量和调用方传入的实参组成。没有调用方时，`tone` 保持开放。使用 `--align-text-origins --queue text-change` 还可以[比较两次提交](review-queue.zh.md)。
+
+| 语法 | 新建与追加 | 取值 |
+|---|---|---|
+| Java | `new StringBuilder()` 或一个文字种子，`append(text)` | `b.toString()` |
+| Python | 列表字面量、`append(text)` | `"".join(b)` |
+| JavaScript、TypeScript、TSX、ArkTS | 数组字面量、`push(text)` | `b.join("")` |
+
+只看顺序执行的局部语句，最多 48 条前缀、8 个新建对象、每个 32 个文字片段，仍受原有分析预算限制。普通文字、复制、加法和分组可作为片段。假定标准容器行为。分支修改、通过未知函数暴露对象、其他方法或非空连接符会留给复核。详见[六种语法的对照](../evaluation/quality/accumulators.md)。
+
 ## 复用现有的匹配结果
 
 [准备两个提交各自的记录](pr-guide.zh.md)。文件列表须包含需要分析的源码。只给出改动文件时，未提供的调用方不在结论范围内。

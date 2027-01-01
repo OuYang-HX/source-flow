@@ -77,6 +77,10 @@ class _Text:
                 self.charge(len(value))
             elif kind == "incoming-parameter" and edges:
                 value = visit(incoming(edges, binding)["to"])
+            elif kind == "text-join":
+                pieces = [visit(e["to"]) for e in edges]
+                self.charge(sum(map(len,pieces)))
+                value = b"".join(pieces)
             elif kind == "plus" and len(edges) == 2:
                 left, right = (visit(e["to"]) for e in edges)
                 self.charge(len(left) + len(right))
@@ -155,10 +159,10 @@ def equal(item):
                 or any(k in fact for k in ("operators","effects","integerBounds"))):
             return "unverified", None
         issue = _graph(fact, path, side.get("byteOffset"), agreement=True)
-        if issue is not None or any(n["kind"] not in (*_COPY, "plus", "literal", "incoming-parameter")
+        if issue is not None or any(n["kind"] not in (*_COPY, "plus", "literal", "incoming-parameter", "text-join")
                                     or n["kind"]=="literal" and n["literalKind"]!="string"
                                     for n in fact["nodes"]):
             return "unverified", None
-        return None, (fact["scope"], fact.get("resolution"), fact.get("callerIndex"))
+        return None, (fact["scope"], fact.get("storage"), fact.get("resolution"), fact.get("callerIndex"))
 
     return _retain(item, "argument_sources", check) is None

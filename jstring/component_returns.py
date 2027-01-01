@@ -16,10 +16,11 @@ _CALLS = 16
 _SHAPE = "expected one same-file scalar return with direct positional arguments"
 
 
-def describe(callers, file, node, unit, *, argument=False, eager=False, local_returns=False, text_returns=False):
+def describe(callers, file, node, unit, *, argument=False, eager=False, local_returns=False,
+             text_returns=False, accumulators=False):
     model = _LocalExpressions if local_returns else _Expressions
     if text_returns:
-        model = _TextExpressions
+        model = _AccumulatorExpressions if accumulators else _TextExpressions
     result = _describe(callers, file, node, unit, model, argument=argument, eager=eager)
     result["scope"] = "function-return-components"
     result["assumptions"].append(
@@ -32,6 +33,10 @@ def describe(callers, file, node, unit, *, argument=False, eager=False, local_re
         from .component_locals import _NOTE
         result["returns"] = "locals"
         result["assumptions"].append(_NOTE)
+    if accumulators:
+        from .accumulator_origins import NOTE
+        result["storage"] = "accumulators"
+        result["assumptions"].append(NOTE)
     return result
 
 
@@ -49,6 +54,7 @@ class _Frame:
 
 class _Expressions(_Local):
     expand = True
+    accumulators = False
     locals_pending = None
 
     def solve(self, node, *, argument=False):
@@ -61,12 +67,18 @@ class _Expressions(_Local):
         total = sum(1 + sum(k in row for k in ("formal", "argument", "returned", "target"))
                     + sum("definition" in edge for edge in row.get("edges", ()))
                     for row in self.nodes)
+        if self.accumulators:
+            total += sum(len(r.get("storageEvents", ())) for r in self.nodes)
         if total > self.limits.sites:
             raise Exhausted("returned component evidence limit exceeded")
         return answer
 
     def expand_children(self, node, row, frame):
         if node.type in _CALL:
+            if self.accumulators and frame is None:
+                from .accumulator_origins import candidate, components
+                if candidate(node):
+                    return components(self, node, row)
             return self.invoke(node, row, frame)
         if frame is not None:
             if node.type == "identifier":
@@ -161,3 +173,7 @@ class _LocalExpressions(_Expressions):
 
 class _TextExpressions(_LocalExpressions):
     text_returns = True
+
+
+class _AccumulatorExpressions(_TextExpressions):
+    accumulators = True

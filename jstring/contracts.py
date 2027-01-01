@@ -452,6 +452,10 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
                 _require(type(obj["selection"]) is str and obj["selection"] == "argument",
                          "expected an entire positional argument")
                 extra = ("selection",)
+            if "storage" in obj:
+                _require(type(obj["storage"]) is str and obj["storage"] == "accumulators"
+                         and obj.get("returns") == "text", "expected accumulator storage with text returns")
+                extra += ("storage",)
             if "agreement" in obj:
                 _require(type(obj["agreement"]) is str and obj["agreement"] == "expressions"
                          and "selection" in obj and not {"effects","minParameter","choices"} & obj.keys(),
@@ -1082,9 +1086,10 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                                       scalar_aliases=obj.get("effects") in ("scalar-aliases", "scalar-calls"),
                                       scalar_calls=obj.get("effects") == "scalar-calls",
                                       local_returns=obj.get("returns") == "locals",
-                                      text_returns=obj.get("returns") == "text")
+                                      text_returns=obj.get("returns") == "text", accumulators="storage" in obj)
                 elif obj.get("returns") == "text":
-                    answer = describe(service, file, node, unit, argument=True, text_returns=True)
+                    answer = describe(service, file, node, unit, argument=True, text_returns=True,
+                                      accumulators="storage" in obj)
                 elif obj.get("returns") == "locals":
                     answer = describe(service, file, node, unit, argument="selection" in obj,
                                       eager="operators" in obj, local_returns=True)

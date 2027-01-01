@@ -18,7 +18,7 @@ from .structure import FUNCTIONS, SyntaxIndexExhausted, function_name
 
 def describe(callers, file, node, unit, *, argument=False, direct_names=False, scalar_writes=False,
              scalar_aliases=False, eager=False, by_name=False, scalar_calls=False, local_returns=False,
-             text_returns=False):
+             text_returns=False, accumulators=False):
     """Build a fresh answer. Neither unresolved nor truncated routes certify closure."""
     model = _Snapshot
     if scalar_aliases:
@@ -39,6 +39,11 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
         query.locals_pending = set()
         result["returns"] = "text" if text_returns else "locals"
         result["assumptions"].append(_NOTE)
+    if accumulators:
+        from .accumulator_origins import NOTE
+        query.accumulators = True
+        result["storage"] = "accumulators"
+        result["assumptions"].append(NOTE)
     if eager:
         query.eager = True
         result["operators"] = "eager"
@@ -244,13 +249,14 @@ class _Snapshot(_Expressions):
             def visit(idx):
                 if idx not in masks:
                     row = self.nodes[idx]
-                    if row["kind"] in ("literal", "default-value"):
+                    if row["kind"] in ("literal", "default-value") or (
+                            row["kind"]=="text-join" and not row["edges"]):
                         masks[idx] = _LITERAL
                     else:
                         parts = [visit(edge["to"]) for edge in row["edges"]]
                         # A parameter-free result needs every operand to
                         # admit a literal expansion in the same invocation.
-                        together = row["kind"] in {"plus", "binary", "scalar-sources"}
+                        together = row["kind"] in {"plus", "binary", "scalar-sources", "text-join"}
                         masks[idx] = _PARAM if together and _PARAM in parts else self.union(parts)
                 return masks[idx]
 
@@ -269,6 +275,8 @@ class _Snapshot(_Expressions):
         for row in self.nodes:
             sites += 1 + sum(k in row for k in ("formal", "argument", "returned", "target"))
             sites += sum("definition" in e or "call" in e for e in row.get("edges", ()))
+            if self.accumulators:
+                sites += len(row.get("storageEvents", ()))
             if "valueWrites" in row:
                 sites += sum(4 + 2 * len(w["path"]) if "path" in w else 5
                              for w in row["valueWrites"] if w is not None)

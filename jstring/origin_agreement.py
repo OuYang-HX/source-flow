@@ -33,6 +33,8 @@ def _fold(rows, token):
         if kind == "literal" and not children:
             key = kind, row["literalKind"], token(i, row["site"])
             value = table.setdefault(key, len(table))
+        elif kind == "text-join":
+            value = None if None in children else table.setdefault(("text-join",children),len(table))
         elif kind in _COPY and children:
             if len(children)>1:
                 if kind not in ("alternatives","read","incoming-parameter"):

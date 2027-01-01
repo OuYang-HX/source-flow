@@ -16,6 +16,8 @@ _EXAMPLES = {
         {"boundary": "function", "selection": "argument", "returns": "text"},
         {"boundary": "snapshot", "selection": "argument", "returns": "text", "agreement": "expressions",
          "resolution": "direct-names", "callerIndex": "by-name"},
+        {"boundary": "snapshot", "selection": "argument", "returns": "text", "storage":"accumulators",
+         "resolution": "direct-names", "callerIndex": "by-name", "agreement":"expressions"},
         {"returns": "parameters"},
         {"boundary": "function"},
         {"boundary": "function", "returns": "expressions"},

@@ -1,0 +1,47 @@
+{
+  "engine": "b795b6d9ceef2bc9ba270670e9b64de92de05f74de15e7d5c86ccb906bcdb650",
+  "raw": "5b069051071baa5937da70000b80826f90d8b5e69d5ff98acaf67e6c9b05dd28",
+  "registration": {
+    "cases": "648716042c314d87e7cf57c26138355eaf0a192dad2c9973e76f3db303e05805",
+    "models": {
+      "new": {
+        "agreement": "expressions",
+        "boundary": "snapshot",
+        "callerIndex": "by-name",
+        "resolution": "direct-names",
+        "returns": "text",
+        "selection": "argument",
+        "storage": "accumulators"
+      },
+      "old": {
+        "agreement": "expressions",
+        "boundary": "snapshot",
+        "callerIndex": "by-name",
+        "resolution": "direct-names",
+        "returns": "text",
+        "selection": "argument"
+      }
+    },
+    "scripts": {
+      "accumulator_cases.py": "601b1bdaa714648ad660219b7d8d868e252be4b1820da09ac91c1958ac97b0c9",
+      "accumulators_study.py": "d1611dc4cea499e24ad2e948a1bdd12090e803386b5dac2ccf86cc120c749609",
+      "argument_selector.py": "c24fc8305afdf2704098cf90a953bfc84c38cf668b284cca71686b7969b94dab",
+      "call_observations.py": "b03880e4a6ab139c32a7ed05077eeebaced7008ae60c0266210d5c4f1337c7b9",
+      "experiment.py": "5bed0faa9e2d03f24a5e2394edd9af424ca8d396ac72d68043bc68d6331d76df",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "grammars.py": "f62dc68a15adac31f532cef5c6b12a9d06d9af7b08ac9d9912b1ec0c4fbf3624",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "origin_trial.py": "35baf2dfe720a99b443479047c193fd9b98eb04406f7cf86fec7ee6a689be658",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f"
+    },
+    "selector": "6bad64659cab8e1419ab7a83cd62c0cbff7ee4f934c52f79bccd81c81a5150ab"
+  },
+  "scores": "ecd859b74b53e2dc6f049296d45c0fc6b2421894d20d81a3cfe7a18141d9c170",
+  "timesNs": {
+    "locate": 79706889,
+    "new": 163477771,
+    "newPage": 16044539,
+    "old": 60169056,
+    "oldPage": 7525982
+  }
+}

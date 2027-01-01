@@ -340,6 +340,9 @@ def _fact_summary(side: dict) -> dict:
                     info["originAgreement"] = a["comparison"]
             if "integerBounds" in fact:
                 info["integerRangeRelation"] = fact["integerBounds"]["relation"]
+            if fact.get("storage") == "accumulators":
+                info["storage"] = "accumulators"
+                info["textAssemblies"] = sum(n["kind"]=="text-join" for n in fact["nodes"])
             if fact.get("returns") in ("locals", "text"):
                 info["returns"] = fact["returns"]
             if fact.get("operators") == "eager":
