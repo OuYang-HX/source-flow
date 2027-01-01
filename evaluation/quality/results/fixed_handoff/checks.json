@@ -1,0 +1,28 @@
+{
+  "engine": "425c904a751d06254f789273260bfdfd7e97716c65ca50f39abcff3fa9871135",
+  "raw": "8e72195c6028be0eb57af701f44752218727b8c0bfab3a164f7d9df008cf0779",
+  "registration": {
+    "cases": "10723f098a73c2170cc0d11c636565e390e45dad1ed95a8710c5fc614e6b5cb4",
+    "models": {
+      "argument": 374
+    },
+    "scripts": {
+      "board_handles.py": "a376c884b1872c9b87ae0ec99cc3d644d1f3e1e1676c5b0c1a32cbac5c4774e0",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "fixed_handoff_study.py": "6f752d1dd0b727f72c23e464b021b398d399487aaa758cd1b08baf7f32109824",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "record_panel.py": "3457b9735cf50bdab30dd2ebf8c275adda59fd7ec0f254543bfc7624dfac92ac",
+      "site_panel.py": "a574bfe2a05efc0813752e08ad40cc374e157476fe4210b6a94d42dd508b8f46",
+      "site_trial.py": "bf40af5d03d9af505087a93e5cb6fc20eae29e30b70dbd17aef82cd1994f2429"
+    },
+    "selector": "df828166625763e18dcd2c0b77e022002b2547eedcf3dfbd5d000b6e7f4c743e"
+  },
+  "scores": "e20d217380b02a88e4b3474e9191f79614314094d306aa0ce7bf107fedea5fe4",
+  "timesNs": {
+    "locate": 12166092,
+    "plain": 1145031,
+    "queue": 12245876,
+    "review": 69433049
+  }
+}

@@ -40,6 +40,8 @@ print(answer["answer"]["facts"]["object_sharing"]["relation"])  # nested
 
 现有 ast-grep 记录用于整条直接调用时，在 review 命令增加 `--match --facts object_sharing --contract '{"origin":"base","selection":"argument","argument":0}' --queue object-sharing --format context`。每个契约针对同一局部名和同一位置角色。无角色的位置保留。选择的是传出当时的绑定，变量重绑后可能与其第一次分配的对象不同。
 
+[Rust 与 Go 固定数组](../evaluation/quality/fixed_handoff.md)支持按局部或实参角色比较复制与借用关系。Go 的固定数组模式要求首条语句是固定数组短声明。
+
 [C 和 C++ 整数数组](../evaluation/quality/native_sharing.md)支持局部指针改绑、数组内偏移以及静态存储返回。
 
 支持 Java 显式数组、Go 非空切片字面量、Python 列表、JS / TS / TSX / ArkTS 的普通数组。要求过程体的直线前缀、普通内置赋值和下标语义，观察前无外部别名或隐藏写入。调用仅作观察点。保护的局部和交出的值都须能追溯到显式局部分配。动态下标、切片操作、展开、含未知调用的前缀、分支、无法定位的同名绑定等保留待审。

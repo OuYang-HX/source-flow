@@ -1,0 +1,13 @@
+id: site-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: site-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression

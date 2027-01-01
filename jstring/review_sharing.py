@@ -56,14 +56,17 @@ def check(f, side, path):
         return "match", None
     lang = side["language"]
     native = lang in ("c","cpp")
-    if native:
+    fixed = lang=="rust" or lang=="go" and "storageTrace" in f
+    if fixed:
+        from .fixed_sharing import ASSUMPTIONS as assumptions, verified as fixed_verified
+    elif native:
         from .native_sharing import ASSUMPTIONS as assumptions, verified
     else:
         assumptions = _ASSUMPTIONS
     paired = "originArgument" in f
     if (f.get("comparison") != "absent" or f.get("relation") != "separate" or f.get("shared") != []
-            or f["assumptions"] != required_notes(assumptions,paired) or not native and lang not in _LANGS
-            or native != ("storageTrace" in f)):
+            or f["assumptions"] != required_notes(assumptions,paired) or not (native or fixed or lang in _LANGS)
+            or (native or fixed) != ("storageTrace" in f) or fixed != ("delivery" in f)):
         return "unverified", None
     selection, argument = f.get("selection"), f.get("argument")
     if (selection not in ("argument", "return") or selection == "return" and "argument" in f
@@ -85,6 +88,6 @@ def check(f, side, path):
             return "unverified",None
     elif "argumentCount" in f or origin["byteOffset"]["end"]>site["byteOffset"]["start"]:
         return "unverified",None
-    if native and not verified(f):
+    if native and not verified(f) or fixed and not fixed_verified(f,lang):
         return "unverified", None
     return None, (selection, argument, f.get("originArgument"))

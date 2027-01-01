@@ -455,6 +455,8 @@ def _fact_summary(side: dict) -> dict:
             if "storageTrace" in fact:
                 info.update(storage="array",steps=len(fact["storageTrace"]["steps"]),
                             lifetime=fact["objects"][fact["roots"][1]]["duration"])
+                if "delivery" in fact:
+                    info.update(delivery=fact["delivery"])
             if "argument" in fact:
                 info["argument"] = fact["argument"]
         if name == "handle_state" and fact["complete"]:

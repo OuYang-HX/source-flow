@@ -159,13 +159,17 @@ def assumptions(notes, by_position):
 
 def describe(view, file, node, lang, *, selection, origin=None, argument=None, originArgument=None):
     try:
-        _need(lang in (*_LANGS,"c","cpp"), "unsupported sharing language")
+        _need(lang in (*_LANGS,"c","cpp","rust"), "unsupported sharing language")
         anchor = enclosing(node)
         _need(anchor is not None and anchor.type in FUNCTIONS and not anchor.has_error)
         _bounded(anchor.descendant_count <= 4096 and anchor.end_byte-anchor.start_byte <= 65536)
         if lang in ("c","cpp"):
             from . import native_sharing
             return native_sharing.describe(anchor,node,lang,origin,selection,argument,originArgument)
+        if lang in ("rust","go"):
+            from . import fixed_sharing
+            if lang=="rust" or fixed_sharing.go_fixed(anchor):
+                return fixed_sharing.describe(anchor,node,lang,origin,selection,argument,originArgument)
         stmt, exprs, pick = _observation(node, lang, selection, argument)
         unit = view._unit(anchor, lang)
         flow = _Arrays(view._ensure_aliases(), file, unit)
