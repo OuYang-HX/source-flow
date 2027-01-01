@@ -46,3 +46,16 @@ results = Inspector({"art.py": code}).decide_many(queries)
 已有 ast-grep 规则时，沿用 `review` 的提交、文件和记录参数。例如使用 `--capture X --facts input_influence --contract '{"model":"text","mask":3}' --queue input-influence --format context`。SQL 或其他规则也可用 `--match` 选完整表达式。只有得到可核验的 `stable` 才暂缓所问问题，成对记录要求两边条件一致且都稳定。值即使不受指定组影响，也可能受其他输入影响或随提交发生变化。这个队列不判断整个 PR 是否可免审。需要完整证据行时可对原始报告用 `--include-values`。
 
 [分组与测评结果](../evaluation/quality/influence.md)
+
+## 整数实参能否被指定输入改变
+
+例如 `emit(x-x+y, x)`，让 `x` 和 `y` 分别在 0 到 2 之间取值。固定 `y` 后变化 `x`，第一个实参始终是 `y`，第二个实参会改变。如果前面还有 `if (x == 1) return`，第一个实参的值仍然不变，但有些输入不能到达这行。
+
+```json
+{"model":"integers","domains":[[0,2],[0,2]],"mask":1,"outputMask":1}
+```
+
+- `mask` 和 `outputMask` 的最低位分别是第一个入口参数和第一个实际参数。选中多个位置时，比较整组实参的值。若 ast-grep 已捕获完整的单个实参，把 `"outputMask":1` 换成 `"selection":"capture"` 即可。
+- 可声明 1 至 4 个闭区间，组合数最多 256，选中的输入至少有一个可变。程序按有符号 32 位整数计算，所有实参都要能解释。十种过程语法可用。跨过程可选 [helpers](integer-helpers.zh.md) 和 [callers](integer-callers.zh.md)，同时使用时两者范围须相同。`domains` 对应每条路径的最外层形参。
+- `rows` 按调用路径和输入组合计数。`variedContexts` 对每条路径和未选输入的固定取值各计一次，`valueContexts` 与 `reachContexts` 可重叠。不会拿不同调用者的结果配对。行号从 0 开始，路径在最外层，最后一个入口参数变化最快。完整输出的 `changeExample` 给出同一路径的两份输入及实参，`reachExample` 的 `after: null` 表示未到达。紧凑报告省去见证行和示例。
+- `changes` 表示两次都到达且实参不同，`reach-only` 表示只发现到达性变化，`unreachable` 表示全部未到达。只有 `stable` 且证据可复算的结果才可从 `input-influence` 专用队列中暂放。稳定只针对给定输入组、范围和路径，不能推断真实输入来源或整个参数是常量。未解析调用、越界运算、预算耗尽都保留复核。

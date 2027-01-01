@@ -321,6 +321,10 @@ def _fact_summary(side: dict) -> dict:
                         selected=fact["selected"], inputOrder=fact["inputOrder"], rows=fact["rows"],
                         reached=fact["reached"], changesValue=fact["changesValue"],
                         changesReach=fact["changesReach"])
+            if fact["model"]=="integers":
+                info.update(domains=fact["policy"]["domains"],outputMask=fact["outputMask"],
+                            routeCount=fact["routeCount"],variedContexts=fact["variedContexts"],
+                            valueContexts=fact["valueContexts"],reachContexts=fact["reachContexts"])
             if fact["model"] == "arguments":
                 info.update(domain=fact["domain"], outputMask=fact["outputMask"])
                 if "storage" in fact:

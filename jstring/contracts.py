@@ -190,6 +190,9 @@ def _text_model(choice):
 
 def _bind(ev, file, node, fact, obj, *, recognizers=None):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact=="input_influence" and obj.get("model")=="integers":
+        from .integer_influence import bind, describe
+        return describe,bind(obj)
     if ("helpers" in obj or "transforms" in obj) and fact in (
             "input_influence", "text_shape", "text_structure", "argument_sources"):
         from functools import partial

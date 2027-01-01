@@ -89,7 +89,7 @@ class _Site:
                         for symbol in data["scoped_symbols"]["symbols"]])
                 if "input_influence" in data:
                     data["input_influence"] = {k: v for k, v in data["input_influence"].items()
-                                               if k not in {"changeWitness", "reachWitness"}}
+                                               if k not in {"changeWitness", "reachWitness", "changeExample", "reachExample"}}
                 if "finite_influence" in data:
                     data["finite_influence"] = {k: v for k, v in data["finite_influence"].items()
                                                 if k not in {"inputs", "parameters"}}

@@ -16,7 +16,7 @@ _FIELDS = {
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
     "text_structure": {"field","reserved","dialect","nulls","helpers", "transforms", "model", "alphabet", "initial", "transitions", "accepting", "token", "quote", "escape", "open", "close"},
-    "input_influence": {"helpers", "transforms", "alphabet", "initial", "transitions", "accepting", "outputMask", "storage", "model", "mask", "nulls", "symbol", "region", "minimum",
+    "input_influence": {"domains", "callers", "selection", "helpers", "transforms", "alphabet", "initial", "transitions", "accepting", "outputMask", "storage", "model", "mask", "nulls", "symbol", "region", "minimum",
                         "check", "token", "quote", "escape", "open", "close"},
     "sequence_boundary": {"branches","model","helpers","start","marker","countIndex","extent","selection","countArgument"},
     "object_paths": {"storage", "dispatch", "scope", "entry", "observer"},
@@ -67,7 +67,7 @@ def validate(facts, contract):
         _, checked = _bind(None, None, None, facts[0], contract)
         return dict(contract, transitions=checked["transitions"])
     if (len(facts) == 1 and type(contract) is dict and
-            (facts[0], contract.get("model")) in (("handle_state", "typestate"),("handle_state","keyed"),
+            (facts[0], contract.get("model")) in (("input_influence","integers"),("handle_state", "typestate"),("handle_state","keyed"),
                                                     ("argument_policy", "finite-choices"),
                                                     ("argument_relation", "linear"),
                                                     ("argument_relation", "multiaffine"))):

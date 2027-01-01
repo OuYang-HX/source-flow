@@ -184,6 +184,9 @@ def _single_handle(f, side, path):
 
 
 def _influence(f, side, path, *, aligned=False):
+    if f.get("model")=="integers":
+        from .integer_influence import check
+        return check(f,side,path)
     from .input_influence import CASE_MODELS, MODELS
     comparison = f.get("comparison")
     if not aligned and comparison in ("changes", "reach-only"):
