@@ -44,7 +44,9 @@ def _comparison(condition, lang, params):
     return params.index(name), op.type in {"==", "==="}
 
 
-def _block(node, lang, colon=None, *, bare_return=False, value_return=False):
+def _block(node, lang, colon=None, *, bare_return=False, value_return=False, loop_control=False):
+    if loop_control and node.type in ("break_statement","continue_statement"):
+        return (node,)
     if node.type=="return_statement" and (value_return or bare_return and not children(node)):
         return (node,)
     _check(node.type == _BLOCK[lang], _BRANCH)
@@ -60,7 +62,7 @@ def _block(node, lang, colon=None, *, bare_return=False, value_return=False):
     return tuple(rows)
 
 
-def split(stmt, lang, params, *, boolean=False, classify=None, bare_return=False, value_return=False):
+def split(stmt, lang, params, *, boolean=False, classify=None, bare_return=False, value_return=False, loop_control=False):
     """Return (formal index, equality, true statements, false statements) or None."""
     if lang == "rust" and stmt.type == "expression_statement":
         wrapper = parts(stmt)
@@ -93,7 +95,7 @@ def split(stmt, lang, params, *, boolean=False, classify=None, bare_return=False
         index, equal = params.index(key), True
     else:
         index, equal = _comparison(condition, lang, params)
-    first = _block(yes, lang, tokens[2] if py else None,bare_return=bare_return,value_return=value_return)
+    first = _block(yes, lang, tokens[2] if py else None,bare_return=bare_return,value_return=value_return,loop_control=loop_control)
     if no is None:
         _check(not rest, _BRANCH)
         return index, equal, first, ()
@@ -102,4 +104,4 @@ def split(stmt, lang, params, *, boolean=False, classify=None, bare_return=False
         rest = parts(no)
     _check(len(rest) == (3 if py else 2) and rest[0].type == "else"
            and (not py or rest[1].type == ":"), _BRANCH)
-    return index, equal, first, _block(rest[-1], lang, rest[1] if py else None,bare_return=bare_return,value_return=value_return)
+    return index, equal, first, _block(rest[-1], lang, rest[1] if py else None,bare_return=bare_return,value_return=value_return,loop_control=loop_control)

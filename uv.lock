@@ -10,7 +10,7 @@ resolution-markers = [
 
 [[package]]
 name = "source-flow"
-version = "0.263.0"
+version = "0.264.0"
 source = { editable = "." }
 dependencies = [
     { name = "tree-sitter" },

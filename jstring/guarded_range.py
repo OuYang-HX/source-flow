@@ -199,28 +199,34 @@ def _preludes(test,depth=0):
 def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,context=None):
     from .review_observations import _point
     invocations = []
-    stack = [(program,())]
+    stack = [(program,(),0)]
     charge = calls = 0
     while stack:
-        code,parents = stack.pop()
+        code,parents,nesting = stack.pop()
         need(type(code) is list)
         for step in code:
             charge += 1
             need(charge<=128 and type(step) is dict and _point(step["at"],path))
-            if step["op"]=="if":
-                stack.extend([(step["else"],parents),(step["then"],parents)])
-                stack.extend((p,parents) for p in _preludes(step["test"]))
+            if step["op"] in ("if","while"):
+                if step["op"]=="while":
+                    need(nesting<4)
+                    stack.append((step["body"],parents,nesting+1))
+                else:
+                    stack.extend([(step["else"],parents,nesting),(step["then"],parents,nesting)])
+                stack.extend((p,parents,nesting) for p in _preludes(step["test"]))
+            elif step["op"] in ("break","continue"):
+                need(nesting and step is code[-1])
             elif step["op"]=="invoke":
                 target = step["target"]
                 args = step["arguments"]
                 need(helpers and len(invocations)<24 and len(parents)<6 and _point(target,path)
                      and target not in parents and type(args) is list and 1<=len(args)<=8)
                 invocations.append(dict(site=step["at"],target=target,depth=len(parents)+1,arguments=len(args)))
-                stack.append((step["body"],(*parents,target)))
+                stack.append((step["body"],(*parents,target),0))
             elif step["op"]=="return":
                 need(parents and step is code[-1])
             elif step["op"]=="observe":
-                need(not parents)
+                need(not parents and not nesting)
                 calls += 1
                 need(step["at"]["byteOffset"]==site and step is code[-1])
                 points = step["locations"]
@@ -236,7 +242,7 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
                     if context=="condition":
                         test = step["arguments"][0]
                         need(type(test) is list and len(test)==2 and test[0]=="truth")
-                        stack.extend((p,parents) for p in _preludes(test[1]))
+                        stack.extend((p,parents,nesting) for p in _preludes(test[1]))
                     if context=="tail":
                         need(span==site)
                     else:

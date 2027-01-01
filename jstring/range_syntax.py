@@ -190,7 +190,7 @@ class Lower:
             return ["divisor",self.term(expr[0]),self.term(expr[1])]
         return self.term(expr)
 
-    def block(self,rows,depth=0):
+    def block(self,rows,depth=0,nesting=0):
         limit(depth<=12)
         code = []
         for row in rows:
@@ -222,6 +222,17 @@ class Lower:
                                  locations=[position(a) for a in args],**extra))
                 break
             helper = self.target is None
+            if self.shared.finite:
+                from . import range_loops
+                if nesting and (transfer:=range_loops.control(row)):
+                    code.append(transfer)
+                    break
+                if loop:=range_loops.lower_loop(self,row,depth,nesting):
+                    code.append(loop)
+                    continue
+                if change:=range_loops.update(self,row):
+                    code.append(change)
+                    continue
             if _bare_return(row,self.lang):
                 need(not helper,"value helper returned no value")
                 code.append(dict(op="exit",at=position(row)))
@@ -234,7 +245,8 @@ class Lower:
                 code.append(dict(op="return" if helper else "exit",at=position(row),value=value))
                 break
             decision = handle_guards.split(row,self.lang,(),classify=self.test,bare_return=True,
-                                           value_return=helper or self.focus is not None)
+                                           value_return=helper or self.focus is not None,
+                                           loop_control=nesting>0)
             if decision is None:
                 code.append(self.store(row,depth))
                 continue
@@ -244,7 +256,7 @@ class Lower:
             def arm(seq):
                 if inside and not any(_contains(child,self.target) for child in seq):
                     return []
-                return self.block(seq,depth+1)
+                return self.block(seq,depth+1,nesting)
 
             code.append({"op":"if","at":position(row),"test":test,"then":arm(yes),"else":arm(no)})
             if inside:

@@ -162,7 +162,7 @@ class Machine:
             need(cursor==hi+1,"incomplete helper return partition")
         return merge(changed)
 
-    def run(self,code,states,depth=0,returns=None):
+    def run(self,code,states,depth=0,returns=None,control=None):
         limit(depth<=48)
         need(type(code) is list)
         for step in code:
@@ -171,8 +171,15 @@ class Machine:
             op = step["op"]
             if op=="if":
                 yes,no = self.split(step["test"],states)
-                states = merge(self.run(step["then"],yes,depth+1,returns)
-                               +self.run(step["else"],no,depth+1,returns))
+                states = merge(self.run(step["then"],yes,depth+1,returns,control)
+                               +self.run(step["else"],no,depth+1,returns,control))
+            elif op=="while":
+                from .range_loops import repeat
+                states = repeat(self,step,states,depth,returns)
+            elif op in ("break","continue"):
+                need(control is not None,"loop transfer outside a loop")
+                control[int(op=="continue")].extend(states)
+                return []
             elif op=="invoke":
                 states = self.invoke(step,states,depth)
             elif op=="return":
