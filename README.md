@@ -1,4 +1,4 @@
-# source-flow 0.124.0
+# source-flow 0.125.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -602,6 +602,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.125 按需加载检视队列](evaluation/quality/queue_startup.md) 减少首次处理字段报告时引入的模块，Linux / Windows 首次额外耗时分别从 45.88 / 107.75 ms 降到 7.46 / 16.92 ms。
 
 [0.124 Java](evaluation/quality/member_policy.md) 和 [C++](evaluation/quality/canvas_policy.md) 增加 `member_policy`，可对选中字段核对可见性、可写声明和从公开方法到私有字段的最短路径。两组教学样本共 130 处命中，保留 90 处，包含 40 个未知和 10 个无角色位置。
 

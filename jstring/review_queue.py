@@ -2,8 +2,6 @@
 from collections import Counter
 
 from .languages import LANGUAGES
-from .review_boolean import brief as boolean_brief
-from .review_text import brief as text_brief
 
 _QUESTIONS = {
     "boolean-change": ("boolean_outcomes", "booleanAlignment", ("position", "column")),
@@ -143,6 +141,7 @@ def _equal(item, name, order):
             or facts[0]["assumptions"] != facts[1]["assumptions"]):
         return False
     if name == "boolean_outcomes":
+        from .review_boolean import brief as boolean_brief
         delta = item.get("booleanDelta")
         if (not _clear(delta) or boolean_brief(delta)["verdict"] != "equal"
                 or delta.get("reason") != "solved" or delta.get("side", False) is not None
@@ -150,6 +149,7 @@ def _equal(item, name, order):
             return False
         a, b = (_boolean(f, delta["rows"], order == "column") for f in facts)
     else:
+        from .review_text import brief as text_brief
         delta = item.get("textDelta")
         if (not _clear(delta) or text_brief(delta)["comparison"] != "equal"
                 or delta.get("status") != "solved" or delta["changed"] or delta["added"] or delta["removed"]):

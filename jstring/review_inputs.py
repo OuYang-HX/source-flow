@@ -1,7 +1,6 @@
 """Select unresolved input or interval questions over internal component DAGs."""
 from __future__ import annotations
 
-from .local_components import _LINKS, _NODES
 from .review_queue import _clear
 
 _SCOPES = ("function-components", "function-return-components", "snapshot-return-components")
@@ -85,6 +84,7 @@ def _storage(fact, row, edges):
 
 
 def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
+    from .local_components import _LINKS, _NODES
     rows = fact.get("nodes")
     if (type(rows) is not list or not 1 <= len(rows) <= _NODES
             or type(fact.get("root")) is not int or fact["root"] != 0

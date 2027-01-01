@@ -3,11 +3,9 @@ from __future__ import annotations
 
 from . import handle_disposition as disposition
 from .decision_errors import Unsupported
-from .guards import _MAX_EVIDENCE, _MAX_PARAMS, _MAX_STEPS
 from .review_inputs import _site
 from .review_questions import select_question
 from .review_queue import _clear, _rows
-from .text_shape import REGIONS, symbol
 
 
 def _point(point, path):
@@ -15,6 +13,8 @@ def _point(point, path):
 
 
 def _shape(f, side, path):
+    from .guards import _MAX_EVIDENCE, _MAX_PARAMS, _MAX_STEPS
+    from .text_shape import REGIONS, symbol
     if f.get("comparison") == "present":
         return "match", None
     if f.get("comparison") != "absent":
@@ -196,6 +196,7 @@ def _influence(f, side, path):
             return "unverified", None
         shape = f["scope"]
     elif kind == "symbol":
+        from .text_shape import REGIONS, symbol
         if (not symbol(f.get("symbol")) or f.get("region") not in REGIONS
                 or type(f.get("minimum")) is not int or not 1 <= f["minimum"] <= 1024):
             return "unverified", None
