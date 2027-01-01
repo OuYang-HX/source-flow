@@ -64,6 +64,9 @@ _EXAMPLES = {
     "text_shape": [{"region": r, "symbol": "~", "minimum": 2}
                    for r in ("any", "leading", "trailing", "interior")] + [
         {"region": "any", "symbol": "~", "minimum": 2, "helpers": "locals"}],
+    "argument_relation": [dict(model="index", minParameter=0, maxParameter=10),
+                          dict(model="window", minParameter=0, maxParameter=10),
+                          dict(model="storage", minParameter=0, maxParameter=10, unit=3, extra=2)],
     "handle_state": [{"model": mode, "acquire": "issue", "use": "color", "release": "retire"}
                      for mode in ("released-use", "lost-reference", "double-release", "outstanding-end")] + [
         dict(model="wrong-family", acquire="issue", use="color", release="retire",

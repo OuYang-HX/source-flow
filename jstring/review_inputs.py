@@ -19,14 +19,14 @@ def _site(site):
             and 0 <= span["start"] < span["end"])
 
 
-def _graph(fact, path, span, bounds=False):
+def _graph(fact, path, span, bounds=False, roots=(0,)):
     rows = fact.get("nodes")
     if (type(rows) is not list or not 1 <= len(rows) <= _NODES
             or type(fact.get("root")) is not int or fact["root"] != 0
             or type(fact.get("indexUsed")) is not bool):
         return "unverified"
-    seen, active, calls = set(), set(), {}
-    pending = [(0, False)]
+    seen, active, calls, groups = set(), set(), {}, {}
+    pending = [(root, False) for root in roots]
     links = parameters = 0
     labels = ("literal-only", "mixed", "parameter-component") if bounds else ("literal-only",)
     while pending:
@@ -91,6 +91,11 @@ def _graph(fact, path, span, bounds=False):
                         or calls.setdefault(k, edge["call"]) != edge["call"]):
                     return "unverified"
             pending.append((edge["to"], False))
+        if kind == "incoming-parameter":
+            group = tuple(edge["invocation"] for edge in edges)
+            if any(a >= b for a, b in zip(group, group[1:])) or any(
+                    groups.setdefault(k, group) != group for k in group):
+                return "unverified"
     if len(seen) != len(rows):
         return "unverified"
     if fact["scope"] == "snapshot-return-components":

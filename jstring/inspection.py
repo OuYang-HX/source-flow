@@ -37,7 +37,7 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "projection_names", "local_slots", "predicate_table", "sql_predicate", "storage_values",
                "interleavings", "alias_events", "byte_order", "boolean_outcomes",
                "query_outline", "object_relations", "guard_effects", "type_partitions", "field_mapping",
-               "source_complexity", "receiver_identity", "call_contexts", "handle_state", "text_shape", "text_structure", "input_influence")
+               "source_complexity", "receiver_identity", "call_contexts", "argument_relation", "handle_state", "text_shape", "text_structure", "input_influence")
 _INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
 _PARTITION_FACTS = {"partition_state": "state", "partition_constraints": "constraints"}
 _RESOLVER_ONLY = frozenset({"arity", "call_binding", "declaration_binding"})
@@ -614,6 +614,9 @@ class Inspector:
         if key == "text_shape":
             from .text_shape import unknown
             return unknown("expected an explicit text shape")
+        if key == "argument_relation":
+            from .argument_relation import unknown
+            return unknown("expected an explicit positional relation and integer domain")
         if key == "handle_state":
             return dict(kind="handle-state", complete=False, status="unsupported", comparison="unknown",
                         reasons=["expected explicit handle markers"], handles=[], events=[])

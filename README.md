@@ -1,4 +1,4 @@
-# source-flow 0.93.0
+# source-flow 0.94.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -62,6 +62,7 @@
 | [`identities`](evaluation/quality/picks.md) | 分支合并后，两个局部引用还指向同一对象吗？ | 追踪分支中的局部引用关系，可选沿简单形参返回追到实参。仅适用于 Java、Python 和 JS 系四种语法 |
 | `dependencies` | 哪些文件通过直接调用形成环？ | 已解析调用图的强连通分量，可另外提供显式分层契约 |
 | [`call_contexts`](evaluation/quality/context.md) | 指定入口能否经直接调用到达目标，能否共享或重入？ | 限快照内的声明路径 |
+| [`argument_relation`](evaluation/quality/joint.md) | 下标、区间或容量是否可能超出约定？ | 十种过程语法，实参共享形参和调用组合，可选直接调用与局部返回 |
 | [`handle_state`](evaluation/quality/handle.md) | 副本是否仍有效？是否已清理、正确归还或超过[峰值用量](evaluation/quality/disposition.md)？ | 十种过程语法，显式标记和同文件直线调用 |
 | [`input_influence`](docs/input-influence.zh.md) | 只改变指定的一组输入，能否改变选区的值或到达条件？ | 过程布尔、SQL 三值逻辑和有限文本分支 |
 | [`text_structure`](evaluation/quality/structure.md) | 拼接后的一个字段会被解释成多个吗？ | 七种语法，显式给出引用和转义等格式规则 |
@@ -598,6 +599,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.94 联合实参范围](evaluation/quality/joint.md)保留实参的共同来源与调用组合，在同一张来源图上核对下标、区间和容量。默认检视报告也会隐藏峰值用量的具体数字。
 
 [0.93 辅助函数局部变量](evaluation/quality/paint_helper.md)在七种语法下可选跟踪文本辅助函数的单次赋值、拼接和嵌套返回。112 份源码中，新增 70 个确定判断，待审降到 84 条，额外分析的耗时也单独记录。
 

@@ -104,16 +104,20 @@ class _Snapshot(_Expressions):
     helper_heights = None
 
     def trace(self, node, argument):
+        _, vectors = self.trace_roots((node,), argument)
+        return self.union(v[0] for v in vectors)
+
+    def trace_roots(self, roots, argument):
         self.return_scopes = {}
         self.calls = self.invocations = self.open_parameters = 0
         self.segments = {}
         self.owners = set()
         self.active = set()
-        _, vectors = self.segment(self.file, self.unit, (node,), argument)
+        ids, vectors = self.segment(self.file, self.unit, roots, argument)
         # References can reuse an entire upstream segment. Check composed
         # depth on the final DAG too, including the longest route to a join.
-        self.check_bounds()
-        return self.union(v[0] for v in vectors)
+        self.check_bounds(ids)
+        return ids, vectors
 
     @staticmethod
     def union(values):
@@ -250,7 +254,7 @@ class _Snapshot(_Expressions):
             row["comparison"] = _CLASS[merged[row["id"]]]
         return tuple(sorted(vectors))
 
-    def check_bounds(self):
+    def check_bounds(self, roots=(0,)):
         if len(set(self.signatures).union(owner for _, owner in self.owners)) > self.limits.functions:
             raise Exhausted("snapshot component function limit exceeded")
         heights = {}
@@ -272,6 +276,7 @@ class _Snapshot(_Expressions):
                 heights[idx] = (max((d + 1 for d, _ in children), default=0), calls)
             return heights[idx]
 
-        depth, calls = height(0)
-        if depth > _STEPS or calls > self.limits.depth:
-            raise Exhausted("snapshot component route limit exceeded")
+        for root in roots:
+            depth, calls = height(root)
+            if depth > _STEPS or calls > self.limits.depth:
+                raise Exhausted("snapshot component route limit exceeded")

@@ -62,6 +62,9 @@ class _Site:
                     bounds = fact["integerBounds"]
                     summary = {k: bounds[k] for k in ("relation", "callerCases") if k in bounds}
                     data["argument_sources"] = dict(fact, integerBounds=summary)
+                if "argument_relation" in data:
+                    data["argument_relation"] = {k: v for k, v in data["argument_relation"].items()
+                                                 if k != "numeric"}
                 handles = data.get("handle_state")
                 if handles and handles.get("model") == "peak-cost" and handles.get("complete"):
                     from .handle_disposition import public_cost

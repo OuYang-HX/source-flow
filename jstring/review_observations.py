@@ -182,7 +182,66 @@ def _influence(f, side, path):
     return None, (kind, digits, selected, shape)
 
 
+def _margins(model, info, size):
+    from .argument_relation import _formula
+
+    def pair(box):
+        return (type(box) is list and len(box) == 2 and all(type(x) is int for x in box)
+                and -32767 <= box[0] <= box[1] <= 32767)
+
+    if (not _clear(info) or not pair(info.get("parameter")) or type(info.get("ranges")) is not list
+            or len(info["ranges"]) != size or not all(map(pair, info["ranges"]))
+            or any(type(info.get(k)) is not int for k in ("minimumMargin", "independentMinimum", "residual"))):
+        return False
+    if model == "storage":
+        if (type(info.get("unit")) is not int or not 1 <= info["unit"] <= 32767
+                or type(info.get("extra")) is not int or not 0 <= info["extra"] <= 32767):
+            return False
+    weights, constant = _formula(dict(info, model=model))
+    lo = min(r[0] for r in info["ranges"])
+    least = most = constant
+    for w, (a, b) in zip(weights, info["ranges"], strict=True):
+        least += min(w*a, w*b)
+        most += max(w*a, w*b)
+    return (least <= info["residual"] <= most and info["independentMinimum"] == min(lo, least)
+            and info["minimumMargin"] == min(lo, info["residual"]) >= 0)
+
+
+def _relation(f, side, path):
+    from .argument_relation import AXES
+    from .review_inputs import _graph
+    if f.get("comparison") == "present":
+        return "range", None
+    if f.get("comparison") != "absent":
+        return "unknown", None
+    site = f.get("site")
+    model, nodes, roots = f.get("model"), f.get("nodes"), f.get("roots")
+    if (type(model) is not str or model not in AXES or not _site(site) or site["file"] != path
+            or site["byteOffset"] != side.get("byteOffset") or f.get("axes") != [*AXES[model], "remaining"]
+            or type(roots) is not list or type(nodes) is not list or len(roots) != len(AXES[model])
+            or not all(type(i) is int and 0 <= i < len(nodes) for i in roots) or roots[0] != 0
+            or f.get("scope") != "snapshot-return-components" or type(f.get("callerCases")) is not int
+            or not 1 <= f["callerCases"] <= 64 or type(f.get("tests")) is not list
+            or len(f["tests"]) != f["callerCases"]):
+        return "unverified", None
+    for cases in f["tests"]:
+        if type(cases) is not list or len(cases) != len(roots)+1 or not all(c is True for c in cases):
+            return "unverified", None
+    end = site["byteOffset"]["start"]
+    for i in roots:
+        pos = nodes[i].get("site") if _clear(nodes[i]) else None
+        if (not _site(pos) or pos["file"] != path or not end < pos["byteOffset"]["start"]
+                or pos["byteOffset"]["end"] >= site["byteOffset"]["end"]):
+            return "unverified", None
+        end = pos["byteOffset"]["end"]
+    if _graph(f, path, nodes[0]["site"]["byteOffset"], bounds=True, roots=roots):
+        return "unverified", None
+    if "numeric" in f and not _margins(model, f["numeric"], len(roots)):
+        return "unverified", None
+    return None, model
+
+
 def select_observations(report, question):
     name = question.replace("-", "_")
-    choices = {"text_shape": _shape, "text_structure": _shape, "handle_state": _handle, "input_influence": _influence}
+    choices = {"argument_relation": _relation, "text_shape": _shape, "text_structure": _shape, "handle_state": _handle, "input_influence": _influence}
     return select_question(report, name, question, choices[name])

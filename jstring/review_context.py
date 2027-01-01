@@ -224,6 +224,11 @@ def _fact_summary(side: dict) -> dict:
                         excluded=len(fact["excluded"]),
                         changesMatch=[i for i, p in enumerate(fact["parameters"]) if p["changesMatch"]],
                         changesReach=[i for i, p in enumerate(fact["parameters"]) if p["changesReach"]])
+        if name == "argument_relation" and fact["complete"]:
+            failed = [axis for k, axis in enumerate(fact["axes"]) if any(not row[k] for row in fact["tests"])]
+            info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,
+                        callerCases=fact["callerCases"], failed=failed, openParameters=fact["openParameters"],
+                        arguments=[fact["nodes"][i]["site"]["byteOffset"] for i in fact["roots"]])
         if name == "handle_state" and fact["complete"]:
             from .handle_protocol import brief
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,

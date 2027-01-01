@@ -39,7 +39,7 @@ _EVENT_FACTS = frozenset({"event_order", "event_protocol", "guarded_events", "al
 _TRANSFERS = frozenset({"input_transfer", "transfer_graph"})
 _STATUS_FACTS = frozenset({"local_assertions", "finite_assertions", "stable_constraints",
                            "loop_work", "sequence_state", "argument_sources", "truth", "sql_indexes", "call_contexts", "handle_state", "text_shape", "text_structure", "input_influence", "object_paths"})
-_REQUIRED = frozenset({"boolean_outcomes", "call_totals", "source_complexity", "receiver_identity", "call_contexts", "handle_state", "text_shape", "text_structure", "input_influence", *_TRANSFERS})
+_REQUIRED = frozenset({"boolean_outcomes", "call_totals", "source_complexity", "receiver_identity", "call_contexts", "argument_relation", "handle_state", "text_shape", "text_structure", "input_influence", *_TRANSFERS})
 
 
 def _validate(item, valid):

@@ -70,6 +70,9 @@ class _Projection:
             raise Exhausted("integer projection work limit exceeded")
 
     def expression(self, binding):
+        return self.forms(binding, (0,))[0]
+
+    def forms(self, binding, roots):
         memo = {}
 
         def visit(i):
@@ -116,16 +119,15 @@ class _Projection:
             memo[i] = form
             return form
 
-        return visit(0)
+        return tuple(visit(root) for root in roots)
 
-    def extrema(self):
+    def vectors(self, roots):
         pending = [{}]
         count = 0
-        low, high = _MAX, -_MAX
         while pending:
             binding = pending.pop()
             try:
-                form = self.expression(binding)
+                forms = self.forms(binding, roots)
             except _Choose as choice:
                 group, size = choice.args
                 if count + len(pending) + size > _CASES:
@@ -133,6 +135,13 @@ class _Projection:
                 self.spend(size)
                 pending.extend({**binding, group: i} for i in reversed(range(size)))
                 continue
+            count += 1
+            yield forms
+
+    def extrema(self):
+        low, high = _MAX, -_MAX
+        count = 0
+        for (form,) in self.vectors((0,)):
             count += 1
             x, y = form.endpoints(self.parameter)
             low, high = min(low, x), max(high, y)
