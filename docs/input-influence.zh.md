@@ -22,6 +22,8 @@ results = Inspector({"art.py": code}).decide_many(queries)
 
 `mask` 每一位选择一个输入，最低位选第一个。上例单独允许 `a` 或 `b` 改变时都只能令调用从到达变成不到达，结果为 `reach-only`。两位都选时第 0 和第 3 行都能到达，且结果不同，返回 `changes`。单独检查每个参数后取并集会漏掉这个关系。
 
+辅助函数先计算局部变量再返回时，在文本类选项中加 [`"helpers":"locals"`](../evaluation/quality/paint_helper.md)。同一参数传入两次、在中间函数被忽略或重新排序时，按各自调用的实参重新计算。
+
 ## 模型和条件
 
 | model | 选区和输入 | 比较对象 |

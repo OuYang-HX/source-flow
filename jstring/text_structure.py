@@ -86,8 +86,8 @@ def unknown(reason):
     return dict(data, kind="text-structure", matching=[], other=[])
 
 
-def describe(flow, file, node, unit, *, contract, _plans=None):
-    data, projection = text_shape.partition(flow, file, node, unit, _plans)
+def describe(flow, file, node, unit, *, contract, _plans=None, local_helpers=False):
+    data, projection = text_shape.partition(flow, file, node, unit, _plans, local_helpers)
     if data["complete"]:
         try:
             # Always inspect the full set of arriving values. One unsupported

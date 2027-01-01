@@ -181,6 +181,16 @@ def _text_model(choice):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if "helpers" in obj and fact in ("input_influence", "text_shape", "text_structure", "argument_sources"):
+        from functools import partial
+        _require(type(obj["helpers"]) is str and obj["helpers"] == "locals", "expected helpers locals")
+        if fact == "argument_sources":
+            _require(obj.get("choices") == "composed-text", "helper locals require composed text choices")
+        if fact == "input_influence":
+            _require(obj.get("model") in ("text", "length", "symbol", "structure"),
+                     "helper locals require a text observation")
+        describe, opts = _bind(ev, file, node, fact, {k: v for k, v in obj.items() if k != "helpers"})
+        return partial(describe, local_helpers=True), opts
     if fact == "text_structure":
         from .text_structure import describe, valid
         _require(valid(obj), "expected an unambiguous literal text grammar")

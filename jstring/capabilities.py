@@ -18,6 +18,7 @@ _EXAMPLES = {
          "resolution": "direct-names", "callerIndex": "by-name"},
         {"boundary": "function", "choices": "boolean-text"},
         {"boundary": "function", "choices": "composed-text"},
+        {"boundary": "function", "choices": "composed-text", "helpers": "locals"},
         {"boundary": "function", "selection": "argument"},
         {"boundary": "function", "returns": "expressions", "selection": "argument"},
         {"boundary": "snapshot", "returns": "locals", "selection": "argument", "operators": "eager",
@@ -45,12 +46,14 @@ _EXAMPLES = {
     ],
     "stable_constraints": [{"copies": "composed"}, {"copies": "piecewise"}],
     "invocations": [{"maximum": 2}],
-    "text_structure": [{"model": "separator", "token": "||", "quote": "'", "escape": "^"},
+    "text_structure": [{"model": "leader", "token": "@", "helpers": "locals"},
+                       {"model": "separator", "token": "||", "quote": "'", "escape": "^"},
                        {"model": "leader", "token": "@"},
                        {"model": "quote", "quote": "'", "escape": "^"},
                        {"model": "escape", "escape": "^"},
                        {"model": "balance", "open": "[", "close": "]", "quote": "'", "escape": "^"}],
     "input_influence": [{"model": "text", "mask": 3}, {"model": "length", "mask": 1},
+                        {"model": "text", "mask": 1, "helpers": "locals"},
                         {"model": "boolean", "mask": 1},
                         {"model": "structure", "check": "balance", "mask": 1,
                          "open": "[", "close": "]", "quote": "'", "escape": "^"},
@@ -59,7 +62,8 @@ _EXAMPLES = {
                         {"model": "symbol", "symbol": "~", "region": "leading", "minimum": 1, "mask": 1}],
     "object_paths": [{"storage": "indexed"}],
     "text_shape": [{"region": r, "symbol": "~", "minimum": 2}
-                   for r in ("any", "leading", "trailing", "interior")],
+                   for r in ("any", "leading", "trailing", "interior")] + [
+        {"region": "any", "symbol": "~", "minimum": 2, "helpers": "locals"}],
     "handle_state": [{"model": mode, "acquire": "issue", "use": "color", "release": "retire"}
                      for mode in ("released-use", "lost-reference", "double-release", "outstanding-end")] + [
         dict(model="wrong-family", acquire="issue", use="color", release="retire",

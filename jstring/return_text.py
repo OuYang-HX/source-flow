@@ -33,10 +33,10 @@ def _hint(annotation, lang):
     return _TYPES[lang][token]
 
 
-def _body(target, lang):
+def _body(target, lang, statement=None):
     if lang == "go":
         from .go_composed import body
-        return body(target)
+        return body(target, statement)
     fn = target.unit
     _binding(_name(fn.child_by_field_name("name")), lang)
     if lang == "java":
@@ -45,7 +45,8 @@ def _body(target, lang):
             expect(all(c.type in {"private", "public", "protected", "final", "static"}
                        for c in parts(mods)), _SHAPE)
         expect(not fn.child_by_field_name("dimensions"), _SHAPE)
-    statement = _one(fn.child_by_field_name("body"))
+    if statement is None:
+        statement = _one(fn.child_by_field_name("body"))
     expect(statement.type == "return_statement", _SHAPE)
     value = _one(statement)
     if lang in _ECMA:
@@ -70,7 +71,7 @@ def _primitive(values, hint):
 class _Returns(_RecordPaths):
     multiple = True
 
-    def __init__(self, file, unit, flow):
+    def __init__(self, file, unit, flow, local_helpers=False):
         super().__init__(file, unit, flow)
         # Only the namespace checks need a callers view. No reverse index.
         self.callers = None
@@ -79,6 +80,7 @@ class _Returns(_RecordPaths):
         self.return_scopes = {}
         self.sites = {}
         self.bodies = {}
+        self.prefixes = {} if local_helpers else None
 
     def prepare(self, call, owner, stack):
         if call in self.sites:
@@ -102,21 +104,31 @@ class _Returns(_RecordPaths):
             name = target.unit.child_by_field_name("name")
             expect(_domain(self.flow, self.file, name, unit, composed=True) == target.params
                    and not unit.bindings.issues, _SHAPE)
-            body = _body(target, self.lang)
-            self.validate(body[0], unit, stack + (target.unit,), 0)
+            terminal, prefix = None, ()
+            if self.prefixes is not None:
+                from .text_locals import statements
+                terminal, prefix = statements(target, self.lang, _hint)
+                self.prefixes[target.unit] = prefix
+            body = _body(target, self.lang, terminal)
+            nested = stack + (target.unit,)
+            readable = set()
+            for slot, expr, _ in prefix:
+                self.validate(expr, unit, nested, 0, readable)
+                readable.add(slot)
+            self.validate(body[0], unit, nested, 0, readable)
             self.bodies[target.unit] = body
         expect(len(target.params) == len(target.arguments), _SHAPE)
         self.sites[call] = target
         return target
 
-    def validate(self, node, owner, stack, depth):
+    def validate(self, node, owner, stack, depth, readable):
         # Check both arms, even if this invocation skips one. Pre-bind each
         # helper read to its lexical slot, never to a caller's spelling.
         if depth > _MAX_DEPTH or node.child_count > 16:
             raise Exhausted("text helper expression limit exceeded")
         if node.type == "identifier":
             slot = owner.bindings.declaration(node)
-            expect(slot in owner.ir.params and owner.bindings.unchanged_parameter(node), _SHAPE)
+            expect(slot in readable or slot in owner.ir.params and owner.bindings.unchanged_parameter(node), _SHAPE)
             self.slots[node] = slot
             return
         if node.type in {"true", "false", "boolean_literal", "string", "string_literal",
@@ -131,7 +143,7 @@ class _Returns(_RecordPaths):
                 expect(parts(node)[0].type == "!", _SHAPE)
             items = children(node)
         for item in items:
-            self.validate(item, owner, stack, depth + 1)
+            self.validate(item, owner, stack, depth + 1, readable)
 
     def evaluate(self, node, env, active, depth=0):
         if not active or node is None or _strip(node).type not in _CALL:
@@ -151,6 +163,12 @@ class _Returns(_RecordPaths):
             self.note("helper parameter", slot)
             self.note("helper argument", actual)
             local[slot] = _primitive(self.evaluate(actual, env, active, depth + 1), hint)
+        if self.prefixes is not None:
+            for slot, expr, hint in self.prefixes[target.unit]:
+                self.spend()
+                self.note("helper local", slot)
+                self.note("helper initializer", expr)
+                local[slot] = _primitive(self.evaluate(expr, local, active, depth + 1), hint)
         return _primitive(self.evaluate(returned, local, active, depth + 1), result)
 
 
@@ -164,12 +182,15 @@ def unknown(reason=None):
     return data
 
 
-def describe(flow, file, node, unit, *, alignment=None, observe_argument=False):
+def describe(flow, file, node, unit, *, alignment=None, observe_argument=False, local_helpers=False):
     data = unknown()
+    if local_helpers:
+        data["assumptions"].append("up to eight single-assignment primitive locals before each helper return")
     try:
         expect(unit.lang in _ECMA | {"python", "java", "go"}, _SHAPE)
-        formals = _domain(flow, file, node, unit, expressions=True, composed=True, observe_argument=observe_argument)
-        paths = _Returns(file, unit, flow)
+        formals = _domain(flow, file, node, unit, expressions=True, composed=True,
+                          observe_argument=observe_argument, allow_exit=local_helpers)
+        paths = _Returns(file, unit, flow, local_helpers)
         if unit.lang == "go":
             from .go_composed import prepare_entry
             prepare_entry(paths, node)

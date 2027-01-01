@@ -6,16 +6,16 @@ from .decisions import Request
 # Only scalar options that do not refer to an anchor in either revision.
 # _bind validates the exact keys, types and alternatives for each fact.
 _FIELDS = {
-    "argument_sources": {"boundary", "returns", "choices", "selection", "resolution", "effects", "operators",
+    "argument_sources": {"helpers", "boundary", "returns", "choices", "selection", "resolution", "effects", "operators",
                          "callerIndex", "minParameter", "maxParameter", "minAllowed", "maxAllowed"},
     "boolean_outcomes": {"inputs", "nulls"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
-    "text_structure": {"model", "token", "quote", "escape", "open", "close"},
-    "input_influence": {"model", "mask", "nulls", "symbol", "region", "minimum",
+    "text_structure": {"helpers", "model", "token", "quote", "escape", "open", "close"},
+    "input_influence": {"helpers", "model", "mask", "nulls", "symbol", "region", "minimum",
                         "check", "token", "quote", "escape", "open", "close"},
     "object_paths": {"storage"},
-    "text_shape": {"region", "symbol", "minimum"},
+    "text_shape": {"helpers", "region", "symbol", "minimum"},
     "handle_state": {"model", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum"},
     "call_contexts": {"model", "entry", "entryFile", "other", "otherFile"},
     "receiver_identity": {"model"},

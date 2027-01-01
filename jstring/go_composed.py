@@ -18,10 +18,11 @@ def _type(node, *, result=False):
     return _TYPES[sort]
 
 
-def body(target):
+def body(target, statement=None):
     """Peel the statement and expression lists specific to the Go grammar."""
     fn = target.unit
-    statement = _one(_one(fn.child_by_field_name("body")))
+    if statement is None:
+        statement = _one(_one(fn.child_by_field_name("body")))
     expect(statement.type == "return_statement", "expected a single Go return")
     return _one(_one(statement)), [_type(p) for p in target.params], _type(fn, result=True)
 
@@ -56,7 +57,7 @@ _RESERVED = frozenset(b"""
 """.split())
 
 
-def check_types(flow, file, fn, selected, bindings, imports, tail, *, observe_argument=False):
+def check_types(flow, file, fn, selected, bindings, imports, tail, *, observe_argument=False, allow_exit=False):
     """Reject mismatches even on excluded rows and skipped Boolean operands."""
     name = fn.child_by_field_name("name")
     index = flow.resolver._index("go")
@@ -128,7 +129,11 @@ def check_types(flow, file, fn, selected, bindings, imports, tail, *, observe_ar
         elif kind == "if_statement":
             expect(expression(get("condition")) is bool, _SHAPE)
         elif kind == "return_statement":
-            expect(result and expression(_one(item)) is result, _SHAPE)
+            if allow_exit and result is None and terminal is not None:
+                # A bare return ends this path before observing the final argument.
+                expect(not children(item), _SHAPE)
+            else:
+                expect(result and expression(_one(item)) is result, _SHAPE)
         elif kind == "expression_statement":
             expect(item == tail and terminal is not None and result is None, _SHAPE)
             expression(terminal)
