@@ -1,4 +1,4 @@
-# source-flow 0.137.0
+# source-flow 0.138.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -7,6 +7,93 @@
 主要场景是 PR 增量检视。可以直接比较指定文件中的函数，在编辑器里按源码位置查询，或者沿用现有 ast-grep 规则，只求解命中位置关心的事实。输出中同时保留结论、源码位置和无法确认的原因，供人工或模型继续检视。
 
 **已有 ast-grep 规则时**，可以[直接读命中记录并比较 PR](docs/pr-guide.zh.md)。用 `source-flow capabilities --fact argument_sources` 查看[支持的选项](evaluation/quality/capabilities.md)。单版用 `decide --ast-grep`，对比 Git 提交用 `review --capture` 或 `review --match`。显式契约在两侧分别绑定。依赖外部假设、未求解或无法确认的结果仍需复核。
+
+| 要完成的工作 | 入口 |
+| --- | --- |
+| 用仓库中的四条命中跑通数据流 | [一分钟试用](#一分钟试用) |
+| 比较两个提交并生成模型上下文 | [PR 增量检视](#pr-增量检视) · [按问题缩小队列](docs/review-queue.zh.md) |
+| 从调用参数倒查值和依赖 | [实参追踪](docs/caller-components.zh.md) · [跨文件对象](#看一次跨文件的对象变化) |
+| 复用相同基线或辅助文件的语法 | [滚动基线](docs/rolling-base.zh.md) · [公共声明](evaluation/quality/scoped_signatures.md) |
+| 核对能力边界与实测结果 | [语言支持](#各语言支持范围) · [验证](#验证) · [已有证据和缺口](evaluation/quality/overview.md) |
+
+## 一分钟试用
+
+安装 Git 和 [uv](https://docs.astral.sh/uv/) 后，在终端执行以下命令。两个演示都只在内存中修改 Java 源码。无需安装 JDK、ast-grep 或 jq。
+
+```sh
+git clone https://github.com/OuYang-HX/source-flow.git
+cd source-flow
+uv sync --locked --python 3.12 --no-build --no-install-project
+uv run --no-sync python -m examples.dataflow_review
+uv run --no-sync python -m examples.program_facts
+```
+
+[第一个演示](examples/dataflow_review.py)复用仓库内的四条 ast-grep 匹配，修改无关局部量和另一个文件的辅助方法。两条记录保持不变，`mirrored` 受影响，`bounded` 只能得到 3 到 10 的区间。精简检视清单只保留后两条。
+
+```sh
+uv run --no-sync python -m jstring annotate --capture WIDTH --facts state,constraints \
+  examples/dataflow/Panel.java examples/dataflow/Layout.java < examples/dataflow/matches.ndjson
+```
+
+[第二个演示](examples/program_facts.py)在内存中把 `base` 从 4 改为 6，推得 `wide` 为 12。报告保留已改的 `Layout.columns` 和引用了同名定义的 `Screen.gridWidth`，过滤未变的 `Screen.showLabel`。
+
+单独查询[原文件中第 8 行的变量](examples/analysis/Layout.java#L8)，可以看到它的声明、读写位置和原值 8。
+
+```sh
+uv run --no-sync python -m jstring inspect examples/analysis/Layout.java \
+  --line 8 --column 16 --facts symbols,value
+```
+
+上面的命令只安装锁定的二进制依赖，直接运行本仓库的 Python 源码。没有适配当前平台的依赖包时，`--no-build` 会终止安装。Apple Silicon macOS、Linux x86-64 和 Windows x64 随仓库提供 ArkTS 解析包，其他平台需自行提供兼容的 ArkTS wheel 才能处理 `.ets`。见 [解析器来源](vendor/README.md)。已安装命令行入口的用户也可直接用 `jstring` 代替 `uv run --no-sync python -m jstring`。
+
+## PR 增量检视
+
+模型只需要待审上下文时，使用 `--format context` 或 `--format context-pages`。Python 接口的 [`review(..., pending_only=True)`](evaluation/quality/pending.md) 会保留完整统计，按原顺序只返回待审记录，包含未决和无法配对的项。
+
+`review --units` 会尝试复用未变函数。`--stats` 将实际求解、复用和缓存命中次数作为一行 JSON 写到标准错误。需要在多次运行之间保留部分无值事实时，可显式指定 `--cache-dir`。见[复用条件与缓存边界](evaluation/dataflow.md#增量复用)。在同一进程重复比较相同基线时，可显式传入 [`PreparedBase`](evaluation/review.md#多次比较同一个基线)。
+
+直接使用两个本地提交和显式文件清单，默认比较结构、符号、控制流、变量活跃性和调用候选。无需生成任何匹配记录。
+
+```sh
+uv run --no-sync python -m jstring review --units --base HEAD~1 --head HEAD \
+  --format context-pages -- examples/analysis/Layout.java examples/analysis/Screen.java
+```
+
+也可以先用已有的 ast-grep 规则选定位置，再比较这些位置在两个版本里的求值结果和依据。只有位置、作用域、已知候选集合及证据都对应得上，记录才会退出待复核清单。未知、证据不完整和无法配对的记录都会保留。可以把清单交给人工或大模型继续检视，工具本身不调用模型。
+
+从仓库根目录执行[演示](examples/review.py)。它在内存中只改一个定义，调用方一行都不改。
+
+```sh
+uv run --no-sync python -m examples.review
+```
+
+在 16 条已有记录中，10 条事实未变，5 条仍然未知，1 条受影响。报告把变化定位到 [panel.py 第 5 行](examples/linked/py/panel.py#L5)，标题从「【今日简报】」变为「【明日简报】」。
+
+要接入 Git，可以先用同一个提交做对照，确认 11 条稳定记录被排除，5 条未知仍在待复核清单里。
+
+```sh
+uv run --no-sync python -m jstring review --base HEAD --head HEAD \
+  --after examples/linked/matches.ndjson --capture TITLE \
+  --format context-pages examples/linked/*/*
+```
+
+默认先验证各页，再逐页写出。`--format context-pages --spool-pages` 允许较大输出暂存到系统临时目录，适合能接受本地临时文件的环境。
+
+安装命令行入口后可用 `source-flow` 或 `jstring`。详见 [PR 接入、输出格式与性能](evaluation/review.md)。检视范围由命中记录和显式文件清单共同决定。工具不会自动查找所有受影响的调用方。
+
+## 看一次跨文件的对象变化
+
+运行[Java 示例](examples/interproc_review.py)。示例在内存中改动 [Layout.choose](examples/interproc/Layout.java#L11)，让它在选中分支返回新对象。[Panel.preview](examples/interproc/Panel.java#L12) 的代码完全相同，`resize(shown)` 对 `original` 的影响却变了。
+
+```sh
+uv run --no-sync python -m examples.interproc_review
+uv run --no-sync python -m jstring inspect examples/interproc/Panel.java \
+  --line 16 --column 11 --unit --facts aliases --with-source examples/interproc/Layout.java
+```
+
+第一条命令同时展示数值求解、形参角色和两版检视。第二条查看原版本的完整别名证据。检视中能看到 `Panel.preview` 标为 `impacted`，而无关的 `Panel.columns` 仍为 `unchanged`。
+
+## 按问题选择分析
 
 **查看可复核的练习和缺口时**，用 [概览命令](evaluation/quality/overview.md) 按语法、所需证据和 CWE 编号查阅。只合并离线结果，不会启动扫描。教学计分、条件事实和语法对照分别统计。
 
@@ -153,83 +240,6 @@
 扩展分析均按需启用。`inspect` 默认仍返回前六项，`review --units` 默认仍比较前五项。已有 ast-grep 批次可以按规则加 `--facts aliases` 或 `--facts interproc`。参见[跨过程与对象分析指南](evaluation/interproc.md)中的语言范围、性能对照及输出示例。
 
 `--facts all` 保留 0.12 的 16 项常用事实。`--facts full` 才会同时请求专项分析。建议只选需要的事实，例如 `--facts slice,callers`。选中的任一事实缺乏证据，记录都会保留复核。架构约定另用 [Architecture](evaluation/quality/architecture.md) 接收显式设计文档。见[专项分析的实验和反例](evaluation/quality/advanced.md)。
-
-## 一分钟试用
-
-安装 Git 和 [uv](https://docs.astral.sh/uv/) 后，在终端执行以下命令。两个演示都只在内存中修改 Java 源码。无需安装 JDK、ast-grep 或 jq。
-
-```sh
-git clone https://github.com/OuYang-HX/source-flow.git
-cd source-flow
-uv sync --locked --python 3.12 --no-build --no-install-project
-uv run --no-sync python -m examples.dataflow_review
-uv run --no-sync python -m examples.program_facts
-```
-
-[第一个演示](examples/dataflow_review.py)复用仓库内的四条 ast-grep 匹配，修改无关局部量和另一个文件的辅助方法。两条记录保持不变，`mirrored` 受影响，`bounded` 只能得到 3 到 10 的区间。精简检视清单只保留后两条。
-
-```sh
-uv run --no-sync python -m jstring annotate --capture WIDTH --facts state,constraints \
-  examples/dataflow/Panel.java examples/dataflow/Layout.java < examples/dataflow/matches.ndjson
-```
-
-[第二个演示](examples/program_facts.py)在内存中把 `base` 从 4 改为 6，推得 `wide` 为 12。报告保留已改的 `Layout.columns` 和引用了同名定义的 `Screen.gridWidth`，过滤未变的 `Screen.showLabel`。
-
-单独查询[原文件中第 8 行的变量](examples/analysis/Layout.java#L8)，可以看到它的声明、读写位置和原值 8。
-
-```sh
-uv run --no-sync python -m jstring inspect examples/analysis/Layout.java \
-  --line 8 --column 16 --facts symbols,value
-```
-
-上面的命令只安装锁定的二进制依赖，直接运行本仓库的 Python 源码。没有适配当前平台的依赖包时，`--no-build` 会终止安装。Apple Silicon macOS、Linux x86-64 和 Windows x64 随仓库提供 ArkTS 解析包，其他平台需自行提供兼容的 ArkTS wheel 才能处理 `.ets`。见 [解析器来源](vendor/README.md)。已安装命令行入口的用户也可直接用 `jstring` 代替 `uv run --no-sync python -m jstring`。
-
-## 看一次跨文件的对象变化
-
-运行[Java 示例](examples/interproc_review.py)。示例在内存中改动 [Layout.choose](examples/interproc/Layout.java#L11)，让它在选中分支返回新对象。[Panel.preview](examples/interproc/Panel.java#L12) 的代码完全相同，`resize(shown)` 对 `original` 的影响却变了。
-
-```sh
-uv run --no-sync python -m examples.interproc_review
-uv run --no-sync python -m jstring inspect examples/interproc/Panel.java \
-  --line 16 --column 11 --unit --facts aliases --with-source examples/interproc/Layout.java
-```
-
-第一条命令同时展示数值求解、形参角色和两版检视。第二条查看原版本的完整别名证据。检视中能看到 `Panel.preview` 标为 `impacted`，而无关的 `Panel.columns` 仍为 `unchanged`。
-
-## PR 增量检视
-
-模型只需要待审上下文时，使用 `--format context` 或 `--format context-pages`。Python 接口的 [`review(..., pending_only=True)`](evaluation/quality/pending.md) 会保留完整统计，按原顺序只返回待审记录，包含未决和无法配对的项。
-
-`review --units` 会尝试复用未变函数。`--stats` 将实际求解、复用和缓存命中次数作为一行 JSON 写到标准错误。需要在多次运行之间保留部分无值事实时，可显式指定 `--cache-dir`。见[复用条件与缓存边界](evaluation/dataflow.md#增量复用)。在同一进程重复比较相同基线时，可显式传入 [`PreparedBase`](evaluation/review.md#多次比较同一个基线)。
-
-直接使用两个本地提交和显式文件清单，默认比较结构、符号、控制流、变量活跃性和调用候选。无需生成任何匹配记录。
-
-```sh
-uv run --no-sync python -m jstring review --units --base HEAD~1 --head HEAD \
-  --format context-pages -- examples/analysis/Layout.java examples/analysis/Screen.java
-```
-
-也可以先用已有的 ast-grep 规则选定位置，再比较这些位置在两个版本里的求值结果和依据。只有位置、作用域、已知候选集合及证据都对应得上，记录才会退出待复核清单。未知、证据不完整和无法配对的记录都会保留。可以把清单交给人工或大模型继续检视，工具本身不调用模型。
-
-从仓库根目录执行[演示](examples/review.py)。它在内存中只改一个定义，调用方一行都不改。
-
-```sh
-uv run --no-sync python -m examples.review
-```
-
-在 16 条已有记录中，10 条事实未变，5 条仍然未知，1 条受影响。报告把变化定位到 [panel.py 第 5 行](examples/linked/py/panel.py#L5)，标题从「【今日简报】」变为「【明日简报】」。
-
-要接入 Git，可以先用同一个提交做对照，确认 11 条稳定记录被排除，5 条未知仍在待复核清单里。
-
-```sh
-uv run --no-sync python -m jstring review --base HEAD --head HEAD \
-  --after examples/linked/matches.ndjson --capture TITLE \
-  --format context-pages examples/linked/*/*
-```
-
-默认先验证各页，再逐页写出。`--format context-pages --spool-pages` 允许较大输出暂存到系统临时目录，适合能接受本地临时文件的环境。
-
-安装命令行入口后可用 `source-flow` 或 `jstring`。详见 [PR 接入、输出格式与性能](evaluation/review.md)。检视范围由命中记录和显式文件清单共同决定。工具不会自动查找所有受影响的调用方。
 
 ## 同一次选择决定多段文字
 
@@ -471,11 +481,14 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-[原始证据表](evaluation/quality/results/easel/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。运行 `python -m evaluation.quality.layers` 查看最新统计，或 `python -m evaluation.quality.layers 1094 --language sql` 核对某个位置的契约和来源。0.79 按最强证据去重后，210 个编号至少有一项练习，其中公开教学专项计分 7、条件事实 126、仅语法例对 77。其余 747 个编号仍没有练习。原始表和 `gaps` 保留历史统计。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
+[原始证据表](evaluation/quality/results/easel/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。运行 `python -m evaluation.quality.layers` 查看最新统计，或 `python -m evaluation.quality.layers 1094 --language sql` 核对某个位置的契约和来源。0.138 按最强证据去重后，291 个编号至少有一项练习，其中公开教学专项计分 7、条件事实 208、仅语法例对 76。其余 666 个编号仍没有练习。原始表和 `gaps` 保留历史统计。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
 
 [固定 6 类 Java 场景的同口径对照](evaluation/quality/numeric.md)中，ast-grep 初筛后送审 47,669 项，接入默认数据流后送审 42,385 项，可选位宽与作用域分析进一步减到 39,891 项。后一组依靠场景回退保留 13,592 个原正例。取消回退、只看精确命中会漏掉 25 个，仍有 26,299 个反例进入队列。这是教学样例中的实验配置。不同编号的评分分母和单位各自独立。
 
 ### 历次对照
+
+<details>
+<summary>展开各版本方法、输入与旧结果</summary>
 
 **PR 计时的口径**　[统一基准](evaluation/quality/benchmark.py)在一个 Python 文件里改动 100 个函数中的一个，显式执行 `review(..., facts="state")`。早期记录和冻结方案里把这一组简称为“默认 PR”，容易与不传事实选项时的行为混淆。实际 `review --units` 默认查询 `syntax,symbols,control,flow,calls`。下方的 `state` 计时只适用于前一种工作量。旧输入、计时、评分和登记文件均保留。
 
@@ -602,6 +615,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.138 快照内复用成员和签名](evaluation/quality/scoped_signatures.md) 用一个 Java 词法索引回答接收者声明问题，按原预算复用只读声明。Linux 395 份检视的完整报告与 0.137 一致。
 
 [0.137 词法作用域与公共语法复用](evaluation/quality/scoped_signatures.md) 可给 `review` 传 `prepared_head`。395 对检视中，计入准备的总耗时 Linux 降 29.3%、Windows 降 32.0%，单次冷分析有额外成本。
 
@@ -738,6 +753,10 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.72 合并测量](evaluation/quality/trellis.md)中，十种过程语言的 420 道普通来源题按“有开放形参或未决就复核”计，待审从 420 降到 240。16 对 SQL 变更未能配对，保留双侧记录。另测单文件 100 个函数改 1 个的 `state` 比较，Linux A 上 192 对中位耗时 19.209 毫秒，不含 Git、扫描器和进程启动。
 
 [0.71 合并测量](evaluation/quality/paired.md)中，180 个普通文本问题有 90 个可变、90 个固定。按“可变或未决就复核”的约定，组合求值将这一组的待审数从 180 降至 90。另有 120 对普通 PR，单看分组会漏掉 36 对变化，按输入逐行比较后都识别出来。这项比较只提供事实，实际队列不变。多组件可达性组的 72 个普通问题有 4 个与预存行号不符。
+
+</details>
+
+### 复现与基准
 
 函数复用、按需数据流和新旧版本对照见 [0.12.0 基准](evaluation/dataflow.md#性能复现)。跨过程与别名的历史对照见 [0.8.0 基准](evaluation/interproc.md#性能复现)。函数级检视见 [0.7.0 基准](evaluation/analysis.md#性能复现)。原字符串双版本检视见 [0.6.0 增量检视实测](evaluation/review.md#性能复现)。单版本求值的历史耗时和峰值内存见 [0.5.0 性能对照](evaluation/performance.md)。
 

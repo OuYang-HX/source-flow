@@ -13,6 +13,15 @@ class RepeatedDeclarations(TestCase):
                 return stamp
             self.assertEqual(semantic(""),semantic("windows-"))
 
+    def test_shared_declaration_tables_do_not_change_results(self):
+        for filename in ("checks.json","reuse.json"):
+            def semantic(prefix):
+                stamp = scoped.read(scoped.ROOT/(prefix+filename))
+                stamp.pop("engine")
+                stamp.get("timing",stamp).pop("timesNs")
+                return stamp
+            self.assertEqual(semantic(""),semantic("shared-"))
+
     def test_evidence_and_report_equality(self):
         self.assertEqual(scoped.read(scoped.ROOT/"checks.json")["raw"],
                          "e2e475fc907446797348c195a242f96867f7effc21f90c5abaf33c23a7d2a503")

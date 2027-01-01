@@ -71,3 +71,15 @@ python -m jstring review --head HEAD --after hits.json --match \
 要求原始匹配覆盖完整的调用表达式。同一条规则也可用 `--capture` 指定完整调用。指定入口缺失时继续保留。上下文每条路径给出最靠近入口的至多三处调用位置，超出时单列 `omittedCalls`。完整路径仍可从原报告查看。
 
 对新增条目仅核对当前版本，对涉及两个版本的条目要求双方都确认关系不存在。只要任一侧存在、未决、条件不一致或配对不完整，就继续检视。配置入口时先核实快照及直接调用假设。详见[问题边界](../evaluation/quality/context.md)和[实测结果](../evaluation/quality/context_queue.md)。
+
+## Java 独立调用的返回类型
+
+已有方法声明的位置时，`--match` 选中整个方法，显式提供相关类型的源码，按[返回类型证据](../evaluation/quality/signatures.md)筛选。
+
+```sh
+python -m jstring review --match --after methods.ndjson \
+  --facts routine_profile --contract '{"group":"snapshot-results"}' \
+  --queue discarded-result --format context-pages -- Drawing.java Brush.java
+```
+
+队列只暂缓有独立调用、且每一条都能证明确实返回 void 的方法。若声明缺失、候选返回类别冲突或存在未解决的接收者，继续复核。两个版本中任一版本保留疑问就会留下记录。

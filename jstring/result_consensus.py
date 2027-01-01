@@ -6,9 +6,10 @@ root contributes no overloads. No attempt is made to rank conversions.
 
 from __future__ import annotations
 
+from types import MappingProxyType
+
 from tree_sitter import Node
 
-from .bindings import Bindings
 from .direct_calls import Unresolved, arguments, parameters
 from .java_scopes import JavaScopes
 from .model import children
@@ -49,23 +50,45 @@ class ConsensusResults:
         self._remaining -= amount
         _require(self._remaining >= 0, "budget")
 
+    def _reuse(self, cache, limit, key, build):
+        saved = cache.get(key)
+        if saved is not None:
+            costs, result = saved
+            for amount in costs:
+                self._charge(amount)
+            return result
+        costs = []
+
+        def charge(amount):
+            self._charge(amount)
+            costs.append(amount)
+
+        result = build(key, charge)
+        if len(cache) < limit:
+            cache[key] = tuple(costs), result
+        return result
+
+    @staticmethod
+    def _build_members(owner, charge):
+        body = owner.child_by_field_name("body")
+        _require(body and body.child_count <= 512, "budget")
+        charge(body.child_count + 1)
+        fields, methods = set(), {}
+        for member in children(body):
+            _require(member.type not in _TYPES, "nested-type")
+            if member.type == "field_declaration":
+                charge(member.child_count)
+                for decl in member.children_by_field_name("declarator"):
+                    fields.add(_name(decl.child_by_field_name("name")))
+            elif member.type == "method_declaration":
+                name = _name(member.child_by_field_name("name"))
+                methods.setdefault(name, []).append(member)
+        return frozenset(fields), MappingProxyType({k: tuple(v) for k, v in methods.items()})
+
     def _members(self, owner):
         if owner not in self._classes:
             _require(len(self._classes) < 48, "budget")
-            body = owner.child_by_field_name("body")
-            _require(body and body.child_count <= 512, "budget")
-            self._charge(body.child_count + 1)
-            fields, methods = set(), {}
-            for member in children(body):
-                _require(member.type not in _TYPES, "nested-type")
-                if member.type == "field_declaration":
-                    self._charge(member.child_count)
-                    for decl in member.children_by_field_name("declarator"):
-                        fields.add(_name(decl.child_by_field_name("name")))
-                elif member.type == "method_declaration":
-                    name = _name(member.child_by_field_name("name"))
-                    methods.setdefault(name, []).append(member)
-            self._classes[owner] = fields, methods
+            self._classes[owner] = self._reuse(self._owners._member_cache, 256, owner, self._build_members)
         return self._classes[owner]
 
     def _line(self, owner):
@@ -86,12 +109,11 @@ class ConsensusResults:
         self._owner = self._owners.owner(self._file, method)
         parameters(method, "java")
         self._static = "static" in _modifiers(method)
-        self._bindings = Bindings(method, "java", max_nodes=8192)
-        _require(not self._bindings.exhausted, "budget")
-        _require("nested declaration omitted" not in self._bindings.issues, "nested-scope")
-        # Stores and unrelated scopes may invalidate a value proof without
-        # altering the declared type visible at this particular receiver.
-        self._lexical = JavaScopes(method) if self._bindings.issues else None
+        # Return shape needs only the declaration visible here, not a full
+        # value and write index. Keep the same nested-declaration boundary.
+        self._body = method.child_by_field_name("body")
+        self._lexical = JavaScopes(method)
+        _require(not self._lexical.has_nested, "nested-scope")
         self._caller = self._line(self._owner)
         self._fields = set()
         for owner in self._caller:
@@ -141,33 +163,38 @@ class ConsensusResults:
         _require(base.type == "identifier", "receiver-form")
         name = _name(base)
         _require(name not in self._fields, "shadowed")
-        decl = self._lexical.lookup(base) if self._lexical else self._bindings.declaration(base)
+        decl = self._lexical.lookup(base)
         if decl is not None:
             return self._line(self._local(base, decl)), False
         return self._line(self._resolve(name)), True
 
+    @staticmethod
+    def _build_signature(method, charge):
+        charge(1 + method.child_count)
+        params = method.child_by_field_name("parameters")
+        _require(params and not method.child_by_field_name("type_parameters"), "signature")
+        charge(params.descendant_count)
+        names = parameters(method, "java", declaration=True)
+        hint = method.child_by_field_name("type")
+        _require(hint and not method.child_by_field_name("dimensions"), "signature")
+        for item in children(method):
+            if item.type == "modifiers":
+                charge(item.child_count)
+        mods = _modifiers(method)
+        _require(method.child_by_field_name("body") or "abstract" in mods, "signature")
+        return len(names), frozenset(mods), hint
+
     def _signature(self, method):
         if method not in self._signatures:
-            self._charge(1 + method.child_count)
-            params = method.child_by_field_name("parameters")
-            _require(params and not method.child_by_field_name("type_parameters"), "signature")
-            self._charge(params.descendant_count)
-            names = parameters(method, "java", declaration=True)
-            hint = method.child_by_field_name("type")
-            _require(hint and not method.child_by_field_name("dimensions"), "signature")
-            for item in children(method):
-                if item.type == "modifiers":
-                    self._charge(item.child_count)
-            mods = _modifiers(method)
-            _require(method.child_by_field_name("body") or "abstract" in mods, "signature")
-            self._signatures[method] = len(names), mods, hint
+            self._signatures[method] = self._reuse(
+                self._owners._signature_cache, 2048, method, self._build_signature)
         return self._signatures[method]
 
     def _lookup(self, invocation):
         current = invocation
         for _ in range(96):
             self._charge(1)
-            if current == self._bindings.body:
+            if current == self._body:
                 break
             _require(current and current.type not in _TYPES and current.type not in {
                 "class_body", "method_declaration", "constructor_declaration", "lambda_expression",

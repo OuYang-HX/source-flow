@@ -32,6 +32,7 @@ class JavaScopes:
     def __init__(self, method: Node):
         self._method = method
         self._ready = None
+        self._nested = False
         self._uses = set()
         self._entries = {}
         self._overflow = set()
@@ -122,8 +123,10 @@ class JavaScopes:
             _require(depth <= _DEPTH, "Java scope depth exceeded")
             kind = node.type
             if kind in _NESTED:
+                self._nested = True
                 continue
             if kind in _TYPES:
+                self._nested = True
                 self._record(node.child_by_field_name("name"), node.start_byte, block.end_byte,
                              uncertain=True)
                 continue
@@ -150,15 +153,26 @@ class JavaScopes:
                 for name in children(node):
                     if name.type == "identifier":
                         self._record(name, name.start_byte, block.end_byte, uncertain=True)
-            stack.extend((child, block, depth + 1) for child in children(node))
+            if node.named_child_count:
+                stack.extend((child, block, depth + 1) for child in children(node))
 
-    def lookup(self, use: Node) -> Node | None:
-        """Return a declaration identifier, or None only for a proven nonlocal name."""
+    def _ensure(self):
         if self._ready is None:
             self._ready = False
             self._build()
             self._ready = True
-        _require(self._ready and isinstance(use, Node) and use.type == "identifier" and use in self._uses)
+        _require(self._ready)
+
+    @property
+    def has_nested(self):
+        """Other queries may need to rule out captured or local type names."""
+        self._ensure()
+        return self._nested
+
+    def lookup(self, use: Node) -> Node | None:
+        """Return a declaration identifier, or None only for a proven nonlocal name."""
+        self._ensure()
+        _require(isinstance(use, Node) and use.type == "identifier" and use in self._uses)
         key = text(use)
         _require(key not in self._overflow, "Java name candidate limit exceeded")
         matches = [name for start, end, name in self._entries.get(key, ())

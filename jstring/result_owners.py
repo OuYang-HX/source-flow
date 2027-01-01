@@ -40,6 +40,10 @@ class ResultOwners:
         self._public = set()
         self._scopes = {}
         self._by_name = {}
+        # Successful immutable declaration facts and their original charge steps.
+        # Never retain a query, a bound builder, or a rejection in this snapshot.
+        self._member_cache = {}
+        self._signature_cache = {}
 
     def _load(self):
         if self._ready is not None:
