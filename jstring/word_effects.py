@@ -37,7 +37,8 @@ def _state_map(items,width):
 
 
 class _Effects:
-    def __init__(self,nodes,proof,*,guards=None):
+    def __init__(self,nodes,proof,*,guards=None,project=True):
+        self.project = project
         self.nodes = nodes
         self.remaining = _LIMIT
         self.count = 0
@@ -46,9 +47,11 @@ class _Effects:
         _need(type(proof) is dict and proof.keys()=={"accepting","initial","generators","literals"})
         flags,initial = proof["accepting"],proof["initial"]
         _need(type(flags) is str and 1<=len(flags)<=16 and all(x in "01" for x in flags))
-        self.width = len(flags)
+        self.output = self.width = len(flags)
         _need(type(initial) is int and 0<=initial<self.width)
         self.guards,self.feasible = [],0
+        self.projected,self.max_maps = 0,0
+        self.partitions = {}
         if guards is not None:
             self.path(guards)
         self.initial = initial
@@ -180,30 +183,41 @@ class _Effects:
                 use(child,uses[i])
         return code,tuple(repeated)
 
-    def outcome(self,roots,code,repeated):
+    def variants(self,code,repeated):
         choices = self.monoid() if repeated else ()
         size = len(choices)**len(repeated) if repeated else 1
         _limit(self.count+size<=_ROWS)
         self.spend(size*len(code))
         self.count += size
-        ends = 0
         for variant in product(choices,repeat=len(repeated)):
-            values = dict(zip(repeated,variant,strict=True))
+            yield dict(zip(repeated,variant,strict=True))
+
+    def outcome(self,roots,code,repeated):
+        variants = None
+        if self.guards and self.project:
+            from .word_projection import plan
+            variants = plan(self,roots,code,repeated)
+        direct = variants is not None
+        width = self.output if direct else self.width
+        if not direct:
+            variants = self.variants(code,repeated)
+        ends = 0
+        for values in variants:
             for key,refs in code.items():
                 if not refs:
                     if key in self.fixed:
-                        values[key] = self.fixed[key]
+                        values[key] = self.fixed[key][:width]
                     elif self.nodes[key]["kind"]=="text-join":
-                        values[key] = tuple(1<<i for i in range(self.width))
+                        values[key] = tuple(1<<i for i in range(width))
                     elif key not in values:
-                        values[key] = self.free()
+                        values[key] = self.free()[:width]
                 else:
                     states = values[refs[0]]
                     for ref in refs[1:]:
                         right = values[ref]
                         states = tuple(self.advance(row,right) for row in states)
                     values[key] = states
-            if self.guards and not self.allowed(values):
+            if self.guards and not direct and not self.allowed(values):
                 continue
             self.feasible += 1
             states = 1<<self.initial
@@ -216,8 +230,8 @@ class _Effects:
         return "never" if not ends & self.final else "mixed" if ends & ~self.final else "always"
 
 
-def solve(nodes,roots,proof,*,guards=None):
-    model = _Effects(nodes,proof,guards=guards)
+def solve(nodes,roots,proof,*,guards=None,project=True):
+    model = _Effects(nodes,proof,guards=guards,project=project)
     outcomes,repeats = [],[]
     for code,repeated in vectors(model,roots,"word effects"):
         outcomes.append(model.outcome(roots,code,repeated))
@@ -225,5 +239,7 @@ def solve(nodes,roots,proof,*,guards=None):
     if not model.feasible:
         raise Unsupported("no caller tuple reaches the text observation")
     extra = {} if guards is None else dict(feasible=model.feasible,guardTests=len(model.guards))
+    if model.projected:
+        extra["projectedStates"] = model.projected
     return dict(**extra,outcomes=outcomes,repeated=repeats,callerCases=len(outcomes),
-                combinations=model.count,transformations=len(model.classes or ()))
+                combinations=model.count,transformations=max(model.max_maps,len(model.classes or ())))

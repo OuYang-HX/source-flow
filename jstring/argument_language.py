@@ -231,13 +231,16 @@ def check(f,side,path):
             return fail
         guards = f["guards"]
     try:
-        result = solve(nodes,roots,f.get("proof"),guards=guards)
+        # Replay the representation that supplied the counts. Earlier receipts
+        # used full transformations on every guarded input.
+        result = solve(nodes,roots,f.get("proof"),guards=guards,project="projectedStates" in f)
         if guards and any(t["site"]["file"]!=path or
                           t["site"]["byteOffset"]["end"]>site["byteOffset"]["start"]
                           or nodes[t["node"]]["site"]["file"]!=path for t in guards["tests"]):
             return fail
     except (Exhausted,Unsupported,RecursionError):
         return fail
-    if any(f.get(k)!=v for k,v in result.items()) or matches(q,result["outcomes"]):
+    if (("projectedStates" in f and (type(f["projectedStates"]) is not int or "projectedStates" not in result))
+            or any(f.get(k)!=v for k,v in result.items()) or matches(q,result["outcomes"])):
         return fail
     return None,(key,choice,q)
