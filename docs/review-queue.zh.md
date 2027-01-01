@@ -59,3 +59,15 @@ python -m jstring review --head HEAD --after hits.json --capture X \
 两个闭区间均须由用户明确给出。只在各待比较侧都证明落在区间内时暂缓。超出、未知、选区不匹配或报告不完整的条目继续检视。原报告和原投票保留。默认上下文只有关系 `within`、`below`、`above`、`extends` 或 `unknown`。查看具体端点时去掉队列参数，使用 `--format report --include-values`。
 
 同一输入可有来源和数值两个问题。例如 `x - x + 3` 在普通有符号小整数约定下恒为 3，但仍读取形参 `x`，两个队列的保留结论可能不同。区间约定必须覆盖实际输入，并保证普通整数语义。详见[投影假设和测量](../evaluation/quality/linear.md)。
+
+## 指定入口能否走到当前调用
+
+```sh
+python -m jstring review --head HEAD --after hits.json --match \
+  --facts call_contexts --contract '{"model":"entry","entry":"tick"}' \
+  --queue call-contexts --format context-pages -- sketch.py
+```
+
+要求原始匹配覆盖完整的调用表达式。同一条规则也可用 `--capture` 指定完整调用。指定入口缺失时继续保留。上下文每条路径给出最靠近入口的至多三处调用位置，超出时单列 `omittedCalls`。完整路径仍可从原报告查看。
+
+对新增条目仅核对当前版本，对涉及两个版本的条目要求双方都确认关系不存在。只要任一侧存在、未决、条件不一致或配对不完整，就继续检视。配置入口时先核实快照及直接调用假设。详见[问题边界](../evaluation/quality/context.md)和[实测结果](../evaluation/quality/context_queue.md)。

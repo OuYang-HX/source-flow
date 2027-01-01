@@ -99,12 +99,21 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("names", nargs="*")
     parser.add_argument("--all", action="store_true")
+    parser.add_argument("--changed", nargs="+", metavar="PATH", help="suggest and run affected tests")
     parser.add_argument("--log", help="write full output to a new local file")
     args = parser.parse_args(argv)
-    if args.all == bool(args.names):
-        parser.error("provide unittest names or --all exclusively")
+    if sum((args.all, bool(args.names), bool(args.changed))) != 1:
+        parser.error("provide unittest names, --changed paths or --all exclusively")
 
     started = perf_counter()
+    if args.changed:
+        from evaluation.affected import suggest
+        try:
+            args.names = list(suggest(args.changed))
+        except (OSError, ValueError, SyntaxError) as exc:
+            parser.error(str(exc))
+        if not args.names:
+            parser.error("no affected test modules found")
     try:
         with capture(args.log) as output:
             result = Result(output if args.log else None)

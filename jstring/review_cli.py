@@ -48,7 +48,7 @@ def add_review(commands):
     mapping.add_argument("--capture", help="single capture name, e.g. TITLE")
     mapping.add_argument("--bindings", help="JSON mapping each ruleId to a capture name")
     cmd.add_argument("--format", choices=("report", "context", "context-pages"), default="report")
-    cmd.add_argument("--queue", choices=("boolean-change", "text-change", "argument-inputs", "argument-bounds"),
+    cmd.add_argument("--queue", choices=("boolean-change", "text-change", "argument-inputs", "argument-bounds", "call-contexts"),
                      help="context output only, defer answers to the selected question")
     cmd.add_argument("--spool-pages", action="store_true",
                      help="allow temporary files for context-pages output over 256 KiB")
@@ -126,6 +126,11 @@ def _run(args) -> int:
         remaining -= len(args.contract.encode("utf-8"))
         if remaining < 0:
             raise ValueError("JSON input byte limit exceeded")
+
+    if args.queue == "call-contexts" and (
+            args.format == "report" or args.facts != "call_contexts" or not isinstance(contract, dict)
+            or args.align_boolean_inputs or args.align_text_parameters):
+        raise ValueError("--queue call-contexts requires a call_contexts contract and context output")
 
     if args.queue in ("argument-inputs", "argument-bounds") and (
             args.format == "report" or args.facts != "argument_sources" or not isinstance(contract, dict)

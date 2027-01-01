@@ -1,17 +1,13 @@
 """Select unresolved input or interval questions over internal component DAGs."""
 from __future__ import annotations
 
-from collections import Counter
-
-from .languages import LANGUAGES
 from .local_components import _LINKS, _NODES
-from .review_queue import _clear, _consistent
+from .review_queue import _clear
 
 _SCOPES = ("function-components", "function-return-components", "snapshot-return-components")
 _UNARY = ("read", "unary", "group", "return-argument", "call-return", "incoming-parameter")
 _PAIR = ("plus", "binary")
 _LITERALS = ("integer", "boolean", "null", "float", "string")
-_CONDITIONAL = "-argument_sources-conditional-domain"
 
 
 def _site(site):
@@ -131,74 +127,24 @@ def _in_bounds(f):
     return None
 
 
-def _retain(item, bounds=False):
-    path, status = item.get("file"), item.get("status")
-    if (not _clear(item) or type(path) is not str or not path
-            or status not in ("added", "changed", "unresolved")):
-        return "unverified"
-    sides = ("after",) if status == "added" else ("after", "before")
-    if status == "added" and "before" in item:
-        return "unverified"
-    expected = {s + _CONDITIONAL for s in sides}
-    allowed = expected | ({"added"} if status == "added" else {
-        "edited-selection", "scope-changed", "position-not-mapped", "argument_sources-changed"})
-    reasons = item.get("reasons")
-    if type(reasons) is not list or not all(type(r) is str for r in reasons):
-        return "unverified"
-    model = None
-    for key in sides:
-        side = item.get(key)
-        if (not _clear(side) or side.get("file", path) != path or type(side.get("language")) is not str
-                or side["language"] not in LANGUAGES or type(side.get("facts")) is not dict
-                or side["facts"].keys() != {"argument_sources"}):
-            return "unverified"
-        f = side["facts"]["argument_sources"]
-        if (not _clear(f) or f.get("kind") != "argument-sources" or f.get("complete") is not True
-                or f.get("status") != "solved" or f.get("reasons") != []):
-            return "unknown"
-        if (f.get("selection") != "argument" or f.get("scope") not in _SCOPES
-                or type(f.get("assumptions")) is not list or not f["assumptions"]
-                or not all(type(a) is str and a for a in f["assumptions"])):
-            return "unverified"
-        here = (side["language"], f["scope"], f["assumptions"])
+def select_inputs(report, *, bounds=False):
+    from .review_questions import select_question
+
+    def check(f, side, path):
+        if f.get("selection") != "argument" or f.get("scope") not in _SCOPES:
+            return "unverified", None
+        model = (f["scope"],)
         if bounds:
             reason = _in_bounds(f)
             if reason is not None:
-                return reason
+                return reason, None
             info = f["integerBounds"]
-            here += (info.get("parameter"), info.get("allowed"))
+            model += (info.get("parameter"), info.get("allowed"))
         elif f.get("comparison") in ("parameter-component", "mixed"):
-            return "input"
+            return "input", None
         elif f.get("comparison") != "literal-only":
-            return "unknown"
-        if model is not None and model != here:
-            return "unverified"
-        model = here
-        reason = _graph(f, path, side.get("byteOffset"), bounds)
-        if reason is not None:
-            return reason
-    if (len(reasons) != len(set(reasons)) or not expected <= set(reasons) <= allowed
-            or status == "added" and "added" not in reasons):
-        return "unverified"
-    return None
+            return "unknown", None
+        return _graph(f, path, side.get("byteOffset"), bounds), model
 
-
-def select_inputs(report, *, bounds=False):
     question = "argument-bounds" if bounds else "argument-inputs"
-    if (type(report) is not dict or report.get("mode") not in ("mapped", "paired", "snapshot")
-            or report.get("analyses") != ["argument_sources"] or report.get("contractApplied") is not True
-            or "textAlignment" in report or "booleanAlignment" in report or type(report.get("items")) is not list
-            or any(type(i) is not dict for i in report["items"])):
-        raise ValueError(f"{question} requires a component review of selected arguments")
-    pending = [i for i in report["items"] if i.get("needsReview") is not False]
-    valid = (type(report.get("schemaVersion")) is int and report["schemaVersion"] == 2
-             and _consistent(report, pending)
-             and (report["mode"] != "snapshot" or all(i["status"] == "added" for i in pending)))
-    selected, reasons = [], Counter()
-    for item in pending:
-        reason = _retain(item, bounds) if valid else "unverified"
-        if reason:
-            selected.append(item)
-            reasons[reason] += 1
-    return selected, dict(question=question, pending=len(pending), selected=len(selected),
-                          deferred=len(pending)-len(selected), retainedByReason=dict(reasons))
+    return select_question(report, "argument_sources", question, check)
