@@ -237,7 +237,7 @@ def check(f,side,path):
     from .review_observations import _point
     if f.get("comparison")=="present":
         return "match",None
-    if f.get("model") in ("ancestry","privateFields"):
+    if f.get("model") in ("ancestry","privateFields","parentCall"):
         from .java_ancestry import check as java_check
         return java_check(f,side,path)
     fail = "unverified",None

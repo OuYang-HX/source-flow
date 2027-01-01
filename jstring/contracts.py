@@ -404,7 +404,7 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "class_hierarchy":
         from .class_hierarchy import METRICS, POLICIES, describe
         model = obj.get("model")
-        if model in ("ancestry","privateFields"):
+        if model in ("ancestry","privateFields","parentCall"):
             from .java_ancestry import describe, bind
             return describe, bind(obj)
         _require(type(model) is str and model in METRICS + POLICIES, "expected a class question")

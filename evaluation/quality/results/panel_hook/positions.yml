@@ -1,0 +1,6 @@
+id: type-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: class_declaration

@@ -350,6 +350,12 @@ def _fact_summary(side: dict) -> dict:
             info.update(conditional=True, model=fact["model"], comparison=fact["comparison"], depth=fact["depth"])
             if fact.get("scope")=="java-ancestors":
                 info.update(derived=fact["derived"],base=fact["baseSite"])
+                if "hook" in fact:
+                    h = fact["hook"]
+                    info.update(target=h["target"],declared=h["override"] is not None,inputs=h["inputs"],
+                                missing=len(h["missing"]))
+                    if h["missing"]:
+                        info["example"] = dict(row=h["missing"][0])
                 if "fields" in fact:
                     info.update(fieldCount=len(fact["fields"]),exposed=len(fact["exposed"]))
                     if fact["exposed"]:

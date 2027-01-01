@@ -10,7 +10,7 @@ from .decision_errors import Exhausted, Unsupported
 from .model import children
 from .symbols import _DECLARATIONS, _modifiers, _path
 
-MODELS = ("ancestry","privateFields")
+MODELS = ("ancestry","privateFields","parentCall")
 _IDENTIFIER = re.compile(r"[A-Za-z_$][A-Za-z_$0-9]{0,127}")
 _NAME = re.compile(r"[A-Za-z_$][A-Za-z_$0-9]{0,127}(?:\.[A-Za-z_$][A-Za-z_$0-9]{0,127}){0,15}")
 _COMMON = ["explicit top-level Java superclass declarations within the supplied snapshot",
@@ -42,7 +42,12 @@ def _qualified(node):
 
 def bind(obj):
     from .contracts import _shape, _require
-    _shape(obj,"model","base")
+    if obj["model"]=="parentCall":
+        from .java_parent_call import bind as bind_hook
+        _shape(obj,"model","base","method","arity")
+        bind_hook(obj)
+    else:
+        _shape(obj,"model","base")
     _require(type(obj["base"]) is str and len(obj["base"])<=512 and _NAME.fullmatch(obj["base"]),
              "expected a simple or package-qualified base class")
     return dict(obj)
@@ -209,7 +214,8 @@ def describe(view,file,node,lang,*,contract):
         d = index.one(index.by_node[file,node])
         target = contract["base"]
         base = index.one(target if "." in target else index.lookup(d,target)[0])
-        chain = _chain(index.lineage(d))
+        nodes = index.lineage(d)
+        chain = _chain(nodes)
         base_tag = _tag(base.qualified)
         derived = any(row["identity"]==base_tag for row in chain[1:])
         model = contract["model"]
@@ -218,8 +224,14 @@ def describe(view,file,node,lang,*,contract):
                      baseTag=base_tag,baseSite=_at(base.file,base.node),
                      depth=len(chain)-1,derived=derived)
         match = not derived
-        if model=="privateFields":
+        if model!="ancestry":
             _need(derived,"selected class is outside the required hierarchy")
+        if model=="parentCall":
+            from .java_parent_call import NOTE, observe
+            facts["hook"] = observe(view,nodes,base,contract)
+            facts["assumptions"].append(NOTE)
+            match = bool(facts["hook"]["missing"])
+        if model=="privateFields":
             fields = _fields(file,node)
             exposed = [i for i,row in enumerate(fields) if row["access"]!="private"]
             facts.update(fields=fields,exposed=exposed)
@@ -255,6 +267,9 @@ def _valid(f,path):
         seen.add(row["identity"])
     if type(f.get("baseTag")) is not str or f["baseTag"] not in seen or base==f["site"]:
         return False
+    if f["model"]=="parentCall":
+        from .java_parent_call import NOTE, verify
+        return f["assumptions"]==_COMMON+[NOTE] and verify(f)
     if f["model"]=="ancestry":
         return f["assumptions"]==_COMMON and "fields" not in f and "exposed" not in f
     rows = f.get("fields")
@@ -277,6 +292,8 @@ def check(f,side,path):
                 and side.get("matchByteOffset")==side["byteOffset"] and _site(f.get("site"))
                 and f["site"]["line"]==side["line"] and f["site"]["byteOffset"]==side["byteOffset"]
                 and _valid(f,path) and f.get("evidenceTag")==_tag({k:v for k,v in f.items() if k!="evidenceTag"})):
+            if f["model"]=="parentCall":
+                return None,(f["model"],f["baseTag"],f["hook"]["methodTag"],f["hook"]["arity"])
             return None,(f["model"],f["baseTag"])
     except (TypeError,ValueError,RecursionError):
         pass
