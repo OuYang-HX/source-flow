@@ -31,7 +31,8 @@ def _contains(outer,inner):
 
 class Expansion:
     """Share budgets, never share a symbol table or parameter slots."""
-    def __init__(self,table,finite=False):
+    def __init__(self,table,finite=False,*,links=None):
+        self.links = links
         self.table = table
         self.finite = finite
         self.calls = self.steps = 0
@@ -61,11 +62,12 @@ class Lower:
         need(1<=len(params)<=8 if inner or self.target is None else len(params)==1,
              "unexpected integer procedure arity")
         try:
-            body = _signature(fn,lang,params,procedure=self.target is not None and context not in ("return","tail"))
+            body = _signature(fn,lang,params,procedure=self.target is not None and context not in ("return","tail"),
+                              exported=self.shared.links is not None)
         except _Unknown:
             if context not in ("local","condition"):
                 raise
-            body = _signature(fn,lang,params)
+            body = _signature(fn,lang,params,exported=self.shared.links is not None)
         self.rows = children(body)
         if lang=="go" and len(self.rows)==1 and self.rows[0].type=="statement_list":
             self.rows = children(self.rows[0])
@@ -92,15 +94,22 @@ class Lower:
         self.calls = 0
 
     def invoke(self,node,depth):
-        need(self.shared.table is not None,"local integer helpers are disabled")
-        name,args = handle_syntax.call(node,self.lang)
-        fn = self.shared.table.get(name.decode())
-        need(fn is not None and name not in self.ids and fn not in self.stack,
-             "missing, shadowed or recursive helper")
+        links = self.shared.links
+        edge = {}
+        if links is not None:
+            from .range_links import path
+            fn,name,args = links.resolve(self.stack[-1],node,self.ids)
+            edge = dict(sourceFile=path(links.file_of(self.stack[-1])),targetFile=path(links.file_of(fn)))
+        else:
+            need(self.shared.table is not None,"local integer helpers are disabled")
+            name,args = handle_syntax.call(node,self.lang)
+            fn = self.shared.table.get(name.decode())
+            need(fn is not None and name not in self.ids,"missing or shadowed helper")
+        need(fn not in self.stack,"recursive integer helper")
         self.shared.calls += 1
         self.shared.charge()
         limit(len(self.stack)<=6 and self.shared.calls<=24)
-        if self.lang=="python" or self.lang in _ECMA:
+        if links is None and (self.lang=="python" or self.lang in _ECMA):
             # A later local declaration can bind earlier uses, too.
             pending = [self.stack[-1].child_by_field_name("body")]
             while pending:
@@ -116,7 +125,7 @@ class Lower:
         limit(slot<32)
         self.ids[slot] = slot
         self.buffer.append(dict(op="invoke",at=position(node),target=position(fn),slot=slot,
-                                arguments=arguments,body=child.block(child.rows)))
+                                arguments=arguments,body=child.block(child.rows),**edge))
         return ["read",slot]
 
     def charge(self,depth):

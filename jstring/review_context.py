@@ -141,6 +141,9 @@ def _fact_summary(side: dict) -> dict:
             if "calls" in fact:
                 info.update(callCount=len(fact["calls"]),
                             callLines=[c["site"]["line"] for c in fact["calls"][:8]])
+                if fact["policy"].get("helpers")=="snapshot":
+                    from .range_links import context
+                    context(fact,info)
             if "argument" in fact["policy"]:
                 info["argument"] = fact["policy"]["argument"]
             elif "argumentIndex" in fact:
@@ -160,6 +163,9 @@ def _fact_summary(side: dict) -> dict:
                 info.update(routeCount=len(fact["routes"]),reachedByRoute=fact["reachedByRoute"])
             if "calls" in fact:
                 info["callCount"] = len(fact["calls"])
+                if fact["policy"].get("helpers")=="snapshot":
+                    from .range_links import context
+                    context(fact,info)
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

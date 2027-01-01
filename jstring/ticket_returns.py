@@ -77,7 +77,7 @@ def _binding(key, lang):
         _check(lang in _RESERVED and key not in _RESERVED[lang], _SHAPE)
 
 
-def _header(fn, lang, *, procedure=False, scalar=None, instance=False):
+def _header(fn, lang, *, procedure=False, scalar=None, instance=False, exported=False):
     """Validate the containing scope and return type independently of parameter types."""
     body = fn.child_by_field_name("body")
     expected = b"void" if procedure else (scalar or b"int")
@@ -122,7 +122,12 @@ def _header(fn, lang, *, procedure=False, scalar=None, instance=False):
     elif lang == "python":
         _check(fn.parent.type == "module" and (not result or result.text == (b"None" if procedure else (scalar or b"int"))), _SHAPE)
     else:
-        _check(lang in _ECMA and fn.type == "function_declaration" and fn.parent.type == "program", _SHAPE)
+        parent = fn.parent
+        if exported and parent.type == "export_statement":
+            fields = parts(parent)
+            _check(len(fields) == 2 and fields[0].type == "export" and fields[1] == fn, _SHAPE)
+            parent = parent.parent
+        _check(lang in _ECMA and fn.type == "function_declaration" and parent.type == "program", _SHAPE)
         if lang in _TS:
             _check(result and _one(result).text == b"void" if procedure else _number(result), _SHAPE)
         else:
@@ -131,9 +136,9 @@ def _header(fn, lang, *, procedure=False, scalar=None, instance=False):
     return body, formals
 
 
-def _signature(fn, lang, params, *, procedure=False, instance=False):
+def _signature(fn, lang, params, *, procedure=False, instance=False, exported=False):
     """DirectCalls already checked positional formals, arity and unique names."""
-    body, formals = _header(fn, lang, procedure=procedure, instance=instance)
+    body, formals = _header(fn, lang, procedure=procedure, instance=instance, exported=exported)
     for p in params:
         _binding(_name(p), lang)
         if p.parent == formals:

@@ -30,7 +30,8 @@ def bind(obj):
         from .sql_key_ranges import valid_name
         _require(valid_name(obj["column"]),"expected a supported SQL column")
     else:
-        _require(all(obj[k]=="locals" for k in extra),"expected local integer calls")
+        from .range_links import options
+        options(obj)
     return dict(obj)
 
 
@@ -139,10 +140,10 @@ def _inspect(ev,site,path,policy):
     need("filter" not in ev)
     if policy["property"]=="unreachable":
         need("testSite" not in ev)
-        calls = _program_sites(ev["program"],target,path,"helpers" in policy,context="arrival")
+        calls = _program_sites(ev["program"],target,path,policy.get("helpers"),context="arrival")
     else:
         need(_point(ev["testSite"],path))
-        calls = _program_sites(ev["program"],target,path,"helpers" in policy,
+        calls = _program_sites(ev["program"],target,path,policy.get("helpers"),
                                capture=(0,ev["testSite"]),context="condition")
     if "callers" in policy:
         from . import range_callers
@@ -154,13 +155,13 @@ def _inspect(ev,site,path,policy):
 
 
 def _lower(flow,file,node,unit,policy):
-    from .handle_syntax import module
-    from .range_syntax import Lower, Expansion
+    from .range_links import declarations
+    from .range_syntax import Lower
     lang = unit.lang
     assertion = policy["property"]=="can-fail"
     callers,helpers = "callers" in policy,"helpers" in policy
-    index = callers or helpers or assertion and lang in ("c","cpp","rust")
-    table = module(flow.ev,file,lang,unit.node) if index else None
+    table,shared = declarations(flow.ev,file,lang,unit.node,policy,
+                                index=assertion and lang in ("c","cpp","rust"))
     arrival = policy["property"]=="unreachable"
     if arrival:
         guard = None
@@ -173,8 +174,6 @@ def _lower(flow,file,node,unit,policy):
              "select a complete ordinary if without an initializer")
         guard = node.child_by_field_name("condition")
         need(guard,"missing comparison")
-    need(not table or lang!="go" or "int" not in table,"shadowed Go integer type")
-    shared = Expansion(table if helpers else None,"arithmetic" in policy)
     lower = Lower(unit.node,lang,node,expansion=shared,inner=callers,focus=guard,
                   context="arrival" if arrival else "condition")
     ev = dict(program=lower.program())

@@ -40,8 +40,8 @@ def bind(obj):
                  "expected a named direct observer in one finite procedure")
         fields.append("observer")
     _shape(obj,"selection",*fields,*limits,*extra)
-    for key in extra:
-        _require(obj[key]=="locals","expected same-file integer calls")
+    from .range_links import options
+    options(obj)
     if sql:
         from .sql_key_ranges import valid_name
         _require(valid_name(obj["column"]),"expected a supported SQL column")
@@ -100,7 +100,9 @@ def _assumptions(policy):
         notes[0] = "one signed integer parameter per local root in the inclusive declared interval"
         notes[-1] = "counts describe local path and input pairs, not distinct outputs or executions"
         notes.append("only direct calls in the supplied file, no claim about other callers")
-    if "helpers" in policy:
+    if policy.get("helpers")=="snapshot":
+        notes.append("explicit snapshot declarations, direct by-value helpers without initialization effects")
+    elif "helpers" in policy:
         notes.append("unique direct integer helpers in this snapshot, by-value local frames")
     if policy["selection"]=="formula":
         if "column" in policy:
@@ -134,13 +136,11 @@ def describe(flow,file,node,unit,*,contract):
             result = _sql_result(plan,contract)
             evidence = dict(filter=plan)
         else:
-            from .range_syntax import Expansion,Lower
-            from .handle_syntax import module
+            from .range_syntax import Lower
+            from .range_links import declarations
             from .structure import position
-            upward,helpers = "callers" in contract,"helpers" in contract
-            table = module(flow.ev,file,unit.lang,unit.node) if helpers or upward else None
-            need(not table or unit.lang!="go" or "int" not in table,"shadowed Go integer type")
-            shared = Expansion(table if helpers else None,"arithmetic" in contract)
+            upward,helpers = "callers" in contract,contract.get("helpers")
+            table,shared = declarations(flow.ev,file,unit.lang,unit.node,contract)
             from .range_locations import locate
             expr = node
             if formula and node.type in ("return_statement","return_expression"):
@@ -215,10 +215,14 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
     charge = calls = 0
     while stack:
         code,parents,nesting = stack.pop()
+        source = parents[-1][0] if parents else path
         need(type(code) is list)
         for step in code:
             charge += 1
-            need(charge<=128 and type(step) is dict and _point(step["at"],path))
+            need(charge<=128 and type(step) is dict and _point(step["at"],source))
+            if parents and helpers=="snapshot":
+                from .range_callers import _inside
+                need(_inside(parents[-1][1],step["at"]))
             if step["op"] in ("if","while"):
                 if step["op"]=="while":
                     need(nesting<4)
@@ -234,10 +238,14 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
             elif step["op"]=="invoke":
                 target = step["target"]
                 args = step["arguments"]
-                need(helpers and len(invocations)<24 and len(parents)<6 and _point(target,path)
-                     and target not in parents and type(args) is list and 1<=len(args)<=8)
-                invocations.append(dict(site=step["at"],target=target,depth=len(parents)+1,arguments=len(args)))
-                stack.append((step["body"],(*parents,target),0))
+                from .range_links import edge
+                destination,files = edge(step,helpers,source)
+                frame = (destination,target)
+                need(helpers and len(invocations)<24 and len(parents)<6 and _point(target,destination)
+                     and frame not in parents and type(args) is list and 1<=len(args)<=8)
+                invocations.append(dict(site=step["at"],target=target,depth=len(parents)+1,
+                                        arguments=len(args),**files))
+                stack.append((step["body"],(*parents,frame),0))
             elif step["op"]=="return":
                 need(parents and step is code[-1])
             elif step["op"] in ("observe","visit"):
@@ -321,7 +329,7 @@ def check(f,side,path,*,change=False):
             elif policy["selection"]=="divisor":
                 from . import range_divisors
                 execution = range_divisors.verify(f,path,side["language"],execution)
-            calls = _program_sites(f["program"],site["byteOffset"],path,"helpers" in policy,
+            calls = _program_sites(f["program"],site["byteOffset"],path,policy.get("helpers"),
                                    capture=capture,context=f.get("context"),observer=policy.get("observer"))
             if "callers" in policy:
                 from . import range_callers

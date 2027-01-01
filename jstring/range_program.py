@@ -145,7 +145,7 @@ class Machine:
         return merge(yes),merge(no)
 
     def invoke(self,step,states,depth):
-        need(self.contract.get("helpers")=="locals")
+        need(self.contract.get("helpers") in ("locals","snapshot"))
         args,dest = step["arguments"],step["slot"]
         need(type(args) is list and 1<=len(args)<=8 and type(dest) is int and 0<=dest<32)
         changed = []
