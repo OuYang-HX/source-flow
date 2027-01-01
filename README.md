@@ -620,6 +620,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
 
+[0.239 Java 同次调用实参身份](evaluation/quality/qilin.md) 在 57 个独立留出的别名教学点上，符合标注的从 7 个增至 34 个，23 个未知。全体 148 个位置有 1 个相反判断。
+
 [0.238 按批复用资源调用关系](evaluation/quality/keyed_batch.md) 在相同入口的 20 处命中上，两端五次复核中位数下降约 62% 到 69%。
 
 [0.237 同一位置的多次资源访问](evaluation/quality/keyed_routes.md) 从指定入口传递实参和资源状态，保留每次调用效果，区分不可达与未知。

@@ -1,0 +1,2044 @@
+{
+  "answers": {
+    "0": {
+      "baseline": {
+        "aliases": "distinct",
+        "combined": "distinct",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "33b9d228e79e06f913c34eb7d1d77496b2806e8c6304e49e872bfa94d4e5bfb0",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "1": {
+      "baseline": {
+        "aliases": "alias",
+        "combined": "alias",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "460f96ccaafcd4b790d955ffedac70285cd4adb0c76ed23f0102c5fa7c6a1777",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "10": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "a27081c70a89943bba9f2ac262668006e79c9ef28f214f67132687cad2c6fef7",
+        "relation": "unknown"
+      }
+    },
+    "100": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "c4a06c97197217a97d75c69a4d1177a2ee58e332422cbe59c37794521f12ea4f",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "101": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "b1b779832d8245dd49bd7368b7fbfdea1c6ff31f616a0583c4381f97b9f729e5",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "102": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "81973147aaa865a140cca37054d5a0054686a5eadd8309e61a9526875929a1c0",
+        "relation": "unknown"
+      }
+    },
+    "103": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "511272be0b81206bb289588aebd8bb9a99731d6984439163d17b9471679306c5",
+        "relation": "unknown"
+      }
+    },
+    "104": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "ede643af652c3ea44c54deaaf40397051ef86689363ae39d3c894a5efe51f39f",
+        "relation": "unknown"
+      }
+    },
+    "105": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "6a7982a8171fa8a696f0efa2f827d47f02f065cb424ac429768ce8187d854a02",
+        "relation": "unknown"
+      }
+    },
+    "106": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "67884af1dc5025c8d9a4eb9590d100d0b267aeee31f0d21e393bd15a009a45df",
+        "relation": "unknown"
+      }
+    },
+    "107": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "4fc5e9085e2b04d7407da73cb39969e119b51ecc1de3307862ac153efe95482a",
+        "relation": "unknown"
+      }
+    },
+    "108": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "e72128f32b322ad14691cc49aaf11aaf10fdb7180d6b33e99dba17d2f3cea038",
+        "relation": "unknown"
+      }
+    },
+    "109": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "9f1b5d3a1cbf9316d6a0db43194cf7ef939f13a9316970bd7a9861331182a3d5",
+        "relation": "unknown"
+      }
+    },
+    "11": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "9fa9f0b72ced6d9ef698dba605dfcc33b1fbcac017e9602cdec0441202354920",
+        "relation": "unknown"
+      }
+    },
+    "110": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "808c2616ad51471ae9ede974122ec3fb03e99490e882630e3f775dfb8ee0896d",
+        "relation": "unknown"
+      }
+    },
+    "111": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "f2264e90eba221773cf5dc8482708f30063f5f8b0503adfb798a581a48563f2b",
+        "relation": "unknown"
+      }
+    },
+    "112": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "677d4e3d635257aeb6210fe3820d1a04fe518e1804c40e2e75a3fba4797f496b",
+        "relation": "unknown"
+      }
+    },
+    "113": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "971360f1808e5e517cd6f384803467f385678ffae70b9152d378003381ed74b9",
+        "relation": "unknown"
+      }
+    },
+    "114": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "3058b840780d18664c8a7502a2002cd5124ef70bb6a3bfee20dd8d8f734b7454",
+        "relation": "unknown"
+      }
+    },
+    "115": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "7e037527892257f1d849acf5108f06e5945af720db11d19c8073ebfef80a541c",
+        "relation": "unknown"
+      }
+    },
+    "116": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "517853941b888def9327d058e6458969872f28665c3656a944da742d4b7278a4",
+        "relation": "unknown"
+      }
+    },
+    "117": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "8a1c59c6ce747590143c5798fbb7ebd08b4c806ba2368664b2edb412c03a0b03",
+        "relation": "unknown"
+      }
+    },
+    "118": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "e12651285d5206d2c6f289e1f2e159c02abeca6d80301f2673e2a15f7995b9d2",
+        "relation": "unknown"
+      }
+    },
+    "119": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "8a1c59c6ce747590143c5798fbb7ebd08b4c806ba2368664b2edb412c03a0b03",
+        "relation": "unknown"
+      }
+    },
+    "12": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "2f37fb4b348b16edf3e417e6158a8a45cf03a3de8e8173b6c6348bb6a645fae8",
+        "relation": "unknown"
+      }
+    },
+    "120": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "a9e050f2a5d291afd5b0330e73d5247fd5893f58bf502df3c61d5ef6bcd6604d",
+        "relation": "unknown"
+      }
+    },
+    "121": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "6b6b1bf0bf517a77905090ca7237ebdb651126614ce91bea993aa8d24aa4cf6e",
+        "relation": "unknown"
+      }
+    },
+    "122": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "39da5d536b309ff6da2c1a089cf2f1bad1f4d8b0e0e1d9c59cc57a062a6fbef9",
+        "relation": "unknown"
+      }
+    },
+    "123": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "c2ce5853dda2ad3b1cc363b19915398d3b7c0a3ff329dcd19c5b8f75a580c4ab",
+        "relation": "unknown"
+      }
+    },
+    "124": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "0a88e87e3814d28fdf00d268ef4edc6d812587c85e3bf86262f9d71e1328e06e",
+        "relation": "unknown"
+      }
+    },
+    "125": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "22fca71416ad2483f22a86cf7edc918cae6340f07749ea15adf37848c54e3a67",
+        "relation": "unknown"
+      }
+    },
+    "126": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "42d70c791bdd63620b98faffa4f791eff647c578d6099d66062695ced101fc5c",
+        "relation": "unknown"
+      }
+    },
+    "127": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "2ddda8f1111a4178af42f8ee42a65aae34b749b89184c7ccfe194773c29118fa",
+        "relation": "unknown"
+      }
+    },
+    "128": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "dcdb0007d7985c7a5e3d37b3b283a11bf34a9944976cbfa028bafffa7d11d00f",
+        "relation": "unknown"
+      }
+    },
+    "129": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "e6d6c9a2ae75db25058addcf6fd0b4d279ac64ef3105913c4d5f3053fc5c8101",
+        "relation": "unknown"
+      }
+    },
+    "13": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "92156b49f3fd9223b40cb7d1107724af135c29f038f80eda13178fc497a2ae73",
+        "relation": "unknown"
+      }
+    },
+    "130": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "e3263257ead3c5faa4f888bf6ee2feb60bfd265abf2ce71952079ba5a573ffbd",
+        "relation": "unknown"
+      }
+    },
+    "131": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "0165a7d8fa87c964fe48f9936ae9bae06c43f065038bfd9c2ead420238b2481c",
+        "relation": "unknown"
+      }
+    },
+    "132": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "eaedec43f7054d8f416e8c37168b8cd7d3b47aafe7bd70b81fb9d37618170084",
+        "relation": "unknown"
+      }
+    },
+    "133": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "c0f254177bfcbf510fa48aaa3eacb1618e277b9ccda9f9feb3c6d888e71c1835",
+        "relation": "unknown"
+      }
+    },
+    "134": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "13d43ecec44f2f9936ab62504f5ee2881b9a0d1d2b8adc516626b524a4c3c9cb",
+        "relation": "unknown"
+      }
+    },
+    "135": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "fa92c799cdec7b06121374226fefa710176683b5bbce3faf14708007bc7e7757",
+        "relation": "unknown"
+      }
+    },
+    "136": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "alias",
+        "identities": "alias"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "75636d974c7f81c263a877a4b1c6dfcbfd31be1e2b49c16bf3410ffa4daf1c66",
+        "relation": "unknown"
+      }
+    },
+    "137": {
+      "baseline": {
+        "aliases": "alias",
+        "combined": "alias",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "270f68e968c8b5ef85ee6f3245c42f3c624cc34817bf0242f40cb14837833eb2",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "138": {
+      "baseline": {
+        "aliases": "distinct",
+        "combined": "distinct",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "69b9742aff69f4da48aea644dea5f8fa48e0b82051566cff7469f224af4e77ad",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "139": {
+      "baseline": {
+        "aliases": "alias",
+        "combined": "alias",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "61c4d6a895b1919794fa4c4dafe40d0cbe9906e3d3517a9b89a45e3ca2c66b64",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "14": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "a4939e9f9f003805f24de8b23544f2fdce21ed33ae08827f05b54401f2bd38dd",
+        "relation": "unknown"
+      }
+    },
+    "140": {
+      "baseline": {
+        "aliases": "distinct",
+        "combined": "distinct",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "6df9fc2a82daab625f1ed42ca25e373291bb70476c4b27443d4b6874a3b352e1",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "141": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "d072b7ad4ca4739666895c7388c8561fe69b1f14ff5c0a57b6dc086f1097fbe1",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "142": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "55946bef442d5f988ce061a34b5f894d91a2b05ed3566a951e5ee04b48f48293",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "143": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "exhausted",
+        "receipt": "989a8e8cea2b079c56077a8dc14deb1e27e07595383aa322d667dfb265cb5545",
+        "relation": "unknown"
+      }
+    },
+    "144": {
+      "baseline": {
+        "aliases": "alias",
+        "combined": "alias",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "5f399bb17b83e325b1e275c6ae0de6e02bf106da9ea12ce2abe402bf3c765f4d",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "145": {
+      "baseline": {
+        "aliases": "distinct",
+        "combined": "distinct",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "380d2b8ff0bb5588008cf57c1d987035ea84ed1717aeee07fa29b01b6828f310",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "146": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "07217ba856332f6f9bae708f5134942168fcc37dd13ac8635dee8e3aea9f0b62",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "147": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "5b684baf9fabd52ab502b51c5043d50c37511ade6608499268d958bbfc7d4ed1",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "15": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "0a6c5d50b028d9fcc9ec93b8de0a0aa9878eae001a4692bc70745c654d840daa",
+        "relation": "unknown"
+      }
+    },
+    "16": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "6e69e9cccaab157baa606dcd7c27fe8d11bf0b75447684ebba0fc94be45a950f",
+        "relation": "unknown"
+      }
+    },
+    "17": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "4ab808c282069e57e755ddc36197a022ff561fe5304ceba69a41c88cfb12dff5",
+        "relation": "unknown"
+      }
+    },
+    "18": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "dcd60e557ad6115bbe7564f3c71cee593f63ffe67c6c70c0188a357f889acec2",
+        "relation": "unknown"
+      }
+    },
+    "19": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "4f61302a19c3b1d7dc095ac742a34d5bf176d199098ad96bf9a4b3089055f038",
+        "relation": "unknown"
+      }
+    },
+    "2": {
+      "baseline": {
+        "aliases": "distinct",
+        "combined": "distinct",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "4659cd6ea386e34a2dc0db3b53df3f72758933c1017da1139855e079b51795b3",
+        "relation": "distinct",
+        "visits": 2
+      }
+    },
+    "20": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "c1f50cdc3840aabdea6016ec1035b7969d4e0161ff943a0ed1d6c1e77f9bf599",
+        "relation": "unknown"
+      }
+    },
+    "21": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "5780b80f976e67b0f5142e392d001ca61423e295e65cc5ae8e2065d91645629c",
+        "relation": "unknown"
+      }
+    },
+    "22": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "9f6757f5d31233567ef931764e5738cc024460b92dd9ef581f8c48f4fb637485",
+        "relation": "unknown"
+      }
+    },
+    "23": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "242023b3bc3d99972da0ccc73d024873c7090d62af573e6d29cf552fe38b6282",
+        "relation": "unknown"
+      }
+    },
+    "24": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "c60670c0ee04c4d53c42cd00dd56c2cb6f3ac9d52d7cbe82fab17e385392260a",
+        "relation": "unknown"
+      }
+    },
+    "25": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "95367c69c3f646d330ba167d3891733e640a3c34dadb306e2754f4a0c4bb089e",
+        "relation": "unknown"
+      }
+    },
+    "26": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "5410f2f1341eb2d33bc879bfbcff9f10d5210c143d333bbe145759e3c755aa30",
+        "relation": "unknown"
+      }
+    },
+    "27": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "20c773070b2fc5578a9979ff888b6226aadfdad0f5f41428e3e7bd9aacbcc28e",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "28": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "4c42747db8373825daed5b3dd39655c663cb3fcfa66910aef2d153e4907d4eb0",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "29": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "f505a6cc4f26a7fb06d2306e5b683aea556f047b5a5993c29abd6d4a52592708",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "3": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "03f228df37ae15951179e3fd562ea55fd5f34c6888472344e9036df3f7cea503",
+        "relation": "unknown"
+      }
+    },
+    "30": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "d20ae99d608ce6bbc616aafe28ae9e89dfcea16c7e5e686df79696522b1a33c1",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "31": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "077813c129d5624b80a506a33b9e29fac7ac78efe0566bb7aab1d1c0a49c909c",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "32": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "d5098d6e6b7cc52baf9da0237a7de91ba1f74b08a681f8f9393f29aa6d4d68fa",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "33": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "3d57caea2d598b9cd5b303446440019d4bd38cc8697dcd68331c99419e419340",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "34": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "e63aa607284cf5e527eb9ae1349f6ed46ca6d0e8869c76b55a31d822a7e38a64",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "35": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "5c4d4307755dfd1336b75f7c0019f44ed6b88fb2d2442dec1bc92e8ee52cbf0e",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "36": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "0fe98be74a71198706448884b4bab6643c4ed3131e1142234c14645fdfd19ac2",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "37": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "039b1adaebc9c1382000d9703a4b96b2db0b7b3f9adf4656fbac75fb6112a649",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "38": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "049a0869f4485c5cdb664722d71e4068f9f685092b55fe66e6854af793ec8f6b",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "39": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "8c8eefa312f0fd656df73aafb00ef5b8034e93752a9bc8b9273930403eec6de0",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "4": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "9a45f581780f8f1dc6ca923a5363a06cbb67b33aa2e0b768f45a3ecad6b9a11f",
+        "relation": "unknown"
+      }
+    },
+    "40": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "7f691686fa403cf33d0c25d2f2b144a774a7a5865fcd45d004f2bfb30e49643b",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "41": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "37681f8162c2a6a5b433721d77e29147ef31a6a53068ccdbe30f61dcca8c17e2",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "42": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "22ff73718653a36731e1451dc2fc44fa49bf2bed99a65b1e3f1ef3f667fb8cea",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "43": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "e5937b5e1b08d981e69e7984c81435e8198751b40e37242c1da7d716b6434a5a",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "44": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "e51b607d18095ad5f848dc536056c3c8a30bfab71f6b434e03eaad30c3c99640",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "45": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "b43a7b0a89821b21580d4160f8bdb9068ad6dc9b9f543c6c330fc91ad9e98bf5",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "46": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "8feedab5117d12a37c7a8cdb42157d3ee96b93970c91060be8e2ea9bc78a509b",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "47": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "47bceb967a52639ba499ea8934dfaf3d9b425657a288c0420ccd8acb63a62c84",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "48": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "da88188c30f063628b5f048085659223df375a56585f86674abb061d36d25083",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "49": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "99c55af30f655280c0093f5148a1adfbb894bd91b5ea0c4e9c2246956d655ed6",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "5": {
+      "baseline": {
+        "aliases": "distinct",
+        "combined": "distinct",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "252bdc9eb854113b97c15e547d46f245567bb1d2964f2245ba38d6f4a2590900",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "50": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "18eddf7da0f34d0a63dd8c731d5a6f68a016cbfbcf88ae6069b17fffb4bd0a2b",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "51": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "070056ed45da814dd9cadbe37ea30068256e2a1a26944a319631946f724ee5bf",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "52": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "8b251e8a30fb5f5bec2137badda8fa08dfe38610bc37698a45be814a9b0aa71d",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "53": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "3254fc9606bf21d6273758c2df10aa55bace2a507a31d117668bd1bd8374511c",
+        "relation": "unknown"
+      }
+    },
+    "54": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "d53e5e058c16059a424e0830f2c898fdd7a83426a3b03a0d5e09751f0a57f887",
+        "relation": "unknown"
+      }
+    },
+    "55": {
+      "baseline": {
+        "aliases": "distinct",
+        "combined": "distinct",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "8983a3c3cb953963a9e49ff7cd5507ca0c3685e711c1da4831fd407c5ac4a492",
+        "relation": "unknown"
+      }
+    },
+    "56": {
+      "baseline": {
+        "aliases": "alias",
+        "combined": "alias",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "070e4cb3dd668625ca02571b56cf4e429fffd8ec37ad26a32c02b9d51eaa8785",
+        "relation": "unknown"
+      }
+    },
+    "57": {
+      "baseline": {
+        "aliases": "distinct",
+        "combined": "distinct",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "c8364516944403085cae2e35ef1614e9d6b4262be1a7092033a84000e4b03c78",
+        "relation": "unknown"
+      }
+    },
+    "58": {
+      "baseline": {
+        "aliases": "alias",
+        "combined": "alias",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "9cba3dbb64cbaaa42bc6cb59dbb4e41dbd4ad76652acb486d3fe75fd06d6bccb",
+        "relation": "unknown"
+      }
+    },
+    "59": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "4d31ba1636f6929aa9a25c89b9d01aa5b82188b6302986feb2e37f25508ac031",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "6": {
+      "baseline": {
+        "aliases": "alias",
+        "combined": "alias",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "12954c2504a83813a065d02bffacef6f531cc143f2de39db2a01c9cbf46ac833",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "60": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "158bdae62f638ece87b0f9e72e289aa57461c4d8ea86d80d30343233de80b2fc",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "61": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "1abff483a8862949c1d90d12c3352c5c66860421fc8f511ff980e258647c50a7",
+        "relation": "unknown"
+      }
+    },
+    "62": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "8925dbbdf7f42c507b351d465e48dc9ed21d340c2595cd2ae04bc63a5e40a350",
+        "relation": "unknown"
+      }
+    },
+    "63": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "c9ffb457b5da76cf52cd95b3e3dcf2acfae992260e2c5153fffc4f345add84de",
+        "relation": "unknown"
+      }
+    },
+    "64": {
+      "baseline": {
+        "aliases": "alias",
+        "combined": "alias",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "5bde7276f05af382c1c33556ae4cf1ae71c997376bd38bd381fb331247d1ab32",
+        "relation": "unknown"
+      }
+    },
+    "65": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "b09172a098b00b0eb4e95900906cd57cae6537d8206055e513efca1bfb22857d",
+        "relation": "unknown"
+      }
+    },
+    "66": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "52fec563790ea2e201226ce395530882631c407e2a606dacc099c55ca3849524",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "67": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "4e5a0d67dc04a3aa58276982cd42da00764090359c545fcaf45f17871b9f2583",
+        "relation": "unknown"
+      }
+    },
+    "68": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "fa93fed9bc0394bf2342fb4ba8a398b760c0ce260ecc8bf0d1c97b510663842f",
+        "relation": "unknown"
+      }
+    },
+    "69": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "aae759ca5465b16d140ec10039febdc28cbf65df4007f019136c13484d13a335",
+        "relation": "unknown"
+      }
+    },
+    "7": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "4fc3da5a275f35e688d4181dda5a5e0cde96ea059d624c026f07631f7911ecc0",
+        "relation": "unknown"
+      }
+    },
+    "70": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "exhausted",
+        "receipt": "1f1cdd1d4bfb1c8d16c99b9e801aa1e208430903e42d95f133b1bc0d33b856aa",
+        "relation": "unknown"
+      }
+    },
+    "71": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "1bef7173e2eda31308809a9acf85165daca9f13315e91e78a6fb5f4b9303342f",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "72": {
+      "baseline": {
+        "aliases": "alias",
+        "combined": "alias",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "61109ea7b2abc9f0cbb692be54c8f88534361a7460d6e34582e32ec29c4fd696",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "73": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "aa014a8305fa9823bfb5c00194fccb64568ff5b4409680a3912b335cf845f6be",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "74": {
+      "baseline": {
+        "aliases": "alias",
+        "combined": "alias",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "463c6b9b9a684286430517de87495c03f5d129652e5577b9ccae7bd01b4e1065",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "75": {
+      "baseline": {
+        "aliases": "alias",
+        "combined": "alias",
+        "identities": "alias"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "790a435253490b8ac169e862128cb6305c519739a7af95dc5675cf449fa36a6c",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "76": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "66b0da1dc9300c45c119682720008bcecb0e773f9087109de8e35fde8c62fd6e",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "77": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "b5b562c534275162fec2e26830b7533bfe3d83c9b64c937a8f50a4644f31c3d1",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "78": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "a27b3ddef7df8f5ef2b3ebd4fb50a0f3a8420404406b0ea94e1c6cda9aa779c2",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "79": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "720b9937f1177f6ad19cfb5b3e3e1837328f60e4d89828c9f5cee88f939c1dc0",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "8": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "2eb86ae606c899ab43f8bf9be65eb944885c2e0876ed6a3284bfb0fe3fae6f8c",
+        "relation": "unknown"
+      }
+    },
+    "80": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "cb95db7a36e16d8c4702670a892a470e33575b7a89026f07ab578a1103046f97",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "81": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "dd4b23b96629839bff9e5926a682c7734e55e2cf4395acd8c1b959ea18d43006",
+        "relation": "unknown"
+      }
+    },
+    "82": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "30e421120fc198981f610c72e3dde0ff953f63009c99b4db8d61a6e60332b883",
+        "relation": "unknown"
+      }
+    },
+    "83": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "f009dd48ce3b533290bb67fd8c7cf1a7c9a404d60e2deb2f25a0204d501682af",
+        "relation": "unknown"
+      }
+    },
+    "84": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "7f7f3965925183e4bb3a689ea59b808ce48cc3fe5c2c8858515bebf046c4c9ba",
+        "relation": "unknown"
+      }
+    },
+    "85": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "06ba312ce1f0fb13769302eba5b3ff04924cd93b98eeb24f6ae54cbf77147f68",
+        "relation": "unknown"
+      }
+    },
+    "86": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "0bd5613cc223a6fc836a111e0f36fa01ec6ed1824dccd7c258e35d3ebedc6f83",
+        "relation": "unknown"
+      }
+    },
+    "87": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "c89790988533c8c75a549097c6df9cd0b232afaff100fcf2cda4feb9574b4495",
+        "relation": "unknown"
+      }
+    },
+    "88": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "a5e2e865c2e4bf236cbde956aaa0cb2f9d54b2694fb2322665f3aea92c3fbcc1",
+        "relation": "unknown"
+      }
+    },
+    "89": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "f6eeaa845c118bfab6104f7acd2f6b6485b6482cad43298d9a09c4c8d892414d",
+        "relation": "unknown"
+      }
+    },
+    "9": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "75e40137f0899ba4d442b38129beaf8fa3c0ef0b3c7286309b9bf088c5a99376",
+        "relation": "unknown"
+      }
+    },
+    "90": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "3f2c021e47828f4de6128f57bdb4a505d9010e6267e57cee37badd32d850e9d9",
+        "relation": "unknown"
+      }
+    },
+    "91": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "810fbdcc306d187afea218a853d6b0aaa08a48c7bfa09f00ad35108bfcdc66ff",
+        "relation": "unknown"
+      }
+    },
+    "92": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "abcd94a8eb9d5159681b005e3f842150fe5ee10a526b0c997a849f632201d2fa",
+        "relation": "unknown"
+      }
+    },
+    "93": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "unsupported",
+        "receipt": "e5b06109d50f8e228569fcbf3041cb643be26269b161868a60b822f85d9437e3",
+        "relation": "unknown"
+      }
+    },
+    "94": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "dabf02dedfb7f1e695e576713f1a56847d3b58c58d82b25b4e87ec6e5ad2979d",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "95": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "b64d5fe4a35d12b105c182980c37ac92cc42a802f616fb9ef8c1189ddfcd9973",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "96": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "94bc44fa2cb75fb194c7b3caa32d775fdd1430ad9aea618ba01fcdd1280f49e6",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "97": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "d21090a2d1715290ef3e6df0e50095d0e4b7c706ea9b1b7b4f60ae486ac110bf",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "98": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "8ca1eb5e87a0dd0625a6a0b2f5a496291ed6dd0391b24d3b4ab47f1e3a8fa032",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "99": {
+      "baseline": {
+        "aliases": "unknown",
+        "combined": "unknown",
+        "identities": "unknown"
+      },
+      "candidate": {
+        "reason": "solved",
+        "receipt": "9510aa7ed7d9a135d6909d6c24f3b5fd4572473a914c1a15344e3ae5d9080c38",
+        "relation": "must",
+        "visits": 1
+      }
+    }
+  },
+  "engine": "d848212ae638acf0b79927b89d0e48648717d785616f360d78f07ba0e5ebb436",
+  "lessons": {
+    "calibration/changed-brush": {
+      "expected": "distinct",
+      "result": {
+        "reason": "solved",
+        "receipt": "f203c7e2c8ab4f70eadd24ff3584186cd5fbd38bfbeb1ee41557d5e6bdc60332",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "calibration/copied-line": {
+      "expected": "must",
+      "result": {
+        "reason": "solved",
+        "receipt": "18890bdc3af5af90a9b17ef00a89391128776d3e304cbda87c657a1e25118c0f",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "calibration/matching-panels": {
+      "expected": "must",
+      "result": {
+        "reason": "solved",
+        "receipt": "632201837cee4fe3a363cd91b75d00de146544791de69fa43bfa5aaf1c64aa28",
+        "relation": "must",
+        "visits": 2
+      }
+    },
+    "calibration/missing-pen": {
+      "expected": "unknown",
+      "result": {
+        "reason": "unsupported",
+        "receipt": "dfe285061ad36d13d3370a1b4323d1c3e21af17572876c47a295ac0773eeea6a",
+        "relation": "unknown"
+      }
+    },
+    "calibration/mixed-panels": {
+      "expected": "may",
+      "result": {
+        "reason": "solved",
+        "receipt": "d51de4f15e77be1d47803c0e43605b1c9de36a9fcb0140f389428940b210da50",
+        "relation": "may",
+        "visits": 2
+      }
+    },
+    "calibration/opposite-panels": {
+      "expected": "distinct",
+      "result": {
+        "reason": "solved",
+        "receipt": "84bcc8580d4a0a3cb7fccb1eac0e0413667db52f778fbbccbda3300f89b57636",
+        "relation": "distinct",
+        "visits": 2
+      }
+    },
+    "calibration/optional-stroke": {
+      "expected": "may",
+      "result": {
+        "reason": "solved",
+        "receipt": "7709137a6a0dcb7f98c416ceedecef0c265a1cd72365b0270225b41e9002683b",
+        "relation": "may",
+        "visits": 2
+      }
+    },
+    "calibration/traced-ink": {
+      "expected": "must",
+      "result": {
+        "reason": "solved",
+        "receipt": "7c51bc761f5182e4ca2884d9341408c4d1f6c2fdbab31ff1393385672d1e3b69",
+        "relation": "must",
+        "visits": 1
+      }
+    },
+    "calibration/two-pens": {
+      "expected": "distinct",
+      "result": {
+        "reason": "solved",
+        "receipt": "a6c37d7d5947e413ac12fa648e5008cbd08c02c05b775a91feb60de1307ca1b1",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "calibration/unseen-ink": {
+      "expected": "unknown",
+      "result": {
+        "reason": "unsupported",
+        "receipt": "37c93c3730ce6bd5c697c7af0e9758e94f55b91ac3f7f911d3e673bda3eed938",
+        "relation": "unknown"
+      }
+    },
+    "heldout/blank-swatch": {
+      "expected": "unknown",
+      "result": {
+        "reason": "unsupported",
+        "receipt": "384beaa530383dd8ae1fb7271bdce5799c3924ab5092ab13d66f353ec0a8dfa6",
+        "relation": "unknown"
+      }
+    },
+    "heldout/clipped-ribbon": {
+      "expected": "distinct",
+      "result": {
+        "reason": "solved",
+        "receipt": "2c84a8cbf224b96923c1461d4eee4307ac180a746c74a8daeb6b68494274cf91",
+        "relation": "distinct",
+        "visits": 2
+      }
+    },
+    "heldout/closed-panel": {
+      "expected": "unknown",
+      "result": {
+        "reason": "unsupported",
+        "receipt": "63baf8b4abb414e7d712e1c27268b7ddce8d4869012d6a83dbb864a354ef06a5",
+        "relation": "unknown"
+      }
+    },
+    "heldout/folded-corners": {
+      "expected": "must",
+      "result": {
+        "reason": "solved",
+        "receipt": "05c9a51ca60d7840835b2fa8ff95b2c97fc031b3ec8d47fe397178ab16471822",
+        "relation": "must",
+        "visits": 2
+      }
+    },
+    "heldout/fresh-swatches": {
+      "expected": "distinct",
+      "result": {
+        "reason": "solved",
+        "receipt": "ebeaaf3cd6a831649111b7df23642e67dd8bd1e8208d6f033bd086edab0646db",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "heldout/overpainted-tray": {
+      "expected": "distinct",
+      "result": {
+        "reason": "solved",
+        "receipt": "fc7685c15822098faf0ae9db8f0d947c617f5ced616d28861cb28b7ef2f84d11",
+        "relation": "distinct",
+        "visits": 1
+      }
+    },
+    "heldout/paired-ribbons": {
+      "expected": "must",
+      "result": {
+        "reason": "solved",
+        "receipt": "fd81e257e14e53b0b7589501cb0b4f681b72b464b55160ab72a2e360871e2f17",
+        "relation": "must",
+        "visits": 2
+      }
+    },
+    "heldout/repeated-swatch": {
+      "expected": "may",
+      "result": {
+        "reason": "solved",
+        "receipt": "13620b277eccab4d352c7cf3f3a8adf81cba8fff304b12e08132a98601523f2f",
+        "relation": "may",
+        "visits": 2
+      }
+    },
+    "heldout/shared-trays": {
+      "expected": "may",
+      "result": {
+        "reason": "solved",
+        "receipt": "2c7ceafba5d799f21b775b195059c84310d4df6d1953b5a93625ebcd662c24c6",
+        "relation": "may",
+        "visits": 2
+      }
+    },
+    "heldout/stored-tint": {
+      "expected": "must",
+      "result": {
+        "reason": "solved",
+        "receipt": "b695c818a72d2ea691abe19ce9eb91e6eb3b572b007b48cbc430c67a92d598e5",
+        "relation": "must",
+        "visits": 1
+      }
+    }
+  },
+  "phase": "all",
+  "registration": {
+    "hits": "b1dd701d39b41b0e286b4fe4dc8fe4533654a027476afe2929515da66a3a2f62",
+    "inventory": "c92b72b181694747069fa6a5bdcf57c9900956cf03e56e4835c8e0d01cb3ee0c",
+    "options": {
+      "entry": "main",
+      "observer": "Assert.observeQ",
+      "scope": "arguments"
+    },
+    "scripts": {
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "local_identity.py": "eb816647f1ef69a5937fcd79f26a10812e5c752edd2f47576b7b892f64cf9203",
+      "pair_canvas.py": "4ca2a987b26460c0714a687ff1c162a31ae46c818f1350f6abb9ffa08dbe564b",
+      "pointer_bench.py": "77410225e72dec18e91a2c65fbc537836b04e1c3dfd18151173acc718964a815",
+      "qilin_source.py": "f1f8cc1f3fe104ea14f700627710b31f56d14759a9e7c5e0cff6bd578b8b1d25",
+      "qilin_trials.py": "0d9f9010696367a085d7b1d754213981b16d27d6964355d975d25ffeeed94757"
+    },
+    "teaching": "90555e913f4b86add5fab9e4eabd1699907cc7eb7a8608b4025c8403832db1c5"
+  },
+  "timesNs": {
+    "baseline": 115917221,
+    "candidate": 192632405
+  }
+}
