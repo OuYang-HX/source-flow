@@ -52,7 +52,7 @@ def unknown(reason):
 
 
 def _extend(query,file,unit,node,roots,contract):
-    patterns = paths._Paths(query,file,unit)
+    patterns = paths.local_paths(query,file,unit,contract)
     local = patterns.reach(node) if "conditions" in contract else dict(gate="1",tests=[])
     tests = local["tests"]
     where = []
@@ -71,7 +71,7 @@ def _extend(query,file,unit,node,roots,contract):
     # every field test true. A single gate preserves correlations.
     local["gate"] = local["gate"].rjust(1<<len(tests),"0")
     options = dict(contract,model="dfa",alphabet="",initial=0,transitions=[[0]],accepting="1")
-    options,guards = paths.combined(options,local,patterns.patterns)
+    options,guards = paths.combined(options,local,patterns.patterns,unit.lang)
     return words._encode(query.callers.ev,query.nodes,options),guards,where
 
 
@@ -96,7 +96,7 @@ class _Transfer(_Effects):
         return (type(condition) is dict and condition.keys()=={"argument","op","size"}
                 and type(condition["argument"]) is int and 0<=condition["argument"]<len(self.roots)
                 and type(condition["size"]) is int and condition["size"]==test["size"]
-                and condition["op"]==test["op"] and key==self.roots[condition["argument"]]
+                and condition["op"] in _OPS and condition["op"]==test["op"] and key==self.roots[condition["argument"]]
                 and test["site"]==self.nodes[key]["site"])
 
 
@@ -143,7 +143,10 @@ def describe(callers,file,node,lang,*,contract):
     extra = {}
     if "conditions" in contract:
         notes.append(paths.NOTE)
-        extra.update(conditions="local")
+        extra.update(conditions=contract["conditions"])
+        if contract["conditions"]=="lengths":
+            from .word_lengths import describe as lengths
+            lengths(lang,extra,notes)
     if query.accumulators:
         from .accumulator_origins import assumption
         notes.append(assumption(lang))
@@ -197,8 +200,10 @@ def check(f,side,path):
     except (Exhausted,Unsupported,RecursionError):
         return fail
     local = f["guards"]["tests"][:-len(f["where"])]
-    if ("conditions" in f or local or paths.NOTE in notes):
-        if (f.get("conditions")!="local" or paths.NOTE not in notes
+    if ("conditions" in f or local or paths.NOTE in notes or "lengthUnit" in f):
+        from .word_lengths import validate as validate_lengths
+        if (f.get("conditions") not in ("local","lengths") or paths.NOTE not in notes
+                or not validate_lengths(f,side["language"],local)
                 or any(t["site"]["file"]!=path or t["site"]["byteOffset"]["end"]>site["byteOffset"]["start"]
                        or nodes[t["node"]]["site"]["file"]!=path for t in local)):
             return fail

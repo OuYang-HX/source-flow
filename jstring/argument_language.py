@@ -32,7 +32,7 @@ def bind(obj):
         _require(type(chars) is str and 1<=len(chars)<=16 and len(set(chars))==len(chars)
                  and all(not 0xd800<=ord(ch)<=0xdfff for ch in chars),"expected distinct input symbols")
     if "conditions" in obj:
-        _require(type(obj["conditions"]) is str and obj["conditions"]=="local",
+        _require(type(obj["conditions"]) is str and obj["conditions"] in ("local","lengths"),
                  "expected local text conditions")
     if "storage" in obj:
         _require(type(obj["storage"]) is str and obj["storage"]=="accumulators",
@@ -112,8 +112,18 @@ def _encode(ev,nodes,options):
     default = len(columns)
     table = options["transitions"]
     width = len(table)
-    indices = ({columns.get(c,default) for c in options["letters"]}
-               if "letters" in options else range(default+1))
+    defaults = 1
+    if "_lengthUnit" in options:
+        from .word_lengths import width as units, COLUMNS
+        unit = options["_lengthUnit"]
+        defaults = COLUMNS[unit]
+        def column(c):
+            return columns[c] if c in columns else default + units(c,unit)-1
+    else:
+        def column(c):
+            return columns.get(c,default)
+    indices = ({column(c) for c in options["letters"]}
+               if "letters" in options else range(default+defaults))
     generators = sorted({tuple(row[i] for row in table) for i in indices})
     literals = []
     remaining = 131072
@@ -131,7 +141,7 @@ def _encode(ev,nodes,options):
             raise Exhausted("word literal work limit exceeded")
         effect = list(range(width))
         for char in raw[1:-1].decode("utf-8"):
-            i = columns.get(char,default)
+            i = column(char)
             effect = [table[s][i] for s in effect]
         literals.append(effect)
     proof = dict(initial=options["initial"],accepting=options["accepting"],
@@ -140,8 +150,8 @@ def _encode(ev,nodes,options):
         from collections import Counter
         # Different characters can induce the same transition. The default
         # class represents at least two symbols in the unrestricted domain.
-        available = ([columns.get(c,default) for c in options["letters"]]
-                     if "letters" in options else [*range(default+1),default])
+        available = ([column(c) for c in options["letters"]]
+                     if "letters" in options else [*range(default+defaults),*range(default,default+defaults)])
         counts = Counter(tuple(row[i] for row in table) for i in available)
         proof["symbols"] = [min(2,counts[g]) for g in generators]
     return proof
@@ -224,7 +234,10 @@ def describe(callers,file,node,lang,*,contract):
         notes.append(NOTE)
     if guards is not None:
         from .word_conditions import NOTE
-        extra.update(conditions="local",guards=guards)
+        extra.update(conditions=contract["conditions"],guards=guards)
+        if contract["conditions"]=="lengths":
+            from .word_lengths import describe as lengths
+            lengths(lang,extra,notes)
         notes.append(NOTE)
     if query.accumulators:
         from .accumulator_origins import assumption
@@ -292,7 +305,7 @@ def check(f,side,path):
     guards = None
     if any(k in f for k in ("conditions","guards","feasible","guardTests")):
         from .word_conditions import NOTE
-        if (f.get("conditions")!="local" or type(f.get("guards")) is not dict
+        if (f.get("conditions") not in ("local","lengths") or type(f.get("guards")) is not dict
                 or not all(type(f.get(k)) is int for k in ("feasible","guardTests"))
                 or NOTE not in f["assumptions"]):
             return fail
@@ -311,6 +324,10 @@ def check(f,side,path):
             if "cardinality" in f:
                 return fail
             result = solve(nodes,roots,f.get("proof"),guards=guards,project="projectedStates" in f,entry=entry)
+        if guards or "lengthUnit" in f:
+            from .word_lengths import validate as validate_lengths
+            if not guards or not validate_lengths(f,side["language"],guards["tests"]):
+                return fail
         if guards and any(t["site"]["file"]!=path or
                           t["site"]["byteOffset"]["end"]>site["byteOffset"]["start"]
                           or nodes[t["node"]]["site"]["file"]!=path for t in guards["tests"]):

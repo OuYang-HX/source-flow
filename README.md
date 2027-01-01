@@ -1,4 +1,4 @@
-# source-flow 0.225.0
+# source-flow 0.226.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -619,6 +619,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.226 实参可变性与长度条件](evaluation/quality/length_words.md) 按源码语言的长度单位联立前缀、后缀及范围判断，支持空串和多个关联实参。
 
 [0.225 先还原源码转义再比较接收策略](evaluation/quality/form_spelling.md) 在 `text_acceptance` 增加可选 `literals=common`，与普通字面量的求解结果和缓存隔离。
 

@@ -137,6 +137,8 @@ _EXAMPLES = {
                                where=[dict(argument=0, op="starts", value="a")],
                                storage="accumulators", letters="ab", conditions="local")],
     "argument_language": [
+        dict(model="text",selection="sequence",question="changes",conditions="lengths",
+             entry="paint",inputMask=1,letters="aé🌱"),
         dict(model="text",selection="argument",question="changes",entry="paint",inputMask=1,
              storage="accumulators",writes="local"),
         dict(model="text",selection="argument",question="changes",entry="paint",inputMask=1),

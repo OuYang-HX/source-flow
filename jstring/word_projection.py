@@ -70,10 +70,11 @@ def group_tests(model,code,repeated):
         elif key in groups:
             groups[key].append((bit,start,yes))
         else:
-            # The only other leaf is an empty join, which cannot match
-            # a nonempty pattern.
             if model.nodes[key]["kind"]!="text-join":
                 return None
+            # An empty join leaves each automaton in its initial state.
+            if start==yes:
+                fixed |= 1<<bit
 
     return groups,fixed
 

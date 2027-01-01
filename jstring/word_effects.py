@@ -93,11 +93,12 @@ class _Effects:
         for test in tests:
             _need(type(test) is dict and test.keys()=={"op","node","size","site"})
             key,n,op = test["node"],test["size"],test["op"]
-            _need(type(key) is int and 0<=key<len(self.nodes) and type(n) is int and 1<=n<=16
-                  and op in ("eq","starts","contains","ends") and _site(test["site"])
-                  and self.valid_operand(len(self.guards),key))
+            _need(type(key) is int and 0<=key<len(self.nodes) and type(n) is int
+                  and (op in ("eq","starts","contains","ends") and 1<=n<=16
+                       or op in ("length-eq","length-min") and 0<=n<=16+int(op=="length-min"))
+                  and _site(test["site"]) and self.valid_operand(len(self.guards),key))
             self.guards.append((key,self.width,self.width+n))
-            self.width += n+1+int(op in ("eq","starts"))
+            self.width += n+1+int(op in ("eq","starts","length-eq"))
             _need(self.width<=64)
 
     def allowed(self,values):

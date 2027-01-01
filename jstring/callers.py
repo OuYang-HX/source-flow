@@ -106,8 +106,15 @@ class Callers:
         self._projected_reports = None
         self._projected_scopes = None
         self._writer_plans = None
+        self._length_builtins = None
         self._next_scope = None
         self._weight = 0
+
+    def length_builtin(self, file, unit):
+        if self._length_builtins is None:
+            from .builtin_names import BuiltinNames
+            self._length_builtins = BuiltinNames(self.ev)
+        return self._length_builtins.builtin(file, unit, "len")
 
     def _known_scope(self, key):
         scopes = self._projected_scopes

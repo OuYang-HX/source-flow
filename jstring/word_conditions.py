@@ -42,20 +42,24 @@ class _Paths:
         self.go_checked = None
 
     def atom(self,node,op,ident,pattern):
-        if len(self.tests)>=_MAX:
-            raise Exhausted("text predicate count exceeded")
         ident,pattern = _unwrap(ident),_unwrap(pattern)
         if op=="eq" and pattern.type=="identifier":
             ident,pattern = pattern,ident
+        value = _literal(pattern)
+        return self.record(node,op,ident,value,len(value))
+
+    def record(self,node,op,ident,value,size):
+        if len(self.tests)>=_MAX:
+            raise Exhausted("text predicate count exceeded")
+        ident = _unwrap(ident)
         binding = self.unit.bindings
         _need(ident.type=="identifier" and binding.unchanged_parameter(ident))
         declaration = _at(self.file,binding.declaration(ident))
         matches = [n["id"] for n in self.query.nodes if n["kind"] in {"parameter","incoming-parameter"}
                    and n["site"]==declaration]
         _need(len(matches)==1)
-        value = _literal(pattern)
         mask = _MASKS[len(self.tests)]
-        self.tests.append(dict(op=op,node=matches[0],size=len(value),site=_at(self.file,node)))
+        self.tests.append(dict(op=op,node=matches[0],size=size,site=_at(self.file,node)))
         self.patterns.append(value)
         return mask
 
@@ -170,23 +174,40 @@ def _advance(op,word,i,c):
 
 def extend(query,file,unit,call,options):
     """Make one disjoint union of the observer and all local predicate automata."""
-    paths = _Paths(query,file,unit)
+    paths = local_paths(query,file,unit,options)
     proof = paths.reach(call)
-    return combined(options,proof,paths.patterns)
+    return combined(options,proof,paths.patterns,unit.lang)
 
 
-def combined(options,proof,patterns):
+def local_paths(query,file,unit,options):
+    if options.get("conditions")=="lengths":
+        from .word_lengths import LengthPaths
+        return LengthPaths(query,file,unit)
+    return _Paths(query,file,unit)
+
+
+def combined(options,proof,patterns,lang=None):
     """Use disjoint state ranges for independent tests on the same input values."""
-    extra = "".join(patterns)
+    extra = "".join(p for p in patterns if p is not None)
     alphabet = "".join(dict.fromkeys(options["alphabet"]+extra))
     more = len(alphabet)-len(options["alphabet"])
-    table = [row+[row[-1]]*more for row in options["transitions"]]
+    defaults = 1
+    if None in patterns:
+        from .word_lengths import COLUMNS,UNITS,width as size
+        unit = UNITS[lang]
+        options = dict(options,_lengthUnit=unit)
+        defaults = COLUMNS[unit]
+        weights = [size(c,unit) for c in alphabet]+list(range(1,defaults+1))
+    table = [row+[row[-1]]*(more+defaults-1) for row in options["transitions"]]
     for test,word in zip(proof["tests"],patterns,strict=True):
         offset = len(table)
         op = test["op"]
-        width = len(word)+1+int(op in ("eq","starts"))
-        if offset+width>64 or len(alphabet)>64:
+        width = test["size"]+1+int(op in ("eq","starts","length-eq"))
+        if offset+width>64 or len(alphabet)+defaults>65:
             raise Exhausted("combined text predicate state limit exceeded")
         for i in range(width):
-            table.append([offset+_advance(op,word,i,c) for c in (*alphabet,None)])
+            if word is None:
+                table.append([offset+min(i+n,width-1) for n in weights])
+            else:
+                table.append([offset+_advance(op,word,i,c) for c in (*alphabet,*([None]*defaults))])
     return dict(options,alphabet=alphabet,transitions=table),proof
