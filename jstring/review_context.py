@@ -277,6 +277,11 @@ def _fact_summary(side: dict) -> dict:
                         equivalentValues=len(fact["equivalentValues"]), nativeReadSites=len(fact["nativeReadSites"]))
             if "pairedObservation" in fact:
                 info["pairedLine"] = fact["pairedObservation"]["peer"]["line"]
+        if name == "argument_language" and fact["complete"]:
+            info.update(comparison=fact["comparison"], conditional=True, question=fact["question"],
+                        selection=fact["selection"], openParameters=fact["openParameters"],
+                        callerCases=fact["callerCases"], outcomes=list(fact["outcomes"]),
+                        combinations=fact["combinations"], transformations=fact["transformations"])
         if name == "argument_relation" and fact["complete"]:
             failed = [axis for k, axis in enumerate(fact["axes"]) if any(not row[k] for row in fact["tests"])]
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,

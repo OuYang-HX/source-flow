@@ -105,6 +105,9 @@ def _incomplete(facts, reason):
     if "member_policy" in result:
         from .member_policy import unknown
         result["member_policy"] = unknown(reason)
+    if "argument_language" in result:
+        from .argument_language import unknown
+        result["argument_language"] = unknown(reason)
     if "argument_relation" in result:
         from .argument_relation import unknown
         result["argument_relation"] = unknown(reason)
@@ -655,6 +658,9 @@ class Inspector:
         if key == "argument_dependency":
             from .argument_dependency import unknown
             return unknown("expected a named entry and two positional masks")
+        if key == "argument_language":
+            from .argument_language import unknown
+            return unknown("expected a text selection and automaton")
         if key == "argument_relation":
             from .argument_relation import unknown
             return unknown("expected an explicit positional relation and integer domain")

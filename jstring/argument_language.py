@@ -1,0 +1,205 @@
+"""Ask whether open text inputs can produce or change a specified word property."""
+from hashlib import sha256
+import json
+
+from .argument_selection import require_argument
+from .argument_sources import ArgumentSources, _CALL, _LANGUAGES, _Limit
+from .callers import CallerIndexExhausted, CallerIndexUnavailable
+from .component_locals import pending
+from .decision_errors import Exhausted, Unsupported
+from .direct_calls import IndexLimit, Unresolved, arguments
+from .event_order import _Unknown
+from .named_callers import Search
+from .snapshot_components import _Snapshot
+from .structure import SyntaxIndexExhausted, enclosing, position
+from .text_automaton import copy_spec, valid
+from .text_components import note
+from .word_effects import solve
+
+OPEN = "independent arbitrary finite words including empty at open parameters, identical at repeated reads"
+SEQUENCE = "the observer reads all written text arguments in order, with no implicit separators"
+_SINGLE = "the observer reads one complete positional text argument"
+_DIRECT = "normal completion in the supplied snapshot, direct name-preserving calls and no hidden writes"
+
+
+def bind(obj):
+    from .contracts import _require
+    _require(type(obj) is dict and all(type(k) is str for k in obj),"expected a word contract")
+    for key,choices in (("selection",("argument","sequence")),("question",("possible","changes"))):
+        _require(type(obj.get(key)) is str and obj[key] in choices,"expected a word selection and question")
+    if "letters" in obj:
+        chars = obj["letters"]
+        _require(type(chars) is str and 1<=len(chars)<=16 and len(set(chars))==len(chars)
+                 and all(not 0xd800<=ord(ch)<=0xdfff for ch in chars),"expected distinct input symbols")
+    options = {k:obj[k] for k in ("question","selection","letters") if k in obj}
+    spec = {k:v for k,v in obj.items() if k not in options}
+    _require(valid(spec),"expected a bounded complete character automaton")
+    return {**copy_spec(spec),**options}
+
+
+def unknown(reason):
+    return dict(kind="argument-language",status="unsupported",complete=False,comparison="unknown",
+                nodes=[],outcomes=[],assumptions=[],reasons=[reason])
+
+
+def _slot(slot,lang):
+    """Reject visible contradictions of the primitive-text assumption."""
+    if slot is None or slot.parent is None:
+        raise Unsupported("unresolved text slot")
+    parent = slot.parent
+    hint = parent.child_by_field_name("type")
+    expected = (b"string",)
+    if lang=="java":
+        if parent.child_by_field_name("dimensions"):
+            raise Unsupported("expected scalar text")
+        if parent.type=="variable_declarator":
+            hint = parent.parent.child_by_field_name("type")
+            if hint and hint.text==b"var":
+                return
+        if hint is None:
+            raise Unsupported("missing Java text type")
+        expected = (b"String",b"java.lang.String")
+    elif lang=="python":
+        expected = (b"str",)
+    elif lang=="go":
+        if parent.type=="expression_list":
+            hint = parent.parent.child_by_field_name("type")
+        if parent.type=="parameter_declaration" and hint is None:
+            raise Unsupported("missing Go text type")
+    if hint and hint.text.strip().lstrip(b":").strip() not in expected:
+        raise Unsupported("source annotation contradicts the text contract")
+
+
+class _Words(_Snapshot):
+    def writes(self,node):
+        refs = super().writes(node)
+        slot = self.unit.bindings.declaration(node)
+        _slot(slot,self.unit.lang)
+        if self.unit.lang=="python":
+            for _,write in refs:
+                if write and write!=slot:
+                    _slot(write,self.unit.lang)
+        return refs
+
+
+def _encode(ev,nodes,options):
+    columns = {c:i for i,c in enumerate(options["alphabet"])}
+    default = len(columns)
+    table = options["transitions"]
+    width = len(table)
+    indices = ({columns.get(c,default) for c in options["letters"]}
+               if "letters" in options else range(default+1))
+    generators = sorted({tuple(row[i] for row in table) for i in indices})
+    literals = []
+    remaining = 131072
+    for node in nodes:
+        if node["kind"]!="literal":
+            continue
+        p = node["site"]
+        a,b = (p["byteOffset"][k] for k in ("start","end"))
+        raw = ev._data[p["file"]][a:b]
+        if (node["literalKind"]!="string" or len(raw)<2 or raw[0]!=raw[-1] or raw[:1] not in (b'"',b"'")
+                or raw[:1] in raw[1:-1] or any(c in raw for c in (b"\\",b"\r",b"\n",b"\0"))):
+            raise Unsupported("expected a plain text literal")
+        remaining -= len(raw)*width
+        if remaining<0:
+            raise Exhausted("word literal work limit exceeded")
+        effect = list(range(width))
+        for char in raw[1:-1].decode("utf-8"):
+            i = columns.get(char,default)
+            effect = [table[s][i] for s in effect]
+        literals.append(effect)
+    return dict(initial=options["initial"],accepting=options["accepting"],
+                generators=list(map(list,generators)),literals=literals)
+
+
+def matches(question,outcomes):
+    return any(out!="never" for out in outcomes) if question=="possible" else "mixed" in outcomes
+
+
+def describe(callers,file,node,lang,*,contract):
+    selection,question = contract["selection"],contract["question"]
+    try:
+        owner = enclosing(node)
+        if lang not in _LANGUAGES or owner is None:
+            raise Unsupported("expected a text argument inside an ordinary procedure")
+        if lang in ("c","cpp") and "\0" in contract["alphabet"]+contract.get("letters",""):
+            raise Unsupported("NUL is outside the native text model")
+        if selection=="sequence":
+            if node.type not in _CALL or node.descendant_count>4096:
+                raise Unsupported("expected an entire plain text call")
+            args = arguments(node,lang)
+            if not 1<=len(args)<=8:
+                raise Unsupported("expected one to eight text arguments")
+        else:
+            args = (node,)
+        require_argument(args[0],lang)
+        query = _Words(ArgumentSources(callers),file,callers.unit_for(owner,lang))
+        query.text_returns = query.direct_names = True
+        query.locals_pending = set()
+        query.search = Search(callers)
+        query.excluded_calls = None
+        if selection=="argument":
+            query.selected_operand = node
+        roots,_ = query.trace_roots(args,True)
+        pending(query)
+        proof = _encode(callers.ev,query.nodes,contract)
+        result = solve(query.nodes,roots,proof)
+    except (Exhausted,CallerIndexExhausted,IndexLimit,SyntaxIndexExhausted,_Limit,RecursionError) as exc:
+        return dict(unknown(str(exc) or "word graph limit exceeded"),status="exhausted")
+    except UnicodeError:
+        return unknown("expected Unicode text")
+    except (Unsupported,CallerIndexUnavailable,Unresolved,_Unknown) as exc:
+        return unknown(str(exc) or "unsupported word graph")
+    policy = sha256(json.dumps(contract,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+    return dict(result,kind="argument-language",scope="snapshot-return-components",status="solved",
+                selection=selection,question=question,complete=True,reasons=[],model="dfa",policy=policy,
+                comparison="present" if matches(question,result["outcomes"]) else "absent",
+                proof=proof,site=dict(file=file,**position(node)),root=0,roots=list(roots),nodes=query.nodes,
+                invocations=query.invocations,indexUsed=query.indexed,openParameters=query.open_parameters,
+                assumptions=[_DIRECT,note(lang),OPEN,SEQUENCE if selection=="sequence" else _SINGLE,
+                             "only the supplied input symbols" if "letters" in contract else "all ordinary text symbols"])
+
+
+def check(f,side,path):
+    from .review_inputs import _graph, _site
+    from .review_queue import _clear
+
+    fail = "unverified",None
+    if f.get("comparison")=="present":
+        return "match",None
+    site,choice,q = f.get("site"),f.get("selection"),f.get("question")
+    roots,nodes = f.get("roots"),f.get("nodes")
+    key = f.get("policy")
+    if (f.get("comparison")!="absent" or f.get("model")!="dfa" or f.get("kind")!="argument-language"
+            or f.get("scope")!="snapshot-return-components" or choice not in ("sequence","argument")
+            or q not in ("changes","possible") or not _site(site) or site["file"]!=path
+            or site["byteOffset"]!=side.get("byteOffset") or site["line"]!=side.get("line")
+            or type(key) is not str or len(key)!=64 or not all(c in "0123456789abcdef" for c in key)
+            or type(roots) is not list or type(nodes) is not list or not 1<=len(roots)<=8
+            or not all(type(k) is int and 0<=k<len(nodes) and _clear(nodes[k]) for k in roots)
+            or roots[0]!=0 or OPEN not in f["assumptions"] or _DIRECT not in f["assumptions"]
+            or type(f.get("repeated")) is not list or not all(type(x) is int for x in f["repeated"])
+            or not all(type(f.get(k)) is int for k in ("combinations","transformations","callerCases"))):
+        return fail
+    if choice=="sequence":
+        end = site["byteOffset"]["start"]
+        for i in roots:
+            point = nodes[i].get("site")
+            if (not _site(point) or point["file"]!=path or point["byteOffset"]["start"]<=end
+                    or point["byteOffset"]["end"]>=site["byteOffset"]["end"]):
+                return fail
+            end = point["byteOffset"]["end"]
+        if SEQUENCE not in f["assumptions"] or side.get("matchByteOffset")!=site["byteOffset"]:
+            return fail
+    elif roots!=[0] or _SINGLE not in f["assumptions"] or nodes[0].get("site")!=site:
+        return fail
+    if not _site(nodes[0].get("site")) or _graph(f,path,nodes[0]["site"]["byteOffset"],dependency=True,roots=roots):
+        return fail
+    try:
+        result = solve(nodes,roots,f.get("proof"))
+    except (Exhausted,Unsupported,RecursionError):
+        return fail
+    if any(f.get(k)!=v for k,v in result.items()) or matches(q,result["outcomes"]):
+        return fail
+    return None,(key,choice,q)

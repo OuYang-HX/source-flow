@@ -1,0 +1,178 @@
+"""An exact finite abstraction of unbounded words in a concatenation DAG.
+
+Single-use inputs range over a reflexive transitive state relation. Repeated
+inputs need one consistent transformation, not a fresh choice at each read.
+"""
+from itertools import product
+
+from .decision_errors import Exhausted, Unsupported
+from .invocation_vectors import incoming, vectors
+
+_LIMIT = 262144
+_CLASSES = 128
+_ROWS = 4096
+_COPY = ("read","group","return-argument","call-return")
+
+
+def _need(ok):
+    if not ok:
+        raise Unsupported("expected a deterministic word effect and a single text definition")
+
+
+def _limit(ok):
+    if not ok:
+        raise Exhausted("word effect limit exceeded")
+
+
+def _bits(bits):
+    while bits:
+        bit = bits & -bits
+        yield bit.bit_length()-1
+        bits ^= bit
+
+
+def _state_map(items,width):
+    return (type(items) is list and len(items)==width
+            and all(type(x) is int and 0<=x<width for x in items))
+
+
+class _Effects:
+    def __init__(self,nodes,proof):
+        self.nodes = nodes
+        self.remaining = _LIMIT
+        self.count = 0
+        self.classes = None
+        self.relation = None
+        _need(type(proof) is dict and proof.keys()=={"accepting","initial","generators","literals"})
+        flags,initial = proof["accepting"],proof["initial"]
+        _need(type(flags) is str and 1<=len(flags)<=16 and all(x in "01" for x in flags))
+        self.width = len(flags)
+        _need(type(initial) is int and 0<=initial<self.width)
+        self.initial = initial
+        self.final = sum(1<<i for i,b in enumerate(flags) if b=="1")
+        transformations = proof["generators"]
+        _need(type(transformations) is list and 1<=len(transformations)<=17
+              and all(_state_map(t,self.width) for t in transformations))
+        self.generators = [tuple(t) for t in transformations]
+        _need(self.generators==sorted(set(self.generators)))
+        literals = proof["literals"]
+        keys = [i for i,row in enumerate(nodes) if row.get("kind")=="literal"]
+        _need(type(literals) is list and len(literals)==len(keys))
+        self.fixed = {}
+        for i,states in zip(keys,literals,strict=True):
+            _need(_state_map(states,self.width))
+            self.fixed[i] = tuple(1<<j for j in states)
+
+    def spend(self,n=1):
+        self.remaining -= n
+        _limit(self.remaining>=0)
+
+    def free(self):
+        if self.relation is None:
+            rows = [1<<k for k in range(self.width)]
+            for action in self.generators:
+                for k,next_state in enumerate(action):
+                    rows[k] |= 1<<next_state
+            for k in range(self.width):
+                for i,bits in enumerate(rows):
+                    if bits & (1<<k):
+                        rows[i] |= rows[k]
+            self.relation = tuple(rows)
+        return self.relation
+
+    def monoid(self):
+        if self.classes is None:
+            identity = tuple(range(self.width))
+            seen,order = {identity},[identity]
+            for item in order:
+                self.spend(self.width*len(self.generators))
+                for action in self.generators:
+                    result = tuple(action[k] for k in item)
+                    if result not in seen:
+                        _limit(len(order)<_CLASSES)
+                        seen.add(result)
+                        order.append(result)
+            self.classes = [tuple(1<<k for k in row) for row in order]
+        return self.classes
+
+    def advance(self,states,action):
+        self.spend(states.bit_count())
+        result = 0
+        for k in _bits(states):
+            result |= action[k]
+        return result
+
+    def forms(self,binding,roots):
+        """Bind each incoming argument tuple as a unit before counting uses."""
+        code = {}
+        def visit(i):
+            self.spend()
+            if i in code:
+                return
+            node = self.nodes[i]
+            kind,edges = node.get("kind"),node.get("edges",[])
+            if kind=="incoming-parameter":
+                refs = (incoming(edges,binding)["to"],)
+            elif kind=="literal":
+                _need(not edges and node.get("literalKind")=="string")
+                refs = ()
+            elif kind=="parameter":
+                _need(not edges and node.get("open") is True)
+                refs = ()
+            else:
+                _need(kind=="plus" and len(edges)==2 or kind in _COPY and len(edges)==1)
+                refs = tuple(e["to"] for e in edges)
+            for child in refs:
+                visit(child)
+            code[i] = refs
+
+        uses = {}
+        def use(i,times):
+            uses[i] = min(2,uses.get(i,0)+times)
+        for i in roots:
+            visit(i)
+            use(i,1)
+        repeated = []
+        for i in reversed(code):
+            if not code[i] and i not in self.fixed and uses[i]>1:
+                repeated.append(i)
+            for child in code[i]:
+                use(child,uses[i])
+        return code,tuple(repeated)
+
+    def outcome(self,roots,code,repeated):
+        choices = self.monoid() if repeated else ()
+        size = len(choices)**len(repeated) if repeated else 1
+        _limit(self.count+size<=_ROWS)
+        self.spend(size*len(code))
+        self.count += size
+        ends = 0
+        for variant in product(choices,repeat=len(repeated)):
+            values = dict(zip(repeated,variant,strict=True))
+            for key,refs in code.items():
+                if not refs:
+                    if key in self.fixed:
+                        values[key] = self.fixed[key]
+                    elif key not in values:
+                        values[key] = self.free()
+                elif len(refs)==1:
+                    values[key] = values[refs[0]]
+                else:
+                    left,right = map(values.__getitem__,refs)
+                    values[key] = tuple(self.advance(states,right) for states in left)
+            states = 1<<self.initial
+            for root in roots:
+                states = self.advance(states,values[root])
+            ends |= states
+        _need(ends)
+        return "never" if not ends & self.final else "mixed" if ends & ~self.final else "always"
+
+
+def solve(nodes,roots,proof):
+    model = _Effects(nodes,proof)
+    outcomes,repeats = [],[]
+    for code,repeated in vectors(model,roots,"word effects"):
+        outcomes.append(model.outcome(roots,code,repeated))
+        repeats.append(len(repeated))
+    return dict(outcomes=outcomes,repeated=repeats,callerCases=len(outcomes),
+                combinations=model.count,transformations=len(model.classes or ()))

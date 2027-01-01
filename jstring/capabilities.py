@@ -109,6 +109,11 @@ _EXAMPLES = {
                              conditions="definitions", allow=[0]),
                         dict(entry="draw", storage="fields", writes="local", inputs="parameters-and-fields", allow=[2]),
                         dict(entry="swatch", allow=[1, 2], selection="columns")],
+    "argument_language": [
+        dict(model="dfa",selection="argument",question="changes",alphabet="~",initial=0,
+             transitions=[[1,0],[0,1]],accepting="01"),
+        dict(model="dfa",selection="sequence",question="possible",letters="~a",alphabet="~",initial=0,
+             transitions=[[1,0],[0,1]],accepting="01")],
     "argument_relation": [dict(model="index", minParameter=0, maxParameter=10),
                           dict(model="window", minParameter=0, maxParameter=10),
                           dict(model="storage", minParameter=0, maxParameter=10, unit=3, extra=2),
