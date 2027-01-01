@@ -16,7 +16,7 @@ _FIELDS = {
                         "check", "token", "quote", "escape", "open", "close"},
     "object_paths": {"storage"},
     "text_shape": {"region", "symbol", "minimum"},
-    "handle_state": {"model", "acquire", "use", "release"},
+    "handle_state": {"model", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum"},
     "call_contexts": {"model", "entry", "entryFile", "other", "otherFile"},
     "receiver_identity": {"model"},
     "source_complexity": {"metric", "maximum"},

@@ -61,7 +61,11 @@ _EXAMPLES = {
     "text_shape": [{"region": r, "symbol": "~", "minimum": 2}
                    for r in ("any", "leading", "trailing", "interior")],
     "handle_state": [{"model": mode, "acquire": "issue", "use": "color", "release": "retire"}
-                     for mode in ("released-use", "lost-reference")],
+                     for mode in ("released-use", "lost-reference", "double-release", "outstanding-end")] + [
+        dict(model="wrong-family", acquire="issue", use="color", release="retire",
+             otherAcquire="mix", otherRelease="drain"),
+        dict(model="uncleared-release", acquire="issue", use="color", release="retire", clear="wipe"),
+        dict(model="peak-cost", acquire="issue", use="color", release="retire", maximum=10)],
     "call_contexts": [{"model": "entry", "entry": "tick"}, {"model": "reentry", "entry": "tick"},
                       {"model": "shared-target", "entry": "tick", "other": "peer"},
                       {"model": "shared-target", "entry": "tick", "other": "peer",

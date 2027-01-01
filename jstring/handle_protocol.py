@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from typing import NamedTuple
 
+from . import handle_disposition as disposition
 from . import handle_syntax as syntax
 from .decision_errors import Exhausted, Unsupported
 from .direct_calls import IndexLimit, Unresolved
@@ -37,11 +38,13 @@ class _Analysis:
     def __init__(self, callers, file, lang, owner, options):
         self.resolver, self.file, self.lang = callers.resolver, file, lang
         self.functions = syntax.module(callers.ev, file, lang, owner)
-        self.roles = {options[r]: r for r in ("acquire", "release", "use")}
+        markers = ("acquire", "release", "use", *disposition.EXTRA.get(options["model"], ()))
+        self.roles = {options[r]: r for r in markers}
+        self.costs = [] if options["model"] == "peak-cost" else None
         for name, role in self.roles.items():
             _check(name in self.functions and self.functions[name] != owner,
                    "expected distinct local marker declarations")
-            syntax.marker(self.functions[name], lang, role)
+            syntax.marker(self.functions[name], lang, "acquire" if role in disposition.ACQUIRE else role)
         self.active = {owner}
         self.summaries = {}
         self.work = 0
@@ -79,12 +82,14 @@ class _Analysis:
                and len(args) == len(target.params) and tuple(args) == tuple(target.arguments),
                "ambiguous handle call")
         role = self.roles.get(name)
-        if role == "acquire":
+        if role in disposition.ACQUIRE:
             _check(root and value and len(args) == 1, "expected a local acquisition")
             syntax.request(args[0])
             idx = len(self.states)
             _bounded(idx < 32, "handle acquisition limit exceeded")
             self.states.append("live")
+            if self.costs is not None:
+                self.costs.append(int(args[0].text))
             return _Summary((_Effect(role, idx, (node,)),), idx, 0)
         actual = tuple(self.read(env, arg) for arg in args)
         if role:
@@ -142,21 +147,27 @@ class _Analysis:
     def emit(self, role, idx, sites, **fields):
         self.sites += len(sites)
         _bounded(self.sites <= 256 and len(self.events) < 96, "handle witness limit exceeded")
-        if role == "release":
+        if role in disposition.RELEASE:
             self.states[idx] = "released"
+        if role == "acquire" and self.costs is not None:
+            fields["units"] = self.costs[idx]
         if role == "lost":
             self.states[idx] = "lost"
         self.events.append(dict(role=role, handle=idx, sites=[position(n) for n in sites], **fields))
 
-    def answer(self, node, model):
-        selected, states, count, summaries = self.observed[node]
-        found = (states[selected] == "released" if model == "released-use" else "lost" in states)
+    def answer(self, node, options):
+        selected, states, count, summaries, at_end = self.observed[node]
+        events = self.events[:count]
+        found, fields, witness = disposition.assess(options["model"], states, events, at_end=at_end,
+                                                     maximum=options.get("maximum"))
+        if witness is not None:
+            fields["witnessEvent"] = witness
         return dict(complete=True, status="solved", comparison="present" if found else "absent",
-                    selectedHandle=selected, handles=states, events=self.events[:count], summaries=summaries)
+                    selectedHandle=selected, handles=states, events=events, summaries=summaries, **fields)
 
-    def solve(self, node, model):
+    def solve(self, node, options):
         if node in self.observed:
-            return self.answer(node, model)
+            return self.answer(node, options)
         env, slots, fixed = self.env, self.slots, self.fixed
         while self.cursor < len(self.rows):
             stmt = self.rows[self.cursor]
@@ -166,15 +177,15 @@ class _Analysis:
             effect = self.evaluate(expr, env, value=dest is not None, root=True)
             for event in effect.effects:
                 self.emit(*event)
-            if (dest is None and len(effect.effects) == 1 and effect.effects[0].role == "use"
+            if (dest is None and len(effect.effects) == 1 and effect.effects[0].role in ("use", *disposition.RELEASE)
                     and len(effect.effects[0].sites) == 1):
                 # Only immutable evidence prefixes are shared. State and the
-                # number of summaries must be as they were at this exact use.
+                # number of summaries must be as they were at this exact observation.
                 self.observed[expr] = (effect.effects[0].slot, list(self.states), len(self.events),
-                                       len(self.summaries))
+                                       len(self.summaries), self.cursor == len(self.rows))
             if expr == node:
-                _check(expr in self.observed, "expected a direct use marker")
-                return self.answer(node, model)
+                _check(expr in self.observed, "expected a direct observation marker")
+                return self.answer(node, options)
             if dest is None:
                 continue
             label = self.local(dest)
@@ -188,7 +199,7 @@ class _Analysis:
             self.emit("bind", effect.returned, (dest, expr), slot=slot)
             if old is not None and old not in env.values() and self.states[old] == "live":
                 self.emit("lost", old, (dest,), slot=slot)
-        raise Unsupported("expected a selected top-level use marker")
+        raise Unsupported("expected a selected top-level observation marker")
 
 
 def describe(callers, file, node, lang, *, contract, _plans=None):
@@ -197,16 +208,28 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
                   assumptions=["explicit markers with fresh identities and by-value copies",
                                "direct, normally returning calls in one stable source module",
                                "through the selected use only, no external aliases or implicit releases"])
+    model = contract["model"]
+    if model in disposition.RELEASE_MODELS:
+        answer["assumptions"][-1] = "through the selected release, no external aliases or implicit releases"
+    assumption = {
+        "uncleared-release": "fresh blank handles, each use writes and each clear erases all contents",
+        "outstanding-end": "the final use is a checkpoint at normal exit, every acquisition must be released",
+        "wrong-family": "each release belongs to exactly one declared acquisition family",
+        "peak-cost": "request counts as cost until release, including after losing the final binding",
+    }.get(model)
+    if assumption:
+        answer["assumptions"].append(assumption)
     try:
         owner = enclosing(node)
-        key = file, owner, contract["acquire"], contract["release"], contract["use"]
+        extra = tuple((k, contract[k]) for k in disposition.EXTRA.get(model, ()))
+        key = file, owner, contract["acquire"], contract["release"], contract["use"], extra, model == "peak-cost"
         # Check a plan out of the batch before mutating it. A failure, even
         # after many successful observations, can never expose partial state.
         analysis = _plans.pop(key, None) if _plans is not None else None
         if analysis is None or (node not in analysis.observed
                                 and node.start_byte < analysis.rows[analysis.cursor - 1].end_byte):
             analysis = _Analysis(callers, file, lang, owner, contract)
-        answer.update(analysis.solve(node, contract["model"]))
+        answer.update(analysis.solve(node, contract))
         if _plans is not None:
             if len(_plans) >= 4:
                 _plans.pop(next(iter(_plans)))
@@ -224,12 +247,20 @@ def brief(fact):
     found = fact["comparison"] == "present"
     selected, events = fact["selectedHandle"], fact["events"]
     witness = None
+    idx = selected
     if found:
-        witness = next(e for e in events if (
-            e["role"] == "lost" if model == "lost-reference"
-            else e["role"] == "release" and e["handle"] == selected))
-    idx = witness["handle"] if found else selected
-    first = next(e for e in events if e["role"] == "acquire" and e["handle"] == idx)
+        if model == "outstanding-end":
+            idx = fact["outstanding"][0]
+        elif model == "lost-reference":
+            witness = next(e for e in events if e["role"] == "lost")
+            idx = witness["handle"]
+        elif model == "released-use":
+            witness = next(e for e in events if e["role"] == "release" and e["handle"] == selected)
+        elif model == "peak-cost":
+            idx = events[fact["witnessEvent"]]["handle"]
+        elif "witnessEvent" in fact:
+            witness = events[fact["witnessEvent"]]
+    first = next(e for e in events if e["role"] in disposition.ACQUIRE and e["handle"] == idx)
     sites = []
     for event in (first, witness, events[-1]):
         if event is not None:

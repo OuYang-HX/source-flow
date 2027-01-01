@@ -220,13 +220,20 @@ def _bind(ev, file, node, fact, obj):
         return describe, dict(obj)
     if fact == "handle_state":
         from .call_contexts import _IDENTIFIER
+        from .handle_disposition import EXTRA, MODELS
         from .handle_protocol import describe
-        _shape(obj, "model", "acquire", "use", "release")
-        _require(type(obj["model"]) is str and obj["model"] in ("released-use", "lost-reference"),
-                 "expected released-use or lost-reference")
-        names = [obj[key] for key in ("acquire", "use", "release")]
-        _require(all(type(n) is str and _IDENTIFIER.fullmatch(n) for n in names) and len(set(names)) == 3,
-                 "expected three distinct marker names")
+        model = obj.get("model") if type(obj) is dict else None
+        _require(type(model) is str and model in MODELS, "expected a handle state model")
+        markers = ("acquire", "use", "release", *EXTRA.get(model, ()))
+        if model == "peak-cost":
+            _shape(obj, "model", *markers, "maximum")
+            _require(type(obj["maximum"]) is int and 0 <= obj["maximum"] <= 32 * 32767,
+                     "expected an integer maximum from 0 to 1048544")
+        else:
+            _shape(obj, "model", *markers)
+        names = [obj[key] for key in markers]
+        _require(all(type(n) is str and _IDENTIFIER.fullmatch(n) for n in names)
+                 and len(set(names)) == len(names), "expected distinct marker names")
         return describe, dict(obj)
     if fact == "call_contexts":
         from .call_contexts import _IDENTIFIER, describe

@@ -1,6 +1,8 @@
 """Negative answers to opt-in protocol and finite text questions."""
 from __future__ import annotations
 
+from . import handle_disposition as disposition
+from .decision_errors import Unsupported
 from .guards import _MAX_EVIDENCE, _MAX_PARAMS, _MAX_STEPS
 from .review_inputs import _site
 from .review_questions import select_question
@@ -45,9 +47,10 @@ def _shape(f, side, path):
     return None, policy
 
 
-def _replay(events, path):
+def _replay(events, path, model):
     """Check the identity/slot history before using a negative result."""
     states, slots = [], {}
+    extra = disposition.EXTRA.get(model, ())
     pending = None
     total = 0
     for event in events:
@@ -60,7 +63,11 @@ def _replay(events, path):
         total += len(sites)
         if total > 256 or pending is not None and role != "lost":
             return None
-        if role == "acquire":
+        if role in ("otherAcquire", "otherRelease", "clear") and role not in extra:
+            return None
+        if ("units" in event) != (model == "peak-cost" and role == "acquire"):
+            return None
+        if role in disposition.ACQUIRE:
             if idx != len(states) or len(sites) != 1 or idx >= 32:
                 return None
             states.append("live")
@@ -80,8 +87,8 @@ def _replay(events, path):
                 return None
             pending = None
             states[idx] = "lost"
-        elif role in ("use", "release") and idx in slots.values():
-            if role == "release":
+        elif role in ("use", "clear", *disposition.RELEASE) and idx in slots.values():
+            if role in disposition.RELEASE:
                 states[idx] = "released"
         else:
             return None
@@ -95,18 +102,26 @@ def _handle(f, side, path):
         return "unknown", None
     events, model = f.get("events"), f.get("model")
     idx = f.get("selectedHandle")
-    if (model not in ("released-use", "lost-reference") or type(events) is not list
+    if (model not in disposition.MODELS or type(events) is not list
             or not 1 <= len(events) <= 96 or type(idx) is not int or not _point(side, path)
             or type(f.get("summaries")) is not int or not 0 <= f["summaries"] <= 16):
         return "unverified", None
-    states = _replay(events, path)
+    states = _replay(events, path, model)
     if (not states or states != f.get("handles") or not 0 <= idx < len(states)
-            or events[-1]["role"] != "use" or events[-1]["handle"] != idx
+            or events[-1]["handle"] != idx
             or len(events[-1]["sites"]) != 1
-            or events[-1]["sites"][0]["byteOffset"] != side["byteOffset"]
-            or (states[idx] != "live" if model == "released-use" else "lost" in states)):
+            or events[-1]["sites"][0]["byteOffset"] != side["byteOffset"]):
         return "unverified", None
-    return None, model
+    try:
+        found, fields, witness = disposition.assess(model, states, events, at_end=f.get("atEnd"),
+                                                     maximum=f.get("maximum"))
+    except Unsupported:
+        return "unverified", None
+    if witness is not None:
+        fields["witnessEvent"] = witness
+    if found or any(k not in f or type(f[k]) is not type(v) or f[k] != v for k, v in fields.items()):
+        return "unverified", None
+    return None, (model, f.get("maximum"))
 
 
 def _influence(f, side, path):
