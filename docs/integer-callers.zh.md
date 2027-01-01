@@ -1,0 +1,31 @@
+# 从 ast-grep 命中跨文件回到调用方
+
+需求是核对某个实参在实际传入的整数范围内能否超界。在 `guarded_range` 或 `condition_state` 中使用 `"callers":"snapshot"`。如还要计算辅助函数的返回值，可以同时启用 `"helpers":"snapshot"`。只需提供相关源码和命中位置，入口从声明和调用关系反向定位。
+
+## 三个文件的一次 PR
+
+运行以下命令需要可执行的 ast-grep。可以用 `AST_GREP` 指定路径。
+
+```sh
+uv run --no-sync python -m examples.linked_shade
+```
+
+[示例](../examples/linked_shade.py)用[原有规则](../examples/shade_capture.yml)在 `Palette.java` 里选中 `emit(2, Ink.shift(x))` 的第二个实参。因为命中文件逐字节相同，两侧复用同一条匹配记录。传入两版源码时，`Ink.java` 提供加一操作，只有 `Board.java` 的入口判断由 `tone > 6` 改为 `tone > 7`。
+
+| 观察 | 修改前 | 修改后 |
+| --- | ---: | ---: |
+| 通过入口条件的输入 | 8 | 9 |
+| 超出 0 到 7 的输入 | 0 | 1 |
+| 输入 7 的第二个实参 | 未到达 | 8 |
+
+[规则计划](../examples/linked_shade.json)使用 `range-change`。模型摘要里的 `integerChange.first` 会指出新增到达的输入 7。常规队列 `guarded-range` 则关注有无超界或未知。两个队列都要求先回放证据。
+
+## 怎么阅读路径
+
+* 从被选中的函数向上查找直接调用。每个入口有一个有界整数形参，中间过程可有一到八个位置参数。遇到 `paint(x,2*x)`，两个值一起进入下一帧，共享同一个原始 `x`。同一个过程的不同调用不会被交叉组合。
+* `routes` 按从入口到观察位置的方向列出调用。每帧有 `sourceFile`、`sourceName`、`targetFile`、`targetName`、调用位置与传参程序。`reachedByRoute` 分开统计各路径上的输入数。`reached` 统计路径与输入的组合。两条路径都能传入 3 时会分别计数。
+* [辅助函数](integer-helpers.zh.md)按声明所在的文件绑定。模型摘要 `callerSites` 列出每条路径的调用文件和行号，`helperSites` 单列求值所用的返回函数。
+* 当前快照是显式约定的分析范围。Java 支持纯方法类和显式导入，Go 按同目录同包，C 与 C++ 要求可见原型或定义，Python 和四种 ECMAScript 语法按相邻模块，Rust 需唯一的 `main.rs` 或 `lib.rs` 及其直接文件模块。多态派发、间接调用和外部入口未枚举。
+* 上限为八条路径、每条六层、128 个候选函数，另有文件与求解预算。没有确认到直接调用、存在不能解释的同名使用、递归、跨出支持范围或超预算时保留复核。结论只适用于提供的源码与指定输入域。不能由此推断整个部署的来源是否可控。
+
+[Java 调用链与 PR](../tests/test_range_reverse_java.py) · [Python 与 ECMAScript 导入](../tests/test_range_reverse_modules.py) · [Go、Rust、C 与 C++](../tests/test_range_reverse_native.py)

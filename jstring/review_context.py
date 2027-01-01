@@ -168,6 +168,11 @@ def _fact_summary(side: dict) -> dict:
                 if fact["policy"].get("helpers")=="snapshot":
                     from .range_links import context
                     context(fact,info)
+        if (name in ("guarded_range","condition_state") and fact["complete"]
+                and fact["policy"].get("callers")=="snapshot"):
+            from .range_links import path as checked_path
+            info["callerSites"] = [[dict(file=checked_path(frame["sourceFile"]),line=frame["at"]["line"])
+                                    for frame in route] for route in fact["routes"]]
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

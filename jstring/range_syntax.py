@@ -31,7 +31,9 @@ def _contains(outer,inner):
 
 class Expansion:
     """Share budgets, never share a symbol table or parameter slots."""
-    def __init__(self,table,finite=False,*,links=None):
+    def __init__(self,table,finite=False,*,links=None,reverse=None):
+        self.reverse = reverse
+        self.linked = links is not None or reverse is not None
         self.links = links
         self.table = table
         self.finite = finite
@@ -43,7 +45,8 @@ class Expansion:
 
 
 class Lower:
-    def __init__(self,fn,lang,node,*,expansion=None,stack=(),inner=False,focus=None,context=None,observer=None):
+    def __init__(self,fn,lang,node,*,expansion=None,stack=(),inner=False,focus=None,context=None,observer=None,callee=None):
+        self.callee = callee
         self.lang,self.node = lang,node
         self.shared = expansion or Expansion(None)
         self.stack = (*stack,fn)
@@ -63,11 +66,11 @@ class Lower:
              "unexpected integer procedure arity")
         try:
             body = _signature(fn,lang,params,procedure=self.target is not None and context not in ("return","tail"),
-                              exported=self.shared.links is not None)
+                              exported=self.shared.linked)
         except _Unknown:
             if context not in ("local","condition"):
                 raise
-            body = _signature(fn,lang,params,exported=self.shared.links is not None)
+            body = _signature(fn,lang,params,exported=self.shared.linked)
         self.rows = children(body)
         if lang=="go" and len(self.rows)==1 and self.rows[0].type=="statement_list":
             self.rows = children(self.rows[0])
@@ -77,7 +80,7 @@ class Lower:
             limit(root.end_byte<=262144 and root.descendant_count<=8192)
             # A snapshot book has already validated the complete unit and
             # admits only explicit declaration headers before this function.
-            region = fn if self.shared.links is not None else root
+            region = fn if self.shared.linked else root
             need(not root.has_error and not any(t in region.text for t in (b"#",b"??",b"%:",b"\\")),
                  "uncertain preprocessing")
         if lang in _ECMA:
@@ -218,9 +221,14 @@ class Lower:
                     break
                 extra = {}
                 if self.focus is None:
-                    name,args = handle_syntax.call(self.node,self.lang)
+                    if self.callee is None:
+                        name,args = handle_syntax.call(self.node,self.lang)
+                        need(name not in self.ids,"ambiguous integer call")
+                    else:
+                        target,_,args = self.shared.reverse.resolve(self.stack[-1],self.node,self.ids)
+                        need(target==self.callee,"inconsistent incoming binding")
                     arrival = self.context=="arrival"
-                    need(name not in self.ids and (0 if arrival else 1)<=len(args)<=16,
+                    need((0 if arrival else 1)<=len(args)<=16,
                          "expected a direct call with scalar arguments")
                     if arrival:
                         extra = dict(context="arrival")

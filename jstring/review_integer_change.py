@@ -11,9 +11,10 @@ def _aligned(old,new):
     if "routes" in old:
         if len(old["routes"])!=1 or len(new["routes"])!=1:
             return False
-        def arities(f):
-            return [step["expected"] for step in f["routes"][0]]
-        if arities(old)!=arities(new):
+        def route_key(f):
+            keys = ("sourceFile","sourceName","targetFile","targetName","expected")
+            return [tuple(step.get(k) for k in keys) for step in f["routes"][0]]
+        if route_key(old)!=route_key(new):
             return False
     return all(old.get(k)==new.get(k) for k in ("argumentIndex","context","extent","operator","beforeUsize"))
 

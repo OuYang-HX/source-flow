@@ -99,7 +99,12 @@ def _assumptions(policy):
     if "callers" in policy:
         notes[0] = "one signed integer parameter per local root in the inclusive declared interval"
         notes[-1] = "counts describe local path and input pairs, not distinct outputs or executions"
-        notes.append("only direct calls in the supplied file, no claim about other callers")
+        if policy["callers"]=="snapshot":
+            notes[0] = "one signed integer per snapshot root in the inclusive declared interval"
+            notes[-1] = "counts describe path and input pairs in the explicitly supplied sources"
+            notes.append("only resolved direct procedures in the chosen module scope, no external entries")
+        else:
+            notes.append("only direct calls in the supplied file, no claim about other callers")
     if policy.get("helpers")=="snapshot":
         notes.append("explicit snapshot declarations, direct by-value helpers without initialization effects")
     elif "helpers" in policy:

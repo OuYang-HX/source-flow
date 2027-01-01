@@ -52,17 +52,21 @@ def _paths(owner,lang,table):
 
 def lower_routes(owner,lang,table,shared,arity):
     routes = []
-    for path in _paths(owner,lang,table):
+    reverse = shared.reverse
+    paths = reverse.paths(owner) if reverse else _paths(owner,lang,table)
+    for path in paths:
         route = []
         expected = arity
+        target = owner
         for index in reversed(range(len(path))):
             caller,call = path[index]
-            lower = Lower(caller,lang,call,expansion=shared,inner=index>0)
-            _,args = handle_syntax.call(call,lang)
-            need(len(args)==expected,"local call arity mismatch")
+            lower = Lower(caller,lang,call,expansion=shared,inner=index>0,callee=target if reverse else None)
+            edge = reverse.edge(caller,target) if reverse else {}
+            args = (reverse.resolve(caller,call,{})[2] if reverse else handle_syntax.call(call,lang)[1])
+            need(len(args)==expected,"incoming call arity mismatch")
             route.append(dict(owner=position(caller),parameters=lower.formals,at=position(call),
-                              expected=expected,program=lower.program()))
-            expected = lower.arity
+                              expected=expected,program=lower.program(),**edge))
+            expected,target = lower.arity,caller
         routes.append(list(reversed(route)))
     return routes
 
@@ -93,16 +97,30 @@ def inspect(evidence,path,policy,site,verify):
     calls,seen = [],set()
     for route in routes:
         need(type(route) is list and 1<=len(route)<=6)
-        occupied = [evidence["owner"]]
+        occupied = [(path,evidence["owner"])]
         expected = arity
+        destination,name = path,None
         for frame in reversed(route):
-            need(frame["owner"] not in occupied)
-            occupied.append(frame["owner"])
+            source = path
+            if policy["callers"]=="snapshot":
+                from .range_links import path as checked_path
+                source = checked_path(frame["sourceFile"])
+                need(frame["targetFile"]==destination)
+                for field in ("sourceName","targetName"):
+                    key = frame[field]
+                    need(type(key) is str and len(key)<=128 and key.isascii() and key.isidentifier())
+                need(name is None or frame["targetName"]==name)
+                destination,name = source,frame["sourceName"]
+            else:
+                need(not any(k in frame for k in ("sourceFile","targetFile","sourceName","targetName")))
+            identity = (source,frame["owner"])
+            need(identity not in occupied)
+            occupied.append(identity)
             need(type(frame["expected"]) is int and frame["expected"]==expected)
-            expected = _frame(frame,frame["at"],path)
-            calls.extend(verify(frame["program"],frame["at"]["byteOffset"],path,"helpers" in policy,
+            expected = _frame(frame,frame["at"],source)
+            calls.extend(verify(frame["program"],frame["at"]["byteOffset"],source,policy.get("helpers"),
                                 expected_arity=frame["expected"]))
-        key = tuple(f["at"]["byteOffset"]["start"] for f in route)
+        key = tuple((f.get("sourceFile",path),f["at"]["byteOffset"]["start"]) for f in route)
         need(key not in seen and expected==1,"duplicate or incomplete caller path")
         seen.add(key)
     return calls

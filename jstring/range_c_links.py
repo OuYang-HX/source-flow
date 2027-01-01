@@ -119,11 +119,12 @@ class Book:
         need(fn in self.owners, "unknown integer function")
         return self.owners[fn]
 
-    def resolve(self, owner, node, ids):
+    def resolve(self, owner, node, ids, *, procedure=False):
         name, args = call(node, self.lang)
         scope = self.visible[self.file_of(owner)]
         need(name in scope and name not in ids, "missing or shadowed helper declaration")
         key, offset = scope[name]
         need(offset < node.start_byte and key in self.bodies
-             and self.types[key] == (b"int", len(args)), "no visible matching integer helper")
+             and self.types[key] == (b"void" if procedure else b"int", len(args)),
+             "no visible matching integer declaration")
         return self.bodies[key], name, args
