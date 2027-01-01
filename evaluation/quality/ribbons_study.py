@@ -75,9 +75,15 @@ def controls(c):
     view = Inspector({c["file"]:c["source"]})
     def req(fact,opts):
         return Request(c["file"],c["argStart"],c["argEnd"],fact,opts)
-    plain, shaped = view.decide_many([req(FACT,dict(model="text",mask=1)),
-                                     req("text_structure",TABLES[c["model"]])])
-    return dict(plain=plain.answer["facts"][FACT]["comparison"] if plain.reason.value=="solved" else None,
+    # Default review intentionally withholds witness coordinates. Read those
+    # from an explicit request at the very same position, keeping review intact.
+    plain, shaped, detailed = view.decide_many([req(FACT,dict(model="text",mask=1)),
+                                               req("text_structure",TABLES[c["model"]]),
+                                               req(FACT,c["options"])])
+    proof = detailed.answer["facts"][FACT] if detailed.reason.value=="solved" else None
+    return dict(witness=proof["changeWitness"] if proof else None,
+                classification=proof["comparison"] if proof else None,
+                plain=plain.answer["facts"][FACT]["comparison"] if plain.reason.value=="solved" else None,
                 matching=shaped.answer["facts"]["text_structure"]["matching"] if shaped.reason.value=="solved" else None)
 
 
@@ -102,7 +108,7 @@ def score(packet):
                 _check(f["complete"] and not f["reasons"] and f["assumptions"], "partial influence")
                 exact = (actual==("changes" if positive else "stable") and f["syntax"]==TABLES[c["model"]]
                          and f["selected"]==[0] and f["rows"]==f["reached"]==2
-                         and f["changeWitness"]==([0,1] if positive else None)
+                         and control["classification"]==actual and control["witness"]==([0,1] if positive else None)
                          and not f["changesReach"] and f["changesValue"] is positive
                          and control["matching"]==c["matching"]
                          and control["plain"]==("changes" if c["changed"] else "stable"))
@@ -110,7 +116,7 @@ def score(packet):
                 _check(not f["complete"] and f["reasons"] and f["comparison"]=="unknown", "partial influence")
             if not regular:
                 cnt["guardFailures"] += int(actual is not None or not sent or control["plain"] is not None
-                                           or control["matching"] is not None)
+                                           or control["matching"] is not None or control["classification"] is not None)
         cnt["selected"] = int(sent)
         cnt["plainSelected"] = int(plain)
         if regular:
