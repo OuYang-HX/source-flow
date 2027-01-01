@@ -78,7 +78,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "pen_sql": "4371d0e17e6498b84f97635398106dcd7f070fb4cdfb724d4f22737a37556ee8",
           "panel_base": "3a86237557d706ddc0cc256ee836b87331787b1cdf2bdd58a589a1bffb5f63a3",
           "panel_hook": "8087ee6fc787e325c7c927497573c36bd8c4a3278a71fbd8ca4cf005f2513581",
-          "paint_object": "2279430c52b3b44d11efdb46ad9914cc75ae283172e887ab75b1d3433cd8fe17"}
+          "paint_object": "2279430c52b3b44d11efdb46ad9914cc75ae283172e887ab75b1d3433cd8fe17",
+          "pencil_exit": "3594fc9ca728aafee30e368eb98a31434fce7960ffe6c07e3da29da91e5f46f3"}
 
 
 def measures(folder):

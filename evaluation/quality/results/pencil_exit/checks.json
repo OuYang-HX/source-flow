@@ -1,0 +1,29 @@
+{
+  "engine": "54ae3032f2bf9cc3269fbc4803cbd3e5d7219fcaceb0671161c9d1fdbe43cd41",
+  "raw": "cee15f983f3637e5c893a257ac756a9314f614de5e6ff7e7183eea4d921550b4",
+  "registration": {
+    "cases": "d3a916762f80bc250795a98299159c96c311132750fc4c3787aad65759a36e7b",
+    "models": {
+      "cursor": 619
+    },
+    "scripts": {
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "helper_local_cases.py": "6253effbb37d5ddcd657e723045e3b74a643ffb9dc22e06cf370731c490fddce",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "pencil_exit_cards.py": "7071c3e15abba88a137ba2d8a51fcf2eb7e701dd3656dbfa4718c870b7bd2c4d",
+      "pencil_exit_sources.py": "82c0a1c3e9f142b8a5dc931872e06a08e45c2a57cb5cbcfac44228d4d5d769b8",
+      "pencil_exit_study.py": "c3e585dab07835f333516577cc0d73de73ea055d3bf695e07cda5626a19cbcdc",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "record_panel.py": "3457b9735cf50bdab30dd2ebf8c275adda59fd7ec0f254543bfc7624dfac92ac",
+      "site_panel.py": "a574bfe2a05efc0813752e08ad40cc374e157476fe4210b6a94d42dd508b8f46",
+      "site_trial.py": "bf40af5d03d9af505087a93e5cb6fc20eae29e30b70dbd17aef82cd1994f2429"
+    },
+    "selector": "4852f938b286fa82d2a737a3a115a8ca278b9c9f2183b1e11f8ad47180113625"
+  },
+  "scores": "d6dfed048c0b99c211c115a430fa60b8814f201790aceb390fb7a319912216a7",
+  "timesNs": {
+    "plain": 8740066,
+    "queue": 19902401,
+    "review": 176090521
+  }
+}

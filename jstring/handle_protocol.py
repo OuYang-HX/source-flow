@@ -62,7 +62,10 @@ class _Analysis:
         self.roles.update((name, role) for role, name in _extra(options))
         self.costs = [] if options["model"] == "peak-cost" else None
         self.views = options["model"] == "views"
+        self.external = set(self.roles)-self.functions.keys() if options["model"]=="release-exit" else ()
         for name, role in self.roles.items():
+            if name in self.external:
+                continue
             _check(name in self.functions and self.functions[name] != owner,
                    "expected distinct local marker declarations")
             if checked is None:
@@ -88,7 +91,8 @@ class _Analysis:
 
     def local(self, node):
         key = syntax.identifier(node, self.lang)
-        _check(key.decode("ascii") not in self.functions, "shadowed handle function")
+        _check(key.decode("ascii") not in self.functions and key.decode("ascii") not in self.external,
+               "shadowed handle function")
         return key
 
     def read(self, env, node):
@@ -131,15 +135,18 @@ class _Analysis:
         self.charge()
         key, args = syntax.call(node, self.lang)
         name = key.decode("ascii")
-        _check(name in self.functions, "expected a same-file handle function")
-        target = self.resolver.resolve(self.file, node)
-        _check(target.file == self.file and target.unit == self.functions[name]
-               and len(args) == len(target.params) and tuple(args) == tuple(target.arguments),
-               "ambiguous handle call")
+        if name not in self.external:
+            _check(name in self.functions, "expected a same-file handle function")
+            target = self.resolver.resolve(self.file, node)
+            _check(target.file == self.file and target.unit == self.functions[name]
+                   and len(args) == len(target.params) and tuple(args) == tuple(target.arguments),
+                   "ambiguous handle call")
         role = self.roles.get(name)
         if role in disposition.ACQUIRE:
-            _check(root and value and len(args) == 1, "expected a local acquisition")
-            syntax.request(args[0])
+            _check(root and value and (len(args)==1 or name in self.external and not args),
+                   "expected a local acquisition")
+            if args:
+                syntax.request(args[0])
             idx = len(self.states)
             _bounded(idx < 32, "handle acquisition limit exceeded")
             self.states.append("live")
@@ -356,6 +363,9 @@ def brief(fact):
         proof = fact["marker"]
         return dict(role=proof["role"], declarationLine=proof["declaration"]["line"],
                     **({"check":fact["check"]} if fact["model"]=="views" else {}))
+    if fact["model"]=="release-exit":
+        from .handle_exits import brief as compact
+        return compact(fact)
     if "branches" in fact:
         from .conditional_handles import brief as compact
         return compact(fact)

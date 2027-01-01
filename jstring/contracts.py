@@ -451,7 +451,11 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
         from .handle_disposition import EXTRA, MODELS
         from .handle_protocol import describe
         model = obj.get("model") if type(obj) is dict else None
-        _require(type(model) is str and model in MODELS, "expected a handle state model")
+        _require(type(model) is str and model in (*MODELS,"release-exit"), "expected a handle state model")
+        if model=="release-exit":
+            from .handle_exits import describe
+            _require("classify" not in obj and obj.get("branches")=="zero-tests",
+                     "expected explicit zero-tests on ordinary exits")
         if model == "views":
             from .handle_views import bind
             return describe, bind(obj)

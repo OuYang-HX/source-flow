@@ -167,6 +167,7 @@ _EXAMPLES = {
                        dict(origin="palette", selection="return")],
     "handle_state": [{"model": mode, "acquire": "issue", "use": "color", "release": "retire"}
                      for mode in ("released-use", "lost-reference", "double-release", "outstanding-end")] + [
+        dict(model="release-exit",acquire="issue",release="retire",use="color",branches="zero-tests"),
         dict(model="wrong-family", acquire="issue", use="color", release="retire",
              otherAcquire="mix", otherRelease="drain"),
         dict(model="uncleared-release", acquire="issue", use="color", release="retire", clear="wipe"),

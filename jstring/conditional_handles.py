@@ -43,11 +43,18 @@ def _partition(rows, size, index, equal):
     return yes, no
 
 
-def _walk(paths, stmts, params, depth):
+def _walk(paths, stmts, params, depth, *, exits=None):
     """Split only the rows that actually reach this test. No cross products at joins."""
     _bounded(depth <= 8, "handle branch nesting limit exceeded")
     lang = paths[0].lang
     for ordinal, stmt in enumerate(stmts, 1):
+        if exits is not None:
+            if not paths:
+                break
+            from .handle_exits import bare_return
+            if bare_return(stmt,lang):
+                exits.extend((path,stmt) for path in paths)
+                return []
         if not depth:
             # Only a top-level last statement can be an exit checkpoint.
             for path in paths:
@@ -69,7 +76,7 @@ def _walk(paths, stmts, params, depth):
                 if rows:
                     child.inputs = rows
                     child.tests.append(dict(site=position(stmt), parameter=index, equal=equal, taken=taken))
-                    new.extend(_walk([child], body, params, depth+1))
+                    new.extend(_walk([child], body, params, depth+1, exits=exits))
         paths = new
     return paths
 

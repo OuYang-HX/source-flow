@@ -131,6 +131,9 @@ def _handle(f, side, path):
         return "event", None
     if f.get("comparison") != "absent":
         return "unknown", None
+    if f.get("model")=="release-exit":
+        from .handle_exits import verify
+        return verify(f,side,path)
     if "branches" in f or "paths" in f:
         from .conditional_handles import verify
         return verify(f, side, path, _single_handle)
