@@ -8,7 +8,7 @@ from .scaling import HERE
 
 ROOT = HERE/"results"/"keyed_protocol"
 MODELS = dict(check=414,stage=None)
-QUEUE = "handle-observations"
+QUEUE = "handle-state"
 LANGS = syntax._EXTENSIONS
 RULES = {"site-"+ext:{"python":"call","java":"method_invocation"}.get(lang,"call_expression")
          for lang,ext in LANGS.items()}
