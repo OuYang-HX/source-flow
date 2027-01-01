@@ -10,6 +10,9 @@ from .review_contract import _FIELDS
 # Binding them here would load analysis implementations just to list names.
 _EXAMPLES = {
     "argument_sources": [
+        {"boundary": "function", "selection": "argument", "agreement": "expressions"},
+        {"boundary": "snapshot", "returns": "locals", "selection": "argument", "resolution": "direct-names",
+         "operators": "eager", "callerIndex": "by-name", "agreement": "expressions"},
         {"returns": "parameters"},
         {"boundary": "function"},
         {"boundary": "function", "returns": "expressions"},

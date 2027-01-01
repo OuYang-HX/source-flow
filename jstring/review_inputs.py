@@ -83,7 +83,7 @@ def _storage(fact, row, edges):
     return True
 
 
-def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
+def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False, agreement=False):
     from .local_components import _LINKS, _NODES
     rows = fact.get("nodes")
     if (type(rows) is not list or not 1 <= len(rows) <= _NODES
@@ -163,7 +163,10 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False):
             if edges or row.get("literalKind") not in _LITERALS:
                 return "unverified"
         elif kind == "alternatives" or (kind in ("read", "incoming-parameter") and len(edges) > 1):
-            return "choice"
+            if not agreement:
+                return "choice"
+            if kind == "alternatives" and len(edges) != 2:
+                return "unverified"
         elif kind in _UNARY:
             if len(edges) != 1:
                 return "unverified"
@@ -230,7 +233,7 @@ def _in_bounds(f):
     return None
 
 
-def select_inputs(report, *, bounds=False):
+def select_inputs(report, *, bounds=False, agreement=False):
     from .review_questions import select_question
 
     def check(f, side, path):
@@ -247,7 +250,14 @@ def select_inputs(report, *, bounds=False):
             return "input", None
         elif f.get("comparison") != "literal-only":
             return "unknown", None
-        return _graph(f, path, side.get("byteOffset"), bounds), model
+        reason = _graph(f, path, side.get("byteOffset"), bounds, agreement=agreement)
+        if agreement and reason is None:
+            from .origin_agreement import verify
+            if "effects" in f or "integerBounds" in f:
+                return "unverified", None
+            reason = verify(f)
+            model += tuple(f.get(k) for k in ("returns", "operators", "resolution", "callerIndex"))
+        return reason, model
 
-    question = "argument-bounds" if bounds else "argument-inputs"
+    question = "argument-agreement" if agreement else "argument-bounds" if bounds else "argument-inputs"
     return select_question(report, "argument_sources", question, check)

@@ -319,6 +319,10 @@ def _fact_summary(side: dict) -> dict:
                         info[key] = [i for i, axis in enumerate(axes) if axis[key]]
         if name == "argument_sources" and "nodes" in fact:
             info["nodes"] = len(fact["nodes"])
+            if "agreement" in fact:
+                a = fact["agreement"]
+                if type(a) is dict and a.get("comparison") in ("uniform","divergent","input","unknown"):
+                    info["originAgreement"] = a["comparison"]
             if "integerBounds" in fact:
                 info["integerRangeRelation"] = fact["integerBounds"]["relation"]
             if fact.get("returns") == "locals":

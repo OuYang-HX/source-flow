@@ -52,6 +52,7 @@ def add_review(commands):
     mapping.add_argument("--bindings", help="JSON mapping each ruleId to a capture name")
     cmd.add_argument("--format", choices=("report", "context", "context-pages"), default="report")
     cmd.add_argument("--queue", choices=("boolean-change", "text-change", "observation-change", "argument-inputs", "argument-bounds",
+                                        "argument-agreement",
                                         *REVIEW_QUESTIONS),
                      help="context output only, defer answers to the selected question")
     cmd.add_argument("--spool-pages", action="store_true",
@@ -142,10 +143,12 @@ def _run(args) -> int:
         if args.queue == "discarded-result" and contract != {"group":"snapshot-results"}:
             raise ValueError("--queue discarded-result requires the snapshot-results group")
 
-    if args.queue in ("argument-inputs", "argument-bounds") and (
+    if args.queue in ("argument-inputs", "argument-bounds", "argument-agreement") and (
             args.format == "report" or args.facts != "argument_sources" or not isinstance(contract, dict)
             or contract.get("selection") != "argument" or any(aligned_queues.values())):
         raise ValueError(f"--queue {args.queue} requires a whole-argument components contract and context output")
+    if args.queue == "argument-agreement" and contract.get("agreement") != "expressions":
+        raise ValueError("--queue argument-agreement requires expression agreement")
     if args.queue == "argument-bounds" and "minParameter" not in contract:
         raise ValueError("--queue argument-bounds requires integer domain and allowed limits")
 

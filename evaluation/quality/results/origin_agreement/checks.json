@@ -1,0 +1,43 @@
+{
+  "engine": "bb72793e5c3f87512747a116a0903e6b7dbeeedb283f5278ce94c44220ce7d32",
+  "raw": "7bae153b5ce7b3f21433e7932cf48f2e1b5aaa215a79137f5d0727265c184009",
+  "registration": {
+    "cases": "b5f1ca17534e4818a30881d1d5a29c0e7d5086de44e84a27cdd1468a1be83bed",
+    "options": {
+      "argument-agreement": {
+        "agreement": "expressions",
+        "boundary": "snapshot",
+        "callerIndex": "by-name",
+        "operators": "eager",
+        "resolution": "direct-names",
+        "returns": "locals",
+        "selection": "argument"
+      },
+      "argument-inputs": {
+        "boundary": "snapshot",
+        "callerIndex": "by-name",
+        "operators": "eager",
+        "resolution": "direct-names",
+        "returns": "locals",
+        "selection": "argument"
+      }
+    },
+    "rule": "0af3469ce02dbb5e7605b4cd6ffeb7df186c0f7e2f2b03d7b963a77d162f166a",
+    "scripts": {
+      "argument_selector.py": "c24fc8305afdf2704098cf90a953bfc84c38cf668b284cca71686b7969b94dab",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "native_ribbons_fixed_study.py": "7a8b15c6c4764501ce13097983bd94cfc081c64ed6debe091b5411516fd8252c",
+      "origin_agreement_cases.py": "07477ec0f597f622907680c23959ffd4a34a6fef037506d9cec53adbc46d5b21",
+      "origin_agreement_study.py": "7421246f4371a7f265a611a5c13a9a9844b17279d988baf8e9c31f02d3ba8b81",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f"
+    }
+  },
+  "scores": "50c1ecad3cedfa068e8670424df1283f0a9734f3b2ee4ab9ff7cfbd447679e96",
+  "timesNs": {
+    "argument-agreement": 184451630,
+    "argument-agreementPage": 21209761,
+    "argument-inputs": 117666181,
+    "argument-inputsPage": 13407736,
+    "locate": 88860145
+  }
+}

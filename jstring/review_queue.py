@@ -199,11 +199,11 @@ def select(report: dict, question: str) -> tuple[list[dict], dict]:
     if question == "call-contexts":
         from .review_routes import select_routes
         return select_routes(report)
-    if question in ("argument-inputs", "argument-bounds"):
+    if question in ("argument-inputs", "argument-bounds", "argument-agreement"):
         from .review_inputs import select_inputs
-        return select_inputs(report, bounds=question == "argument-bounds")
+        return select_inputs(report, bounds=question == "argument-bounds", agreement=question == "argument-agreement")
     if type(question) is not str or question not in _QUESTIONS:
-        raise ValueError("expected argument-inputs, argument-bounds, " + ", ".join(REVIEW_QUESTIONS)
+        raise ValueError("expected argument-inputs, argument-bounds, argument-agreement, " + ", ".join(REVIEW_QUESTIONS)
                          + ", boolean-change, observation-change or text-change")
     name, alignment, orders = _QUESTIONS[question]
     if (type(report) is not dict or report.get("mode") != "paired" or report.get("analyses") != [name]

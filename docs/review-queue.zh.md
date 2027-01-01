@@ -52,6 +52,19 @@ python -m jstring review --head HEAD --after hits.json --capture X \
 
 前提是提供的快照和名称解析约定适用于这个问题。该视图只处理实参的书写来源，不证明表达式值必相同、运行路径必达、形参由外部控制或提交符合安全策略。图里没有表达的控制依赖和调用效果仍要单独检视。
 
+### 实参各条路径的书写来源是否一致
+
+```sh
+python -m jstring review --head HEAD --after hits.json --capture X \
+  --facts argument_sources \
+  --contract '{"boundary":"snapshot","returns":"locals","selection":"argument","operators":"eager","resolution":"direct-names","callerIndex":"by-name","agreement":"expressions"}' \
+  --queue argument-agreement --format context-pages -- sketch.py
+```
+
+若两个调用点分别传入 `3 + 5` 和复制自 `(3 + 5)` 的变量，可以暂缓。遇到 `5 + 3`、开放输入、不完整来源或超限仍保留。默认的 `argument-inputs` 遇到选择仍保留。需要函数内判断时可使用 `{"boundary":"function","selection":"argument","agreement":"expressions"}`。更广的算术运算需显式指定 `operators`。不与区间、布尔文字选择或写入效果模型叠加。
+
+`agreement.comparison` 为 `uniform`、`divergent`、`input` 或 `unknown`。`classes` 仅在本图内有意义，报告中不附字面量原文或其摘要。消费可信报告时重新检查图和编号，不能靠编号跨版本比较值。不同的控制条件仍需单独判断。参见[测量和边界](../evaluation/quality/origin_agreement.md)。
+
 ## 跨入带局部变量的辅助函数
 
 将上面实参来源命令里的 `"returns":"expressions"` 改成 `"returns":"locals"`，可继续追踪同文件内简单辅助函数里的顺序定义。遇到不支持的写入或不完整的来源图仍会保留记录。见[适用范围和配对测量](../evaluation/quality/helper.md)。

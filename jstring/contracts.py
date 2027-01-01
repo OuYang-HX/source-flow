@@ -441,6 +441,11 @@ def _bind(ev, file, node, fact, obj):
                 _require(type(obj["selection"]) is str and obj["selection"] == "argument",
                          "expected an entire positional argument")
                 extra = ("selection",)
+            if "agreement" in obj:
+                _require(type(obj["agreement"]) is str and obj["agreement"] == "expressions"
+                         and "selection" in obj and not {"effects","minParameter","choices"} & obj.keys(),
+                         "expected expression agreement on a complete positional argument")
+                extra += ("agreement",)
             if "operators" in obj:
                 _require(type(obj["operators"]) is str and obj["operators"] == "eager",
                          "expected eager operators")
@@ -1079,6 +1084,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                     answer = describe(service, file, node, unit, argument=True)
                 else:
                     answer = describe(service, file, node, unit)
+                if "agreement" in obj:
+                    from .origin_agreement import project
+                    project(ev,answer)
                 if "minParameter" in obj:
                     from .argument_bounds import project
                     project(ev, answer, obj)
