@@ -113,6 +113,10 @@ def _fact_summary(side: dict) -> dict:
             info["operands"] = [{k: row[k] for k in ("sourceType", "convertedType", "signednessChanged",
                                                       "rangePreserved", "constantPreserved")}
                                 for row in fact["operands"]]
+        if name == "sequence_boundary" and fact["complete"]:
+            info.update(conditional=True,comparison=fact["comparison"],model=fact["model"],
+                        relation=fact["relation"],storage=fact["storage"],extent=fact["extent"],
+                        first=fact["first"],markers=len(fact["offsets"]),writeCount=len(fact.get("writes",[])))
         if name == "sequence_state":
             for key in ("status", "metric", "storage", "assumptions", "comparison"):
                 if key in fact:

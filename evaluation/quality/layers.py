@@ -99,7 +99,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "callback_overlap": "54f7507b09c9c13627e7619835eba89d9462612a0a4492cefd46c17f9c3b5e25",
           "keyed_protocol": "73655bfb62cd9d405d4597def156d5726dfc2f39764feb3086a6cde15f3ffaf1",
           "callback_interrupt": "5d69287be0e34b9019a04d23437db599c995876e88b3dd7c0c1544e7e7dd231d",
-          "pattern_delta": "81dbe55c3684d7d6d6a7a26f84908f7a47db25573c6b4aa40d48722442e56f67"}
+          "pattern_delta": "81dbe55c3684d7d6d6a7a26f84908f7a47db25573c6b4aa40d48722442e56f67",
+          "sequence_boundary": "ed052ee85353a59aa6c6ca29888903ce2e2b259226a1da7631ff5ed58151018f"}
 
 
 def measures(folder):

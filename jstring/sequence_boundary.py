@@ -1,0 +1,126 @@
+"""A selected array read or projection viewed through a marker-delimited window."""
+from . import sequence_state
+from .arguments import _at
+from .shape_schema import digest
+
+NOTE = "first marker in the supplied element window, using zero-based offsets"
+COUNT = "the supplied count cell denotes payload units before the marker"
+
+
+def bind(obj):
+    from .contracts import _int, _require, _shape
+    model = obj.get("model")
+    _require(type(model) is str and model in ("terminated","counted"),"expected terminated or counted")
+    fields = ["model","start","marker"]
+    if model=="counted":
+        fields.append("countIndex")
+    if "extent" in obj:
+        fields.append("extent")
+    _shape(obj,*fields)
+    _int(obj["marker"],high=32767)
+    _int(obj["start"],high=63)
+    if "countIndex" in obj:
+        _int(obj["countIndex"],high=63)
+    if "extent" in obj:
+        _int(obj["extent"],1,64)
+    return dict(obj)
+
+
+def unknown(reason,status="unsupported"):
+    return dict(kind="sequence-boundary",complete=False,status=status,comparison="unknown",
+                assumptions=[],reasons=[reason])
+
+
+def _positions(values,start,extent,marker):
+    return [i for i,v in enumerate(values[start:start+extent]) if v==marker]
+
+
+def _relation(first,declared):
+    if first is None:
+        return "missing"
+    if declared is None or first==declared:
+        return "aligned"
+    return "early" if first<declared else "late"
+
+
+def describe(flow,file,node,unit,*,contract):
+    data = sequence_state.describe(flow,file,node,unit)
+    if not data["complete"]:
+        return unknown(data["reasons"][0],data["status"])
+    length = data["length"]
+    start,marker = contract["start"],contract["marker"]
+    extent = contract.get("extent",length-start)
+    index = contract.get("countIndex")
+    if extent<1 or start+extent>length or index is not None and index>=length:
+        return unknown("declared sequence window or count cell outside recovered storage")
+    offsets = _positions(data["final"],start,extent,marker)
+    first = offsets[0] if offsets else None
+    declared = data["final"][index] if index is not None else None
+    relation = _relation(first,declared)
+    notes = list(data["assumptions"])+[NOTE]
+    if index is not None:
+        notes.append(COUNT)
+    result = dict(kind="sequence-boundary",status="solved",complete=True,reasons=[],assumptions=notes,
+                  comparison="absent" if relation=="aligned" else "present",relation=relation,
+                  model=contract["model"],marker=marker,start=start,extent=extent,length=length,
+                  countIndex=index,declared=declared,offsets=offsets,first=first,storage=data["storage"],
+                  site=_at(file,node),policy=dict(contract))
+    if data["storage"]!="projection":
+        before = _positions(data["initial"],start,extent,marker)
+        result.update(initialFirst=before[0] if before else None,allocation=data["allocation"],
+                      aliasDeclarations=data["aliasDeclarations"],writes=data["writes"])
+    result["evidenceTag"] = digest(result)
+    return result
+
+
+def check(f,side,path):
+    from .review_inputs import _site
+    from .review_observations import _point
+    from .review_queue import _rows
+    from .sequence_cells import _MODES
+
+    if f.get("comparison")!="absent":
+        return ("boundary" if f.get("comparison")=="present" else "unknown"),None
+    bad = "unverified",None
+    try:
+        if type(f.get("policy")) is not dict:
+            return bad
+        config = bind(f["policy"])
+        n = f["length"]
+        start = config["start"]
+        if type(n) is not int or not 1<=n<=64:
+            return bad
+        extent = config.get("extent",n-start)
+        offsets = f["offsets"]
+        lang = side["language"]
+        index = config.get("countIndex")
+        declared = f["declared"]
+        if (any(f[k]!=v or type(f[k]) is not type(v) for k,v in config.items())
+                or f["countIndex"]!=index or type(f["extent"]) is not int or f["extent"]!=extent
+                or extent<=0 or start+extent>n or not _rows(offsets,extent) or not offsets
+                or type(f["first"]) is not int or f["first"]!=offsets[0] or f["relation"]!="aligned"
+                or not _site(f["site"]) or f["site"]["file"]!=path
+                or f["site"]["byteOffset"]!=side["byteOffset"]
+                or f["assumptions"]!=sequence_state._assumptions(lang)+[NOTE]+([COUNT] if index is not None else [])):
+            return bad
+        if index is None:
+            if declared is not None:
+                return bad
+        elif index>=n or type(declared) is not int or declared!=offsets[0]:
+            return bad
+        if lang=="sql":
+            if f["storage"]!="projection" or any(k in f for k in ("initialFirst","allocation","writes","aliasDeclarations")):
+                return bad
+        else:
+            if (f["storage"] not in _MODES[lang] or not _site(f["allocation"]) or f["allocation"]["file"]!=path
+                    or f["initialFirst"] is not None and
+                    (type(f["initialFirst"]) is not int or not 0<=f["initialFirst"]<extent)):
+                return bad
+            for key in ("writes","aliasDeclarations"):
+                if type(f[key]) is not list or len(f[key])>128 or not all(_point(p,path) for p in f[key]):
+                    return bad
+        if f["evidenceTag"]!=digest({k:v for k,v in f.items() if k!="evidenceTag"}):
+            return bad
+        return None,(f["storage"],config)
+    except (KeyError,TypeError,ValueError,RecursionError):
+        return bad

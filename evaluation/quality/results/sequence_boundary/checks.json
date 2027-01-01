@@ -1,0 +1,30 @@
+{
+  "engine": "d47cd299d9f7af3dc75bd092d8835bc73f1f546a0f0e1bf8597bed54a57975a6",
+  "raw": "28e1ccde21c7544f0e7efa27f4a4bbd7ef9287d45013e327047df078efaca2d9",
+  "registration": {
+    "cases": "62d448bc911a8220a4d3bebbbb84f9d89507a930ca455357ac7c76ce724943c2",
+    "models": {
+      "counted": 626,
+      "terminated": 170
+    },
+    "scripts": {
+      "edge_canvas.py": "ec014dd716705a9a4aa7679c38a4ca476d0a894093b01ad93385789c11eaaca4",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "palette_cases.py": "a42df1bbdad9545e85b1378fe89fd6f01cab4bb7a554ab7a68a991e7790cbc31",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "record_panel.py": "3457b9735cf50bdab30dd2ebf8c275adda59fd7ec0f254543bfc7624dfac92ac",
+      "sequence_boundary_study.py": "668b8a8efd24c165354c5410efe12a50d3cf5165b1cc602651c83d083f19124f",
+      "site_panel.py": "a574bfe2a05efc0813752e08ad40cc374e157476fe4210b6a94d42dd508b8f46",
+      "site_trial.py": "bf40af5d03d9af505087a93e5cb6fc20eae29e30b70dbd17aef82cd1994f2429"
+    },
+    "selector": "a2b9c407c662137af718a83852b03d14848d341a3b63ee0d6c9f0dcd2fbb9d25"
+  },
+  "scores": "8b04def4b2b7ce6b7d0870542f1f75cf9b10d5b7278e855e660e5ef501c012c2",
+  "timesNs": {
+    "locate": 168410753,
+    "plain": 12310554,
+    "queue": 31762896,
+    "review": 137013216
+  }
+}
