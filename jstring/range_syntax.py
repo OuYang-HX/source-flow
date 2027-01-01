@@ -4,6 +4,7 @@ import re
 from . import handle_guards, handle_syntax
 from .argument_sources import _CALL
 from .direct_calls import parameters
+from .event_order import _Unknown
 from .model import children
 from .ticket_returns import _return_expression, _signature
 from .name_checks import _ECMA, _name
@@ -40,26 +41,31 @@ class Expansion:
 
 
 class Lower:
-    def __init__(self,fn,lang,node,*,expansion=None,stack=(),inner=False):
+    def __init__(self,fn,lang,node,*,expansion=None,stack=(),inner=False,focus=None,context=None):
         self.lang,self.node = lang,node
         self.shared = expansion or Expansion(None)
         self.stack = (*stack,fn)
-        self.target = node.parent if node is not None else None
+        self.focus,self.context = focus,context
+        self.target = node.parent if node is not None and focus is None else node
         self.buffer = None
         self.operands = {}
-        if self.target is not None:
+        if self.target is not None and focus is None:
             need(self.target.type=="expression_statement" and children(self.target)==[node],
                  "select one complete direct call")
-            params,self.rows,_ = handle_syntax.procedure(fn,lang,False)
-            need(1<=len(params)<=8 if inner else len(params)==1,"unexpected integer procedure arity")
-        else:
-            limit(fn.descendant_count<=2048)
-            params = parameters(fn,lang)
-            need(1<=len(params)<=8,"expected one to eight integer formals")
-            self.rows = children(_signature(fn,lang,params))
-            if lang=="go" and len(self.rows)==1 and self.rows[0].type=="statement_list":
-                self.rows = children(self.rows[0])
-            limit(len(self.rows)<=48)
+        limit(fn.descendant_count<=2048)
+        params = parameters(fn,lang)
+        need(1<=len(params)<=8 if inner or self.target is None else len(params)==1,
+             "unexpected integer procedure arity")
+        try:
+            body = _signature(fn,lang,params,procedure=self.target is not None and context not in ("return","tail"))
+        except _Unknown:
+            if context!="local":
+                raise
+            body = _signature(fn,lang,params)
+        self.rows = children(body)
+        if lang=="go" and len(self.rows)==1 and self.rows[0].type=="statement_list":
+            self.rows = children(self.rows[0])
+        limit(len(self.rows)<=48)
         if lang in ("c","cpp"):
             root = fn.parent
             limit(root.end_byte<=262144 and root.descendant_count<=8192)
@@ -187,26 +193,38 @@ class Lower:
             self.buffer = code
             self.shared.charge()
             if row==self.target:
-                name,args = handle_syntax.call(self.node,self.lang)
-                need(name not in self.ids and 1<=len(args)<=16,"expected a direct call with scalar arguments")
+                extra = {}
+                if self.focus is None:
+                    name,args = handle_syntax.call(self.node,self.lang)
+                    need(name not in self.ids and 1<=len(args)<=16,"expected a direct call with scalar arguments")
+                else:
+                    args = [self.focus]
+                    extra = dict(context=self.context)
+                    if self.context=="local":
+                        target,_,mode = handle_syntax.statement(row,self.lang)
+                        key = _name(target)
+                        if mode=="assign":
+                            need(key in self.ids and key not in self.fixed,"unconfirmed local destination")
+                        elif self.lang!="python":
+                            need(key not in self.ids,"ambiguous initializer")
                 self.calls += 1
                 code.append(dict(op="observe",at=position(self.node),arguments=[self.operand(a) for a in args],
-                                 locations=[position(a) for a in args]))
+                                 locations=[position(a) for a in args],**extra))
                 break
             helper = self.target is None
             if _bare_return(row,self.lang):
                 need(not helper,"value helper returned no value")
                 code.append(dict(op="exit",at=position(row)))
                 break
-            if helper and (row.type=="return_statement" or self.lang=="rust" and
+            if (helper or self.focus is not None) and (row.type=="return_statement" or self.lang=="rust" and
                     (row.type=="return_expression" or row.type=="expression_statement" and
                      _one(row).type=="return_expression" or not depth and row==rows[-1] and
                      row.type not in ("expression_statement","let_declaration"))):
                 value = self.term(_return_expression(row,self.lang))
-                code.append(dict(op="return",at=position(row),value=value))
+                code.append(dict(op="return" if helper else "exit",at=position(row),value=value))
                 break
             decision = handle_guards.split(row,self.lang,(),classify=self.test,bare_return=True,
-                                           value_return=helper)
+                                           value_return=helper or self.focus is not None)
             if decision is None:
                 code.append(self.store(row,depth))
                 continue

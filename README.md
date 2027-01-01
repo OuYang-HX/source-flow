@@ -1,4 +1,4 @@
-# source-flow 0.257.0
+# source-flow 0.258.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -619,6 +619,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.258 表达式位置](evaluation/quality/range_locations.md) 允许直接选中局部右值、显式返回值或 Rust 函数尾表达式，复用区间、下标和除数判定。
 
 [0.257 除数零值判定](evaluation/quality/scale_divisor.md) 针对每段可达整数计算零值的数量，并给出一组入口值和路径。
 

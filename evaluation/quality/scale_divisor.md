@@ -1,6 +1,6 @@
 # 除数是否能等于零
 
-`guarded_range` 支持 `selection="divisor"`。选择用作直接调用实参的整个二元表达式。支持除法 `/`、求余 `%` 和 Python 的 `//`。输入使用显式给定的闭区间。仍可启用[辅助函数](range_helpers.md)和[调用方](range_callers.md)。
+`guarded_range` 支持 `selection="divisor"`。选择整个二元表达式，可位于调用实参或[局部右值、返回值](range_locations.md)。支持除法 `/`、求余 `%` 和 Python 的 `//`。输入使用显式给定的闭区间。仍可启用[辅助函数](range_helpers.md)和[调用方](range_callers.md)。
 
 ```python
 from jstring import Inspector, Request

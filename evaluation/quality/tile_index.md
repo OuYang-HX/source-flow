@@ -1,6 +1,6 @@
 # 零基色号索引
 
-`guarded_range` 增加 `selection="element"`。选择直接调用中完整的下标实参，例如 `emit(b[t + 1])` 的 `b[t + 1]`，由源码中的数组决定允许区间。可叠加[辅助函数](range_helpers.md)和[调用方](range_callers.md)。不接受由调用者另填的长度或允许范围。
+`guarded_range` 增加 `selection="element"`。选择直接调用或[赋值和返回处](range_locations.md)的完整下标表达式，例如 `emit(b[t + 1])` 的 `b[t + 1]`，由源码中的数组决定允许区间。可叠加[辅助函数](range_helpers.md)和[调用方](range_callers.md)。不接受由调用者另填的长度或允许范围。
 
 ```python
 from jstring import Inspector, Request

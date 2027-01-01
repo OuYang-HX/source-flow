@@ -17,14 +17,14 @@ _SQL = ["one non-null PostgreSQL int4 column over the declared inclusive interva
 
 def bind(obj):
     from .contracts import _int, _require, _shape
-    _require(type(obj) is dict and obj.get("selection") in ("argument","capture","element","divisor","where"),
+    _require(type(obj) is dict and obj.get("selection") in ("argument","capture","value","element","divisor","where"),
              "expected a call, argument, element, divisor or WHERE clause")
     sql = obj["selection"]=="where"
     limits = ("minParameter","maxParameter")
     if obj["selection"] not in ("element","divisor"):
         limits += ("minAllowed","maxAllowed")
     extra = [key for key in ("helpers","callers") if not sql and key in obj]
-    fields = [] if obj["selection"] in ("capture","element","divisor") else ["column" if sql else "argument"]
+    fields = [] if obj["selection"] in ("value","capture","element","divisor") else ["column" if sql else "argument"]
     _shape(obj,"selection",*fields,*limits,*extra)
     for key in extra:
         _require(obj[key]=="locals","expected same-file integer calls")
@@ -88,21 +88,6 @@ def _assumptions(policy):
     return notes
 
 
-def _selection(node,lang,contract):
-    if contract["selection"] not in ("capture","element","divisor"):
-        return node,contract,{}
-    from .handle_syntax import call
-    from .structure import position
-    group = node.parent
-    need(group and group.type in ("arguments","argument_list") and group.parent,
-         "select one complete positional argument")
-    owner = group.parent
-    _,args = call(owner,lang)
-    need(args.count(node)==1 and len(args)<=16,"expected one direct argument")
-    i = args.index(node)
-    return owner,dict(contract,argument=i),dict(callSite=position(owner),argumentIndex=i)
-
-
 def describe(flow,file,node,unit,*,contract):
     try:
         sql = contract["selection"]=="where"
@@ -119,8 +104,11 @@ def describe(flow,file,node,unit,*,contract):
             table = module(flow.ev,file,unit.lang,unit.node) if helpers or upward else None
             need(not table or unit.lang!="go" or "int" not in table,"shadowed Go integer type")
             shared = Expansion(table if helpers else None)
-            call,execution,selected = _selection(node,unit.lang,contract)
-            lower = Lower(unit.node,unit.lang,call,expansion=shared,inner=upward)
+            from .range_locations import locate
+            call,execution,selected = locate(node,unit.lang,contract)
+            context = selected.get("context")
+            lower = Lower(unit.node,unit.lang,call,expansion=shared,inner=upward,
+                          focus=node if context else None,context=context)
             if contract["selection"]=="element":
                 from . import range_elements
                 execution,info = range_elements.bind(lower,node,execution)
@@ -130,7 +118,7 @@ def describe(flow,file,node,unit,*,contract):
                 execution,info = range_divisors.bind(lower,node,execution)
                 selected.update(info)
             program = lower.program()
-            calls = _program_sites(program,position(call)["byteOffset"],file,helpers) if helpers else []
+            calls = _program_sites(program,position(call)["byteOffset"],file,helpers,context=context) if helpers else []
             if upward:
                 from . import range_callers
                 routes = range_callers.lower_routes(unit.node,unit.lang,table,shared,lower.arity)
@@ -170,7 +158,7 @@ def _preludes(test,depth=0):
             yield from _preludes(part,depth+1)
 
 
-def _program_sites(program,site,path,helpers,expected_arity=None,capture=None):
+def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,context=None):
     from .review_observations import _point
     invocations = []
     stack = [(program,())]
@@ -203,6 +191,15 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None):
                 if capture is not None:
                     index,selected = capture
                     need(type(index) is int and 0<=index<len(points) and points[index]==selected)
+                need(step.get("context")==context)
+                if context:
+                    need(len(points)==1 and _point(points[0],path))
+                    span = points[0]["byteOffset"]
+                    if context=="tail":
+                        need(span==site)
+                    else:
+                        need(site["start"]<span["start"]<span["end"]<=site["end"])
+                    continue
                 last = site["start"]
                 for p in points:
                     need(_point(p,path) and last<p["byteOffset"]["start"]<p["byteOffset"]["end"]<site["end"])
@@ -235,22 +232,16 @@ def check(f,side,path):
         else:
             need("filter" not in f)
             site = dict(line=f["site"]["line"],byteOffset=at)
-            capture = None
-            execution = policy
-            if policy["selection"] in ("capture","element","divisor"):
-                capture = f["argumentIndex"],site
-                site = f["callSite"]
-                need(_point(site,path))
-                execution = dict(policy,argument=capture[0])
-                if policy["selection"]=="element":
-                    from . import range_elements
-                    execution = range_elements.verify(f,path,side["language"],execution)
-                elif policy["selection"]=="divisor":
-                    from . import range_divisors
-                    execution = range_divisors.verify(f,path,side["language"],execution)
-            else:
-                need("callSite" not in f and "argumentIndex" not in f)
-            calls = _program_sites(f["program"],site["byteOffset"],path,"helpers" in policy,capture=capture)
+            from .range_locations import verify
+            site,capture,execution = verify(f,site,policy,path,side["language"])
+            if policy["selection"]=="element":
+                from . import range_elements
+                execution = range_elements.verify(f,path,side["language"],execution)
+            elif policy["selection"]=="divisor":
+                from . import range_divisors
+                execution = range_divisors.verify(f,path,side["language"],execution)
+            calls = _program_sites(f["program"],site["byteOffset"],path,"helpers" in policy,
+                                   capture=capture,context=f.get("context"))
             if "callers" in policy:
                 from . import range_callers
                 need("parameter" not in f)

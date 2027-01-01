@@ -154,6 +154,9 @@ class Machine:
                 return []
             elif op=="exit":
                 need(returns is None)
+                if "value" in step:
+                    for state in states:
+                        self.term(step["value"],state)
                 return []
             elif op=="observe":
                 need(returns is None)

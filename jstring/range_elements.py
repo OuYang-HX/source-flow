@@ -72,9 +72,10 @@ def verify(f,path,lang,execution):
     need(type(size) is int and 1<=size<=64 and type(init) is list and len(init)==size)
     need(type(chain) is list and 1<=len(chain)<=16 and _point(f["declaration"],path))
     need(type(f["beforeUsize"]) is bool and (not f["beforeUsize"] or lang=="rust"))
+    anchor = f["statementSite"] if "context" in f else f["callSite"]
     decl = f["declaration"]["byteOffset"]
     site = f["site"]["byteOffset"]
-    need(decl["end"]<=f["callSite"]["byteOffset"]["start"])
+    need(decl["end"]<=anchor["byteOffset"]["start"])
     cursor = decl["start"]
     for p in [chain[0],*init]:
         need(_point(p,path) and cursor<=p["byteOffset"]["start"] and p["byteOffset"]["end"]<=decl["end"])
@@ -83,7 +84,7 @@ def verify(f,path,lang,execution):
     for p in chain[1:]:
         need(_point(p,path) and cursor<=p["byteOffset"]["start"])
         cursor = p["byteOffset"]["end"]
-    need(cursor<=f["callSite"]["byteOffset"]["start"])
+    need(cursor<=anchor["byteOffset"]["start"])
     base,operand = f["baseSite"],f["indexSite"]
     need(_point(base,path) and _point(operand,path) and base["byteOffset"]["start"]==site["start"]
          and base["byteOffset"]["end"]<operand["byteOffset"]["start"]
