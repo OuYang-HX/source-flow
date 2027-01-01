@@ -29,7 +29,7 @@ def _valid(f,side,path,record,assumptions):
         seen = set()
         for event in branch["events"]:
             sites = event["sites"]
-            _require(event["role"] in paired.ROLES and type(event["key"]) is int
+            _require(event["role"] in paired.roles(f) and type(event["key"]) is int
                      and -1<=event["key"]<paired._KEYS and 1<=len(sites)<=7
                      and all(_point(s,path) for s in sites))
             positions = tuple((s["byteOffset"]["start"],s["byteOffset"]["end"]) for s in sites)
@@ -70,4 +70,9 @@ def brief(f):
         sites = event["sites"]
         answer.append(dict(row=row,role=event["role"],registrationLine=item["site"]["line"],
                            sites=sites[:3],omittedCalls=max(0,len(sites)-3)))
+    if f["model"]=="callback-interrupt":
+        gap,last = f["windows"][row]
+        path = next(p for p in f["registrations"][0]["paths"] if (row>>1) in p["rows"])
+        answer[0].update(afterLine=path["events"][gap]["sites"][-1]["line"],
+                         untilLine=path["events"][last]["sites"][-1]["line"])
     return answer

@@ -22,7 +22,16 @@ NOTES = {"locks": _COMMON+["initially empty sets of balanced non-reentrant locks
                           "initially empty idempotent channel masks"]}
 
 
+def roles(options):
+    if options["model"]=="callback-interrupt" and options.get("query")=="active":
+        return ("open","close","enter","leave")
+    return ROLES
+
+
 def semantics(model):
+    if model=="callback-interrupt":
+        from . import callback_interrupt
+        return "query",callback_interrupt.NOTES,callback_interrupt.summarize
     if model=="callback-schedule":
         from . import callback_schedule
         return "query",callback_schedule.NOTES,callback_schedule.summarize
@@ -32,7 +41,7 @@ def semantics(model):
 def bind(obj):
     from .call_contexts import _IDENTIFIER
     from .contracts import _require,_shape
-    keys = ("register",*ROLES)
+    keys = ("register",*roles(obj))
     field,notes,_ = semantics(obj["model"])
     _shape(obj,"model",field,"branches",*keys)
     _require(type(obj[field]) is str and obj[field] in notes and obj["branches"]=="zero-tests"
@@ -44,7 +53,7 @@ def bind(obj):
 class _Access(setup._Path):
     def __init__(self,callers,file,lang,owner,contract):
         super().__init__(callers,file,lang,owner,contract)
-        self.roles = {contract[key]:key for key in ROLES}
+        self.roles = {contract[key]:key for key in roles(contract)}
         self.external.update(self.roles)
         _check(self.external.isdisjoint(self.functions),"shadowed callback access role")
         self.channels[0] = 0

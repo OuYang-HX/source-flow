@@ -446,7 +446,7 @@ def _fact_summary(side: dict) -> dict:
                         routes=brief(fact))
             if fact["model"]=="callback-overlap":
                 info.update(protection=fact["protection"],matching=list(fact["matching"]))
-            if fact["model"]=="callback-schedule":
+            if fact["model"] in ("callback-schedule","callback-interrupt"):
                 info.update(query=fact["query"],matching=list(fact["matching"]))
         if name == "receiver_identity" and fact["complete"]:
             info.update(comparison=fact["comparison"], conditional=True, evidenceCount=len(fact["evidence"]))
