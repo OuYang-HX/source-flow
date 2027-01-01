@@ -1,0 +1,91 @@
+"""Hand-paired drawing calls. Indices count from zero in each edition."""
+
+
+def cards():
+    return {
+        "calibration": (
+            ("sunrise",
+             (("draw", "a", "sun"), ("draw", "b", "hill")),
+             (("draw", "c", "sun"), ("draw", "d", "hill")),
+             ((0, 0), (1, 1))),
+            # The two strokes trade positions. Their labels stay with them.
+            ("pond",
+             (("tint", "a", "pool"), ("draw", "b", "reed")),
+             (("draw", "c", "reed"), ("tint", "d", "pool")),
+             ((0, 1), (1, 0))),
+            ("garden",
+             (("draw", "a", "rose"), ("tint", "b", "leaf"), ("draw", "a", "bud")),
+             (("tint", "c", "leaf"), ("draw", "d", "vine")),
+             ((1, 0),)),
+            # Both calls say sky, but each drawing action occurs just once.
+            ("clouds",
+             (("draw", "a", "sky"), ("tint", "b", "sky")),
+             (("tint", "d", "sky"), ("draw", "c", "cloud"), ("draw", "d", "sky")),
+             ((0, 2), (1, 0))),
+
+            # Neither old star has a unique counterpart.
+            ("stars",
+             (("draw", "a", "star"), ("draw", "b", "star")),
+             (("draw", "c", "star"), ("draw", "d", "star")),
+             ()),
+            ("waves",
+             (("tint", "a", "wave"), ("draw", "b", "boat")),
+             (("tint", "c", "wave"), ("tint", "d", "wave")),
+             ()),
+            ("petals",
+             (("tint", "a", "pink"), ("tint", "b", "pink"), ("draw", "a", "stem")),
+             (("tint", "d", "pink"), ("draw", "c", "thorn")),
+             ()),
+            ("newscene",
+             (("draw", "a", "kite"), ("tint", "b", "wind")),
+             (("tint", "c", "snow"), ("draw", "d", "pine")),
+             ()),
+        ),
+        "heldout": (
+            # The middle pair disappears. The outer pair survives in reverse.
+            ("shore",
+             (("tint", "c", "sea"), ("draw", "a", "rock"), ("tint", "a", "foam"),
+              ("draw", "c", "shell")),
+             (("draw", "b", "shell"), ("draw", "d", "crab"), ("tint", "b", "sea")),
+             ((0, 2), (3, 0))),
+            # Repeated draw calls do not disqualify the unique tint of the same motif.
+            ("feathers",
+             (("draw", "b", "wing"), ("tint", "d", "wing"), ("draw", "d", "wing"),
+              ("draw", "b", "tail")),
+             (("draw", "c", "tail"), ("draw", "a", "wing"), ("tint", "c", "wing"),
+              ("draw", "c", "wing")),
+             ((1, 2), (3, 0))),
+            ("lanterns",
+             (("draw", "d", "lamp"), ("tint", "c", "gold"), ("draw", "c", "moon")),
+             (("tint", "a", "night"), ("draw", "b", "moon"), ("tint", "b", "gold"),
+              ("draw", "a", "lamp"), ("draw", "b", "path")),
+             ((0, 3), (1, 2), (2, 1))),
+            ("orchard",
+             (("draw", "d", "pear"), ("tint", "a", "plum"), ("draw", "a", "plum"),
+              ("tint", "d", "pear"), ("draw", "d", "twig")),
+             (("draw", "c", "plum"), ("tint", "b", "pear"), ("tint", "c", "plum"),
+              ("draw", "b", "pear")),
+             ((0, 3), (1, 2), (2, 0), (3, 1))),
+
+            # One motif repeats before the edit, the other repeats afterwards.
+            ("dunes",
+             (("tint", "a", "sand"), ("draw", "d", "ridge"), ("tint", "d", "sand")),
+             (("draw", "c", "ridge"), ("tint", "b", "sand"), ("draw", "b", "ridge")),
+             ()),
+            # Every label returns under a different action.
+            ("rain",
+             (("draw", "c", "drop"), ("tint", "b", "puddle"), ("draw", "b", "arc")),
+             (("draw", "d", "puddle"), ("tint", "a", "arc"), ("tint", "d", "drop")),
+             ()),
+            ("mosaic",
+             (("draw", "b", "tile"), ("tint", "d", "tile"), ("draw", "d", "tile"),
+              ("tint", "b", "tile")),
+             (("tint", "a", "tile"), ("draw", "c", "tile"), ("draw", "a", "frame")),
+             ()),
+            ("meadow",
+             (("draw", "c", "grass"), ("tint", "a", "lime"), ("draw", "a", "bee")),
+             (("tint", "b", "lime"), ("draw", "d", "daisy"), ("tint", "d", "lime"),
+              ("draw", "b", "grass"), ("draw", "d", "grass")),
+             ()),
+        ),
+    }
