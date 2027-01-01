@@ -1,0 +1,97 @@
+{
+  "answers": {
+    "java-entry-apart": "302c2bfb198407a4b5cd08b3c1f451d6203ef809ad3687dfbb810f4b5d057933",
+    "java-entry-same": "0196e505abeb0c6c676c465e25abf37aeec32a16a6b4caa42fea7d47a37dc459",
+    "java-local-apart": "c8e60e03239d727706c77a4ea4ef8216bf1fd6ab83bdd532a731bfe4a20e4691",
+    "java-local-same": "7455a01be5da462b0c69f58dee674bf08a9559bf38f41628372bb45ac75b2483",
+    "python-entry-apart": "95a91eeb03294a03d2cc4d8aa4f48a5c13f8c9e70c617be808ad778b4fda9826",
+    "python-entry-same": "27820a3f965e26312b09c38b4987f9e50344824837d075d9ca328c24402e5808",
+    "python-local-apart": "c68991676fa5aeab9b905fd5bbd7fa4d32bbd04a2b1fa8a07d2f92218b747364",
+    "python-local-same": "3f49612eb440759c783a2b1174a152e83e28d26f705def23a8e6ff5f01f04120"
+  },
+  "engine": "459cbf05cb4b0c07bd6ff8014bbfb932a7d33ce0bc80d5135074e9aa2c33e75e",
+  "registration": {
+    "inputs": {
+      "java-entry-apart": "9213f1b03fbe38f5ff4f3d4d6d16386f5421b62be181360100ec992cbc14b92e",
+      "java-entry-same": "5b2709d621190e21e4f0bcaead85281961724afc13ccb876155b27e8aad7c5ff",
+      "java-local-apart": "0e671f42e69f9b3ee60ea808c7b7e3af0fb8a1672811ab3568717395f9ad891d",
+      "java-local-same": "79a977784302c3fcfefe505c61937942bcdd778b787e038efcd6c46e3fdfecb0",
+      "python-entry-apart": "7738e91e6559af1d09dadcce39c761219b1fc83d18857c89992f402c27afc3b2",
+      "python-entry-same": "fee0b0a5e67433289a38f7a116b827557cdc7805b37f9969560d55a0ac347b18",
+      "python-local-apart": "53bd25aef534a39db1f1e5c327e170d4abc0f18dfb5d296e7365268f89b6ea37",
+      "python-local-same": "4b61d86b8874f1e314fb7e357d3199d131190da3bc09845ddb0f53b6f9004a9f"
+    },
+    "scripts": {
+      "keyed_batch.py": "0794aadc8bf9b36d00d5800e6edc0f38fa9fa1a75623505f63e85df6d1350aee",
+      "timed_batch.py": "edabda739dd35e044fa0b6870325bd535c734ef841283a68b7be0abc6ec7dcda"
+    }
+  },
+  "samplesNs": {
+    "java-entry-apart": [
+      8190054,
+      8045989,
+      8559910,
+      8169043,
+      8230045
+    ],
+    "java-entry-same": [
+      9337259,
+      9059620,
+      8977096,
+      9112514,
+      17374788
+    ],
+    "java-local-apart": [
+      3946755,
+      4056816,
+      3938409,
+      4065542,
+      3909655
+    ],
+    "java-local-same": [
+      5982711,
+      6115205,
+      6504188,
+      6047960,
+      6325500
+    ],
+    "python-entry-apart": [
+      8287823,
+      8533374,
+      8458624,
+      8471358,
+      8627363
+    ],
+    "python-entry-same": [
+      9190330,
+      9108619,
+      10370202,
+      9203682,
+      9400933
+    ],
+    "python-local-apart": [
+      3683422,
+      3860948,
+      3600508,
+      3776401,
+      3725287
+    ],
+    "python-local-same": [
+      5953709,
+      5962264,
+      5976028,
+      6143786,
+      6082844
+    ]
+  },
+  "timesNs": {
+    "java-entry-apart": 8190054,
+    "java-entry-same": 9112514,
+    "java-local-apart": 3946755,
+    "java-local-same": 6115205,
+    "python-entry-apart": 8471358,
+    "python-entry-same": 9203682,
+    "python-local-apart": 3725287,
+    "python-local-same": 5976028
+  }
+}

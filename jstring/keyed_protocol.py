@@ -32,11 +32,23 @@ def bind(obj):
 
 
 class _Path(calls._Path):
-    def __init__(self,callers,file,lang,owner,options):
+    def __init__(self,callers,file,lang,owner,options,plans=None):
         self.use = options["use"]
         self.operations = {name:i for i,name in enumerate(options["transitions"])}
-        self.prepare(callers,file,lang,owner,{self.use,*self.operations})
+        self.plan,functions = None,None
+        if plans is not None:
+            from .keyed_batch import lookup
+            functions,self.plan = lookup(plans,callers,file,lang,owner,options)
+        self.prepare(callers,file,lang,owner,{self.use,*self.operations},functions)
         self.channels[0] = 0
+
+    def call(self,stmt):
+        if self.plan is None:
+            return super().call(stmt)
+        actions = self.plan.setdefault("actions",{})
+        if stmt not in actions:
+            actions[stmt] = super().call(stmt)
+        return actions[stmt]
 
     def number(self,node,env):
         value = super().number(node,env)
@@ -56,9 +68,15 @@ class _Path(calls._Path):
         self.events.append(event)
 
     def trace(self,selected):
-        params,keys,rows = self.procedure(self.owner)
+        if self.plan is not None and "signature" in self.plan:
+            self.procedures[self.owner] = self.plan["signature"]
+            params,keys,rows = self.plan["signature"]
+        else:
+            params,keys,rows = self.procedure(self.owner)
+            calls._plain(rows,self.lang,keys)
+            if self.plan is not None:
+                self.plan["signature"] = params,keys,rows
         self.env = {k:-i-1 for i,k in enumerate(keys)}
-        calls._plain(rows,self.lang,keys)
         for i,stmt in enumerate(rows):
             if stmt.start_byte<=selected.start_byte and selected.end_byte<=stmt.end_byte:
                 dest,expr,mode = syntax.statement(stmt,self.lang)
@@ -82,13 +100,18 @@ def describe(callers,file,node,lang,*,contract,_plans=None):
     try:
         owner = enclosing(node)
         _check(owner is not None,"expected a local key observation")
-        query = _Path(callers,file,lang,owner,contract)
+        query = _Path(callers,file,lang,owner,contract,_plans)
         machine = handle_typestate.machine(contract)
         if "entry" in contract:
             from . import keyed_calls
-            program = keyed_calls.compile_slice(query,contract["entry"],node)
+            if query.plan is not None:
+                from .keyed_batch import project
+                program,result = project(query,contract["entry"],node,machine,query.plan)
+            else:
+                program = keyed_calls.compile_slice(query,contract["entry"],node)
+                result = keyed_calls.summarize(program,machine)
             f["assumptions"].append(keyed_calls.NOTE)
-            f.update(**keyed_calls.summarize(program,machine),entry=program[0]["scope"],program=program)
+            f.update(**result,entry=program[0]["scope"],program=program)
         else:
             params,paths = query.trace(node)
             f.update(**keyed_states.summarize(machine,paths,len(params)),parameters=params,paths=paths,

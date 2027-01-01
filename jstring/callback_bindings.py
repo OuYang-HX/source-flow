@@ -48,9 +48,9 @@ class _Path:
         self.operation = contract.get("operation")
         self.prepare(callers,file,lang,owner,{self.register,self.operation})
 
-    def prepare(self,callers,file,lang,owner,roles):
+    def prepare(self,callers,file,lang,owner,roles,functions=None):
         self.resolver,self.file,self.lang = callers.resolver,file,lang
-        self.functions = syntax.module(callers.ev,file,lang,owner)
+        self.functions = syntax.module(callers.ev,file,lang,owner) if functions is None else functions
         self.external = set(roles)
         _check(self.external.isdisjoint(self.functions),"expected supplied external operations")
         self.qualifier = owner.parent.parent.child_by_field_name("name").text if lang=="java" else None
@@ -118,15 +118,18 @@ class _Path:
     def advance(self,stmt,*,arm):
         self.visit(stmt,self.env,(self.scope,),())
 
+    def call(self,stmt):
+        dest,expr,_ = syntax.statement(stmt,self.lang)
+        _check(dest is None,"expected a direct call")
+        key,args = syntax.call(expr,self.lang)
+        return expr,key.decode("ascii"),args,position(expr)
+
     def visit(self,stmt,env,stack,sites):
         self.charge()
         if self.lang=="python" and stmt.type=="pass_statement":
             return
-        dest,expr,_ = syntax.statement(stmt,self.lang)
-        _check(dest is None,"expected a direct call")
-        key,args = syntax.call(expr,self.lang)
-        name = key.decode("ascii")
-        sites += (position(expr),)
+        expr,name,args,site = self.call(stmt)
+        sites += (site,)
         if name in self.external:
             self.sites += len(sites)
             _bounded(len(self.events)<96 and self.sites<=256,"callback event limit exceeded")

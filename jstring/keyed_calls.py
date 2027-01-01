@@ -28,7 +28,7 @@ def check_depth(edges):
     _check(len(heights)==len(edges),"detached key procedures")
 
 
-def compile_slice(context,entry,selected):
+def compile_slice(context,entry,selected,*,locations=None):
     root = context.functions.get(entry)
     _check(root is not None,"missing key entry")
     program,indices,active = [],{},set()
@@ -79,6 +79,8 @@ def compile_slice(context,entry,selected):
                     if name==context.use:
                         step.update(role="selected" if expr==selected else "use")
                         found |= expr==selected
+                        if locations is not None:
+                            locations[expr] = number
                     else:
                         step.update(role="transition",operation=context.operations[name])
                 else:
@@ -100,11 +102,11 @@ def compile_slice(context,entry,selected):
 
     function(root)
     check_depth(edges)
-    _check(found,"selected observation not in the entry slice")
+    _check(found or locations is not None,"selected observation not in the entry slice")
     return program
 
 
-def summarize(program,machine):
+def expand(program):
     arity = len(program[0]["parameters"])
     _bounded(arity<=4,"key entry parameter limit exceeded")
     remaining = 8192
@@ -150,10 +152,20 @@ def summarize(program,machine):
         memo[descriptor] = output
         return output
 
+    args = tuple(-i-1 for i in range(arity))
+    return [events(0,args,row,1) for row in range(1<<arity)]
+
+
+def summarize(program,machine,*,traces=None,selected=None):
+    arity = len(program[0]["parameters"])
+    if traces is None:
+        traces = expand(program)
     visits,masks,matching = [],[],[]
     witness = None
-    for row in range(1<<arity):
-        trace = events(0,tuple(-i-1 for i in range(arity)),row,1)
+    for row,trace in enumerate(traces):
+        if selected is not None:
+            trace = [dict(e,role="selected") if e["role"]=="use" and e["sites"][-1]==selected else e
+                     for e in trace]
         visits.append(sum(e["role"]=="selected" for e in trace))
         mask,bad = keyed_states.visits(machine,trace,arity,row)
         masks.append(mask)
