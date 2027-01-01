@@ -28,14 +28,18 @@ BEFORE = b"""class Palette {
 AFTER = BEFORE.replace(b"ink.equals",b"ink.startsWith",1)
 
 
-def scan(folder,source):
+def scan_records(folder,source,rule):
     binary = shutil.which(os.environ.get("AST_GREP","ast-grep"))
     if not binary:
         raise RuntimeError("Set AST_GREP to the ast-grep executable")
     (folder/FILE).write_bytes(source)
-    result = subprocess.run([str(Path(binary).resolve()),"scan","--rule",str(RULE),"--json=stream",FILE],
+    result = subprocess.run([str(Path(binary).resolve()),"scan","--rule",str(rule),"--json=stream",FILE],
                             cwd=folder,capture_output=True,timeout=30,check=True)
-    rows = [json.loads(line) for line in result.stdout.splitlines()]
+    return [json.loads(line) for line in result.stdout.splitlines()]
+
+
+def scan(folder,source):
+    rows = scan_records(folder,source,RULE)
     if len(rows)!=3 or any(r["file"]!=FILE or "TITLE" not in r["metaVariables"]["single"] for r in rows):
         raise ValueError("expected three caption captures")
     return sorted(rows,key=lambda r:r["range"]["byteOffset"]["start"])

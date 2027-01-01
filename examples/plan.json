@@ -1,0 +1,26 @@
+{
+  "ui-caption": {
+    "capture": "TITLE",
+    "fact": "argument_language",
+    "contract": {
+      "model": "text",
+      "selection": "argument",
+      "question": "changes",
+      "entry": "paint",
+      "inputMask": 1,
+      "conditions": "local"
+    },
+    "queue": "argument-language"
+  },
+  "draw-row": {
+    "match": true,
+    "fact": "argument_transfer",
+    "contract": {
+      "entry": "stamp",
+      "inputMask": 1,
+      "outputMask": 2,
+      "where": [{"argument": 0, "op": "eq", "value": "front"}]
+    },
+    "queue": "argument-transfer"
+  }
+}

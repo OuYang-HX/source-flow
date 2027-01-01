@@ -78,6 +78,18 @@ class ReviewCliTests(unittest.TestCase):
         else:
             return json.loads(result.stdout)
 
+    def test_rule_plan_reads_both_snapshots_and_rejects_missing_rules(self):
+        plan = self.client / "plan.json"
+        plan.write_text('{"caption":{"capture":"TITLE","fact":"syntax"}}',encoding="utf-8")
+        args = ("--base","HEAD~1","--head",self.head,"--before","before.json","--plan",plan.name)
+        report = self.invoke(*args)
+        self.assertEqual((report["kind"],report["mode"],report["records"]),("rule-plan","paired",6))
+        self.assertEqual(report["groups"][0]["rules"],["caption"])
+        pages = self.invoke(*args,"--format","context-pages",pages=True)
+        self.assertEqual(json.loads(pages[0])["context"]["head"],self.head)
+        plan.write_text('{"other":{"match":true,"fact":"syntax"}}',encoding="utf-8")
+        self.invoke(*args,error="unconfigured ruleId")
+
     def test_paired_array_and_ndjson_at_exact_commits(self):
         report = self.invoke("--base", "HEAD~1", "--head", self.head, "--before", "before.json",
                              "--after", "after.ndjson", "--bindings", "rules.json", "--include-values")

@@ -160,6 +160,31 @@ class _Site:
                     matchByteOffset={"start": self.match[0], "end": self.match[1]})
 
 
+def _read_record(row, captures, sources, ev):
+    if not isinstance(row, dict):
+        raise ValueError("expected a JSON object")
+    rule, path = row.get("ruleId"), row.get("file")
+    if rule is not None and (not isinstance(rule, str) or not rule.strip()):
+        raise ValueError("invalid ruleId")
+    if not isinstance(path, str):
+        raise ValueError("missing file")
+    # ast-grep may include a leading ./ and native Windows separators.
+    path = path.replace(os.sep, "/").removeprefix("./")
+    if validate_path(path) not in sources:
+        raise ValueError("file not provided in this snapshot")
+    lang = ev.language_of(path)
+    if "language" in row and lang and canonical(row["language"]) != lang:
+        raise ValueError("record language differs from source language")
+    if captures is None:
+        match = _span(row, sources[path])
+        if match is None:
+            raise ValueError("match range or text does not match source")
+        label, (start, end) = "@match", match
+    else:
+        label, match, (start, end, _) = _query(row, captures, sources[path], unique=True)
+    return _Site(path, rule, label, match, (start, end))
+
+
 def _read(rows: Iterable[dict], captures: Captures | None, sources: Sources, ev: Evaluator,
           side: str, remaining: int) -> list[_Site]:
     sites = []
@@ -167,28 +192,7 @@ def _read(rows: Iterable[dict], captures: Captures | None, sources: Sources, ev:
         try:
             if number > remaining:
                 raise ValueError("record limit exceeded")
-            if not isinstance(row, dict):
-                raise ValueError("expected a JSON object")
-            rule, path = row.get("ruleId"), row.get("file")
-            if rule is not None and (not isinstance(rule, str) or not rule.strip()):
-                raise ValueError("invalid ruleId")
-            if not isinstance(path, str):
-                raise ValueError("missing file")
-            # ast-grep may include a leading ./ and native Windows separators.
-            path = path.replace(os.sep, "/").removeprefix("./")
-            if validate_path(path) not in sources:
-                raise ValueError("file not provided in this snapshot")
-            lang = ev.language_of(path)
-            if "language" in row and lang and canonical(row["language"]) != lang:
-                raise ValueError("record language differs from source language")
-            if captures is None:
-                match = _span(row, sources[path])
-                if match is None:
-                    raise ValueError("match range or text does not match source")
-                label, (start, end) = "@match", match
-            else:
-                label, match, (start, end, _) = _query(row, captures, sources[path], unique=True)
-            sites.append(_Site(path, rule, label, match, (start, end)))
+            sites.append(_read_record(row,captures,sources,ev))
         except ValueError as exc:
             raise ValueError(f"{side} record {number}: {exc}") from exc
     return sites
@@ -831,6 +835,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         head = base.updated(after) if changed else base
     if indexed is None and mode == "units" and len(changed) < len(files):
         indexed = {}
+    old = None
     new = (_units(head, after, max_records, indexed=indexed) if mode == "units"
            else _read(after_records, captures, after, head, "after", max_records))
     if mode == "units":
@@ -839,6 +844,19 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         _outside_units(base, head, before, after, old, new, changed, max_records, maps)
     elif mode == "paired":
         old = _read(before_records, captures, before, base, "before", max_records - len(new))
+    return _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,
+                   contract=contract,stats=stats,incremental_syntax=incremental_syntax,
+                   pair_by_context=pair_by_context,explain_differences=explain_differences,
+                   pending_only=pending_only,include_values=include_values,cache_dir=cache_dir,
+                   max_records=max_records,alignment=alignment,boolean=boolean,
+                   projection=projection,origins=origins)
+
+
+def _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,*,
+            contract,stats,incremental_syntax,pair_by_context,explain_differences,
+            pending_only,include_values,cache_dir=None,max_records=None,
+            alignment=None,boolean=None,projection=None,origins=None):
+    """Pair, evaluate and publish one homogeneous set of validated sites."""
     projected = [maps.project(s) for s in new]
     if mode not in {"paired", "units"}:
         counts = Counter(p.location() for p in projected if p)

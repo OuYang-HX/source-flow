@@ -1,0 +1,54 @@
+{
+  "engine": "9f425faff2c29c8e12b053eff247dd6627da9216800a81430d5c710824cbc6d8",
+  "inputs": "32f66f27ed62f74c5779b2548ba4c1beaf37f5e4ddd9ca2a0d0156b129fa37eb",
+  "results": {
+    "mixed": {
+      "byStatus": {
+        "impacted": 8,
+        "unpaired": 24,
+        "unresolved": 12
+      },
+      "files": 34,
+      "groups": 4,
+      "items": "bbdace8de09ef16a774b876e2d8e13056379fccaa9ecce13cf937df655364394",
+      "records": 64,
+      "rules": 8,
+      "timesNs": {
+        "batch": [
+          21326369,
+          21238926,
+          21040916
+        ],
+        "serial": [
+          30836630,
+          27942495,
+          29186318
+        ]
+      }
+    },
+    "shared": {
+      "byStatus": {
+        "unpaired": 64,
+        "unresolved": 48
+      },
+      "files": 34,
+      "groups": 1,
+      "items": "acda65cfa2c51c86dadc186295c9188ef47ffd474e6e59ef5143d6340b22b69d",
+      "records": 160,
+      "rules": 8,
+      "timesNs": {
+        "batch": [
+          13590681,
+          12696021,
+          15835905
+        ],
+        "serial": [
+          50866878,
+          43884388,
+          44104268
+        ]
+      }
+    }
+  },
+  "script": "054d40c7a3c4eeefb08ab0337b28042b0d732d7a3f3753b45d06b85d5a27ae3d"
+}

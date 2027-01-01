@@ -51,6 +51,7 @@ def add_review(commands):
     cmd.add_argument("--stats", action="store_true", help="write evaluation counts as JSON on stderr")
     mapping.add_argument("--match", action="store_true", help="compare exact whole ast-grep matches")
     mapping.add_argument("--capture", help="single capture name, e.g. TITLE")
+    mapping.add_argument("--plan", metavar="FILE", help="JSON mapping ruleId to a fact, selection and optional contract or queue")
     mapping.add_argument("--bindings", help="JSON mapping each ruleId to a capture name")
     cmd.add_argument("--format", choices=("report", "context", "context-pages"), default="report")
     cmd.add_argument("--queue", choices=("boolean-change", "text-change", "observation-change", "argument-inputs", "argument-bounds",
@@ -74,6 +75,17 @@ def add_review(commands):
 
 def _encode_report(report: dict, limit: int | None) -> bytes:
     """Avoid constructing an unbounded JSON string for repeated function graphs."""
+    if report.get("kind")=="rule-plan":
+        if limit is None:
+            limit = 32 * 1024**2
+        data = bytearray()
+        encoder = json.JSONEncoder(ensure_ascii=False,allow_nan=False,separators=(",",":"))
+        for part in encoder.iterencode(report):
+            data.extend(part.encode("utf-8"))
+            if len(data)>=limit:
+                raise ValueError("report byte limit exceeded")
+        data.extend(b"\n")
+        return bytes(data)
     if limit is None and report["schemaVersion"] == 1:
         return (json.dumps(report, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
     if limit is None:
@@ -101,6 +113,10 @@ def _run(args) -> int:
     from .review import review
     from .review_context import context_json, context_pages
 
+    if args.plan is not None and (args.facts is not None or args.contract is not None
+            or args.queue is not None or args.align_text_parameters or args.align_text_origins
+            or args.align_boolean_inputs or args.align_observations):
+        raise ValueError("--plan supplies its own facts, contracts and queues without alignments")
     if args.cache_dir is not None and not args.units:
         raise ValueError("--cache-dir requires --units")
     if args.units and args.scan_receipt is not None:
@@ -124,7 +140,7 @@ def _run(args) -> int:
         raise ValueError("--spool-pages requires --format context-pages")
     if min(args.input_bytes, args.max_records, args.context_bytes) <= 0:
         raise ValueError("review limits must be positive")
-    if [args.before, args.after, args.bindings, args.scan_receipt].count("-") > 1:
+    if [args.before, args.after, args.bindings, args.scan_receipt, args.plan].count("-") > 1:
         raise ValueError("only one JSON input can use stdin")
     remaining = args.input_bytes
     contract = None
@@ -191,6 +207,9 @@ def _run(args) -> int:
             rows.append(row)
         return data, rows
 
+    if args.plan is not None:
+        from .review_plan import parse as parse_plan
+        plan = parse_plan(read(args.plan, maximum=262144))
     files = args.files
     if args.files_from is not None:
         if files or args.files_from == "-":
@@ -221,15 +240,23 @@ def _run(args) -> int:
                            before_rows=earlier, after_rows=current)
         del data, before_bytes, after_bytes
     stats = {} if args.stats else None
-    report = review(pair.before if args.base is not None else None, pair.after,
-                    current, facts=args.facts, contract=contract, before_records=earlier,
-                    captures=captures, whole_match=args.match, include_values=args.include_values,
-                    max_records=args.max_records, align_text_parameters=args.align_text_parameters,
-                    align_text_origins=args.align_text_origins,
-                    align_boolean_inputs=args.align_boolean_inputs, align_observations=args.align_observations,
-                    explain_differences=args.explain_differences, pair_by_context=args.pair_by_context,
-                    cache_dir=args.cache_dir, stats=stats, java_index=args.java_index,
-                    incremental_syntax=args.incremental_syntax, pending_only=args.format != "report")
+    if args.plan is not None:
+        from .review_plan import review_rules, context_json, context_pages
+        report = review_rules(pair.before if args.base is not None else None, pair.after, current,
+                              plan=plan, before_records=earlier, include_values=args.include_values,
+                              max_records=args.max_records, explain_differences=args.explain_differences,
+                              pair_by_context=args.pair_by_context, stats=stats, java_index=args.java_index,
+                              incremental_syntax=args.incremental_syntax, pending_only=args.format!="report")
+    else:
+        report = review(pair.before if args.base is not None else None, pair.after,
+                        current, facts=args.facts, contract=contract, before_records=earlier,
+                        captures=captures, whole_match=args.match, include_values=args.include_values,
+                        max_records=args.max_records, align_text_parameters=args.align_text_parameters,
+                        align_text_origins=args.align_text_origins,
+                        align_boolean_inputs=args.align_boolean_inputs, align_observations=args.align_observations,
+                        explain_differences=args.explain_differences, pair_by_context=args.pair_by_context,
+                        cache_dir=args.cache_dir, stats=stats, java_index=args.java_index,
+                        incremental_syntax=args.incremental_syntax, pending_only=args.format != "report")
     report.update(base=pair.base_id, head=pair.head_id)
     if receipt is not None:
         report["scanReceipt"] = receipt
