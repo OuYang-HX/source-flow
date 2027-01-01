@@ -164,8 +164,11 @@ def _equal(item, name, order):
 
 def select(report: dict, question: str) -> tuple[list[dict], dict]:
     """Return original pending items in order, deferring only proved equality."""
+    if question == "argument-inputs":
+        from .review_inputs import select_inputs
+        return select_inputs(report)
     if type(question) is not str or question not in _QUESTIONS:
-        raise ValueError("expected boolean-change or text-change")
+        raise ValueError("expected argument-inputs, boolean-change or text-change")
     name, alignment, orders = _QUESTIONS[question]
     if (type(report) is not dict or report.get("mode") != "paired" or report.get("analyses") != [name]
             or report.get("contractApplied") is not True or report.get(alignment) not in orders

@@ -48,8 +48,8 @@ def add_review(commands):
     mapping.add_argument("--capture", help="single capture name, e.g. TITLE")
     mapping.add_argument("--bindings", help="JSON mapping each ruleId to a capture name")
     cmd.add_argument("--format", choices=("report", "context", "context-pages"), default="report")
-    cmd.add_argument("--queue", choices=("boolean-change", "text-change"),
-                     help="only in aligned context output, defer proven equal selections for this question")
+    cmd.add_argument("--queue", choices=("boolean-change", "text-change", "argument-inputs"),
+                     help="context output only, defer proven equalities or choice-free literal arguments")
     cmd.add_argument("--spool-pages", action="store_true",
                      help="allow temporary files for context-pages output over 256 KiB")
     cmd.add_argument("--include-values", action="store_true", help="show values and numeric intervals in report only")
@@ -106,7 +106,7 @@ def _run(args) -> int:
         raise ValueError("--before requires --base")
     if args.format != "report" and args.include_values:
         raise ValueError("--include-values is only available for --format report")
-    if args.queue is not None:
+    if args.queue in ("boolean-change", "text-change"):
         aligned = args.align_boolean_inputs if args.queue == "boolean-change" else args.align_text_parameters
         if args.format == "report" or not aligned:
             raise ValueError("--queue requires context output and the corresponding alignment")
@@ -126,6 +126,11 @@ def _run(args) -> int:
         remaining -= len(args.contract.encode("utf-8"))
         if remaining < 0:
             raise ValueError("JSON input byte limit exceeded")
+
+    if args.queue == "argument-inputs" and (
+            args.format == "report" or args.facts != "argument_sources" or not isinstance(contract, dict)
+            or contract.get("selection") != "argument" or args.align_boolean_inputs or args.align_text_parameters):
+        raise ValueError("--queue argument-inputs requires a whole-argument components contract and context output")
 
     def read(name, *, maximum=None):
         nonlocal remaining

@@ -1,4 +1,4 @@
-# source-flow 0.79.0
+# source-flow 0.80.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -591,6 +591,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.80 实参来源分流](evaluation/quality/input_queue.md)支持 `--queue argument-inputs`。只暂缓来源无选择且全部是字面量的位置。160 道新题比只看顶层摘要多保留 20 个应检视位置。单条报告的页头开销可能抵消字节节约。
 
 [0.79 条件事实](evaluation/quality/field.md)新增 [C++ 当前实例身份](docs/receiver-identity.zh.md)和[显式均匀分布下的 SQL 索引范围](docs/sql-range-work.zh.md)。两者都只读取源码，合计验证了 48 道常规题和 16 道保护题。
 

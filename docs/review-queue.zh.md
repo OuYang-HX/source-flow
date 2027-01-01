@@ -21,3 +21,20 @@ python -m jstring review --base HEAD~1 --head HEAD \
 仅 `context` 和 `context-pages` 使用此筛选。页头 `queue.question` 是选定问题，`pending` 为原待审数，`selected` 为保留数，`deferred` 为暂缓数。`offset` 和 `omitted` 相对保留记录计数。原始 `summary`、各项判定和待审票数不变。去掉 `--queue` 可查看全部待审项。
 
 相等仅限所选位置及指定输入契约。参数调序、调用方约束、副作用和其他位置仍需单独检查。暂缓不代表变更安全。
+
+## 实参还需继续追踪吗
+
+```sh
+python -m jstring review --head HEAD --after hits.json --capture X \
+  --facts argument_sources \
+  --contract '{"boundary":"snapshot","returns":"expressions","selection":"argument","resolution":"direct-names","operators":"eager","callerIndex":"by-name"}' \
+  --queue argument-inputs --format context-pages -- sketch.py
+```
+
+也可以用 `{"boundary":"function","selection":"argument"}` 限在函数内。输入是已有规则捕获的**完整实参**。单快照、映射和显式配对可用。新增记录检查当前侧，有前后两侧的记录要求两边都符合。
+
+只暂缓各条路径都已检查、所有叶子均为字面量、图中没有值选择的实参。允许复制、分组、纯运算的多个同时输入和唯一的直接调用关系。多条到达定义、条件选择、一个形参对应多个调用点都保留。即使两条路径的字面量看起来相同，也继续保留。`review` 仍保留原始每条记录的状态、条件和票数。
+
+页头的 `queue.retainedByReason` 用第一项阻碍原因解释保留数。`input` 表示有形参参与，`choice` 表示存在选择，`unknown` 表示求解不完整，`unverified` 包括选区或报告不满足本策略的前提。读取 `queue.selected` 和 `omitted` 检查待处理的条目数。空队列仍输出可审计的页头，调用方可以不把空页发给模型。
+
+前提是提供的快照和名称解析约定适用于这个问题。该视图只处理实参的书写来源，不证明表达式值必相同、运行路径必达、形参由外部控制或提交符合安全策略。图里没有表达的控制依赖和调用效果仍要单独检视。

@@ -1,0 +1,80 @@
+{
+  "engine": "8fe3d24f5d838e76e5bbc27a9e12d7da85645dbe81634c3904b4dff186a35ea5",
+  "panels": {
+    "border": {
+      "analysisNs": 23771220,
+      "ordinaryNs": 1052410,
+      "queueNs": 1281632,
+      "raw": "be83364ef0ab572397ddb167ec113c17606521c7fdb7974a6c1a5236d2e130b4",
+      "scores": "d0709afa7ea5681e6d34162df639f41c907b347ea8058e63b7527505d52b42eb"
+    },
+    "charcoal": {
+      "analysisNs": 14894504,
+      "ordinaryNs": 1520225,
+      "queueNs": 1625212,
+      "raw": "b98656f07406f4409f00efc2888a66fed47aafadff05234a33e6eacbef8ee426",
+      "scores": "d7106003c8a30bef738947f73f4b7031fdd5ffc9b9f5e802cd3ea2c55bb373ba"
+    },
+    "choices": {
+      "analysisNs": 140232935,
+      "ordinaryNs": 7178543,
+      "queueNs": 29481171,
+      "raw": "18d1e7ef0819ff69f5da5b61f684061fd1b447420935afe8a6676df4c78ee51f",
+      "scores": "793f9357a57ed2a904aacb66807cb7d0c7b5cb2dd5f0848095d94aa25c167841"
+    },
+    "motif": {
+      "analysisNs": 427969409,
+      "ordinaryNs": 17206519,
+      "queueNs": 19976792,
+      "raw": "a112a65667ab606939d37f946510c041b0581aa033bcfbe8e224d1fccb95118f",
+      "scores": "d3de5822df67ea44de1b8cb4263b285ab8ee18750ae15af6d5e06714a4bf1c1b"
+    },
+    "passage": {
+      "analysisNs": 21278140,
+      "ordinaryNs": 1969126,
+      "queueNs": 2098781,
+      "raw": "e9aff4a174b43fe783cb09a87862cf26fc505387c6182898ccce73110aa7ddda",
+      "scores": "236e63cc51698efa1789fa3faba6f874e8c3c0ae4656ca79b7d572e305cf9391"
+    },
+    "stencil": {
+      "analysisNs": 19154199,
+      "ordinaryNs": 1857991,
+      "queueNs": 1915886,
+      "raw": "4b5ec059d4dcb60bc2218db2f8ff1c271b8769fe8feafb13917cb0b5ce714430",
+      "scores": "78b7e2376d93a3e72397fd0e9a9ab1f5e90d525fbe19db2cca846a3876ca7316"
+    }
+  },
+  "registration": {
+    "cases": "758a79c3affdb0753472316c1e0caf03e3bbe7a78ab9d33fba04fbfa48b4a40f",
+    "contracts": {
+      "arithmetic": {
+        "boundary": "snapshot",
+        "operators": "eager",
+        "resolution": "direct-names",
+        "returns": "expressions",
+        "selection": "argument"
+      },
+      "references": {
+        "boundary": "snapshot",
+        "effects": "scalar-calls",
+        "resolution": "direct-names",
+        "returns": "expressions",
+        "selection": "argument"
+      }
+    },
+    "history": {
+      "border": "4df36269b4186bcc9e10de7b85f60c4cd33616078791e24cf11397bd55b902b6",
+      "charcoal": "01a551403cbdc0c1f48c203169722a8e3a16cd7ea16a6a38aed7559a5a5692e0",
+      "motif": "21f9bbb5dd74aebb3a0acf9c596d7249a8b4d84de12665ded9c11476b99462e1",
+      "passage": "3a1a1bf3517c38ffd2dded88ee3d66e97b2195426d506c5355497909dc849178",
+      "stencil": "2d58e3235e683fe26f69452eacd07e2511fc6efa9618a371c533997154f9907b"
+    },
+    "rule": "235a2ba9efbb252b63e75f22432eb72c42c7cae8851b9619e5c9d46dad01f256",
+    "scripts": {
+      "input_choice_cases.py": "5fee0ba333d82281aeb19cffb67a087002729898f564fdc73fcf347f781f2115",
+      "input_queue_study.py": "fc30d53fc25c13f90fcca7cbc00878b85a37038387898ec4f3251347be7b7100",
+      "operands_probe.py": "c696aa8f9edf60666764b81fb64299bc5d36b44885ef3dc67f5ed871274b0680",
+      "passage_study.py": "790eeae94673685ba98342a8335590f1ff592b3cb3e4fae92f684f51b15a2050"
+    }
+  }
+}
