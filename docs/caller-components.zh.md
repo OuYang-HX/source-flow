@@ -74,6 +74,8 @@ class Labels {
 | Python | 列表字面量、`append(text)` | `"".join(b)` |
 | JavaScript、TypeScript、TSX、ArkTS | 数组字面量、`push(text)` | `b.join("")` |
 
+局部变量保存的文字按读取时刻取值。例如 `label = "".join(parts)` 之后再 `parts.append(label)`，早先的 `label` 只包含追加前的元素。`storageEvents` 中的 `snapshot` 标出先前保存的位置。参见[多次读取及追加](../evaluation/quality/snapshot_text.md)。
+
 只看顺序执行的局部语句，最多 48 条前缀、8 个新建对象、每个 32 个文字片段，仍受原有分析预算限制。普通文字、复制、加法和分组可作为片段。假定标准容器行为。分支修改、通过未知函数暴露对象、其他方法或非空连接符会留给复核。详见[六种语法的对照](../evaluation/quality/accumulators.md)。
 
 ## 复用现有的匹配结果

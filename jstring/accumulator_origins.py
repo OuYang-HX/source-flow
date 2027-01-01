@@ -54,7 +54,7 @@ def _receiver(call, lang):
     return obj
 
 
-def _prefix(unit, call):
+def _focus(unit, call):
     # Demand a standalone read. Calls in other operands of the same
     # statement could mutate the object before its contents are read.
     body = unit.node.child_by_field_name("body")
@@ -71,28 +71,30 @@ def _prefix(unit, call):
     if parent and parent.type in {"variable_declarator","assignment"}:
         stmt = parent.parent
         _check(stmt and _declaration(stmt,unit.lang)[1]==value, _SHAPE)
+    elif parent and parent.type=="assignment_expression":
+        tokens = parts(parent)
+        stmt = parent.parent
+        _check(stmt and stmt.type=="expression_statement" and _one(stmt)==parent
+               and len(tokens)==3 and tokens[1].type=="=" and tokens[2]==value
+               and tokens[0].type=="identifier",_SHAPE)
     else:
         _check(parent and parent.type in {"expression_statement","return_statement"},_SHAPE)
         stmt = parent
     _check(body and stmt.parent==body,_SHAPE)
-    for index,statement in enumerate(children(body)):
-        if statement==stmt:
-            return
-        if index >= _STATEMENTS:
-            raise Exhausted(_LIMIT)
-        yield statement
-    raise Unsupported(_SHAPE)
+    return stmt
 
 
 class _Prefix:
     def __init__(self, query):
-        self.q = query
         self.unit = query.unit
         self.lang = query.unit.lang
         self.slots = {p:None for p in query.formals}
         self.fixed = set(query.formals)
         self.history = []
         self.values = []
+        self.snapshots = {}
+        self.cursor = 0
+        self.rows = children(self.unit.node.child_by_field_name("body"))
 
     def slot(self,node):
         key = _name(node)
@@ -152,8 +154,15 @@ class _Prefix:
         for value in items:
             self.scalar(value)
             terms.append((value,stmt))
-        self.history.append(dict(action=action, identity=identity, count=len(items),
-                                 site=_at(self.q.file,stmt)))
+        self.history.append((action,identity,len(items),stmt))
+
+    def remember(self,call):
+        # Store offsets, never a reference to the current contents of a slot.
+        # Both logs are append-only, including after an alias is reassigned.
+        identity = self.current(_receiver(call,self.lang))
+        _check(identity is not None, _SHAPE)
+        self.snapshots[call] = identity, len(self.values[identity]), len(self.history)
+        return identity
 
     def write(self,stmt,name,value,hint,declared):
         slot = self.slot(name)
@@ -170,7 +179,14 @@ class _Prefix:
             identity=self.current(value)
             self.record(stmt,"alias",identity)
         else:
-            self.scalar(value)
+            inner = value
+            while inner.type=="parenthesized_expression":
+                inner = _one(inner)
+            if inner.type in _CALL:
+                previous = self.remember(inner)
+                self.record(stmt,"snapshot",previous)
+            else:
+                self.scalar(value)
             identity=None
         if not declared:
             _check((self.slots[slot] is None)==(identity is None),_SHAPE)
@@ -209,20 +225,39 @@ class _Prefix:
         declared = self.lang!="python" or name==self.slot(name)
         self.write(stmt,name,value,hint,declared)
 
-    def read(self,call,row):
-        target = _receiver(call,self.lang)
-        _check(not self.unit.bindings.issues,_SHAPE)
-        for stmt in _prefix(self.unit,call):
-            self.statement(stmt)
-        identity=self.current(target)
-        _check(identity is not None,_SHAPE)
-        row.update(identity=identity,storageEvents=self.history)
-        return "text-join",self.values[identity],None
+    def read(self,call,row,focus):
+        # Advance once per local scope. An older read reached while visiting
+        # a saved operand has already been observed by write().
+        if call not in self.snapshots:
+            while self.cursor < len(self.rows) and self.rows[self.cursor]!=focus:
+                if self.cursor >= _STATEMENTS:
+                    raise Exhausted(_LIMIT)
+                stmt = self.rows[self.cursor]
+                _check(stmt.end_byte <= focus.start_byte, _SHAPE)
+                self.statement(stmt)
+                self.cursor += 1
+            _check(self.cursor < len(self.rows), _SHAPE)
+            self.remember(call)
+        identity,width,end = self.snapshots[call]
+        row.update(identity=identity,storageEvents=[
+            dict(action=op,identity=obj,count=count,site=_at(self.q.file,stmt))
+            for op,obj,count,stmt in self.history[:end]])
+        return "text-join",self.values[identity][:width],None
 
 
 def components(query, call, row):
     try:
-        return _Prefix(query).read(call,row)
+        focus = _focus(query.unit,call)
+        if query.accumulator_state is None:
+            _check(not query.unit.bindings.issues,_SHAPE)
+            query.accumulator_state = _Prefix(query)
+        prefix = query.accumulator_state
+        prefix.q = query
+        try:
+            return prefix.read(call,row,focus)
+        finally:
+            # Keep the query and its syntax trees out of a reference cycle.
+            prefix.q = None
     except UnmodeledCondition:
         raise Unsupported(_SHAPE) from None
 
@@ -248,7 +283,7 @@ def verify(row, edges, path):
             if obj!=next_id or next_id>=_OBJECTS:
                 return False
             next_id += 1
-        elif (not 0 <= obj < next_id or op not in ("alias","append") or n!=int(op=="append")):
+        elif (not 0 <= obj < next_id or op not in ("alias","append","snapshot") or n!=int(op=="append")):
             return False
         end = site["byteOffset"]["end"]
         if obj==target:

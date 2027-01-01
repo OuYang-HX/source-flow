@@ -17,6 +17,7 @@ def prepare(query):
     lang = query.unit.lang
     if query.accumulators:
         from .accumulator_origins import LANGS
+        query.accumulator_state = None
         if lang not in LANGS:
             raise Unsupported("text accumulators unavailable for this language")
     if lang not in _LANGUAGES:
