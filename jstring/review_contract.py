@@ -21,7 +21,7 @@ _FIELDS = {
     "argument_policy": {"entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_transfer": {"entry","entryFile","inputMask","outputMask","where","storage","letters","conditions"},
     "argument_language": {"model","selection","question","entry","entryFile","inputMask","conditions","storage","letters","alphabet","accepting","initial","transitions"},
-    "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra", "forms"},
+    "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra", "forms", "fixed", "countIndex"},
     "return_region": {"model","minParameter","maxParameter"},
     "loop_progress": {"model","minParameter","maxParameter","maximum","operation","summary"},
     "value_schema": {"index","schema","layout","constructors","flow"},

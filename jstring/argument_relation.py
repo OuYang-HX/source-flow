@@ -15,7 +15,7 @@ from .structure import SyntaxIndexExhausted, enclosing, position
 
 FORM_MODELS = ("linear","multiaffine")
 AXES = {"index": ("index", "extent"), "window": ("start", "count", "extent"),
-        "storage": ("count", "capacity")}
+        "storage": ("count", "capacity"), "tail": ("count",)}
 
 
 def unknown(reason):
@@ -28,6 +28,8 @@ def _formula(contract):
         return (-1, 1), -1
     if contract["model"] == "window":
         return (-1, -1, 1), 0
+    if contract["model"] == "tail":
+        return (-contract["unit"],), contract["available"]-contract["extra"]
     return (-contract["unit"], 1), -contract["extra"]
 
 
@@ -68,6 +70,11 @@ def describe(callers, file, node, lang, *, contract):
             raise Exhausted("argument relation call limit exceeded")
         args = tuple(arguments(node, lang))
         arity = len(contract["forms"][0])-1 if model in FORM_MODELS else len(AXES[model])
+        if model == "tail":
+            from . import argument_tail as suffix
+            selected, tail = suffix.select(args, contract)
+            contract = dict(contract, available=len(args)-contract["fixed"])
+            args = (selected,)
         if len(args) != arity:
             raise Unsupported("unexpected number of positional arguments")
         require_argument(args[0], lang)
@@ -80,6 +87,8 @@ def describe(callers, file, node, lang, *, contract):
         query.direct_names = query.eager = True
         query.search = Search(callers)
         query.excluded_calls = None
+        if lang == "cpp":
+            query.selected_operand = args
         roots, _ = query.trace_roots(args, True)
         pending(query)
         bounds = (contract["minParameter"], contract["maxParameter"])
@@ -98,9 +107,9 @@ def describe(callers, file, node, lang, *, contract):
         return dict(unknown(str(exc) or "argument relation nesting limit exceeded"), status="exhausted")
     except (Unsupported, CallerIndexUnavailable, Unresolved, _Unknown) as exc:
         return unknown(str(exc) or "unsupported joint argument expression")
-    if model == "storage":
+    if model in ("storage","tail"):
         result["numeric"].update(unit=contract["unit"], extra=contract["extra"])
-    return dict(result, kind="argument-relation", model=model, scope="snapshot-return-components",
+    answer = dict(result, kind="argument-relation", model=model, scope="snapshot-return-components",
                 complete=True, status="solved", reasons=[], site=dict(file=file, **position(node)),
                 indexUsed=query.indexed, invocations=query.invocations, openParameters=query.open_parameters,
                 nodes=query.nodes, root=0, roots=list(roots),
@@ -110,3 +119,6 @@ def describe(callers, file, node, lang, *, contract):
                               if model=="multiaffine" else
                               "small signed eager affine expressions and single-assignment helper locals"),
                              "no hidden writes, dynamic dispatch, overloads or control-flow feasibility claim"])
+    if model == "tail":
+        suffix.attach(answer, tail, contract)
+    return answer

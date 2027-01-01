@@ -34,7 +34,7 @@ def _pass_by_value(resolver, file, node, *, independent=None):
 
 
 def _at_entry(owner, operand):
-    """A sole operand read before a C++ call in the outer statement list.
+    """Observed operand reads before a C++ call in the outer statement list.
 
     A later reference write by this call cannot reach its own input in
     straight-line code. Reject nested control constructs and any jumps.
@@ -42,8 +42,20 @@ def _at_entry(owner, operand):
     """
     if operand is None:
         return None
-    args = operand.parent
-    call = args.parent if args and args.type == "argument_list" and args.named_child_count == 1 else None
+    if isinstance(operand, tuple):
+        # Each queried argument is separately checked by the component
+        # solver. Do not infer evaluation order with an unobserved writer.
+        args = operand[0].parent
+        if not args or args.type != "argument_list":
+            return None
+        parts = [n for n in args.named_children if not n.is_extra]
+        if (not all(p.parent == args for p in operand)
+                or any(p not in operand and p.type not in {"number_literal","true","false"} for p in parts)):
+            return None
+        call = args.parent
+    else:
+        args = operand.parent
+        call = args.parent if args and args.type == "argument_list" and args.named_child_count == 1 else None
     if not call or call.type != "call_expression":
         return None
     stmt = call.parent

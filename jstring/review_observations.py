@@ -286,7 +286,7 @@ def _margins(model, info, size):
             or len(info["ranges"]) != size or not all(map(pair, info["ranges"]))
             or any(type(info.get(k)) is not int for k in ("minimumMargin", "independentMinimum", "residual"))):
         return False
-    if model == "storage":
+    if model in ("storage","tail"):
         if (type(info.get("unit")) is not int or not 1 <= info["unit"] <= 32767
                 or type(info.get("extra")) is not int or not 0 <= info["extra"] <= 32767):
             return False
@@ -336,6 +336,13 @@ def _relation(f, side, path):
             return "unverified", None
         end = pos["byteOffset"]["end"]
     if _graph(f, path, nodes[0]["site"]["byteOffset"], bounds=True, roots=roots):
+        return "unverified", None
+    if model == "tail":
+        from .argument_tail import verify
+        if not verify(f):
+            return "unverified", None
+        return None, (model, f["tail"]["policyTag"])
+    if "tail" in f:
         return "unverified", None
     if model not in FORM_MODELS and "numeric" in f and not _margins(model, f["numeric"], len(roots)):
         return "unverified", None

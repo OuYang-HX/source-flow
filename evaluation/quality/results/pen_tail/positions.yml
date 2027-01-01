@@ -1,0 +1,69 @@
+id: mark-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: mark-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: mark-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: mark-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: mark-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: method_invocation
+---
+id: mark-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: mark-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call
+---
+id: mark-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: mark-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression
+---
+id: mark-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: call_expression

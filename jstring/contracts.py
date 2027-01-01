@@ -343,8 +343,10 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
         from .argument_relation import AXES, FORM_MODELS, describe
         model = obj.get("model")
         _require(type(model) is str and (model in AXES or model in FORM_MODELS),
-                 "expected index, window, storage, linear or multiaffine")
+                 "expected index, window, storage, tail, linear or multiaffine")
         extra = ("unit", "extra") if model == "storage" else ("forms",) if model in FORM_MODELS else ()
+        if model == "tail":
+            extra = ("unit", "extra", "fixed", "countIndex")
         _shape(obj, "model", "minParameter", "maxParameter", *extra)
         _require(_int(obj["minParameter"], -32767, 32767) <= _int(obj["maxParameter"], -32767, 32767),
                  "expected ordered integer endpoints")
@@ -352,7 +354,11 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
             from .inequalities import valid
             _require(valid(obj["forms"]), "expected a bounded integer matrix with a constant column")
             return describe, dict(obj, forms=[row.copy() for row in obj["forms"]])
-        if model == "storage":
+        if model == "tail":
+            from .direct_calls import _POSITIONAL_LIMIT
+            fixed = _int(obj["fixed"], 1, _POSITIONAL_LIMIT)
+            _int(obj["countIndex"], 0, fixed-1)
+        if model in ("storage", "tail"):
             _int(obj["unit"], 1, 32767)
             _int(obj["extra"], 0, 32767)
         return describe, dict(obj)
