@@ -1,4 +1,4 @@
-# source-flow 0.82.0
+# source-flow 0.83.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -591,6 +591,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.83 位置实参](evaluation/quality/role.md)可按声明位置核对实参调序、重复或替换。新增 C++、JS、TS、TSX、ArkTS、Python 的局部复制来源，以及 C 和 C++ 固定形参个数比较。
 
 [0.82 实参值域](evaluation/quality/linear.md)在声明的输入区间内，保留形参的重复读取和同一次调用的实参组合。用 `--queue argument-bounds` 暂缓完全落在允许范围内的项。十种过程语法的 200 道绘图题减少了 80 个待审位置，未决的 40 个全部保留。
 

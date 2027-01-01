@@ -300,6 +300,9 @@ def _verdict(actual, expected):
 
 def describe(flow, file: str, node: Node, unit, *, contract=None) -> dict:
     """Inspect a call on normal evaluation. Role judgments require a full explicit contract."""
+    if getattr(unit, "lang", None) in {"cpp", "javascript", "typescript", "tsx", "arkts", "python"}:
+        from .copy_origins import describe as copies
+        return copies(flow, file, node, unit, contract=contract)
     if getattr(unit, "lang", None) == "c":
         from .c_argument_origins import describe as describe_c
         return describe_c(flow, file, node, unit, contract=contract)

@@ -13,10 +13,10 @@ from .model import children, text
 from .structure import position
 from .symbols import _modifiers
 
-_WEB = {"javascript", "typescript"}
+_WEB = {"javascript", "typescript", "tsx", "arkts"}
 _DYNAMIC = _WEB | {"python"}
-_KINDS = {"python": "function_definition", "javascript": "function_declaration",
-          "typescript": "function_declaration", "java": "method_declaration",
+_KINDS = {"python": "function_definition", **dict.fromkeys(_WEB, "function_declaration"),
+          "java": "method_declaration",
           "rust": "function_item", "go": "function_declaration"}
 
 
@@ -55,6 +55,7 @@ def _ordinary_module(root, node, lang):
 
 
 def _target(resolver, file, node, root, unit, lang):
+    _require(lang in _KINDS, "unsupported target language")
     scope = _scope(node, root, lang)
     _require(scope == unit.node and (scope.type == _KINDS[lang] or scope == root and lang in _DYNAMIC),
              "unsupported caller scope")
@@ -202,7 +203,8 @@ def describe(resolver, file: str, node: Node, unit) -> dict:
     try:
         root = resolver.ev.root_of(file)
         lang = resolver.ev.language_of(file)
-        _require(root and not root.has_error and lang in _KINDS and unit.lang == lang
+        native = lang in {"c", "cpp"}
+        _require(root and not root.has_error and (native or lang in _KINDS) and unit.lang == lang
                  and isinstance(node, Node) and node.child_count <= 256
                  and resolver.ev.exact_node(file, *node.byte_range) == node, "unsupported call or snapshot")
         if lang == "python":
@@ -212,8 +214,13 @@ def describe(resolver, file: str, node: Node, unit) -> dict:
             if lang == "go" and len(actual) == 1:
                 _single_go_argument(actual[0])
             argc, keywords = len(actual), set()
-        target = _target(resolver, file, node, root, unit, lang)
-        formals = target.child_by_field_name("parameters")
+        if native:
+            from .native_arity import declaration
+            target, name, formals = declaration(resolver, file, node, root, unit, lang)
+        else:
+            target = _target(resolver, file, node, root, unit, lang)
+            name = target.child_by_field_name("name")
+            formals = target.child_by_field_name("parameters")
         _require(formals and formals.child_count <= 3 * _POSITIONAL_LIMIT, "parameter list limit exceeded")
         mode = {"python": "binding", "javascript": "permissive"}.get(lang, "static")
         if lang == "python":
@@ -232,7 +239,7 @@ def describe(resolver, file: str, node: Node, unit) -> dict:
         maximum = None if lang == "javascript" else total
         evidence = [dict(file=file, role=role, **position(site)) for role, site in (
             ("call", node), ("arguments", node.child_by_field_name("arguments")),
-            ("declaration", target.child_by_field_name("name")), ("parameters", formals))]
+            ("declaration", name), ("parameters", formals))]
         result.update(complete=True, mode=mode, parameters=total, arguments=argc, keywords=len(keywords),
                       minArgs=minimum, maxArgs=maximum, maxPositional=limit,
                       comparison="equal" if argc == total else "fewer" if argc < total else "more",
