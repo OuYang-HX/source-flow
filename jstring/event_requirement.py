@@ -12,12 +12,18 @@ from .guarded_events import _ScopeUnknown, _check, _compile
 from .structure import SyntaxIndexExhausted
 
 
+_ROLE = "action under the declared marker policy, require a corroborating observation"
+
+
 def bind(obj):
     """Validate and detach an entire action alphabet before touching any source."""
     from .contracts import _array, _flag, _int, _require, _shape
     extra = ("booleanInputs",) if "booleanInputs" in obj else ()
+    if "classify" in obj:
+        extra += ("classify",)
+        _require(type(obj["classify"]) is str and obj["classify"]=="markers","expected marker classification")
     _shape(obj,"target","events","allowed","initial",*extra)
-    if extra:
+    if "booleanInputs" in obj:
         _require(_flag(obj["booleanInputs"]),"expected explicit Boolean arguments")
 
     def name(value):
@@ -46,7 +52,7 @@ def bind(obj):
     allowed = [_int(k,0,width-1) for k in _array(obj["allowed"],width)]
     _require(allowed and len(set(allowed))==len(allowed),"expected distinct allowed states")
     return dict(target=target,events=events,initial=_int(obj["initial"],0,width-1),
-                allowed=sorted(allowed),**({"booleanInputs":True} if extra else {}))
+                allowed=sorted(allowed),**{k:obj[k] for k in extra})
 
 
 def unknown(reason):
@@ -87,6 +93,8 @@ def _indices(mask):
 
 
 def _key(contract):
+    if "classify" in contract:
+        contract = {key:value for key,value in contract.items() if key!="classify"}
     return sha256(json.dumps(contract,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 
 
@@ -98,6 +106,13 @@ def _solve(file,node,contract,program):
     # A passive observation cannot mutate the state. Multiple observations
     # may share the same name, but this query selects an exact call node.
     at = next((i for i,(call,*_) in enumerate(markers) if call==node),None)
+    if at is not None and "classify" in contract and markers[at][1] in order:
+        _,name,_,arg = markers[at]
+        index = order[name]
+        _check((len(tables[index])==2)==(arg is not None),"wrong action arity")
+        return dict(kind="event-requirement",status="solved",complete=True,reasons=[],
+                    assumptions=[_ROLE],comparison="support",site=_at(file,node),policy=_key(contract),
+                    action=index,arity=int(arg is not None))
     _check(at is not None and markers[at][1]==target and markers[at][3] is None,
            "expected the selected no-argument observation")
     reached = markers[at][2]

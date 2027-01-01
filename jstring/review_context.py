@@ -280,7 +280,9 @@ def _fact_summary(side: dict) -> dict:
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,
                         callerCases=fact["callerCases"], failed=failed, openParameters=fact["openParameters"],
                         arguments=[fact["nodes"][i]["site"]["byteOffset"] for i in fact["roots"]])
-        if name == "event_requirement" and fact["complete"]:
+        if name == "event_requirement" and fact["complete"] and fact["comparison"]=="support":
+            info.update(conditional=True, comparison="support", action=fact["action"], arity=fact["arity"])
+        elif name == "event_requirement" and fact["complete"]:
             info.update(conditional=True, comparison=fact["comparison"], inputs=fact["inputs"],
                         reached=len(fact["reached"]), violations=len(fact["violations"]),
                         events=len(fact["events"]))

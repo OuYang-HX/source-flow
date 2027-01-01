@@ -31,6 +31,10 @@ def check(f, side, path):
         return "match",None
     if f.get("comparison")!="absent":
         return "unknown",None
+    return _replay(f,side,path)
+
+
+def _replay(f,side,path):
     fail = "unverified",None
     target,params = f.get("site"),f.get("parameters")
     n,seen,excluded = f.get("inputs"),f.get("reached"),f.get("excluded")
@@ -40,7 +44,7 @@ def check(f, side, path):
     if (not _site(target) or target["file"]!=path or target["byteOffset"]!=side.get("byteOffset")
             or type(params) is not list or len(params)>6 or type(n) is not int or n!=1<<len(params)
             or not _rows(seen,n) or not _rows(excluded,n) or sorted(seen+excluded)!=list(range(n))
-            or f.get("violations")!=[] or not width or not _rows(allowed,width) or not allowed
+            or not _rows(f.get("violations"),n) or not width or not _rows(allowed,width) or not allowed
             or type(start) is not int or not 0<=start<width or type(steps) is not list or len(steps)>64
             or type(f.get("eventCount")) is not int or f["eventCount"]!=len(steps)
             or type(policy) is not str or len(policy)!=64 or not re.fullmatch("[a-f0-9]+",policy)):
@@ -72,6 +76,88 @@ def check(f, side, path):
                     return fail
                 positions[k] = site["byteOffset"]["end"]
                 states[k] = tables[action][index][states[k]]
-    if any(state not in allowed for state in states.values()):
+    bad = [row for row,state in states.items() if state not in allowed]
+    if f["violations"]!=bad or f.get("comparison")!=("present" if bad else "absent"):
         return fail
     return None,(policy,tables,allowed,start)
+
+
+
+def _verify_either(f,side,path):
+    from .event_requirement import _ROLE
+    from .review_observations import _point
+    fail = "unverified",None
+    if not _point(side,path) or side.get("matchByteOffset")!=side["byteOffset"]:
+        return fail
+    if f.get("comparison")!="support":
+        if "action" in f or _ROLE in f["assumptions"]:
+            return fail
+        return _replay(f,side,path)
+    site,key,index,arity = f.get("site"),f.get("policy"),f.get("action"),f.get("arity")
+    if (not _site(site) or site["file"]!=path or site["byteOffset"]!=side["byteOffset"]
+            or site["line"]!=side["line"] or f["assumptions"]!=[_ROLE]
+            or type(key) is not str or len(key)!=64 or not re.fullmatch("[a-f0-9]+",key)
+            or type(index) is not int or not 0<=index<16 or type(arity) is not int or arity not in (0,1)
+            or any(k in f for k in ("violations","events","transitions","reached"))):
+        return fail
+    return None,("support",key,index,arity)
+
+
+def _anchor(item,direction,site,action,arity):
+    side = item[direction]
+    pos = site["byteOffset"]
+    return (direction,item["file"],item["ruleId"],side["language"],
+            side["facts"]["event_requirement"]["policy"],site["line"],pos["start"],pos["end"],action,arity)
+
+
+def select_markers(report):
+    """Join only matching roles proven by reached actions in the same review.
+
+    First verify all receipts, including positive observations. A positive
+    observation can corroborate an action but must itself stay in the queue.
+    """
+    from .review_questions import select_question
+    unverified,counts = select_question(report,"event_requirement","event-observations",_verify_either)
+    kept = {id(row) for row in unverified}
+    anchors = set()
+    waiting = []
+    by_reason = counts["retainedByReason"]
+
+    def retain(row,why):
+        kept.add(id(row))
+        by_reason[why] = by_reason.get(why,0)+1
+
+    for item in report["items"]:
+        if not item.get("needsReview") or id(item) in kept:
+            continue
+        if type(item.get("ruleId")) is not str or not item["ruleId"]:
+            retain(item,"unverified")
+            continue
+        sides = ("after",) if item["status"]=="added" else ("before","after")
+        proposed = []
+        match = False
+        for direction in sides:
+            f = item[direction]["facts"]["event_requirement"]
+            if f["comparison"]=="support":
+                proposed.append(_anchor(item,direction,f["site"],f["action"],f["arity"]))
+                continue
+            match |= f["comparison"]=="present"
+            for step in f["events"]:
+                action = step["action"]
+                if len(anchors)<8192:
+                    anchors.add(_anchor(item,direction,step["site"],action,len(f["transitions"][action])-1))
+        if proposed:
+            waiting.append((item,proposed))
+        elif match:
+            retain(item,"match")
+
+    supporting = 0
+    for item,proposed in waiting:
+        if all(key in anchors for key in proposed):
+            supporting += 1
+        else:
+            retain(item,"unconfirmed-action")
+    selected = [item for item in report["items"] if id(item) in kept]
+    deferred = counts["pending"]-len(selected)
+    counts.update(selected=len(selected),deferred=deferred,supporting=supporting,answered=deferred-supporting)
+    return selected,counts
