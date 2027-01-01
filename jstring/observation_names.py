@@ -4,4 +4,4 @@ OBSERVATIONS = ("argument_dependency", "argument_policy", "argument_relation", "
                 "object_sharing", "handle_state", "text_shape", "text_structure", "input_influence",
                 "monitor_scope")
 QUESTIONS = tuple(name.replace("_", "-") for name in OBSERVATIONS)
-REVIEW_QUESTIONS = ("call-contexts", "discarded-result", *QUESTIONS)
+REVIEW_QUESTIONS = ("call-contexts", "discarded-result", "handle-observations", *QUESTIONS)

@@ -1,0 +1,53 @@
+{
+  "counts": {
+    "conditional": {
+      "label_absent": 160,
+      "label_present": 160,
+      "label_unknown": 160,
+      "newBytes": 431750,
+      "newSent": 381350,
+      "old": 1940,
+      "oldBytes": 966040,
+      "oldSent": 966040,
+      "other": 180,
+      "pages": 480,
+      "selected": 500,
+      "support_acquire": 620,
+      "support_otherAcquire": 70,
+      "support_transition": 750,
+      "total": 2100
+    },
+    "linear": {
+      "label_absent": 240,
+      "label_present": 240,
+      "label_unknown": 240,
+      "newBytes": 756925,
+      "newSent": 713725,
+      "old": 2850,
+      "oldBytes": 1388975,
+      "oldSent": 1388975,
+      "other": 650,
+      "pages": 720,
+      "selected": 1130,
+      "support_acquire": 670,
+      "support_otherAcquire": 200,
+      "support_transition": 850,
+      "total": 3090
+    }
+  },
+  "engine": "769b2815ed1b5e71decec95d7fad032b4bc905af429346f7be3b91b36e47c961",
+  "raw": "1839e1f595bac83cc38812520cef68b72a83031b15db2f632d3f847c5c413a51",
+  "registration": {
+    "script": "9e3544d3cc298e0609a32af5e96977b4f391b8c4004f4c105effb867f7355de8",
+    "sources": {
+      "conditional": "59ae9c09ce032c3b77e9eaa956b5d5bba10cd60155d0a681c013c74c4f05316c",
+      "linear": "e733e0623a7017871f0e02f058ab862456474342fa0178c549fbd909c5ffa5fa"
+    }
+  },
+  "timesNs": {
+    "handle-observations": 1344960562,
+    "handle-observationsPage": 160633157,
+    "handle-state": 1180776701,
+    "handle-statePage": 139301271
+  }
+}

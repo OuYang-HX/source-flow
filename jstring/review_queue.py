@@ -193,6 +193,9 @@ def select(report: dict, question: str) -> tuple[list[dict], dict]:
     if question in QUESTIONS:
         from .review_observations import select_observations
         return select_observations(report, question)
+    if question == "handle-observations":
+        from .handle_markers import select_markers
+        return select_markers(report)
     if question == "discarded-result":
         from .review_results import select_results
         return select_results(report)

@@ -35,6 +35,17 @@ source-flow review --base HEAD~1 --head HEAD \
 
 对于 SQL 用 `--match` 选完整 CASE，可选 `sql-text`、`sql-length`、`sql-structure`，需显式指定 `nulls`。底表及列首次出现的顺序必须一致，允许表别名变化。列调序、只有单侧记录、求解不完整和到达情况改变都保留。选区字节发生变化时可显式加 `--pair-by-context`，仅尝试外部上下文完全相同的唯一配对。详见[逐行差异和测量](../evaluation/quality/ribbon_pairs.md)。
 
+## 在整调用列表中区分使用点与辅助步骤
+
+```sh
+python -m jstring review --head HEAD --after calls.json --match \
+  --facts handle_state \
+  --contract '{"model":"typestate","acquire":"issue","release":"retire","use":"color","transitions":{"prepare":[1,1]},"allowed":2,"branches":"zero-tests","classify":"markers"}' \
+  --queue handle-observations --format context-pages -- pad.py
+```
+
+每次使用前都要求同一身份已完成准备。参见[分支的完整示例](../evaluation/quality/split_handles.md)。`queue.supporting` 单列已核对本地声明的辅助步骤，`queue.answered` 统计已确认符合状态表的使用点，`queue.selected` 仍需复核。原始报告保留每条记录，包括所有辅助标记。语义不明的调用继续保留。可移除 `branches` 限为直线代码。只想暂缓已有状态答案的使用点时选 `handle-state`。[全候选回放](../evaluation/quality/marker_roles.md)给出开销和统计。
+
 ## 实参还需继续追踪吗
 
 ```sh

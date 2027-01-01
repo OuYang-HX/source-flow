@@ -247,6 +247,10 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
         _, name = syntax.callee(node)
         terminals = disposition.RELEASE if model in disposition.RELEASE_MODELS else ("use",)
         marker = name.decode("ascii")
+        if "classify" in contract and marker != contract["use"]:
+            from .handle_markers import classify
+            answer.update(classify(callers, file, lang, node, contract, marker, _plans))
+            return answer
         _check(any(contract.get(role) == marker for role in terminals),
                "expected a direct observation marker")
         owner = enclosing(node)
@@ -278,6 +282,9 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
 
 def brief(fact):
     """Use the same file as the selected call, omitting raw source and names."""
+    if fact.get("comparison") == "support":
+        proof = fact["marker"]
+        return dict(role=proof["role"], declarationLine=proof["declaration"]["line"])
     if "branches" in fact:
         from .conditional_handles import brief as compact
         return compact(fact)

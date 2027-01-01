@@ -18,9 +18,12 @@ def bind(obj):
 
     second = "otherAcquire" in obj
     markers = ("acquire", "use", "release") + (("otherAcquire",) if second else ())
-    extra = ("branches",) if "branches" in obj else ()
+    extra = tuple(k for k in ("branches", "classify") if k in obj)
     _shape(obj, "model", *markers, "allowed", "transitions", *extra)
-    if extra:
+    if "classify" in obj:
+        _require(type(obj["classify"]) is str and obj["classify"] == "markers",
+                 "expected an explicit marker classification")
+    if "branches" in obj:
         _require(type(obj["branches"]) is str and obj["branches"] == "zero-tests",
                  "expected zero-tests on numeric formals")
     table = obj["transitions"]

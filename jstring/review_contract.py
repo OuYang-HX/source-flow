@@ -22,7 +22,7 @@ _FIELDS = {
     "monitor_scope": {"model"},
     "member_policy": {"model"},
     "object_sharing": {"origin", "selection", "argument"},
-    "handle_state": {"model", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum", "allowed", "transitions", "branches"},
+    "handle_state": {"model", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum", "allowed", "transitions", "branches", "classify"},
     "call_contexts": {"model", "entry", "entryFile", "other", "otherFile"},
     "receiver_identity": {"model"},
     "routine_profile": {"group"},
