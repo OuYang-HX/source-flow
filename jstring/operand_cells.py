@@ -173,6 +173,10 @@ class _Prefix:
         a = ins.action
         _need(not a.compound and not ins.conditional and a.value is not None)
         value = _strip(a.value)
+        if a.kind == "expr" and value.type in _CALL and hasattr(self.query, "writers"):
+            from .operand_effects import apply
+            apply(self, value)
+            return
         if a.kind == "store":
             array, index, item = self.store(ins)
             if index not in array.cells and len(array.cells) >= 64:
@@ -209,6 +213,9 @@ class _Prefix:
         return _literal(value, self.lang)
 
     def sources(self, item, row):
+        if hasattr(self.query, "writers"):
+            from .operand_effects import record
+            record(self, (item,) if isinstance(item, tuple) else item.values, row)
         if isinstance(item, tuple):
             return [item]
         row["valueCount"] = len(item.values)

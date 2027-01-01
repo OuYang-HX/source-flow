@@ -1,0 +1,247 @@
+{
+  "engine": "48512a94dbce05c35279ca7ca3825c946043b49e8e907ec92eff4b9a683b2c61",
+  "raw": "1c1643c918bdd98fc879af9c050f0e1e9892b623e249555427648dba1f644fa3",
+  "registration": {
+    "answers": "cf5fb9167806ccca2d39a23b1c62d83ebe3966c1f0d4b97b92b0798e75ba9f5f",
+    "harness": "542f1045c65e47ab5a662e49639af27bdbc4a159abf2af5356b6d9328d040fd5",
+    "options": {
+      "effects": {
+        "conditions": "definitions",
+        "outputMask": 1,
+        "selection": "return",
+        "storage": "fields",
+        "writes": "local"
+      },
+      "fields": {
+        "conditions": "definitions",
+        "outputMask": 1,
+        "selection": "return",
+        "storage": "fields"
+      }
+    },
+    "receipt": "7367228c4c41ca0cc553e50813d3c3d09a93ec81eab7ea9c2ff0818109a39b78",
+    "source": {
+      "anchors": "f17bbdd7a3fd411d28afbdc43f856a8cb122aa61dab325da1e930fa48c7ee83d",
+      "base": "af3a4d4bdec69e998523cf921287067c588301010dd1967661b95e68472676dc",
+      "finite": "f59be2fc83bd3d730bf81b1bac48991ceb863f6d5bcfe859883196cd5d278fde",
+      "harness": "0dce28ef5c1e112b4c020d553a88e800f3dfb70179b5c4f1d07168bc41b83adf",
+      "inputs": "09478ee9a884876b242de3f74e2982572c29ab4ba5db5804e9562ef1dc615654",
+      "options": {
+        "conditions": "definitions",
+        "outputMask": 1,
+        "selection": "return",
+        "storage": "indexed"
+      }
+    }
+  },
+  "result": {
+    "change": {
+      "absent/absent": 3,
+      "present/present": 5,
+      "unknown/present": 1,
+      "unknown/unknown": 10
+    },
+    "disagreements": {
+      "before": 1,
+      "fields": 0
+    },
+    "scores": {
+      "before": {
+        "calibration": {
+          "absent": 4,
+          "eligiblePositive": 7,
+          "fp": 4,
+          "inputs": 15,
+          "located": 12,
+          "present": 4,
+          "selected": 11,
+          "tn": 4,
+          "tp": 7,
+          "unknown": 7,
+          "unknownNegative": 4,
+          "unknownPositive": 3
+        },
+        "heldout": {
+          "absent": 1,
+          "eligiblePositive": 2,
+          "fp": 4,
+          "inputs": 7,
+          "located": 7,
+          "positiveOnNegative": 1,
+          "present": 1,
+          "selected": 6,
+          "tn": 1,
+          "tp": 2,
+          "unknown": 5,
+          "unknownNegative": 3,
+          "unknownPositive": 2
+        },
+        "total": {
+          "absent": 5,
+          "eligiblePositive": 9,
+          "fp": 8,
+          "inputs": 22,
+          "located": 19,
+          "positiveOnNegative": 1,
+          "present": 5,
+          "selected": 17,
+          "tn": 5,
+          "tp": 9,
+          "unknown": 12,
+          "unknownNegative": 7,
+          "unknownPositive": 5
+        }
+      },
+      "combined": {
+        "calibration": {
+          "absent": 4,
+          "eligiblePositive": 7,
+          "fp": 4,
+          "inputs": 15,
+          "located": 12,
+          "present": 4,
+          "selected": 11,
+          "tn": 4,
+          "tp": 7,
+          "unknown": 7,
+          "unknownNegative": 4,
+          "unknownPositive": 3
+        },
+        "heldout": {
+          "absent": 1,
+          "eligiblePositive": 2,
+          "fp": 4,
+          "inputs": 7,
+          "located": 7,
+          "positiveOnNegative": 1,
+          "present": 2,
+          "selected": 6,
+          "tn": 1,
+          "tp": 2,
+          "unknown": 4,
+          "unknownNegative": 3,
+          "unknownPositive": 1
+        },
+        "total": {
+          "absent": 5,
+          "eligiblePositive": 9,
+          "fp": 8,
+          "inputs": 22,
+          "located": 19,
+          "positiveOnNegative": 1,
+          "present": 6,
+          "selected": 17,
+          "tn": 5,
+          "tp": 9,
+          "unknown": 11,
+          "unknownNegative": 7,
+          "unknownPositive": 4
+        }
+      },
+      "effects": {
+        "calibration": {
+          "absent": 2,
+          "eligiblePositive": 7,
+          "fp": 6,
+          "inputs": 15,
+          "located": 12,
+          "positiveOnNegative": 1,
+          "present": 4,
+          "selected": 13,
+          "tn": 2,
+          "tp": 7,
+          "unknown": 9,
+          "unknownNegative": 5,
+          "unknownPositive": 4
+        },
+        "heldout": {
+          "absent": 1,
+          "eligiblePositive": 2,
+          "fp": 4,
+          "inputs": 7,
+          "located": 7,
+          "positiveOnNegative": 1,
+          "present": 2,
+          "selected": 6,
+          "tn": 1,
+          "tp": 2,
+          "unknown": 4,
+          "unknownNegative": 3,
+          "unknownPositive": 1
+        },
+        "total": {
+          "absent": 3,
+          "eligiblePositive": 9,
+          "fp": 10,
+          "inputs": 22,
+          "located": 19,
+          "positiveOnNegative": 2,
+          "present": 6,
+          "selected": 19,
+          "tn": 3,
+          "tp": 9,
+          "unknown": 13,
+          "unknownNegative": 8,
+          "unknownPositive": 5
+        }
+      },
+      "fields": {
+        "calibration": {
+          "absent": 2,
+          "eligiblePositive": 7,
+          "fp": 6,
+          "inputs": 15,
+          "located": 12,
+          "positiveOnNegative": 1,
+          "present": 4,
+          "selected": 13,
+          "tn": 2,
+          "tp": 7,
+          "unknown": 9,
+          "unknownNegative": 5,
+          "unknownPositive": 4
+        },
+        "heldout": {
+          "absent": 1,
+          "eligiblePositive": 2,
+          "fp": 4,
+          "inputs": 7,
+          "located": 7,
+          "positiveOnNegative": 1,
+          "present": 1,
+          "selected": 6,
+          "tn": 1,
+          "tp": 2,
+          "unknown": 5,
+          "unknownNegative": 3,
+          "unknownPositive": 2
+        },
+        "total": {
+          "absent": 3,
+          "eligiblePositive": 9,
+          "fp": 10,
+          "inputs": 22,
+          "located": 19,
+          "positiveOnNegative": 2,
+          "present": 5,
+          "selected": 19,
+          "tn": 3,
+          "tp": 9,
+          "unknown": 14,
+          "unknownNegative": 8,
+          "unknownPositive": 6
+        }
+      }
+    },
+    "transitions": {
+      "absent/absent": 5,
+      "present/present": 5,
+      "unknown/present": 1,
+      "unknown/unknown": 8
+    }
+  },
+  "timesNs": {
+    "effects": 44368067,
+    "fields": 44792642
+  }
+}

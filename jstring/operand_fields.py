@@ -37,10 +37,16 @@ def _plain_class(query, node):
     if body.named_child_count > 256:
         raise Exhausted("field scope limit exceeded")
     query.spend(root.named_child_count + body.named_child_count)
-    _need(not any(t.type.endswith("_declaration") and t.type not in {
-        "method_declaration", "field_declaration", "constructor_declaration"} for t in children(body)))
-    matches = [c for c in children(root) if c.type == "class_declaration"
-               and c.child_by_field_name("name").text == hint.text]
+    classes = [c for c in children(root) if c.type == "class_declaration"]
+    for item in children(body):
+        if not item.type.endswith("_declaration") or item.type in {
+                "method_declaration", "field_declaration", "constructor_declaration"}:
+            continue
+        _need(hasattr(query, "writers") and item.type == "class_declaration")
+        from .symbols import _modifiers
+        _need("static" in _modifiers(item), "expected a static nested record")
+        classes.append(item)
+    matches = [c for c in classes if c.child_by_field_name("name").text == hint.text]
     _need(len(matches) == 1 and not matches[0].has_error, "unresolved local record class")
     cls = matches[0]
     if cls.descendant_count > 1024:

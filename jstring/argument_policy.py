@@ -10,7 +10,7 @@ def bind(ev, file, node, obj):
     # Bind and copy both rows before analyzing a single source. Translate
     # only the shape of a query into an ordinary multi-root dependency plan.
     from .contracts import _array, _bind, _int, _require
-    _require(obj.keys() <= {"entry", "entryFile", "selection", "conditions", "storage", "allow", "baseline"}
+    _require(obj.keys() <= {"entry", "entryFile", "selection", "conditions", "storage", "writes", "allow", "baseline"}
              and "allow" in obj, "expected one permission mask per written output")
     allow = tuple(_int(x, 0, 255) for x in _array(obj["allow"], 8))
     baseline = (tuple(_int(x, 0, 255) for x in _array(obj["baseline"], 8))

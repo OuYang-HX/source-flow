@@ -170,6 +170,11 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
         if conditions:
             query.controls = {}
         query.storage = contract.get("storage")
+        if "writes" in contract:
+            from .operand_effects import LANGUAGES
+            if lang not in LANGUAGES:
+                raise Unsupported("expected reference-like local storage")
+            query.writers, query.writer_sites = {}, 0
         if query.storage:
             from .operand_projection import actuals as project, parameter
             query.projections = {}
@@ -211,6 +216,9 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
     elif query.storage:
         result.update(storage="indexed")
         result["assumptions"].append("ordinary fresh scalar arrays and lists, no hidden mutations, on a normal read")
+    if "writes" in contract:
+        result.update(writes="local", writeCount=sum(bool(w) for r in query.nodes for w in r.get("valueWrites", ())))
+        result["assumptions"].append("ordinary shared local storage, direct same-file writers with scalar inputs")
     if returning:
         result.update(selection="return")
         result["assumptions"].append("the selected return expression only, conditional on reaching it")

@@ -36,6 +36,54 @@ def _native_field(row):
             receiver["byteOffset"]["end"] <= allocation["byteOffset"]["start"])
 
 
+def _writer(w, edge, row, nodes):
+    if not _clear(w) or not _site(w.get("input")) or not _site(w.get("receiver")):
+        return False
+    steps = w.get("path")
+    if type(steps) is not list or not 1 <= len(steps) <= 6:
+        return False
+    parent, file = None, row["site"]["file"]
+    for step in steps:
+        if not _clear(step):
+            return False
+        call, helper = step.get("call"), step.get("helper")
+        if not _site(call) or not _site(helper) or call["file"] != file or helper["file"] != file:
+            return False
+        if parent is None:
+            if (call != edge["definition"] or not _inside(call, [w["input"]])
+                    or not _inside(call, [w["receiver"]]) or w["receiver"] == w["input"]
+                    or w["input"] != nodes[edge["to"]]["site"]
+                    or row["allocation"]["byteOffset"]["end"] > call["byteOffset"]["start"]):
+                return False
+        elif not _inside(parent, [call], allow_tail=True):
+            return False
+        parent = helper
+    return _inside(parent, [w.get("store"), w.get("source")], allow_tail=True)
+
+
+def _writes(f, nodes, lang):
+    if "writes" not in f:
+        return "writeCount" not in f and not any("valueWrites" in n for n in nodes)
+    from .operand_effects import LANGUAGES
+    if f["writes"] != "local" or "storage" not in f or lang not in LANGUAGES:
+        return False
+    total = 0
+    for row in nodes:
+        if row["kind"] not in ("element", "field"):
+            if "valueWrites" in row:
+                return False
+            continue
+        values = row.get("valueWrites")
+        if type(values) is not list or len(values) != row.get("valueCount", 1):
+            return False
+        for i, w in enumerate(values):
+            if w is not None:
+                if not _writer(w, row["edges"][i], row, nodes):
+                    return False
+                total += 1
+    return type(f.get("writeCount")) is int and f["writeCount"] == total
+
+
 def check_policy(f, side, path):
     return check(f, side, path, policy=True)
 
@@ -94,6 +142,8 @@ def check(f, side, path, *, policy=False):
         if (conditions and f.get("conditions") != "definitions" or
                 _graph(f, path, arguments[selected[0]]["byteOffset"], roots=roots, dependency=True)):
             return "unverified", None
+        if not _writes(f, nodes, side["language"]):
+            return "unverified", None
         if (f.get("storage") == "fields" and side["language"] in ("c", "cpp", "rust")
                 and not all(_native_field(row) for row in nodes)):
             return "unverified", None
@@ -113,4 +163,4 @@ def check(f, side, path, *, policy=False):
             return "unverified", None
     except Unsupported:
         return "unverified", None
-    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, conditions, returning, f.get("storage"), sql)
+    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, conditions, returning, f.get("storage"), sql, f.get("writes"))

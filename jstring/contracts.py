@@ -271,6 +271,10 @@ def _bind(ev, file, node, fact, obj):
             _require(type(obj["storage"]) is str and obj["storage"] in ("indexed", "fields"),
                      "expected indexed or fields storage")
             keys.append("storage")
+        if "writes" in obj:
+            _require("storage" in obj and type(obj["writes"]) is str and obj["writes"] == "local",
+                     "expected local helper writes with indexed or fields storage")
+            keys.append("writes")
         if "selection" in obj:
             _require(type(obj["selection"]) is str and obj["selection"] == "return" and obj.get("outputMask") == 1,
                      "expected a single return expression as output")
