@@ -1,0 +1,47 @@
+{
+  "engine": "68df5118e9bf42fa8dfbc4cf272abb7a2633beda8eaff362b348786c1968e417",
+  "raw": "f07c2b62fd61ec1996bb5571f17da692fadd2eda1335b384ad4db8cc00743647",
+  "registration": {
+    "calls": "0af3469ce02dbb5e7605b4cd6ffeb7df186c0f7e2f2b03d7b963a77d162f166a",
+    "cases": "8f4cd43b1e2c2e84d76894d9f4dff836c35284465e4455ce99629336ebd55d6d",
+    "casesRule": "42903c384578a809f77634c0b7824f009ff7bd3726cff37390d723a5ccdd76d1",
+    "models": {
+      "double": 174,
+      "duplicate": 235,
+      "encoded": 177,
+      "unknownName": 236
+    },
+    "scripts": {
+      "argument_selector.py": "c24fc8305afdf2704098cf90a953bfc84c38cf668b284cca71686b7969b94dab",
+      "call_observations.py": "b03880e4a6ab139c32a7ed05077eeebaced7008ae60c0266210d5c4f1337c7b9",
+      "caption_trial.py": "419e6d51faae37f643a8c62d7802e7439104d005d0fb7b76f76a7999963cc65b",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "form_cards.py": "890669ddb08829a8f177f7af1b6e0e592f783eb66b656f5e78e8ae81575b1134",
+      "form_study.py": "a56f1dbaeb23048d4aa82fc8102f2434cc1a8ed3a9193ca4d92549aa0bb97df8",
+      "framing_cases.py": "311599cca53ecf07a8ce45a51b35fe8d15558feb69a4a6b5ac3d011959965454",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "native_ribbons_fixed_study.py": "7a8b15c6c4764501ce13097983bd94cfc081c64ed6debe091b5411516fd8252c",
+      "native_ribbons_study.py": "45b2da4d77f666565ad8e742f9188d11ecfdc4070a2367516265762c8f853d48",
+      "percent_cards.py": "61cd45a98aa21772d9af75a37f4d69cd3158297d979514942518e364e089292a",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "record_panel.py": "3457b9735cf50bdab30dd2ebf8c275adda59fd7ec0f254543bfc7624dfac92ac",
+      "rewrites_study.py": "fc36dd8aec57a041ec5ec019e1c9259e3a59f1ede1be01ac96d223b3a199e2f2",
+      "site_panel.py": "a574bfe2a05efc0813752e08ad40cc374e157476fe4210b6a94d42dd508b8f46"
+    }
+  },
+  "scores": "b99800b2bc1c668fb937b70c6365ca28543b33db273bf3261513330cacc49464",
+  "timesNs": {
+    "proc": {
+      "locate": 110675423,
+      "plain": 17389031,
+      "queue": 35969624,
+      "review": 392413532
+    },
+    "sql": {
+      "locate": 63719018,
+      "plain": 1508845,
+      "queue": 2443930,
+      "review": 31317678
+    }
+  }
+}

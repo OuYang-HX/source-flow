@@ -6,6 +6,7 @@ from .decision_errors import Exhausted
 
 _NOTE = "explicit text operations before recognition, not inferred runtime substitutions"
 _FORMS = ("NFC", "NFD", "NFKC", "NFKD")
+_DECODERS = ("percent-component", "percent-form")
 _SCOPES = ("all", "first", "last", "prefix", "suffix")
 _TESTS = ("allow", "deny", "pattern", "counted", "hierarchy")
 _MAX = 4096
@@ -32,7 +33,11 @@ def bind(spec, recognizers):
     plan = []
     for step in steps:
         _require(type(step) is dict and type(step.get("op")) is str, "expected a text operation")
-        if step["op"] == "normalize":
+        if step["op"] == "percent-decode":
+            _shape(step, "op", "mode")
+            _require(step["mode"] in ("component", "form"), "expected component or form decoding")
+            plan.append(("percent-" + step["mode"], "", ""))
+        elif step["op"] == "normalize":
             _shape(step, "op", "form")
             form = step["form"]
             _require(type(form) is str and form in _FORMS, "expected a Unicode normalization form")
@@ -86,7 +91,11 @@ def prepare(bound, result, remaining):
         def recognize(value):
             for op, old, new in recipe.steps:
                 n = 1 + len(value)
-                if op in _FORMS:
+                if op in _DECODERS:
+                    from .word_form import decode
+                    spend(10*n)
+                    value = decode(value, op == "percent-form")
+                elif op in _FORMS:
                     # Reordering combining marks can require quadratic work.
                     spend(n*n)
                     value = normalize(op, value)
@@ -120,7 +129,7 @@ def valid(summary, kinds, assumptions):
             return False
         ops = part["operations"]
         if (type(ops) is not list or not 1 <= len(ops) <= 4 or
-                any(type(op) is not str or op not in _FORMS + _SCOPES for op in ops)):
+                any(type(op) is not str or op not in _FORMS + _SCOPES + _DECODERS for op in ops)):
             return False
         if any(op in _FORMS for op in ops):
             required.add("unicode")

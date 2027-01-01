@@ -85,6 +85,11 @@ _EXAMPLES = {
     "object_paths": [{"scope": "members"}, {"scope": "completion"}, {"scope": "cycles"}, {"scope": "iteration"}, {"storage": "indexed"}, {"dispatch": "allocated"},
                      {"storage": "indexed", "dispatch": "allocated"}],
     "text_acceptance": [
+        dict(actual=dict(kind="form",mode="fields",fields=[dict(name="hue",minimum=1,maximum=2)],extra="reject"),
+             expected=dict(kind="form",mode="pairs",pairs=[["hue","azure"]]),relation="different"),
+        dict(actual=dict(kind="rewrite",steps=[dict(op="percent-decode",mode="component")],
+                         test=dict(kind="allow",case="exact",words=["sky blue"])),
+             expected=dict(kind="allow",case="exact",words=["sky blue"]),relation="different"),
         dict(actual=dict(kind="rewrite", steps=[dict(op="normalize",form="NFC"),
                                              dict(op="replace",scope="first",old="☆",new="")],
                          test=dict(kind="pattern",pattern="[^☆]+")),
