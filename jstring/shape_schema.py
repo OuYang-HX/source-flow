@@ -70,6 +70,8 @@ def compile_schema(schema, *, replay=False):
     domain = Domain(replay)
     fields = {}
     pending = []
+    document = type(schema) is dict and "$schema" in schema
+    extended = False
     left = NODES
 
     def field(key):
@@ -90,7 +92,7 @@ def compile_schema(schema, *, replay=False):
         return out
 
     def lower(rule,depth):
-        nonlocal left
+        nonlocal left,extended
         left -= 1
         limit(left>=0 and depth<=DEPTH)
         if type(rule) is bool:
@@ -99,7 +101,11 @@ def compile_schema(schema, *, replay=False):
         out = {}
         for key,v in sorted(rule.items()):
             if key=="$schema":
-                need(not replay and depth==0 and v==DIALECT)
+                need(document and (depth==0 or "$id" in rule)
+                     and (v is True if replay else v==DIALECT))
+            elif key in ("$id","$anchor","$dynamicAnchor","$dynamicRef") or document and key=="$ref":
+                need(document)
+                extended = True
             elif key=="$comment":
                 need(not replay and type(v) is str)
             elif key=="$defs":
@@ -135,7 +141,12 @@ def compile_schema(schema, *, replay=False):
         return out
 
     result = lower(schema,0)
-    if pending:
+    if extended:
+        from .schema_documents import Document
+        result["$schema"] = True
+        domain.document = Document(schema,result,fields,domain,replay)
+        domain.links = domain.document.links
+    elif pending:
         from .schema_links import connect
         domain.links = connect(pending,schema,result,fields,replay)
     return result,fields,domain
@@ -193,6 +204,7 @@ def solve(rule,shape,lengths,domain,data):
     domain.keys = [identity(item) for item in constants]
     count = validate_shape(shape,lengths,domain)
     remaining = STEPS
+    stack = []
 
     def spend(n=1):
         nonlocal remaining
@@ -224,6 +236,8 @@ def solve(rule,shape,lengths,domain,data):
         marks = set() if into is not None or tail is not None and tail in s else None
         if "$ref" in s and check(domain.links[s["$ref"]],x,marks):
             return "$ref"
+        if "$dynamicRef" in s and check(domain.document.resolve(s["$dynamicRef"],stack),x,marks):
+            return "$dynamicRef"
         if kind=="array":
             prefix = s.get("prefixItems",())
             for sub,value in zip(prefix,x[1]):
@@ -313,6 +327,8 @@ def solve(rule,shape,lengths,domain,data):
                 into.update(marks)
         return None
 
+    if domain.document and domain.document.late:
+        check = domain.document.scoped(check,stack)
     issue = check(rule,shape)
     return dict(valid=issue is None,comparison="present" if issue else "absent",
                 issue=issue,nodes=count,steps=STEPS-remaining)

@@ -38,6 +38,7 @@ class Domain:
         self.annotations = set()
         self.active = False
         self.patterns = None
+        self.document = None
         self.values = []
         self.slots = set()
         self.bounds = set()
