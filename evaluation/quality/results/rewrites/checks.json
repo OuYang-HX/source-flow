@@ -1,0 +1,49 @@
+{
+  "engine": "175234c4e3ef6ae2c70f0b7b9e3fe4c05c88af2346b3345b81eab8de8fa3bb68",
+  "raw": "cbc182019f7087dd826ed8316fcfbf33f1af1929ac6610b109de1756204815a6",
+  "registration": {
+    "calls": "0af3469ce02dbb5e7605b4cd6ffeb7df186c0f7e2f2b03d7b963a77d162f166a",
+    "cases": "0be6a78860de39ed1a231533e62965ccf6b0111f42c9e026c58c6baf07a5401d",
+    "casesRule": "42903c384578a809f77634c0b7824f009ff7bd3726cff37390d723a5ccdd76d1",
+    "models": {
+      "alternate": 173,
+      "delimiter": 140,
+      "equivalent": 76,
+      "incomplete": 791,
+      "mixed": 175,
+      "position": 795,
+      "repeated": 792,
+      "roundtrip": 172,
+      "unicode": 176
+    },
+    "scripts": {
+      "argument_selector.py": "c24fc8305afdf2704098cf90a953bfc84c38cf668b284cca71686b7969b94dab",
+      "call_observations.py": "b03880e4a6ab139c32a7ed05077eeebaced7008ae60c0266210d5c4f1337c7b9",
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "framing_cases.py": "311599cca53ecf07a8ce45a51b35fe8d15558feb69a4a6b5ac3d011959965454",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "native_ribbons_fixed_study.py": "7a8b15c6c4764501ce13097983bd94cfc081c64ed6debe091b5411516fd8252c",
+      "native_ribbons_study.py": "45b2da4d77f666565ad8e742f9188d11ecfdc4070a2367516265762c8f853d48",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "record_panel.py": "3457b9735cf50bdab30dd2ebf8c275adda59fd7ec0f254543bfc7624dfac92ac",
+      "rewrite_cards.py": "9c782359efe39c0cd8a7b510c55622ddc622c3301fe94ab4bff3277d2c62b2c6",
+      "rewrites_study.py": "fc36dd8aec57a041ec5ec019e1c9259e3a59f1ede1be01ac96d223b3a199e2f2",
+      "site_panel.py": "a574bfe2a05efc0813752e08ad40cc374e157476fe4210b6a94d42dd508b8f46"
+    }
+  },
+  "scores": "7280b394737c16b3aad3d12238583f21374178491bea4b9ac8040504b5a114ee",
+  "timesNs": {
+    "proc": {
+      "locate": 204577920,
+      "plain": 39520482,
+      "queue": 67343379,
+      "review": 835937310
+    },
+    "sql": {
+      "locate": 77987159,
+      "plain": 3267237,
+      "queue": 5220547,
+      "review": 50492076
+    }
+  }
+}

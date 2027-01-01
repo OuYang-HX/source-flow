@@ -1,0 +1,5841 @@
+[
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "★",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 76,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "★",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 76,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "★",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 76,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "★",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 76,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "★",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 76,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "★",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 76,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "★",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 76,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "★",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 76,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "★",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 76,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "★",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 76,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆◇",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 140,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆◇",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 140,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆◇",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 140,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆◇",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 140,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆◇",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 140,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆◇",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 140,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆◇",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 140,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆◇",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 140,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆◇",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 140,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆◇",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 140,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◎",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "○",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 172,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◎",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "○",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 172,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◎",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "○",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 172,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◎",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "○",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 172,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◎",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "○",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 172,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◎",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "○",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 172,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◎",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "○",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 172,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◎",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "○",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 172,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◎",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "○",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 172,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◎",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "○",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 172,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "●",
+            "old": "青斑",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 173,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "●",
+            "old": "青斑",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 173,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "●",
+            "old": "青斑",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 173,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "●",
+            "old": "青斑",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 173,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "●",
+            "old": "青斑",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 173,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "●",
+            "old": "青斑",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 173,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "●",
+            "old": "青斑",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 173,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "●",
+            "old": "青斑",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 173,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "●",
+            "old": "青斑",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 173,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "●",
+            "old": "青斑",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 173,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◆",
+            "old": "菱记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 175,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◆",
+            "old": "菱记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 175,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◆",
+            "old": "菱记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 175,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◆",
+            "old": "菱记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 175,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◆",
+            "old": "菱记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 175,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◆",
+            "old": "菱记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 175,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◆",
+            "old": "菱记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 175,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◆",
+            "old": "菱记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 175,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◆",
+            "old": "菱记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 175,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◆",
+            "old": "菱记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 175,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFKC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 176,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFKC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 176,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFKC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 176,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFKC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 176,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFKC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 176,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFKC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 176,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFKC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 176,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFKC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 176,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFKC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 176,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFKC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 176,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "□",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 791,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "□",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 791,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "□",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 791,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "□",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 791,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "□",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 791,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "□",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 791,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "□",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 791,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "□",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 791,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "□",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 791,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "□",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 791,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "first"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 792,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "first"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 792,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "first"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 792,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "first"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 792,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "first"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 792,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "first"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 792,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "first"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 792,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "first"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 792,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "first"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 792,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "first"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 792,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "prefix"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 795,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "prefix"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 795,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "prefix"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 795,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "prefix"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 795,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "prefix"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 795,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "prefix"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 795,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "prefix"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 795,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "prefix"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 795,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "prefix"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 795,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "prefix"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "relation": "different"
+    },
+    "cwe": 795,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "☆",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "★",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^☆★◇]+"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 76,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "◆◇",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◆◇]+"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 140,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◎",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "圈记",
+            "old": "○",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "○",
+            "old": "圈记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^◎]+"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 172,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "青点",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "●",
+            "old": "青斑",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^青●]*●[^青●]*"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 173,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "●",
+            "old": "圆记",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "◆",
+            "old": "菱记",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^记]+"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 175,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "form": "NFKC",
+            "op": "normalize"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[A-C][红蓝绿紫金银白黑]+"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 176,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "×",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "△",
+            "op": "replace",
+            "scope": "all"
+          },
+          {
+            "new": "",
+            "old": "□",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^×△□※]+"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 791,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "first"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "·",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^·※]+"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 792,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "actual": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "prefix"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "expected": {
+        "kind": "rewrite",
+        "steps": [
+          {
+            "new": "",
+            "old": "※",
+            "op": "replace",
+            "scope": "all"
+          }
+        ],
+        "test": {
+          "kind": "pattern",
+          "pattern": "[^※◇]+"
+        }
+      },
+      "nulls": "possible",
+      "relation": "different"
+    },
+    "cwe": 795,
+    "exact": 10,
+    "fact": "text_acceptance",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 12,
+    "kind": "case",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 6,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "caption-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

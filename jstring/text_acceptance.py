@@ -25,6 +25,9 @@ def _compile(spec, recognizers):
     from .contracts import _require, _shape
     _require(type(spec) is dict and type(spec.get("kind")) is str, "expected an acceptance condition")
     kind = spec["kind"]
+    if kind == "rewrite":
+        from .word_rewrites import bind
+        return bind(spec, recognizers)
     if kind in ("pattern","counted"):
         _shape(spec, "kind", "pattern")
         text = spec["pattern"]
@@ -113,12 +116,16 @@ def _accept(data, values, bound):
     cost = sum(1+len(text) for text in values)
     if cost>65536 or cost*bound.work > _WORK:
         raise Exhausted("word recognition work limit exceeded")
+    a,b = bound.actual,bound.expected
+    if opts["actual"]["kind"] == "rewrite" or opts["expected"]["kind"] == "rewrite":
+        from .word_rewrites import prepare
+        a,b = prepare(bound,data,_WORK - cost*bound.work)
     actual = expected = reached = 0
     for text, mask in values.items():
         reached |= mask
-        if bound.actual(text):
+        if a(text):
             actual |= mask
-        if bound.expected(text):
+        if b(text):
             expected |= mask
     diff = _diff(actual, expected, opts["relation"])
     data.update(complete=True,status="solved",reasons=[],relation=opts["relation"],
@@ -165,7 +172,7 @@ def check(f, side, path):
     kinds = (f.get("actualKind"), f.get("expectedKind"))
     proof = f.get("evidence")
     if (_NOTE not in f["assumptions"] or direction not in _DIRECTIONS
-            or any(k not in ("allow","deny","pattern","counted") for k in kinds)
+            or any(k not in ("allow","deny","pattern","counted","rewrite") for k in kinds)
             or type(params) is not list or len(params)>16 or type(size) is not int or not 1 <= size <= _LIMIT
             or not all(_point(p,path) for p in params)
             or type(proof) is not list or not 1 <= len(proof) <= 256
@@ -185,5 +192,12 @@ def check(f, side, path):
     a,b = set(f["actualRows"]), set(f["expectedRows"])
     if (len(f["excluded"])>=size or not (a|b).isdisjoint(f["excluded"]) or f["disputed"] or
             {"excess":a-b, "missing":b-a, "different":a^b}[direction]):
+        return bad
+    if "rewrite" in kinds:
+        from .word_rewrites import valid
+        if not valid(f.get("rewrites"),kinds,f["assumptions"]):
+            return bad
+        return None, (scope, f.get("nulls"), direction, kinds, f["rewrites"])
+    if "rewrites" in f:
         return bad
     return None, (scope, f.get("nulls"), direction, kinds)

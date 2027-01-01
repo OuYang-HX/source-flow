@@ -36,6 +36,30 @@ source-flow review --base HEAD~1 --head HEAD \
 
 此开关需要前后成对记录和[文字辅助函数契约](caller-components.zh.md)。`textAlignment` 为 `origins`，`textDelta` 包含结论，完成时附两个版本各自的调用组合数。只有两边都能证明唯一结果并且内容相同时才暂缓。原始票数不变。只比较无转义文字和普通拼接，不比较其他运行效果。见[跨调用固定文字实测](../evaluation/quality/constant_pairs.md)。
 
+## 两种文字处理约定会接受相同的输入吗
+
+选择 `--facts text_acceptance --queue text-acceptance --format context-pages`，把以下 JSON 作为 `--contract` 的内容。下面比较只去掉第一个星形标记和去掉全部标记两种约定。输出只说明接受结果不同的输入行。
+
+```json
+{
+  "actual": {
+    "kind": "rewrite",
+    "steps": [{"op":"replace","old":"☆","new":"","scope":"first"}],
+    "test": {"kind":"pattern","pattern":"[^☆]+"}
+  },
+  "expected": {
+    "kind": "rewrite",
+    "steps": [{"op":"replace","old":"☆","new":"","scope":"all"}],
+    "test": {"kind":"pattern","pattern":"[^☆]+"}
+  },
+  "relation": "different"
+}
+```
+
+每侧最多四步。替换支持 `all`、`first`、`last`、`prefix`、`suffix`，旧文本需非空，新旧各最多 16 个码点。每步按字面且非重叠替换，生成的内容只会参与后续步骤。`{"op":"normalize","form":"NFC"}` 可用于 NFC、NFD、NFKC、NFKD 规范化，报告附所用的 Unicode 数据版本。各步最多得到 4096 个码点，另有累计工作限制。最终 `test` 可选 `allow`、`deny`、`pattern`、`counted`。文字和替换参数不会写入报告。
+
+这些转换由查询方指定。要解析已支持的源码替换，可另给 `"transforms":"literal"`。SQL CASE 需改用显式 `nulls` 约定。详见[手标题与限制](../evaluation/quality/rewrites.md)及[公开 Unicode 对照](../evaluation/quality/normal_forms.md)。
+
 ## 对齐输入后，PR 是否改变观察结果
 
 ```sh
