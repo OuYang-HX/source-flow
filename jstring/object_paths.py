@@ -178,6 +178,9 @@ class _Query:
             self.classes[owner.node] = self.cache.metadata(self.flow.resolver, owner)
         return self.classes[owner.node]
 
+    def external_write(self, info, node, target):
+        return "static" not in _modifiers(node) and _name(target) in info.fields
+
     def method(self, file, node):
         if node not in self.methods:
             self.charge(node.descendant_count)
@@ -198,9 +201,9 @@ class _Query:
                 # correspond to declared instance fields, with no other loss.
                 writes = {ins.action.target for block in ir.code for ins in block if ins.slot is None
                           and ins.action.kind == "bind" and not ins.action.compound and ins.action.value}
-                _require(ir.reasons == ["non-local or unbound write"] and "static" not in _modifiers(node)
+                _require(ir.reasons == ["non-local or unbound write"]
                          and writes and writes == set(unit.bindings.external_writes())
-                         and all(w.parent.type == "assignment_expression" and _name(w) in info.fields
+                         and all(w.parent.type == "assignment_expression" and self.external_write(info, node, w)
                                  for w in writes), "unsupported control flow or bindings")
             # The shared statement adapter can erase reference casts. Do not
             # treat a potentially failing cast as an ordinary identity edge.
@@ -252,6 +255,9 @@ class _Query:
         args = children(_field(node, "arguments"))
         ctor = info.constructor(len(args))
         _visible(frame.owner, info.owner, ctor or info.owner.node)
+        return self.materialize(frame, node, depth, info, args, ctor)
+
+    def materialize(self, frame, node, depth, info, args, ctor):
         context = self.context(frame, node)
         actual = [self.expr(frame, arg, depth + 1) for arg in args]
         ref = Address(frame.file, node, frame.context)

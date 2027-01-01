@@ -230,6 +230,11 @@ def _bind(ev, file, node, fact, obj):
             _shape(obj, "model", "mask")
         return describe, dict(obj)
     if fact == "object_paths":
+        if "scope" in obj:
+            from .member_heap import describe
+            _shape(obj, "scope")
+            _require(type(obj["scope"]) is str and obj["scope"] == "members", "expected the members scope")
+            return describe, "members"
         if "dispatch" in obj:
             from .allocated_objects import describe
             combined = "storage" in obj
