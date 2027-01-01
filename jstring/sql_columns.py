@@ -27,10 +27,10 @@ def _ref(node):
     return _key(parts[0])
 
 
-def _distinct(pairs):
+def _distinct(pairs, *, key=_key):
     result = {}
     for name, value in pairs:
-        token = _key(name)
+        token = key(name)
         _need(token not in result, "duplicate SQL column heading")
         result[token] = value
     return result
@@ -49,6 +49,7 @@ def _columns(node):
 
 class _Query:
     width = 8
+    column_key = staticmethod(_key)
 
     def __init__(self, file, entry):
         self.file = file
@@ -93,9 +94,9 @@ class _Query:
         if names:
             # A relation alias can rename a prefix of an ordered CTE heading.
             _need(isinstance(cols, dict) and len(names) <= len(cols), _LAYOUT)
-            cols = _distinct((names[i] if i < len(names) else proof,
+            cols = _distinct(((names[i] if i < len(names) else proof,
                               (value, frame, names[i] if i < len(names) else proof))
-                             for i, (value, frame, proof) in enumerate(cols.values()))
+                             for i, (value, frame, proof) in enumerate(cols.values())), key=self.column_key)
         return owner, cols
 
     def derived_name(self, alias, relation):
@@ -150,7 +151,7 @@ class _Query:
         _need(len(names) <= len(values), _LAYOUT)
         outputs = [(v, frame, names[i] if i < len(names) else alias)
                    for i, (v, frame, alias) in enumerate(values)]
-        return _distinct((v[2], v) for v in outputs) if export else outputs
+        return _distinct(((v[2], v) for v in outputs), key=self.column_key) if export else outputs
 
     def body(self, parts):
         if parts and parts[0].type == "keyword_with":

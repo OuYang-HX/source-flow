@@ -1,4 +1,4 @@
-# source-flow 0.170.0
+# source-flow 0.171.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -173,6 +173,7 @@ uv run --no-sync python -m jstring inspect examples/interproc/Panel.java \
 | [`binding_paths`](evaluation/quality/binding_paths.md) | 到达这个 Python 读取位置的执行分支里，哪些给局部名赋过值？ | 单函数，区分已赋值、缺失、两者都有和未知 |
 | [`event_order`](evaluation/quality/event_order.md) | 到达一个语句时，另一个语句是否已经执行？ | 十种过程语法的普通语句路径，含 [Rust 的限定子集](evaluation/quality/rust_events.md)。指定前序位置，区分首次与再次到达。[批内复用与错误分类](evaluation/quality/hue.md)保留每个请求的独立校验 |
 | [`comparands`](jstring/comparands.py) | 比较两侧的语法结构是否相同？ | 十一种语法，保留操作数位置，不推导值、纯度或真假 |
+| [`sql_output_segments`](evaluation/quality/projection_segments.md) | 无别名表达式、星号和合并列分别来自哪里？ | 保留未知宽度，支持显式 [PostgreSQL 列绑定](evaluation/quality/postgres_bindings.md) |
 | [`sql_lineage`](evaluation/quality/public_lineage.md) | 这条 SELECT 或 INSERT SELECT 的每个输出读了哪些列？ | SQL 按位置绑定 CTE、派生表、限定 JOIN 与 UNION，不查询数据库 |
 | [`sql_projection`](evaluation/quality/sql_projection.md) | 这个排序或分组引用对应哪一个投影项？ | PostgreSQL 直接序号或独立名称。需要数据库元数据才能判定时保留未知 |
 | [`copy_members`](evaluation/quality/copy_members.md) | 这个类的复制构造与赋值如何声明？ | C++23 顶层无继承类的有限成员，分别给出形式、删除条件和位置 |
@@ -483,7 +484,7 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 
 ## 验证
 
-[原始证据表](evaluation/quality/results/easel/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。运行 `python -m evaluation.quality.layers` 查看最新统计，或 `python -m evaluation.quality.layers 1094 --language sql` 核对某个位置的契约和来源。0.170 按最强证据去重后，349 个编号至少有一项练习，其中公开教学专项计分 7、条件事实 266、仅语法例对 76。其余 608 个编号仍没有练习。原始表和 `gaps` 保留历史统计。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
+[原始证据表](evaluation/quality/results/easel/overview.csv)逐一列出 CWE 5.1 的 957 个现行编号和 11 种语法。运行 `python -m evaluation.quality.layers` 查看最新统计，或 `python -m evaluation.quality.layers 1094 --language sql` 核对某个位置的契约和来源。0.171 按最强证据去重后，349 个编号至少有一项练习，其中公开教学专项计分 7、条件事实 266、仅语法例对 76。其余 608 个编号仍没有练习。原始表和 `gaps` 保留历史统计。条件事实依赖显式约定，不能按真实项目的检出率解读。 [离线溯源](evaluation/quality/fact_history.md)能逐格查首份统计表、行号和定位依据。
 
 [固定 6 类 Java 场景的同口径对照](evaluation/quality/numeric.md)中，ast-grep 初筛后送审 47,669 项，接入默认数据流后送审 42,385 项，可选位宽与作用域分析进一步减到 39,891 项。后一组依靠场景回退保留 13,592 个原正例。取消回退、只看精确命中会漏掉 25 个，仍有 26,299 个反例进入队列。这是教学样例中的实验配置。不同编号的评分分母和单位各自独立。
 
@@ -617,6 +618,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.171 PostgreSQL 列绑定](evaluation/quality/postgres_bindings.md) 支持共同连接列、双引号列名和单层查询括号。SQLLineage 公开断言一致 88 → 93，未知 11 → 6，分歧仍为 6。
 
 [0.170 辅助动作与目标关联](evaluation/quality/event_roles.md) 复用 4,150 个调用位置，将 1,990 个动作并入对应的已核实证据。送审 3,790 → 1,800，标注点决定不变。
 

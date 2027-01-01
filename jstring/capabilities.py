@@ -155,6 +155,7 @@ _EXAMPLES = {
         {"required": "mathematical-integer", "scope": "expression"},
         {"required": "mathematical-integer", "scope": "expression", "budget": "subtree"},
     ],
+    "sql_output_segments": [dict(dialect="postgresql", sources="bindings")],
     "sql_logic": [
         {"dialect": "sqlite", "builtins": "standard"},
         {"dialect": "sqlite", "builtins": "standard", "projection": "selected"},

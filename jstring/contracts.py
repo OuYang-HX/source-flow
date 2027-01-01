@@ -446,6 +446,13 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
         _require(type(obj["copies"]) is str and obj["copies"] == "composed",
                  "expected composed copies")
         return describe_composed, None
+    if fact == "sql_output_segments":
+        from .postgres_bindings import describe
+        _shape(obj, "dialect", "sources")
+        _require(all(type(v) is str for v in obj.values())
+                 and obj=={"dialect":"postgresql","sources":"bindings"},
+                 "expected PostgreSQL structural bindings")
+        return describe, dict(obj)
     if fact == "sql_logic":
         if "projection" in obj:
             from .sqlite_columns import describe
@@ -1011,6 +1018,11 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
 
 def assess(view, file, start, end, fact, obj):
     """Validate a closed shape before doing analysis, including for inexact spans."""
+    if fact=="sql_output_segments" and file in view.evaluator._sql_fragments:
+        from .postgres_envelope import assess as envelope
+        _bind(view.evaluator,file,None,fact,obj)
+        if result := envelope(view,file,start,end):
+            return result
     node = view.evaluator.exact_node(file, start, end)
     return assess_node(view, file, node, fact, obj)
 
@@ -1067,6 +1079,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             with strict_decisions():
                 service = view._storage_callers(lang, obj.get("storage"))
                 answer = describe(service, file, node, lang, contract=requirement)
+        elif fact == "sql_output_segments":
+            with strict_decisions():
+                answer = describe(view._ensure_flow(),file,node,view._unit(ev.root_of(file),lang),contract=requirement)
         elif fact in ("object_paths", "event_requirement", "text_shape", "text_structure", "text_acceptance", "input_influence"):
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
@@ -1146,7 +1161,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         transfer = fact in ("input_transfer", "transfer_graph")
         strict_issue = (transfer or compare_condition or key_ranges or ordered_index
                         or (fact == "boolean_outcomes" and type(obj.get("inputs")) is str)
-                        or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth",
+                        or fact in ("argument_sources", "sql_output_segments", "sql_logic", "stable_constraints", "truth",
                                     "source_complexity", "routine_profile", "receiver_identity", "call_contexts", *OBSERVATIONS, "object_paths"))
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise

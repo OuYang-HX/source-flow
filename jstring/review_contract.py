@@ -31,6 +31,7 @@ _FIELDS = {
     "source_complexity": {"metric", "maximum"},
     "truth": {"model"},
     "number_bits": {"required", "scope", "budget"},
+    "sql_output_segments": {"dialect", "sources"},
     "sql_logic": {"dialect", "builtins", "projection"},
     "sql_indexes": {"access", "minKey", "maxKey", "rowsPerTuple", "maximumRows"},
 }

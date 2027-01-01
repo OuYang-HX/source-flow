@@ -218,6 +218,11 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                 if item.contract is None and memo in answers:
                     previous = answers[memo]
                     decision = Decision(previous.reason, _detach(previous.answer), previous.diagnostics)
+                elif name=="sql_output_segments" and item.contract is not None and item.file in ev._sql_fragments:
+                    result = view.assess(*key,fact=name,contract=item.contract)
+                    if "byteOffset" not in result:
+                        raise InvalidSource(ev.source_error(item.file))
+                    decision = _answer(result,name)
                 elif name == "sql_projection" and item.file in ev._sql_fragments:
                     if item.contract is not None:
                         raise InvalidInput("this fact does not take a contract")

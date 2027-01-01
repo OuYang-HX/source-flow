@@ -1,7 +1,6 @@
 """Optional logical SQL output segments. A physical star never establishes the width."""
 from tree_sitter import Node
 
-from .sql_columns import _key
 from .sql_lineage import _EXPR, _SCOPE, _Lineage, _qualified
 from .sql_projection import _kinds, _need, _parts
 
@@ -66,7 +65,7 @@ class Segments(_Lineage):
             return {(scope,b"*"):label}, dict(kind="wildcard")
         expression = label.type == "term"
         if not expression:
-            _key(label)
+            self.column_key(label)
         return self.resolve(value, scope), dict(kind="expression" if expression else "named")
 
     def answer(self, node, statement):

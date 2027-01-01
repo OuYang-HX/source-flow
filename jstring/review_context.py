@@ -170,6 +170,8 @@ def _fact_summary(side: dict) -> dict:
             if "ordinal" in fact:
                 info.update(ordinal=fact["ordinal"], columns=fact["columns"], conditional=True)
         if name == "sql_output_segments" and fact["complete"]:
+            if fact.get("sources")=="bindings":
+                info.update(sources="bindings",mergedColumns=sum(len(x["keys"]) for x in fact["mergedColumns"]))
             kinds = [output["kind"] for output in fact["outputs"]]
             info.update(segments=len(kinds), widthKnown=fact["widthKnown"], wildcards=kinds.count("wildcard"),
                         expressions=kinds.count("expression"), conditional=True, assumptions=fact["assumptions"],

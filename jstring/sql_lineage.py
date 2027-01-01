@@ -33,7 +33,7 @@ class _Branches:
     values: tuple
 
 
-def _operands(node):
+def _operands(node, casts=_CASTS):
     parts = _parts(node)
     kind = node.type
     if kind == "literal":
@@ -50,10 +50,10 @@ def _operands(node):
     if kind == "unary_expression" and len(parts) == 2 and parts[0].type in {"+", "-", "keyword_not"}:
         return parts[1:]
     if kind == "cast":
-        if len(parts) == 3 and parts[1].type == "::" and parts[2].type in _CASTS:
+        if len(parts) == 3 and parts[1].type == "::" and parts[2].type in casts:
             return parts[:1]
         _need(len(parts) == 6 and _kinds(parts[:2]) == ("keyword_cast", "(")
-              and parts[3].type == "keyword_as" and parts[4].type in _CASTS
+              and parts[3].type == "keyword_as" and parts[4].type in casts
               and parts[5].type == ")", _EXPR)
         return parts[2:3]
     if kind == "case":
@@ -66,10 +66,10 @@ def _operands(node):
     raise _Unknown(_EXPR)
 
 
-def _projection_name(value, fallback):
+def _projection_name(value, fallback, casts=_CASTS):
     # A direct cast or parentheses preserve a strong field or function name.
     while value.type in ("cast", "parenthesized_expression"):
-        value, = _operands(value)
+        value, = _operands(value, casts)
     if value.type == "field":
         return value.child_by_field_name("name") or fallback
     if value.type == "window_function":
@@ -82,7 +82,7 @@ def _projection_name(value, fallback):
     return fallback
 
 
-def _relations(node):
+def _relations(node, using=None):
     parts = _parts(node)
     _need(_kinds(parts[:2]) == ("keyword_from", "relation"), _SCOPE)
     yield parts[1]
@@ -101,8 +101,12 @@ def _relations(node):
                                   ("keyword_left", "keyword_outer"), ("keyword_right", "keyword_outer"),
                                   ("keyword_full", "keyword_outer")}, _SCOPE)
             tail = join[pos+1:]
-            _need(tail and tail[0].type == "relation" and
-                  (len(tail) == 1 or len(tail) == 3 and tail[1].type == "keyword_on"), _SCOPE)
+            _need(tail and tail[0].type == "relation", _SCOPE)
+            if len(tail) == 3 and tail[1].type == "keyword_using":
+                _need(using is not None and "keyword_cross" not in kinds, _SCOPE)
+                using.append(_columns(tail[2]))
+            else:
+                _need(len(tail) == 1 or len(tail) == 3 and tail[1].type == "keyword_on", _SCOPE)
             yield tail[0]
             rest = rest[1:]
         else:
@@ -137,6 +141,8 @@ def _bare_select(parts):
 class _Lineage(_Query):
     width = 32
     kind = "sql-lineage"
+    casts = _CASTS
+    delimited = False
 
     def physical_star(self, value, table):
         raise _Unknown("physical wildcard needs a catalog")
@@ -161,10 +167,13 @@ class _Lineage(_Query):
         _need(not names, "physical column renaming needs a catalog")
         return base
 
+    def relations(self, node, scope):
+        return _relations(node)
+
     def source(self, node):
         scope = Scope() if self.rows else {}
         if node:
-            for relation in _relations(node):
+            for relation in self.relations(node, scope):
                 owner, value = self.relation(relation)
                 _need(owner not in scope, "duplicate SQL relation alias")
                 _budget(len(scope) < 8, _LIMIT)
@@ -212,7 +221,7 @@ class _Lineage(_Query):
                     values.extend(source.values())
             else:
                 if alias == term:
-                    alias = _projection_name(value, term)
+                    alias = _projection_name(value, term, self.casts)
                 values.append((value, frame, alias))
             _budget(len(values) <= self.width, _LIMIT)
         return self.heading_values(values, names, export)
@@ -247,7 +256,7 @@ class _Lineage(_Query):
         if owner:
             self.rows.export(owner, tables, _key)
         outputs = [(_Branches(items), None, items[0][2]) for items in zip(*arms, strict=True)]
-        return _distinct((v[2], v) for v in outputs) if export else outputs
+        return _distinct(((v[2], v) for v in outputs), key=self.column_key) if export else outputs
 
     def query(self, statement):
         parts = self.body(_parts(statement))
@@ -259,7 +268,7 @@ class _Lineage(_Query):
             _qualified(target)
             if parts and parts[0].type == "list":
                 names, parts = _columns(parts[0]), parts[1:]
-                _distinct((name, None) for name in names)
+                _distinct(((name, None) for name in names), key=self.column_key)
             parts = self.body(parts)
         values = self.layout(parts, names=names)
         _need(not names or len(names) == len(values), "unverified INSERT target width")
@@ -274,10 +283,12 @@ class _Lineage(_Query):
         else:
             _need(_kinds(parts) == ("object_reference", ".", "identifier"), _SCOPE)
             source = _lookup(scope, parts[0])
-        key = _key(parts[-1])
+        return self.column(source, _key(parts[-1]), parts[-1], depth)
+
+    def column(self, source, key, leaf, depth):
         _need(source is not None, _SCOPE)
         if isinstance(source, Node):
-            return {(source, key): parts[-1]}
+            return {(source, key): leaf}
         _need(isinstance(source, dict) and key in source, _SCOPE)
         value, inner, _ = source[key]
         return self.resolve(value, inner, depth+1)
@@ -333,12 +344,12 @@ class _Lineage(_Query):
             result = {(value, None): self.rows.evidence(value, self.file)}
             self.ids[value] = result
             return result
-        elif value.type == "field":
+        elif value.type == "field" or (self.delimited and value.type=="literal" and value.text.startswith(b'"')):
             result = self.field(value, scope, depth)
             self.ids[value] = result
             return result
         else:
-            items = ((v, scope) for v in _operands(value))
+            items = ((v, scope) for v in _operands(value, self.casts))
         result = {}
         for child, frame in items:
             refs = self.resolve(child, frame, depth+1)
