@@ -84,6 +84,8 @@ _EXAMPLES = {
         dict(model="wrong-family", acquire="issue", use="color", release="retire",
              otherAcquire="mix", otherRelease="drain"),
         dict(model="uncleared-release", acquire="issue", use="color", release="retire", clear="wipe"),
+        dict(model="typestate", acquire="issue", use="color", release="retire", allowed=2,
+             transitions={"prepare":[1, 1], "reset":[0, 0]}),
         dict(model="peak-cost", acquire="issue", use="color", release="retire", maximum=10)],
     "call_contexts": [{"model": "entry", "entry": "tick"}, {"model": "reentry", "entry": "tick"},
                       {"model": "shared-target", "entry": "tick", "other": "peer"},

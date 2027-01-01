@@ -50,7 +50,7 @@ def _shape(f, side, path):
 def _replay(events, path, model, hidden):
     """Check the identity/slot history before using a negative result."""
     states, slots = [], {}
-    extra = disposition.EXTRA.get(model, ())
+    extra = ("otherAcquire",) if model == "typestate" else disposition.EXTRA.get(model, ())
     pending = None
     total = 0
     for event in events:
@@ -90,6 +90,9 @@ def _replay(events, path, model, hidden):
                 return None
             pending = None
             states[idx] = "lost"
+        elif role == "transition" and model == "typestate" and idx in slots.values():
+            if states[idx] != "live":
+                return None
         elif role in ("use", "clear", *disposition.RELEASE) and idx in slots.values():
             if role in disposition.RELEASE:
                 if model == "peak-cost" and states[idx] == "released":
@@ -127,6 +130,9 @@ def _handle(f, side, path):
             return "unverified", None
         return None, (model, "hidden")
     try:
+        if model == "typestate":
+            from .handle_typestate import signature
+            return None, signature(f)
         found, fields, witness = disposition.assess(model, states, events, at_end=f.get("atEnd"),
                                                      maximum=f.get("maximum"))
     except Unsupported:

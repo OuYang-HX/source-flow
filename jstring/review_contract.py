@@ -3,7 +3,7 @@ from .contracts import _bind
 from .decisions import Request
 
 
-# Snapshot-independent options, including bounded lists of policy masks.
+# Snapshot-independent options, including bounded mask and transition tables.
 # _bind validates the exact keys, types and alternatives for each fact.
 _FIELDS = {
     "argument_sources": {"helpers", "transforms", "boundary", "returns", "choices", "selection", "resolution", "effects", "operators",
@@ -19,7 +19,7 @@ _FIELDS = {
     "argument_dependency": {"entry", "entryFile", "inputMask", "outputMask", "conditions", "selection", "storage"},
     "argument_policy": {"entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra"},
-    "handle_state": {"model", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum"},
+    "handle_state": {"model", "acquire", "use", "release", "otherAcquire", "otherRelease", "clear", "maximum", "allowed", "transitions"},
     "call_contexts": {"model", "entry", "entryFile", "other", "otherFile"},
     "receiver_identity": {"model"},
     "source_complexity": {"metric", "maximum"},
@@ -32,6 +32,11 @@ _WINDOW = 256
 
 
 def validate(facts, contract):
+    if (facts == ("handle_state",) or facts == ["handle_state"]) and type(contract) is dict and (
+            contract.get("model") == "typestate"):
+        # The binder validates the bounds before copying the nested rows.
+        _, snapshot = _bind(None, None, None, "handle_state", contract)
+        return snapshot
     if (len(facts) != 1 or type(facts[0]) is not str or facts[0] not in _FIELDS
             or type(contract) is not dict or not contract.keys() <= _FIELDS[facts[0]]
             or any(type(k) is not str or type(v) not in (int, str) and

@@ -34,12 +34,19 @@ def _bounded(test, message):
         raise Exhausted(message)
 
 
+def _extra(options):
+    if options["model"] == "typestate":
+        from .handle_typestate import extra
+        return extra(options)
+    return tuple((k, options[k]) for k in disposition.EXTRA.get(options["model"], ()))
+
+
 class _Analysis:
     def __init__(self, callers, file, lang, owner, options):
         self.resolver, self.file, self.lang = callers.resolver, file, lang
         self.functions = syntax.module(callers.ev, file, lang, owner)
-        markers = ("acquire", "release", "use", *disposition.EXTRA.get(options["model"], ()))
-        self.roles = {options[r]: r for r in markers}
+        self.roles = {options[r]: r for r in ("acquire", "release", "use")}
+        self.roles.update((name, role) for role, name in _extra(options))
         self.costs = [] if options["model"] == "peak-cost" else None
         for name, role in self.roles.items():
             _check(name in self.functions and self.functions[name] != owner,
@@ -147,6 +154,9 @@ class _Analysis:
     def emit(self, role, idx, sites, **fields):
         self.sites += len(sites)
         _bounded(self.sites <= 256 and len(self.events) < 96, "handle witness limit exceeded")
+        if role.startswith("step"):
+            fields["operation"] = int(role[4:])
+            role = "transition"
         if role in disposition.RELEASE:
             self.states[idx] = "released"
         if role == "acquire" and self.costs is not None:
@@ -158,8 +168,12 @@ class _Analysis:
     def answer(self, node, options):
         selected, states, count, summaries, at_end = self.observed[node]
         events = self.events[:count]
-        found, fields, witness = disposition.assess(options["model"], states, events, at_end=at_end,
-                                                     maximum=options.get("maximum"))
+        if options["model"] == "typestate":
+            from .handle_typestate import assess, machine
+            found, fields, witness = assess(machine(options), events)
+        else:
+            found, fields, witness = disposition.assess(options["model"], states, events, at_end=at_end,
+                                                         maximum=options.get("maximum"))
         if witness is not None:
             fields["witnessEvent"] = witness
         return dict(complete=True, status="solved", comparison="present" if found else "absent",
@@ -212,6 +226,7 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
     if model in disposition.RELEASE_MODELS:
         answer["assumptions"][-1] = "through the selected release, no external aliases or implicit releases"
     assumption = {
+        "typestate": "the supplied total transition table describes the complete marker effects per identity",
         "uncleared-release": "fresh blank handles, each use writes and each clear erases all contents",
         "outstanding-end": "the final use is a checkpoint at normal exit, every acquisition must be released",
         "wrong-family": "each release belongs to exactly one declared acquisition family",
@@ -221,7 +236,7 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
         answer["assumptions"].append(assumption)
     try:
         owner = enclosing(node)
-        extra = tuple((k, contract[k]) for k in disposition.EXTRA.get(model, ()))
+        extra = _extra(contract)
         key = file, owner, contract["acquire"], contract["release"], contract["use"], extra, model == "peak-cost"
         # Check a plan out of the batch before mutating it. A failure, even
         # after many successful observations, can never expose partial state.
@@ -267,4 +282,7 @@ def brief(fact):
             point = event["sites"][-1]
             sites.append(dict(role=event["role"], handle=event["handle"], line=point["line"],
                               **point["byteOffset"]))
-    return dict(selectedHandle=selected, handles=len(fact["handles"]), eventCount=len(events), sites=sites)
+    result = dict(selectedHandle=selected, handles=len(fact["handles"]), eventCount=len(events), sites=sites)
+    if model == "typestate":
+        result.update(selectedState=fact["selectedState"], transitions=len(fact["history"])-1)
+    return result

@@ -4,7 +4,7 @@ from __future__ import annotations
 from .decision_errors import Unsupported
 
 RELEASE_MODELS = ("double-release", "wrong-family", "uncleared-release")
-MODELS = ("released-use", "lost-reference", "outstanding-end", "peak-cost", *RELEASE_MODELS)
+MODELS = ("typestate", "released-use", "lost-reference", "outstanding-end", "peak-cost", *RELEASE_MODELS)
 EXTRA = {"wrong-family": ("otherAcquire", "otherRelease"), "uncleared-release": ("clear",)}
 ACQUIRE = ("acquire", "otherAcquire")
 RELEASE = ("release", "otherRelease")

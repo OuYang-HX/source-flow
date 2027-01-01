@@ -1,0 +1,2432 @@
+[
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 2,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "amend": [
+          0,
+          0
+        ],
+        "approve": [
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 408,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 2,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "amend": [
+          0,
+          0
+        ],
+        "approve": [
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 408,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 2,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "amend": [
+          0,
+          0
+        ],
+        "approve": [
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 408,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 2,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "amend": [
+          0,
+          0
+        ],
+        "approve": [
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 408,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 2,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "amend": [
+          0,
+          0
+        ],
+        "approve": [
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 408,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 2,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "amend": [
+          0,
+          0
+        ],
+        "approve": [
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 408,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 2,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "amend": [
+          0,
+          0
+        ],
+        "approve": [
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 408,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 2,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "amend": [
+          0,
+          0
+        ],
+        "approve": [
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 408,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 2,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "amend": [
+          0,
+          0
+        ],
+        "approve": [
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 408,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 2,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "amend": [
+          0,
+          0
+        ],
+        "approve": [
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 408,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "draft": [
+          1,
+          1,
+          1
+        ],
+        "tint": [
+          0,
+          2,
+          2
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 841,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "draft": [
+          1,
+          1,
+          1
+        ],
+        "tint": [
+          0,
+          2,
+          2
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 841,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "draft": [
+          1,
+          1,
+          1
+        ],
+        "tint": [
+          0,
+          2,
+          2
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 841,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "draft": [
+          1,
+          1,
+          1
+        ],
+        "tint": [
+          0,
+          2,
+          2
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 841,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "draft": [
+          1,
+          1,
+          1
+        ],
+        "tint": [
+          0,
+          2,
+          2
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 841,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "draft": [
+          1,
+          1,
+          1
+        ],
+        "tint": [
+          0,
+          2,
+          2
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 841,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "draft": [
+          1,
+          1,
+          1
+        ],
+        "tint": [
+          0,
+          2,
+          2
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 841,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "draft": [
+          1,
+          1,
+          1
+        ],
+        "tint": [
+          0,
+          2,
+          2
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 841,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "draft": [
+          1,
+          1,
+          1
+        ],
+        "tint": [
+          0,
+          2,
+          2
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 841,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "draft": [
+          1,
+          1,
+          1
+        ],
+        "tint": [
+          0,
+          2,
+          2
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 841,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "glaze": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "prime": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 573,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "glaze": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "prime": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 573,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "glaze": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "prime": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 573,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "glaze": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "prime": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 573,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "glaze": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "prime": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 573,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "glaze": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "prime": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 573,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "glaze": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "prime": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 573,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "glaze": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "prime": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 573,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "glaze": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "prime": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 573,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "release": "retire",
+      "transitions": {
+        "glaze": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "prime": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 573,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 1,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "flip": [
+          1,
+          0
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 843,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 1,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "flip": [
+          1,
+          0
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 843,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 1,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "flip": [
+          1,
+          0
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 843,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 1,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "flip": [
+          1,
+          0
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 843,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 1,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "flip": [
+          1,
+          0
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 843,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 1,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "flip": [
+          1,
+          0
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 843,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 1,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "flip": [
+          1,
+          0
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 843,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 1,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "flip": [
+          1,
+          0
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 843,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 1,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "flip": [
+          1,
+          0
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 843,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 1,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "flip": [
+          1,
+          0
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 843,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "grayInk": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "hueInk": [
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 704,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "grayInk": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "hueInk": [
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 704,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "grayInk": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "hueInk": [
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 704,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "grayInk": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "hueInk": [
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 704,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "grayInk": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "hueInk": [
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 704,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "grayInk": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "hueInk": [
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 704,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "grayInk": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "hueInk": [
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 704,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "grayInk": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "hueInk": [
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 704,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "grayInk": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "hueInk": [
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 704,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 4,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "grayInk": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "hueInk": [
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 704,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 12,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "readCool": [
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "readWarm": [
+          2,
+          4,
+          2,
+          4,
+          4
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 351,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 12,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "readCool": [
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "readWarm": [
+          2,
+          4,
+          2,
+          4,
+          4
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 351,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-c",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 12,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "readCool": [
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "readWarm": [
+          2,
+          4,
+          2,
+          4,
+          4
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 351,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-cpp",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 12,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "readCool": [
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "readWarm": [
+          2,
+          4,
+          2,
+          4,
+          4
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 351,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "go",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-go",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 12,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "readCool": [
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "readWarm": [
+          2,
+          4,
+          2,
+          4,
+          4
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 351,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "method_invocation",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-java",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 12,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "readCool": [
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "readWarm": [
+          2,
+          4,
+          2,
+          4,
+          4
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 351,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 12,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "readCool": [
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "readWarm": [
+          2,
+          4,
+          2,
+          4,
+          4
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 351,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 12,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "readCool": [
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "readWarm": [
+          2,
+          4,
+          2,
+          4,
+          4
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 351,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "rust",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-rs",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 12,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "readCool": [
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "readWarm": [
+          2,
+          4,
+          2,
+          4,
+          4
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 351,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "acquire": "issue",
+      "allowed": 12,
+      "model": "typestate",
+      "otherAcquire": "mix",
+      "release": "retire",
+      "transitions": {
+        "readCool": [
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "readWarm": [
+          2,
+          4,
+          2,
+          4,
+          4
+        ]
+      },
+      "use": "color"
+    },
+    "cwe": 351,
+    "exact": 8,
+    "fact": "handle_state",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "calls.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

@@ -305,6 +305,9 @@ def _bind(ev, file, node, fact, obj):
         from .handle_protocol import describe
         model = obj.get("model") if type(obj) is dict else None
         _require(type(model) is str and model in MODELS, "expected a handle state model")
+        if model == "typestate":
+            from .handle_typestate import bind
+            return describe, bind(obj)
         markers = ("acquire", "use", "release", *EXTRA.get(model, ()))
         if model == "peak-cost":
             _shape(obj, "model", *markers, "maximum")
