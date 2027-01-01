@@ -8,6 +8,7 @@ from functools import cached_property, partial
 from tree_sitter import Node
 
 from .engine import Evaluator
+from .observation_names import OBSERVATIONS
 from .decision_errors import Exhausted, RetryIndividually, is_strict, legacy_failure, probe_strings
 from .decisions import Decision, Request, decide_many
 from .languages import analysis_group
@@ -37,7 +38,7 @@ _ADDITIONAL = ("api_contracts", "boxing", "comparison_methods", "discarded",
                "projection_names", "local_slots", "predicate_table", "sql_predicate", "storage_values",
                "interleavings", "alias_events", "byte_order", "boolean_outcomes",
                "query_outline", "object_relations", "guard_effects", "type_partitions", "field_mapping",
-               "source_complexity", "receiver_identity", "call_contexts", "argument_dependency", "argument_policy", "argument_relation", "member_policy", "object_sharing", "handle_state", "text_shape", "text_structure", "input_influence")
+               "source_complexity", "receiver_identity", "call_contexts", *OBSERVATIONS)
 _INTEGER_FACTS = {"integer_state": "state", "integer_constraints": "constraints"}
 _PARTITION_FACTS = {"partition_state": "state", "partition_constraints": "constraints"}
 _RESOLVER_ONLY = frozenset({"arity", "call_binding", "declaration_binding"})
@@ -92,6 +93,9 @@ def _incomplete(facts, reason):
     if "object_sharing" in result:
         from .object_sharing import unknown
         result["object_sharing"] = unknown(reason)
+    if "monitor_scope" in result:
+        from .monitor_scope import unknown
+        result["monitor_scope"] = unknown(reason)
     if "member_policy" in result:
         from .member_policy import unknown
         result["member_policy"] = unknown(reason)
@@ -641,6 +645,9 @@ class Inspector:
         if key == "argument_relation":
             from .argument_relation import unknown
             return unknown("expected an explicit positional relation and integer domain")
+        if key == "monitor_scope":
+            from .monitor_scope import unknown
+            return unknown("expected a monitor question")
         if key == "member_policy":
             from .member_policy import unknown
             return unknown("expected a field policy")

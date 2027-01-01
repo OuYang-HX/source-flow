@@ -1,0 +1,122 @@
+[
+  {
+    "contract": {
+      "model": "shared"
+    },
+    "cwe": 567,
+    "exact": 8,
+    "fact": "monitor_scope",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "assignment_expression",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "write-java",
+    "selector": "writes.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "model": "monitor"
+    },
+    "cwe": 574,
+    "exact": 8,
+    "fact": "monitor_scope",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "assignment_expression",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "write-java",
+    "selector": "writes.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "model": "common"
+    },
+    "cwe": 662,
+    "exact": 8,
+    "fact": "monitor_scope",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "assignment_expression",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "write-java",
+    "selector": "writes.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "model": "singleton"
+    },
+    "cwe": 1096,
+    "exact": 8,
+    "fact": "monitor_scope",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "assignment_expression",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "write-java",
+    "selector": "writes.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "model": "double"
+    },
+    "cwe": 609,
+    "exact": 8,
+    "fact": "monitor_scope",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 12,
+    "kind": "assignment_expression",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "write-java",
+    "selector": "writes.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

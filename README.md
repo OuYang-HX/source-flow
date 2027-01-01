@@ -1,4 +1,4 @@
-# source-flow 0.128.0
+# source-flow 0.129.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -602,6 +602,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.129 Java 写入点与同步范围](evaluation/quality/monitor_scope.md) 按指定职责检查类锁、共同监视器与判空顺序。在 60 个教学片段中，全部 75 个赋值候选保留 55 个，含 15 个未标注位置。
 
 [0.128 Java 成员类与静态存储](evaluation/quality/member_heap.md) 增加 `object_paths` 的 `scope:members` 选项，按分配区分外层实例。PointerBench 合并结果由 58/74 对增至 61/74，新增 2 对别名、1 对分离。
 

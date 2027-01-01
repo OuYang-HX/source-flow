@@ -82,6 +82,7 @@ _EXAMPLES = {
     "argument_relation": [dict(model="index", minParameter=0, maxParameter=10),
                           dict(model="window", minParameter=0, maxParameter=10),
                           dict(model="storage", minParameter=0, maxParameter=10, unit=3, extra=2)],
+    "monitor_scope": [dict(model=m) for m in ("shared", "monitor", "common", "singleton", "double")],
     "member_policy": [dict(model=m) for m in ("package", "open", "variable", "inner", "copy", "persist", "publicUse")],
     "object_sharing": [dict(origin="palette", selection="argument", argument=0),
                        dict(origin="palette", selection="return")],

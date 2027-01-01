@@ -1,0 +1,6 @@
+id: write-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: assignment_expression

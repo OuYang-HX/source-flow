@@ -2,6 +2,7 @@
 from collections import Counter
 
 from .languages import LANGUAGES
+from .observation_names import QUESTIONS, REVIEW_QUESTIONS
 
 _QUESTIONS = {
     "boolean-change": ("boolean_outcomes", "booleanAlignment", ("position", "column")),
@@ -164,7 +165,7 @@ def _equal(item, name, order):
 
 def select(report: dict, question: str) -> tuple[list[dict], dict]:
     """Return original pending items in order, deferring only proved equality."""
-    if question in ("text-shape", "text-structure", "argument-dependency", "argument-policy", "argument-relation", "member-policy", "object-sharing", "handle-state", "input-influence"):
+    if question in QUESTIONS:
         from .review_observations import select_observations
         return select_observations(report, question)
     if question == "call-contexts":
@@ -174,9 +175,8 @@ def select(report: dict, question: str) -> tuple[list[dict], dict]:
         from .review_inputs import select_inputs
         return select_inputs(report, bounds=question == "argument-bounds")
     if type(question) is not str or question not in _QUESTIONS:
-        raise ValueError("expected argument-inputs, argument-bounds, call-contexts, argument-dependency, argument-policy, argument-relation, member-policy, object-sharing, handle-state, text-shape, "
-                         "text-structure, input-influence, "
-                         "boolean-change or text-change")
+        raise ValueError("expected argument-inputs, argument-bounds, " + ", ".join(REVIEW_QUESTIONS)
+                         + ", boolean-change or text-change")
     name, alignment, orders = _QUESTIONS[question]
     if (type(report) is not dict or report.get("mode") != "paired" or report.get("analyses") != [name]
             or report.get("contractApplied") is not True or report.get(alignment) not in orders

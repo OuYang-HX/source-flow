@@ -270,6 +270,9 @@ def _relation(f, side, path):
 
 def select_observations(report, question):
     name = question.replace("-", "_")
+    if name == "monitor_scope":
+        from .monitor_scope import check
+        return select_question(report, name, question, check)
     if name == "member_policy":
         from .member_policy import check
         return select_question(report, name, question, check)

@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 
+from .observation_names import OBSERVATIONS
 from .decision_errors import (Exhausted, ExpectedIssue, InvalidInput, InvalidSource, Unsupported,
                               is_strict, legacy_failure, strict_decisions)
 from .structure import enclosing, position
@@ -311,6 +312,11 @@ def _bind(ev, file, node, fact, obj):
         if extra:
             _int(obj["unit"], 1, 32767)
             _int(obj["extra"], 0, 32767)
+        return describe, dict(obj)
+    if fact == "monitor_scope":
+        from .monitor_scope import MODELS, describe
+        _shape(obj, "model")
+        _require(type(obj["model"]) is str and obj["model"] in MODELS, "expected a monitor question")
         return describe, dict(obj)
     if fact == "member_policy":
         from .member_policy import MODELS, describe
@@ -1006,7 +1012,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         elif fact == "object_sharing":
             with strict_decisions():
                 answer = describe(view, file, node, lang, **requirement)
-        elif fact in ("source_complexity", "receiver_identity", "member_policy"):
+        elif fact in ("source_complexity", "receiver_identity", "member_policy", "monitor_scope"):
             with strict_decisions():
                 answer = describe(node, lang, **requirement)
         elif fact == "truth":
@@ -1060,8 +1066,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         strict_issue = (transfer or compare_condition or key_ranges or ordered_index
                         or (fact == "boolean_outcomes" and type(obj.get("inputs")) is str)
                         or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth",
-                                    "source_complexity", "receiver_identity", "call_contexts", "argument_dependency", "argument_policy", "argument_relation", "member_policy", "object_sharing", "handle_state", "text_shape",
-                                    "text_structure", "input_influence", "object_paths"))
+                                    "source_complexity", "receiver_identity", "call_contexts", *OBSERVATIONS, "object_paths"))
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
         reason = legacy_failure(ex)
@@ -1080,7 +1085,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         if fact == "input_influence":
             from .input_influence import unknown
             answer = unknown(reason)
-        typed = (transfer or fact in ("object_sharing", "member_policy", "argument_dependency", "argument_policy", "argument_relation", "text_shape", "text_structure", "input_influence", "object_paths")
+        typed = (transfer or fact in (*OBSERVATIONS, "object_paths") and fact != "handle_state"
                  or fact == "argument_sources" and "choices" in obj)
         if typed and isinstance(ex, (Exhausted, RecursionError)):
             answer["status"] = "exhausted"

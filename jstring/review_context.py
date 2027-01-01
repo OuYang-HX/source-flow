@@ -256,6 +256,12 @@ def _fact_summary(side: dict) -> dict:
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,
                         callerCases=fact["callerCases"], failed=failed, openParameters=fact["openParameters"],
                         arguments=[fact["nodes"][i]["site"]["byteOffset"] for i in fact["roots"]])
+        if name == "monitor_scope" and fact["complete"]:
+            info.update(conditional=True, comparison=fact["comparison"], model=fact["model"],
+                        locks=[lock["kind"] for lock in fact["locks"]], volatile=fact["volatile"],
+                        checks=[t["depth"] for t in fact["checks"]])
+            if "peer" in fact:
+                info["peerLine"] = fact["peer"]["site"]["line"]
         if name == "member_policy" and fact["complete"]:
             info.update(conditional=True, model=fact["model"], comparison=fact["comparison"],
                         access=fact["access"], final=fact["final"], nested=fact["nested"],
