@@ -324,6 +324,11 @@ def _fact_summary(side: dict) -> dict:
                         highestFinite=max((n for n in counts if n>=0), default=None))
             if -1 in counts:
                 info["firstRepeatingInput"] = fact["minParameter"]+counts.index(-1)
+        if name == "value_schema" and fact["complete"]:
+            info.update(conditional=True, index=fact["index"], comparison=fact["comparison"],
+                        valueType=fact["shape"][0], valid=fact["valid"], steps=fact["steps"])
+            if fact["issue"]:
+                info["issue"] = fact["issue"]
         if name == "class_hierarchy" and fact["complete"]:
             info.update(conditional=True, model=fact["model"], comparison=fact["comparison"],
                         depth=fact["depth"], children=fact["children"])

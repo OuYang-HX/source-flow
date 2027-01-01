@@ -384,6 +384,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
             _require(type(name) is str and 1<=len(name)<=128 and name.isascii() and name.isidentifier(),
                      "expected a simple operation name")
         return describe, dict(obj)
+    if fact == "value_schema":
+        from .value_schema import bind, describe
+        return describe, bind(obj)
     if fact == "class_hierarchy":
         from .class_hierarchy import METRICS, POLICIES, describe
         model = obj.get("model")
@@ -1135,6 +1138,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             with strict_decisions():
                 answer = describe(view, file, node, lang, contract=requirement)
         elif fact == "loop_progress":
+            with strict_decisions():
+                answer = describe(view, file, node, lang, contract=requirement)
+        elif fact == "value_schema":
             with strict_decisions():
                 answer = describe(view, file, node, lang, contract=requirement)
         elif fact == "class_hierarchy":

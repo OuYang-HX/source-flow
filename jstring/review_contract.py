@@ -24,6 +24,7 @@ _FIELDS = {
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra", "forms"},
     "return_region": {"model","minParameter","maxParameter"},
     "loop_progress": {"model","minParameter","maxParameter","maximum","operation","summary"},
+    "value_schema": {"index","schema"},
     "class_hierarchy": {"model","maximum"},
     "call_progress": {"model"},
     "event_requirement": {"target","initial","events","allowed","booleanInputs","classify","helpers"},
@@ -45,7 +46,7 @@ _WINDOW = 256
 
 
 def validate(facts, contract):
-    if len(facts)==1 and facts[0] in ("event_requirement","argument_language","argument_transfer") and type(contract) is dict:
+    if len(facts)==1 and facts[0] in ("event_requirement","argument_language","argument_transfer","value_schema") and type(contract) is dict:
         _, options = _bind(None, None, None, facts[0], contract)
         return options
     if len(facts)==1 and facts[0]=="text_acceptance" and type(contract) is dict:

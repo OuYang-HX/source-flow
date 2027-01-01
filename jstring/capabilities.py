@@ -137,6 +137,7 @@ _EXAMPLES = {
                        dict(model="inputLimit", maximum=3), dict(model="recurrence"),
                        dict(model="bodyUpdate"), dict(model="operation", operation="mark"))] +
                      [dict(model="inputLimit", minParameter=0, maxParameter=30000, maximum=100, summary="ranges")],
+    "value_schema": [dict(index=0, schema={"type": "object", "required": ["ink"]})],
     "class_hierarchy": [dict(model=m, maximum=2) for m in ("depth", "children")] +
                        [dict(model=m) for m in ("concreteBases", "parentDestructor", "virtualDestructor", "destructorAccess")],
     "call_progress": [dict(model="boolean")],

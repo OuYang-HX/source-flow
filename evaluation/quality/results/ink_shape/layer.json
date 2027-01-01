@@ -1,0 +1,839 @@
+[
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "shade": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cwe": 230,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "shade": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cwe": 230,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "shade": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cwe": 230,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "shade": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cwe": 230,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "shade": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cwe": 230,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "width": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "cwe": 241,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "width": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "cwe": 241,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "width": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "cwe": 241,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "width": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "cwe": 241,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "width": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "cwe": 241,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "inks": {
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        }
+      }
+    },
+    "cwe": 229,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "inks": {
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        }
+      }
+    },
+    "cwe": 229,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "inks": {
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        }
+      }
+    },
+    "cwe": 229,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "inks": {
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        }
+      }
+    },
+    "cwe": 229,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "properties": {
+          "inks": {
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        }
+      }
+    },
+    "cwe": 229,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "required": [
+          "paper",
+          "ink"
+        ],
+        "type": "object"
+      }
+    },
+    "cwe": 233,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "required": [
+          "paper",
+          "ink"
+        ],
+        "type": "object"
+      }
+    },
+    "cwe": 233,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "required": [
+          "paper",
+          "ink"
+        ],
+        "type": "object"
+      }
+    },
+    "cwe": 233,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "required": [
+          "paper",
+          "ink"
+        ],
+        "type": "object"
+      }
+    },
+    "cwe": 233,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "required": [
+          "paper",
+          "ink"
+        ],
+        "type": "object"
+      }
+    },
+    "cwe": 233,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "items": {
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "cwe": 239,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "items": {
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "cwe": 239,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "javascript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-js",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "items": {
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "cwe": 239,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "items": {
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "cwe": 239,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "tsx",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-tsx",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "items": {
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "cwe": 239,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "typescript",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ts",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "index": 0,
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "level": true,
+          "tone": true
+        },
+        "type": "object"
+      }
+    },
+    "cwe": 236,
+    "exact": 8,
+    "fact": "value_schema",
+    "guardFailures": 0,
+    "guards": 2,
+    "inputs": 10,
+    "kind": "call_expression",
+    "language": "arkts",
+    "missed": 0,
+    "missing": 0,
+    "negative": 4,
+    "positive": 4,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "call-ets",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

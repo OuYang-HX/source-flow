@@ -102,6 +102,9 @@ def _incomplete(facts, reason):
     if "loop_progress" in result:
         from .loop_progress import unknown
         result["loop_progress"] = unknown(reason)
+    if "value_schema" in result:
+        from .value_schema import unknown
+        result["value_schema"] = unknown(reason)
     if "class_hierarchy" in result:
         from .class_hierarchy import unknown
         result["class_hierarchy"] = unknown(reason)
@@ -688,6 +691,9 @@ class Inspector:
         if key == "loop_progress":
             from .loop_progress import unknown
             return unknown("expected an integer input interval and loop model")
+        if key == "value_schema":
+            from .value_schema import unknown
+            return unknown("expected a call value contract")
         if key == "class_hierarchy":
             from .class_hierarchy import unknown
             return unknown("expected a class model and applicable threshold")

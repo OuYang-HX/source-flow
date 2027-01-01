@@ -1,0 +1,547 @@
+{
+  "adapter": "983a3d904a63bf534e4ae58453067cee767dc39fb7b50a518700f386249844c6",
+  "commit": "245a45abc90190c0bff04d97e6d2b541b4bb9f12",
+  "content": "9ea572f517f4395ecb04eb92e464ab03698664866e0941c42fe248abf4e2b29d",
+  "elapsedNs": {
+    "js": 233562905,
+    "py": 236313876
+  },
+  "engine": "fc587a94bdb1248de97fedfc19935243121c79428ecb236fda3298bd396625ce",
+  "families": {
+    "additionalProperties": {
+      "js": {
+        "sent": "111111110010101001111",
+        "votes": "UUUUUUUUAAPAPAPAAPPPP"
+      },
+      "py": {
+        "sent": "111111110010101001111",
+        "votes": "UUUUUUUUAAPAPAPAAPPPP"
+      },
+      "valid": "101111101101010110000"
+    },
+    "allOf": {
+      "js": {
+        "sent": "011101111110110001010111111111",
+        "votes": "APPPAPPPPUUAPPAAAPAPAPUUUUUUUU"
+      },
+      "py": {
+        "sent": "011101111110110001010111111111",
+        "votes": "APPPAPPPPUUAPPAAAPAPAPUUUUUUUU"
+      },
+      "valid": "100010000101001110101000000001"
+    },
+    "anchor": {
+      "js": {
+        "sent": "11111111",
+        "votes": "UUUUUUUU"
+      },
+      "py": {
+        "sent": "11111111",
+        "votes": "UUUUUUUU"
+      },
+      "valid": "10101010"
+    },
+    "anyOf": {
+      "js": {
+        "sent": "111110100100010001",
+        "votes": "UUUUPAPAAPAAAPAAAP"
+      },
+      "py": {
+        "sent": "111110100100010001",
+        "votes": "UUUUPAPAAPAAAPAAAP"
+      },
+      "valid": "111001011011101110"
+    },
+    "boolean_schema": {
+      "js": {
+        "sent": "000000000111111111",
+        "votes": "AAAAAAAAAPPPPPPPPP"
+      },
+      "py": {
+        "sent": "000000000111111111",
+        "votes": "AAAAAAAAAPPPPPPPPP"
+      },
+      "valid": "111111111000000000"
+    },
+    "const": {
+      "js": {
+        "sent": "111111111111111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUEEEEUUUUUU"
+      },
+      "py": {
+        "sent": "111111111111111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUEEEEUUUUUU"
+      },
+      "valid": "100110010010100100100100100100011000011101001010101010"
+    },
+    "contains": {
+      "js": {
+        "sent": "111111111011101111010",
+        "votes": "UUUUUUUUUAPPPAUUUUAPA"
+      },
+      "py": {
+        "sent": "111111111011101111010",
+        "votes": "UUUUUUUUUAPPPAUUUUAPA"
+      },
+      "valid": "111001110100010010101"
+    },
+    "content": {
+      "js": {
+        "sent": "111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUU"
+      },
+      "py": {
+        "sent": "111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUU"
+      },
+      "valid": "111111111111111111"
+    },
+    "default": {
+      "js": {
+        "sent": "1111111",
+        "votes": "UUUUUUU"
+      },
+      "py": {
+        "sent": "1111111",
+        "votes": "UUUUUUU"
+      },
+      "valid": "1111101"
+    },
+    "defs": {
+      "js": {
+        "sent": "11",
+        "votes": "UU"
+      },
+      "py": {
+        "sent": "11",
+        "votes": "UU"
+      },
+      "valid": "10"
+    },
+    "dependentRequired": {
+      "js": {
+        "sent": "00010000000001110011",
+        "votes": "AAAPAAAAAAAAAPPPAAPP"
+      },
+      "py": {
+        "sent": "00010000000001110011",
+        "votes": "AAAPAAAAAAAAAPPPAAPP"
+      },
+      "valid": "11101111111110001100"
+    },
+    "dependentSchemas": {
+      "js": {
+        "sent": "00111000011001111010",
+        "votes": "AAPPPAAAAPPAAPPPPAPA"
+      },
+      "py": {
+        "sent": "00111000011001111010",
+        "votes": "AAPPPAAAAPPAAPPPPAPA"
+      },
+      "valid": "11000111100110000101"
+    },
+    "dynamicRef": {
+      "js": {
+        "sent": "11111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "py": {
+        "sent": "11111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "valid": "10101010011011110110010010100100100110101010"
+    },
+    "enum": {
+      "js": {
+        "sent": "11111111111111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "py": {
+        "sent": "11111111111111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "valid": "10100101101001001101001001001000110110110111000000010"
+    },
+    "exclusiveMaximum": {
+      "js": {
+        "sent": "1111",
+        "votes": "UUUU"
+      },
+      "py": {
+        "sent": "1111",
+        "votes": "UUUU"
+      },
+      "valid": "1001"
+    },
+    "exclusiveMinimum": {
+      "js": {
+        "sent": "1111",
+        "votes": "EEEE"
+      },
+      "py": {
+        "sent": "1111",
+        "votes": "EEEE"
+      },
+      "valid": "1001"
+    },
+    "format": {
+      "js": {
+        "sent": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "py": {
+        "sent": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "valid": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "if-then-else": {
+      "js": {
+        "sent": "111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "py": {
+        "sent": "111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "valid": "111111101110101011100111000110"
+    },
+    "infinite-loop-detection": {
+      "js": {
+        "sent": "11",
+        "votes": "UU"
+      },
+      "py": {
+        "sent": "11",
+        "votes": "UU"
+      },
+      "valid": "10"
+    },
+    "items": {
+      "js": {
+        "sent": "01000010111111011000011101100",
+        "votes": "APAAAAPAUUUUUUAPPAAAAPUUAPPAA"
+      },
+      "py": {
+        "sent": "01000010111111011000011101100",
+        "votes": "APAAAAPAUUUUUUAPPAAAAPUUAPPAA"
+      },
+      "valid": "10111101100001100111100110011"
+    },
+    "maxContains": {
+      "js": {
+        "sent": "00111111111111",
+        "votes": "AAUUUUUUUUUUUU"
+      },
+      "py": {
+        "sent": "00111111111111",
+        "votes": "AAUUUUUUUUUUUU"
+      },
+      "valid": "11010101001010"
+    },
+    "maxItems": {
+      "js": {
+        "sent": "001001",
+        "votes": "AAPAAP"
+      },
+      "py": {
+        "sent": "001001",
+        "votes": "AAPAAP"
+      },
+      "valid": "110110"
+    },
+    "maxLength": {
+      "js": {
+        "sent": "0010001",
+        "votes": "AAPAAAP"
+      },
+      "py": {
+        "sent": "0010001",
+        "votes": "AAPAAAP"
+      },
+      "valid": "1101110"
+    },
+    "maxProperties": {
+      "js": {
+        "sent": "0010000101",
+        "votes": "AAPAAAAPAP"
+      },
+      "py": {
+        "sent": "0010000101",
+        "votes": "AAPAAAAPAP"
+      },
+      "valid": "1101111010"
+    },
+    "maximum": {
+      "js": {
+        "sent": "11111111",
+        "votes": "UUUUUUUU"
+      },
+      "py": {
+        "sent": "11111111",
+        "votes": "UUUUUUUU"
+      },
+      "valid": "11011110"
+    },
+    "minContains": {
+      "js": {
+        "sent": "0011111111111111111111111111",
+        "votes": "AAUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "py": {
+        "sent": "0011111111111111111111111111",
+        "votes": "AAUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "valid": "1100111000111010001000011110"
+    },
+    "minItems": {
+      "js": {
+        "sent": "001001",
+        "votes": "AAPAAP"
+      },
+      "py": {
+        "sent": "001001",
+        "votes": "AAPAAP"
+      },
+      "valid": "110110"
+    },
+    "minLength": {
+      "js": {
+        "sent": "0010101",
+        "votes": "AAPAPAP"
+      },
+      "py": {
+        "sent": "0010101",
+        "votes": "AAPAPAP"
+      },
+      "valid": "1101010"
+    },
+    "minProperties": {
+      "js": {
+        "sent": "0010000001",
+        "votes": "AAPAAAAAAP"
+      },
+      "py": {
+        "sent": "0010000001",
+        "votes": "AAPAAAAAAP"
+      },
+      "valid": "1101111110"
+    },
+    "minimum": {
+      "js": {
+        "sent": "11111111111",
+        "votes": "EEEEUUUUUUU"
+      },
+      "py": {
+        "sent": "11111111111",
+        "votes": "EEEEUUUUUUU"
+      },
+      "valid": "11011111001"
+    },
+    "multipleOf": {
+      "js": {
+        "sent": "1111111111111",
+        "votes": "UUUEEEEEEEEEE"
+      },
+      "py": {
+        "sent": "1111111111111",
+        "votes": "UUUEEEEEEEEEE"
+      },
+      "valid": "1011110101001"
+    },
+    "not": {
+      "js": {
+        "sent": "0101100110111111111111111111000000000011",
+        "votes": "APAPPAAPPAPPPPPPPPPPPPPPPPPPAAAAAAAAAAUU"
+      },
+      "py": {
+        "sent": "0101100110111111111111111111000000000011",
+        "votes": "APAPPAAPPAPPPPPPPPPPPPPPPPPPAAAAAAAAAAUU"
+      },
+      "valid": "1010011001000000000000000000111111111110"
+    },
+    "oneOf": {
+      "js": {
+        "sent": "111110110110011011001001101",
+        "votes": "UUUUPAPPAPPAAPPAPPAAPAAPPAP"
+      },
+      "py": {
+        "sent": "111110110110011011001001101",
+        "votes": "UUUUPAPPAPPAAPPAPPAAPAAPPAP"
+      },
+      "valid": "110001001001100100110110010"
+    },
+    "pattern": {
+      "js": {
+        "sent": "111111111111",
+        "votes": "UUUUUUUUUUUU"
+      },
+      "py": {
+        "sent": "111111111111",
+        "votes": "UUUUUUUUUUUU"
+      },
+      "valid": "101111111110"
+    },
+    "patternProperties": {
+      "js": {
+        "sent": "11111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "py": {
+        "sent": "11111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "valid": "11001111110001010100011101"
+    },
+    "prefixItems": {
+      "js": {
+        "sent": "01000001000",
+        "votes": "APAAAAAPAAA"
+      },
+      "py": {
+        "sent": "01000001000",
+        "votes": "APAAAAAPAAA"
+      },
+      "valid": "10111110111"
+    },
+    "properties": {
+      "js": {
+        "sent": "0110001111111100110100001111",
+        "votes": "APPAAAUUUUUUUUAAPPAPAAAAUPPU"
+      },
+      "py": {
+        "sent": "0110001111111100110100001110",
+        "votes": "APPAAAUUUUUUUUAAPPAPAAAAPPPA"
+      },
+      "valid": "1001111001011011001011110001"
+    },
+    "propertyNames": {
+      "js": {
+        "sent": "0100000011100101111111",
+        "votes": "APAAAAAAUUUAAPAUUUUUUU"
+      },
+      "py": {
+        "sent": "0100000011100101111111",
+        "votes": "APAAAAAAUUUAAPAUUUUUUU"
+      },
+      "valid": "1011111110111011011101"
+    },
+    "ref": {
+      "js": {
+        "sent": "1111111111111111111110111111111111111111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUAPUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "py": {
+        "sent": "1111111111111111111110111111111111111111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUAPUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "valid": "1100101000011110100101010101010000100100110101010101010101010101001010110101010"
+    },
+    "refRemote": {
+      "js": {
+        "sent": "1111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "py": {
+        "sent": "1111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "valid": "1010101010101011001100101010110"
+    },
+    "required": {
+      "js": {
+        "sent": "010000000010011111",
+        "votes": "APAAAAAAAAPAAPUPPU"
+      },
+      "py": {
+        "sent": "010000000010011110",
+        "votes": "APAAAAAAAAPAAPPPPA"
+      },
+      "valid": "101111111101100001"
+    },
+    "type": {
+      "js": {
+        "sent": "00111111100011111111000111111101111111011111111100111111111100011111010011100011",
+        "votes": "AAPPPPPPPAAAPPPPPPPPAAAPPPPPPPAPPPPPPPAPPPPPPPPPAAPPPPPPPPPPAAAPPPPPAPAAPPPAAAPP"
+      },
+      "py": {
+        "sent": "00111111100011111111000111111101111111011111111100111111111100011111010011100011",
+        "votes": "AAPPPPPPPAAAPPPPPPPPAAAPPPPPPPAPPPPPPPAPPPPPPPPPAAPPPPPPPPPPAAAPPPPPAPAAPPPAAAPP"
+      },
+      "valid": "11000000011100000000111000000010000000100000000011000000000011100000101100011100"
+    },
+    "unevaluatedItems": {
+      "js": {
+        "sent": "11111111111111111111111111111111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "py": {
+        "sent": "11111111111111111111111111111111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "valid": "11101101101101011011111010100101010101010010100101111000010011111111100"
+    },
+    "unevaluatedProperties": {
+      "js": {
+        "sent": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "py": {
+        "sent": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "valid": "111101010101111101011111010100101010101000101010101000111100100010100100011101010000111100111100000011000001101111111101000101010"
+    },
+    "uniqueItems": {
+      "js": {
+        "sent": "11111111111111111111111111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "py": {
+        "sent": "11111111111111111111111111111111111111111111111111111111111111111",
+        "votes": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      "valid": "10001110100101001111101011110011001100011111111111111111111111110"
+    },
+    "vocabulary": {
+      "js": {
+        "sent": "11111",
+        "votes": "UUUUU"
+      },
+      "py": {
+        "sent": "11111",
+        "votes": "UUUUU"
+      },
+      "valid": "01101"
+    }
+  },
+  "license": "837402bd25fad9b704265801ca3f92566a98157c1f9a7acd6f446299ba1c305a",
+  "scores": {
+    "js": {
+      "droppedUnknown": 0,
+      "exact": 384,
+      "fn": 0,
+      "fp": 565,
+      "inputs": 1300,
+      "kept": 1102,
+      "unknown": 916,
+      "unknownInvalid": 351,
+      "unknownValid": 565,
+      "unsupportedInput": 22,
+      "valid": 763
+    },
+    "py": {
+      "droppedUnknown": 0,
+      "exact": 388,
+      "fn": 0,
+      "fp": 563,
+      "inputs": 1300,
+      "kept": 1100,
+      "unknown": 912,
+      "unknownInvalid": 349,
+      "unknownValid": 563,
+      "unsupportedInput": 22,
+      "valid": 763
+    }
+  }
+}
