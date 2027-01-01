@@ -83,20 +83,26 @@ class _Query:
         names = _columns(rest[0]) if rest else ()
         if base.type == "subquery":
             nested = _parts(base)
-            _need(alias and len(nested) >= 3 and nested[0].type == "(" and nested[-1].type == ")", _LAYOUT)
-            return _key(alias), self.layout(nested[1:-1], export=True, names=names)
-        name = _ref(base)
-        owner = _key(alias) if alias else name
+            _need(len(nested) >= 3 and nested[0].type == "(" and nested[-1].type == ")", _LAYOUT)
+            return self.derived_name(alias, relation), self.layout(nested[1:-1], export=True, names=names)
+        name = self.table_name(base)
+        owner = _key(alias) if alias else name.rsplit(b".", 1)[-1]
         if name not in self.ctes:
             return owner, self.table(base, owner, names, relation)
         cols = self.ctes[name]
         if names:
             # A relation alias can rename a prefix of an ordered CTE heading.
-            _need(len(names) <= len(cols), _LAYOUT)
+            _need(isinstance(cols, dict) and len(names) <= len(cols), _LAYOUT)
             cols = _distinct((names[i] if i < len(names) else proof,
                               (value, frame, names[i] if i < len(names) else proof))
                              for i, (value, frame, proof) in enumerate(cols.values()))
         return owner, cols
+
+    def derived_name(self, alias, relation):
+        return _key(alias)
+
+    def table_name(self, base):
+        return _ref(base)
 
     def table(self, base, owner, names, relation):
         _need(names and owner == self.boundary, "SQL source has no declared columns")
@@ -106,10 +112,7 @@ class _Query:
         self.blocks += 1
         _budget(self.blocks <= 8, _LIMIT)
         _need(_kinds(parts) in (("select", "from"), ("select",)), _LAYOUT)
-        select = parts[0]
-        _need(_kinds(_parts(select)) == ("keyword_select", "select_expression"), _LAYOUT)
-        terms = _terms(select)
-        _need(1 <= len(terms) <= self.width and len(names) <= len(terms), _LAYOUT)
+        terms = self.terms(parts[0])
         if boundary:
             _need(len(names) == len(terms), _LAYOUT)
             if len(parts) == 2:
@@ -121,21 +124,33 @@ class _Query:
                 _ref(tables[0])
             return self.bind(boundary, names)
         scope = self.source(parts[1] if len(parts) == 2 else None)
-        outputs = []
-        for i, term in enumerate(terms):
-            expr = term.child_by_field_name("value")
-            alias = term.child_by_field_name("alias")
-            tokens = _parts(term)
-            _need(tokens == (expr,) or alias and (tokens == (expr, alias) or
-                  len(tokens) == 3 and tokens[0] == expr and tokens[1].type == "keyword_as"
-                  and tokens[2] == alias), _LAYOUT)
-            name = names[i] if i < len(names) else alias
-            if not name and expr.type == "field":
-                name = expr.child_by_field_name("name")
-            outputs.append((name, (expr, scope, name or term)))
-        if export:
-            return _distinct(outputs)
-        return [value for _, value in outputs]
+        return self.project(terms, scope, names, export)
+
+    def terms(self, select):
+        _need(_kinds(_parts(select)) == ("keyword_select", "select_expression"), _LAYOUT)
+        terms = _terms(select)
+        _need(1 <= len(terms) <= self.width, _LAYOUT)
+        return terms
+
+    def term(self, term, scope):
+        expr = term.child_by_field_name("value")
+        alias = term.child_by_field_name("alias")
+        tokens = _parts(term)
+        _need(expr and (tokens == (expr,) or alias and (tokens == (expr, alias) or
+              len(tokens) == 3 and tokens[0] == expr and tokens[1].type == "keyword_as"
+              and tokens[2] == alias)), _LAYOUT)
+        if not alias and expr.type == "field":
+            alias = expr.child_by_field_name("name")
+        return expr, scope, alias or term
+
+    def project(self, terms, scope, names, export):
+        return self.heading_values([self.term(term, scope) for term in terms], names, export)
+
+    def heading_values(self, values, names, export):
+        _need(len(names) <= len(values), _LAYOUT)
+        outputs = [(v, frame, names[i] if i < len(names) else alias)
+                   for i, (v, frame, alias) in enumerate(values)]
+        return _distinct((v[2], v) for v in outputs) if export else outputs
 
     def body(self, parts):
         if parts and parts[0].type == "keyword_with":

@@ -92,12 +92,42 @@ def _relations(node):
             return
 
 
+def _qualified(reference):
+    parts = _parts(reference)
+    _need(reference.type == "object_reference" and _kinds(parts) in {
+        ("identifier",), ("identifier", ".", "identifier")}, _SCOPE)
+    return b".".join(_key(item) for item in parts[::2])
+
+
+def _lookup(scope, qualifier):
+    name = _qualified(qualifier)
+    source = scope.get(name.rsplit(b".", 1)[-1])
+    if b"." in name:
+        _need(isinstance(source, Node) and _qualified(source) == name
+              and source.parent.child_by_field_name("alias") is None, _SCOPE)
+    _need(source is not None, _SCOPE)
+    return source
+
+
+def _bare_select(parts):
+    while len(parts) >= 3 and parts[0].type == "(" and parts[-1].type == ")":
+        parts = parts[1:-1]
+    return parts
+
+
 class _Lineage(_Query):
     width = 32
 
     def __init__(self, file):
         super().__init__(file, None)
         self.merged = 0
+        self.visible = {}
+
+    def derived_name(self, alias, relation):
+        return _key(alias) if alias else relation
+
+    def table_name(self, base):
+        return _qualified(base)
 
     def table(self, base, owner, names, relation):
         _need(not names, "physical column renaming needs a catalog")
@@ -111,17 +141,59 @@ class _Lineage(_Query):
                 _need(owner not in scope, "duplicate SQL relation alias")
                 _budget(len(scope) < 8, _LIMIT)
                 scope[owner] = value
+        self.visible[id(scope)] = self.ctes.copy()
         return scope
 
+    def terms(self, select):
+        parts = _parts(select)
+        _need(_kinds(parts) in {("keyword_select", "select_expression"),
+                                ("keyword_select", "keyword_distinct", "select_expression")}, _SCOPE)
+        terms = _items(_parts(parts[-1]), "term")
+        _budget(len(terms) <= self.width, _LIMIT)
+        return terms
+
+    def project(self, terms, scope, names, export):
+        values = []
+        for term in terms:
+            value, frame, alias = self.term(term, scope)
+            if value.type == "all_fields":
+                _need(alias == term, _SCOPE)
+                parts = _parts(value)
+                if _kinds(parts) == ("*",):
+                    sources = list(scope.values())
+                    _need(sources, _SCOPE)
+                else:
+                    _need(_kinds(parts) == ("object_reference", ".", "*"), _SCOPE)
+                    sources = [_lookup(scope, parts[0])]
+                for source in sources:
+                    if isinstance(source, Node):
+                        # An outer named read can cross a transparent wildcard.
+                        # Never invent a complete heading for a physical table.
+                        _need(export and len(terms) == len(sources) == 1 and not names,
+                              "physical wildcard needs a catalog")
+                        return source
+                    _budget(len(values) + len(source) <= self.width, _LIMIT)
+                    values.extend(source.values())
+            else:
+                if alias == term and value.type == "invocation":
+                    call = _parts(value)
+                    _need(call, _EXPR)
+                    _ref(call[0])
+                    alias = _parts(call[0])[0]
+                values.append((value, frame, alias))
+            _budget(len(values) <= self.width, _LIMIT)
+        return self.heading_values(values, names, export)
+
     def layout(self, parts, *, export=False, names=(), boundary=None):
+        parts = _bare_select(parts)
         if _kinds(parts) != ("set_operation",):
             return super().layout(parts, export=export, names=names)
         # UNION takes its headings from the first arm, and its values by ordinal.
         tail, arms = _parts(parts[0]), []
         while True:
-            _need(tail and tail[0].type == "select", _SCOPE)
-            n = 2 if _kinds(tail[1:2]) == ("from",) else 1
-            arm = super().layout(tail[:n], names=() if arms else names)
+            _need(tail, _SCOPE)
+            n = next((i for i, t in enumerate(tail) if t.type == "keyword_union"), len(tail))
+            arm = super().layout(_bare_select(tail[:n]), names=() if arms else names)
             _need(not arms or len(arms[0]) == len(arm), _SCOPE)
             arms.append(arm)
             tail = tail[n:]
@@ -139,7 +211,7 @@ class _Lineage(_Query):
             raw = _parts(parts[0])
             _need(_kinds(raw[:3]) == ("keyword_insert", "keyword_into", "object_reference"), _SCOPE)
             target, parts = raw[2], raw[3:]
-            _ref(target)
+            _qualified(target)
             if parts and parts[0].type == "list":
                 names, parts = _columns(parts[0]), parts[1:]
                 _distinct((name, None) for name in names)
@@ -155,7 +227,7 @@ class _Lineage(_Query):
             source = next(iter(scope.values()))
         else:
             _need(_kinds(parts) == ("object_reference", ".", "identifier"), _SCOPE)
-            source = scope.get(_ref(parts[0]))
+            source = _lookup(scope, parts[0])
         key = _key(parts[-1])
         _need(source is not None, _SCOPE)
         if isinstance(source, Node):
@@ -163,6 +235,35 @@ class _Lineage(_Query):
         _need(key in source, _SCOPE)
         value, inner, _ = source[key]
         return self.resolve(value, inner, depth+1)
+
+    def scalar(self, node, outer):
+        parts = _parts(node)
+        _need(len(parts) >= 3 and parts[0].type == "(" and parts[-1].type == ")", _EXPR)
+        body = parts[1:-1]
+        _need(_kinds(body) in (("select",), ("select", "from")), _EXPR)
+        # Lazy expansion must not see later siblings in a WITH list.
+        saved = self.ctes
+        try:
+            self.ctes = self.visible[id(outer)]
+            terms = self.layout(body)
+        finally:
+            self.ctes = saved
+        _need(len(terms) == 1, _EXPR)
+        value, frame, _ = terms[0]
+        if len(body) == 1:
+            return value, outer
+        # Assume the ordinary single-row aggregates only. An unqualified
+        # read from an unknown inner schema might refer to an outer field.
+        _need(value.type == "invocation" and _ref(_parts(value)[0]) in {
+            b"min", b"max", b"sum", b"avg", b"count"}, _EXPR)
+        _need(not any(t.type == "group_by" for t in _parts(body[1])), _EXPR)
+        if outer:
+            stack = [value]
+            while stack:
+                item = stack.pop()
+                _need(item.type != "subquery" and (item.type != "field" or len(_parts(item)) == 3), _SCOPE)
+                stack.extend(item.named_children)
+        return value, frame
 
     def resolve(self, value, scope, depth=0):
         _budget(depth <= 32, _LIMIT)
@@ -173,6 +274,8 @@ class _Lineage(_Query):
         self.ids[value] = None
         if isinstance(value, _Branches):
             items = ((v, s) for v, s, _ in value.values)
+        elif value.type == "subquery":
+            items = (self.scalar(value, scope),)
         elif value.type == "field":
             result = self.field(value, scope, depth)
             self.ids[value] = result

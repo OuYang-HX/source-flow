@@ -80,6 +80,42 @@ class SQLLineage(TestCase):
             req = Request(FILE, len(before), len(before+body), FACT)
             self.assertEqual(inspector.decide(req).to_dict()["reason"], "unsupported")
 
+    def test_only_expand_known_headings(self):
+        sql = ("WITH p AS (SELECT red AS tone, blue FROM ink) "
+               "SELECT t.*, 0 AS light FROM (SELECT p.* FROM p) t(color)")
+        self.assertEqual(view(sql)[2], [("color", {("ink", "red")}), ("blue", {("ink", "blue")}),
+                                       ("light", set())])
+        sql = "WITH p AS (SELECT a.* FROM studio.ink a) SELECT p.red AS hue FROM p"
+        self.assertEqual(view(sql)[2], [("hue", {("studio.ink", "red")})])
+        self.assertEqual(view("SELECT red FROM (SELECT * FROM ink)")[2], [("red", {("ink", "red")})])
+        for sql in ("WITH p AS (SELECT * FROM ink) SELECT * FROM p",
+                    "WITH p AS (SELECT * FROM ink) SELECT red FROM p c(red)",
+                    "SELECT x FROM (SELECT i.*, 0 AS x FROM ink i) d",
+                    "SELECT missing.* FROM (SELECT red FROM ink) p"):
+            self.assertEqual(ask(sql)["reason"], "unsupported")
+
+    def test_namespace_and_set_arms(self):
+        sql = "INSERT INTO art.sheet SELECT DISTINCT studio.ink.red FROM studio.ink"
+        self.assertEqual(view(sql), ("art.sheet", False, [("red", {("studio.ink", "red")})]))
+        sql = "INSERT INTO page (SELECT red FROM t) UNION ALL (SELECT y FROM dye)"
+        self.assertEqual(view(sql)[2], [("red", {("t", "red"), ("dye", "y")})])
+        for sql in ("SELECT studio.ink.red FROM studio.ink i", "SELECT a.ink.red FROM b.ink",
+                    "SELECT ink.red FROM a.ink, b.ink", "SELECT a.ink.red FROM a.ink ink"):
+            self.assertEqual(ask(sql)["reason"], "unsupported")
+
+    def test_scalar_scope_and_deferred_resolution(self):
+        sql = ("SELECT MAX(t.x), (SELECT t.y) AS shade, "
+               "(SELECT SUM(p.w) FROM paper p WHERE p.z=t.y) AS total FROM ink t")
+        self.assertEqual(view(sql)[2], [("MAX", {("ink", "x")}), ("shade", {("ink", "y")}),
+                                       ("total", {("paper", "w")})])
+        sql = ("WITH s AS (SELECT (SELECT MIN(p.h) FROM paper p) AS code FROM ink), "
+               "paper AS (SELECT x AS h FROM canvas) SELECT code FROM s")
+        self.assertEqual(view(sql)[2], [("code", {("paper", "h")})])
+        for query in ("SELECT MAX(w) FROM paper", "SELECT x,y", "SELECT MAX(i.w) FROM paper i GROUP BY i.code",
+                      "SELECT MAX(t.x) FROM paper p"):
+            sql = "SELECT (" + query + ") AS total FROM ink t"
+            self.assertEqual(ask(sql)["reason"], "unsupported")
+
     def test_work_limit(self):
         branches = " UNION ALL ".join("SELECT x FROM ink" for _ in range(9))
         self.assertEqual(ask(branches)["reason"], "exhausted")
