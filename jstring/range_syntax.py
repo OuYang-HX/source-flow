@@ -62,7 +62,8 @@ class Lower:
                  "select one complete direct call")
         limit(fn.descendant_count<=2048)
         params = parameters(fn,lang)
-        need(1<=len(params)<=8 if inner or self.target is None else len(params)==1,
+        root = callee is not None and not inner
+        need(len(params)<=1 if root else 1<=len(params)<=8 if inner or self.target is None else len(params)==1,
              "unexpected integer procedure arity")
         try:
             body = _signature(fn,lang,params,procedure=self.target is not None and context not in ("return","tail"),
@@ -91,7 +92,7 @@ class Lower:
                      "unconfirmed variable binding")
                 pending.extend(children(part))
         self.formals = [position(param) for param in params]
-        self.parameter = self.formals[0]
+        self.parameter = self.formals[0] if params else None
         self.ids = {_name(param):i for i,param in enumerate(params)}
         self.arity = len(params)
         need(len(self.ids)==self.arity,"ambiguous parameter binding")

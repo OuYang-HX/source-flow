@@ -171,6 +171,7 @@ def _fact_summary(side: dict) -> dict:
         if (name in ("guarded_range","condition_state") and fact["complete"]
                 and fact["policy"].get("callers")=="snapshot"):
             from .range_links import path as checked_path
+            info["inputCountByRoute"] = fact["inputCountByRoute"]
             info["callerSites"] = [[dict(file=checked_path(frame["sourceFile"]),line=frame["at"]["line"])
                                     for frame in route] for route in fact["routes"]]
         if name == "boolean_contract" and fact["complete"]:

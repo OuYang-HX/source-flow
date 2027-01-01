@@ -76,10 +76,10 @@ def _inside(owner,point):
     return outer["start"]<inner["start"]<inner["end"]<=outer["end"]
 
 
-def _frame(frame,site,path):
+def _frame(frame,site,path,*,allow_empty=False):
     from .review_observations import _point
     owner,params = frame["owner"],frame["parameters"]
-    need(_point(owner,path) and type(params) is list and 1<=len(params)<=8)
+    need(_point(owner,path) and type(params) is list and int(not allow_empty)<=len(params)<=8)
     need(_point(site,path) and _inside(owner,site))
     last = owner["byteOffset"]["start"]
     for point in params:
@@ -117,11 +117,12 @@ def inspect(evidence,path,policy,site,verify):
             need(identity not in occupied)
             occupied.append(identity)
             need(type(frame["expected"]) is int and frame["expected"]==expected)
-            expected = _frame(frame,frame["at"],source)
+            expected = _frame(frame,frame["at"],source,
+                              allow_empty=policy["callers"]=="snapshot" and frame is route[0])
             calls.extend(verify(frame["program"],frame["at"]["byteOffset"],source,policy.get("helpers"),
                                 expected_arity=frame["expected"]))
         key = tuple((f.get("sourceFile",path),f["at"]["byteOffset"]["start"]) for f in route)
-        need(key not in seen and expected==1,"duplicate or incomplete caller path")
+        need(key not in seen and expected in (0,1),"duplicate or incomplete caller path")
         seen.add(key)
     return calls
 
@@ -137,7 +138,8 @@ def solve(program,routes,contract,lang=None):
         if not parts:
             by_route.append(0)
             continue
-        result = summarize(parts,contract)
+        domain = contract if route[0]["parameters"] else dict(contract,minParameter=0,maxParameter=0)
+        result = summarize(parts,domain)
         results.append(result)
         by_route.append(result["reached"])
         pieces.extend([index,*piece] for piece in result["pieces"])
@@ -147,3 +149,19 @@ def solve(program,routes,contract,lang=None):
     return dict(**totals,minimum=min(r["minimum"] for r in results),maximum=max(r["maximum"] for r in results),
                 comparison="present" if totals["below"] or totals["above"] else "absent",
                 pieces=pieces,reachedByRoute=by_route)
+
+
+def publish(result,routes,policy):
+    """Do not report an artificial integer input for a call with no formals."""
+    constants = {i for i,route in enumerate(routes) if not route[0]["parameters"]}
+    size = policy["maxParameter"]-policy["minParameter"]+1
+    result["inputCountByRoute"] = [1 if i in constants else size for i in range(len(routes))]
+    for piece in result["pieces"]:
+        if piece[0] in constants:
+            need(piece[1:3]==[0,0])
+            piece[1:3] = [None,None]
+    for key in ("firstTrue","firstFalse","firstUnknown","firstReached","firstNotReached",
+                "firstMismatch","firstZero"):
+        example = result.get(key)
+        if example and example["route"] in constants:
+            example["input"] = None

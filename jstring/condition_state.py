@@ -109,6 +109,14 @@ def _collect(policy,groups):
 
 
 def _solve(policy,evidence,lang):
+    result = _evaluate(policy,evidence,lang)
+    if policy.get("callers")=="snapshot":
+        from .range_callers import publish
+        publish(result,evidence["routes"],policy)
+    return result
+
+
+def _evaluate(policy,evidence,lang):
     if policy["property"]=="unreachable":
         from .range_arrival import solve
         return solve(policy,evidence,lang)

@@ -6,17 +6,51 @@ from .range_comparison import compare
 from .review_questions import select_question
 
 
-def _aligned(old,new):
-    # A source-order pairing of multiple callers is not evidence of identity.
-    if "routes" in old:
-        if len(old["routes"])!=1 or len(new["routes"])!=1:
-            return False
-        def route_key(f):
-            keys = ("sourceFile","sourceName","targetFile","targetName","expected")
-            return [tuple(step.get(k) for k in keys) for step in f["routes"][0]]
-        if route_key(old)!=route_key(new):
-            return False
-    return all(old.get(k)==new.get(k) for k in ("argumentIndex","context","extent","operator","beforeUsize"))
+def _routes(f):
+    """Use a chain of named declarations. Two calls along the same chain collide."""
+    result = {}
+    keys = ("sourceFile","sourceName","targetFile","targetName","expected")
+    for index,route in enumerate(f["routes"]):
+        key = tuple((len(s["parameters"]),*(s.get(k) for k in keys)) for s in route)
+        if key in result:
+            return None
+        result[key] = index
+    return result
+
+
+def _compare(old,new,policy):
+    if not all(old.get(k)==new.get(k) for k in ("argumentIndex","context","extent","operator","beforeUsize")):
+        return None
+    lo,hi = policy["minParameter"],policy["maxParameter"]
+    if "routes" not in old:
+        return compare(old["pieces"],new["pieces"],lo,hi)
+    if policy["callers"]!="snapshot" and (len(old["routes"])!=1 or len(new["routes"])!=1):
+        return None
+    before,after = _routes(old),_routes(new)
+    if before is None or after is None or before.keys()!=after.keys():
+        return None
+    totals = dict.fromkeys(("added","removed","different","same","neither"),0)
+    pairs = []
+    first = None
+    for key in sorted(before):
+        i,j = before[key],after[key]
+        empty = not old["routes"][i][0]["parameters"]
+
+        def pieces(f,index):
+            return [[0,0,*p[3:]] if empty else p[1:] for p in f["pieces"] if p[0]==index]
+
+        start,end = (0,0) if empty else (lo,hi)
+        diff = compare(pieces(old,i),pieces(new,j),start,end)
+        if diff["first"] is not None and empty:
+            diff["first"]["input"] = None
+        if len(before)==1:
+            return diff
+        if first is None and diff["first"] is not None:
+            first = dict(diff["first"],beforeRoute=i,afterRoute=j)
+        pairs.append(dict(beforeRoute=i,afterRoute=j,**{k:diff[k] for k in totals}))
+        for k in totals:
+            totals[k] += diff[k]
+    return dict(**totals,first=first,routePairs=pairs)
 
 
 def select_changes(report,question,changes=None):
@@ -28,15 +62,11 @@ def select_changes(report,question,changes=None):
 
     def delta(item):
         old,new = (item[s]["facts"][name] for s in ("before","after"))
-        if not _aligned(old,new):
-            return "alignment"
         policy = new["policy"]
         routed = "callers" in policy
-
-        def pieces(f):
-            return [p[1:] for p in f["pieces"]] if routed else f["pieces"]
-
-        result = compare(pieces(old),pieces(new),policy["minParameter"],policy["maxParameter"])
+        result = _compare(old,new,policy)
+        if result is None:
+            return "alignment"
         if result["first"] is None:
             return None
         if changes is not None:
@@ -46,7 +76,8 @@ def select_changes(report,question,changes=None):
                 from .range_visits import first_change
                 first_change(result["first"])
                 kind = "visits"
-            order = "column" if "column" in policy else "single-route" if routed else "parameter"
+            order = ("named-routes" if "routePairs" in result else "column" if "column" in policy else
+                     "single-route" if routed else "parameter")
             changes[id(item)] = dict(result,alignment=order,observation=kind)
         return "reachability" if result["added"] or result["removed"] else "value"
 

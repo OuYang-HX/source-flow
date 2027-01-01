@@ -234,7 +234,15 @@ class Machine:
         return states
 
     def parts(self,program,frames=()):
-        states = self.inputs()
+        if frames and not frames[0]["parameters"]:
+            need(self.contract.get("callers")=="snapshot","expected a parameterized entry")
+            need(self.contract.get("property")!="differs" and
+                 (self.contract.get("selection")!="formula" or self.contract.get("scale")==0),
+                 "the expected expression needs an entry parameter")
+            # A parameterless entry has one execution. Slot zero starts empty.
+            states = [(0,0,(None,)*32)]
+        else:
+            states = self.inputs()
         for frame in frames:
             self.next_arity = frame["expected"]
             self.reached = []

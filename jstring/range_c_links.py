@@ -30,6 +30,10 @@ def _signature(row):
     params = children(head[1])
     limit(len(params) <= 8)
     tokens = parts(head[1])
+    empty = (len(tokens) == 2 and not params or
+             len(tokens) == 3 and len(params) == 1 and params[0].text == b"void")
+    if definition and items[0].text == b"void" and empty:
+        return name, internal, (b"void", 0)
     need(params and len(tokens) == 2 * len(params) + 1 and tokens[0].type == "("
          and tokens[-1].type == ")" and tokens[1:-1:2] == params
          and all(t.type == "," for t in tokens[2:-1:2]), "expected fixed integer arity")

@@ -100,7 +100,7 @@ def _assumptions(policy):
         notes[0] = "one signed integer parameter per local root in the inclusive declared interval"
         notes[-1] = "counts describe local path and input pairs, not distinct outputs or executions"
         if policy["callers"]=="snapshot":
-            notes[0] = "one signed integer per snapshot root in the inclusive declared interval"
+            notes[0] = "one signed integer per snapshot root, or one invocation of a parameterless entry"
             notes[-1] = "counts describe path and input pairs in the explicitly supplied sources"
             notes.append("only resolved direct procedures in the chosen module scope, no external entries")
         else:
@@ -186,6 +186,8 @@ def describe(flow,file,node,unit,*,contract):
                 result = range_divisors.classify(result)
             if formula:
                 result = range_formula.classify(result,contract)
+            if contract.get("callers")=="snapshot":
+                range_callers.publish(result,routes,contract)
             evidence.update(selected)
             if helpers:
                 evidence["calls"] = calls
@@ -349,6 +351,8 @@ def check(f,side,path,*,change=False):
                 expected = range_divisors.classify(expected)
             if formula:
                 expected = range_formula.classify(expected,policy)
+            if policy.get("callers")=="snapshot":
+                range_callers.publish(expected,f["routes"],policy)
             need(digest(calls)==digest(f.get("calls",[])))
         need(digest(expected)==digest({k:f[k] for k in expected}))
         need(f["evidenceTag"]==digest({k:v for k,v in f.items() if k!="evidenceTag"}))

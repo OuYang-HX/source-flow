@@ -1,4 +1,4 @@
-# source-flow 0.272.0
+# source-flow 0.273.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -619,6 +619,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.273 固定入口与多路径 PR](docs/integer-callers.zh.md#无参入口和跨版对齐) 每条无参调用路径只计一次。用调用链身份对齐多条路径，并为无法消歧的重复调用保留复核。
 
 [0.272 从形参跨文件倒查](docs/integer-callers.zh.md) 由一条 ast-grep 捕获回到调用方，十种语法支持在调用链上组合守卫、多个实参和辅助函数返回。
 

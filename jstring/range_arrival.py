@@ -5,7 +5,7 @@ from .range_program import Machine, limit, merge
 def solve(policy,ev,lang):
     machine = Machine(dict(policy,selection="arrival",argument=0),lang)
     routed = "routes" in ev
-    low,high = policy["minParameter"],policy["maxParameter"]
+    possible = 0
     first = skipped = None
     pieces,counts = [],[]
     for index,frames in enumerate(ev.get("routes",[()])):
@@ -13,6 +13,9 @@ def solve(policy,ev,lang):
             return dict(route=index,input=x) if routed else dict(input=x)
 
         rows = machine.parts(ev["program"],frames)
+        low,high = ((0,0) if frames and not frames[0]["parameters"] else
+                    (policy["minParameter"],policy["maxParameter"]))
+        possible += high-low+1
         reached = 0
         cursor = low
         for a,b,_ in merge((a,b,None) for a,b,_ in rows):
@@ -30,5 +33,5 @@ def solve(policy,ev,lang):
     total = sum(counts)
     extra = dict(reachedByRoute=counts) if routed else {}
     return dict(property="unreachable",comparison="absent" if total else "present",
-                reached=total,notReached=(high-low+1)*len(counts)-total,
+                reached=total,notReached=possible-total,
                 firstReached=first,firstNotReached=skipped,pieces=pieces,**extra)

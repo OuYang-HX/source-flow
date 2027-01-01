@@ -22,10 +22,20 @@ uv run --no-sync python -m examples.linked_shade
 
 ## 怎么阅读路径
 
-* 从被选中的函数向上查找直接调用。每个入口有一个有界整数形参，中间过程可有一到八个位置参数。遇到 `paint(x,2*x)`，两个值一起进入下一帧，共享同一个原始 `x`。同一个过程的不同调用不会被交叉组合。
+* 从被选中的函数向上查找直接调用。入口可无参或有一个有界整数形参，中间过程可有一到八个位置参数。遇到 `paint(x,2*x)`，两个值一起进入下一帧，共享同一个原始 `x`。同一个过程的不同调用不会被交叉组合。
 * `routes` 按从入口到观察位置的方向列出调用。每帧有 `sourceFile`、`sourceName`、`targetFile`、`targetName`、调用位置与传参程序。`reachedByRoute` 分开统计各路径上的输入数。`reached` 统计路径与输入的组合。两条路径都能传入 3 时会分别计数。
 * [辅助函数](integer-helpers.zh.md)按声明所在的文件绑定。模型摘要 `callerSites` 列出每条路径的调用文件和行号，`helperSites` 单列求值所用的返回函数。
 * 当前快照是显式约定的分析范围。Java 支持纯方法类和显式导入，Go 按同目录同包，C 与 C++ 要求可见原型或定义，Python 和四种 ECMAScript 语法按相邻模块，Rust 需唯一的 `main.rs` 或 `lib.rs` 及其直接文件模块。多态派发、间接调用和外部入口未枚举。
 * 上限为八条路径、每条六层、128 个候选函数，另有文件与求解预算。没有确认到直接调用、存在不能解释的同名使用、递归、跨出支持范围或超预算时保留复核。结论只适用于提供的源码与指定输入域。不能由此推断整个部署的来源是否可控。
 
 [Java 调用链与 PR](../tests/test_range_reverse_java.py) · [Python 与 ECMAScript 导入](../tests/test_range_reverse_modules.py) · [Go、Rust、C 与 C++](../tests/test_range_reverse_native.py)
+
+## 无参入口和跨版对齐
+
+假设 `draw()` 调用 `view(2)`，另一个入口 `shade(x)` 调用 `view(x-10)`。当 x 取 10 到 12 时，合计四种输入情况，第一条路径占一种，第二条占三种。`inputCountByRoute` 和 `reachedByRoute` 分别说明每条路径有多少初始情况、多少抵达。无参入口的输入、区间首尾在 JSON 中均为 `null`。要求拿入口整数作参考的契约遇到无参入口会保留未知。
+
+`callers="snapshot"` 下，若每条路径的调用文件、声明名、目标文件、目标声明名和参数个数逐层唯一对应，`range-change` 和 `condition-change` 会按路径比较。同一源文件的方法调整顺序不影响结果。各路径的计数保留在 `integerChange.routePairs`，首个差异附带从零开始的 `beforeRoute` 和 `afterRoute`。两条调用链上的变化不会互相抵消。
+
+重名路径、只有一侧存在的入口和不能确定的绑定继续保留。普通顺序调用前面还有一次不能确认效果的调用时，后续到达也不能自行假设。旧的同文件模式仍不按源码顺序强行配对。
+
+[十种语法的无参入口](../tests/test_range_constant_roots.py) · [多路径配对与回放](../tests/test_range_route_changes.py)
