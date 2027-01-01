@@ -127,16 +127,7 @@ class _Path:
         if name in self.external:
             self.sites += len(sites)
             _bounded(len(self.events)<96 and self.sites<=256,"callback event limit exceeded")
-            if self.operation:
-                _check(name==self.operation and len(args)==1,"expected a unary callback operation")
-                self.number(args[0],env)
-                self.events.append(dict(sites=list(sites)))
-            else:
-                _check(len(args)==2,"expected a channel and a callback")
-                value = self.number(args[0],env)
-                fn = self.reference(args[1])
-                token = self.channels.setdefault(value,len(self.channels))
-                self.events.append(dict(channel=token,callback=position(fn),sites=list(sites)))
+            self.record(name,args,env,sites)
             return
         fn = self.functions.get(name)
         _check(fn is not None and fn not in stack,"unknown or recursive setup call")
@@ -149,6 +140,18 @@ class _Path:
         bindings = {k:self.number(a,env) for k,a in zip(keys,args,strict=True)}
         for row in body:
             self.visit(row,bindings,stack+(fn,),sites)
+
+    def record(self,name,args,env,sites):
+        if self.operation:
+            _check(name==self.operation and len(args)==1,"expected a unary callback operation")
+            self.number(args[0],env)
+            self.events.append(dict(sites=list(sites)))
+        else:
+            _check(len(args)==2,"expected a channel and a callback")
+            value = self.number(args[0],env)
+            fn = self.reference(args[1])
+            token = self.channels.setdefault(value,len(self.channels))
+            self.events.append(dict(channel=token,callback=position(fn),sites=list(sites)))
 
 
 def selected(events,span):

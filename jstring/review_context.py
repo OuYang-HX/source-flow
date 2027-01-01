@@ -442,6 +442,8 @@ def _fact_summary(side: dict) -> dict:
             from .review_routes import brief
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,
                         routes=brief(fact))
+            if fact["model"]=="callback-overlap":
+                info.update(protection=fact["protection"],matching=list(fact["matching"]))
         if name == "receiver_identity" and fact["complete"]:
             info.update(comparison=fact["comparison"], conditional=True, evidenceCount=len(fact["evidence"]))
         if name == "routine_profile" and fact["complete"]:
