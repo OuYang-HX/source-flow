@@ -7,12 +7,14 @@ from pathlib import Path
 
 from evaluation.cwe.replay import engine_digest
 from . import (atlas, branch_probe, call_observations as calls, helper_local_cases, native_cards_cases,
-               whole_panel as panel)
+               record_panel, whole_panel as panel)
 from .replay import _check, _json
 from .scaling import HERE, digest, read
 
 ROOT = HERE / "results" / "native_cards"
 QUEUE = "argument-dependency"
+RULES = {k: v for k, v in calls.RULES.items() if k in {"call-c", "call-cpp", "call-rs"}}
+SELECTOR = calls.finite_positions.render(RULES)
 MODELS = dict(notice=210, debug=215, error=209, card=359)
 
 
@@ -28,10 +30,10 @@ def tasks():
 
 
 def register():
-    paths = [Path(m.__file__) for m in (native_cards_cases, helper_local_cases, panel, panel.question_panel,
+    paths = [Path(m.__file__) for m in (native_cards_cases, helper_local_cases, record_panel, panel, panel.question_panel,
                                         panel.metric, calls, calls.finite_positions, calls.operands_probe)]
     return dict(scripts={p.name: digest(p) for p in (Path(__file__), *paths)}, cases=atlas._hash(tasks()),
-                selector=sha256(calls.SELECTOR).hexdigest(), models=MODELS)
+                selector=sha256(SELECTOR).hexdigest(), models=MODELS)
 
 
 def _witness(c, fact):
@@ -57,8 +59,9 @@ def layer(scores):
 
 def capture(folder):
     folder.mkdir(parents=True, exist_ok=False)
-    (folder / "calls.yml").write_bytes(calls.SELECTOR)
-    packet, times = panel.collect(tasks(), QUEUE)
+    (folder / "calls.yml").write_bytes(SELECTOR)
+    rows = tasks()
+    packet, times = record_panel.collect(rows, calls.population(rows), RULES, QUEUE)
     scores = score(packet)
     atlas._save(folder / "checks.json", dict(engine=engine_digest(), registration=register(), timesNs=times,
                 raw=branch_probe.save(folder / "replies.json.gz", packet), scores=atlas._hash(scores)))
@@ -69,7 +72,7 @@ def capture(folder):
 
 def observations(folder=ROOT):
     checks = read(folder / "checks.json")
-    _check(register() == checks["registration"] and (folder / "calls.yml").read_bytes() == calls.SELECTOR,
+    _check(register() == checks["registration"] and (folder / "calls.yml").read_bytes() == SELECTOR,
            "different contracts or rules")
     packet = branch_probe.load(folder / "replies.json.gz", checks["raw"])
     scores = score(packet)
