@@ -67,7 +67,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "boolean_descent": "4b9ac0bdf4e7cbc023e2b87486491dc1ca5dc6b42dba8903af9a27962f487851",
           "routed_text": "a2106ef2784952f507c472359c23fa4450f3190f98c2f5a79a3a90053e416dc1",
           "virtual_class": "cc65ddefd95bda7c9361a561deca799e24106ef778fde7a11776bdedfcbd9892",
-          "class_chart": "73e56d2e67e95f7630a75e36f610178d4361f702064d5a48441d2bf56c052d0a"}
+          "class_chart": "73e56d2e67e95f7630a75e36f610178d4361f702064d5a48441d2bf56c052d0a",
+          "paper_region": "d33c164dbe19a61bf2183128be705bd1bd3359faf3868ad41300781d42f22a83"}
 
 
 def measures(folder):

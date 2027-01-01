@@ -304,6 +304,15 @@ def _fact_summary(side: dict) -> dict:
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,
                         callerCases=fact["callerCases"], failed=failed, openParameters=fact["openParameters"],
                         arguments=[fact["nodes"][i]["site"]["byteOffset"] for i in fact["roots"]])
+        if name == "return_region" and fact["complete"]:
+            info.update(conditional=True, model=fact["model"], comparison=fact["comparison"],
+                        inputs=fact["inputs"], matching=len(fact["matching"]), regions=len(fact["regions"]))
+            if fact["matching"]:
+                row = fact["matching"][0]
+                index, offset = fact["positions"][row]
+                obj = fact["regions"][index]
+                info["example"] = dict(row=row, line=obj["site"]["line"], storage=obj["storage"],
+                                       extent=obj["extent"], offset=offset)
         if name == "class_hierarchy" and fact["complete"]:
             info.update(conditional=True, model=fact["model"], comparison=fact["comparison"],
                         depth=fact["depth"], children=fact["children"])

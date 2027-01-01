@@ -356,6 +356,13 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
             _int(obj["unit"], 1, 32767)
             _int(obj["extra"], 0, 32767)
         return describe, dict(obj)
+    if fact == "return_region":
+        from .return_region import _MODELS, describe
+        _shape(obj, "model", "minParameter", "maxParameter")
+        _require(type(obj["model"]) is str and obj["model"] in _MODELS, "expected automatic or element")
+        _require(_int(obj["minParameter"], -32767, 32767) <= _int(obj["maxParameter"], -32767, 32767),
+                 "expected ordered integer bounds")
+        return describe, dict(obj)
     if fact == "class_hierarchy":
         from .class_hierarchy import METRICS, POLICIES, describe
         model = obj.get("model")
@@ -1103,6 +1110,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         elif fact == "sql_output_segments":
             with strict_decisions():
                 answer = describe(view._ensure_flow(),file,node,view._unit(ev.root_of(file),lang),contract=requirement)
+        elif fact == "return_region":
+            with strict_decisions():
+                answer = describe(view, file, node, lang, contract=requirement)
         elif fact == "class_hierarchy":
             with strict_decisions():
                 answer = describe(view, file, node, lang, contract=requirement)

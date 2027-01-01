@@ -96,6 +96,9 @@ def _incomplete(facts, reason):
     if "object_sharing" in result:
         from .object_sharing import unknown
         result["object_sharing"] = unknown(reason)
+    if "return_region" in result:
+        from .return_region import unknown
+        result["return_region"] = unknown(reason)
     if "class_hierarchy" in result:
         from .class_hierarchy import unknown
         result["class_hierarchy"] = unknown(reason)
@@ -676,6 +679,9 @@ class Inspector:
         if key == "argument_relation":
             from .argument_relation import unknown
             return unknown("expected an explicit positional relation and integer domain")
+        if key == "return_region":
+            from .return_region import unknown
+            return unknown("expected a return model and integer input domain")
         if key == "class_hierarchy":
             from .class_hierarchy import unknown
             return unknown("expected a class model and applicable threshold")
