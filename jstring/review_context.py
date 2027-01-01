@@ -349,7 +349,11 @@ def _fact_summary(side: dict) -> dict:
                 info.update(layout=fact["layout"],bindings=fact["bindings"],writes=fact["writes"])
             if fact.get("annotations"):
                 info["annotations"] = fact["annotations"]
-        if name == "object_contract" and fact["complete"]:
+        if name == "object_contract" and fact["complete"] and fact.get("model") == "write-keys":
+            from .write_keys import brief
+            info.update(model=fact["model"], conditional=True, comparison=fact["comparison"],
+                        index=fact["index"], argument=fact["argument"]["byteOffset"], **brief(fact))
+        elif name == "object_contract" and fact["complete"]:
             info.update(model=fact["model"],conditional=True,comparison=fact["comparison"],
                         index=fact["index"],argument=fact["argument"]["byteOffset"],inputs=fact["inputs"],
                         reached=len(fact["reached"]),matching=len(fact["matching"]),

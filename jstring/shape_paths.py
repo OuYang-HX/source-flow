@@ -7,7 +7,7 @@ from .arguments import _at
 from .decision_errors import Exhausted, Unsupported
 from .direct_calls import IndexLimit, Unresolved, parameters
 from .predicates import parts
-from .shape_collections import Java, Go, _one, _set
+from .shape_collections import Java, Go, _one, _store
 from .shape_layout import name, positional
 from .shape_schema import DEPTH, limit, need
 from .shape_source import Reader, _NAME, _key
@@ -100,7 +100,7 @@ class _Script(Reader):
         else:
             obj,key = self._access(lhs,0)
             value = self.value(rhs)
-        _set(obj,key,value)
+        _store(self,stmt,obj,key,value)
         self.writes += 1
 
 
@@ -131,6 +131,8 @@ class Frame:
         else:
             reader = _Script(self.lang)
         reader.frame = self
+        if hasattr(run,"observe_key"):
+            reader.key_observer = run.observe_key
         reader.values.update(bindings)
         self.reader = reader
 
@@ -301,11 +303,14 @@ class Run:
         indices = self.contract["flow"]["booleanInputs"]
         need(len(formals)==len(set(formals)) and all(i<len(formals) for i in indices),
              "invalid input binding")
-        for flags in product((False,True),repeat=len(indices)):
+        for bindings in self.bindings(formals,indices):
             self.heap,self.trace,self.writes,self.value = {},[],0,_NEXT
-            bindings = {formals[i]:flag for i,flag in zip(indices,flags)}
             Frame(self,self.file,unit,formals,bindings).execute()
             yield self.value is not _NEXT,self.value,self.trace,self.writes
+
+    def bindings(self,formals,indices):
+        for flags in product((False,True),repeat=len(indices)):
+            yield {formals[i]:flag for i,flag in zip(indices,flags,strict=True)}
 
     def helpers(self):
         return [dict(call=_at(f,c),target=_at(t,unit)) for f,c,t,unit in self.events]

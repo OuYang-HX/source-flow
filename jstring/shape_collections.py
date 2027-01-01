@@ -29,6 +29,12 @@ def _set(collection,key,value):
     limit(len(collection)<=WIDTH)
 
 
+def _store(reader,stmt,target,key,value):
+    _set(target,key,value)
+    if type(target) is dict and hasattr(reader,"key_observer"):
+        reader.key_observer(reader.frame.file,stmt,target,key)
+
+
 def _put(mapping,key,value):
     need(type(key) is str and key not in mapping,"duplicate or non-text key")
     mapping[key] = value
@@ -82,9 +88,10 @@ class Java(Locals):
         op = name(n.child_by_field_name("name"))
         args = [self.value(v,0) for v in positional(n,self.lang)]
         if op=="clear" and not args:
+            need(not hasattr(self,"key_observer"),"bulk removal is not a single key write")
             target.clear()
         elif type(target) is dict and op=="put" and len(args)==2:
-            _set(target,*args)
+            _store(self,stmt,target,*args)
         elif type(target) is list and op=="add" and len(args)==1:
             target.append(args[0])
         elif type(target) is list and op=="set" and len(args)==2:
@@ -173,7 +180,7 @@ class Go(Locals):
             need(lhs.type=="index_expression")
             access = parts(lhs)
             need(len(access)==4)
-            _set(self.local(access[0]),self.value(access[2],0),rhs)
+            _store(self,stmt,self.local(access[0]),self.value(access[2],0),rhs)
 
     def value(self,node,depth):
         self.spend(depth)

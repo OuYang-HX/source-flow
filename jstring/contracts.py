@@ -405,6 +405,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
         from .value_schema import bind, describe
         return describe, bind(obj)
     if fact == "object_contract":
+        if obj.get("model") == "write-keys":
+            from .write_keys import bind, describe
+            return describe,bind(obj)
         from .object_contract import bind, describe
         return describe,bind(obj)
     if fact == "class_hierarchy":

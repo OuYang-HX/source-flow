@@ -135,6 +135,9 @@ def check(f,side,path):
     if f.get("comparison")=="present":
         return "match",None
     try:
+        if f.get("model")=="write-keys":
+            from .write_keys import verify
+            return None,verify(f,side,path)
         return None,_verify(f,side,path)
     except (Unsupported,TypeError,ValueError,KeyError,RecursionError):
         return "unverified",None

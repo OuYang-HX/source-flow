@@ -25,7 +25,7 @@ _FIELDS = {
     "return_region": {"model","minParameter","maxParameter"},
     "loop_progress": {"model","minParameter","maxParameter","maximum","operation","summary"},
     "value_schema": {"index","schema","layout","constructors","flow"},
-    "object_contract": {"model","index","flow"},
+    "object_contract": {"model","index","flow","keyInputs","allowedKeys"},
     "class_hierarchy": {"model","maximum","base","method","arity"},
     "call_progress": {"model"},
     "event_requirement": {"target","initial","events","allowed","booleanInputs","classify","helpers"},

@@ -83,7 +83,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "ribbon_callback": "a0018a023797feaa8ca9f1129e61d49fea7d5ab15caa2ce158c527916cb12475",
           "pigment_callback": "9917c365711df24e3c121279df95c7b764a9a173232d2ade61be3f1bb5ff2ccf",
           "dial_choice": "b7ea9a39fe55df8f82fcaf765cab8edf8037985f70d49e90f1d654c7d61db4e0",
-          "choice_column": "971f18dd3a939f7d8c9ceba0449944e7807de9285bfc7574b8fc981daf2d64ab"}
+          "choice_column": "971f18dd3a939f7d8c9ceba0449944e7807de9285bfc7574b8fc981daf2d64ab",
+          "key_write": "776d949f5ccbec21f5ebe04ab652038aacf2ed2db72c1337eeb0960aa2f77b75"}
 
 
 def measures(folder):
