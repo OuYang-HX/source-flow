@@ -39,6 +39,8 @@ class Machine:
         self.lang = lang
         self.finite = contract.get("arithmetic")=="finite"
         self.work = 16384
+        self.series = {}
+        self.visits = 0
         self.reached = []
         self.next_arity = None
 
@@ -193,6 +195,10 @@ class Machine:
                     for state in states:
                         self.term(step["value"],state)
                 return []
+            elif op=="visit":
+                from .range_visits import record
+                need(control is not None and returns is None and self.next_arity is None)
+                record(self,step,states,depth)
             elif op=="observe":
                 need(returns is None)
                 args = step["arguments"]
@@ -240,7 +246,12 @@ class Machine:
         return merge(self.reached)
 
     def solve(self,program):
-        return summarize(self.parts(program),self.contract)
+        parts = self.parts(program)
+        if "observer" in self.contract:
+            from .range_visits import summarize_visits
+            need(not parts)
+            return summarize_visits(self)
+        return summarize(parts,self.contract)
 
 
 def summarize(parts,contract):

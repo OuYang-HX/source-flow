@@ -42,11 +42,12 @@ class Expansion:
 
 
 class Lower:
-    def __init__(self,fn,lang,node,*,expansion=None,stack=(),inner=False,focus=None,context=None):
+    def __init__(self,fn,lang,node,*,expansion=None,stack=(),inner=False,focus=None,context=None,observer=None):
         self.lang,self.node = lang,node
         self.shared = expansion or Expansion(None)
         self.stack = (*stack,fn)
         self.focus,self.context = focus,context
+        self.observer = observer
         self.target = node.parent if node is not None and focus is None else node
         if context=="condition" and lang in ("rust","c","cpp") and node.parent.type=="expression_statement":
             self.target = node.parent
@@ -222,8 +223,15 @@ class Lower:
                         elif self.lang!="python":
                             need(key not in self.ids,"ambiguous initializer")
                 self.calls += 1
-                code.append(dict(op="observe",at=position(self.node),arguments=[self.operand(a) for a in args],
+                if self.observer is not None:
+                    need(nesting and self.focus is None and name==self.observer.encode(),
+                         "expected the declared observer in a bounded loop")
+                    extra["observer"] = self.observer
+                action = "visit" if self.observer is not None else "observe"
+                code.append(dict(op=action,at=position(self.node),arguments=[self.operand(a) for a in args],
                                  locations=[position(a) for a in args],**extra))
+                if action=="visit":
+                    continue
                 break
             helper = self.target is None
             if self.shared.finite:
@@ -233,6 +241,8 @@ class Lower:
                     break
                 if loop:=range_loops.lower_loop(self,row,depth,nesting):
                     code.append(loop)
+                    if self.observer is not None and not nesting and _contains(row,self.target):
+                        break
                     continue
                 if change:=range_loops.update(self,row):
                     code.append(change)
@@ -257,7 +267,8 @@ class Lower:
                 code.append(self.store(row,depth))
                 continue
             test,_,yes,no = decision
-            inside = not helper and _contains(row,self.target)
+            # Inside an observed loop both arms and the suffix can affect later visits.
+            inside = not helper and _contains(row,self.target) and not (self.observer and nesting)
 
             def arm(seq):
                 if inside and not any(_contains(child,self.target) for child in seq):

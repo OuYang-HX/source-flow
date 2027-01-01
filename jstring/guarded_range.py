@@ -32,6 +32,13 @@ def bind(obj):
     if "arithmetic" in obj:
         _require(mode!="where" and obj["arithmetic"]=="finite","expected finite integer arithmetic")
         fields.append("arithmetic")
+    if "observer" in obj:
+        import re
+        marker = obj["observer"]
+        _require(mode in ("argument","capture") and obj.get("arithmetic")=="finite" and
+                 "callers" not in obj and type(marker) is str and re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,63}",marker),
+                 "expected a named direct observer in one finite procedure")
+        fields.append("observer")
     _shape(obj,"selection",*fields,*limits,*extra)
     for key in extra:
         _require(obj[key]=="locals","expected same-file integer calls")
@@ -104,6 +111,10 @@ def _assumptions(policy):
         notes.append("zero-based index before any Rust usize conversion, not runtime failure semantics")
     if policy["selection"]=="divisor":
         notes.append("zero right operand only, no evaluation of division or remainder")
+    if "observer" in policy:
+        notes[1] = "structured bounded loops and local integer writes, no external mutation or preprocessing"
+        notes[3] = "reached counts initial inputs, below and above count ordered visits"
+        notes.append("the selected observer is assumed to return normally without effects")
     if "arithmetic" in policy:
         notes.append("all declared integers checked individually, no fractional or signed-zero distinction")
     return notes
@@ -144,7 +155,7 @@ def describe(flow,file,node,unit,*,contract):
                     selected["expressionSite"] = position(expr)
             context = selected.get("context")
             lower = Lower(unit.node,unit.lang,call,expansion=shared,inner=upward,
-                          focus=expr if context else None,context=context)
+                          focus=expr if context else None,context=context,observer=contract.get("observer"))
             if contract["selection"]=="element":
                 from . import range_elements
                 execution,info = range_elements.bind(lower,node,execution)
@@ -154,7 +165,8 @@ def describe(flow,file,node,unit,*,contract):
                 execution,info = range_divisors.bind(lower,node,execution)
                 selected.update(info)
             program = lower.program()
-            calls = _program_sites(program,position(call)["byteOffset"],file,helpers,context=context) if helpers else []
+            calls = _program_sites(program,position(call)["byteOffset"],file,helpers,context=context,
+                                   observer=contract.get("observer")) if helpers else []
             if upward:
                 from . import range_callers
                 routes = range_callers.lower_routes(unit.node,unit.lang,table,shared,lower.arity)
@@ -196,7 +208,7 @@ def _preludes(test,depth=0):
             yield from _preludes(part,depth+1)
 
 
-def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,context=None):
+def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,context=None,observer=None):
     from .review_observations import _point
     invocations = []
     stack = [(program,(),0)]
@@ -228,10 +240,13 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
                 stack.append((step["body"],(*parents,target),0))
             elif step["op"]=="return":
                 need(parents and step is code[-1])
-            elif step["op"]=="observe":
-                need(not parents and not nesting)
+            elif step["op"] in ("observe","visit"):
+                need(not parents and step["at"]["byteOffset"]==site)
+                if observer is None:
+                    need(step["op"]=="observe" and not nesting and step is code[-1] and "observer" not in step)
+                else:
+                    need(step["op"]=="visit" and nesting and step["observer"]==observer and context is None)
                 calls += 1
-                need(step["at"]["byteOffset"]==site and step is code[-1])
                 points = step["locations"]
                 need(type(points) is list and len(points)==len(step["arguments"]))
                 need(expected_arity is None or len(points)==expected_arity)
@@ -307,7 +322,7 @@ def check(f,side,path,*,change=False):
                 from . import range_divisors
                 execution = range_divisors.verify(f,path,side["language"],execution)
             calls = _program_sites(f["program"],site["byteOffset"],path,"helpers" in policy,
-                                   capture=capture,context=f.get("context"))
+                                   capture=capture,context=f.get("context"),observer=policy.get("observer"))
             if "callers" in policy:
                 from . import range_callers
                 need("parameter" not in f)

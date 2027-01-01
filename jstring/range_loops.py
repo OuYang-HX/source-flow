@@ -59,7 +59,7 @@ def lower_loop(lower,row,depth,nesting):
     if not counted and expr.type!={"rust":"while_expression","go":"for_statement"}.get(lang,"while_statement"):
         return None
     limit(nesting<4)
-    if lower.target is not None:
+    if lower.target is not None and lower.observer is None:
         need(not (row.start_byte<=lower.target.start_byte and lower.target.end_byte<=row.end_byte),
              "observation inside repeated execution")
     if counted:

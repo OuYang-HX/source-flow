@@ -41,6 +41,10 @@ def select_changes(report,question,changes=None):
         if changes is not None:
             kind = ("arrival" if policy.get("property")=="unreachable" else "truth" if name=="condition_state" else
                     {"where":"admission","divisor":"divisor","element":"index"}.get(policy["selection"],"value"))
+            if "observer" in policy:
+                from .range_visits import first_change
+                first_change(result["first"])
+                kind = "visits"
             order = "column" if "column" in policy else "single-route" if routed else "parameter"
             changes[id(item)] = dict(result,alignment=order,observation=kind)
         return "reachability" if result["added"] or result["removed"] else "value"
