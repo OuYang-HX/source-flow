@@ -44,6 +44,15 @@ class Completion(JavaExceptions, Steps, Members):
         _limit(len(self.heap)<32,"completion heap limit exceeded")
         return super().allocate(frame,node,depth)
 
+    def implicit_outer(self, frame, enclosing):
+        # None in the enclosure table records a known lexical link to
+        # the unmaterialized entry receiver. Carry the link, never turn
+        # it into a heap address that could be dereferenced or compared.
+        if (frame.receiver in self.outers and self.outers[frame.receiver] is None
+                and self.metadata(frame.owner).enclosing == enclosing):
+            return None
+        return super().implicit_outer(frame, enclosing)
+
     def address(self, frame, node):
         return _Occurrence(frame.file,node,frame.context,self.visits[node,frame.context])
 
@@ -73,6 +82,29 @@ class Completion(JavaExceptions, Steps, Members):
         parsed = self.parse_integer(frame,node)
         if parsed is not NotImplemented:
             return parsed
+        base = node.child_by_field_name("object")
+        if base is None and frame.receiver in self.heap:
+            # Only a known allocation closes virtual dispatch. An observation
+            # inside an arbitrary instance method has no such receiver.
+            info = self.heap[frame.receiver][0]
+            name = _name(_field(node,"name"))
+            methods = info.methods.get(name, ())
+            if info.owner.node == frame.owner.node and len(methods)==1 and "static" not in _modifiers(methods[0]):
+                top = self.index.top(frame.owner)
+                _require(not self.index.base.static_competitor(top,name), "ambiguous implicit member")
+                return self.call_member(frame,node,depth,info,frame.receiver)
+        elif (frame.owner.node.parent.type=="class_body" and base is not None
+              and base.type=="identifier" and not frame.binding(base)):
+            # The ordinary resolver works at top level. Resolve an explicitly
+            # named class there only after excluding fields in the inner class.
+            info = self.metadata(frame.owner)
+            qualifier = _name(base)
+            _require(qualifier not in info.fields and qualifier not in info.shared,
+                     "shadowed type qualifier")
+            top = self.index.top(frame.owner)
+            target = self.index.method_group(top,qualifier,_name(_field(node,"name")))
+            _require(not isinstance(target,str) and len(target[1])==1,"unconfirmed qualified static method")
+            return self.call_member(frame,node,depth,self.metadata(target[0]),None)
         return super().invoke(frame,node,depth)
 
     def method(self, file, node):

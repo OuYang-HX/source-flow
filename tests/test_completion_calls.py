@@ -1,10 +1,31 @@
 """Completion under exact receiver calls, without a compiler or a JVM."""
 from unittest import TestCase
 
+from evaluation.quality import completion_heap_study as study
 from tests.test_completion_heap import FACT, POINT, query, relation, solve
 
 
 class CompletionCalls(TestCase):
+    def test_same_public_alias_matrix_with_more_control_evidence(self):
+        folder = study.HERE / "results" / "completion_calls"
+        current = study.observations(folder)
+        old = study.observations()
+        self.assertEqual(current["matrices"],old["matrices"])
+        self.assertEqual(current["lessons"],old["lessons"])
+        count = current["public"]
+        self.assertEqual((count["unreached"],count["exhausted"],count["unknown"]),(6,2,12))
+        # Check per-pair identities as well as the aggregate tables.
+        def answers(root):
+            packet = study.branch_probe.load(root/"replies.json.gz",study.read(root/"checks.json")["raw"])
+            return {key:study.prior._fact(item) for key,item in packet["public"].items()}
+        baseline, now = answers(study.ROOT), answers(folder)
+        self.assertEqual(now.keys(),baseline.keys())
+        for k, old_fact in baseline.items():
+            for key in ("pairs","paths","variables"):
+                self.assertEqual(now[k][key],old_fact[key])
+            if old_fact.get("controlComplete"):
+                self.assertEqual(now[k].get("outcomes"),old_fact.get("outcomes"))
+
     def test_receiver_is_the_current_allocation_across_recursive_calls(self):
         tile = ("Tile next; Tile pick(Tile a, int n){"
                 "if(n==0){ return next; } next=a; return pick(a,n-1); }")
@@ -41,6 +62,20 @@ class CompletionCalls(TestCase):
         ]:
             state,f = solve(body,extra,tile=tile)
             self.assertEqual((state,f["controlComplete"],f["paths"]),("exhausted",False,[]))
+
+    def test_unmaterialized_enclosure_can_be_forwarded_but_never_read(self):
+        prefix = ("class Mural { Mural owner; class Color {} class Brush { Color c; "
+                  "Brush(){ c=new Color(); ")
+        suffix = ("} } void paint(){ Brush x=new Brush(); Brush y=x; "+POINT+" } }")
+        f = query(prefix+suffix).answer["facts"][FACT]
+        self.assertEqual(relation(f),"must")
+        self.assertEqual([r["outer"] for r in f["enclosures"]],[None,None])
+        f = query(prefix+"Mural other=Mural.this; "+suffix).answer["facts"][FACT]
+        self.assertFalse(f["controlComplete"])
+        endless = ("class Mural { class Brush {Brush more; Brush(){ more=new Brush(); }} "
+                   "void paint(){Brush x=new Brush(); "+POINT+"}}")
+        f = query(endless).answer["facts"][FACT]
+        self.assertEqual((f["status"],f["controlComplete"]),("exhausted",False))
 
     def test_qualified_static_call_from_nested_owner_preserves_effects(self):
         extra = ("private static void coat(Tile a, Tile b){a.next=b;}"

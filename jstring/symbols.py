@@ -249,6 +249,10 @@ class Symbols:
             return "unsupported generic type"
         return target
 
+    def static_competitor(self, owner: Owner, name: str) -> bool:
+        root = owner.node.parent
+        return (root, "*") in self._static or (root, name) in self._static
+
     def unambiguous_local_receiver(self, owner: Owner, spelling: str) -> bool:
         """A new instance lookup must not reinterpret a shadowed class or field."""
         node, root = owner.node, owner.node.parent

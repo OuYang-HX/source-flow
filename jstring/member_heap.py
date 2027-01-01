@@ -54,6 +54,13 @@ class Members(_Query):
         if self.index.top(source) != self.index.top(owner):
             _visible(source, owner, member)
 
+    def implicit_outer(self, frame, enclosing):
+        if frame.owner.node == enclosing:
+            return frame.receiver
+        outer = self.outers.get(frame.receiver)
+        _require(outer is not None, "unknown enclosing instance")
+        return outer
+
     def allocate(self, frame, node, depth):
         hint, params = _field(node, "type"), _field(node, "arguments")
         items = children(node)
@@ -75,9 +82,7 @@ class Members(_Query):
             if outer is None:
                 _require(frame.unit is not None and "static" not in _modifiers(frame.unit.node),
                          "no implicit enclosing receiver")
-                outer = (frame.receiver if frame.owner.node == info.enclosing else self.outers.get(frame.receiver))
-                _require(outer is not None or frame.owner.node == info.enclosing and frame.receiver is None,
-                         "unknown enclosing instance")
+                outer = self.implicit_outer(frame, info.enclosing)
             if outer is not None:
                 _require(self.heap[outer][0].owner.node == info.enclosing, "incompatible enclosing class")
             self.outers[self.address(frame, node)] = outer
@@ -157,14 +162,17 @@ class Members(_Query):
         _require(base.type in ("this", "identifier"), "expected a direct local receiver")
         ref = self.expr(frame, base, depth+1)
         _require(isinstance(ref, _REFS) and ref in self.heap, "unproved method receiver")
-        info = self.heap[ref][0]
+        return self.call_member(frame, node, depth, self.heap[ref][0], ref)
+
+    def call_member(self, frame, node, depth, info, ref):
+        """Execute a single resolved member, in Java argument evaluation order."""
         name = _name(_field(node, "name"))
         methods = info.methods.get(name, ())
         _require(name not in _BUILTINS and len(methods) == 1, "ambiguous or inherited member method")
         method, = methods
-        _require("static" not in _modifiers(method) and not method.child_by_field_name("type_parameters"),
-                 "expected a direct instance method")
-        self.visible(frame.owner, info.owner, method)
+        _require(("static" in _modifiers(method)) == (ref is None)
+                 and not method.child_by_field_name("type_parameters"), "unexpected member dispatch")
+        self.visible(frame.owner if ref is not None else self.index.top(frame.owner), info.owner, method)
         args = arguments(node, "java")
         params = self.method(info.file, method)[2]
         _require(len(args) == len(params), "unsupported member argument count")
