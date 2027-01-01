@@ -119,13 +119,15 @@ def _compare(inputs, masks):
     return "present" if any(m & inputs for m in masks) else "absent"
 
 
-def describe(callers, file, node, lang, *, contract, _plans=None):
+def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None):
     inputs, outputs = contract["inputMask"], contract["outputMask"]
     try:
         if _plans is not None:
             # Every output carries its entire input vector. A different
             # input mask needs validation and projection, not another graph.
             key = file, node, frozenset((k, v) for k, v in contract.items() if k != "inputMask")
+            if _arrival is not None:
+                key += (_arrival,)
             if (old := _plans.get(key)) is not None:
                 indices(inputs, len(old["parameters"]))
                 _plans[key] = _plans.pop(key)
@@ -180,6 +182,12 @@ def describe(callers, file, node, lang, *, contract, _plans=None):
         query.excluded_calls = None
         roots, _ = query.trace_roots(args, True)
         pending(query)
+        if _arrival is not None:
+            if query.invocations or query.unit.node != owner:
+                raise Unsupported("expected a local argument observation")
+            # Native arrays and records use their own lowering. Check arrival
+            # on this same IR before releasing the temporary storage view.
+            _arrival(query.unit.ir, node)
         masks, values, tests = dependencies(query.nodes, roots, slots, conditions=conditions)
     except (Exhausted, CallerIndexExhausted, IndexLimit, SyntaxIndexExhausted, _Limit, RecursionError) as exc:
         return dict(unknown(str(exc) or "dependency expansion limit exceeded"), status="exhausted")

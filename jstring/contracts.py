@@ -956,7 +956,9 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
             answer = describe(ev, file, node, contract=requirement)
         elif fact == "input_influence" and obj["model"] == "arguments":
             with strict_decisions():
-                answer = describe(view._ensure_callers(), file, node, lang, contract=requirement)
+                use_fields = obj.get("storage") == "fields" and lang in ("c", "cpp", "rust")
+                service = view._ensure_record_callers() if use_fields else view._ensure_callers()
+                answer = describe(service, file, node, lang, contract=requirement)
         elif fact in ("object_paths", "text_shape", "text_structure", "input_influence"):
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)

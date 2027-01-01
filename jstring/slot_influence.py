@@ -26,6 +26,7 @@ def _need(ok, msg="expected exact small integer components"):
 
 def _arrival(ir, node):
     """The entire call must postdominate entry in an ordinary acyclic prefix."""
+    _need(not ir.reasons, "incomplete argument observation graph")
     if len(ir.blocks) > 256:
         raise Exhausted("argument arrival limit exceeded")
     active, done = set(), set()
@@ -119,11 +120,10 @@ def _observe(callers, file, node, lang, contract, _plans):
                    conditions="definitions")
     if "storage" in contract:
         options["storage"] = contract["storage"]
-    graph = components.describe(callers, file, node, lang, contract=options, _plans=_plans)
+    graph = components.describe(callers, file, node, lang, contract=options, _plans=_plans, _arrival=_arrival)
     if not graph["complete"]:
         return dict(unknown(graph["reasons"][0]), status=graph["status"])
     _need(graph["entry"] == _at(file, owner) and not graph["invocations"], "expected local arguments")
-    _arrival(callers.unit_for(owner, lang).ir, node)
     values = _columns(graph, callers.ev._data, lang, callers.max_work)
     n = len(graph["parameters"])
     mask = contract["mask"]
