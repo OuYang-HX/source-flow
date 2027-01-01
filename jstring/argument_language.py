@@ -37,7 +37,10 @@ def bind(obj):
     if "storage" in obj:
         _require(type(obj["storage"]) is str and obj["storage"]=="accumulators",
                  "expected accumulators for local word storage")
-    options = {k:obj[k] for k in ("question","selection","letters","storage","conditions") if k in obj}
+    if "writes" in obj:
+        _require("storage" in obj and type(obj["writes"]) is str and obj["writes"]=="local",
+                 "expected local writers on accumulators")
+    options = {k:obj[k] for k in ("question","selection","letters","storage","conditions","writes") if k in obj}
     if any(k in obj for k in ("entry","entryFile","inputMask")):
         from .word_influence import options as named
         options.update(named(obj))
@@ -175,6 +178,9 @@ def trace(callers,file,node,lang,selection,contract):
         entry = attach(query,contract)
     query.text_returns = query.direct_names = True
     query.accumulators = "storage" in contract
+    if "writes" in contract:
+        query.local_writers = True
+        query.helper_heights = {}
     query.locals_pending = set()
     query.search = Search(callers)
     query.excluded_calls = None
@@ -224,6 +230,10 @@ def describe(callers,file,node,lang,*,contract):
         from .accumulator_origins import assumption
         extra.update(storage="accumulators",returns="text")
         notes.append(assumption(lang))
+        if query.local_writers:
+            from .accumulator_writes import NOTE
+            extra.update(writes="local")
+            notes.append(NOTE)
     return dict(result,**extra,kind="argument-language",scope="snapshot-return-components",status="solved",
                 selection=selection,question=question,complete=True,reasons=[],model=contract["model"],policy=policy,
                 comparison="present" if matches(question,result) else "absent",

@@ -160,7 +160,7 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False, agreeme
         elif kind == "text-join":
             from .accumulator_origins import NOTE, assumption, verify
             go = assumption("go") in fact["assumptions"]
-            writers = fact.get("writes")=="local" and not dependency
+            writers = fact.get("writes")=="local" and fact.get("storage")=="accumulators"
             if writers:
                 from .accumulator_writes import NOTE as WRITERS
                 if WRITERS not in fact["assumptions"]:

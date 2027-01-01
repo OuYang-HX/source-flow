@@ -23,7 +23,7 @@ _SCOPE = "snapshot-return-components"
 
 def bind(obj):
     from .contracts import _array, _int, _require, _shape
-    allowed = {"entry","entryFile","inputMask","outputMask","where","storage","letters","conditions"}
+    allowed = {"entry","entryFile","inputMask","outputMask","where","storage","letters","conditions","writes"}
     _require(obj.keys()<=allowed and all(type(k) is str for k in obj),"unexpected transfer option")
     base = {k:v for k,v in obj.items() if k not in {"outputMask","where"}}
     # Share the text boundary, storage and symbol validation without exposing
@@ -148,6 +148,10 @@ def describe(callers,file,node,lang,*,contract):
         from .accumulator_origins import assumption
         notes.append(assumption(lang))
         extra.update(storage="accumulators",returns="text")
+        if query.local_writers:
+            from .accumulator_writes import NOTE
+            extra.update(writes="local")
+            notes.append(NOTE)
     return dict(result,**extra,**entry,kind="argument-transfer",scope=_SCOPE,status="solved",
                 complete=True,reasons=[],assumptions=notes,policy=policy,outputMask=contract["outputMask"],
                 where=where,guards=guards,proof=proof,site=dict(file=file,**position(node)),
