@@ -266,7 +266,8 @@ class _Snapshot(_Expressions):
             sites += 1 + sum(k in row for k in ("formal", "argument", "returned", "target"))
             sites += sum("definition" in e or "call" in e for e in row.get("edges", ()))
             if "valueWrites" in row:
-                sites += sum(4 + 2 * len(w["path"]) for w in row["valueWrites"] if w is not None)
+                sites += sum(4 + 2 * len(w["path"]) if "path" in w else 5
+                             for w in row["valueWrites"] if w is not None)
             if row["kind"] == "default-value":
                 sites += 1
         if sites > self.limits.sites:

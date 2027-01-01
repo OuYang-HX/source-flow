@@ -36,8 +36,16 @@ def _native_field(row):
             receiver["byteOffset"]["end"] <= allocation["byteOffset"]["start"])
 
 
-def _writer(w, edge, row, nodes):
-    if not _clear(w) or not _site(w.get("input")) or not _site(w.get("receiver")):
+def _writer(w, edge, row, nodes, lang):
+    if not _clear(w) or not _site(w.get("input")):
+        return False
+    if "kind" in w:
+        return (lang == "java" and row["kind"] == "field" and w["kind"] == "construction"
+                and row["allocation"] == edge["definition"] and _inside(row["allocation"], [w["input"]])
+                and w["input"] == nodes[edge["to"]]["site"] and _site(w.get("constructor"))
+                and w["constructor"]["file"] == row["site"]["file"]
+                and _inside(w["constructor"], [w.get("parameter"), w.get("store"), w.get("source")]))
+    if not _site(w.get("receiver")):
         return False
     steps = w.get("path")
     if type(steps) is not list or not 1 <= len(steps) <= 6:
@@ -88,7 +96,7 @@ def _writes(f, nodes, lang):
             return False
         for i, w in enumerate(values):
             if w is not None:
-                if not _writer(w, row["edges"][i], row, nodes):
+                if not _writer(w, row["edges"][i], row, nodes, lang):
                     return False
                 total += 1
     return witnessed == defaults and type(f.get("writeCount")) is int and f["writeCount"] == total
@@ -126,7 +134,20 @@ def check(f, side, path, *, policy=False):
     if "storage" in f and f["storage"] not in ("indexed", "fields"):
         return "unverified", None
     scope = "sql-projection-components" if sql else "snapshot-return-components"
-    if (f.get("scope") != scope or not _inside(entry, parameters)
+    field_inputs = "inputs" in f
+    if field_inputs:
+        cls, fields = f.get("inputOwner"), f.get("staticFields")
+        if (f["inputs"] != "parameters-and-fields" or side.get("language") != "java"
+                or not _inside(cls, fields) or not _inside(cls, [entry]) or not _inside(entry, [site])
+                or type(parameters) is not list or parameters and not _inside(entry, parameters)
+                or len(parameters) + len(fields) > 8
+                or any(p["byteOffset"]["start"] < entry["byteOffset"]["end"] and
+                       p["byteOffset"]["end"] > entry["byteOffset"]["start"] for p in fields)):
+            return "unverified", None
+        parameters = parameters + fields
+    elif "staticFields" in f or "inputOwner" in f or not _inside(entry, parameters):
+        return "unverified", None
+    if (f.get("scope") != scope
             or not _inside(site, arguments, allow_tail=returning) or site["file"] != path or site["byteOffset"] != side.get("byteOffset")
             or site["line"] != side.get("line") or type(nodes) is not list or type(roots) is not list
             or type(masks) is not list):
@@ -173,4 +194,4 @@ def check(f, side, path, *, policy=False):
             return "unverified", None
     except Unsupported:
         return "unverified", None
-    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, conditions, returning, f.get("storage"), sql, f.get("writes"))
+    return None, (entry["file"], len(parameters), len(arguments), inputs, outputs, conditions, returning, f.get("storage"), sql, f.get("writes"), f.get("inputs"), len(f.get("staticFields", ())))

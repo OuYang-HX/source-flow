@@ -271,6 +271,10 @@ def _bind(ev, file, node, fact, obj):
             _require(type(obj["storage"]) is str and obj["storage"] in ("indexed", "fields"),
                      "expected indexed or fields storage")
             keys.append("storage")
+        if "inputs" in obj:
+            _require(type(obj["inputs"]) is str and obj["inputs"] == "parameters-and-fields",
+                     "expected parameters followed by Java class scalar fields")
+            keys.append("inputs")
         if "writes" in obj:
             _require("storage" in obj and type(obj["writes"]) is str and obj["writes"] == "local",
                      "expected local helper writes with indexed or fields storage")

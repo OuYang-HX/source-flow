@@ -47,8 +47,11 @@ def _plain_class(query, node):
     # Resolve a single top-level, field-only Java class from this source.
     # Reject inheritance and hidden initialization, even on unselected fields.
     hint = node.child_by_field_name("type")
-    _need(hint and hint.type == "type_identifier" and syntax.members(node, "java") == (),
-          "expected a plain local object creation")
+    plain = syntax.members(node, "java") == ()
+    _need(hint and hint.type == "type_identifier" and (plain or hasattr(query, "writers")
+          and node.type == "object_creation_expression" and node.child_by_field_name("arguments")
+          and children(node) == [hint, node.child_by_field_name("arguments")]
+          and not any(c.type == "." for c in node.children)), "expected a plain local object creation")
     owner = query.unit.node.parent.parent
     root = owner.parent
     _need(owner.type == "class_declaration" and root and root.type == "program")
@@ -74,9 +77,14 @@ def _plain_class(query, node):
         raise Exhausted("field layout limit exceeded")
     query.spend(cls.descendant_count)
     _need(all(c.type in {"modifiers", "identifier", "class_body"} for c in children(cls)))
-    names = {}
+    names, constructor = {}, None
     kinds = {b"int": "zero", b"boolean": "false", b"String": "null"}
     for field in children(cls.child_by_field_name("body")):
+        if not plain and field.type == "constructor_declaration":
+            _need(constructor is None and field.child_by_field_name("name").text == hint.text,
+                  "ambiguous constructor")
+            constructor = field
+            continue
         _need(field.type == "field_declaration" and
               field.child_by_field_name("type").text in kinds,
               "expected only plain scalar fields")
@@ -90,7 +98,8 @@ def _plain_class(query, node):
             _need(token not in names)
             names[token] = (name, kinds[field.child_by_field_name("type").text])
     _need(names and len(names) <= 64)
-    return names
+    _need(plain or constructor is not None, "missing local constructor")
+    return names, constructor
 
 
 def component(node, lang):
@@ -126,7 +135,12 @@ class _Fields(_Prefix):
 
     def initialize(self, value):
         if self.lang == "java":
-            return _Record(value, {}, _plain_class(self.query, value))
+            fields, ctor = _plain_class(self.query, value)
+            record = _Record(value, {}, fields)
+            if ctor is not None:
+                from .record_constructor import populate
+                populate(self, record, ctor)
+            return record
         self.check(value)
         if self.records:
             return self.records.initialize(value)

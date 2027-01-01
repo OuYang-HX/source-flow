@@ -162,6 +162,10 @@ def apply(prefix, node):
 def record(prefix, values, row):
     paths = []
     for value in values:
+        if hasattr(prefix, "initializers") and id(value) in prefix.initializers:
+            from .record_constructor import evidence
+            paths.append(evidence(prefix.query.file, prefix.initializers[id(value)]))
+            continue
         if not hasattr(prefix, "written") or id(value) not in prefix.written:
             paths.append(None)
             continue

@@ -76,8 +76,15 @@ class _Entry(_Snapshot):
             # _at_entry still excludes nested statements, jumps and multiple arguments.
             self.selected_operand = (getattr(roots[0], "node", roots[0]) if len(roots) == 1 else None)
         super().prepare_roots(roots, argument)
+        if getattr(self, "class_inputs", None) and (self.file, self.unit.node) == self.boundary:
+            self.formals += tuple(self.class_inputs.values())
 
     def children(self, node, row):
+        if getattr(self, "class_inputs", None) and (self.file, self.unit.node) == self.boundary:
+            from .entry_fields import read
+            source = read(self, node)
+            if source:
+                return source
         if self.storage:
             if node.type == "projected-actual":
                 from .operand_projection import lookup
@@ -129,7 +136,7 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
             if _arrival is not None:
                 key += (_arrival,)
             if (old := _plans.get(key)) is not None:
-                indices(inputs, len(old["parameters"]))
+                indices(inputs, len(old["parameters"]) + len(old.get("staticFields", ())))
                 _plans[key] = _plans.pop(key)
                 # The first result owns the graph. Each reuse gets its own
                 # response, independent of all earlier and later responses.
@@ -150,7 +157,7 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
         owner = enclosing(node)
         if owner is None:
             raise Unsupported("expected a selection inside a procedure")
-        if (returning and contract.get("entryFile", file) == file
+        if ((returning or "inputs" in contract) and contract.get("entryFile", file) == file
                 and function_name(owner, lang) == contract["entry"]):
             # The enclosing declaration is an exact anchor. No dynamic
             # dispatch is inferred from a method name at this boundary.
@@ -160,6 +167,14 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
         if decl.descendant_count > 4096 or decl.end_byte - decl.start_byte > 262144:
             raise Exhausted("argument dependency entry limit exceeded")
         slots = [_at(source, p) for p in parameters(decl, callers.ev.language_of(source))]
+        class_inputs = None
+        formals = len(slots)
+        if "inputs" in contract:
+            if lang != "java" or (file, owner) != (source, decl):
+                raise Unsupported("expected the enclosing Java entry")
+            from .entry_fields import declared
+            class_inputs = declared(decl)
+            slots.extend(_at(file, f) for f in class_inputs.values())
         indices(inputs, len(slots))
         conditions = "conditions" in contract
         cls = _Entry
@@ -169,6 +184,7 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
         query = cls(ArgumentSources(callers), file, callers.unit_for(owner, lang))
         if conditions:
             query.controls = {}
+        query.class_inputs = class_inputs
         query.storage = contract.get("storage")
         if "writes" in contract:
             from .operand_effects import LANGUAGES
@@ -200,7 +216,7 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
         return unknown(str(exc) or "unsupported dependency")
     result = dict(kind="argument-dependency", scope="snapshot-return-components", complete=True, status="solved",
                 comparison=_compare(inputs, masks), reasons=[],
-                site=_at(file, node), entry=_at(source, decl), parameters=slots,
+                site=_at(file, node), entry=_at(source, decl), parameters=slots[:formals],
                 arguments=[_at(file, a) for a in actuals], inputMask=inputs, outputMask=outputs,
                 dependencies=masks, indexUsed=query.indexed, invocations=query.invocations,
                 openParameters=query.open_parameters, root=0, roots=list(roots), nodes=query.nodes,
@@ -208,6 +224,9 @@ def describe(callers, file, node, lang, *, contract, _plans=None, _arrival=None)
                              "direct name-preserving calls in the supplied snapshot, primitive operations",
                              "no implicit control, dynamic dispatch, hidden aliases or concurrent effects",
                              "structural occurrence only, independent of reachability and cancellation"])
+    if class_inputs:
+        result.update(inputs="parameters-and-fields", staticFields=slots[formals:], inputOwner=_at(file, owner.parent.parent))
+        result["assumptions"].append("static class scalars follow formals in source order, stable through this observation")
     if query.storage == "fields":
         result.update(storage="fields")
         if lang in {"c", "cpp", "rust"}:
