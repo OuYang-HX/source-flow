@@ -1,0 +1,102 @@
+[
+  {
+    "contract": {
+      "domains": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "entry": "src",
+      "inputMask": 1,
+      "model": "finite-choices",
+      "outputMask": 1,
+      "selection": "columns"
+    },
+    "cwe": 15,
+    "exact": 20,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 24,
+    "kind": "statement",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 10,
+    "positive": 10,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "allowedTuples": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "domains": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "entry": "src",
+      "inputMask": 3,
+      "model": "finite-choices",
+      "outputMask": 3,
+      "selection": "columns"
+    },
+    "cwe": 99,
+    "exact": 20,
+    "fact": "argument_policy",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 24,
+    "kind": "statement",
+    "language": "sql",
+    "missed": 0,
+    "missing": 0,
+    "negative": 10,
+    "positive": 10,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-sql",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

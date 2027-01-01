@@ -10,18 +10,28 @@ from .event_order import _Unknown
 from .name_checks import _check
 from .shape_schema import digest
 from .structure import SyntaxIndexExhausted
+from .sql_projection import _Unknown as SQLUnknown, _Budget as SQLBudget
 
 _ASSUMPTIONS = [
     "each position is independently one of its declared small integers, last input varies fastest",
     "ordinary direct calls and exact integer arithmetic, immutable procedure bindings and no hidden effects",
     "only compare two arrivals with equal unselected inputs, change at least one selected argument",
     "at least one resulting tuple must be outside the supplied set, constant values and reach alone do not count"]
+_COLUMN_ASSUMPTIONS = [_ASSUMPTIONS[0],
+    "one PostgreSQL source row with named nonnull integers, no conversion, catalog lookup or implicit effects",
+    *_ASSUMPTIONS[2:]]
 _MAX_ROWS = 128
 
 
 def bind(obj):
     from .contracts import _array, _int, _require, _shape
     optional = ("allowedTuples",) if "allowedTuples" in obj else ()
+    if "selection" in obj:
+        from .call_contexts import _IDENTIFIER
+        entry = obj.get("entry")
+        _require(obj["selection"]=="columns" and type(entry) is str and len(entry)<=63
+                 and _IDENTIFIER.fullmatch(entry),"expected an explicit input column list")
+        optional += ("selection","entry")
     _shape(obj,"model","domains","inputMask","outputMask",*optional)
     domains = []
     for axis in _array(obj["domains"],8):
@@ -36,7 +46,10 @@ def bind(obj):
         row = [_int(x,-32767,32767) for x in _array(raw,width)]
         _require(len(row)==width and row not in allowed,"expected distinct tuples of the selected width")
         allowed.append(row)
-    return describe,dict(obj,domains=domains,allowedTuples=allowed)
+    bound = dict(obj,domains=domains)
+    if "allowedTuples" in obj:
+        bound["allowedTuples"] = allowed
+    return describe,bound
 
 
 def _pairs(radices,mask,classes,admitted):
@@ -65,7 +78,12 @@ def describe(callers,file,node,lang,*,contract,_plans=None):
     result = dict(kind="argument-policy",model="finite-choices",complete=False,status="unsupported",
                   assumptions=list(_ASSUMPTIONS),reasons=[],comparison="unknown")
     try:
-        plan = Program(callers,file,node,lang)
+        if contract.get("selection")=="columns":
+            from .choice_columns import Columns
+            plan = Columns(callers,file,node,lang,contract)
+            result.update(selection="columns",assumptions=list(_COLUMN_ASSUMPTIONS))
+        else:
+            plan = Program(callers,file,node,lang)
         axes = contract["domains"]
         mask,out = contract["inputMask"],contract["outputMask"]
         _check(len(plan.params)==len(axes) and out<1<<len(plan.arguments),"input or output arity mismatch")
@@ -80,17 +98,18 @@ def describe(callers,file,node,lang,*,contract,_plans=None):
                 coords = tuple(row[i] for i in selected)
                 classes.append(ids.setdefault(coords,len(ids)))
         _check(ids,"no input reaches the selected call")
-        allowed = set(map(tuple,contract["allowedTuples"]))
+        listed = contract.get("allowedTuples",[])
+        allowed = set(map(tuple,listed))
         admitted = [i for coords,i in ids.items() if coords in allowed]
-        result.update(site=_at(file,node),entry=_at(file,plan.entry),policyTag=digest(contract),
+        result.update(site=_at(file,node),entry=_at(file,plan.entry),policyTag=digest(dict(contract,allowedTuples=listed)),
                       parameters=[_at(file,p) for p in plan.params],arguments=[_at(file,a) for a in plan.arguments],
                       calls=plan.calls,radices=radices,inputMask=mask,outputMask=out,
                       classes=classes,admitted=admitted,allowedCount=len(allowed),
                       status="solved",complete=True,**_pairs(radices,mask,classes,admitted))
         result["evidenceTag"] = digest(result)
-    except (Exhausted,IndexLimit,SyntaxIndexExhausted,RecursionError) as exc:
+    except (SQLBudget,Exhausted,IndexLimit,SyntaxIndexExhausted,RecursionError) as exc:
         result.update(status="exhausted",reasons=[str(exc) or "finite choice limit exceeded"])
-    except (_Unknown,Unsupported,Unresolved) as exc:
+    except (SQLUnknown,_Unknown,Unsupported,Unresolved) as exc:
         result.update(reasons=[str(exc) or "incomplete argument choice"])
     return result
 
@@ -109,12 +128,14 @@ def _valid(f,side,path):
     from .review_queue import _clear
     axes,mask,out = f["radices"],f["inputMask"],f["outputMask"]
     entry,site = f["entry"],f["site"]
-    if (f["assumptions"]!=_ASSUMPTIONS or type(f["policyTag"]) is not str or len(f["policyTag"])!=64
+    sql = f.get("selection")=="columns"
+    if (sql!=(side["language"]=="sql") or f["assumptions"]!=(_COLUMN_ASSUMPTIONS if sql else _ASSUMPTIONS) or type(f["policyTag"]) is not str or len(f["policyTag"])!=64
             or not _point(side,path) or side.get("matchByteOffset")!=side["byteOffset"]
-            or not _site(entry) or entry["file"]!=path or not _member(entry,site)
+            or not _site(entry) or entry["file"]!=path or not (_member(site,entry) if sql else _member(entry,site))
             or site["line"]!=side["line"] or site["byteOffset"]!=side["byteOffset"]
             or not _inside(entry,f["parameters"]) or not _inside(site,f["arguments"])
-            or f["parameters"][-1]["byteOffset"]["end"]>=site["byteOffset"]["start"]
+            or not sql and f["parameters"][-1]["byteOffset"]["end"]>=site["byteOffset"]["start"]
+            or sql and f.get("calls")!=[]
             or type(axes) is not list or len(axes)!=len(f["parameters"])
             or not all(type(r) is int and 1<=r<=8 for r in axes) or prod(axes)>_MAX_ROWS
             or type(mask) is not int or not 0<mask<1<<len(axes)
