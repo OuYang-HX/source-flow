@@ -72,3 +72,20 @@ def assess(model, states, events, *, at_end=False, maximum=None):
     if model == "uncleared-release":
         return written is not None, dict(lastUnclearedWrite=written), written
     raise Unsupported("unknown disposition")
+
+
+def public_cost(fact):
+    """Keep per-acquisition budget checks without disclosing amounts in a default report."""
+    result = {k: v for k, v in fact.items() if k not in ("peak", "current", "maximum")}
+    due, total, events = {}, 0, []
+    for event in fact["events"]:
+        idx = event["handle"]
+        if event["role"] == "acquire":
+            due[idx] = event["units"]
+            total += due[idx]
+            event = {k: v for k, v in event.items() if k != "units"}
+            event["overBudget"] = total > fact["maximum"]
+        elif event["role"] == "release":
+            total -= due.pop(idx)
+        events.append(event)
+    return dict(result, events=events, amountsHidden=True, witnessEvent=fact.get("witnessEvent"))

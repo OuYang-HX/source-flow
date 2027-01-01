@@ -1,7 +1,10 @@
+import json
 from unittest import TestCase
 
 from jstring import Inspector
+from jstring.review import review
 from jstring.review_queue import select
+from tests.test_review_contract import record
 from tests.test_handle_protocol import FILE, OPTIONS, answer, fact, source
 from tests.test_observation_batch import ask
 from tests.test_text_shape import report
@@ -53,7 +56,7 @@ class Disposition(TestCase):
 
     def test_negative_evidence_is_replayed_before_deferral(self):
         for steps, helpers, point, opts, key, invalid in (
-            ("x = newpen(10); draw(x)", "", "draw(x)", dict(model="peak-cost", maximum=10), "peak", 0),
+            ("x = newpen(10); draw(x)", "", "draw(x)", dict(model="peak-cost", maximum=10), "witnessEvent", 5),
             ("x = newpen(2); rub(x)", "", "rub(x)", dict(model="double-release"), "previousRelease", 0),
             ("x = newpen(1); rub(x); draw(x)", "", "draw(x)", dict(model="outstanding-end"), "atEnd", False),
             ("x = newpen(9); draw(x); clear(x); rub(x)", "def clear(a): pass\n", "rub(x)",
@@ -72,6 +75,20 @@ class Disposition(TestCase):
             f[key] = old
             f["events"][0]["units"] = True
             self.assertTrue(select(item, "handle-state")[0], opts)
+
+    def test_review_hides_amounts_unless_enabled(self):
+        src = source("x = newpen(9321); draw(x)")
+        options = dict(OPTIONS, model="peak-cost", maximum=12004)
+        raw = record(FILE, src, "draw(x)", start=src.rindex("draw(x)"))
+        for expose in (True, False):
+            page = review(None, {FILE: src.encode()}, [raw], facts="handle_state", captures="X",
+                          contract=options, include_values=expose)
+            self.assertFalse(select(page, "handle-state")[0])
+            for token in ("9321", "12004", '"units"', '"peak"', '"current"'):
+                self.assertEqual(token in json.dumps(page), expose)
+            f = page["items"][0]["after"]["facts"]["handle_state"]
+            f["events"][0]["units" if expose else "overBudget"] = True
+            self.assertTrue(select(page, "handle-state")[0])
 
     def test_transferred_write_and_clean_are_ordered(self):
         helpers = ("def clear(a): pass\ndef repaint(a, b):\n    clear(a)\n    draw(b)\n")

@@ -47,7 +47,7 @@ def _shape(f, side, path):
     return None, policy
 
 
-def _replay(events, path, model):
+def _replay(events, path, model, hidden):
     """Check the identity/slot history before using a negative result."""
     states, slots = [], {}
     extra = disposition.EXTRA.get(model, ())
@@ -65,7 +65,10 @@ def _replay(events, path, model):
             return None
         if role in ("otherAcquire", "otherRelease", "clear") and role not in extra:
             return None
-        if ("units" in event) != (model == "peak-cost" and role == "acquire"):
+        charge = model == "peak-cost" and role == "acquire"
+        if (("units" in event) != (charge and not hidden)
+                or ("overBudget" in event) != (charge and hidden)
+                or hidden and charge and event["overBudget"] is not False):
             return None
         if role in disposition.ACQUIRE:
             if idx != len(states) or len(sites) != 1 or idx >= 32:
@@ -89,6 +92,8 @@ def _replay(events, path, model):
             states[idx] = "lost"
         elif role in ("use", "clear", *disposition.RELEASE) and idx in slots.values():
             if role in disposition.RELEASE:
+                if model == "peak-cost" and states[idx] == "released":
+                    return None
                 states[idx] = "released"
         else:
             return None
@@ -106,12 +111,21 @@ def _handle(f, side, path):
             or not 1 <= len(events) <= 96 or type(idx) is not int or not _point(side, path)
             or type(f.get("summaries")) is not int or not 0 <= f["summaries"] <= 16):
         return "unverified", None
-    states = _replay(events, path, model)
+    hidden = f.get("amountsHidden") is True
+    if hidden and (model != "peak-cost" or any(k in f for k in ("peak", "current", "maximum"))):
+        return "unverified", None
+    states = _replay(events, path, model, hidden)
     if (not states or states != f.get("handles") or not 0 <= idx < len(states)
             or events[-1]["handle"] != idx
             or len(events[-1]["sites"]) != 1
             or events[-1]["sites"][0]["byteOffset"] != side["byteOffset"]):
         return "unverified", None
+    if hidden:
+        site = f.get("witnessEvent")
+        if (events[-1]["role"] != "use" or "witnessEvent" not in f or site is not None and
+                (type(site) is not int or not 0 <= site < len(events) or events[site]["role"] != "acquire")):
+            return "unverified", None
+        return None, (model, "hidden")
     try:
         found, fields, witness = disposition.assess(model, states, events, at_end=f.get("atEnd"),
                                                      maximum=f.get("maximum"))
