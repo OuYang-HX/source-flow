@@ -97,7 +97,8 @@ def _marker(unit, owner, active, names, function, evaluate, positional):
     fn = expr.child_by_field_name("name") or expr.child_by_field_name("function")
     args = _field(expr,"arguments")
     name = _name(fn)
-    _check(name not in names and name!=function and unit.bindings.declaration(fn) is None
+    _check(name not in names and (name!=function or positional=="recursive")
+           and unit.bindings.declaration(fn) is None
            and children(expr)==[fn,args], "ambiguous marker call")
     values = children(args)
     if positional:

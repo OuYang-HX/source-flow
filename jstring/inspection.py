@@ -96,6 +96,9 @@ def _incomplete(facts, reason):
     if "object_sharing" in result:
         from .object_sharing import unknown
         result["object_sharing"] = unknown(reason)
+    if "call_progress" in result:
+        from .call_progress import unknown
+        result["call_progress"] = unknown(reason)
     if "event_requirement" in result:
         from .event_requirement import unknown
         result["event_requirement"] = unknown(reason)
@@ -664,6 +667,9 @@ class Inspector:
         if key == "argument_relation":
             from .argument_relation import unknown
             return unknown("expected an explicit positional relation and integer domain")
+        if key == "call_progress":
+            from .call_progress import unknown
+            return unknown("expected a Boolean recursion contract")
         if key == "event_requirement":
             from .event_requirement import unknown
             return unknown("expected an explicit transition table")

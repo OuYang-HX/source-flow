@@ -21,6 +21,7 @@ _FIELDS = {
     "argument_policy": {"entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_language": {"model","selection","question","entry","entryFile","inputMask","conditions","storage","letters","alphabet","accepting","initial","transitions"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra", "forms"},
+    "call_progress": {"model"},
     "event_requirement": {"target","initial","events","allowed","booleanInputs","classify","helpers"},
     "monitor_scope": {"model"},
     "member_policy": {"model"},

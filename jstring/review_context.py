@@ -296,6 +296,13 @@ def _fact_summary(side: dict) -> dict:
             info.update(model=fact["model"], comparison=fact["comparison"], conditional=True,
                         callerCases=fact["callerCases"], failed=failed, openParameters=fact["openParameters"],
                         arguments=[fact["nodes"][i]["site"]["byteOffset"] for i in fact["roots"]])
+        if name == "call_progress" and fact["complete"]:
+            info.update(conditional=True, model=fact["model"], comparison=fact["comparison"],
+                        inputs=fact["inputs"], cycles=len(fact["cycles"]), returns=len(fact["returns"]),
+                        bypassed=len(fact["bypassed"]), states=fact["states"])
+            if fact["cycles"]:
+                info["example"] = dict(row=fact["cycles"][0], lines=[
+                    fact["programs"][proc]["declaration"]["line"] for proc,_ in fact["loop"][:8]])
         if name == "event_requirement" and fact["complete"] and fact["comparison"]=="support":
             info.update(conditional=True, comparison="support", action=fact["action"], arity=fact["arity"])
         elif name == "event_requirement" and fact["complete"]:

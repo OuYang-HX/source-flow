@@ -353,6 +353,11 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
             _int(obj["unit"], 1, 32767)
             _int(obj["extra"], 0, 32767)
         return describe, dict(obj)
+    if fact == "call_progress":
+        from .call_progress import describe
+        _shape(obj, "model")
+        _require(type(obj["model"]) is str and obj["model"]=="boolean", "expected Boolean recursion")
+        return describe, dict(obj)
     if fact == "event_requirement":
         from .event_requirement import bind, describe
         return describe, bind(obj)
@@ -1085,7 +1090,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         elif fact == "sql_output_segments":
             with strict_decisions():
                 answer = describe(view._ensure_flow(),file,node,view._unit(ev.root_of(file),lang),contract=requirement)
-        elif fact in ("object_paths", "event_requirement", "text_shape", "text_structure", "text_acceptance", "input_influence"):
+        elif fact in ("object_paths", "call_progress", "event_requirement", "text_shape", "text_structure", "text_acceptance", "input_influence"):
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
