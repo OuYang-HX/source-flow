@@ -1,0 +1,80 @@
+"""Hand-labelled drawing data. Only keys on the specified objects count."""
+
+
+def cards():
+    return {
+        "calibration": (
+            ("linen-sheet", "requiredKeys", "present", (),
+             {"paper": "linen", "brush": "reed"}),
+            ("indigo-pot", "requiredKeys", "present",
+             (("pot", {"ink": "indigo"}),), ("ref", "pot")),
+            ("crane-sketch", "requiredKeys", "absent", (),
+             {"paper": "rice", "ink": "black", "motif": "crane"}),
+            ("ochre-wash", "requiredKeys", "absent",
+             (("wash", "ochre"),), {"ink": ("ref", "wash"), "paper": "cotton"}),
+            ("faint-sheet", "requiredKeys", "unknown", (), ("opaque",)),
+
+            ("short-stroke", "incompleteItem", "present", (),
+             [{"x": 2, "y": 5}, {"x": 7}]),
+            ("loose-dot", "incompleteItem", "present",
+             (("dot", {"y": 3, "color": "jade"}),), [("ref", "dot")]),
+            ("blue-segment", "incompleteItem", "absent", (),
+             [{"x": 0, "y": 1, "color": "blue"}, {"x": 4, "y": 6}]),
+            ("single-pin", "incompleteItem", "absent",
+             (("pins", [{"x": 8, "y": 2}]),), ("ref", "pins")),
+            ("faint-stroke", "incompleteItem", "unknown", (),
+             [{"x": 3, "y": 1}, ("opaque",)]),
+
+            ("extra-rim", "closedKeys", "present", (),
+             {"tone": "amber", "level": 2, "rim": "gold"}),
+            ("glossy-tint", "closedKeys", "present",
+             (("tint", {"gloss": True}),), ("ref", "tint")),
+            ("muted-rose", "closedKeys", "absent", (), {"tone": "rose"}),
+            ("deep-violet", "closedKeys", "absent",
+             (("depth", 7),), {"tone": "violet", "level": ("ref", "depth")}),
+            ("faint-tint", "closedKeys", "unknown",
+             (("tint", ("opaque",)),), ("ref", "tint")),
+        ),
+        "heldout": (
+            # An ink entry inside the paper description cannot fill the outer slot.
+            ("marbled-paper", "requiredKeys", "present", (),
+             {"paper": {"ink": "teal", "grain": "fine"}}),
+            ("empty-tray", "requiredKeys", "present",
+             (("tray", {}), ("copytray", ("ref", "tray"))), ("ref", "copytray")),
+            ("layered-poster", "requiredKeys", "absent",
+             (("sheet", {"grain": "rough"}), ("dyes", ["rust", "sand"]),
+              ("poster", {"paper": ("ref", "sheet"), "ink": ("ref", "dyes")})),
+             ("ref", "poster")),
+            ("blank-proof", "requiredKeys", "absent", (),
+             {"ink": None, "paper": "vellum", "strokes": []}),
+            ("hazy-poster", "requiredKeys", "unknown",
+             (("sketch", ("opaque",)), ("proof", ("ref", "sketch"))), ("ref", "proof")),
+
+            # A nested coordinate does not complete its enclosing point.
+            ("hidden-coordinate", "incompleteItem", "present", (),
+             [{"x": 5, "detail": {"y": 4}}, {"x": 1, "y": 0}]),
+            ("broken-zigzag", "incompleteItem", "present",
+             (("tip", {"x": 6, "y": 8}), ("bend", {"y": 2}),
+              ("path", [("ref", "tip"), ("ref", "bend"), ("ref", "tip")])),
+             ("ref", "path")),
+            ("folded-triangle", "incompleteItem", "absent",
+             (("peak", {"x": 3, "y": 9}), ("apex", ("ref", "peak"))),
+             [{"x": 0, "y": 0}, ("ref", "apex"), {"x": 6, "y": 0}]),
+            ("untouched-canvas", "incompleteItem", "absent", (), []),
+            ("hazy-outline", "incompleteItem", "unknown",
+             (("outline", ("opaque",)),), ("ref", "outline")),
+
+            ("double-palette", "closedKeys", "present", (),
+             {"swatch": {"tone": "peach", "level": 4}}),
+            ("dusty-gold", "closedKeys", "present",
+             (("dust", ["gold", "clay"]), ("mix", {"level": 3, "flecks": ("ref", "dust")}),
+              ("sample", ("ref", "mix"))), ("ref", "sample")),
+            # Extra keys inside a tone value are outside the closed key set's scope.
+            ("nested-hue", "closedKeys", "absent",
+             (("hue", {"base": "sky", "accent": "snow"}),),
+             {"tone": ("ref", "hue"), "level": 5}),
+            ("bare-palette", "closedKeys", "absent", (), {}),
+            ("hazy-hue", "closedKeys", "unknown",
+             (("dye", ("opaque",)), ("swatch", ("ref", "dye"))), ("ref", "swatch")),
+        ),
+    }
