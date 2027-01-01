@@ -38,7 +38,7 @@ _LIMIT = 2048
 _EVENT_FACTS = frozenset({"event_order", "event_protocol", "guarded_events", "alias_events", "event_balance"})
 _TRANSFERS = frozenset({"input_transfer", "transfer_graph"})
 _STATUS_FACTS = frozenset({"local_assertions", "finite_assertions", "stable_constraints",
-                           "loop_work", "sequence_state", "argument_sources", "truth", "sql_indexes", "call_contexts", "handle_state", "text_shape"})
+                           "loop_work", "sequence_state", "argument_sources", "truth", "sql_indexes", "call_contexts", "handle_state", "text_shape", "object_paths"})
 _REQUIRED = frozenset({"boolean_outcomes", "call_totals", "source_complexity", "receiver_identity", "call_contexts", "handle_state", "text_shape", *_TRANSFERS})
 
 

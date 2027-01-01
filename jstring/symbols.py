@@ -257,10 +257,13 @@ class Symbols:
                 and (root, "*") not in self._static and (root, "*") not in self._imports)
 
     def is_util_collection(self, owner: Owner, spelling: str) -> bool:
+        return self.is_util_type(owner, spelling, {"ArrayList", "HashMap"})
+
+    def is_util_type(self, owner: Owner, spelling: str, allowed) -> bool:
         """Only explicit java.util imports or an unshadowed full spelling."""
         simple = spelling.rpartition(".")[2]
         path = "java.util." + simple
-        if simple not in {"ArrayList", "HashMap"} or spelling not in {simple, path}:
+        if simple not in allowed or spelling not in {simple, path}:
             return False
         node, root = owner.node, owner.node.parent
         first = spelling.partition(".")[0]

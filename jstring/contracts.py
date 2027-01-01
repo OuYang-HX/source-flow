@@ -181,6 +181,11 @@ def _text_model(choice):
 
 def _bind(ev, file, node, fact, obj):
     _require(type(obj) is dict and type(fact) is str, "expected one fact and a contract object")
+    if fact == "object_paths":
+        from .indexed_objects import describe
+        _shape(obj, "storage")
+        _require(type(obj["storage"]) is str and obj["storage"] == "indexed", "expected indexed storage")
+        return describe, "indexed"
     if fact == "text_shape":
         from .text_shape import REGIONS, describe, symbol
         _shape(obj, "region", "symbol", "minimum")
@@ -837,7 +842,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
         elif key_ranges or ordered_index or (fact == "number_bits" and "budget" in obj):
             answer = describe(ev, file, node, contract=requirement)
-        elif fact == "text_shape":
+        elif fact in ("object_paths", "text_shape"):
             with strict_decisions():
                 unit = view._unit(enclosing(node), lang)
                 answer = describe(view._ensure_flow(), file, node, unit, contract=requirement)
@@ -898,7 +903,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         strict_issue = (transfer or compare_condition or key_ranges or ordered_index
                         or (fact == "boolean_outcomes" and type(obj.get("inputs")) is str)
                         or fact in ("argument_sources", "sql_logic", "stable_constraints", "truth",
-                                    "source_complexity", "receiver_identity", "call_contexts", "handle_state", "text_shape"))
+                                    "source_complexity", "receiver_identity", "call_contexts", "handle_state", "text_shape", "object_paths"))
         if strict_issue and not isinstance(ex, (ExpectedIssue, RecursionError)):
             raise
         reason = legacy_failure(ex)

@@ -1,0 +1,27 @@
+{
+  "engine": "90fbc0f5b7c1a0c4d639d4769c74d61de1fd9b9393d90a7c902c840dc0da1106",
+  "raw": "d760a44f4301d0767ffcc391048839f0239c47b70d03098f80231d3df1c3a01c",
+  "registration": {
+    "cases": "29095ebe0dda706e20dbcc909d65effea59aa86cb20509f95ef2fd14458cb663",
+    "inventory": "0c92d7a6fd6883dcddff6705af61dee8f7a92cd98451c3c13ac759078d852809",
+    "options": {
+      "storage": "indexed"
+    },
+    "prior": "cd0b5d4a8c1e46f108bbba0da41ef51b179dee86ec6f47b6a54a97400dfdacec",
+    "scripts": {
+      "indexed_cases.py": "b58cad5e2e005f50ba50edb3868922669ef3bc335d35ed88e8bbcdde3e1ca1bc",
+      "indexed_study.py": "7ee7d166cb67308dbc3f175966db1c0bb88dd95058496b9aa3ab4cb21353a890",
+      "local_identity.py": "eb816647f1ef69a5937fcd79f26a10812e5c752edd2f47576b7b892f64cf9203",
+      "object_paths.py": "3fffd6a77f6d5a6dd49b91d13afc7df266253b1b739b6791ebd1561a45e80199",
+      "pointer_bench.py": "77410225e72dec18e91a2c65fbc537836b04e1c3dfd18151173acc718964a815"
+    },
+    "sources": "12761ce79c90427e1b42c8c1b94bd2e7132f4498f6ce0022a4e77eb271b4899d"
+  },
+  "scores": "6014dfaf41bb3fd8283165b50cf457cc80b6351648981aa61ebe380695b6f26d",
+  "timesNs": {
+    "default": 42315186,
+    "indexed": 74713370,
+    "ordinary": 38631074,
+    "storage": 41984970
+  }
+}

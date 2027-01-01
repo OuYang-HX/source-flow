@@ -30,6 +30,15 @@ _PRIMITIVES = {"boolean_type", "integral_type", "floating_point_type"}
 _BLOCKS = {"entry", "exit", "branch", "statement", "return"}
 
 
+class _Capacity(Unresolved):
+    """A budget failure, also compatible with the original unknown result."""
+
+
+def _limit(ok, message):
+    if not ok:
+        raise _Capacity(message)
+
+
 def _field(node, role):
     value = node.child_by_field_name(role)
     _require(value, "missing Java syntax")
@@ -158,12 +167,12 @@ class _Query:
 
     def charge(self, amount=1):
         self.remaining -= amount
-        _require(self.remaining >= 0, "object path work limit exceeded")
+        _limit(self.remaining >= 0, "object path work limit exceeded")
 
     def metadata(self, owner):
         _require(isinstance(owner, Owner), "unresolved or ambiguous declaring type")
         if owner.node not in self.classes:
-            _require(len(self.classes) < 32, "object type limit exceeded")
+            _limit(len(self.classes) < 32, "object type limit exceeded")
             self.charge(1 + _field(owner.node, "body").named_child_count)
             self.classes[owner.node] = self.cache.metadata(self.flow.resolver, owner)
         return self.classes[owner.node]
@@ -207,7 +216,7 @@ class _Query:
 
     def context(self, frame, node):
         self.invocations += 1
-        _require(len(frame.context) < 5 and self.invocations <= 64, "object path call limit exceeded")
+        _limit(len(frame.context) < 5 and self.invocations <= 64, "object path call limit exceeded")
         self.sites[node] = frame.file
         return (*frame.context, node)
 
@@ -227,7 +236,7 @@ class _Query:
                      "unconfirmed field declaration")
         self.declarations[site] = info.file, member
         self.fields[frame.file, site, info.file, decl, store] = None
-        _require(len(self.fields) <= 128, "field evidence limit exceeded")
+        _limit(len(self.fields) <= 128, "field evidence limit exceeded")
         return values, key, kind
 
     def allocate(self, frame, node, depth):
@@ -249,7 +258,7 @@ class _Query:
         _require(ref not in self.heap and len(self.heap) < 32 and self.slots <= 64,
                  "repeated or excessive heap storage")
         self.allocations.setdefault(ref, (len(self.allocations), info))
-        _require(len(self.allocations) <= 96, "allocation evidence limit exceeded")
+        _limit(len(self.allocations) <= 96, "allocation evidence limit exceeded")
         self.charge(1 + len(info.fields))
         values = {key: _NULL if kind == "reference" else False if kind == "boolean_type" else _NUMBER
                   for key, (_, kind, _) in info.fields.items()}
@@ -259,7 +268,7 @@ class _Query:
             if value is not None:
                 values[key] = _stored(kind, self.expr(initial, value, depth + 1))
                 self.fields[info.file, value, info.file, decl, True] = None
-                _require(len(self.fields) <= 128, "field evidence limit exceeded")
+                _limit(len(self.fields) <= 128, "field evidence limit exceeded")
         if ctor:
             self.link(frame.file, node, info.file, ctor)
             self.run(info.file, ctor, actual, ref, context)
@@ -267,12 +276,12 @@ class _Query:
 
     def link(self, file, node, target, method):
         self.calls[file, node, target, _field(method, "name")] = None
-        _require(len(self.calls) <= 96, "call evidence limit exceeded")
+        _limit(len(self.calls) <= 96, "call evidence limit exceeded")
 
     def signature(self, frame, node, depth=0):
         """Static type of a call operand, independent of its allocated class."""
         self.charge()
-        _require(depth <= 16, "excessive call operand depth")
+        _limit(depth <= 16, "excessive call operand depth")
         if node in self.types:
             return self.types[node]
         if node.type == "this":
@@ -297,11 +306,16 @@ class _Query:
         self.types[node] = result
         return result
 
+    def parameter_type(self, file, hint):
+        if hint not in self.types:
+            self.types[hint] = self.inference.declared(file, hint).key
+        return self.types[hint]
+
     def invoke(self, frame, node, depth):
         context = self.context(frame, node)
         base = node.child_by_field_name("object")
         args = arguments(node, "java")
-        _require(len(args) <= 16, "argument count limit exceeded")
+        _limit(len(args) <= 16, "argument count limit exceeded")
         # An exact allocation has an exact run-time class even if the method
         # could be overridden on some *other* receiver. Open input receivers
         # never acquire this privilege.
@@ -309,6 +323,7 @@ class _Query:
             receiver = self.expr(frame, base, depth + 1)
             _require(isinstance(receiver, Address) and receiver in self.heap, "unproved method receiver")
             info = self.heap[receiver][0]
+            _require(isinstance(info, _Class), "unsupported indexed method receiver")
             _require(self.signature(frame, base) == ("custom", info.owner), "unproved static receiver type")
             group = self.index.method_group(frame.owner, None, _name(_field(node, "name")), receiver=info.owner)
             _require(not isinstance(group, str) and len(group[1]) == 1, "uncertain instance dispatch")
@@ -330,16 +345,14 @@ class _Query:
         _require(len(params) == len(args), "argument count mismatch")
         for arg, param in zip(args, params, strict=True):
             hint = _field(param.parent, "type")
-            if hint not in self.types:
-                self.types[hint] = self.inference.declared(file, hint).key
             _require(not param.parent.child_by_field_name("dimensions")
-                     and self.types[hint] == self.signature(frame, arg), "unproved exact method signature")
+                     and self.parameter_type(file, hint) == self.signature(frame, arg), "unproved exact method signature")
         self.declarations[node] = file, method
         return self.run(file, method, actual, receiver, context)
 
     def expr(self, frame, node, depth=0):
         self.charge()
-        _require(depth <= 24 and node.child_count <= 64, "object expression limit exceeded")
+        _limit(depth <= 24 and node.child_count <= 64, "object expression limit exceeded")
         kind = node.type
         if kind == "parenthesized_expression":
             parts = children(node)
@@ -394,6 +407,13 @@ class _Query:
                 return _TEXT
         raise Unresolved("unsupported object expression")
 
+    def indexed_store(self, frame, site, value):
+        raise Unresolved("unsupported indexed store")
+
+    def allocation(self, ref, i, info):
+        return dict(_at(ref.file, ref.site), id=i, declaration=_at(info.file, _field(info.owner.node, "name")),
+                    context=[_at(self.sites[site], site) for site in ref.context])
+
     def run(self, file, method, actuals, receiver, context, *, selected=None):
         _require(method not in self.active, "recursive object call")
         info, unit, params = self.method(file, method)
@@ -412,6 +432,9 @@ class _Query:
                 _require(not ins.conditional and not action.compound, "unsupported compound write")
                 if action.kind == "store" or (action.kind == "bind" and ins.slot is None):
                     site = action.target
+                    if site.type == "array_access":
+                        self.indexed_store(frame, site, action.value)
+                        continue
                     if site.type == "identifier":
                         base, name = receiver, site
                     else:
@@ -454,11 +477,11 @@ class _Query:
                  "expected a single executable statement")
         block = blocks[0]
         flags = [p for p in params if _kind(p) == "boolean_type"]
-        _require(len(flags) <= 5, "Boolean path limit exceeded")
+        _limit(len(flags) <= 5, "Boolean path limit exceeded")
         visible = [(decl, name) for decl, name, scope, start in unit.bindings.locals_in_order()
                    if _kind(decl) == "reference" and start <= ir.nodes[block].end_byte
                    and scope.start_byte <= node.start_byte and node.end_byte <= scope.end_byte]
-        _require(len(visible) * (len(visible) - 1) // 2 <= 256, "object pair limit exceeded")
+        _limit(len(visible) * (len(visible) - 1) // 2 <= 256, "object pair limit exceeded")
         paths = []
         for mask in range(1 << len(flags)):
             self.heap, self.slots, self.invocations = {}, 0, 0
@@ -484,11 +507,7 @@ class _Query:
                 same = {p["objects"][i] == p["objects"][j] for p in paths}
                 relation = "may" if len(same) == 2 else "must" if True in same else "distinct"
             pairs.append(dict(left=left["id"], right=right["id"], relation=relation))
-        allocations = [
-            dict(_at(ref.file, ref.site), id=i, declaration=_at(info.file, _field(info.owner.node, "name")),
-                 context=[_at(self.sites[site], site) for site in ref.context])
-            for ref, (i, info) in self.allocations.items()
-        ]
+        allocations = [self.allocation(ref, i, info) for ref, (i, info) in self.allocations.items()]
         result = _base(node)
         result.update(complete=True, reasons=[], selectedBlock=block, variables=variables,
                       pairs=pairs, paths=paths, allocations=allocations,

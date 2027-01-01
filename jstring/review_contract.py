@@ -11,6 +11,7 @@ _FIELDS = {
     "boolean_outcomes": {"inputs", "nulls"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
+    "object_paths": {"storage"},
     "text_shape": {"region", "symbol", "minimum"},
     "handle_state": {"model", "acquire", "use", "release"},
     "call_contexts": {"model", "entry", "entryFile", "other", "otherFile"},

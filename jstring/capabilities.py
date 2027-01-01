@@ -45,6 +45,7 @@ _EXAMPLES = {
     ],
     "stable_constraints": [{"copies": "composed"}, {"copies": "piecewise"}],
     "invocations": [{"maximum": 2}],
+    "object_paths": [{"storage": "indexed"}],
     "text_shape": [{"region": r, "symbol": "~", "minimum": 2}
                    for r in ("any", "leading", "trailing", "interior")],
     "handle_state": [{"model": mode, "acquire": "issue", "use": "color", "release": "retire"}

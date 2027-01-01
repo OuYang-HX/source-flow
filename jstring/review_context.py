@@ -372,6 +372,8 @@ def _fact_summary(side: dict) -> dict:
                 info.update(point=fact["point"], allocations=len(fact["allocations"]),
                             callCount=len(fact["calls"]), fields=len(fact["fields"]),
                             assumptions=fact["assumptions"])
+            if name == "object_paths" and fact.get("storage") == "indexed":
+                info.update(storage="indexed", indexedAccesses=len(fact["accesses"]))
             if name == "object_relations" and "groups" in fact:
                 info.update(groups=len(fact["groups"]), full=fact["fullCombinations"],
                             projected=fact["projectedCombinations"], reaching=fact["reachingFull"])
