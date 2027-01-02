@@ -70,6 +70,20 @@ class Board { static void draw() { View.paint("blue"); } }
 
 Java 支持普通类的静态方法，Python 支持同目录的显式导入，JS、TS、TSX 和 ArkTS 支持同目录具名导入与导出，Go 支持同包普通函数。自动识别显式导入别名。此模式提供自己的调用索引，无需指定 `resolution` 或 `callerIndex`。假定普通文字拼接和无额外初始化效果。动态加载、歧义、递归、未解析助手及超预算会保留复核。
 
+### 对齐同名调用路径
+
+使用 [Java 示例](../examples/linked_caption.py) 和 [ast-grep 规则](../examples/linked_caption.yml) 验证一次只改上游的 PR。需要提供 ast-grep 可执行文件，可用 `AST_GREP` 设置路径。
+
+```sh
+uv run --no-sync python -m examples.linked_caption
+```
+
+`Palette.java` 中只匹配一次 `emit(Labels.badge(title))`。`Board.java` 中的 `north` 与 `south` 分别传入不同的常量。PR 只改后者的值。结果会显示 `same = 1`、`different = 1`，首个变化指向 `Board.java` 第 3 行，输出不含文字内容。
+
+配置[规则计划](../examples/linked_caption.json)中的 `text-change` 队列时，提供两侧的匹配记录。链接模式按每一层的源文件、声明名和形参数对齐调用链。两位调用者交换了文字，即使整组值没变也会计作两次变化。只调整函数的书写顺序不会改变结论。新增和消失的路径分别计入 `added`、`removed`。`first` 的两组位置从命中往上游排列。
+
+只比较有限且全部封闭的文字来源图，每侧最多 64 种调用组合。多次调用沿相同的具名路径、同一路径上的分支仍有多种值、存在开放形参、带有未解释的转义或缺少必要声明时保留复核。未启用 `linkage` 的文字比较仍要求每一侧的最终值唯一。
+
 ### C、C++ 和 Rust 的跨文件只读文字
 
 同样的 `linkage` 选项也支持受限的原生文字转交。C/C++ 支持 `const char *`，要求同目录内可见且吻合的函数原型，或已提供的直接引用、只含声明的头文件。观察点可止于可见的 `void` 原型，返回文字的助手则需要可核对的定义。Rust 支持一个 crate 根的文件模块、`pub fn`、直接 `use` 别名和 `&str`。借用文字返回只接受单一输入生命周期的省略形式。

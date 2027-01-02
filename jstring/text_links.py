@@ -74,6 +74,12 @@ class Links:
         need(len(params)==len(args),"wrong positional text arity")
         return Target(self.index.files[fn],fn,params,args)
 
+    def identity(self,fn):
+        return digest([self.index.files[fn],self.index.names[fn],len(parameters(fn,self.index.lang))])
+
+    def route(self,edge):
+        return dict(caller=self.identity(edge.owner),callee=self.identity(edge.target.unit))
+
     def incoming(self,unit):
         for fn,site in self.index.incoming(unit.node):
             owner = self.callers.unit_for(fn,unit.lang)
@@ -94,7 +100,9 @@ def verified(f):
         need(f["scope"]=="snapshot-return-components" and f["linkage"]=="snapshot"
              and f["returns"]=="text" and any(s in f["assumptions"] for s in (NOTE,NATIVE))
              and f["linkTag"]==tag(f))
+        import re
         rows = f["nodes"]
+        routes = {}
         for i,row in enumerate(rows):
             site,kind = row["site"],row["kind"]
             path(site["file"])
@@ -116,6 +124,9 @@ def verified(f):
                          and child.get("frame")==parent.get("frame"))
                 elif kind=="incoming-parameter":
                     need(_member(edge["call"],child["site"]) and "frame" not in row)
+                    chain = (edge["caller"],edge["callee"])
+                    need(all(type(s) is str and re.fullmatch("[a-f0-9]{64}",s) for s in chain)
+                         and routes.setdefault(edge["invocation"],chain)==chain)
                 else:
                     need(row.get("frame")==child.get("frame") and child["site"]["file"]==site["file"])
         return True

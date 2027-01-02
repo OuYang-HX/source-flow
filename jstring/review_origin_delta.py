@@ -58,6 +58,7 @@ class _Text:
             raise Exhausted(_LIMIT)
 
     def forms(self, binding, roots):
+        self.path = {}
         memo = {}
 
         def visit(i):
@@ -76,7 +77,9 @@ class _Text:
                 value = _literal(data, node)
                 self.charge(len(value))
             elif kind == "incoming-parameter" and edges:
-                value = visit(incoming(edges, binding)["to"])
+                edge = incoming(edges, binding)
+                self.path[edge["invocation"]] = edge
+                value = visit(edge["to"])
             elif kind == "text-join":
                 pieces = [visit(e["to"]) for e in edges]
                 self.charge(sum(map(len,pieces)))
@@ -126,6 +129,10 @@ class Alignment:
             limited = any(f.get("status") == "exhausted" for f in (left,right))
             return _unknown("expected two closed origin graphs", "exhausted" if limited else "unsupported")
         try:
+            if left.get("linkage")=="snapshot" and right.get("linkage")=="snapshot":
+                from .text_routes import compare
+                return compare(_Text(self,before,left["nodes"],a.language),
+                               _Text(self,after,right["nodes"],b.language),left,right)
             old, n = _Text(self, before, left["nodes"], a.language).unique()
             new, m = _Text(self, after, right["nodes"], b.language).unique()
         except (Unsupported, Exhausted) as exc:
@@ -135,6 +142,9 @@ class Alignment:
 
 
 def brief(delta):
+    if type(delta) is dict and "alignment" in delta:
+        from .text_routes import brief as linked
+        return linked(delta)
     keys = ("comparison", "beforeCases", "afterCases")
     if (type(delta) is not dict or delta.keys() != {"complete", "status", *keys}
             or delta["complete"] is not True or delta["status"] != "solved"
@@ -145,7 +155,7 @@ def brief(delta):
 
 
 def equal(item):
-    """Only a validated paired singleton comparison can discharge this question."""
+    """Require validated singleton or route comparisons for the selected graph."""
     from .review_inputs import _graph
     from .review_questions import _retain
     if (item.get("status") not in ("changed","unresolved")
@@ -165,4 +175,10 @@ def equal(item):
             return "unverified", None
         return None, (fact["scope"], fact.get("storage"), fact.get("resolution"), fact.get("callerIndex"), fact.get("linkage"))
 
-    return _retain(item, "argument_sources", check) is None
+    if _retain(item, "argument_sources", check) is not None:
+        return False
+    left,right = (item[side]["facts"]["argument_sources"] for side in ("before","after"))
+    if left.get("linkage")=="snapshot":
+        from .text_routes import matches
+        return matches(item["textDelta"],left,right)
+    return "alignment" not in item["textDelta"]

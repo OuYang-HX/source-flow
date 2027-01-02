@@ -44,7 +44,10 @@ def _queue(queue,fact,options,whole):
         return
     if type(queue) is not str or options is None:
         raise ValueError("a review queue requires an explicit contract")
-    if queue in _INPUTS:
+    if queue=="text-change":
+        if fact!="argument_sources" or options.get("selection")!="argument" or options.get("returns")!="text":
+            raise ValueError("text-change requires a text argument origin contract")
+    elif queue in _INPUTS:
         if (fact!="argument_sources" or options.get("selection")!="argument"
                 or queue=="argument-agreement" and options.get("agreement")!="expressions"
                 or queue=="argument-bounds" and "minParameter" not in options):
@@ -137,6 +140,8 @@ def review_rules(before,after,after_records,*,plan,before_records=None,max_recor
     mode = "snapshot" if before is None else "mapped" if before_records is None else "paired"
     before,after = {} if before is None else dict(before),dict(after)
     routes,groups = _compile(plan)
+    if mode!="paired" and any(g.queue=="text-change" for g in groups):
+        raise ValueError("text-change requires paired ast-grep records")
     multi = any(len(route)>1 for route in routes.values())
     files = sorted(validate_path(f) for f in set(before)|set(after))
     if any(type(v) is not bytes for src in (before,after) for v in src.values()):
@@ -179,11 +184,15 @@ def review_rules(before,after,after_records,*,plan,before_records=None,max_recor
         if not group.old and not group.new:
             continue
         local = {} if stats is not None else None
+        origins = None
+        if group.queue=="text-change":
+            from .review_origin_delta import Alignment
+            origins = Alignment(mode,(group.fact,),group.options)
         report = _finish(before,after,base,head,files,changed,mode,_Maps(before,after),
                          group.old,group.new,(group.fact,),contract=group.options,stats=local,
                          incremental_syntax=incremental_syntax,pair_by_context=pair_by_context,pair_by_anchor=pair_by_anchor,
                          explain_differences=explain_differences,pending_only=pending_only,
-                         include_values=include_values,fragments=fragments)
+                         include_values=include_values,fragments=fragments,origins=origins)
         if local is not None:
             counts.update(local)
         statuses.update(report["summary"]["byStatus"])

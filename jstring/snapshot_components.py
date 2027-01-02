@@ -227,8 +227,9 @@ class _Snapshot(_Expressions):
                 targets, options = self.segment(edge.file, parent, actuals, True)
                 invocation = self.invocations
                 self.invocations += 1
+                link = self.text_links.route(edge) if self.text_links else {}
                 for row, target in zip(formals, targets, strict=True):
-                    row["edges"].append(dict(to=target, call=_at(edge.file, edge.site), invocation=invocation))
+                    row["edges"].append(dict(to=target, call=_at(edge.file, edge.site), invocation=invocation, **link))
                 self.spend(len(options))
                 bindings.update(options)
                 if len(bindings) > self.limits.paths:

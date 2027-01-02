@@ -1,0 +1,13 @@
+{
+  "caption-selection": {
+    "fact": "argument_sources",
+    "capture": "TITLE",
+    "contract": {
+      "boundary": "snapshot",
+      "selection": "argument",
+      "returns": "text",
+      "linkage": "snapshot"
+    },
+    "queue": "text-change"
+  }
+}

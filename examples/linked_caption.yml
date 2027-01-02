@@ -1,0 +1,6 @@
+id: caption-selection
+language: Java
+rule:
+  pattern: emit($TITLE)
+message: 核对画板标题来源
+severity: info
