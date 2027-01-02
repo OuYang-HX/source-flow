@@ -6,11 +6,12 @@ from .word_branches import _bits, _inside, need
 from .word_conditions import _MAX, local_paths
 
 
-def capture(query,node,row,frame):
+def capture(query,node,row,frame,*,condition=None,form=None):
     target = frame.target
     paths = local_paths(query,target.file,frame.unit,query.contract)
     paths.slots,paths.in_helper = {},True
-    condition = _condition(node,frame.unit.lang)
+    if condition is None:
+        condition = _condition(node,frame.unit.lang)
     mask = paths.test(condition)
     # Use the actual parameter read in this invocation. A declaration alone
     # would conflate two calls with different arguments.
@@ -18,6 +19,8 @@ def capture(query,node,row,frame):
     for test in paths.tests:
         test["node"] = ids[test["node"]]
     entry = dict(node=row["id"],frame=frame.call,site=_at(target.file,condition),count=len(paths.tests))
+    if form:
+        entry["form"] = form
     query.branch.helpers.append((entry,mask,paths.tests,paths.patterns))
     if len(query.branch.helpers)>_MAX:
         raise Exhausted("conditional helper limit exceeded")

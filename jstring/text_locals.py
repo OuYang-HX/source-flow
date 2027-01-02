@@ -51,15 +51,19 @@ def statements(target, lang, hint):
     block = target.unit.child_by_field_name("body")
     rows = children(_one(block) if lang == "go" else block)
     expect(rows and rows[-1].type == "return_statement", _SHAPE)
-    if len(rows) > 9:
+    return rows[-1], initializers(target, lang, hint, rows[:-1])
+
+
+def initializers(target, lang, hint, rows):
+    if len(rows) > 8:
         raise Exhausted("text helper initializer limit exceeded")
     seen = {param.text for param in target.params}
     prefix = []
-    for row in rows[:-1]:
+    for row in rows:
         slot, value, annotation = _declaration(row, lang)
         name = _name(slot)
         _binding(name, lang)
         expect(name not in seen and name != target.unit.child_by_field_name("name").text, _SHAPE)
         seen.add(name)
         prefix.append((slot, value, hint(annotation, lang) if lang != "go" else None))
-    return rows[-1], prefix
+    return prefix

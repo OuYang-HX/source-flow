@@ -54,7 +54,7 @@ class Prefix:
         need(root==call and ir.code[order[-1]][0].action.kind=="expr")
         self.order = {b:i for i,b in enumerate(order)}
         self.reads = []
-        self.inline,self.helpers = {},[]
+        self.inline,self.helpers,self.returns = {},[],{}
         expressions = relevant(paths.query,unit,roots,order)
         self.steps = []
         for b in order:

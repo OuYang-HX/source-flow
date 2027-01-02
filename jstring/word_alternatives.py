@@ -62,11 +62,19 @@ def verify(item,step,nodes,inside,*,frame=None):
             or not inside(step["site"],node["site"]) or not inside(node["site"],item["site"])):
         raise Unsupported("misplaced conditional expression")
     pieces = [item["site"]]
-    for edge in node["edges"]:
+    form = item.get("form")
+    if form is not None and (frame is None or form not in ("if","early")):
+        raise Unsupported("unexpected conditional return form")
+    for j,edge in enumerate(node["edges"]):
         arm = nodes[edge["to"]]["site"]
-        if not inside(node["site"],arm):
+        if j==1 and form=="early":
+            if not inside(step["site"],arm) or node["site"]["byteOffset"]["end"]>arm["byteOffset"]["start"]:
+                raise Unsupported("misplaced fallback return")
+        elif not inside(node["site"],arm):
             raise Unsupported("misplaced conditional operand")
         pieces.append(arm)
+    if form and not all(a["byteOffset"]["end"]<=b["byteOffset"]["start"] for a,b in zip(pieces,pieces[1:])):
+        raise Unsupported("unexpected return order")
     spans = sorted((piece["byteOffset"]["start"],piece["byteOffset"]["end"]) for piece in pieces)
     if spans[0][1]>spans[1][0] or spans[1][1]>spans[2][0]:
         raise Unsupported("overlapping conditional operands")

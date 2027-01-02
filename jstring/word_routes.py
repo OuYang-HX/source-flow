@@ -23,6 +23,11 @@ class LinkedPaths:
         return super().check_bounds((*roots,*(test["node"] for test in self.tests)))
 
     def expand_children(self,node,row,frame):
+        if frame is not None and self.branch is not None and node in self.branch.returns:
+            from .word_helper_choices import capture
+            test,yes,no,form = self.branch.returns[node]
+            capture(self,node,row,frame,condition=test,form=form)
+            return "alternatives",[(yes,None),(no,None)],frame
         if (frame is not None and self.branch is not None
                 and node.type in ("conditional_expression","ternary_expression")):
             from .word_helper_choices import capture

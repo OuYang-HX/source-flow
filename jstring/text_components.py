@@ -61,8 +61,15 @@ def bindings(query, target, lang):
     from .primitive_returns import _body, _hint
     from .text_locals import statements
     try:
-        terminal, prefix = statements(target, lang, _hint)
-        value, hints, result = _body(target, lang, terminal)
+        branched = None
+        if getattr(query,"branch",None) is not None:
+            from .word_return_plan import plan
+            branched = plan(query.branch,target,lang)
+        if branched is None:
+            terminal, prefix = statements(target, lang, _hint)
+            value, hints, result = _body(target, lang, terminal)
+        else:
+            value,hints,result,prefix = branched
     except UnmodeledCondition:
         raise Unsupported(_SHAPE) from None
     allowed = (str,) if lang in _TS | {"java", "go"} else (str, None)
