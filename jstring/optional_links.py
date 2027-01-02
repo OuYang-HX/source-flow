@@ -1,11 +1,11 @@
 """Resolve direct optional-value functions in a closed, explicitly supplied scope."""
 from .direct_calls import parameters
-from .handle_syntax import call, identifier, module
+from .handle_syntax import identifier
 from .model import children
-from .name_checks import _ECMA, _TS, _name
+from .name_checks import _TS, _name
 from .predicates import parts
 from .range_c_links import Book as Native
-from .range_links import declarations, path
+from .value_links import ValueLinks
 from .range_program import limit, need
 from .ticket_returns import _header, _one, _signature
 
@@ -113,55 +113,6 @@ def helper(fn, lang, *, procedure=False):
     return args, rows
 
 
-class Links:
-    def __init__(self, ev, file, lang, fn, mode, *, callers=None):
-        self.lang, self.mode, self.calls, self.source = lang, mode, 0, file
-        self.book, self.table, self.reverse = None, None, None
-        if callers == "snapshot":
-            if lang in {"c", "cpp"}:
-                from .range_reverse import Index
-                self.reverse = Index(ev, path(file), lang, fn, PointerBook)
-            else:
-                _, expansion = declarations(ev, file, lang, fn, {"callers":"snapshot"})
-                self.reverse = expansion.reverse
-            self.book = self.reverse.book
-        elif mode != "snapshot":
-            self.table = module(ev, file, lang, fn)
-        elif lang in {"c", "cpp"}:
-            self.book = PointerBook(ev, path(file), fn)
-        else:
-            _, expansion = declarations(ev, file, lang, fn, {"helpers":"snapshot"})
-            self.book = expansion.links
-
-    def check_markers(self, owner, markers):
-        if self.table is not None:
-            names = {key.encode() for key in self.table}
-        elif self.lang in {"python", "go"}:
-            names = {key for key in markers if self.book.declares(owner, key)}
-        else:
-            file = self.book.file_of(owner)
-            if self.lang in _ECMA:
-                names = self.book.scopes[file][0].keys()
-            elif self.lang == "rust":
-                names = self.book.scopes[file].keys()
-            elif self.lang == "java":
-                names = {_name(f.child_by_field_name("name")) for f in children(owner.parent)}
-            else:
-                names = self.book.visible[file].keys()
-        need(not markers.intersection(names), "expected external optional markers")
-
-    def resolve(self, owner, node, locals_, stack):
-        need(self.mode, "unresolved optional transformation")
-        self.calls += 1
-        limit(len(stack) <= 6 and self.calls <= 24)
-        if self.book is not None:
-            fn, name, args = self.book.resolve(owner, node, locals_)
-            file = path(self.book.file_of(fn))
-        else:
-            name, args = call(node, self.lang)
-            fn, file = self.table.get(name.decode()), self.source
-            need(fn and name not in locals_, "missing or shadowed optional helper")
-            if self.lang in {"c", "cpp"}:
-                need(fn.start_byte < node.start_byte, "optional helper not yet visible")
-        need(fn not in stack, "recursive optional projection")
-        return file, fn, name, args
+class Links(ValueLinks):
+    native_book = PointerBook
+    kind = "optional"

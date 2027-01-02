@@ -25,7 +25,7 @@ _FIELDS = {
     "exception_declaration": {"property"},
     "optional_value": {"provider", "argument", "helpers", "inputs", "callers"},
     "definite_assignment": {"argument", "inputs", "expect"},
-    "text_window": {"expect", "argument", "prefix", "dialect"},
+    "text_window": {"expect", "argument", "prefix", "dialect", "helpers"},
     "pointer_origin": {"selection", "argument", "inputs", "originArgument", "expect"},
     "boolean_contract": {"inputs", "nulls", "relation", "expected"},
     "stable_constraints": {"copies"},

@@ -47,3 +47,28 @@ def draw():
 `unit`、`originalLength`、`resultLength` 和 `omittedUnits` 分别给出单位、原始长度、保留长度及差额。`splitBoundary` 表明贡献到当前结果的某次切片是否切入标量内部。`present` 表示违反所选要求。`--explain-origins` 可返回切片、复制和文字位置，不会返回文字内容。完整证据含单位宽度及下标，适合本地复算。
 
 [冻结的 110 个标题观测](../evaluation/quality/caption_window.md)只验证完整保留要求。需要对截取后的具体文本继续求值时，另见[文本变换](../evaluation/quality/position.md)。
+
+## 在辅助函数里截取标题
+
+把 `helpers` 加到过程语言的契约中可以展开简单的同步返回。`local` 在同一文件里解析，`snapshot` 在显式提供的文件里查找声明，不导入模块，不搜索本地目录。默认不展开。
+
+```python
+# page.py
+from caption import crop
+
+def draw():
+    title = crop("rose", 4)
+    emit(title)
+```
+
+```python
+# caption.py
+def crop(s, n):
+    return s[:n]
+```
+
+选择 `emit(title)` 并使用 `{"expect":"complete","argument":0,"helpers":"snapshot"}`。原版本中原长和保留长度都是 4。若只把 `caption.py` 的返回改成 `s[:n - 1]`，PR 的 `--after-changes` 可以复用 `page.py` 的命中，但会重新解析辅助函数。保留长度变成 3，队列保留这条记录。`calls` 给出调用、目标函数和返回位置，`cuts` 记录实际影响所选结果的切片。上下文最多展示六次调用及六处切片。
+
+同一函数被多次调用时各有自己的形参和局部变量。文本与整数参数可以混合传递，嵌套返回仍沿用原语言的计数单位。支持 Java 静态方法、Python 同目录显式导入、JS 与 TypeScript 系列命名导入、Go 同包、Rust 显式模块以及 C、C++ 同目录直接声明与简单引号头文件。C 的字节前缀函数仍需 `prefix`。只展开直接调用、普通赋值和单个返回表达式，每条路径至多六层、一次查询至多 24 个调用和 128 个节点。动态派发、递归、歧义、缺少定义、无法确认的副作用都留给复核。
+
+这里的原长按构成返回值的文字片段累计。丢弃入参后返回一个新常量，不能据此证明新常量与输入等价。把两个互补切片重新拼成原文时也不会尝试抵消它们各自的裁剪。判断同一参数的内容是否原样保留还需另做值比较。

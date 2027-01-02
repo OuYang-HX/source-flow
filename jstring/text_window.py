@@ -27,7 +27,9 @@ def bind(obj):
         _shape(obj, "expect", "dialect")
         _require(obj["dialect"] == "sqlite", "expected an explicit SQLite dialect")
     else:
-        _shape(obj, "expect", "argument", *(["prefix"] if "prefix" in obj else []))
+        _shape(obj, "expect", "argument", *(k for k in ("prefix","helpers") if k in obj))
+        _require("helpers" not in obj or obj["helpers"] in ("local","snapshot"),
+                 "expected local or snapshot text helpers")
         _require(type(obj["argument"]) is int and 0 <= obj["argument"] < 8)
         _require("prefix" not in obj or type(obj["prefix"]) is str
                  and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,63}",obj["prefix"]), "invalid byte prefix marker")
@@ -36,11 +38,14 @@ def bind(obj):
 
 
 def _notes(policy):
+    notes = _NOTES[:]
+    if "helpers" in policy:
+        notes.append("pure synchronous helpers with a single return in the selected scope")
     if "prefix" in policy:
-        return [*_NOTES, "the specified byte prefix marker keeps at most the requested byte count"]
+        return [*notes, "the specified byte prefix marker keeps at most the requested byte count"]
     if "dialect" in policy:
         return [*_NOTES, "SQLite substr on text, a positive one-based start and optional nonnegative count"]
-    return _NOTES[:]
+    return notes
 
 
 def unknown(reason):
@@ -116,14 +121,18 @@ def replay(f, file, lang):
     unit = _UNITS[lang]
     values, slices = [], {}
 
-    def inside(at, region):
-        return (_site(at) and at["file"] == file and at["line"] >= region["line"]
-                and region["byteOffset"]["start"] <= at["byteOffset"]["start"]
-                and at["byteOffset"]["end"] <= region["byteOffset"]["end"])
+    from .scalar_frames import Frames, inside
+    frames = Frames(rows, scope, policy.get("helpers"))
 
     def previous(i):
         need(type(i) is int and 0 <= i < len(values))
+        frames.same(len(values), i)
         return values[i]
+
+    def typed(result, declared):
+        need(declared is None or declared == ("number" if type(result) is int else "text"),
+             "scalar value does not match declaration")
+        return result
 
     need(inside(site, scope) and inside(rows[root]["site"], site))
     refs = f["arguments"]
@@ -131,7 +140,8 @@ def replay(f, file, lang):
     if lang == "sql":
         need(refs == [root] and rows[root]["site"] == site)
     else:
-        need(policy["argument"] < len(refs) and refs[policy["argument"]] == root)
+        need(policy["argument"] < len(refs) and refs[policy["argument"]] == root
+             and all(frames.owner[k] is None for k in refs))
         end = site["byteOffset"]["start"]
         for k in refs:
             arg = rows[k]["site"]
@@ -139,23 +149,26 @@ def replay(f, file, lang):
             end = arg["byteOffset"]["end"]
     for idx, row in enumerate(rows):
         op, at = row["op"], row["site"]
-        need(inside(at, scope))
-        if inside(at, site):
-            need(any(inside(at, rows[k]["site"]) for k in refs))
-        else:
-            need(at["byteOffset"]["end"] <= site["byteOffset"]["start"])
-        if op == "number":
+        if frames.owner[idx] is None:
+            if inside(at, site):
+                need(any(inside(at, rows[k]["site"]) for k in refs))
+            else:
+                need(at["byteOffset"]["end"] <= site["byteOffset"]["start"])
+        if op == "parameter":
+            out = typed(values[row["actual"]], row["declared"])
+        elif op == "invoke":
+            out = typed(values[row["result"]], row["declared"])
+        elif op == "number":
             out = _integer(row["value"])
         elif op == "text":
             out = _leaf(row["widths"], unit)
         elif op == "define":
-            out = previous(row["value"])
-            need(row["declared"] is None or row["declared"] == ("number" if type(out) is int else "text"))
+            out = typed(previous(row["value"]), row["declared"])
             need(at["byteOffset"]["end"] <= rows[row["value"]]["site"]["byteOffset"]["start"])
         elif op == "read":
             out = previous(row["source"])
             definition = rows[row["source"]]
-            need(definition["op"] == "define" and definition["site"]["byteOffset"]["end"] <= at["byteOffset"]["start"])
+            need(definition["op"] in ("define", "parameter") and definition["site"]["byteOffset"]["end"] <= at["byteOffset"]["start"])
         elif op == "length":
             text = previous(row["value"])
             need(isinstance(text, _Text) and inside(rows[row["value"]]["site"], at))
@@ -186,8 +199,11 @@ def replay(f, file, lang):
     split = any(c["splitBoundary"] for c in cuts)
     lost = result.original - result.size
     violation = lost > 0 if policy["expect"] == "complete" else split
-    return dict(comparison="present" if violation else "absent", originalLength=result.original,
-                resultLength=result.size, omittedUnits=lost, splitBoundary=split, unit=unit, cuts=cuts)
+    answer = dict(comparison="present" if violation else "absent", originalLength=result.original,
+                  resultLength=result.size, omittedUnits=lost, splitBoundary=split, unit=unit, cuts=cuts)
+    if "helpers" in policy:
+        answer["calls"] = frames.trace
+    return answer
 
 
 def describe(flow, file, node, unit, *, contract):
@@ -225,7 +241,15 @@ def check(f, side, path):
 
 
 def brief(f, info):
+    if "helpers" in f["policy"]:
+        info.update(helpers=f["policy"]["helpers"], calls=[
+            dict(caller=t["call"]["file"], line=t["call"]["line"],
+                 target=t["scope"]["file"], returned=t["returned"]["line"])
+            for t in f["calls"][:6]], omittedCalls=max(0, len(f["calls"])-6))
     info.update(conditional=True, expect=f["policy"]["expect"],
                 **{k:f[k] for k in ("unit","comparison","originalLength","resultLength","omittedUnits","splitBoundary")},
                 windows=[dict(line=cut["site"]["line"], method=cut["method"], start=cut["start"], end=cut["end"])
                          for cut in f["cuts"][:6]], omittedWindows=max(0, len(f["cuts"])-6))
+    if "helpers" in f["policy"]:
+        for item, cut in zip(info["windows"], f["cuts"]):
+            item["file"] = cut["site"]["file"]

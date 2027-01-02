@@ -96,6 +96,8 @@ _EXAMPLES = {
         dict(argument=0, inputs="zero", expect="written"),
         dict(argument=0, inputs="booleans", expect="initialized")],
     "text_window": [
+        dict(expect="complete", argument=0, helpers="local"),
+        dict(expect="complete", argument=0, helpers="snapshot"),
         dict(expect="complete", argument=0),
         dict(expect="whole-characters", argument=0),
         dict(expect="complete", argument=0, prefix="clip"),

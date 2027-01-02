@@ -111,6 +111,7 @@ def _limits(items, op):
 class Window:
     def __init__(self, flow, file, node, unit, policy):
         self.file, self.lang, self.nodes, self.slots, self.fixed = file, unit.lang, [], {}, set()
+        self.flow, self.links = flow, None
         self.prefix = policy.get("prefix")
         lang = self.lang
         need(lang in _UNITS and (lang == "sql") == ("dialect" in policy)
@@ -124,24 +125,44 @@ class Window:
             self.arguments = [self.root]
             return
         fn = unit.node
-        known = module(flow.ev, file, lang, fn)
+        if "helpers" in policy:
+            from .scalar_links import Links
+            self.links = Links(flow.ev, file, lang, fn, policy["helpers"])
+            self.names = self.links.table or {}
+        else:
+            self.names = module(flow.ev, file, lang, fn)
         params, rows, _ = procedure(fn, lang, False)
-        if lang == "python":
-            need(_encoding(flow, flow.ev.root_of(file)), "uncertain source encoding")
-        if lang == "java":
-            need(fn.parent.parent.child_by_field_name("name").text != b"String", "shadowed string type")
+        self.owner, self.stack = fn, (fn,)
+        self.check_owner()
         self.scope = _at(file, fn)
         observer, args = call(node, lang)
         stmt, index = node.parent, policy["argument"]
         need(not params and stmt in rows and stmt.type == "expression_statement" and _one(stmt) == node
              and index < len(args) <= 8, "select a standalone drawing call and one text argument")
-        reserved = {observer}
+        _external(fn, {observer})
+        need(not self.prefix or observer != self.prefix.encode())
+        self.lower(rows[:rows.index(stmt)])
+        # Avoid inferring through an effectful sibling argument.
+        refs = [self.expr(a) for a in args]
+        self.root, self.arguments = refs[index], refs
+
+    def check_owner(self):
+        if self.lang == "python":
+            need(_encoding(self.flow, self.flow.ev.root_of(self.file)), "uncertain source encoding")
+        if self.lang == "go" and self.links:
+            self.links.check_markers(self.owner, {b"string", b"int"})
+        if self.lang == "java":
+            need(self.owner.parent.parent.child_by_field_name("name").text != b"String",
+                 "shadowed string type")
         if self.prefix:
-            need(self.prefix not in known and self.prefix.encode() != observer)
-            reserved.add(self.prefix.encode())
-        _external(fn, reserved)
-        self.names, self.owner = known, fn
-        for earlier in rows[:rows.index(stmt)]:
+            need(self.prefix not in self.names)
+            _external(self.owner, {self.prefix.encode()})
+            if self.links:
+                self.links.check_markers(self.owner, {self.prefix.encode()})
+
+    def lower(self, rows):
+        lang = self.lang
+        for earlier in rows:
             dest, value, declared, mode = _init(earlier, lang)
             key = identifier(dest, lang)
             if key in self.slots:
@@ -152,9 +173,46 @@ class Window:
                 self.fixed.add(key)
             ref = self.expr(value)
             self.slots[key] = self.add("define", dest, value=ref, declared=declared)
-        # Avoid inferring through an effectful sibling argument.
-        refs = [self.expr(a) for a in args]
-        self.root, self.arguments = refs[index], refs
+
+    def helper_call(self, node):
+        if not self.links or node.type not in ("call", "call_expression", "method_invocation"):
+            return False
+        if self.lang == "java":
+            name = node.child_by_field_name("name")
+            return not node.child_by_field_name("object") or name.text not in (b"length", b"substring")
+        target = node.child_by_field_name("function")
+        need(target)
+        if self.lang in {"python", "go"} and target.text == b"len":
+            return False
+        if self.prefix and target.text == self.prefix.encode():
+            return False
+        return target.type not in ("member_expression", "field_expression")
+
+    def invoke(self, node, depth):
+        from copy import copy
+        from .scalar_frames import MAX_CALLS
+        file, fn, name, args = self.links.resolve(self.owner, node, self.slots, self.stack)
+        limit(self.links.calls <= MAX_CALLS)
+        params, rows, returned, declared = self.links.body(fn)
+        need(len(params) == len(args), "scalar helper arity mismatch")
+        if not self.links.book and self.lang in _ECMA | {"python"}:
+            _external(self.owner, {name})
+        arguments = [self.expr(arg, depth+1) for arg in args]
+        first = len(self.nodes)
+        # Each expansion has fresh lexical bindings. Only the append-only node
+        # stream and the query's source resolver are shared with its caller.
+        child = copy(self)
+        child.owner, child.file, child.stack = fn, file, (*self.stack, fn)
+        child.fixed, child.slots = set(), {}
+        child.check_owner()
+        for i, (param, kind) in enumerate(params):
+            child.slots[param.text] = child.add("parameter", param, actual=arguments[i], declared=kind)
+            if self.lang == "rust":
+                child.fixed.add(param.text)
+        child.lower(rows)
+        result = child.expr(returned)
+        return self.add("invoke", node, scope=_at(file, fn), first=first, arguments=arguments,
+                        result=result, declared=declared)
 
     def add(self, op, node, **data):
         limit(len(self.nodes) < 128)
@@ -174,6 +232,8 @@ class Window:
         if kind in _NUMBERS or lang == "sql" and kind == "literal":
             need(re.fullmatch(rb"0|[1-9][0-9]{0,4}", node.text), "expected a nonnegative integer endpoint")
             return self.add("number", node, value=int(node.text))
+        if self.helper_call(node):
+            return self.invoke(node, depth)
         parse = lambda n:self.expr(n,depth+1)
         if kind in ("binary_expression","binary_operator"):
             tokens = parts(node)
@@ -212,6 +272,8 @@ class Window:
                 need(name == self.prefix.encode() and len(args) == 2)
                 return self.window(node, "byte-prefix", args[0], None, args[1], parse)
             need(name == b"len" and len(args) == 1 and "len" not in self.names and name not in self.slots)
+            if self.links:
+                self.links.check_markers(self.owner, {b"len"})
             if lang == "python":
                 _external(self.owner, {b"len"})
             return self.add("length", node, value=parse(args[0]))
