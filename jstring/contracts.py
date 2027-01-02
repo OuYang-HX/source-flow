@@ -716,6 +716,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "definition_use":
         from .definition_use import bind, describe
         return describe, bind(obj)
+    if fact == "evaluation_gate":
+        from .evaluation_gate import bind, describe
+        return describe, bind(obj)
     if fact == "boolean_contract":
         from .boolean_contract import bind, describe
         return describe, bind(obj)

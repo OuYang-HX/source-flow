@@ -181,6 +181,10 @@ def _selection(fn, selected):
             if selected == expr:
                 return _single(expr), condition
             expr = _single(expr)
+    if selected is None:
+        # A nested observation derives its own controlling operands below
+        # this expression. Other callers still require the entire selection.
+        return expr,condition
     while selected != expr and expr.type == "parenthesized_expression":
         expr = _single(expr)
     _require(selected == expr, "incomplete boolean selection")
@@ -197,6 +201,11 @@ def _validate_names(names, lang):
 
 def extract(flow, file, node, unit, names):
     """Use declaration order when names is None. Validate both modes identically."""
+    expr,declarations = scope(flow,file,node,unit,names)
+    return parse_condition(flow,file,unit.lang,expr,declarations)
+
+
+def scope(flow,file,node,unit,names):
     fn, lang = unit.node, unit.lang
     _context(flow, file, fn, lang)
     if names is not None:
@@ -213,7 +222,7 @@ def extract(flow, file, node, unit, names):
         declarations = tuple(params)
         raw = tuple(n.encode() for n in names)
         _require(tuple(d.text for d in declarations) == raw, "boolean input mismatch")
-    return parse_condition(flow,file,lang,expr,declarations)
+    return expr,declarations
 
 
 def parse_condition(flow,file,lang,expr,declarations):

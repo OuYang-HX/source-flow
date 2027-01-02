@@ -1,4 +1,4 @@
-# source-flow 0.288.0
+# source-flow 0.289.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -620,6 +620,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.289 短路与求值位置](evaluation/quality/marker_gate.md) 检查选定读取或调用在什么输入下会发生，并给出多执行和少执行的例子。
 
 [0.288 每次写入的读取路径](evaluation/quality/stroke_lifetime.md) 区分从未读、可能读与必读，并报告覆盖和退出位置。原实验中的未知项分歧单独保留。
 

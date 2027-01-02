@@ -115,7 +115,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "ink_ratio": "ea1c2b3197917fa30c6ff6f87919b542dca76fa72f7ec1eddc5ebdff1b297a3d",
           "swatch_window": "324d39c190ab65238017b01b8c52b3c4905036d541520a762db65a4cc5134f63",
           "paint_status": "d57aef606d7489ecd35a79a1e264567e442743680b710158eec301cac6257986",
-          "brush_receipt": "4058c1673503dea74d3a2fc2fd323a8c5060d967bef87fecda14f2afc9ac2a3a"}
+          "brush_receipt": "4058c1673503dea74d3a2fc2fd323a8c5060d967bef87fecda14f2afc9ac2a3a",
+          "marker_gate": "ffc946b2248b83df28004db4235400e19b95f0e3582c03252ef981d5f9c7c9ae"}
 
 
 def measures(folder):

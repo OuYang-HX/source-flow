@@ -14,6 +14,7 @@ _FIELDS = {
     "integer_contract": {"receiver", "domains", "constraints", "helpers", "callers"},
     "result_use": {"property", "receiver", "callers"},
     "definition_use": {"property", "selection"},
+    "evaluation_gate": {"inputs", "expected", "receiver"},
     "boolean_contract": {"inputs", "nulls", "relation", "expected"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
@@ -54,7 +55,7 @@ _WINDOW = 256
 
 
 def validate(facts, contract):
-    if len(facts)==1 and facts[0] in ("event_requirement","argument_language","argument_transfer","value_schema","object_contract","guarded_range","condition_state","integer_contract","result_use","definition_use","boolean_contract") and type(contract) is dict:
+    if len(facts)==1 and facts[0] in ("event_requirement","argument_language","argument_transfer","value_schema","object_contract","guarded_range","condition_state","integer_contract","result_use","definition_use","evaluation_gate","boolean_contract") and type(contract) is dict:
         _, options = _bind(None, None, None, facts[0], contract)
         return options
     if len(facts)==1 and facts[0]=="text_acceptance" and type(contract) is dict:

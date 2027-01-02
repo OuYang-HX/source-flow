@@ -215,6 +215,11 @@ def _fact_summary(side: dict) -> dict:
                         firstReadLines=[s["line"] for s in fact["firstUses"][:8]],
                         stopSites=[dict(line=s["line"],kind=s["kind"]) for s in fact["stops"][:8]],
                         omittedStops=max(0,len(fact["stops"])-8))
+        if name == "evaluation_gate" and fact["complete"]:
+            info.update(conditional=True,comparison=fact["comparison"],inputCount=fact["inputCount"],
+                        rows=fact["rows"],reached=fact["reached"],different=fact["different"],
+                        extra=fact["extra"],missed=fact["missed"],firstExtra=fact["firstExtra"],
+                        firstMissed=fact["firstMissed"],guardLines=[g["site"]["line"] for g in fact["gates"][:8]])
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

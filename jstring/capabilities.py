@@ -54,6 +54,9 @@ _EXAMPLES = {
         dict(property="unchecked",callers="snapshot")],
     "definition_use": [
         dict(property="unused"),dict(property="may-drop",selection="write")],
+    "evaluation_gate": [
+        dict(inputs="parameters",expected=["input",0]),
+        dict(inputs="parameters",receiver="qualified",expected=["and",["input",0],["not",["input",1]]])],
     "boolean_contract": [
         dict(inputs="parameters",relation="truth",expected=["and",["input",0],["input",1]]),
         dict(inputs="columns",nulls="possible",relation="where",expected=["is",["input",0],True])],
