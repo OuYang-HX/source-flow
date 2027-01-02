@@ -63,6 +63,9 @@ class Book:
         need(not imports.intersection(self._functions), "Go import and declaration share a name")
         need(self.file_of(owner) == file, "unexpected Go entry file")
 
+    def declares(self, fn, name):
+        return name in self._functions
+
     def file_of(self, fn):
         need(fn in self._files, "function outside the supplied Go package")
         return self._files[fn]

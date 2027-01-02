@@ -1,4 +1,6 @@
 """Replay a finite stack of calls with independent slots over a common object store."""
+from dataclasses import dataclass
+
 from .alias_state import Limit, OTHER, State
 from .object_sharing import _ASSUMPTIONS, _LANGS, _bounded, _need, assumptions, snapshot
 from .range_links import path as checked_path
@@ -22,6 +24,12 @@ def _site(at, scope, file):
     _need(_point(at, file) and _inside(at, scope), "unconfirmed operation position")
 
 
+@dataclass(frozen=True, slots=True)
+class Ordinal:
+    value: int
+    leaves: frozenset[int]
+
+
 class Machine:
     def __init__(self, lang, mode, watch=None):
         self.watch = watch
@@ -29,6 +37,40 @@ class Machine:
         self.heap, self.sizes = State([]), {}
         self.calls, self.records = [], []
         self.remaining = 768
+        self.ordinals, self.literals, self.used = {}, {}, set()
+
+    def scalar(self, op):
+        if "ordinal" not in op:
+            return OTHER
+        _need(_nat(op["ordinal"], 128))
+        self.literals[id(op)] = op
+        return Ordinal(op["ordinal"], frozenset([id(op)]))
+
+    def number(self, left, right, sign):
+        _need(sign in ("+", "-") and all(x == OTHER or isinstance(x, Ordinal) for x in (left, right)),
+              "expected numeric operands")
+        if left == OTHER or right == OTHER:
+            return OTHER
+        # Stay in the common nonnegative range, including narrow integer types.
+        result = left.value + right.value if sign == "+" else left.value - right.value
+        if not _nat(result, 128):
+            return OTHER
+        return Ordinal(result, left.leaves | right.leaves)
+
+    def put(self, owner, key, value):
+        # Reference bitsets and scalar facts have independent representations.
+        if isinstance(value, Ordinal):
+            self.ordinals[owner, key] = value
+            value = OTHER
+        else:
+            self.ordinals.pop((owner, key), None)
+        self.heap.put(owner, key, value, 0, 0)
+
+    def redact(self):
+        # Do not serialize unrelated drawing values in the program.
+        for key, op in self.literals.items():
+            if key not in self.used:
+                del op["ordinal"]
 
     def new(self, items, at, number):
         _bounded(len(self.records) < 64 and len(items) <= 64)
@@ -37,7 +79,7 @@ class Machine:
         self.records.append(dict(kind="allocation", frame=number, line=at["line"], byteOffset=at["byteOffset"]))
         self.sizes[bit] = len(items)
         for i, value in enumerate(items):
-            self.heap.put(bit, str(i), value, 0, 0)
+            self.put(bit, str(i), value)
         return bit
 
     def cell(self, owner, index):
@@ -90,6 +132,16 @@ class Frame:
             return child.term(callee["result"], depth+1)
         _need(not used, "expected a helper result")
 
+    def cell(self, op, depth):
+        owner = self.term(op["base"], depth+1)
+        index = op["index"]
+        if type(index) is dict:
+            number = self.term(index, depth+1)
+            _need(isinstance(number, Ordinal), "unresolved array index")
+            self.vm.used.update(number.leaves)
+            index = number.value
+        return self.vm.cell(owner, index)
+
     def term(self, op, depth):
         self.vm.remaining -= 1
         _bounded(self.vm.remaining >= 0 and depth <= 24)
@@ -100,14 +152,22 @@ class Frame:
             _need(_nat(slot, len(self.decls)) and slot in self.env, "open helper binding")
             return self.env[slot]
         if kind == "scalar":
-            return OTHER
+            return self.vm.scalar(op)
+        if kind == "length":
+            owner = self.term(op["base"], depth+1)
+            _need(owner in self.vm.sizes, "expected a known array length")
+            return Ordinal(self.vm.sizes[owner], frozenset())
+        if kind == "arithmetic":
+            return self.vm.number(self.term(op["left"], depth+1), self.term(op["right"], depth+1), op["sign"])
         if kind == "new":
             key = at["byteOffset"]["start"]
             _need(key not in self.allocations and type(op["items"]) is list)
             self.allocations.add(key)
             return self.vm.new([self.term(x, depth+1) for x in op["items"]], at, self.number)
         if kind == "get":
-            cell = self.vm.cell(self.term(op["base"], depth+1), op["index"])
+            cell = self.cell(op, depth)
+            if cell in self.vm.ordinals:
+                return self.vm.ordinals[cell]
             value = self.vm.heap.get(*cell)
             _need(value in self.vm.sizes or value == OTHER)
             return value
@@ -141,15 +201,15 @@ class Frame:
                 # evaluate the array and index first. In Go both are pure.
                 if self.vm.lang == "python":
                     value = self.term(op["value"], depth)
-                cell = self.vm.cell(self.term(op["base"], depth+1), op["index"])
+                cell = self.cell(op, depth)
                 if self.vm.lang != "python":
                     value = self.term(op["value"], depth)
                 if self.vm.watch:
                     self.vm.watch.put(self, op["at"], *cell)
-                self.vm.heap.put(*cell, value, 0, 0)
+                self.vm.put(*cell, value)
 
 
-def prepare(f, lang, file, *, mode, watch=None):
+def prepare(f, lang, file, *, mode, watch=None, redact=False):
     body = f["helperTrace"]
     _need(lang in _LANGS and mode in ("locals", "snapshot") and body["scope"] == f["scope"])
     _need((mode == "snapshot" and checked_path(body["file"]) == file)
@@ -168,11 +228,13 @@ def prepare(f, lang, file, *, mode, watch=None):
         _need(end <= span["start"] <= term["start"] < term["end"] <= span["end"])
         end = span["end"]
     values = [outer.term(x, 0) for x in args]
+    if redact:
+        vm.redact()
     return vm, outer, values
 
 
-def replay(f, lang, file):
-    vm, outer, values = prepare(f, lang, file, mode=f["helpers"])
+def replay(f, lang, file, *, redact=False):
+    vm, outer, values = prepare(f, lang, file, mode=f["helpers"], redact=redact)
     body = outer.body
     args, sites = body["values"], body["sites"]
     pick = f.get("argument", 0)

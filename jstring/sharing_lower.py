@@ -8,7 +8,7 @@ from .decision_errors import Unsupported
 from .direct_calls import IndexLimit, parameters
 from .event_order import _Unknown
 from .model import children
-from .object_sharing import _ARRAYS, _INDEX, _NUMBERS, _bounded, _index, _need
+from .object_sharing import _ARRAYS, _INDEX, _NUMBERS, _bounded, _need
 from .range_links import declarations, path
 from .sharing_program import notes, replay
 from .shape_schema import digest
@@ -118,6 +118,30 @@ class Frame:
             attrs["writerRole"] = name == p.policy.get("writer")
         return dict(op="call", at=position(node), arguments=actual, callee=child.data, **attrs)
 
+    def builtin(self, node, name):
+        target = node.child_by_field_name("function")
+        if not target or target.type != "identifier" or target.text != name or name in self.names:
+            return False
+        p = self.program
+        if p.links is not None:
+            return not p.links.declares(self.fn, name)
+        return name.decode() not in p.table
+
+    def element(self, node, depth):
+        _need(node.type in _INDEX)
+        pair = syntax.access(node, self.lang)
+        _need(pair and not node.child_by_field_name("optional_chain")
+              and not any(c.type == "," for c in node.children), "unresolved array index")
+        owner, literal = pair
+        sub = node.child_by_field_name("subscript" if self.lang == "python" else "index")
+        _need(sub and len(children(node)) == 2)
+        if literal and literal.isascii() and literal.isdecimal():
+            _need(len(literal) < 4, "unconfirmed element position")
+            index = int(literal)
+        else:
+            index = self.term(sub, depth+1)
+        return dict(base=self.term(owner, depth+1), index=index)
+
     def term(self, node, depth):
         self.program.charge(depth)
         node = syntax.unwrap(node)
@@ -125,10 +149,29 @@ class Frame:
         if node.type == "identifier":
             return dict(op="load", at=at, slot=self.slot(node))
         if node.type in _NUMBERS:
-            return dict(op="scalar", at=at)
+            data = dict(op="scalar", at=at)
+            raw = node.text
+            if (len(raw) <= 3 and raw.isdigit() and (raw == b"0" or not raw.startswith(b"0"))
+                    and int(raw) <= 127):
+                data["ordinal"] = int(raw)
+            return data
+        if node.type in ("field_access", "member_expression"):
+            pair = syntax.access(node, self.lang)
+            _need(pair and pair[1] == "length" and self.lang not in ("go", "python"),
+                  "expected built-in array length")
+            return dict(op="length", at=at, base=self.term(pair[0], depth+1))
+        if (node.type in _CALLS and self.lang in ("go", "python") and self.builtin(node, b"len")):
+            _, args = handle_syntax.call(node, self.lang)
+            _need(len(args) == 1, "expected one array argument")
+            return dict(op="length", at=at, base=self.term(args[0], depth+1))
+        if node.type in ("binary_expression", "binary_operator"):
+            sign = node.child_by_field_name("operator")
+            left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
+            _need(sign and sign.type in ("+", "-") and left and right, "expected integer addition or subtraction")
+            return dict(op="arithmetic", at=at, sign=sign.type,
+                        left=self.term(left, depth+1), right=self.term(right, depth+1))
         if node.type in _INDEX:
-            base, key = _index(node, self.lang)
-            return dict(op="get", at=at, base=self.term(base, depth+1), index=int(key))
+            return dict(op="get", at=at, **self.element(node, depth))
         if node.type in _ARRAYS:
             if self.lang == "go":
                 hint = node.child_by_field_name("type")
@@ -171,10 +214,9 @@ class Frame:
                     steps.append(dict(op="bind", at=position(action.target), slot=self.slot(action.target),
                                       value=value))
                 else:
-                    base, key = _index(action.target, self.lang)
                     _need(self.lang != "go" or value["op"] != "call", "Go assignment evaluation order")
-                    steps.append(dict(op="put", at=position(action.target), index=int(key),
-                                      base=self.term(base, self.depth+1), value=value))
+                    steps.append(dict(op="put", at=position(action.target), value=value,
+                                      **self.element(action.target, self.depth)))
         self.data["steps"] = steps
 
 
@@ -208,7 +250,7 @@ def solve(view, file, flow, node, stmt, prefix, exprs, pick, decl, selection, or
                       assumptions=notes(mode, origin_arg is not None), site=position(node), selection=selection,
                       value=position(exprs[pick]), origin=position(decl), scope=position(anchor),
                       helperTrace=root.data, **extra)
-        result.update(replay(result, lang, file))
+        result.update(replay(result, lang, file, redact=True))
         result["evidenceTag"] = digest(result)
         return result
     except IndexLimit as exc:

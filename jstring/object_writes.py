@@ -73,10 +73,10 @@ class Watch:
                     matchingWrites=self.matches, comparison="present" if self.matches else "absent")
 
 
-def replay(f, lang, file, policy):
+def replay(f, lang, file, policy, *, redact=False):
     from .sharing_program import prepare
     watch = Watch(policy)
-    vm, _, _ = prepare(f, lang, file, watch=watch, mode=policy["helpers"])
+    vm, _, _ = prepare(f, lang, file, watch=watch, mode=policy["helpers"], redact=redact)
     return watch.proof(vm)
 
 
@@ -92,7 +92,7 @@ def describe(view, file, node, lang, *, contract):
         root = prefix_program(view, file, lang, fn, stmt, exprs, contract["helpers"], policy=contract)
         data = dict(kind="object-writes", status="solved", complete=True, reasons=[], policy=contract,
                     scope=position(fn), site=position(node), helperTrace=root.data, assumptions=_NOTES[:])
-        data.update(replay(data, lang, file, contract))
+        data.update(replay(data, lang, file, contract, redact=True))
         data["evidenceTag"] = digest(data)
         return data
     except (Exhausted, IndexLimit, Limit, RecursionError):

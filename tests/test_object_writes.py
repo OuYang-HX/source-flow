@@ -104,3 +104,14 @@ class ObjectWrites(TestCase):
             change(f)
             f["evidenceTag"] = digest({k:v for k,v in f.items() if k != "evidenceTag"})
             self.assertTrue(select(data, "object-writes")[0])
+
+    def test_index_and_returned_row_through_an_imported_call(self):
+        src = MAIN.replace("    b = [[2]]", "    b = [[2], a[0]]")
+        item = record(PATH, src, TERM)
+        for index, expect in (("len(right) - 1", 1), ("0", 0), ("missing", 1)):
+            tool = "def edit(left, right):\n    row = right[" + index + "]\n    row[0] = 2\n"
+            data = review(None, {PATH:src.encode(), TOOL:tool.encode()}, [item],
+                          whole_match=True, facts=FACT, contract=LINKED)
+            self.assertEqual(len(select(data, "object-writes")[0]), expect)
+            if index == "missing":
+                self.assertEqual(data["items"][0]["after"]["facts"][FACT]["comparison"], "unknown")

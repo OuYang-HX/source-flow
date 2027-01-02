@@ -45,6 +45,9 @@ class Book:
         self._load(file)
         need(self.file_of(owner) == file)
 
+    def declares(self, fn, name):
+        return name in self.modules[self.file_of(fn)]
+
     def file_of(self, fn):
         need(fn in self.locations, "unlinked Python procedure")
         return self.locations[fn]
