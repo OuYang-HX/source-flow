@@ -1,0 +1,132 @@
+"""Did a designated role write an object after it was marked read-only?"""
+import re
+
+from .alias_state import Limit, bits
+from .decision_errors import Exhausted, Unsupported
+from .direct_calls import IndexLimit, Unresolved
+from .event_order import _Unknown
+from .object_sharing import _LANGS, _bounded, _need, _observation
+from .shape_schema import digest
+from .structure import FUNCTIONS, enclosing, position
+
+_NOTES = [
+    "ordinary direct calls in the chosen source scope, observation reached without hidden effects",
+    "the marker is a pure annotation on an array and its then-reachable objects",
+    "an element assignment is a write even if the previous value is restored",
+    "a named role includes all calls below a resolved function with that declaration name",
+    "the observation itself is excluded, no claim about callers or access control",
+]
+
+
+def bind(obj):
+    from .contracts import _shape, _require
+    _require(type(obj) is dict, "expected a write observation")
+    names = ("marker", "writer") if "writer" in obj else ("marker",)
+    _shape(obj, *names, "helpers")
+    _require(obj["helpers"] in ("locals", "snapshot")
+             and all(type(obj[k]) is str and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,63}", obj[k])
+                     for k in names) and obj["marker"] != obj.get("writer"),
+             "expected distinct marker and writer names and local or snapshot helpers")
+    return dict(obj)
+
+
+def unknown(reason):
+    return dict(kind="object-writes", status="unsupported", complete=False, comparison="unknown",
+                reasons=[reason], assumptions=[])
+
+
+def _id(bit):
+    return bit.bit_length() - 4
+
+
+class Watch:
+    def __init__(self, policy):
+        self.marker, self.protected = None, 0
+        self.writes, self.matches = [], []
+        self.any_role = "writer" not in policy
+        self.entered = self.any_role
+
+    def mark(self, vm, value, at):
+        _need(self.marker is None and value in vm.sizes, "expected one marker on a known array")
+        self.protected = vm.heap.reachable(value)
+        self.marker = dict(site=at, root=_id(value), protected=[_id(b) for b in bits(self.protected)])
+
+    def enter(self, op, caller, parent):
+        role = op["writerRole"]
+        _need(type(role) is bool and (not self.any_role or not role))
+        self.entered |= role
+        caller["writerRole"] = role
+        return parent or role
+
+    def put(self, frame, at, owner, key):
+        _bounded(len(self.writes) < 128)
+        active = self.any_role or frame.controlled
+        if active and owner & self.protected:
+            self.matches.append(len(self.writes))
+        self.writes.append(dict(frame=frame.number, at=at, target=_id(owner), index=int(key),
+                                inRole=active, afterMarker=self.marker is not None))
+
+    def proof(self, vm):
+        _need(self.marker is not None, "missing read-only annotation before observation")
+        _need(self.entered, "named writer declaration not reached")
+        return dict(marker=self.marker, objects=vm.records, calls=vm.calls, writes=self.writes,
+                    matchingWrites=self.matches, comparison="present" if self.matches else "absent")
+
+
+def replay(f, lang, file, policy):
+    from .sharing_program import prepare
+    watch = Watch(policy)
+    vm, _, _ = prepare(f, lang, file, watch=watch, mode=policy["helpers"])
+    return watch.proof(vm)
+
+
+def describe(view, file, node, lang, *, contract):
+    from .sharing_lower import prefix_program
+    try:
+        fn = enclosing(node)
+        _need(lang in _LANGS and fn and fn.type in FUNCTIONS and not fn.has_error,
+              "expected an array observation in a supported function")
+        stmt, exprs, _ = _observation(node, lang, "argument", 0)
+        name = node.child_by_field_name("name" if lang == "java" else "function")
+        _need(name.text != contract["marker"].encode(), "expected an observation after the marker")
+        root = prefix_program(view, file, lang, fn, stmt, exprs, contract["helpers"], policy=contract)
+        data = dict(kind="object-writes", status="solved", complete=True, reasons=[], policy=contract,
+                    scope=position(fn), site=position(node), helperTrace=root.data, assumptions=_NOTES[:])
+        data.update(replay(data, lang, file, contract))
+        data["evidenceTag"] = digest(data)
+        return data
+    except (Exhausted, IndexLimit, Limit, RecursionError):
+        return dict(unknown("object write limit exceeded"), status="exhausted")
+    except (_Unknown, Unresolved, Unsupported) as exc:
+        return unknown(str(exc) or "unsupported write observation")
+
+
+def check(f, side, path):
+    from .review_sharing import _point, _inside
+    if f.get("comparison") == "present":
+        return "write-witness", None
+    try:
+        policy = bind(f["policy"])
+        at = f["site"]
+        _need(_point(at, path) and at["line"] == side["line"] and at["byteOffset"] == side["byteOffset"]
+              and _point(f["scope"], path) and _inside(at, f["scope"]) and f["assumptions"] == _NOTES
+              and f["evidenceTag"] == digest({k:v for k,v in f.items() if k != "evidenceTag"}))
+        proof = replay(f, side["language"], path, policy)
+        _need(proof["comparison"] == "absent" and digest(proof) == digest({k:f[k] for k in proof}))
+        return None, policy
+    except (KeyError, IndexError, TypeError, ValueError, AttributeError, RecursionError, Limit):
+        return "unverified", None
+
+
+def brief(f, info):
+    info.update(conditional=True, comparison=f["comparison"], markerLine=f["marker"]["site"]["line"],
+                helperCount=len(f["calls"]), writeCount=len(f["writes"]), tracked=len(f["marker"]["protected"]))
+    spots = []
+    for index in f["matchingWrites"][:8]:
+        row = f["writes"][index]
+        item = dict(line=row["at"]["line"], frame=row["frame"], index=row["index"])
+        if row["frame"] and f["policy"]["helpers"] == "snapshot":
+            from .range_links import path
+            item["file"] = path(f["calls"][row["frame"]-1]["targetFile"])
+        spots.append(item)
+    info.update(writeSites=spots, omittedWrites=len(f["matchingWrites"])-len(spots))

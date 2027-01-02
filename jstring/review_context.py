@@ -262,6 +262,9 @@ def _fact_summary(side: dict) -> dict:
                         silent=fact["silent"],unreported=fact["unreported"],firstSilent=fact["firstSilent"],
                         firstUnreported=fact["firstUnreported"],reported=fact["reported"],
                         returns=fact["returns"],rethrows=fact["rethrows"],actionSites=fact["actionSites"])
+        if name == "object_writes" and fact["complete"]:
+            from .object_writes import brief as write_brief
+            write_brief(fact, info)
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

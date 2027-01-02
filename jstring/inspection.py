@@ -138,6 +138,9 @@ def _incomplete(facts, reason):
     if "handler_response" in result:
         from .handler_response import unknown
         result["handler_response"] = unknown(reason)
+    if "object_writes" in result:
+        from .object_writes import unknown
+        result["object_writes"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -769,6 +772,9 @@ class Inspector:
         if key == "handler_response":
             from .handler_response import unknown
             return unknown("expected an ordinary catch clause and a declared response action")
+        if key == "object_writes":
+            from .object_writes import unknown
+            return unknown("expected an explicit write contract")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")

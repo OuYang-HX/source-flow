@@ -23,7 +23,8 @@ def _site(at, scope, file):
 
 
 class Machine:
-    def __init__(self, lang, mode):
+    def __init__(self, lang, mode, watch=None):
+        self.watch = watch
         self.lang, self.mode = lang, mode
         self.heap, self.sizes = State([]), {}
         self.calls, self.records = [], []
@@ -45,7 +46,8 @@ class Machine:
 
 
 class Frame:
-    def __init__(self, vm, body, file, stack, args=None):
+    def __init__(self, vm, body, file, stack, args=None, controlled=False):
+        self.controlled = controlled
         from .review_sharing import _point
         self.vm, self.body, self.file = vm, body, file
         self.number, self.scope = len(vm.calls), body["scope"]
@@ -79,7 +81,10 @@ class Frame:
         else:
             _need("file" not in callee)
         vm.calls.append(dict(caller=self.number, site=op["at"], target=callee["scope"], **edge))
-        child = Frame(vm, callee, target, self.stack, values)
+        role = False
+        if vm.watch:
+            role = vm.watch.enter(op, vm.calls[-1], self.controlled)
+        child = Frame(vm, callee, target, self.stack, values, role)
         child.run(depth + 1)
         if "result" in callee:
             return child.term(callee["result"], depth+1)
@@ -123,6 +128,9 @@ class Frame:
             last = at["end"]
             if op["op"] == "call":
                 self.invoke(op, depth, False)
+            elif op["op"] == "mark":
+                _need(self.vm.watch is not None and self.number == 0)
+                self.vm.watch.mark(self.vm, self.term(op["value"], depth+1), op["at"])
             elif op["op"] == "bind":
                 slot = op["slot"]
                 _need(_nat(slot, len(self.decls)))
@@ -136,15 +144,17 @@ class Frame:
                 cell = self.vm.cell(self.term(op["base"], depth+1), op["index"])
                 if self.vm.lang != "python":
                     value = self.term(op["value"], depth)
+                if self.vm.watch:
+                    self.vm.watch.put(self, op["at"], *cell)
                 self.vm.heap.put(*cell, value, 0, 0)
 
 
-def replay(f, lang, file):
-    body, mode = f["helperTrace"], f["helpers"]
+def prepare(f, lang, file, *, mode, watch=None):
+    body = f["helperTrace"]
     _need(lang in _LANGS and mode in ("locals", "snapshot") and body["scope"] == f["scope"])
     _need((mode == "snapshot" and checked_path(body["file"]) == file)
           or (mode == "locals" and "file" not in body))
-    vm = Machine(lang, mode)
+    vm = Machine(lang, mode, watch)
     outer = Frame(vm, body, file, ())
     outer.run(0, f["site"]["byteOffset"]["start"])
     args = body["values"]
@@ -158,6 +168,13 @@ def replay(f, lang, file):
         _need(end <= span["start"] <= term["start"] < term["end"] <= span["end"])
         end = span["end"]
     values = [outer.term(x, 0) for x in args]
+    return vm, outer, values
+
+
+def replay(f, lang, file):
+    vm, outer, values = prepare(f, lang, file, mode=f["helpers"])
+    body = outer.body
+    args, sites = body["values"], body["sites"]
     pick = f.get("argument", 0)
     _need(_nat(pick, len(values)) and (f["selection"] == "argument" or len(args) == 1))
     _need(sites[pick] == f["value"])

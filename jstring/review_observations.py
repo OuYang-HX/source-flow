@@ -418,6 +418,9 @@ def select_observations(report, question):
     if name == "handler_response":
         from .handler_response import check
         return select_question(report,name,question,check)
+    if name == "object_writes":
+        from .object_writes import check
+        return select_question(report,name,question,check)
     if name == "boolean_contract":
         from .boolean_contract import check
         return select_question(report,name,question,check)

@@ -12,7 +12,7 @@ from .object_sharing import _ARRAYS, _INDEX, _NUMBERS, _bounded, _index, _need
 from .range_links import declarations, path
 from .sharing_program import notes, replay
 from .shape_schema import digest
-from .structure import position
+from .structure import function_name, position
 
 _CALLS = {"call", "call_expression", "method_invocation"}
 
@@ -48,7 +48,8 @@ def _ordinary(fn, lang):
 
 
 class Lower:
-    def __init__(self, view, lang, table, links):
+    def __init__(self, view, lang, table, links, policy=None):
+        self.policy = policy
         self.view, self.lang = view, lang
         self.table, self.links = table, links
         self.remaining, self.calls = 768, 0
@@ -110,7 +111,12 @@ class Frame:
         child.lower(rows)
         if result:
             child.data["result"] = child.term(result, child.depth)
-        return dict(op="call", at=position(node), arguments=actual, callee=child.data)
+        attrs = {}
+        if p.policy is not None:
+            name = function_name(fn, self.lang)
+            _need(name and name != p.policy["marker"], "expected a distinct annotation")
+            attrs["writerRole"] = name == p.policy.get("writer")
+        return dict(op="call", at=position(node), arguments=actual, callee=child.data, **attrs)
 
     def term(self, node, depth):
         self.program.charge(depth)
@@ -147,6 +153,16 @@ class Frame:
                 self.program.charge(self.depth)
                 _need(action.value and not action.compound and action.kind in ("bind", "store", "expr"),
                       "expected straight-line helper assignments and calls")
+                if (self.program.policy is not None and action.kind == "expr"
+                        and action.value.type in _CALLS):
+                    name = action.value.child_by_field_name("name" if self.lang == "java" else "function")
+                    if name and name.text == self.program.policy["marker"].encode():
+                        key, args = handle_syntax.call(action.value, self.lang)
+                        _need(len(self.stack) == 1 and key not in self.names and len(args) == 1,
+                              "expected a direct, unshadowed annotation in the observed function")
+                        steps.append(dict(op="mark", at=position(action.value),
+                                          value=self.term(args[0], self.depth+1)))
+                        continue
                 value = self.term(action.value, self.depth)
                 if action.kind == "expr":
                     _need(value["op"] == "call", "expected an ordinary sharing helper")
@@ -162,19 +178,24 @@ class Frame:
         self.data["steps"] = steps
 
 
+def prefix_program(view, file, lang, anchor, stmt, exprs, mode, prefix=None, policy=None):
+    table, expansion = declarations(view.evaluator, file, lang, anchor, dict(helpers=mode))
+    program = Lower(view, lang, table, expansion.links, policy)
+    root = program.frame(anchor, (), 0)
+    if prefix is None:
+        seq = _statements(root.bindings.body, lang)
+        _need(stmt in seq, "expected observation in the procedure body")
+        prefix = seq[:seq.index(stmt)]
+    root.lower(prefix)
+    root.data["sites"] = [position(expr) for expr in exprs]
+    root.data["values"] = [root.term(x, 1 if lang == "go" and len(exprs)>1 else 0) for x in exprs]
+    return root
+
+
 def solve(view, file, flow, node, stmt, prefix, exprs, pick, decl, selection, origin_arg, mode):
     lang, anchor = flow.lang, flow.unit.node
     try:
-        table, expansion = declarations(view.evaluator, file, lang, anchor, dict(helpers=mode))
-        program = Lower(view, lang, table, expansion.links)
-        root = program.frame(anchor, (), 0)
-        if prefix is None:
-            seq = _statements(root.bindings.body, lang)
-            _need(stmt in seq, "expected observation in the procedure body")
-            prefix = seq[:seq.index(stmt)]
-        root.lower(prefix)
-        root.data["sites"] = [position(expr) for expr in exprs]
-        root.data["values"] = [root.term(x, 1 if lang == "go" and len(exprs)>1 else 0) for x in exprs]
+        root = prefix_program(view, file, lang, anchor, stmt, exprs, mode, prefix)
         extra = {}
         if origin_arg is None:
             _need(decl in root.slots)
