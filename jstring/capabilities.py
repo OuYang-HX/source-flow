@@ -58,6 +58,8 @@ _EXAMPLES = {
         dict(inputs="parameters",scope="function",expected=["input",0]),
         dict(inputs="parameters",expected=["input",0]),
         dict(inputs="parameters",receiver="qualified",expected=["and",["input",0],["not",["input",1]]])],
+    "expression_reuse": [
+        dict(model="integers",property="available"),dict(model="integers",property="possible")],
     "boolean_contract": [
         dict(inputs="parameters",relation="truth",expected=["and",["input",0],["input",1]]),
         dict(inputs="columns",nulls="possible",relation="where",expected=["is",["input",0],True])],

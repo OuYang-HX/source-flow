@@ -223,6 +223,11 @@ def _fact_summary(side: dict) -> dict:
             if "prefix" in fact:
                 info.update(scope="function",arrived=fact["arrived"],prefixSteps=fact["prefixSteps"],
                             branchLines=[r["site"]["line"] for r in fact["prefix"] if r["kind"]=="test"][:8])
+        if name == "expression_reuse" and fact["complete"]:
+            info.update(conditional=True,comparison=fact["comparison"],coverage=fact["coverage"],
+                        paths=fact["paths"],availablePaths=fact["availablePaths"],
+                        holderLines=[p["line"] for p in fact["holders"][:8]],
+                        commonSlots=fact["commonSlots"],property=fact["policy"]["property"])
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

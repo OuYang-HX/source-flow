@@ -6,8 +6,8 @@ from .arguments import _at
 from .boolean_contract import _read, _public
 from .boolean_domain import _evaluate
 from .decision_errors import Exhausted
-from .ir import contains
-from .local_flags import _assignment, _binding, _steps
+from .control_prefix import prefix
+from .local_flags import _assignment, _binding
 from .range_program import need
 from .result_events import group
 from .sql_predicate import _Truth
@@ -31,38 +31,6 @@ def _slots(flow,file,unit):
     return params,slots
 
 
-def _prefix(unit,selected):
-    ir = unit.ir
-    candidates = [(b,ins) for b,code in enumerate(ir.code) for ins in code
-                  if ins.action.value is not None and contains(ins.action.value,selected)]
-    need(len(candidates)==1,"expected a read or call in one statement")
-    goal,instruction = candidates[0]
-    need(ir.blocks[goal]["reachable"] and len(ir.code[goal])==1 and not instruction.conditional
-         and instruction.action.kind in ("bind","test","return","expr"),"unconfirmed evaluation host")
-    root = instruction.action.value
-    while root.type in ("condition_clause","expression_list"):
-        root = syntax._single(root)
-    # Discard edges that cannot reach the host, including every continuation
-    # after it. Such arms contribute no rows to the observation.
-    reverse = [[] for _ in ir.blocks]
-    for i,edges in enumerate(ir.succ):
-        if i!=goal and ir.blocks[i]["reachable"]:
-            for dest,_ in edges:
-                reverse[dest].append(i)
-    keep,todo = {goal},[goal]
-    while todo:
-        for index in reverse[todo.pop()]:
-            if index not in keep:
-                keep.add(index)
-                todo.append(index)
-    need(not any(dst in keep for dst,_ in ir.succ[goal]),"observation may be revisited in a loop")
-    edges = [[(dst,arm) for dst,arm in row if dst in keep] if i in keep and i!=goal else []
-             for i,row in enumerate(ir.succ)]
-    order = [i for i,*_ in _steps(unit,dict(blocks=ir.blocks),edges) if i in keep]
-    need(order[0]==0 and order[-1]==goal,"unconfirmed control prefix")
-    return root,order
-
-
 def _formula(flow,file,unit,value,slots):
     tree,_,reads = syntax.parse_condition(flow,file,unit.lang,value,slots)
     need(all(unit.ir.bindings.declaration(node)==slots[k] for k,node in reads),"uncertain Boolean read")
@@ -71,7 +39,7 @@ def _formula(flow,file,unit,value,slots):
 
 def capture(flow,file,node,unit):
     params,slots = _slots(flow,file,unit)
-    root,order = _prefix(unit,node)
+    root,order = prefix(unit,node)
     ir = unit.ir
     index = {b:i for i,b in enumerate(order)}
     mutable = set()

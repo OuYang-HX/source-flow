@@ -123,6 +123,9 @@ def _incomplete(facts, reason):
     if "evaluation_gate" in result:
         from .evaluation_gate import unknown
         result["evaluation_gate"] = unknown(reason)
+    if "expression_reuse" in result:
+        from .expression_reuse import unknown
+        result["expression_reuse"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -739,6 +742,9 @@ class Inspector:
         if key == "evaluation_gate":
             from .evaluation_gate import unknown
             return unknown("select a Boolean read or call with an expected evaluation condition")
+        if key == "expression_reuse":
+            from .expression_reuse import unknown
+            return unknown("select a pure integer expression to query stored results")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")
