@@ -589,6 +589,13 @@ def _fact_summary(side: dict) -> dict:
                         info[key] = [i for i, axis in enumerate(axes) if axis[key]]
         if name == "argument_sources" and "nodes" in fact:
             info["nodes"] = len(fact["nodes"])
+            if fact.get("linkage")=="snapshot" and fact.get("complete"):
+                from .range_links import path as checked_path
+                helpers = [node for node in fact["nodes"] if node["kind"]=="call-return"]
+                info.update(linkage="snapshot",helperCount=len(helpers),
+                            helperSites=[dict(sourceFile=checked_path(n["site"]["file"]),line=n["site"]["line"],
+                                              targetFile=checked_path(n["target"]["file"]),targetLine=n["target"]["line"])
+                                         for n in helpers[:8]])
             if "agreement" in fact:
                 a = fact["agreement"]
                 if type(a) is dict and a.get("comparison") in ("uniform","divergent","input","unknown"):

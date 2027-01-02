@@ -63,6 +63,7 @@ class _Expressions(_Local):
     accumulators = False
     local_writers = False
     locals_pending = None
+    text_links = None
 
     def solve(self, node, *, argument=False):
         self.return_scopes = {}
@@ -108,7 +109,8 @@ class _Expressions(_Local):
                 actual = frame.target.arguments[index]
                 if self.text_returns:
                     self.locals_pending.discard((frame.call, actual))
-                row.update(index=index, formal=_at(self.file, formal), argument=_at(self.file, actual))
+                parent_file = self.file if frame.parent is None else frame.parent.target.file
+                row.update(index=index, formal=_at(frame.target.file, formal), argument=_at(parent_file, actual))
                 return "return-argument", [(actual, None)], frame.parent
             _check(node.type in {"parenthesized_expression", "binary_operator", "binary_expression"}
                    or self.eager and node.type in {"unary_operator", "unary_expression"},
@@ -124,14 +126,18 @@ class _Expressions(_Local):
         owner = self.unit if frame is None else frame.unit
         file, lang = self.file, owner.lang
         self.spend(call.descendant_count)
-        fn = call.child_by_field_name("function") or call.child_by_field_name("name")
-        key = _name(fn)
-        _check(children(call) == [fn, call.child_by_field_name("arguments")]
-               and (self.native_plan is not None or not owner.bindings.issues)
-               and not owner.bindings.declaration(fn), _SHAPE)
-        target = self.callers.resolver.resolve(file, call)
+        if self.text_links:
+            target = self.text_links.resolve(owner,call)
+        else:
+            fn = call.child_by_field_name("function") or call.child_by_field_name("name")
+            key = _name(fn)
+            _check(children(call) == [fn, call.child_by_field_name("arguments")]
+                   and (self.native_plan is not None or not owner.bindings.issues)
+                   and not owner.bindings.declaration(fn), _SHAPE)
+            target = self.callers.resolver.resolve(file, call)
+            _check(target.file == file, _SHAPE)
         minimum = 0 if self.locals_pending is not None else 1
-        _check(target.file == file and minimum <= len(target.arguments) <= 8, _SHAPE)
+        _check(minimum <= len(target.arguments) <= 8, _SHAPE)
         current = frame
         while current is not None:
             _check(target.unit != current.unit.node, "recursive component return")
@@ -146,11 +152,12 @@ class _Expressions(_Local):
             _check(checked.result is not None and checked.params == target.params, _SHAPE)
             signature = checked.params
         elif self.locals_pending is not None:
-            signature = self.signature(file, callee, component_storage=True)
+            signature = self.signature(target.file, callee, component_storage=True)
         else:
             signature = self.signature(file, callee)
         _check(signature == target.params and (self.native_plan is not None or not callee.bindings.issues), _SHAPE)
-        _scope(self, file, owner, target, key)
+        if not self.text_links:
+            _scope(self, file, owner, target, key)
         definitions = None
         if self.locals_pending is not None:
             if self.native_plan is not None:
@@ -179,7 +186,7 @@ class _Expressions(_Local):
                 # A discarded call could have effects. Only discharge it when
                 # substitution below visits that entire actual expression.
                 self.locals_pending.add((row["id"], actual))
-        row.update(target=_at(file, target.unit), returned=_at(file, returned))
+        row.update(target=_at(target.file, target.unit), returned=_at(target.file, returned))
         child = _Frame(row["id"], callee, target, frame, depth, definitions)
         return "call-return", [(returned, None)], child
 

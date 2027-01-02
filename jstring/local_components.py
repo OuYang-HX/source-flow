@@ -146,7 +146,8 @@ class _Local(_Transfer):
         if idx >= _NODES:
             raise Exhausted("local component node limit exceeded")
         self.ids[key] = idx
-        row = dict(id=idx, site=_at(self.file, node))
+        file = self.file if frame is None else frame.target.file
+        row = dict(id=idx, site=_at(file, node))
         self.nodes.append(row)
         if frame is not None:
             row["frame"] = frame.call
@@ -186,7 +187,7 @@ class _Local(_Transfer):
                 dest, part, level = self.visit(child, depth+1, child_frame)
                 edge = dict(to=dest)
                 if write is not None:
-                    edge["definition"] = _at(self.file, write)
+                    edge["definition"] = _at(file, write)
                 row["edges"].append(edge)
                 height = max(height, level+1)
                 only_literals_possible &= bool(part & _LITERAL)

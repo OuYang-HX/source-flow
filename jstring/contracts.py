@@ -613,10 +613,16 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "argument_sources":
         if "boundary" in obj:
             extra = ()
+            if "linkage" in obj:
+                _require(obj["linkage"]=="snapshot" and obj["boundary"]=="snapshot"
+                         and obj.get("returns")=="text" and obj.get("selection")=="argument"
+                         and not {"resolution","callerIndex","effects","storage","operators"} & obj.keys(),
+                         "snapshot linkage requires text arguments and supplies its own direct call index")
+                extra = ("linkage",)
             if "selection" in obj:
                 _require(type(obj["selection"]) is str and obj["selection"] == "argument",
                          "expected an entire positional argument")
-                extra = ("selection",)
+                extra += ("selection",)
             if "storage" in obj:
                 _require(type(obj["storage"]) is str and obj["storage"] == "accumulators"
                          and obj.get("returns") == "text", "expected accumulator storage with text returns")
@@ -1296,7 +1302,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                 if obj.get("boundary") == "snapshot":
                     answer = describe(service, file, node, unit, argument="selection" in obj,
                                       direct_names="resolution" in obj, eager="operators" in obj,
-                                      by_name="callerIndex" in obj,
+                                      by_name="callerIndex" in obj, linked="linkage" in obj,
                                       scalar_writes=obj.get("effects") == "scalar-writes",
                                       scalar_aliases=obj.get("effects") in ("scalar-aliases", "scalar-calls"),
                                       scalar_calls=obj.get("effects") == "scalar-calls",

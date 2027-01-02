@@ -47,6 +47,29 @@ class Labels {
 
 C、C++ 和 Rust 的同一选项支持[只读文字声明与转交](../evaluation/quality/native_caption.md)。接收函数和辅助函数需在同文件内明确绑定。C 和 C++ 使用 `const char *`，Rust 使用 `&str`，遇到可写存储、分支或预处理保留复核。
 
+## 辅助函数和调用者分布在不同文件
+
+```json
+{"boundary":"snapshot","selection":"argument","returns":"text","linkage":"snapshot","agreement":"expressions"}
+```
+
+把下面三份源码一起交给检视器，命中 `emit(Labels.badge(title))` 时只选中 `Labels.badge(title)`。
+
+```java
+// View.java
+class View { static void paint(String title) { emit(Labels.badge(title)); } }
+// Labels.java
+class Labels { static String badge(String shade) { return "ink" + shade; } }
+// Board.java
+class Board { static void draw() { View.paint("blue"); } }
+```
+
+`View.java` 的实参进入 `Labels.java` 的返回式后，从 `shade` 回到本次的 `title`，再追到 `Board.java` 里的字面量。完整报告保留每个位置的文件和 UTF-8 字节区间。多个调用方的参数分别代入，即使某辅助函数在同一表达式里出现两次，也不会串用实参。
+
+只有明确传入的文件参与解析。去掉 `Board.java` 时形参开放，去掉 `Labels.java` 时助手未解析。即使图上全为字面量，也只表示给定快照中能追到的值来源，不保证不同调用得到相同文字。`agreement` 可选，用于判断表达式是否一致。若要检查只改辅助文件的 PR，可对两侧提供同一个未变化命中的记录，启用 `align_text_origins=True`，通过 `text-change` 比较最终文字。
+
+Java 支持普通类的静态方法，Python 支持同目录的显式导入，JS、TS、TSX 和 ArkTS 支持同目录具名导入与导出，Go 支持同包普通函数。自动识别显式导入别名。此模式提供自己的调用索引，无需指定 `resolution` 或 `callerIndex`。假定普通文字拼接和无额外初始化效果。动态加载、歧义、递归、未解析助手及超预算会保留复核。
+
 ## 追踪局部容器的别名与追加顺序
 
 ```java

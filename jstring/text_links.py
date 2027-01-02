@@ -1,0 +1,112 @@
+"""Link a selected text expression to supplied direct callers and return helpers."""
+from .callers import Incoming
+from .direct_calls import Target, parameters
+from .name_checks import _ECMA, _name
+from .range_program import limit, need
+from .range_python_links import Book as PythonBook
+from .range_reverse import Index
+from .shape_schema import digest
+
+
+NOTE = "ordinary text concatenation, synchronous single-return helpers in linked sources, no loading effects"
+
+
+class _Python(PythonBook):
+    def signature(self, stmt, result):
+        from .ticket_returns import _header
+        _header(stmt,"python",procedure=bool(result and result.text==b"None"),scalar=b"str")
+        for arg in parameters(stmt,"python"):
+            annotation = arg.parent.child_by_field_name("type")
+            need(not annotation or annotation.text==b"str","expected plain text parameters")
+
+
+class Links:
+    def __init__(self,callers,file,unit):
+        lang = unit.lang
+        self.callers = callers
+        limit(len(callers.ev.files())<=4096)
+        if lang=="java":
+            from .range_java_links import Book
+        elif lang in _ECMA:
+            from .range_ecma_links import Book
+        elif lang=="python":
+            Book = _Python
+        elif lang=="go":
+            from .range_go_links import Book
+        else:
+            need(False,"snapshot text links unavailable for this language")
+        self.index = Index(callers.ev,file,lang,unit.node,Book)
+        self.check_owner(unit.node)
+
+    def check_owner(self,fn):
+        limit(fn.descendant_count<=4096)
+        if self.index.lang=="java":
+            need(fn.child(0).type=="modifiers" and any(x.type=="static" for x in fn.child(0).children)
+                 and b"\\u" not in fn.text,"expected ordinary static text methods")
+        elif self.index.lang in _ECMA:
+            need(not any(c.type in ("async","*") for c in fn.children),"expected synchronous text helpers")
+        elif self.index.lang=="go":
+            self.callers.resolver.types._go_builtin(self.index.files[fn],"string")
+
+    def resolve(self,owner,call):
+        lang = owner.lang
+        self.check_owner(owner.node)
+        need(not owner.bindings.issues,"ambiguous text scope")
+        reference = (call.child_by_field_name("object") if lang=="java" else
+                     call.child_by_field_name("function"))
+        if lang=="python" and reference and reference.type=="attribute":
+            reference = reference.child_by_field_name("object")
+        if reference:
+            _name(reference)
+            need(not owner.bindings.declaration(reference),"shadowed helper or class")
+        fn,_,args = self.index.resolve(owner.node,call,{})
+        self.check_owner(fn)
+        params = parameters(fn,lang)
+        need(len(params)==len(args),"wrong positional text arity")
+        return Target(self.index.files[fn],fn,params,args)
+
+    def incoming(self,unit):
+        for fn,site in self.index.incoming(unit.node):
+            owner = self.callers.unit_for(fn,unit.lang)
+            yield Incoming(self.index.files[fn],fn,site,self.resolve(owner,site))
+
+
+def tag(f):
+    return digest([f[k] for k in ("scope","linkage","returns","selection","comparison","nodes",
+                                   "invocations","openParameters","indexUsed")])
+
+
+def verified(f):
+    """Check the file and frame transitions before deferring a closed graph."""
+    from .review_inputs import _member, _site
+    from .range_links import path
+    try:
+        need(f["scope"]=="snapshot-return-components" and f["linkage"]=="snapshot"
+             and f["returns"]=="text" and NOTE in f["assumptions"] and f["linkTag"]==tag(f))
+        rows = f["nodes"]
+        for i,row in enumerate(rows):
+            site,kind = row["site"],row["kind"]
+            path(site["file"])
+            if "frame" in row:
+                frame = row["frame"]
+                need(type(frame) is int and 0<=frame<i)
+                parent = rows[frame]
+                need(parent["kind"]=="call-return" and _member(parent["target"],site))
+            for edge in row.get("edges",()):
+                child = rows[edge["to"]]
+                if "definition" in edge:
+                    need(edge["definition"]["file"]==site["file"])
+                if kind=="call-return":
+                    need(_site(row["target"]) and _member(row["target"],row["returned"])
+                         and child["site"]==row["returned"] and child.get("frame")==i)
+                elif kind=="return-argument":
+                    need("frame" in row and _member(parent["target"],row["formal"])
+                         and _member(parent["site"],row["argument"]) and child["site"]==row["argument"]
+                         and child.get("frame")==parent.get("frame"))
+                elif kind=="incoming-parameter":
+                    need(_member(edge["call"],child["site"]) and "frame" not in row)
+                else:
+                    need(row.get("frame")==child.get("frame") and child["site"]["file"]==site["file"])
+        return True
+    except (AttributeError,KeyError,IndexError,ValueError,TypeError,RecursionError):
+        return False

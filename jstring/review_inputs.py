@@ -218,6 +218,10 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False, agreeme
             return "unverified"
     elif calls or fact["indexUsed"]:
         return "unverified"
+    if "linkage" in fact or "linkTag" in fact:
+        from .text_links import verified
+        if not verified(fact):
+            return "unverified"
     return None
 
 
@@ -251,7 +255,7 @@ def select_inputs(report, *, bounds=False, agreement=False):
     def check(f, side, path):
         if f.get("selection") != "argument" or f.get("scope") not in _SCOPES:
             return "unverified", None
-        model = (f["scope"], f.get("storage"))
+        model = (f["scope"], f.get("storage"), f.get("linkage"))
         if bounds:
             reason = _in_bounds(f)
             if reason is not None:

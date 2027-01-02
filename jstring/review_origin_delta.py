@@ -163,6 +163,6 @@ def equal(item):
                                     or n["kind"]=="literal" and n["literalKind"]!="string"
                                     for n in fact["nodes"]):
             return "unverified", None
-        return None, (fact["scope"], fact.get("storage"), fact.get("resolution"), fact.get("callerIndex"))
+        return None, (fact["scope"], fact.get("storage"), fact.get("resolution"), fact.get("callerIndex"), fact.get("linkage"))
 
     return _retain(item, "argument_sources", check) is None

@@ -49,6 +49,10 @@ class Book:
         need(fn in self.locations, "unlinked Python procedure")
         return self.locations[fn]
 
+    def signature(self, stmt, result):
+        _signature(stmt, "python", parameters(stmt, "python"),
+                   procedure=bool(result and result.text == b"None"))
+
     def _load(self, file):
         if file in self.modules:
             return self.modules[file]
@@ -68,8 +72,7 @@ class Book:
                 name = _identifier(stmt.child_by_field_name("name"))
                 # Defaults, decorators and evaluated annotations can run module code.
                 result = stmt.child_by_field_name("return_type")
-                _signature(stmt, "python", parameters(stmt, "python"),
-                           procedure=bool(result and result.text == b"None"))
+                self.signature(stmt, result)
                 self.locations[stmt] = file
                 target = stmt
             else:

@@ -1,4 +1,4 @@
-# source-flow 0.278.0
+# source-flow 0.279.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -619,6 +619,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.279 跨文件文字来源](docs/caller-components.zh.md) 显式解析辅助函数和调用方，保留每次调用的参数绑定和来源文件，支持只改辅助文件的 PR 对比。
 
 [0.278 检查实际返回值](evaluation/quality/paint_status.md) 让 `condition_state` 按辅助函数的返回值核对分支条件，能指出首个不符的输入、实际返回值和预期分支。
 

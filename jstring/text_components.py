@@ -56,7 +56,8 @@ def bindings(query, target, lang):
         if lang == "python":
             _check(fn.parent.type == "module", _SHAPE)
         else:
-            _check(fn.parent.type == "program", _SHAPE)
+            _check(fn.parent.type == "program" or getattr(query,"text_links",None)
+                   and fn.parent.type=="export_statement" and fn.parent.parent.type=="program", _SHAPE)
     from .primitive_returns import _body, _hint
     from .text_locals import statements
     try:

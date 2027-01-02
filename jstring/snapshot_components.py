@@ -18,7 +18,7 @@ from .structure import FUNCTIONS, SyntaxIndexExhausted, function_name
 
 def describe(callers, file, node, unit, *, argument=False, direct_names=False, scalar_writes=False,
              scalar_aliases=False, eager=False, by_name=False, scalar_calls=False, local_returns=False,
-             text_returns=False, accumulators=False, local_writers=False):
+             text_returns=False, accumulators=False, local_writers=False, linked=False):
     """Build a fresh answer. Neither unresolved nor truncated routes certify closure."""
     model = _Snapshot
     if scalar_aliases:
@@ -71,6 +71,12 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
         if argument:
             query.selected_operand = node
     try:
+        if linked:
+            from .text_links import Links, NOTE
+            result["linkage"] = "snapshot"
+            result["assumptions"][2] = "direct calls and explicit imports within the supplied module scope"
+            result["assumptions"][-1] = NOTE
+            query.text_links = Links(callers,file,unit)
         if scalar_aliases:
             if unit.lang != "cpp" or not argument or not direct_names:
                 raise Unsupported("scalar aliases require a name-preserving C++ argument selection")
@@ -111,6 +117,9 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
         result["callerSearch"] = query.search.report()
     result["indexUsed"] = query.indexed
     result["unresolvedSites"] = query.index.unresolved.total() if query.index is not None else None
+    if linked and result["complete"]:
+        from .text_links import tag
+        result["linkTag"] = tag(result)
     return result
 
 
@@ -231,6 +240,9 @@ class _Snapshot(_Expressions):
         self.prepare(roots[0], argument=argument)
 
     def incoming(self, file, unit):
+        if self.text_links:
+            self.indexed = True
+            return tuple(self.text_links.incoming(unit))
         if self.search is not None:
             self.indexed = True
             return self.search.incoming(file, unit)

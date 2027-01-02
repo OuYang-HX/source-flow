@@ -58,6 +58,7 @@ _EXAMPLES = {
         dict(model="counted",marker=0,start=1,selection="argument",countArgument=1),
         dict(model="counted",marker=0,start=1,selection="argument",countArgument=1,branches="zero-tests")],
     "argument_sources": [
+        {"boundary":"snapshot","selection":"argument","returns":"text","linkage":"snapshot","agreement":"expressions"},
         {"boundary": "function", "selection": "argument", "agreement": "expressions"},
         {"boundary": "snapshot", "returns": "locals", "selection": "argument", "resolution": "direct-names",
          "operators": "eager", "callerIndex": "by-name", "agreement": "expressions"},
