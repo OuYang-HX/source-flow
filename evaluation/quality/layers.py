@@ -128,7 +128,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "optional_paints": "79841d47dca2a3b36365c84f3ddf3f078c812fb2597eb6db47ea3a76e61778b4",
           "brush_projection": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
           "brush_setup": "f689d1747be185f37e0eca330683122cb97b84735aea2d9296e1ab23b856a424",
-          "pointer_setup": "de15a0309ce2b9b936d4c200f7b960b72591dc62edbfa9d11c610f630580df04"}
+          "pointer_setup": "de15a0309ce2b9b936d4c200f7b960b72591dc62edbfa9d11c610f630580df04",
+          "brush_callers": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"}
 
 
 def measures(folder):

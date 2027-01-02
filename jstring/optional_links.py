@@ -72,26 +72,28 @@ def _annotation(typ, lang):
         need(typ.type == "generic_type" and typ.text.replace(b" ", b"") == b"Option<i32>", _SIGNATURE)
 
 
-def helper(fn, lang):
+def helper(fn, lang, *, procedure=False):
     """Check the declaration independently from the expression that references it."""
     limit(fn.descendant_count <= 2048)
     args, body = parameters(fn, lang), fn.child_by_field_name("body")
     limit(len(args) <= 8)
     if lang in {"c", "cpp"}:
         _, _, shape = PointerBook.signature(fn)
-        need(shape == (b"int", len(args)), _SIGNATURE)
+        need(shape == (b"void" if procedure else b"int", len(args)), _SIGNATURE)
     elif lang in ("python", "javascript"):
-        _signature(fn, lang, args, exported=True)
+        _signature(fn, lang, args, exported=True, procedure=procedure)
     else:
         key = {"java": "type", "go": "result"}.get(lang, "return_type")
         result = fn.child_by_field_name(key)
-        _annotation(result, lang)
+        if not procedure:
+            _annotation(result, lang)
         if lang in _TS:
             need([t.type for t in parts(fn)] == ["function", "identifier", "formal_parameters",
                   "type_annotation", "statement_block"], _SIGNATURE)
             need(fn.parent.type in ("program", "export_statement"), _SIGNATURE)
+            need(not procedure or result and _one(result).text == b"void", _SIGNATURE)
         else:
-            _header(fn, lang, scalar=result.text)
+            _header(fn, lang, procedure=procedure, scalar=None if procedure else result.text)
         for p in args:
             decl = p.parent
             typ = decl.child_by_field_name("type")
@@ -112,10 +114,18 @@ def helper(fn, lang):
 
 
 class Links:
-    def __init__(self, ev, file, lang, fn, mode):
+    def __init__(self, ev, file, lang, fn, mode, *, callers=None):
         self.lang, self.mode, self.calls, self.source = lang, mode, 0, file
-        self.book, self.table = None, None
-        if mode != "snapshot":
+        self.book, self.table, self.reverse = None, None, None
+        if callers == "snapshot":
+            if lang in {"c", "cpp"}:
+                from .range_reverse import Index
+                self.reverse = Index(ev, path(file), lang, fn, PointerBook)
+            else:
+                _, expansion = declarations(ev, file, lang, fn, {"callers":"snapshot"})
+                self.reverse = expansion.reverse
+            self.book = self.reverse.book
+        elif mode != "snapshot":
             self.table = module(ev, file, lang, fn)
         elif lang in {"c", "cpp"}:
             self.book = PointerBook(ev, path(file), fn)

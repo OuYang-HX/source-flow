@@ -88,7 +88,10 @@ _EXAMPLES = {
     "optional_value": [
         dict(provider="pick", argument=0),
         dict(provider="pick", argument=0, helpers="local"),
-        dict(provider="pick", argument=0, helpers="snapshot")],
+        dict(provider="pick", argument=0, helpers="snapshot"),
+        dict(provider="pick", argument=0, inputs="optional"),
+        dict(provider="pick", argument=0, callers="local"),
+        dict(provider="pick", argument=0, callers="snapshot", helpers="snapshot")],
     "definite_assignment": [
         dict(argument=0, inputs="zero", expect="written"),
         dict(argument=0, inputs="booleans", expect="initialized")],
