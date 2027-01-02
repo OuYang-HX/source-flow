@@ -174,17 +174,28 @@ def _test(test, env, row):
     return _some(env[test["slot"]], row) == (op == "some")
 
 
-def _resolve(program, row, index, args=()):
-    env, pending = dict(enumerate(args)), list(reversed(program))
+def steps(program, row, env):
+    """Walk the selected arms. The consumer updates the shared origin slots."""
+    pending = list(reversed(program))
     while pending:
         step = pending.pop()
         op = step["op"]
         if op == "if":
             branch = "yes" if _test(step["test"], env, row) else "no"
             pending.extend(reversed(step[branch]))
-        elif op == "exit":
+        else:
+            yield step
+            if op in ("exit", "observe", "return"):
+                break
+
+
+def _resolve(program, row, index, args=()):
+    env = dict(enumerate(args))
+    for step in steps(program, row, env):
+        op = step["op"]
+        if op == "exit":
             break
-        elif op == "observe":
+        if op == "observe":
             return [_value(v, env, row) for v in step["values"]][index]
         elif op == "return":
             return _value(step["value"], env, row)
@@ -235,16 +246,21 @@ def describe(flow, file, node, unit, *, contract):
         return unknown(str(exc) or "unresolved optional value")
 
 
+def verified(f, side, path):
+    site = f["site"]
+    _need(site["line"] == side["line"] and site["byteOffset"] == side["byteOffset"]
+          and f["assumptions"] == _notes(f)
+          and f["evidenceTag"] == digest({k:v for k,v in f.items() if k != "evidenceTag"}))
+    result = replay(f, path, side["language"])
+    _need(digest(result) == digest({k:f[k] for k in result}))
+    return result
+
+
 def check(f, side, path):
     if f.get("comparison") == "present":
         return "possible-empty-argument", None
     try:
-        site = f["site"]
-        _need(site["line"] == side["line"] and site["byteOffset"] == side["byteOffset"]
-              and f["assumptions"] == _notes(f)
-              and f["evidenceTag"] == digest({k:v for k,v in f.items() if k != "evidenceTag"}))
-        result = replay(f, path, side["language"])
-        _need(result["comparison"] == "absent" and digest(result) == digest({k:f[k] for k in result}))
+        _need(verified(f, side, path)["comparison"] == "absent")
         return None, (f["provider"], f["argument"], f.get("helpers"))
     except (KeyError, AttributeError, IndexError, TypeError, ValueError, RecursionError):
         return "unverified", None

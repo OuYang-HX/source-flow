@@ -247,9 +247,11 @@ def _groups(batch):
         yield info,report,group["queue"]
 
 
-def context_pages(batch,*,max_bytes=65536):
+def context_pages(batch,*,max_bytes=65536,explain_origins=False):
     """Stream complete groups in plan order with an independent offset per group."""
     from .review_context import _json, context_pages as pages
+    if type(explain_origins) is not bool:
+        raise ValueError("expected a Boolean explain_origins option")
     header = _header(batch)
     if not batch["groups"]:
         empty = _json(dict(header,groups=[]))+b"\n"
@@ -258,13 +260,16 @@ def context_pages(batch,*,max_bytes=65536):
         yield empty
     for info,report,queue in _groups(batch):
         prefix = _json(dict(header,group=info))[:-1]+b',"context":'
-        for data in pages(report,max_bytes=max_bytes-len(prefix)-1,queue=queue,include_match="queries" in batch):
+        for data in pages(report,max_bytes=max_bytes-len(prefix)-1,queue=queue,include_match="queries" in batch,
+                           explain_origins=explain_origins):
             yield prefix+data[:-1]+b"}\n"
 
 
-def context_json(batch,*,max_bytes=65536):
+def context_json(batch,*,max_bytes=65536,explain_origins=False):
     """Reserve space for every question. Omitted counts belong to each group."""
     from .review_context import _json, context_json as first
+    if type(explain_origins) is not bool:
+        raise ValueError("expected a Boolean explain_origins option")
     header = _header(batch)
     groups = list(_groups(batch))
     prefix = _json(header)[:-1]+b',"groups":['
@@ -274,7 +279,8 @@ def context_json(batch,*,max_bytes=65536):
         raise ValueError("context byte limit too small for the summary")
     output = []
     for i,(_,report,queue) in enumerate(groups):
-        data = first(report,max_bytes=left//(len(groups)-i),queue=queue,include_match="queries" in batch)
+        data = first(report,max_bytes=left//(len(groups)-i),queue=queue,include_match="queries" in batch,
+                           explain_origins=explain_origins)
         left -= len(data)
         output.append(starts[i]+data[:-1]+b"}")
     return prefix+b",".join(output)+b"]}\n"

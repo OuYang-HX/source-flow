@@ -40,6 +40,8 @@ def add_review(commands):
                      help="link unique single-leaf call edits as pending navigation hints")
     cmd.add_argument("--pair-by-context", action="store_true",
                      help="pair residual edits at unique exact positions with identical exterior source bytes")
+    cmd.add_argument("--explain-origins", action="store_true",
+                     help="add bounded source positions along input paths to pending context items")
     cmd.add_argument("--explain-differences", action="store_true",
                      help="show one bounded fact or evidence difference per pending pair")
     cmd.add_argument("--align-boolean-inputs", action="store_true",
@@ -145,6 +147,8 @@ def _run(args) -> int:
         aligned = aligned_queues[args.queue]
         if args.format == "report" or not aligned:
             raise ValueError("--queue requires context output and the corresponding alignment")
+    if args.explain_origins and args.format == "report":
+        raise ValueError("--explain-origins requires --format context or context-pages")
     if args.spool_pages and args.format != "context-pages":
         raise ValueError("--spool-pages requires --format context-pages")
     if min(args.input_bytes, args.max_records, args.context_bytes) <= 0:
@@ -270,6 +274,8 @@ def _run(args) -> int:
     if receipt is not None:
         report["scanReceipt"] = receipt
     scope = {"queue": args.queue} if args.queue else {}
+    if args.explain_origins:
+        scope["explain_origins"] = True
     if args.format == "context":
         _write_output(context_json(report, max_bytes=args.context_bytes, **scope))
     elif args.format == "context-pages":

@@ -1,4 +1,4 @@
-# source-flow 0.324.0
+# source-flow 0.325.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -15,6 +15,7 @@
 | 用仓库中的四条命中跑通数据流 | [一分钟试用](#一分钟试用) |
 | 比较两个提交并生成模型上下文 | [PR 增量检视](#pr-增量检视) · [按问题缩小队列](docs/review-queue.zh.md) |
 | 查看相同输入在 PR 前后是否得到同样的文字、长度或格式 | [跨版观察](evaluation/quality/ribbon_pairs.md) |
+| 为模型输出跨文件、逐跳的来源位置 | [来源路径](docs/origin-paths.zh.md) · [可空值见证](docs/optional-value.zh.md) |
 | 从调用参数倒查值和依赖 | [实参追踪](docs/caller-components.zh.md) · [跨文件对象](#看一次跨文件的对象变化) |
 | 复用相同基线或辅助文件的语法 | [滚动基线](docs/rolling-base.zh.md) · [公共声明](evaluation/quality/scoped_signatures.md) |
 | 核对能力边界与实测结果 | [语言支持](#各语言支持范围) · [验证](#验证) · [已有证据和缺口](evaluation/quality/overview.md) |
@@ -624,6 +625,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.325 逐跳来源证据](docs/origin-paths.zh.md) 给 `review` 加 `--explain-origins`，让模型看到实参、形参、定义、返回和具体调用位置。跨文件改动优先显示变化路径。
 
 [0.324 可空返回与跨文件传递](docs/optional-value.zh.md#追到辅助函数) 按调用位置绑定实参和返回值，支持多层备用值选择。只修改辅助函数也能重新判断原调用。
 

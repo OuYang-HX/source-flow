@@ -1007,16 +1007,21 @@ def _brief(side: dict) -> dict:
 
 
 def context_json(report: dict, *, max_bytes: int = 65536, queue: str | None = None,
-                 include_match: bool = False) -> bytes:
+                 include_match: bool = False, explain_origins: bool = False) -> bytes:
     """First page of review items. Check omitted before consuming the result."""
-    return next(context_pages(report, max_bytes=max_bytes, queue=queue, include_match=include_match))
+    return next(context_pages(report, max_bytes=max_bytes, queue=queue, include_match=include_match,
+                              explain_origins=explain_origins))
 
 
 def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = None,
-                 include_match: bool = False) -> Iterator[bytes]:
+                 include_match: bool = False, explain_origins: bool = False) -> Iterator[bytes]:
     """Emit one JSON document per page. The byte budget includes its final LF."""
     header = {key: report[key] for key in ("schemaVersion", "mode", "base", "head", "summary", "analyses")
               if key in report}
+    if type(explain_origins) is not bool:
+        raise ValueError("expected a Boolean explain_origins option")
+    if explain_origins:
+        header["explainOrigins"] = True
     if report.get("contractApplied") is True:
         header["contractApplied"] = True
     if "fragmentContext" in report:
@@ -1113,7 +1118,11 @@ def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = N
             else:
                 from .review_text import brief
             data["textDelta"] = brief(item["textDelta"])
-        row = _json(data)
+        if explain_origins:
+            from .review_origins import encode
+            row = encode(data, item, capacity, _json)
+        else:
+            row = _json(data)
         if rows and used + 1 + len(row) > capacity:
             yield page()
             offset += len(rows)
