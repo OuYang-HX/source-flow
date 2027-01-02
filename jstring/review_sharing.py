@@ -67,8 +67,15 @@ def check(f, side, path):
     else:
         assumptions = _ASSUMPTIONS
     paired = "originArgument" in f
+    helper = any(k in f for k in ("helpers", "helperTrace", "calls"))
+    required = required_notes(assumptions, paired)
+    if helper:
+        from .sharing_program import notes, verified as replay_helpers
+        if native or fixed or f.get("helpers") not in ("locals", "snapshot"):
+            return "unverified", None
+        required = notes(f["helpers"], paired)
     if (f.get("comparison") != "absent" or f.get("relation") != "separate" or f.get("shared") != []
-            or f["assumptions"] != required_notes(assumptions,paired) or not (native or fixed or lang in _LANGS)
+            or f["assumptions"] != required or not (native or fixed or lang in _LANGS)
             or (native or fixed) != ("storageTrace" in f) or fixed != ("delivery" in f)):
         return "unverified", None
     selection, argument = f.get("selection"), f.get("argument")
@@ -79,7 +86,7 @@ def check(f, side, path):
     if (not all(_point(p, path) for p in (site, scope, origin, value))
             or site["byteOffset"] != side.get("byteOffset") or not _inside(site, scope)
             or not _inside(value, site) or not _inside(origin, scope)
-            or not _closed(f.get("objects"), f.get("roots"), scope, path)):
+            or not helper and not _closed(f.get("objects"), f.get("roots"), scope, path)):
         return "unverified", None
     if paired:
         source,arity = f["originArgument"],f.get("argumentCount")
@@ -93,4 +100,8 @@ def check(f, side, path):
         return "unverified",None
     if native and not verified(f) or fixed and not fixed_verified(f,lang):
         return "unverified", None
+    if helper:
+        if not replay_helpers(f, lang, path):
+            return "unverified", None
+        return None, (selection, argument, f.get("originArgument"), f["helpers"])
     return None, (selection, argument, f.get("originArgument"))

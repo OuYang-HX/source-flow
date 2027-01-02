@@ -116,25 +116,31 @@ class _Arrays(Transfer):
         raise Unsupported("expected the observation directly in the procedure body")
 
     def snapshot(self, state, source, target):
-        _need(source in self.sizes and target in self.sizes, "expected two locally allocated arrays")
-        # State.reachable drops unknown bits. First validate every edge, even when roots are distinct.
-        _need(not self.reasons and all(value == OTHER or value in self.sizes for value in state.fields.values()))
-        live = state.reachable(source | target)
-        ids = {bit: i for i, bit in enumerate(bits(live))}
-        rows = []
-        for bit in ids:
-            point = self.objects.records[bit.bit_length()-4]
-            _need(point["kind"] == "allocation")
-            slots = []
-            for k in range(self.sizes[bit]):
-                value = state.get(bit, str(k))
-                _need(value == OTHER or value in ids)
-                slots.append(None if value == OTHER else ids[value])
-            rows.append(dict(line=point["line"], byteOffset=point["byteOffset"], slots=slots,
-                             children=sorted({v for v in slots if v is not None})))
-        shared = sorted(ids[v] for v in bits(state.reachable(source) & state.reachable(target)))
-        return dict(roots=[ids[source], ids[target]], shared=shared, objects=rows,
-                    relation="same" if source == target else "nested" if shared else "separate")
+        _need(not self.reasons)
+        return snapshot(state, source, target, self.sizes, self.objects.records)
+
+
+def snapshot(state, source, target, sizes, records):
+    _need(source in sizes and target in sizes, "expected two locally allocated arrays")
+    # State.reachable drops unknown bits. First validate every edge, even when roots are distinct.
+    _need(all(value == OTHER or value in sizes for value in state.fields.values()))
+    live = state.reachable(source | target)
+    ids = {bit: i for i, bit in enumerate(bits(live))}
+    rows = []
+    for bit in ids:
+        point = records[bit.bit_length()-4]
+        _need(point["kind"] == "allocation")
+        slots = []
+        for k in range(sizes[bit]):
+            value = state.get(bit, str(k))
+            _need(value == OTHER or value in ids)
+            slots.append(None if value == OTHER else ids[value])
+        rows.append(dict(line=point["line"], byteOffset=point["byteOffset"], slots=slots,
+                         **({"frame": point["frame"]} if "frame" in point else {}),
+                         children=sorted({v for v in slots if v is not None})))
+    shared = sorted(ids[v] for v in bits(state.reachable(source) & state.reachable(target)))
+    return dict(roots=[ids[source], ids[target]], shared=shared, objects=rows,
+                relation="same" if source == target else "nested" if shared else "separate")
 
 
 def _observation(node, lang, selection, argument):
@@ -160,7 +166,7 @@ def assumptions(notes, by_position):
 
 
 def describe(view, file, node, lang, *, selection, origin=None, argument=None, originArgument=None,
-             branches=None, _prefix=None):
+             branches=None, helpers=None, _prefix=None):
     try:
         _need(lang in (*_LANGS,"c","cpp","rust"), "unsupported sharing language")
         anchor = enclosing(node)
@@ -171,14 +177,16 @@ def describe(view, file, node, lang, *, selection, origin=None, argument=None, o
 
             def one(prefix):
                 return describe(view,file,node,lang,selection=selection,origin=origin,argument=argument,
-                                originArgument=originArgument,_prefix=prefix)
+                                originArgument=originArgument,helpers=helpers,_prefix=prefix)
             return storage_branches.describe(anchor,lang,node.parent,node,"object-sharing",one,unknown,branches,view.evaluator,file)
+        _need(helpers is None or lang in _LANGS, "helpers require lists, arrays or Go slices")
         if lang in ("c","cpp"):
             from . import native_sharing
             return native_sharing.describe(anchor,node,lang,origin,selection,argument,originArgument,_prefix)
         if lang in ("rust","go"):
             from . import fixed_sharing
             if lang=="rust" or fixed_sharing.go_fixed(anchor):
+                _need(helpers is None, "fixed arrays use value semantics")
                 return fixed_sharing.describe(anchor,node,lang,origin,selection,argument,originArgument,_prefix)
         stmt, exprs, pick = _observation(node, lang, selection, argument)
         unit = view._unit(anchor, lang)
@@ -194,6 +202,10 @@ def describe(view, file, node, lang, *, selection, origin=None, argument=None, o
                      and stmt.end_byte <= scope.end_byte]
             _need(len(found) == 1, "expected one visible local at observation")
             index, decl = found[0]
+        if helpers:
+            from .sharing_lower import solve
+            return solve(view, file, flow, node, stmt, _prefix, exprs, pick, decl,
+                         selection, originArgument, helpers)
         state = flow.before(stmt,_prefix)
         exposed = [flow.expr(state, expr) for expr in exprs]
         source = exposed[originArgument] if originArgument is not None else state.bindings[index]

@@ -305,6 +305,8 @@ _EXAMPLES = {
                        dict(originArgument=0, selection="argument", argument=1),
                        dict(originArgument=0, selection="argument", argument=1, branches="zero-tests"),
                        dict(originArgument=0, selection="argument", argument=1, branches="booleans"),
+                       dict(originArgument=0, selection="argument", argument=1, helpers="locals"),
+                       dict(originArgument=0, selection="argument", argument=1, helpers="snapshot"),
                        dict(origin="palette", selection="return")],
     "handle_state": [{"model": mode, "acquire": "issue", "use": "color", "release": "retire"}
                      for mode in ("released-use", "lost-reference", "double-release", "outstanding-end")] + [

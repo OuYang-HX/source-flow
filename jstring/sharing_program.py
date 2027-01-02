@@ -1,0 +1,183 @@
+"""Replay a finite stack of calls with independent slots over a common object store."""
+from .alias_state import Limit, OTHER, State
+from .object_sharing import _ASSUMPTIONS, _LANGS, _bounded, _need, assumptions, snapshot
+from .range_links import path as checked_path
+from .shape_schema import digest
+
+
+def notes(mode, paired):
+    scope = ("ordinary direct functions in this module" if mode == "locals" else
+             "direct functions in the supplied source snapshot with explicit links")
+    return [*assumptions(_ASSUMPTIONS, paired), scope,
+            "parameters copy references, element writes affect the shared object",
+            "fresh allocations per invocation, no dynamic replacement of declarations"]
+
+
+def _nat(n, size):
+    return type(n) is int and 0 <= n < size
+
+
+def _site(at, scope, file):
+    from .review_sharing import _inside, _point
+    _need(_point(at, file) and _inside(at, scope), "unconfirmed operation position")
+
+
+class Machine:
+    def __init__(self, lang, mode):
+        self.lang, self.mode = lang, mode
+        self.heap, self.sizes = State([]), {}
+        self.calls, self.records = [], []
+        self.remaining = 768
+
+    def new(self, items, at, number):
+        _bounded(len(self.records) < 64 and len(items) <= 64)
+        _need(self.lang != "go" or items)
+        bit = 1 << (len(self.records) + 3)
+        self.records.append(dict(kind="allocation", frame=number, line=at["line"], byteOffset=at["byteOffset"]))
+        self.sizes[bit] = len(items)
+        for i, value in enumerate(items):
+            self.heap.put(bit, str(i), value, 0, 0)
+        return bit
+
+    def cell(self, owner, index):
+        _need(owner in self.sizes and _nat(index, self.sizes[owner]), "unconfirmed element position")
+        return owner, str(index)
+
+
+class Frame:
+    def __init__(self, vm, body, file, stack, args=None):
+        from .review_sharing import _point
+        self.vm, self.body, self.file = vm, body, file
+        self.number, self.scope = len(vm.calls), body["scope"]
+        _need(_point(self.scope, file))
+        key = (file, self.scope["byteOffset"]["start"])
+        _need(key not in stack, "recursive sharing helper")
+        _bounded(len(stack) < 8)
+        self.stack = stack + (key,)
+        self.decls, params = body["declarations"], body["parameters"]
+        _need(type(self.decls) is list and type(params) is list)
+        _bounded(len(self.decls) <= 96 and len(params) <= 8)
+        for point in self.decls:
+            _site(point, self.scope, file)
+        _need(all(_nat(slot, len(self.decls)) for slot in params) and len(set(params)) == len(params))
+        self.env = {}
+        self.allocations = set()
+        if args is not None:
+            _need(len(args) == len(params), "arity mismatch")
+            self.env.update(zip(params, args, strict=True))
+
+    def invoke(self, op, depth, used):
+        vm, callee = self.vm, op["callee"]
+        actual = op["arguments"]
+        _need(type(actual) is list and len(actual) <= 8)
+        values = [self.term(x, depth+1) for x in actual]
+        _bounded(len(vm.calls) < 32)
+        target, edge = self.file, {}
+        if vm.mode == "snapshot":
+            target = checked_path(callee["file"])
+            edge = dict(sourceFile=self.file, targetFile=target)
+        else:
+            _need("file" not in callee)
+        vm.calls.append(dict(caller=self.number, site=op["at"], target=callee["scope"], **edge))
+        child = Frame(vm, callee, target, self.stack, values)
+        child.run(depth + 1)
+        if "result" in callee:
+            return child.term(callee["result"], depth+1)
+        _need(not used, "expected a helper result")
+
+    def term(self, op, depth):
+        self.vm.remaining -= 1
+        _bounded(self.vm.remaining >= 0 and depth <= 24)
+        at, kind = op["at"], op["op"]
+        _site(at, self.scope, self.file)
+        if kind == "load":
+            slot = op["slot"]
+            _need(_nat(slot, len(self.decls)) and slot in self.env, "open helper binding")
+            return self.env[slot]
+        if kind == "scalar":
+            return OTHER
+        if kind == "new":
+            key = at["byteOffset"]["start"]
+            _need(key not in self.allocations and type(op["items"]) is list)
+            self.allocations.add(key)
+            return self.vm.new([self.term(x, depth+1) for x in op["items"]], at, self.number)
+        if kind == "get":
+            cell = self.vm.cell(self.term(op["base"], depth+1), op["index"])
+            value = self.vm.heap.get(*cell)
+            _need(value in self.vm.sizes or value == OTHER)
+            return value
+        _need(kind == "call")
+        return self.invoke(op, depth, True)
+
+    def run(self, depth, stop=None):
+        steps = self.body["steps"]
+        _need(type(steps) is list)
+        _bounded(len(steps) <= 256)
+        last = self.scope["byteOffset"]["start"]
+        for op in steps:
+            self.vm.remaining -= 1
+            _bounded(self.vm.remaining >= 0 and depth <= 24)
+            _site(op["at"], self.scope, self.file)
+            at = op["at"]["byteOffset"]
+            _need(last <= at["start"] and (stop is None or at["end"] <= stop))
+            last = at["end"]
+            if op["op"] == "call":
+                self.invoke(op, depth, False)
+            elif op["op"] == "bind":
+                slot = op["slot"]
+                _need(_nat(slot, len(self.decls)))
+                self.env[slot] = self.term(op["value"], depth)
+            else:
+                _need(op["op"] == "put")
+                # Python evaluates the RHS before the target. Java and JS
+                # evaluate the array and index first. In Go both are pure.
+                if self.vm.lang == "python":
+                    value = self.term(op["value"], depth)
+                cell = self.vm.cell(self.term(op["base"], depth+1), op["index"])
+                if self.vm.lang != "python":
+                    value = self.term(op["value"], depth)
+                self.vm.heap.put(*cell, value, 0, 0)
+
+
+def replay(f, lang, file):
+    body, mode = f["helperTrace"], f["helpers"]
+    _need(lang in _LANGS and mode in ("locals", "snapshot") and body["scope"] == f["scope"])
+    _need((mode == "snapshot" and checked_path(body["file"]) == file)
+          or (mode == "locals" and "file" not in body))
+    vm = Machine(lang, mode)
+    outer = Frame(vm, body, file, ())
+    outer.run(0, f["site"]["byteOffset"]["start"])
+    args = body["values"]
+    _need(type(args) is list and 1 <= len(args) <= 8)
+    sites = body["sites"]
+    _need(type(sites) is list and len(sites) == len(args))
+    end = 0
+    for site, arg in zip(sites, args, strict=True):
+        _site(site, f["site"], file)
+        span, term = site["byteOffset"], arg["at"]["byteOffset"]
+        _need(end <= span["start"] <= term["start"] < term["end"] <= span["end"])
+        end = span["end"]
+    values = [outer.term(x, 0) for x in args]
+    pick = f.get("argument", 0)
+    _need(_nat(pick, len(values)) and (f["selection"] == "argument" or len(args) == 1))
+    _need(sites[pick] == f["value"])
+    if "originArgument" in f:
+        _need("originSlot" not in body and f["argumentCount"] == len(values)
+              and sites[f["originArgument"]] == f["origin"])
+        origin = values[f["originArgument"]]
+    else:
+        slot = body["originSlot"]
+        _need(_nat(slot, len(outer.decls)) and slot in outer.env and outer.decls[slot] == f["origin"],
+              "unconfirmed origin binding")
+        origin = outer.env[slot]
+    graph = snapshot(vm.heap, origin, values[pick], vm.sizes, vm.records)
+    return dict(**graph, comparison="present" if graph["shared"] else "absent", calls=vm.calls)
+
+
+def verified(f, lang, file):
+    try:
+        _need(f["evidenceTag"] == digest({k:v for k,v in f.items() if k != "evidenceTag"}))
+        proof = replay(f, lang, file)
+        return all(digest(f[k]) == digest(v) for k,v in proof.items())
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError, RecursionError, Limit):
+        return False

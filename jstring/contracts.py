@@ -460,6 +460,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
         extras = ("branches",) if by_arg and "branches" in obj else ()
         if extras:
             _require(obj["branches"] in ("zero-tests","booleans"),"expected zero-tests or booleans")
+        if type(obj) is dict and "helpers" in obj:
+            _require(obj["helpers"] in ("locals", "snapshot"), "expected local or snapshot sharing helpers")
+            extras += ("helpers",)
         if by_arg and "originArgument" in obj:
             _shape(obj, "originArgument", "selection", "argument", *extras)
             _int(obj["originArgument"], 0, 7)

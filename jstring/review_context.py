@@ -671,6 +671,12 @@ def _fact_summary(side: dict) -> dict:
                         sharedLines=[fact["objects"][i]["line"] for i in fact["shared"]])
             if "originArgument" in fact:
                 info.update(originArgument=fact["originArgument"],argumentCount=fact["argumentCount"])
+            if "helperTrace" in fact:
+                info.update(helpers=fact["helpers"], helperCount=len(fact["calls"]),
+                            callLines=[call["site"]["line"] for call in fact["calls"]])
+                if fact["helpers"] == "snapshot":
+                    from .range_links import context
+                    context(dict(policy=fact, calls=fact["calls"]), info)
             if "storageTrace" in fact:
                 info.update(storage="array",steps=len(fact["storageTrace"]["steps"]),
                             lifetime=fact["objects"][fact["roots"][1]]["duration"])
