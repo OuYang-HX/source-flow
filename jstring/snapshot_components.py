@@ -75,6 +75,8 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
             from .text_links import Links, NOTE
             result["linkage"] = "snapshot"
             result["assumptions"][2] = "direct calls and explicit imports within the supplied module scope"
+            if unit.lang in ("c","cpp","rust"):
+                from .native_text_links import NOTE
             result["assumptions"][-1] = NOTE
             query.text_links = Links(callers,file,unit)
         if scalar_aliases:

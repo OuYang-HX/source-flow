@@ -30,25 +30,34 @@ def _ref(node):
     _need(kind.text == b"str")
 
 
-def _header(fn, lang):
+def _header(fn, lang, *, linked=False):
+    seq = _parts(fn)
+    prefix = ()
+    if linked and seq and ((lang=="rust" and seq[0].type=="visibility_modifier" and seq[0].text==b"pub")
+                           or (lang!="rust" and seq[0].type=="storage_class_specifier" and seq[0].text==b"static")):
+        prefix = (seq[0].type,)
+        seq = seq[1:]
+
+    def fields(*kinds):
+        return _shape(fn,*prefix,*kinds)[len(prefix):]
+
     if lang == "rust":
-        seq = _parts(fn)
         returns = len(seq) == 6
         if returns:
-            _, name, _, _, ref, body = _shape(fn, "fn", "identifier", "parameters",
-                                               "->", "reference_type", "block")
+            _, name, _, _, ref, body = fields("fn", "identifier", "parameters",
+                                              "->", "reference_type", "block")
             _ref(ref)
         else:
-            _, name, _, body = _shape(fn, "fn", "identifier", "parameters", "block")
+            _, name, _, body = fields("fn", "identifier", "parameters", "block")
     else:
-        returns = len(_parts(fn)) == 4
+        returns = len(seq) == 4
         if returns:
-            qualifier, kind, ptr, body = _shape(fn, "type_qualifier", "primitive_type",
+            qualifier, kind, ptr, body = fields("type_qualifier", "primitive_type",
                                                  "pointer_declarator", "compound_statement")
             _const_char(qualifier, kind)
             _, head = _shape(ptr, "*", "function_declarator")
         else:
-            kind, head, body = _shape(fn, "primitive_type", "function_declarator", "compound_statement")
+            kind, head, body = fields("primitive_type", "function_declarator", "compound_statement")
             _need(kind.text == b"void")
         name, _ = _shape(head, "identifier", "parameter_list")
     params = parameters(fn, lang)
@@ -121,11 +130,15 @@ def plan(query, unit):
     root = owner.parent
     rust = lang == "rust"
     if root not in query.native_names:
-        query.native_names[root] = _file_names(query, root, rust)
+        if query.text_links:
+            from .native_text_links import names
+            query.native_names[root] = names(query.text_links,owner)
+        else:
+            query.native_names[root] = _file_names(query, root, rust)
     names = query.native_names[root]
     _limit(len(query.signatures) < query.limits.functions and owner.descendant_count <= 4096)
     query.spend(1 + owner.descendant_count)
-    name, params, block, returns = _header(owner, lang)
+    name, params, block, returns = _header(owner, lang, linked=bool(query.text_links))
     body = children(block)
     _need(body and name.text in names)
     binding_name(name.text, lang)
@@ -154,9 +167,13 @@ def plan(query, unit):
             expression(child, depth + 1)
         else:
             _need(node.type == "call_expression")
-            callee, _ = _shape(node, "identifier", "arguments" if rust else "argument_list")
-            _need(_identifier(callee).text in names and callee.text not in slots)
-            actuals = arguments(node, lang)
+            if query.text_links:
+                from .native_text_links import invocation
+                actuals = invocation(query,unit,node,slots)
+            else:
+                callee, _ = _shape(node, "identifier", "arguments" if rust else "argument_list")
+                _need(_identifier(callee).text in names and callee.text not in slots)
+                actuals = arguments(node, lang)
             _limit(len(actuals) <= 8)
             for item in actuals:
                 expression(item, depth + 1)
@@ -164,6 +181,13 @@ def plan(query, unit):
     def observation(stmt):
         _need(stmt.type == "expression_statement")
         call, _ = _shape(stmt, "call_expression", ";")
+        if query.text_links:
+            from .native_text_links import invocation
+            actuals = invocation(query,unit,call,slots,observe=True)
+            _need(1<=len(actuals)<=8)
+            for arg in actuals:
+                expression(arg)
+            return
         target, _ = _shape(call, "identifier", "arguments" if rust else "argument_list")
         key = _identifier(target).text
         binding_name(key, lang)
@@ -226,5 +250,6 @@ def read(query, node, row, frame):
     index = page.params.index(slot)
     actual = frame.target.arguments[index]
     query.locals_pending.discard((frame.call,actual))
-    row.update(index=index, formal=_at(query.file,slot), argument=_at(query.file,actual))
+    parent_file = query.file if frame.parent is None else frame.parent.target.file
+    row.update(index=index, formal=_at(frame.target.file,slot), argument=_at(parent_file,actual))
     return "return-argument", [(actual,None)], frame.parent

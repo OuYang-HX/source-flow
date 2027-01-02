@@ -53,6 +53,8 @@ def _signature(row):
 class Book:
     """Check agreement across units separately from visibility at each call."""
 
+    signature = staticmethod(_signature)
+
     def __init__(self, ev, file, owner):
         self.lang = ev.language_of(file)
         need(self.lang in ("c", "cpp"))
@@ -108,7 +110,7 @@ class Book:
         return root
 
     def _register(self, unit, row, offset):
-        name, internal, signature = _signature(row)
+        name, internal, signature = self.signature(row)
         key = (unit if internal else None, name)
         visible = self.visible[unit]
         previous, _ = visible.setdefault(name, (key, offset))

@@ -33,6 +33,10 @@ class Links:
             Book = _Python
         elif lang=="go":
             from .range_go_links import Book
+        elif lang in ("c","cpp"):
+            from .native_text_links import CText as Book
+        elif lang=="rust":
+            from .range_rust_links import Book
         else:
             need(False,"snapshot text links unavailable for this language")
         self.index = Index(callers.ev,file,lang,unit.node,Book)
@@ -48,7 +52,7 @@ class Links:
         elif self.index.lang=="go":
             self.callers.resolver.types._go_builtin(self.index.files[fn],"string")
 
-    def resolve(self,owner,call):
+    def resolve(self,owner,call,*,incoming=False):
         lang = owner.lang
         self.check_owner(owner.node)
         need(not owner.bindings.issues,"ambiguous text scope")
@@ -56,10 +60,15 @@ class Links:
                      call.child_by_field_name("function"))
         if lang=="python" and reference and reference.type=="attribute":
             reference = reference.child_by_field_name("object")
+        if lang=="rust" and reference and reference.type=="scoped_identifier":
+            reference = reference.child_by_field_name("path")
         if reference:
             _name(reference)
             need(not owner.bindings.declaration(reference),"shadowed helper or class")
-        fn,_,args = self.index.resolve(owner.node,call,{})
+        if lang in ("c","cpp") and not incoming:
+            fn,_,args = self.index.book.resolve(owner.node,call,{})
+        else:
+            fn,_,args = self.index.resolve(owner.node,call,{})
         self.check_owner(fn)
         params = parameters(fn,lang)
         need(len(params)==len(args),"wrong positional text arity")
@@ -68,7 +77,7 @@ class Links:
     def incoming(self,unit):
         for fn,site in self.index.incoming(unit.node):
             owner = self.callers.unit_for(fn,unit.lang)
-            yield Incoming(self.index.files[fn],fn,site,self.resolve(owner,site))
+            yield Incoming(self.index.files[fn],fn,site,self.resolve(owner,site,incoming=True))
 
 
 def tag(f):
@@ -79,10 +88,12 @@ def tag(f):
 def verified(f):
     """Check the file and frame transitions before deferring a closed graph."""
     from .review_inputs import _member, _site
+    from .native_text_links import NOTE as NATIVE
     from .range_links import path
     try:
         need(f["scope"]=="snapshot-return-components" and f["linkage"]=="snapshot"
-             and f["returns"]=="text" and NOTE in f["assumptions"] and f["linkTag"]==tag(f))
+             and f["returns"]=="text" and any(s in f["assumptions"] for s in (NOTE,NATIVE))
+             and f["linkTag"]==tag(f))
         rows = f["nodes"]
         for i,row in enumerate(rows):
             site,kind = row["site"],row["kind"]
