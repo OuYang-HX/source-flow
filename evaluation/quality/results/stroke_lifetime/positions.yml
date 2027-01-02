@@ -1,0 +1,69 @@
+id: site-c
+language: C
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: site-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: site-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: site-go
+language: Go
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: site-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: site-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: site-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: site-rs
+language: Rust
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: site-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier
+---
+id: site-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: identifier

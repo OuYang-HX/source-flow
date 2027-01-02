@@ -209,6 +209,12 @@ def _fact_summary(side: dict) -> dict:
                     target["file"] = checked_path(item["file"])
             else:
                 info["uncheckedPathLines"] = [fact["events"][p]["at"]["line"] for p in fact["uncheckedPath"][:12]]
+        if name == "definition_use" and fact["complete"]:
+            info.update(conditional=True,property=fact["policy"]["property"],usage=fact["usage"],
+                        comparison=fact["comparison"],definitionLine=fact["definition"]["line"],
+                        firstReadLines=[s["line"] for s in fact["firstUses"][:8]],
+                        stopSites=[dict(line=s["line"],kind=s["kind"]) for s in fact["stops"][:8]],
+                        omittedStops=max(0,len(fact["stops"])-8))
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

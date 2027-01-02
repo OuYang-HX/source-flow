@@ -1,0 +1,28 @@
+{
+  "engine": "19187f0d0b7862369489ef838dc80bf23b7d63219271e9633283aa6973d0ef25",
+  "raw": "d7b4d224efc06998d6833be718d99fc77e76af167e265a23b98a4cb2f7b57476",
+  "registration": {
+    "cases": "856d1fc891166d4746ea32fe769877d8e6d6daa4816a4d4616c5de4caf38d8c3",
+    "models": {
+      "lifetime": 563
+    },
+    "scripts": {
+      "finite_positions.py": "5f9d28b9f9fc6679c2ba43c7797a2f4a1f554ab5a57748fa7b8cee61fbec3535",
+      "measure_study.py": "d602439ea7cae1d5724ec98ce4baec261b84bfb42b4ea41a9df43ad87b598028",
+      "question_panel.py": "6ffb15db2b5288a9fcbab2de01d38a9f21f57edf88062917139aadd36951da4f",
+      "record_panel.py": "3457b9735cf50bdab30dd2ebf8c275adda59fd7ec0f254543bfc7624dfac92ac",
+      "site_panel.py": "a574bfe2a05efc0813752e08ad40cc374e157476fe4210b6a94d42dd508b8f46",
+      "site_trial.py": "bf40af5d03d9af505087a93e5cb6fc20eae29e30b70dbd17aef82cd1994f2429",
+      "stroke_lifetime_cards.py": "1a6aab15fcc313e8a68b46109136f06be4db3908ed32c01084f357d5531b6611",
+      "stroke_lifetime_study.py": "6a1b46287ff6349ec7fe525fea715aef517242b334ef617dc8627b775eb3527c"
+    },
+    "selector": "03d075d2fac4c45e6961e59f42d060bfe0e77ab8c997d6b9b5754302465fe773"
+  },
+  "scores": "62024e5b3461d2d446507ad045c42c26540ca51e00a09a909de03a98b2b84763",
+  "timesNs": {
+    "locate": 91695319,
+    "plain": 6146910,
+    "queue": 12509977,
+    "review": 146672326
+  }
+}

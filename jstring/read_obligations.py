@@ -204,7 +204,7 @@ class ReadObligations:
             raise _Unknown(effect)
         return effect
 
-    def _search(self, definition, name):
+    def _search(self, definition, name, *, capture=None):
         """Visit the selected write's suffix once, then each full block at most once."""
         ir = self.ir
         block, slot = definition["block"], definition["slot"]
@@ -239,6 +239,8 @@ class ReadObligations:
                 stops.add((b, "cycle"))
             elif b == 1:
                 stops.add((b, "exit"))
+                if capture is not None:
+                    capture[key] = ("exit", None)
             else:
                 budget -= 1 + len(ir.succ[b]) + len(ir.code[b]) - start
                 if budget < 0:
@@ -254,16 +256,22 @@ class ReadObligations:
                         if definition["id"] not in use["definitions"]:
                             raise _Unknown("inconsistent definition-use evidence")
                         uses.add(use["id"])
+                        if capture is not None:
+                            capture[key] = ("read", use["id"])
                         break
                     if barrier:
                         raise _Unknown("possible effect before read")
                     target = ir.code[b][i].slot
                     if target is not None and ir.slots[target] == slot:
                         stops.add((b, "overwrite"))
+                        if capture is not None:
+                            capture[key] = ("overwrite", ir.code[b][i].action.target)
                         break
                 else:
                     if not ir.succ[b]:
                         raise _Unknown("incomplete control flow")
+                    if capture is not None:
+                        capture[key] = ("flow", [(dst, 0) for dst, _ in ir.succ[b]])
                     stack.extend((dst, 0, False) for dst, _ in ir.succ[b])
             if len(uses) + len(stops) > _MAX_EVIDENCE:
                 raise _Unknown("read evidence limit exceeded")

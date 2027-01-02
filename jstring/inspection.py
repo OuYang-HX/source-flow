@@ -117,6 +117,9 @@ def _incomplete(facts, reason):
     if "result_use" in result:
         from .result_use import unknown
         result["result_use"] = unknown(reason)
+    if "definition_use" in result:
+        from .definition_use import unknown
+        result["definition_use"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -727,6 +730,9 @@ class Inspector:
         if key == "result_use":
             from .result_use import unknown
             return unknown("select one call and an explicit result checking requirement")
+        if key == "definition_use":
+            from .definition_use import unknown
+            return unknown("select a local write and an explicit read requirement")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")

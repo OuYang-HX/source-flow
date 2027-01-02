@@ -396,6 +396,9 @@ def select_observations(report, question):
     if name == "result_use":
         from .result_use import check
         return select_question(report,name,question,check)
+    if name == "definition_use":
+        from .definition_use import check
+        return select_question(report,name,question,check)
     if name == "boolean_contract":
         from .boolean_contract import check
         return select_question(report,name,question,check)
