@@ -129,6 +129,9 @@ def _incomplete(facts, reason):
     if "argument_uniqueness" in result:
         from .argument_uniqueness import unknown
         result["argument_uniqueness"] = unknown(reason)
+    if "local_scope" in result:
+        from .local_scope import unknown
+        result["local_scope"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -751,6 +754,9 @@ class Inspector:
         if key == "argument_uniqueness":
             from .argument_uniqueness import unknown
             return unknown("expected an argument uniqueness contract")
+        if key == "local_scope":
+            from .local_scope import unknown
+            return unknown("expected a local binding and a scope question")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")

@@ -66,6 +66,9 @@ _EXAMPLES = {
         dict(model="integers",domains=[[-3,3]],arity=6,positions=[0,2,4]),
         dict(model="integers",domains=[[-2,2],[0,3]],arity=4,positions=[0,2],
              helpers="snapshot",callers="snapshot",receiver="qualified")],
+    "local_scope": [
+        dict(property="narrower",selection="declaration"),
+        dict(property="confined",selection="binding")],
     "boolean_contract": [
         dict(inputs="parameters",relation="truth",expected=["and",["input",0],["input",1]]),
         dict(inputs="columns",nulls="possible",relation="where",expected=["is",["input",0],True])],

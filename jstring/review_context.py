@@ -244,6 +244,12 @@ def _fact_summary(side: dict) -> dict:
             if "calls" in fact:
                 from .range_links import context
                 context(fact,info)
+        if name == "local_scope" and fact["complete"]:
+            info.update(comparison=fact["comparison"],scopeStatus=fact["scopeStatus"],
+                        property=fact["policy"]["property"],definitionLine=fact["definition"]["line"],
+                        scopeLine=fact["blocks"][0]["site"]["line"],regionLine=fact["region"]["line"],
+                        firstAccess=fact["first"]["line"],lastAccess=fact["last"]["line"],
+                        reads=fact["reads"],writes=fact["writes"],depth=fact["depth"])
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

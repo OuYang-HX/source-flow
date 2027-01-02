@@ -725,6 +725,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "argument_uniqueness":
         from .argument_uniqueness import bind, describe
         return describe, bind(obj)
+    if fact == "local_scope":
+        from .local_scope import bind, describe
+        return describe, bind(obj)
     if fact == "boolean_contract":
         from .boolean_contract import bind, describe
         return describe, bind(obj)
