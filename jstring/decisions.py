@@ -259,6 +259,9 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                             if name == "boolean_outcomes":
                                 if item.contract.get("inputs") not in ("parameters", "columns"):
                                     raise InvalidInput("alignment requires derived Boolean inputs")
+                            elif name == "argument_language":
+                                if bound.get("joins")!="paths":
+                                    raise InvalidInput("alignment requires joined text paths")
                             elif name == "input_influence":
                                 from .input_influence import CASE_MODELS
                                 if bound.get("model") not in ("text", "length", "symbol", "structure", *CASE_MODELS):
@@ -268,7 +271,7 @@ def decide_many(view, requests: Iterable[Request], *, _alignment=None) -> list[D
                             # Observation answers detach at the contract boundary.
                             # Associate the private groups with the final public
                             # fact, never with the transient solver dictionary.
-                            projected = [] if name == "input_influence" else None
+                            projected = [] if name in ("input_influence","argument_language") else None
                             solver = partial(describe, alignment=projected.append if projected is not None else _alignment)
                             row = _assess_bound(view, item.file, node, name, item.contract, solver, bound)
                             if projected and row["facts"][name]["complete"]:

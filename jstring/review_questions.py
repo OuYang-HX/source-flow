@@ -5,7 +5,7 @@ from .languages import LANGUAGES
 from .review_queue import _clear, _consistent
 
 
-def _retain(item, name, check, compare=None):
+def _retain(item, name, check, compare=None, *, assumptions=None):
     path, status = item.get("file"), item.get("status")
     if (not _clear(item) or type(path) is not str or not path
             or status not in ("added", "changed", "unresolved")):
@@ -36,7 +36,7 @@ def _retain(item, name, check, compare=None):
         reason, model_key = check(f, side, path)
         if reason is not None:
             return reason
-        here = side["language"], f["assumptions"], model_key
+        here = side["language"], f["assumptions"] if assumptions is None else assumptions(f), model_key
         if model is not None and model != here:
             return "unverified"
         model = here

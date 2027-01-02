@@ -45,7 +45,10 @@ def _queue(queue,fact,options,whole):
     if type(queue) is not str or options is None:
         raise ValueError("a review queue requires an explicit contract")
     if queue=="text-change":
-        if fact!="argument_sources" or options.get("selection")!="argument" or options.get("returns")!="text":
+        if fact=="argument_language":
+            from .word_delta import validate
+            validate(options)
+        elif fact!="argument_sources" or options.get("selection")!="argument" or options.get("returns")!="text":
             raise ValueError("text-change requires a text argument origin contract")
     elif queue in _INPUTS:
         if (fact!="argument_sources" or options.get("selection")!="argument"
@@ -186,8 +189,8 @@ def review_rules(before,after,after_records,*,plan,before_records=None,max_recor
         local = {} if stats is not None else None
         origins = None
         if group.queue=="text-change":
-            from .review_origin_delta import Alignment
-            origins = Alignment(mode,(group.fact,),group.options)
+            from .review_origin_delta import make
+            origins = make(mode,(group.fact,),group.options)
         report = _finish(before,after,base,head,files,changed,mode,_Maps(before,after),
                          group.old,group.new,(group.fact,),contract=group.options,stats=local,
                          incremental_syntax=incremental_syntax,pair_by_context=pair_by_context,pair_by_anchor=pair_by_anchor,

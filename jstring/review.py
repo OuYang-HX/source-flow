@@ -737,7 +737,7 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     both sides. Explicit assumptions and incomplete facts still need review.
     align_text_parameters compares text on corresponding Boolean input rows
     in a paired composed-text review. It never changes the review decision.
-    align_text_origins compares closed text argument graphs across two revisions.
+    align_text_origins compares closed text graphs or linked text behavior at paired inputs.
     align_observations compares text projections and reachability for
     every input row by parameter position or ordered SQL column identity.
     align_boolean_inputs compares full Boolean tables by parameter index
@@ -810,8 +810,8 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         contract = validate(selected, contract)
     origins = None
     if align_text_origins:
-        from .review_origin_delta import Alignment as OriginAlignment
-        origins = OriginAlignment(mode, selected, contract)
+        from .review_origin_delta import make
+        origins = make(mode, selected, contract)
     alignment = None
     if align_text_parameters:
         from .review_text import Alignment
@@ -884,8 +884,9 @@ def _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,*,
     if cache_dir is not None and mode == "units":
         from .review_cache import ReviewCache
         cache = ReviewCache(cache_dir, selected, include_values, max_records)
+    paths = origins if getattr(origins,"linked_paths",False) else None
     compare = _evaluate_pair if contract is None else partial(_evaluate_pair, contract=contract,
-                                                            alignment=alignment or boolean or projection)
+                                                            alignment=alignment or boolean or projection or paths)
     try:
         compare(base, head, files, changed, old, new, selected, before=before, after=after,
                 units=mode == "units", stats=stats, cache=cache)
@@ -894,6 +895,8 @@ def _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,*,
             alignment.finish()
         if projection is not None:
             projection.finish()
+        if paths is not None:
+            paths.finish()
     published = None
     if selected and (len(selected) > 1 or len(old) + len(new) > 1):
         published = set() if mode == "units" else _RecordOwners()
@@ -960,7 +963,7 @@ def _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,*,
         **({"observationAlignment": projection.order} if projection is not None else {}),
         **({"booleanAlignment": boolean.order} if boolean is not None else {}),
         **({"textAlignment": "position"} if alignment is not None else {}),
-        **({"textAlignment": "origins"} if origins is not None else {}),
+        **({"textAlignment": "paths" if paths else "origins"} if origins is not None else {}),
         **({"explainDifferences": True} if explain_differences else {}),
         **({"anchorPairing": anchor_pairs} if anchor_pairs is not None else {}),
         **({"contextPairing": context_pairs} if context_pairs is not None else {}),

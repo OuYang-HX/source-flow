@@ -92,6 +92,10 @@ def _word(model,code,roots,keys,variant,spellings,row):
     for j,(key,(effect,count)) in enumerate(zip(keys,variant,strict=True)):
         if spellings[j] is not None:
             words[key] = spellings[j][effect] if count==1 else (-key-1,)
+    return assemble(model,code,roots,row,words)
+
+
+def assemble(model,code,roots,row,words):
     for k,refs in _selected(model,code,roots,row).items():
         if k not in words:
             _need(refs or model.nodes[k]["kind"]=="text-compose")

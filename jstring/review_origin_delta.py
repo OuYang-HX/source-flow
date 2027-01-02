@@ -113,6 +113,13 @@ class _Text:
         return answer, count
 
 
+def make(mode,selected,contract):
+    if selected==("argument_language",):
+        from .word_delta import Alignment as Paths
+        return Paths(mode,contract)
+    return Alignment(mode,selected,contract)
+
+
 class Alignment:
     def __init__(self, mode, selected, contract):
         if (mode != "paired" or selected != ("argument_sources",) or not contract

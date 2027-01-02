@@ -105,6 +105,8 @@ class LinkedPaths:
         self.patterns.extend(paths.patterns)
         # The caller assigns the invocation number immediately upon return.
         inv = control[1] if control else None if sink else self.invocations
+        if getattr(self,"pair_names",None) is not None:
+            self.pair_names.append(self.text_links.identity(unit.node))
         self.stages.append(dict(invocation=inv,call=_at(file,call),
                                 owner=_at(file,unit.node),count=len(tests),gate=stage["gate"],**extra))
         return ids[:n],tuple(sorted({row[:n] for row in masks}))
@@ -216,6 +218,7 @@ class Routes:
                     visit(self.tests[index]["node"])
             todo = reached-selected
         self.used.update(selected)
+        model.selected = selected
         active,gate = [],"1"
         model.flag_tests = set()
         model.lookups = []

@@ -119,6 +119,9 @@ def _text(fact, size, excluded):
 
 
 def _equal(item, name, order):
+    if order == "paths":
+        from .word_delta import equal
+        return equal(item)
     if order == "origins":
         from .review_origin_delta import equal
         return equal(item)
@@ -244,6 +247,8 @@ def _select(report: dict, question: str, changes=None) -> tuple[list[dict], dict
         raise ValueError("expected argument-inputs, argument-bounds, argument-agreement, " + ", ".join(REVIEW_QUESTIONS)
                          + ", boolean-change, observation-change or text-change")
     name, alignment, orders = _QUESTIONS[question]
+    if question=="text-change" and type(report) is dict and report.get("textAlignment")=="paths":
+        name,orders = "argument_language",("paths",)
     if (type(report) is not dict or report.get("mode") != "paired" or report.get("analyses") != [name]
             or report.get("contractApplied") is not True or report.get(alignment) not in orders
             or any(key in report for _,key,_ in _QUESTIONS.values() if key != alignment)

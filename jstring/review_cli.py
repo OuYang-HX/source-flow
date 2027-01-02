@@ -45,7 +45,7 @@ def add_review(commands):
     cmd.add_argument("--align-observations", action="store_true",
                      help="compare finite text observations on corresponding inputs in paired reviews")
     cmd.add_argument("--align-text-origins", action="store_true",
-                     help="compare closed text argument origins in paired reviews")
+                     help="compare closed text origins or linked text paths on the same inputs in paired reviews")
     cmd.add_argument("--align-text-parameters", action="store_true",
                      help="compare composed text using positionally aligned Boolean inputs in paired reviews")
     cmd.add_argument("--java-index", choices=JAVA_INDEXES, default="syntax",

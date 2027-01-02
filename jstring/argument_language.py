@@ -170,7 +170,7 @@ class _Linked(LinkedPaths,_Words):
     """A snapshot trace with conditions local to each reached caller."""
 
 
-def _encode(ev,nodes,options):
+def _encode(ev,nodes,options,spelling=None):
     columns = {c:i for i,c in enumerate(options["alphabet"])}
     default = len(columns)
     table = options["transitions"]
@@ -229,6 +229,8 @@ def _encode(ev,nodes,options):
         if joint is not None:
             from .joint_words import encode
             proof["joint"] = encode(joint,options,column,proof)
+            if spelling is not None:
+                spelling.extend(joint)
     return proof
 
 
@@ -239,7 +241,7 @@ def matches(question,result):
     return any(out in ("mixed","always") for out in outcomes) if question=="possible" else "mixed" in outcomes
 
 
-def trace(callers,file,node,lang,selection,contract):
+def trace(callers,file,node,lang,selection,contract,*,pair=False):
     """Trace the selected text roots once, preserving shared caller choices."""
     owner = enclosing(node)
     if lang not in _LANGUAGES or owner is None:
@@ -260,6 +262,7 @@ def trace(callers,file,node,lang,selection,contract):
     query = model(ArgumentSources(callers),file,unit)
     query.search = None
     query.templates = "inputs" in contract
+    query.pair_names = [] if pair else None
     if "linkage" in contract:
         from .text_links import Links
         query.text_links = Links(callers,file,unit,flags="flags" in contract)
@@ -301,10 +304,10 @@ def trace(callers,file,node,lang,selection,contract):
     return query,unit,args,roots,entry
 
 
-def describe(callers,file,node,lang,*,contract):
+def describe(callers,file,node,lang,*,contract,alignment=None):
     selection,question = contract["selection"],contract["question"]
     try:
-        query,unit,args,roots,entry = trace(callers,file,node,lang,selection,contract)
+        query,unit,args,roots,entry = trace(callers,file,node,lang,selection,contract,pair=alignment is not None)
         target = {}
         if contract.get("receiver")=="qualified":
             from .text_targets import attach
@@ -321,7 +324,8 @@ def describe(callers,file,node,lang,*,contract):
             options,guards = extend(query,file,unit,args[0].parent.parent,options)
         from .word_templates import validate
         compositions = validate(query.nodes,lang) if query.templates else []
-        proof = _encode(callers.ev,query.nodes,options)
+        spelling = [] if alignment is not None else None
+        proof = _encode(callers.ev,query.nodes,options,spelling)
         solver = word_identity.solve if text else solve
         result = solver(query.nodes,roots,proof,guards=guards,entry=entry)
     except (Exhausted,CallerIndexExhausted,IndexLimit,SyntaxIndexExhausted,_Limit,RecursionError) as exc:
@@ -396,20 +400,22 @@ def describe(callers,file,node,lang,*,contract):
             data.update(target)
             data["assumptions"].append(NOTE)
         data["linkTag"] = tag(data)
+    if alignment is not None:
+        alignment((options,spelling,query.pair_names,lang))
     return data
 
 
-def check(f,side,path):
+def check(f,side,path,*,paired=False):
     from .review_inputs import _graph, _site
     from .review_queue import _clear
 
     fail = "unverified",None
-    if f.get("comparison")=="present":
+    if not paired and f.get("comparison")=="present":
         return "match",None
     site,choice,q = f.get("site"),f.get("selection"),f.get("question")
     roots,nodes = f.get("roots"),f.get("nodes")
     key = f.get("policy")
-    if (f.get("comparison")!="absent" or f.get("model") not in ("dfa","text") or f.get("kind")!="argument-language"
+    if (f.get("comparison") not in ("absent","present") or f.get("model") not in ("dfa","text") or f.get("kind")!="argument-language"
             or f.get("scope")!="snapshot-return-components" or choice not in ("sequence","argument")
             or q not in ("changes","possible") or not _site(site) or site["file"]!=path
             or site["byteOffset"]!=side.get("byteOffset") or site["line"]!=side.get("line")
@@ -541,7 +547,7 @@ def check(f,side,path):
     except (Exhausted,Unsupported,RecursionError,KeyError,TypeError,IndexError,AttributeError):
         return fail
     if (("projectedStates" in f and (type(f["projectedStates"]) is not int or "projectedStates" not in result))
-            or any(f.get(k)!=v for k,v in result.items()) or matches(q,result)):
+            or any(f.get(k)!=v for k,v in result.items()) or matches(q,result)!=(f["comparison"]=="present")):
         return fail
     if "inputs" in f:
         from .shape_schema import digest

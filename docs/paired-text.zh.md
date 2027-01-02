@@ -2,6 +2,37 @@
 
 拿到两边的 ast-grep 记录后，可以按位置对齐两个函数的布尔参数，逐项比较**同一次读取**。先确认两边第一个参数确实表达同一件事，其余参数依此类推。即使两个版本分别都能证明文本是固定的，固定的内容也可能已经改变。
 
+## 跨文件调用在相同输入下有没有变化
+
+当两版都有可变实参，单独看 `variableMasks` 无法区分等价重写和结果变化。用 `argument_language` 的 `joins: "paths"` 与 `inputs: "open"`，从带接收者的观察点反查调用方，再选 `text-change`。已有的单版 `argument-language` 队列仍回答输入能否改变结果。
+
+```sh
+uv run --no-sync python -m examples.paired_caption
+```
+
+[演示](../examples/paired_caption.py)使用同一个 [Java 绘图规则](../examples/open_caption.yml)对两个版本各自取匹配，再用[配对计划](../examples/paired_caption.json)比较。调用方根据 `day` 选择不同的前缀，后面都拼接同一个 `title`。
+
+| 修改 | 相同 | 内容改变 | 不再到达 | 保留检视 |
+| --- | ---: | ---: | ---: | --- |
+| 将相同后缀提到条件表达式外 | 2 | 0 | 0 | 否 |
+| 对调两条分支的前缀 | 0 | 2 | 0 | 是 |
+| 仅在开关为真时才调用 | 1 | 0 | 1 | 是 |
+
+使用已有 PR 匹配文件时，可运行以下命令。提供的源码要覆盖需要对齐的调用路径。
+
+```sh
+source-flow review --base HEAD~1 --head HEAD \
+  --before before.ndjson --after after.ndjson \
+  --plan examples/paired_caption.json --format context-pages \
+  -- Board.java Labels.java Palette.java
+```
+
+直接调用 `review` 时传 `align_text_origins=True`，CLI 对应 `--align-text-origins`，并显式指定相同契约与 `--queue text-change`。要求两版独立匹配、同一观察目标、`receiver: "qualified"` 和联动路径。按文件、过程名称、形参数量对齐唯一调用链，再按形参位置对齐输入。使用者需确认保留位置的形参含义一致。多实参一并选择时，各位置分别比较，跨位置的拼接不能抵消差异。
+
+完整结果的 `textDelta` 将同一条路径的输入分类。只有两边都到达才比较内容。`same`、`changed`、`arrived`、`departed`、`excluded` 分别表示相同、有不同结果、仅新版到达、仅旧版到达、两边都不到达的输入类别数。它们是有限抽象中的类别，不能解读为输入个数、命中率或实际调用次数。新增和移除的具名调用链分别计入 `addedPaths` 与 `removedPaths`。上下文只显示计数和首个差异的调用行。
+
+不同版本的局部字符编号互相独立。配对期间临时对齐字符，按两版联合的条件状态划分输入。每类中的重复读取共用一个符号，固定字面量按内容比较。只有当所有配对输入都能证明相等并通过证据回放，才会从这一问题的队列移出。找不到唯一调用链、无法对齐输入、不能证明相等也找不到具体差异、超过 256 个联合状态或 4096 组输入时，继续复核。完整报告保留匿名对齐表供回放，精简上下文省略该表。
+
 ## 从匹配记录开始
 
 假设 `before.ndjson` 和 `after.ndjson` 已经分别从两个 Git 快照取得，规则用 `$X` 选中完整的局部读取或直接实参。沿用[准备记录的方式](pr-guide.zh.md)，在仓库根目录指定源码文件和两个版本。
