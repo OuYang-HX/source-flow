@@ -504,6 +504,13 @@ def _fact_summary(side: dict) -> dict:
                                 items.append(dict(file=checked_path(loc["file"]),line=loc["line"],
                                                   definitionLines=sorted(lines)))
                         info.update(joins="paths",joinedReads=items[:8],omittedJoins=max(0,len(items)-8))
+                        from .word_patterns import writes as pattern_writes
+                        locations = dict.fromkeys((checked_path(w["file"]),w["line"])
+                                                  for test in fact["guards"]["tests"] if "pattern" in test
+                                                  for w in pattern_writes(test["pattern"]))
+                        if locations:
+                            info["patternWrites"] = [dict(file=file,line=line) for file,line in sorted(locations)[:16]]
+                            info["omittedPatternWrites"] = max(0,len(locations)-16)
                         choices = [e["site"] for stage in fact["guards"]["routes"]
                                    for group in ("expressions","helpers") for e in stage["flow"].get(group,[])]
                         if choices:

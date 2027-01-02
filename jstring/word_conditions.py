@@ -48,6 +48,9 @@ class _Paths:
 
     def atom(self,node,op,ident,pattern):
         ident,pattern = _unwrap(ident),_unwrap(pattern)
+        if self.linked and self.query.contract.get("joins")=="paths":
+            from .word_patterns import atom
+            return atom(self,node,op,ident,pattern)
         if op=="eq" and pattern.type=="identifier":
             ident,pattern = pattern,ident
         value = _literal(pattern,self.joint and op=="eq")

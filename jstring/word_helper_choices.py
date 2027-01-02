@@ -10,7 +10,7 @@ def capture(query,node,row,frame,*,condition=None,form=None):
     file,unit,invocation = (query.file,query.unit,None) if frame is None else (
         frame.target.file,frame.unit,frame.call)
     paths = local_paths(query,file,unit,query.contract)
-    paths.slots,paths.in_helper = {},True
+    paths.slots,paths.in_helper,paths.frame = {},True,frame
     if condition is None:
         condition = _condition(node,unit.lang)
     mask = paths.test(condition)

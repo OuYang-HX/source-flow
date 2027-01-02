@@ -149,6 +149,11 @@ class Routes:
             for j,test in enumerate(self.tests[first:first+n]):
                 k,p = test["node"],test["site"]
                 need(type(k) is int and 0<=k<len(nodes),"unbound condition root")
+                if "pattern" in test:
+                    from .word_patterns import verify as pattern
+                    need(self.joined,"expected a local pattern within a verified prefix")
+                    scope = nodes[helpers[j]]["target"] if j in helpers else owner
+                    pattern(test,scope,nodes[k]["site"])
                 if j in helpers:
                     source = nodes[k]
                     left,right = source["site"]["byteOffset"],p["byteOffset"]

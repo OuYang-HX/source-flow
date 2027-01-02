@@ -101,7 +101,9 @@ class _Effects:
         _need(type(tests) is list and len(tests)<=8 and type(self.gate) is str
               and len(self.gate)==1<<len(tests) and all(v in "01" for v in self.gate))
         for test in tests:
-            _need(type(test) is dict and test.keys()=={"op","node","size","site"})
+            required = {"op","node","size","site"}
+            _need(type(test) is dict and (test.keys()==required or self.routes and self.routes.joined
+                                          and test.keys()==required|{"pattern"}))
             key,n,op = test["node"],test["size"],test["op"]
             _need(type(key) is int and 0<=key<len(self.nodes) and type(n) is int
                   and (op in ("eq","starts","contains","ends") and 1<=n<=16
