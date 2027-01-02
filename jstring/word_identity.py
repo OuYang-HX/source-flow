@@ -70,7 +70,7 @@ class _Text(_Effects):
         self.partitions[tests] = result
         return result
 
-    def cardinality(self,code,roots):
+    def cardinality(self,code,roots,*,vary=None):
         # In a concatenation of fixed pieces and copies, changing just
         # one participating word always changes the output. Different
         # lengths change the total length. Equal lengths differ at the
@@ -78,12 +78,14 @@ class _Text(_Effects):
         keys = [k for k in code if k in self.inputs.positions]
         # A selected input used only by a guard may vary between visits.
         # It contributes neither an output copy nor a fixed-word constraint.
-        moving = [i for i,k in enumerate(keys) if self.inputs.positions[k] & self.inputs.mask
+        mask = self.inputs.mask if vary is None else vary
+        moving = [i for i,k in enumerate(keys) if self.inputs.positions[k] & mask
                   and (self.data_keys is None or k in self.data_keys)]
-        fixed = [i for i,k in enumerate(keys) if not self.inputs.positions[k] & self.inputs.mask]
+        fixed = [i for i,k in enumerate(keys) if not self.inputs.positions[k] & mask]
         if not self.guards:
-            self.count += 1
-            self.feasible += 1
+            if vary is None:
+                self.count += 1
+                self.feasible += 1
             return (2 if moving else 1),int(bool(moving))
         mapped = group_tests(self,code,keys)
         if mapped is None:
@@ -95,9 +97,10 @@ class _Text(_Effects):
         if self.joint:
             spellings = [self.spellings[p] for p in partitions]
         size = prod(map(len,columns))
-        _limit(self.count+size<=_ROWS)
+        if vary is None:
+            _limit(self.count+size<=_ROWS)
+            self.count += size
         self.spend(size*(len(keys)+1))
-        self.count += size
         by_fixed = {}
         uncertain = False
         for variant in product(*columns):
@@ -113,7 +116,8 @@ class _Text(_Effects):
                     row |= mask
                 if self.gate[row]!="1":
                     continue
-            self.feasible += 1
+            if vary is None:
+                self.feasible += 1
             stable = tuple(variant[i][0] for i in fixed)
             many = any(variant[i][1]>=2 for i in moving)
             if stable in by_fixed:
@@ -137,14 +141,21 @@ class _Text(_Effects):
 def solve(nodes,roots,proof,*,guards,entry):
     model = _Text(nodes,proof,guards,entry)
     counts,fixed,repeats = [],[],[]
+    masks = []
     for code,repeated in vectors(model,roots,"word identity"):
         number,groups = model.cardinality(code,roots)
+        if entry.get("inputs")=="open":
+            from .open_words import independent
+            masks.append(independent(model,code,roots,number))
         counts.append(number)
         fixed.append(groups)
         repeats.append(len(repeated))
     if not model.feasible:
         raise Unsupported("no caller tuple reaches the text observation")
     extra = {} if guards is None else dict(guardTests=len(model.guards),feasible=model.feasible)
+    if masks:
+        extra.update(origins=model.inputs.origins,variableMasks=masks,
+                     jointOnly=[n==2 and not m for n,m in zip(counts,masks,strict=True)])
     if model.projected:
         extra["projectedStates"] = model.projected
     return dict(**extra,**model.evidence(),outcomes=[("unreachable","stable","variable")[n] for n in counts],cardinality=counts,

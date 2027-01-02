@@ -235,9 +235,10 @@ def proof_roots(f,roots):
             or len(set(keys))!=len(keys)):
         return None
     for name in masks:
-        if "entry" in f:
+        if "entry" in f or f.get("inputs")=="open":
+            maximum = (1<<32)-1 if f.get("inputs")=="open" else 255
             if (type(f.get(name)) is not list or len(f[name])!=f.get("callerCases")
-                    or any(type(v) is not int or not 0<=v<=255 for v in f[name])):
+                    or any(type(v) is not int or not 0<=v<=maximum for v in f[name])):
                 return None
         elif name in f:
             return None

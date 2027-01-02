@@ -51,6 +51,12 @@ def validate(f):
 
 class Inputs:
     def __init__(self,nodes,spec):
+        if spec.get("inputs")=="open":
+            from .open_words import discover
+            self.origins,self.positions = discover(nodes)
+            self.mask = self.used = (1<<len(self.origins))-1
+            self.influence,self.counts = [],[]
+            return
         slots,self.mask = spec["parameters"],spec["inputMask"]
         indices(self.mask,len(slots))
         self.positions = {}

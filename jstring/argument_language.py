@@ -48,17 +48,22 @@ def bind(obj):
         _require(obj["linkage"]=="snapshot" and not {"receiver","storage","writes"} & obj.keys(),
                  "expected direct snapshot text linkage without receiver or storage options")
         options["linkage"] = "snapshot"
+    if "inputs" in obj:
+        _require(obj["inputs"]=="open" and obj.get("model")=="text" and obj["question"]=="changes"
+                 and options.get("linkage")=="snapshot" and not {"entry","entryFile","inputMask"} & obj.keys(),
+                 "open input discovery requires linked text changes without a named entry")
+        options["inputs"] = "open"
     if any(k in obj for k in ("entry","entryFile","inputMask")):
         from .word_influence import options as named
         options.update(named(obj))
     if "identity" in obj:
         _require(type(obj["identity"]) is str and obj["identity"]=="joint" and obj.get("model")=="text"
-                 and "conditions" in options and "inputMask" in options and obj["question"]=="changes",
+                 and "conditions" in options and ("inputMask" in options or "inputs" in options) and obj["question"]=="changes",
                  "expected joint text identity with guarded input changes")
         options["identity"] = obj["identity"]
     spec = {k:v for k,v in obj.items() if k not in options}
     if spec=={"model":"text"} and type(spec["model"]) is str:
-        _require("inputMask" in options,"expected a named entry for exact text")
+        _require("inputMask" in options or "inputs" in options,"expected a named entry or open input discovery")
         return {**spec,**options}
     _require(valid(spec),"expected a bounded complete character automaton")
     return {**copy_spec(spec),**options}
@@ -234,6 +239,8 @@ def trace(callers,file,node,lang,selection,contract):
         if not query.text_links or query.open_parameters:
             raise Unsupported("selected word does not reach the declared entry")
         entry["entryPath"] = query.text_links.closed_path(unit,query.boundary[1])
+    if "inputs" in contract:
+        entry = dict(inputs="open")
     return query,unit,args,roots,entry
 
 
@@ -267,7 +274,11 @@ def describe(callers,file,node,lang,*,contract):
             from .shape_schema import digest
             extra.update(identity="joint",identityTag=digest([proof,guards,roots,policy]))
             notes.append(joint_note)
-    if entry:
+    if "inputs" in contract:
+        from .open_words import NOTE
+        extra.update(entry)
+        notes.append(NOTE)
+    elif entry:
         from .word_influence import NOTE
         extra.update(entry)
         notes.append(NOTE)
@@ -355,7 +366,14 @@ def check(f,side,path):
         if not valid_receiver(f,side,path):
             return fail
     entry = None
-    if any(k in f for k in ("entry","parameters","inputMask","usedMask","influence","fixedCases")):
+    if any(k in f for k in ("inputs","origins","variableMasks","jointOnly")):
+        from .open_words import NOTE
+        if (f.get("inputs")!="open" or f.get("model")!="text" or q!="changes"
+                or f.get("linkage")!="snapshot" or NOTE not in f["assumptions"]
+                or {"entry","parameters","entryPath","inputMask"} & f.keys()):
+            return fail
+        entry = dict(inputs="open")
+    elif any(k in f for k in ("entry","parameters","inputMask","usedMask","influence","fixedCases")):
         from .word_influence import validate
         if not validate(f):
             return fail
@@ -405,5 +423,10 @@ def check(f,side,path):
     if (("projectedStates" in f and (type(f["projectedStates"]) is not int or "projectedStates" not in result))
             or any(f.get(k)!=v for k,v in result.items()) or matches(q,result)):
         return fail
+    if "inputs" in f:
+        from .shape_schema import digest
+        if digest({k:f[k] for k in result})!=digest(result):
+            return fail
+        return None,(key,choice,q,"open",f["model"])
     boundary = (entry["entry"]["file"],len(entry["parameters"]),entry["inputMask"]) if entry else None
     return None,(key,choice,q,boundary,f["model"])

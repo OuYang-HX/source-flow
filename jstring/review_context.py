@@ -420,6 +420,10 @@ def _fact_summary(side: dict) -> dict:
                 if "entryPath" in fact:
                     info["entryPath"] = [dict(file=checked_path(s["call"]["file"]),line=s["call"]["line"])
                                          for s in fact["entryPath"]]
+            if fact.get("inputs")=="open":
+                info.update(inputs="open",variableMasks=fact["variableMasks"],jointOnly=fact["jointOnly"],
+                            origins=[dict(file=checked_path(o["site"]["file"]),line=o["site"]["line"],index=o["index"])
+                                     for o in fact["origins"]])
             if "cardinality" in fact:
                 info.update(model="text",cardinality=list(fact["cardinality"]))
                 if "identity" in fact:

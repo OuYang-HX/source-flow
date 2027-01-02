@@ -112,7 +112,8 @@ class Links:
 def tag(f):
     if f["kind"]=="argument-language":
         fields = ("scope","linkage","selection","comparison","nodes","invocations","openParameters",
-                  "indexUsed","policy","inputMask","entry","parameters","entryPath","roots","proof","guards")
+                  "indexUsed","policy","inputMask","entry","parameters","entryPath","roots","proof","guards",
+                  "inputs","origins","variableMasks","jointOnly")
         return digest([f.get(k) for k in fields])
     return digest([f[k] for k in ("scope","linkage","returns","selection","comparison","nodes",
                                    "invocations","openParameters","indexUsed")])
