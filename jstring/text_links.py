@@ -154,8 +154,10 @@ def verified(f):
         if "storage" in f or "writes" in f:
             from .accumulator_origins import NOTE as LOCAL, assumption
             from .accumulator_writes import NOTE as WRITERS
+            if f.get("writes")=="snapshot":
+                from .accumulator_writes import SNAPSHOT as WRITERS
             need(f.get("storage")=="accumulators" and f.get("returns")=="text"
-                 and f.get("writes")=="local" and WRITERS in f["assumptions"]
+                 and f.get("writes") in ("local","snapshot") and WRITERS in f["assumptions"]
                  and (LOCAL in f["assumptions"])!=(assumption("go") in f["assumptions"]))
         if {"receiver","receiverSite","observer"} & f.keys():
             from .text_targets import validate
@@ -180,6 +182,14 @@ def verified(f):
                 need(type(frame) is int and 0<=frame<i)
                 parent = rows[frame]
                 need(parent["kind"]=="call-return" and _member(parent["target"],site))
+            linked_write = kind=="text-join" and f.get("writes")=="snapshot"
+            if linked_write:
+                from .accumulator_origins import verify, assumption
+                need(verify(row,row["edges"],site["file"],go=assumption("go") in f["assumptions"],
+                            writers=True,linked_nodes=rows))
+                for event in row["storageEvents"]:
+                    for step in event.get("path",[]):
+                        path(step["target"]["file"])
             for edge in row.get("edges",()):
                 child = rows[edge["to"]]
                 if "definition" in edge:
@@ -196,6 +206,11 @@ def verified(f):
                     chain = (edge["caller"],edge["callee"])
                     need(all(type(s) is str and re.fullmatch("[a-f0-9]{64}",s) for s in chain)
                          and routes.setdefault(edge["invocation"],chain)==chain)
+                elif linked_write and child["site"]["file"]!=site["file"]:
+                    # A foreign leaf must belong to this exact helper event.
+                    need(child["kind"]=="literal" and any(
+                        event["action"]=="writer" and event["identity"]==row["identity"]
+                        and event["site"]==edge.get("definition") for event in row["storageEvents"]))
                 else:
                     need(row.get("frame")==child.get("frame") and child["site"]["file"]==site["file"])
         return True

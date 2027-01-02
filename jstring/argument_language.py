@@ -44,12 +44,13 @@ def bind(obj):
         _require(type(obj["storage"]) is str and obj["storage"]=="accumulators",
                  "expected accumulators for local word storage")
     if "writes" in obj:
-        _require("storage" in obj and type(obj["writes"]) is str and obj["writes"]=="local",
-                 "expected local writers on accumulators")
+        _require("storage" in obj and type(obj["writes"]) is str and (obj["writes"]=="local"
+                 or obj["writes"]=="snapshot" and obj.get("linkage")=="snapshot"),
+                 "expected local or explicitly linked writers on accumulators")
     options = {k:obj[k] for k in ("question","selection","letters","storage","conditions","writes","guardInputs") if k in obj}
     if "linkage" in obj:
-        _require(obj["linkage"]=="snapshot" and ("storage" not in obj or obj.get("writes")=="local"),
-                 "expected snapshot text linkage, with explicit local writes for accumulators")
+        _require(obj["linkage"]=="snapshot" and ("storage" not in obj or "writes" in obj),
+                 "expected snapshot text linkage, with an explicit writer scope for accumulators")
         options["linkage"] = "snapshot"
         if "receiver" in obj:
             _require(obj["receiver"]=="qualified","expected a qualified observation")
@@ -278,6 +279,8 @@ def trace(callers,file,node,lang,selection,contract,*,pair=False):
     query.accumulators = "storage" in contract
     if "writes" in contract:
         query.local_writers = True
+        if contract["writes"]=="snapshot":
+            query.writer_literals = {}
         query.helper_heights = {}
     query.locals_pending = set()
     query.excluded_calls = None
@@ -380,7 +383,9 @@ def describe(callers,file,node,lang,*,contract,alignment=None):
         notes.append(assumption(lang))
         if query.local_writers:
             from .accumulator_writes import NOTE
-            extra.update(writes="local")
+            if contract["writes"]=="snapshot":
+                from .accumulator_writes import SNAPSHOT as NOTE
+            extra.update(writes=contract["writes"])
             notes.append(NOTE)
     data = dict(result,**extra,kind="argument-language",scope="snapshot-return-components",status="solved",
                 selection=selection,question=question,complete=True,reasons=[],model=contract["model"],policy=policy,

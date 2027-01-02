@@ -18,7 +18,8 @@ from .structure import FUNCTIONS, SyntaxIndexExhausted, function_name
 
 def describe(callers, file, node, unit, *, argument=False, direct_names=False, scalar_writes=False,
              scalar_aliases=False, eager=False, by_name=False, scalar_calls=False, local_returns=False,
-             text_returns=False, accumulators=False, local_writers=False, linked=False, qualified=False):
+             text_returns=False, accumulators=False, local_writers=False, linked=False, qualified=False,
+             snapshot_writers=False):
     """Build a fresh answer. Neither unresolved nor truncated routes certify closure."""
     model = _Snapshot
     if scalar_aliases:
@@ -50,7 +51,10 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
             from .accumulator_writes import NOTE
             query.local_writers = True
             query.helper_heights = {}
-            result["writes"] = "local"
+            if snapshot_writers:
+                from .accumulator_writes import SNAPSHOT as NOTE
+                query.writer_literals = {}
+            result["writes"] = "snapshot" if snapshot_writers else "local"
             result["assumptions"].append(NOTE)
     if eager:
         query.eager = True

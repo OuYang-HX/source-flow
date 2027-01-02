@@ -1,4 +1,4 @@
-"""Ordered same-file append summaries, specialized by receiver roles, never by actual text."""
+"""Ordered append summaries specialized by receiver role, independent of actual text."""
 from dataclasses import dataclass
 
 from . import accumulator_origins as local
@@ -14,7 +14,8 @@ from .text_locals import _declaration
 from .ticket_returns import _binding, _one
 
 NOTE = "same-file synchronous helpers may append to explicit receivers only, no other effects or escapes"
-_SHAPE = "expected ordinary local text writers and positional operands"
+SNAPSHOT = "linked synchronous append helpers, explicit receiver positions, no hidden effects or escapes"
+_SHAPE = "expected ordinary text writers and positional operands"
 _LIMIT = "text writer limit exceeded"
 
 
@@ -62,10 +63,27 @@ def _operand(q, node, unit, env, depth=0):
         _limit(len(left)+len(right)<=local._TERMS)
         return left+right
     _need(q.literal(node,unit.lang)=="string",_SHAPE)
+    if q.writer_literals is not None:
+        q.writer_literals[node] = unit.node
     return (node,)
 
 
+def writer_call(q,owner,node):
+    if not local.candidate(node):
+        return True
+    if q.writer_literals is None:
+        return False
+    # Only a resolved, unshadowed class or module name may introduce a
+    # qualified writer. A local reference must have a known append operation.
+    receiver,_,_ = local._member(node,owner.lang)
+    return receiver.type=="identifier" and not owner.bindings.declaration(receiver)
+
+
 def _target(q, owner, node):
+    if q.writer_literals is not None:
+        target = q.text_links.resolve(owner,node)
+        _need(target.unit!=q.unit.node and 1<=len(target.arguments)<=8,_SHAPE)
+        return target
     name,args = call(node,owner.lang)
     fn = node.child_by_field_name("name" if owner.lang=="java" else "function")
     _need(not owner.bindings.issues and not owner.bindings.declaration(fn)
@@ -105,7 +123,7 @@ def _summary(q, target, actual, active=()):
         return entries
     lang = q.unit.lang
     unit = q.callers.unit_for(proc,lang)
-    _need(not unit.bindings.issues and q.signature(q.file,unit,component_storage=True)==target.params,_SHAPE)
+    _need(not unit.bindings.issues and q.signature(target.file,unit,component_storage=True)==target.params,_SHAPE)
     if lang=="java":
         _need(b"\\u" not in proc.text,_SHAPE)
     env = {}
@@ -114,10 +132,16 @@ def _summary(q, target, actual, active=()):
         parent = param.parent
         if lang=="java" or lang in _TS or parent.type=="typed_parameter":
             _need(parent.child_by_field_name("dimensions") is None,_SHAPE)
-            _type(parent.child_by_field_name("type"),receiver,lang)
+            hint = parent.child_by_field_name("type")
+            _type(hint,receiver,lang)
+            if lang=="java" and receiver and q.writer_literals is not None:
+                symbols = q.callers.resolver._index("java")
+                cls = symbols.owner(target.file,proc)
+                _need(not symbols._incomplete and not isinstance(cls,str)
+                      and symbols.is_jdk_builder(cls,hint.text.decode()),_SHAPE)
         env[param] = i if receiver else (i,)
     writes = []
-    for stmt in _body(proc,lang):
+    for stmt in _body(proc,lang,linked=q.text_links is not None):
         q.spend()
         node = _one(stmt) if stmt.type=="expression_statement" else stmt
         if node.type not in _CALL:
@@ -127,7 +151,7 @@ def _summary(q, target, actual, active=()):
             value = _operand(q,expr,unit,env)
             _type(hint,type(value) is int,lang)
             env[name] = value
-        elif local.candidate(node):
+        elif not writer_call(q,unit,node):
             obj,method,args = local._member(node,lang)
             _need(method==(b"push" if lang in _ECMA else b"append") and len(args)==1,_SHAPE)
             dest = _operand(q,obj,unit,env)
@@ -199,6 +223,13 @@ def apply(prefix, stmt, node):
     summary = _first_summary(q,target,actual)
     for write in _apply(q,summary,actual):
         _limit(len(prefix.history)<local._STATEMENTS)
+        if q.writer_literals is not None:
+            # Zero denotes an actual in this call. Positive numbers address
+            # the ordered helper path and only permit literal source leaves.
+            owners = {proc:i+1 for i,(proc,_) in enumerate(write.path)}
+            _need(all(n not in q.writer_literals or q.writer_literals[n] in owners for n in write.terms),_SHAPE)
+            prefix.term_owners[len(prefix.history)] = [
+                owners[q.writer_literals[n]] if n in q.writer_literals else 0 for n in write.terms]
         prefix.paths[len(prefix.history)] = write.path
         prefix.record(stmt,"writer",write.dest,write.terms)
 
@@ -210,8 +241,14 @@ def attach(prefix,row,end):
     for i,path in prefix.paths.items():
         if i<end:
             depth = max(depth,len(path))
-            events[i]["path"] = [dict(target=_at(prefix.q.file,proc),operation=_at(prefix.q.file,call))
-                                 for proc,call in path]
+            snapshot = prefix.q.writer_literals is not None
+            if snapshot:
+                events[i]["termOwners"] = list(prefix.term_owners[i])
+            steps = []
+            for proc,call in path:
+                file = prefix.q.text_links.index.files[proc] if snapshot else prefix.q.file
+                steps.append(dict(target=_at(file,proc),operation=_at(file,call)))
+            events[i]["path"] = steps
     row["storageTag"] = digest([row["identity"],row["site"],events])
     if getattr(prefix.q,"helper_heights",None) is not None:
         prefix.q.helper_heights[row["id"]] = depth
@@ -219,3 +256,27 @@ def attach(prefix,row,end):
 
 def extra_sites(row):
     return 2*sum(len(event.get("path",())) for event in row.get("storageEvents",()))
+
+
+def context(fact,info):
+    """Expose bounded writer locations without copying input text or literal values."""
+    from .range_links import path
+    items = [n for n in fact["nodes"] if n["kind"]=="text-join"]
+    info.update(storage="accumulators",textAssemblies=len(items))
+    if "writes" not in fact:
+        return
+    events = [event for n in items for event in n["storageEvents"] if event["action"]=="writer"]
+    info.update(writes=fact["writes"],writerEvents=len(events))
+    if fact["writes"]=="snapshot":
+        seen = {}
+        for event in events:
+            caller = event["site"]
+            for step in event["path"]:
+                target,origin = step["target"],step["operation"]
+                key = (caller["file"],caller["byteOffset"]["start"],target["file"],
+                       target["byteOffset"]["start"],origin["byteOffset"]["start"])
+                seen[key] = dict(sourceFile=path(caller["file"]),line=caller["line"],
+                                 targetFile=path(target["file"]),targetLine=target["line"],
+                                 operationLine=origin["line"])
+                caller = origin
+        info.update(writerSites=list(seen.values())[:8],omittedWriterSites=max(0,len(seen)-8))

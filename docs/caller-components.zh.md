@@ -415,3 +415,30 @@ def draw(tone):
 - `linkage` 描述传递文本的函数调用范围。使用局部容器时还需显式声明 `writes`。`local` 允许当前过程追加或使用同文件的已解析追加函数。创建、别名、重绑、追加以及保存文本的顺序会随证据回读。新调用帧不继承上一帧的容器编号。
 - 支持 Java 的 `StringBuilder`、Python 列表以及 JS、TS、TSX、ArkTS 的数组。Go 支持同包文件中零值 `strings.Builder` 的直接 `WriteString` 和 `String`，允许显式标准库别名，拒绝复制。
 - 一次构造过程要求可按顺序还原。对象逃逸、未知修改、未解析导入或条件写入不能证明固定时保留未知。不同调用者的选择和同一路径中输入的变化分别判断。
+
+### 追加函数在另一个文件
+
+在上述两种契约中将 `writes` 改为 `snapshot`，保留 `storage` 和 `linkage`。下面是两个同级 Python 文件。`put` 可以先在本地给形参起别名，也可以把追加工作转交给另一个能解析的函数。
+
+```python
+# brush.py
+def put(left, right, word):
+    left.append("ink")
+    right.append(word)
+```
+
+```python
+# board.py
+from brush import put
+from panel import paint
+
+def draw(tone):
+    items = []
+    alias = items
+    put(items, alias, tone)
+    paint("".join(items))
+```
+
+函数摘要按形参位置记录追加操作。在调用处先绑定实际对象，再逐条写入。上例把 `"ink"` 和 `tone` 按顺序追加到同一对象。把 `alias = items` 改成 `alias = []` 后，第二笔写入属于另一个对象，下游只会接到 `"ink"`。调用处是否传入同一对象不会改变函数摘要本身。
+
+支持 Java 静态方法、Python 顶层函数，以及 JS、TS、TSX、ArkTS 同级模块的直接调用。最多六层追加助手。`writerSites` 给出调用和目标位置，`storageEvents` 的 `termOwners` 用 0 表示本次调用实参，正整数是提供常量的辅助函数在这条路径中的序号，从 1 开始。报告可以保留源文件和位置，不必附上文本内容。Go 的构造器仍只支持本地直接写入。递归、异步、条件追加、未知引用、未解析的导入和非追加修改不会形成闭合证明。

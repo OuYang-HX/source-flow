@@ -131,6 +131,7 @@ class _Prefix:
         self.fixed = set(query.formals)
         self.history = []
         self.paths = {}
+        self.term_owners = {}
         self.values = []
         self.snapshots = {}
         self.cursor = 0
@@ -263,10 +264,11 @@ class _Prefix:
         if stmt.type=="expression_statement":
             expr=_one(stmt)
             if expr.type in _CALL:
-                if getattr(self.q,"local_writers",False) and not candidate(expr):
-                    from .accumulator_writes import apply
-                    apply(self,stmt,expr)
-                    return
+                if getattr(self.q,"local_writers",False):
+                    from .accumulator_writes import apply, writer_call
+                    if writer_call(self.q,self.unit,expr):
+                        apply(self,stmt,expr)
+                        return
                 obj,key,args=_member(expr,self.lang)
                 identity=self.current(obj)
                 method = b"push" if self.lang in _ECMA else b"WriteString" if self.lang=="go" else b"append"
@@ -322,9 +324,10 @@ def components(query, call, row):
         raise Unsupported(_SHAPE) from None
 
 
-def verify(row, edges, path, *, go=False, writers=False):
+def verify(row, edges, path, *, go=False, writers=False, linked_nodes=None):
     """Check the chronological allocation trace against every contributor."""
     from .review_inputs import _site, _member
+    linked = linked_nodes is not None
     events = row.get("storageEvents")
     target = row.get("identity")
     if (type(events) is not list or not 1 <= len(events) <= _STATEMENTS or type(target) is not int
@@ -332,7 +335,7 @@ def verify(row, edges, path, *, go=False, writers=False):
         return False
     if writers!=("storageTag" in row):
         return False
-    previous = None
+    previous = previous_path = None
     next_id = end = 0
     shape = []
     for event in events:
@@ -342,6 +345,8 @@ def verify(row, edges, path, *, go=False, writers=False):
         keys = {"action","identity","count","site"}
         if via:
             keys.add("path")
+            if linked:
+                keys.add("termOwners")
         if event.keys()!=keys:
             return False
         op, obj, n, site = (event[k] for k in ("action","identity","count","site"))
@@ -351,15 +356,28 @@ def verify(row, edges, path, *, go=False, writers=False):
             return False
         if go and (op == "alias" or op == "create" and n):
             return False
+        prior_path = previous_path if previous==site else None
         previous = site if via else None
         if via:
             chain = event["path"]
             if (go or not 0<=obj<next_id or not n or type(chain) is not list or not 1<=len(chain)<=6):
                 return False
+            visited = []
             for step in chain:
                 if (type(step) is not dict or step.keys()!={"target","operation"}
-                        or not _site(step["target"]) or step["target"]["file"]!=path
-                        or not _member(step["target"],step["operation"])):
+                        or not _site(step["target"]) or not linked and step["target"]["file"]!=path
+                        or step["target"] in visited or not _member(step["target"],step["operation"])):
+                    return False
+                visited.append(step["target"])
+            if prior_path and not _ordered(prior_path,chain):
+                return False
+            previous_path = chain
+            if linked:
+                owners = event["termOwners"]
+                if (type(owners) is not list or len(owners)!=n
+                        or any(type(k) is not int or not 0<=k<=len(chain) for k in owners)):
+                    return False
+                if obj==target and not _contributors(linked_nodes,edges[len(shape):len(shape)+n],owners,site,visited):
                     return False
         elif op == "create":
             if obj!=next_id or next_id>=_OBJECTS:
@@ -376,3 +394,32 @@ def verify(row, edges, path, *, go=False, writers=False):
             return False
     return (target<next_id and end<=row["site"]["byteOffset"]["start"] and len(edges)==len(shape)
             and all(type(e) is dict and e.get("definition")==loc for e,loc in zip(edges,shape)))
+
+
+def _ordered(first,second):
+    """Compare consecutive appends from one invocation at the first diverging call."""
+    for a,b in zip(first,second):
+        if a["target"]!=b["target"]:
+            return False
+        x,y = a["operation"],b["operation"]
+        if x!=y:
+            return x["byteOffset"]["end"]<=y["byteOffset"]["start"]
+    return False
+
+
+def _contributors(nodes,edges,owners,site,targets):
+    from .review_inputs import _member
+    if len(edges)!=len(owners):
+        return False
+    for edge,owner in zip(edges,owners):
+        index = edge.get("to") if type(edge) is dict else None
+        if type(index) is not int or not 0<=index<len(nodes):
+            return False
+        child = nodes[index]
+        if type(child) is not dict or "frame" in child:
+            return False
+        if owner and (child.get("kind")!="literal" or child.get("literalKind")!="string"):
+            return False
+        if not _member(targets[owner-1] if owner else site,child.get("site")):
+            return False
+    return True

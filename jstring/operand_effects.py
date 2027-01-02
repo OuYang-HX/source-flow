@@ -37,7 +37,7 @@ def _slot(params, node):
     return params[node.text]
 
 
-def _body(proc, lang):
+def _body(proc, lang, *, linked=False):
     if proc.descendant_count > 1024 or proc.end_byte - proc.start_byte > 65536:
         raise Exhausted("writer size limit exceeded")
     _need(not proc.has_error and not any(t.type in ("async", "*", "decorator", "type_parameters")
@@ -48,8 +48,10 @@ def _body(proc, lang):
               and "static" in _modifiers(proc) and not _modifiers(proc).intersection({"native", "synchronized"}),
               "expected a direct static procedure")
     else:
-        _need(proc.parent.type in ("module", "program", "source_file")
-              and proc.type in ("function_definition", "function_declaration")
+        top = proc.parent.type in ("module","program","source_file")
+        exported = (linked and lang in _JS and proc.parent.type=="export_statement"
+                    and proc.parent.parent.type=="program" and children(proc.parent)==[proc])
+        _need((top or exported) and proc.type in ("function_definition", "function_declaration")
               and not proc.child_by_field_name("result"), "expected a top-level writer")
     body = proc.child_by_field_name("body")
     _need(body and body.type in ("block", "statement_block"))

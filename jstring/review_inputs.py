@@ -167,14 +167,19 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False, agreeme
         elif kind == "text-join":
             from .accumulator_origins import NOTE, assumption, verify
             go = assumption("go") in fact["assumptions"]
-            writers = fact.get("writes")=="local" and fact.get("storage")=="accumulators"
+            linked = fact.get("writes")=="snapshot"
+            writers = (fact.get("writes")=="local" or linked) and fact.get("storage")=="accumulators"
+            if linked and fact.get("linkage")!="snapshot":
+                return "unverified"
             if writers:
                 from .accumulator_writes import NOTE as WRITERS
+                if linked:
+                    from .accumulator_writes import SNAPSHOT as WRITERS
                 if WRITERS not in fact["assumptions"]:
                     return "unverified"
             if (fact.get("storage")!="accumulators" or fact.get("returns")!="text"
                     or go == (NOTE in fact["assumptions"])
-                    or not verify(row,edges,site["file"],go=go,writers=writers)):
+                    or not verify(row,edges,site["file"],go=go,writers=writers,linked_nodes=rows if linked else None)):
                 return "unverified"
         elif kind == "literal":
             if bounds and row.get("literalKind") != "integer":

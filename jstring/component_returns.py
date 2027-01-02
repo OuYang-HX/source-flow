@@ -62,6 +62,7 @@ class _Expressions(_Local):
     expand = True
     accumulators = False
     local_writers = False
+    writer_literals = None
     locals_pending = None
     text_links = None
 
@@ -83,6 +84,17 @@ class _Expressions(_Local):
         if total > self.limits.sites:
             raise Exhausted("returned component evidence limit exceeded")
         return answer
+
+    def visit(self, node, depth, frame=None):
+        result = super().visit(node, depth, frame)
+        if frame is None and self.writer_literals and node in self.writer_literals:
+            # Formal operands are substituted at the call. A constant written
+            # in the helper keeps the file and byte span of its own declaration.
+            source = self.text_links.index.files[self.writer_literals[node]]
+            entry = self.nodes[result[0]]
+            _check(entry["kind"]=="literal" and entry["literalKind"]=="string", _SHAPE)
+            entry["site"] = _at(source,node)
+        return result
 
     def expand_children(self, node, row, frame):
         if self.native_plan is not None and node.type == "identifier":

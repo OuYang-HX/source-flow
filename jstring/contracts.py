@@ -617,8 +617,8 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
                 _require(obj["linkage"]=="snapshot" and obj["boundary"]=="snapshot"
                          and obj.get("returns")=="text" and obj.get("selection")=="argument"
                          and not {"resolution","callerIndex","effects","operators"} & obj.keys()
-                         and ("storage" not in obj or obj.get("writes")=="local"),
-                         "expected linked text arguments, with explicit local writes for accumulators")
+                         and ("storage" not in obj or obj.get("writes") in ("local","snapshot")),
+                         "expected linked text arguments, with an explicit writer scope for accumulators")
                 extra = ("linkage",)
                 if "receiver" in obj:
                     _require(obj["receiver"]=="qualified","expected a qualified observation")
@@ -632,8 +632,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
                          and obj.get("returns") == "text", "expected accumulator storage with text returns")
                 extra += ("storage",)
             if "writes" in obj:
-                _require("storage" in obj and type(obj["writes"]) is str and obj["writes"]=="local",
-                         "expected direct local accumulator writes")
+                _require("storage" in obj and type(obj["writes"]) is str and (obj["writes"]=="local"
+                         or obj["writes"]=="snapshot" and obj.get("linkage")=="snapshot"),
+                         "expected local or explicitly linked accumulator writes")
                 extra += ("writes",)
             if "agreement" in obj:
                 _require(type(obj["agreement"]) is str and obj["agreement"] == "expressions"
@@ -1333,6 +1334,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
                                       scalar_calls=obj.get("effects") == "scalar-calls",
                                       local_returns=obj.get("returns") == "locals",
                                       text_returns=obj.get("returns") == "text", accumulators="storage" in obj,
+                                      snapshot_writers=obj.get("writes")=="snapshot",
                                       local_writers="writes" in obj)
                 elif obj.get("returns") == "text":
                     answer = describe(service, file, node, unit, argument=True, text_returns=True,
