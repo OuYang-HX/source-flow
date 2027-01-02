@@ -44,7 +44,7 @@ def unknown(reason):
                 reasons=[reason],comparison="unknown")
 
 
-def _notes(policy):
+def _notes(policy,evidence=None):
     reference = (["expected comparison of the initial input to the declared threshold, at reached inputs only"]
                  if policy["property"]=="differs" else [])
     if "basis" in policy:
@@ -53,7 +53,7 @@ def _notes(policy):
         return ["one non-null PostgreSQL int4 column over the declared inclusive interval",
                 "SQL UNKNOWN is a truth value distinct from TRUE and FALSE",
                 "counts refer to key values, not physical rows"]+reference
-    notes = _assumptions(dict(policy,selection="condition"))+[
+    notes = _assumptions(dict(policy,selection="condition"),evidence=evidence)+[
         "only integer inputs reaching the selected condition contribute to its truth counts"]
     if policy["property"]=="unreachable":
         notes[-1] = "counts concern arrival at this direct call within the declared input domain only"
@@ -215,7 +215,7 @@ def describe(flow,file,node,unit,*,contract):
         evidence = (dict(filter=_filter(flow.ev,file,node,contract)) if sql else
                     _lower(flow,file,node,unit,contract))
         data = dict(kind="condition-state",complete=True,status="solved",reasons=[],
-                    assumptions=_notes(contract),site=_at(file,node),policy=contract,
+                    assumptions=_notes(contract,evidence),site=_at(file,node),policy=contract,
                     **evidence,**_solve(contract,evidence,unit.lang))
         data["evidenceTag"] = digest(data)
         return data
@@ -238,7 +238,7 @@ def check(f,side,path,*,change=False):
         policy = bind(f["policy"])
         at = f["site"]
         need(policy["property"]!="can-fail" or side["language"] in ("java","python","rust","c","cpp"))
-        need(("column" in policy)==(side["language"]=="sql") and f["assumptions"]==_notes(policy)
+        need(("column" in policy)==(side["language"]=="sql") and f["assumptions"]==_notes(policy,f)
              and ("calls" in f)==("helpers" in policy) and _site(at) and at["file"]==path
              and at["byteOffset"]==side["byteOffset"])
         calls = _inspect(f,dict(line=at["line"],byteOffset=at["byteOffset"]),path,policy)

@@ -385,11 +385,12 @@ def select_observations(report, question):
         from .value_schema import check
         return select_question(report, name, question, partial(check, schemas={}))
     if name == "guarded_range":
-        from .guarded_range import check
-        return select_question(report,name,question,check)
+        from .guarded_range import check, comparison_notes
+        return select_question(report,name,question,check,assumptions=comparison_notes)
     if name == "condition_state":
         from .condition_state import check
-        return select_question(report,name,question,check)
+        from .guarded_range import comparison_notes
+        return select_question(report,name,question,check,assumptions=comparison_notes)
     if name == "integer_contract":
         from .integer_contract import check
         return select_question(report,name,question,check)

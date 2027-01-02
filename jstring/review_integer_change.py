@@ -100,4 +100,6 @@ def select_changes(report,question,changes=None):
             changes[id(item)] = dict(result,alignment=order,observation=kind)
         return "reachability" if result["added"] or result["removed"] else "value"
 
-    return select_question(report,name,question,partial(check,change=True),compare=delta)
+    from .guarded_range import comparison_notes
+    return select_question(report,name,question,partial(check,change=True),compare=delta,
+                           assumptions=comparison_notes if name!="integer_contract" else None)

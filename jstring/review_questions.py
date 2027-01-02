@@ -48,7 +48,7 @@ def _retain(item, name, check, compare=None, *, assumptions=None):
     return None
 
 
-def select_question(report, name, question, check, *, compare=None):
+def select_question(report, name, question, check, *, compare=None, assumptions=None):
     if (type(report) is not dict or report.get("mode") not in ("mapped", "paired", "snapshot")
             or report.get("analyses") != [name] or report.get("contractApplied") is not True
             or "textAlignment" in report or "booleanAlignment" in report or "observationAlignment" in report
@@ -63,7 +63,7 @@ def select_question(report, name, question, check, *, compare=None):
              and (report["mode"] != "snapshot" or all(i["status"] == "added" for i in pending)))
     selected, reasons = [], Counter()
     for item in pending:
-        reason = _retain(item, name, check, compare) if valid else "unverified"
+        reason = _retain(item, name, check, compare, assumptions=assumptions) if valid else "unverified"
         if reason:
             selected.append(item)
             reasons[reason] += 1

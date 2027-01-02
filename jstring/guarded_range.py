@@ -7,7 +7,7 @@ from .range_program import LOW, HIGH, Machine, integer, need, summarize
 from .shape_schema import digest
 
 _NOTES = ["one ordinary signed integer parameter in the inclusive declared interval",
-          "local scalar writes and structured branches, no external mutation or preprocessing",
+          "straight-line writes and structured ifs, no external mutation or preprocessing",
           "primitive arithmetic with all evaluated intermediate results in signed int32",
           "counts describe input values, not executions or distinct output values"]
 _SQL = ["one non-null PostgreSQL int4 column over the declared inclusive interval",
@@ -100,8 +100,43 @@ def _sql_result(plan,contract):
     return summarize([(a,b,(1,0)) for a,b in plan["ranges"]],contract)
 
 
-def _assumptions(policy,*,filtered=False):
+_SWITCH_NOTE = "local scalar writes and structured branches, no external mutation or preprocessing"
+
+
+def _includes_switch(evidence):
+    """Look only at the selected program and its caller frames, including helper preludes."""
+    if not evidence or "program" not in evidence:
+        return False
+    pending = [evidence["program"],evidence.get("routes",[])]
+    budget = 32768
+    while pending:
+        value = pending.pop()
+        if type(value) is dict:
+            if value.get("op")=="switch":
+                return True
+            values = (value[k] for k in ("program","body","then","else","test","arguments") if k in value)
+        elif type(value) is list:
+            values = value
+        else:
+            continue
+        for child in values:
+            budget -= 1
+            need(budget>=0,"malformed integer evidence")
+            if type(child) in (list,dict):
+                pending.append(child)
+    return False
+
+
+def comparison_notes(f):
+    # The verifier has checked the exact note for each side. A switch and
+    # an equivalent if chain share the same signed arithmetic contract.
+    return [_SWITCH_NOTE if note==_NOTES[1] else note for note in f["assumptions"]]
+
+
+def _assumptions(policy,*,filtered=False,evidence=None):
     notes = list(_SQL if policy["selection"]=="where" else _NOTES)
+    if _includes_switch(evidence):
+        notes[1] = _SWITCH_NOTE
     if "callers" in policy:
         notes[0] = "one signed integer parameter per local root in the inclusive declared interval"
         notes[-1] = "counts describe local path and input pairs, not distinct outputs or executions"
@@ -206,7 +241,7 @@ def describe(flow,file,node,unit,*,contract):
             if helpers:
                 evidence["calls"] = calls
         data = dict(kind="guarded-range",complete=True,status="solved",reasons=[],
-                    assumptions=_assumptions(contract,filtered="whereSite" in evidence),site=_at(file,node),
+                    assumptions=_assumptions(contract,filtered="whereSite" in evidence,evidence=evidence),site=_at(file,node),
                     policy=contract,selection=contract["selection"],**result,**evidence)
         data["evidenceTag"] = digest(data)
         return data
@@ -333,7 +368,7 @@ def check(f,side,path,*,change=False):
         sql = "column" in policy
         formula = policy["selection"]=="formula"
         at = side["byteOffset"]
-        notes = _assumptions(policy,filtered="whereSite" in f)
+        notes = _assumptions(policy,filtered="whereSite" in f,evidence=f)
         need((side["language"]=="sql")==sql and f["assumptions"]==notes
              and ("calls" in f)==("helpers" in policy) and ("routes" in f)==("callers" in policy)
              and policy["selection"]==f["selection"] and _site(f["site"])

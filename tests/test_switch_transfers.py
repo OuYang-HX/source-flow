@@ -96,3 +96,17 @@ class SwitchTransfers(TestCase):
                      "switch(tone){case key: tone=1;}", "switch(tone){case 1: continue;}",
                      "switch(tone){case 2: tone=next(tone);}", "switch(tone){case 2: case 2: break;}"):
             self.assertEqual(result(body)["comparison"],"unknown",body)
+
+    def test_rewriting_a_helper_as_an_equivalent_switch_preserves_the_queue(self):
+        src = links.HELPER.replace("return x+1;",
+            "switch(x){case 0: return 1; default: return x+1;}")
+        r = links.compare(links.FILES,{**links.FILES,"tones/Hue.java":src})
+        item = r["items"][0]
+        left,right = [item[key]["facts"][FACT] for key in ("before","after")]
+        self.assertNotEqual(left["assumptions"],right["assumptions"])
+        self.assertFalse(select(r,"range-change")[0])
+        self.assertFalse(select(r,"guarded-range")[0])
+        right["assumptions"] = left["assumptions"]
+        right.pop("evidenceTag")
+        right["evidenceTag"] = digest(right)
+        self.assertTrue(select(r,"range-change")[0])
