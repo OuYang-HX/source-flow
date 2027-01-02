@@ -1,0 +1,13 @@
+id: palette-handoff
+language: Java
+rule:
+  pattern: emit($PAGE, $COPY, $SPARE)
+message: 查看三块画布之间的共享和写入
+severity: info
+---
+id: palette-equality
+language: Java
+rule:
+  pattern: $LEFT == $RIGHT
+message: 检查画布比较结果是否与按内容比较一致
+severity: info

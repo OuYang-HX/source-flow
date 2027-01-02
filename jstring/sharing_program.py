@@ -7,10 +7,11 @@ from .range_links import path as checked_path
 from .shape_schema import digest
 
 
-def notes(mode, paired):
+def notes(mode, paired, fields=False):
     scope = ("ordinary direct functions in this module" if mode == "locals" else
              "direct functions in the supplied source snapshot with explicit links")
-    return [*assumptions(_ASSUMPTIONS, paired), scope,
+    extra = ["plain own data fields, no custom accessors, inherited setters or changed built-ins"] if fields else []
+    return [*assumptions(_ASSUMPTIONS, paired), scope, *extra,
             "parameters copy references, element writes affect the shared object",
             "fresh allocations per invocation, no dynamic replacement of declarations"]
 
@@ -35,7 +36,7 @@ class Machine:
         self.watch = watch
         self.lang, self.mode = lang, mode
         self.heap, self.sizes = State([]), {}
-        self.calls, self.records, self.views = [], [], {}
+        self.calls, self.records, self.views, self.fields = [], [], {}, {}
         self.remaining = 768
         self.ordinals, self.literals, self.used = {}, {}, set()
 
@@ -82,13 +83,20 @@ class Machine:
             self.put(bit, str(i), value)
         return bit
 
+    def read(self, owner, key):
+        if (owner, key) in self.ordinals:
+            return self.ordinals[owner, key]
+        value = self.heap.get(owner, key)
+        _need(value in self.sizes or value == OTHER)
+        return value
+
     def elements(self, owner):
-        _need(owner in self.sizes, "expected a known array to copy")
-        cells = [self.cell(owner, i) for i in range(self.sizes[owner])]
-        return [self.ordinals.get(cell, self.heap.get(*cell)) for cell in cells]
+        _need(owner in self.sizes and owner not in self.fields, "expected a known array to copy")
+        return [self.read(*self.cell(owner, i)) for i in range(self.sizes[owner])]
 
     def cell(self, owner, index):
-        _need(owner in self.sizes and _nat(index, self.sizes[owner]), "unconfirmed element position")
+        _need(owner in self.sizes and owner not in self.fields and _nat(index, self.sizes[owner]),
+              "unconfirmed element position")
         backing, offset = self.views.get(owner, (owner, 0))
         return backing, str(offset+index)
 
@@ -152,8 +160,17 @@ class Frame:
         self.vm.used.update(number.leaves)
         return number.value
 
-    def cell(self, op, depth):
+    def cell(self, op, depth, *, write=False):
         owner = self.term(op["base"], depth+1)
+        if "field" in op:
+            key = op["field"]
+            _need("index" not in op and _nat(key, 128) and owner in self.vm.fields, "expected a record")
+            if write:
+                # A JS RHS can itself create fields. Assign their storage positions
+                # only once the entire RHS has run.
+                return owner, None
+            _need(key in self.vm.fields[owner], "unconfirmed record field")
+            return owner, str(self.vm.fields[owner].index(key))
         index = op["index"]
         if type(index) is dict:
             index = self.ordinal(index, depth)
@@ -170,9 +187,13 @@ class Frame:
             return self.env[slot]
         if kind == "scalar":
             return self.vm.scalar(op)
+        if kind == "record":
+            from .sharing_fields import evaluate
+            return evaluate(self, op, depth)
         if kind == "length":
             owner = self.term(op["base"], depth+1)
-            _need(owner in self.vm.sizes, "expected a known array length")
+            _need(owner in self.vm.sizes and (self.vm.lang == "python" or owner not in self.vm.fields),
+                  "expected a known array length")
             return Ordinal(self.vm.sizes[owner], frozenset())
         if kind == "arithmetic":
             left, right = (self.term(op[key], depth+1) for key in ("left", "right"))
@@ -193,12 +214,7 @@ class Frame:
             _need(type(op["items"]) is list)
             return self.allocate([self.term(x, depth+1) for x in op["items"]], at)
         if kind == "get":
-            cell = self.cell(op, depth)
-            if cell in self.vm.ordinals:
-                return self.vm.ordinals[cell]
-            value = self.vm.heap.get(*cell)
-            _need(value in self.vm.sizes or value == OTHER)
-            return value
+            return self.vm.read(*self.cell(op, depth))
         _need(kind == "call")
         return self.invoke(op, depth, True)
 
@@ -232,9 +248,12 @@ class Frame:
                 # evaluate the array and index first. In Go both are pure.
                 if self.vm.lang == "python":
                     value = self.term(op["value"], depth)
-                cell = self.cell(op, depth)
+                cell = self.cell(op, depth, write=True)
                 if self.vm.lang != "python":
                     value = self.term(op["value"], depth)
+                if cell[1] is None:
+                    from .sharing_fields import destination
+                    cell = destination(self.vm, cell[0], op["field"])
                 _need(int(cell[1]) < self.vm.sizes[cell[0]], "array resized during assignment")
                 if self.vm.watch:
                     self.vm.watch.put(self, op["at"], *cell)
@@ -292,6 +311,8 @@ def replay(f, lang, file, *, redact=False):
         graph = describe(vm, origin, values[pick])
     else:
         graph = snapshot(vm.heap, origin, values[pick], vm.sizes, vm.records)
+    if vm.fields:
+        graph["records"] = len(vm.fields)
     return dict(**graph, comparison="absent" if graph["relation"] == "separate" else "present", calls=vm.calls)
 
 

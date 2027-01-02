@@ -39,7 +39,7 @@ def method(frame, node, depth):
     values = [frame.term(x, depth+1) for x in args]
     if kind == "concat":
         return dict(op="concat", at=position(node), arrays=[obj, *values])
-    return dict(op="copy", at=position(node), base=obj,
+    return dict(op="copy", at=position(node), base=obj, dictionaryCopy=kind == "copy" and frame.lang == "python",
                 start=values[0] if values else None, end=values[1] if len(values) == 2 else None)
 
 
@@ -100,6 +100,11 @@ def evaluate(frame, op, depth):
         _need(vm.lang in {"java", "python"} | _ECMA)
         owner = value(op["base"])
         _need(owner in vm.sizes)
+        if owner in vm.fields:
+            from .sharing_fields import allocate, members
+            _need(vm.lang == "python" and op.get("dictionaryCopy") is True
+                  and op["start"] is None and op["end"] is None)
+            return allocate(frame, op["at"], members(vm, owner))
         if vm.lang == "java":
             _need(op["start"] is None and op["end"] is None)
         lo = bound(op["start"], 0)
@@ -133,7 +138,7 @@ def mutate(frame, op, depth, *, used):
     _need((vm.lang == "python" or vm.lang in _ECMA) and kind in valid
           and type(op["arguments"]) is list and len(op["arguments"]) <= 8)
     owner = frame.term(op["base"], depth+1)
-    _need(owner in vm.sizes, "expected a local array receiver")
+    _need(owner in vm.sizes and owner not in vm.fields, "expected a local array receiver")
     args = [frame.term(x, depth+1) for x in op["arguments"]]
     size = vm.sizes[owner]
     if kind == "pop":

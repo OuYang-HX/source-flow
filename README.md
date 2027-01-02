@@ -1,4 +1,4 @@
-# source-flow 0.318.0
+# source-flow 0.319.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -10,6 +10,7 @@
 
 | 要完成的工作 | 入口 |
 | --- | --- |
+| 用两条已有命中检视一个跨文件对象改动 | [Java PR 完整示例](docs/object-sharing.zh.md#只改辅助函数的-pr) |
 | 从 `Canvas.emit($TITLE)` 自动倒查跨文件输入 | [运行 ast-grep 示例](docs/caller-components.zh.md#从带接收者的调用开始) |
 | 用仓库中的四条命中跑通数据流 | [一分钟试用](#一分钟试用) |
 | 比较两个提交并生成模型上下文 | [PR 增量检视](#pr-增量检视) · [按问题缩小队列](docs/review-queue.zh.md) |
@@ -182,6 +183,9 @@ uv run --no-sync python -m jstring inspect examples/interproc/Panel.java \
 | [`text_comparison`](evaluation/quality/text_comparison.md) | 比较了整段文本还是一个范围？ | Python、Java、Go 已知文本。可要求全文相等并验证匹配结果 |
 | [`return_origins`](evaluation/quality/return_origins.md) | 静态调用返回的是哪个实参的副本？ | Java 基本类型，可逐层代入调用点、合并结构路径。多个候选不当作唯一结论 |
 | [`call_binding`](evaluation/quality/call_binding.md) | Python 的每个实参如何绑定到形参？ | 显式声明、默认值、限定位置或关键字、可变形参、可确定的展开，区分语法、展开与绑定阶段 |
+| [`object_sharing`](docs/object-sharing.zh.md) | 两个实参或返回值是否共享对象？ | 辅助函数、嵌套容器、浅复制和 Go 切片的可见范围 |
+| [`object_writes`](evaluation/quality/palette_writes.md) | 标记后谁改动了本应只读的对象？ | 在指定函数及其转调链中识别写入，保留写后恢复的证据 |
+| [`object_comparison`](evaluation/quality/content_comparison.md) | 引用比较和内容比较结果是否一致？ | 递归比较普通数组或记录，定位第一处内容差异 |
 | [`object_paths`](evaluation/quality/object_paths.md) | Java 两个引用在选中语句后一定、可能还是从不指向同一个对象？ | 在受限布尔输入域内追踪分配、字段更新、别名与调用上下文，按到达情况给出见证，支持[循环和异常](evaluation/quality/completion_heap.md)与[容器遍历](evaluation/quality/encounter.md) |
 | [`event_protocol`](evaluation/quality/event_protocol.md) | 每条到达路径上的事件顺序都符合给定约定吗？ | 指定事件的字节区间和有限状态转移，查询语句前、后或函数正常出口，单列未达和未知 |
 | [`completion_order`](evaluation/quality/completion_order.md) | 选中的语句之后，还会依次执行哪些语句？ | Java 和 Python 的有限布尔输入，分别查询正常结束、返回、抛出及清理后的出口 |
@@ -620,6 +624,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.319 字典和对象字段](docs/object-sharing.zh.md#字典和对象字段) 经固定键和成员追踪读写、浅复制和内容比较。附[仅改辅助函数的 Java PR](docs/object-sharing.zh.md#只改辅助函数的-pr)。
 
 [0.318 Go 切片区间](docs/object-sharing.zh.md#go-切片区间) 合成嵌套视图的偏移，比较当前可见元素并重放重叠区间的 `copy`。
 

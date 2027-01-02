@@ -1,5 +1,32 @@
 # 调用实参和返回值是否共享同一块存储
 
+## 只改辅助函数的 PR
+
+在仓库根目录运行一次完整的 Java 示例。需要 Source Flow 运行环境和可执行的 ast-grep。可以用 `AST_GREP` 指定它的位置。示例只解析源码。
+
+```sh
+uv run --no-sync python -m examples.palette_change
+```
+
+[示例快照](../examples/palette_change.py)只改动 `Brush.java` 中的一行。
+
+```diff
+- copy[0] = page[0].clone();
++ copy[0] = page[0];
+  copy[0][1] = 9;
+```
+
+`Palette.java` 完全不变。[两条 ast-grep 规则](../examples/palette_change.yml)只匹配交出画布的调用和比较表达式，两次提交可以复用相同的命中范围。[四份问题契约](../examples/palette_change.json)按各自的快照独立求解。
+
+| 问题 | 变更前 | 变更后 | 是否留队 |
+| --- | --- | --- | --- |
+| 第一块画布与副本有共享吗 | 分离 | 共享第一行 | 是 |
+| 第一块画布与备用画布有共享吗 | 分离 | 分离 | 否 |
+| `update` 写过已标记的画布吗 | 只写独立副本 | 写到原图的第二列 | 是 |
+| `page == copy` 和按内容比较的结果一致吗 | 两者均为假 | 引用不同但内容相同 | 是 |
+
+这四个问题只需要两个原始命中。实际接入 PR 时要把受影响的既有调用点及两侧依赖放入输入。如果只提供被改的文件和变更行，未变的观察点不会自动出现。`seal` 是显式声明的无副作用标记，比较意图由契约给出。
+
 ## 直接核对两个实参
 
 用 ast-grep 匹配整次调用 `emit($BRUSH, $BACKUP, $CANVAS)`，计划里填 `"match": true`，问题选 `object_sharing`。给出下面的契约即可比较第一个与第三个实参，局部变量名由程序决定。
@@ -54,6 +81,26 @@ def draw():
 - 每次调用使用独立的变量绑定，所有栈帧共用对象存储。允许参数转发、别名写入和尾部返回值。两次调用即使在同一行创建了内容相同的数组，也会分配不同的标识。`branches` 可同时分析调用方的条件路径。
 - 证据含 `helperTrace`、`calls` 和对象图。`objects[].frame` 为 0 时对象由调用方创建，为正数时指向 `calls[frame-1]`。队列会重新执行读写步骤并核对两侧对象图。分离只描述观察时的关系，不能保证交出后没有人修改对象。
 - 每条路径最多 32 次辅助调用，调用栈至多 8 层，累计 768 个语句动作与表达式节点，其他对象和元素限制同下。超过预算返回 `exhausted`。
+
+## 字典和对象字段
+
+Python 字典和 JavaScript、TypeScript、TSX、ArkTS 的普通对象可以与数组任意嵌套。`helpers` 模式在同文件和跨文件转调中统一识别键名，报告只使用本次问题内部的字段编号。
+
+```javascript
+function attach(source, target) {
+    target.tile = { line: source["row"] };
+}
+function paint() {
+    let a = { row: [1, 2] };
+    let b = {};
+    attach(a, b);
+    emit(a, b);
+}
+```
+
+`a.row` 和 `b.tile.line` 是同一行。支持写入普通数据字段、添加字段、对象展开和 Python 字典 `copy()`。展开时重复字段按求值顺序覆盖。Python 只接受简单字符串键，JS 系列也接受固定点号属性。动态键、缺失字段读取、访问器、原型和可能触发自定义行为的表达式保留未知。每个对象最多 64 个字段，单问题最多 128 个字段名。
+
+`object_writes` 能标出写入的字段编号。`object_comparison` 按键比较普通记录，忽略声明顺序。差异路径中的整数表示数组下标，`{"field":0}` 表示当前问题内编号为 0 的字段。
 
 ## Go 切片区间
 

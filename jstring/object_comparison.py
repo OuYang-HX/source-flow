@@ -19,6 +19,12 @@ _NOTES = [
 ]
 
 
+def notes(f):
+    if any("fields" in obj for obj in f["objects"]):
+        return [*_NOTES, "plain data records compare by key and value regardless of field order"]
+    return _NOTES[:]
+
+
 def bind(obj):
     from .contracts import _require, _shape
     _shape(obj, "expect", "helpers")
@@ -75,9 +81,16 @@ class Contents:
         _need(value not in self.active, "cyclic content comparison")
         if value not in self.memo:
             self.active.add(value)
-            items = tuple(self.key(x) for x in self.vm.elements(value))
+            if value in self.vm.fields:
+                from .sharing_fields import members
+                record = members(self.vm, value)
+                kind = "record"
+                items = tuple((k, self.key(record[k])) for k in sorted(record))
+            else:
+                kind = "array"
+                items = tuple(self.key(x) for x in self.vm.elements(value))
             self.active.remove(value)
-            self.memo[value] = ("array", self.classes.setdefault(items, len(self.classes)))
+            self.memo[value] = (kind, self.classes.setdefault((kind, items), len(self.classes)))
         return self.memo[value]
 
     def difference(self, left, right):
@@ -86,6 +99,20 @@ class Contents:
             if isinstance(left, Ordinal) or isinstance(right, Ordinal):
                 both = isinstance(left, Ordinal) and isinstance(right, Ordinal)
                 return dict(path=path, reason="element" if both else "shape")
+            if (left in self.vm.fields) != (right in self.vm.fields):
+                return dict(path=path, reason="shape")
+            if left in self.vm.fields:
+                from .sharing_fields import members
+                a, b = members(self.vm, left), members(self.vm, right)
+                for key in sorted(a.keys() | b.keys()):
+                    child = dict(field=key)
+                    if key not in a or key not in b:
+                        return dict(path=path + [child], reason="missing-field")
+                    if self.key(a[key]) != self.key(b[key]):
+                        path.append(child)
+                        left, right = a[key], b[key]
+                        break
+                continue
             a, b = self.vm.elements(left), self.vm.elements(right)
             for i, (x, y) in enumerate(zip(a, b)):
                 if self.key(x) != self.key(y):
@@ -133,6 +160,7 @@ def describe(view, file, node, lang, *, contract):
                       site=position(node), operator=op, operatorSite=sign, scope=position(fn),
                       policy=contract, assumptions=_NOTES[:], helperTrace=root.data)
         result.update(replay(result, lang, file, contract, redact=True))
+        result["assumptions"] = notes(result)
         result["evidenceTag"] = digest(result)
         return result
     except (Exhausted, Limit, IndexLimit, RecursionError):
@@ -149,7 +177,7 @@ def check(f, side, path):
         policy = bind(f["policy"])
         site = f["site"]
         _need(_point(site, path) and site["byteOffset"] == side["byteOffset"] and site["line"] == side["line"]
-              and _point(f["scope"], path) and _inside(site, f["scope"]) and f["assumptions"] == _NOTES
+              and _point(f["scope"], path) and _inside(site, f["scope"]) and f["assumptions"] == notes(f)
               and f["evidenceTag"] == digest({k:v for k,v in f.items() if k != "evidenceTag"}))
         result = replay(f, side["language"], path, policy)
         _need(result["comparison"] == "absent" and digest(result) == digest({k:f[k] for k in result}))

@@ -137,6 +137,7 @@ def snapshot(state, source, target, sizes, records):
             slots.append(None if value == OTHER else ids[value])
         rows.append(dict(line=point["line"], byteOffset=point["byteOffset"], slots=slots,
                          **({"frame": point["frame"]} if "frame" in point else {}),
+                         **({"fields": point["fields"]} if "fields" in point else {}),
                          children=sorted({v for v in slots if v is not None})))
     shared = sorted(ids[v] for v in bits(state.reachable(source) & state.reachable(target)))
     return dict(roots=[ids[source], ids[target]], shared=shared, objects=rows,

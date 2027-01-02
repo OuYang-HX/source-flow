@@ -73,7 +73,7 @@ def check(f, side, path):
         from .sharing_program import notes, verified as replay_helpers
         if native or fixed or f.get("helpers") not in ("locals", "snapshot"):
             return "unverified", None
-        required = notes(f["helpers"], paired)
+        required = notes(f["helpers"], paired, "records" in f)
     if (f.get("comparison") != "absent" or f.get("relation") != "separate" or f.get("shared") != []
             or f["assumptions"] != required or not (native or fixed or lang in _LANGS)
             or (native or fixed) != ("storageTrace" in f) or fixed != ("delivery" in f)):

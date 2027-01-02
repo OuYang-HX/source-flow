@@ -69,6 +69,8 @@ class Watch:
             self.matches.append(len(self.writes))
         self.writes.append(dict(frame=frame.number, at=at, target=_id(owner), index=int(key),
                                 inRole=active, afterMarker=self.marker is not None))
+        if owner in frame.vm.fields:
+            self.writes[-1]["field"] = frame.vm.fields[owner][int(key)]
         if method is not None:
             self.writes[-1]["method"] = method
 
@@ -135,6 +137,8 @@ def brief(f, info):
         item = dict(line=row["at"]["line"], frame=row["frame"], index=row["index"])
         if "method" in row:
             item["method"] = row["method"]
+        if "field" in row:
+            item["field"] = row["field"]
         if row["frame"] and f["policy"]["helpers"] == "snapshot":
             from .range_links import path
             item["file"] = path(f["calls"][row["frame"]-1]["targetFile"])

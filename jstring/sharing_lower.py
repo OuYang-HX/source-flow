@@ -3,7 +3,7 @@
 Calls share a heap. Local slots belong to one frame and are resolved by
 declaration, not by spelling. The proof contains locations, never source text.
 """
-from . import handle_syntax, object_syntax as syntax, sharing_collections
+from . import handle_syntax, object_syntax as syntax, sharing_collections, sharing_fields
 from .decision_errors import Unsupported
 from .direct_calls import IndexLimit, parameters
 from .event_order import _Unknown
@@ -50,6 +50,7 @@ def _ordinary(fn, lang):
 class Lower:
     def __init__(self, view, lang, table, links, policy=None):
         self.policy = policy
+        self.labels = {}
         self.view, self.lang = view, lang
         self.table, self.links = table, links
         self.remaining, self.calls = 768, 0
@@ -128,6 +129,9 @@ class Frame:
         return name.decode() not in p.table
 
     def element(self, node, depth):
+        fields = sharing_fields.access(self, node, depth)
+        if fields is not None:
+            return fields
         _need(node.type in _INDEX)
         pair = syntax.access(node, self.lang)
         _need(pair and not node.child_by_field_name("optional_chain")
@@ -155,6 +159,12 @@ class Frame:
                     and int(raw) <= 127):
                 data["ordinal"] = int(raw)
             return data
+        if node.type in ("object", "dictionary"):
+            return sharing_fields.literal(self, node, depth)
+        if node.type == "member_expression":
+            field = sharing_fields.access(self, node, depth)
+            if field is not None:
+                return dict(op="get", at=at, **field)
         if node.type in ("field_access", "member_expression"):
             pair = syntax.access(node, self.lang)
             _need(pair and pair[1] == "length" and self.lang not in ("go", "python"),
@@ -266,6 +276,8 @@ def solve(view, file, flow, node, stmt, prefix, exprs, pick, decl, selection, or
                       value=position(exprs[pick]), origin=position(decl), scope=position(anchor),
                       helperTrace=root.data, **extra)
         result.update(replay(result, lang, file, redact=True))
+        if "records" in result:
+            result["assumptions"] = notes(mode, origin_arg is not None, True)
         result["evidenceTag"] = digest(result)
         return result
     except IndexLimit as exc:
