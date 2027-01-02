@@ -29,12 +29,42 @@ def _selected(model,code,roots,row):
     return {k:chosen[k] for k in reversed(chosen)}
 
 
-def _guard_row(model,code,keys,variant):
+def _support(start,table):
+    """Decision bits that can change a chosen edge or an activation."""
+    return {start+i for i in range(len(table).bit_length()-1)
+            if any(table[r]!=table[r^(1<<i)] for r in range(len(table)))}
+
+
+def _order(model,code):
+    # A caller predicate can test a helper result even when the helper's
+    # tests are encoded later in the receipt. Resolve data and control
+    # dependencies before consulting the selected value.
+    dependencies = {}
+    for key,refs in code.items():
+        use = set().union(*(dependencies[k] for k in refs))
+        if key in model.joined_reads:
+            use.update(_support(*model.joined_reads[key]))
+        dependencies[key] = use
+    rows = []
+    for (k,_,_),(offset,active,mask) in zip(model.guards,model.test_reach,strict=True):
+        rows.append(dependencies[k]|_support(offset,[bool(active & (1<<i)) for i in range(mask+1)]))
+    pending = set(range(len(rows)))
+    order = []
+    while pending:
+        ready = [i for i in sorted(pending) if not pending & rows[i]]
+        _need(ready)
+        order.extend(ready)
+        pending.difference_update(ready)
+    return order
+
+
+def _guard_row(model,code,keys,variant,order):
     # There can be a join in an earlier caller, or earlier in this same
     # procedure. Query each actual read under the decisions already made.
     values = {k:value for k,(value,_) in zip(keys,variant,strict=True)}
     row = 0
-    for i,(name,start,yes) in enumerate(model.guards):
+    for i in order:
+        name,start,yes = model.guards[i]
         offset,active,mask = model.test_reach[i]
         if not active & (1<<((row>>offset) & mask)):
             continue
@@ -83,6 +113,7 @@ def solve(model,code,roots):
     grouped = group_tests(model,code,keys)
     if grouped is None:
         partitions = [None]*len(keys)
+        order = _order(model,code)
     else:
         tests,known = grouped
         partitions = [tuple(tests[k]) for k in keys]
@@ -98,7 +129,7 @@ def solve(model,code,roots):
     several = False
     for variant in product(*columns):
         if grouped is None:
-            row = _guard_row(model,code,keys,variant)
+            row = _guard_row(model,code,keys,variant,order)
         else:
             row = known
             for mask,_ in variant:

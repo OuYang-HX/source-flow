@@ -19,6 +19,19 @@ class LinkedPaths:
         roots,_ = self.trace_roots(args,True)
         return roots
 
+    def check_bounds(self,roots=(0,)):
+        return super().check_bounds((*roots,*(test["node"] for test in self.tests)))
+
+    def expand_children(self,node,row,frame):
+        if (frame is not None and self.branch is not None
+                and node.type in ("conditional_expression","ternary_expression")):
+            from .word_helper_choices import capture
+            capture(self,node,row,frame)
+            kind,refs = super().children(node,row)
+            need(kind=="alternatives" and len(refs)==2,"expected two text operands")
+            return kind,refs,frame
+        return super().expand_children(node,row,frame)
+
     def children(self,node,row):
         kind,refs = super().children(node,row)
         if kind=="alternatives" and self.branch is not None:
@@ -49,14 +62,16 @@ class LinkedPaths:
         ids,masks = super().segment(file,unit,(*roots,*paths.slots),argument)
         n = len(roots)
         extra = {}
-        if branch:
-            program = self.branch_programs.setdefault(ids,branch.program)
-            extra["flow"] = program
         tests = stage["tests"]
-        if len(tests)+len(self.tests)>_MAX or len(self.stages)>=65:
-            raise Exhausted("linked predicate or call limit exceeded")
         for test in tests:
             test["node"] = ids[n+test["node"]]
+        if branch:
+            from .word_helper_choices import finish
+            program = self.branch_programs.setdefault(ids,branch)
+            finish(program,stage,paths)
+            extra["flow"] = program.program
+        if len(tests)+len(self.tests)>_MAX or len(self.stages)>=65:
+            raise Exhausted("linked predicate or call limit exceeded")
         self.tests.extend(tests)
         self.patterns.extend(paths.patterns)
         # The caller assigns the invocation number immediately upon return.
@@ -105,15 +120,26 @@ class Routes:
             need(type(n) is int and 0<=n<=_MAX and first+n<=len(self.tests)
                  and type(gate) is str and len(gate)==1<<n and "1" in gate and set(gate)<={"0","1"})
             self.groups[inv] = first,n,gate
+            helpers = {}
             if self.joined:
                 from .word_branches import verify
                 steps += len(stage["flow"]["steps"])
                 if steps>1024:
                     raise Exhausted("linked text prefix limit exceeded")
-                self.choices[inv],self.activations[inv] = verify(stage,nodes,self.tests[first:first+n])
-            for test in self.tests[first:first+n]:
+                self.choices[inv],self.activations[inv],helpers = verify(stage,nodes,self.tests[first:first+n])
+            for j,test in enumerate(self.tests[first:first+n]):
                 k,p = test["node"],test["site"]
-                need(type(k) is int and 0<=k<len(nodes) and _member(owner,p) and _member(owner,nodes[k]["site"])
+                need(type(k) is int and 0<=k<len(nodes),"unbound condition root")
+                if j in helpers:
+                    source = nodes[k]
+                    left,right = source["site"]["byteOffset"],p["byteOffset"]
+                    need(_site(source["site"]) and _site(p) and p["file"]==source["site"]["file"]
+                         and source.get("frame")==helpers[j]
+                         and source["kind"] in ("read","plus","call-return","return-argument")
+                         and right["start"]<=left["start"] and left["end"]<=right["end"] and left!=right,
+                         "misplaced helper condition")
+                    continue
+                need(_member(owner,p) and _member(owner,nodes[k]["site"])
                      and (p["byteOffset"]["end"]<=call["byteOffset"]["start"]
                           or self.joined and _member(call,p)),"misplaced caller predicate")
                 source = nodes[k]

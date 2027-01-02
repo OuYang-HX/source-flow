@@ -54,7 +54,7 @@ class Prefix:
         need(root==call and ir.code[order[-1]][0].action.kind=="expr")
         self.order = {b:i for i,b in enumerate(order)}
         self.reads = []
-        self.inline = {}
+        self.inline,self.helpers = {},[]
         expressions = relevant(paths.query,unit,roots,order)
         self.steps = []
         for b in order:
@@ -143,7 +143,14 @@ def verify(stage,nodes,tests):
             choices[k] = tuple(int(c=="0") if active[pc] & (1<<i) else None for i,c in enumerate(part["test"]))
         if "test" in step:
             register(pc,step)
-    need(not pending and len(activations)==len(tests))
+    need(not pending)
+    helpers = program.get("helpers",[])
+    need(type(helpers) is list and len(helpers)<=8)
+    owners = {}
+    if helpers:
+        from .word_helper_choices import verify as check_helpers
+        owners = check_helpers(stage,nodes,helpers,tests,active,activations,choices)
+    need(len(activations)==len(tests))
     for read in reads:
         slot,pc,defs = read["node"],read["at"],read["definitions"]
         need(type(slot) is int and 0<=slot<len(nodes) and slot not in choices
@@ -169,4 +176,4 @@ def verify(stage,nodes,tests):
                 bits ^= bit
         need(all(v is not None or not active[pc] & (1<<i) for i,v in enumerate(assignment)))
         choices[slot] = tuple(assignment)
-    return choices,activations
+    return choices,activations,owners

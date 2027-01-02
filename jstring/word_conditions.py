@@ -38,7 +38,7 @@ def _literal(node,allow_empty=False):
 
 
 class _Paths:
-    joint = linked = False
+    joint = linked = in_helper = False
 
     def __init__(self,query,file,unit):
         self.query,self.file,self.unit = query,file,unit
@@ -58,7 +58,7 @@ class _Paths:
             raise Exhausted("text predicate count exceeded")
         ident = _unwrap(ident)
         binding = self.unit.bindings
-        formal = ident.type=="identifier" and binding.unchanged_parameter(ident)
+        formal = not self.in_helper and ident.type=="identifier" and binding.unchanged_parameter(ident)
         _need(formal or self.linked and self.slots is not None)
         slot = binding.declaration(ident) if formal else None
         if not formal:

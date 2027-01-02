@@ -53,12 +53,12 @@ def add(branch,paths,exprs,pc):
         branch.inline[node] = decision
 
 
-def verify(item,step,nodes,inside):
+def verify(item,step,nodes,inside,*,frame=None):
     k = item.get("node")
     if type(k) is not int or not 0<=k<len(nodes):
         raise Unsupported("unbound conditional expression")
     node = nodes[k]
-    if (node["kind"]!="alternatives" or "frame" in node or len(node["edges"])!=2
+    if (node["kind"]!="alternatives" or node.get("frame")!=frame or len(node["edges"])!=2
             or not inside(step["site"],node["site"]) or not inside(node["site"],item["site"])):
         raise Unsupported("misplaced conditional expression")
     pieces = [item["site"]]

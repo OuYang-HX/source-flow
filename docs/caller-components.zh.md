@@ -90,6 +90,24 @@ Canvas.emit(title.equals("ink") ? title : "ink");
 
 取第一项时 `title` 已经等于 `"ink"`，取第二项也只会得到 `"ink"`。把默认值改成 `"blue"` 才会有两个可能的标题。支持局部变量初始化、直接实参、传给纯文本辅助函数的实参，以及同一条件控制的多段拼接。调用点和条件的位置分别记录，模型上下文中的 `inlineTests` 指向条件所在行。Go 没有三元运算符，分支赋值可用上一节的方式。
 
+### 辅助函数根据实参选择返回值
+
+```python
+# captions.py
+def label(t):
+    return "r" if t == "r" else "s"
+
+# board.py
+from captions import label
+
+def draw(x, y):
+    paint(label(x) + label(y))
+```
+
+两个调用共用一处声明，各自的条件只能读取这次传入的实参。两个输入都只参与条件选择，因此 `dataMasks` 为 `[0]`，`guardMasks` 和 `variableMasks` 均为 `[3]`。若把返回式改为 `t if t == "r" else "r"`，两次返回都会固定为 `"r"`。
+
+同一份跨文件快照可以包含直接辅助函数、它们的局部文本初始化和嵌套返回。若调用方再检查 `label(x)`，求解器会先分析辅助函数的决定，再分析调用处的条件。递归、分派不明或不受支持的返回分支会留队。
+
 ## 先把查询范围选小
 
 | 希望看到什么 | `argument_sources` 契约 |

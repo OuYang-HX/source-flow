@@ -288,8 +288,10 @@ class _Snapshot(_Expressions):
                 return masks[idx]
 
             vectors.add(tuple(visit(i) for i in roots))
-            for idx, mask in masks.items():
-                merged[idx] |= mask
+            # Some reads affect only a callee's choice of return value.
+            # Include these in the receipt without adding output coordinates.
+            for idx in merged:
+                merged[idx] |= visit(idx)
         for row in local:
             row["comparison"] = _CLASS[merged[row["id"]]]
         return tuple(sorted(vectors))
