@@ -38,7 +38,7 @@ def prepare(query):
         raise Unsupported("unverified Java Unicode escape")
 
 
-def bindings(query, target, lang):
+def bindings(query, target, lang, *, row=None):
     fn = target.unit
     query.spend(1 + fn.child_count)
     if lang == "java":
@@ -75,7 +75,9 @@ def bindings(query, target, lang):
     allowed = (str,) if lang in _TS | {"java", "go"} else (str, None)
     flags = getattr(query,"flags",False)
     inputs = (*allowed,bool) if flags else allowed
-    _check(result in allowed and all(t in inputs for t in hints)
+    if flags and result is not None and row is not None:
+        row["primitive"] = "boolean" if result is bool else "text"
+    _check(result in inputs and all(t in inputs for t in hints)
            and all(t in (str, None) or flags and t is bool for _, _, t in prefix), _SHAPE)
     query.spend(1 + len(prefix))
     return value, {slot: expr for slot, expr, _ in prefix}
@@ -88,6 +90,10 @@ def validate_actual(query, owner, node, depth=0):
     query.spend()
     if node.type in _CALL:
         return True
+    if getattr(query,"flags",False):
+        from .word_flags import computed
+        if computed(node,owner.lang):
+            return True
     if node.type in ("ternary_expression","conditional_expression") and getattr(query,"branch",None):
         _check(node in query.branch.inline,"unconfirmed conditional argument")
         return True

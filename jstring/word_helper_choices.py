@@ -7,23 +7,25 @@ from .word_conditions import _MAX, local_paths
 
 
 def capture(query,node,row,frame,*,condition=None,form=None):
-    target = frame.target
-    paths = local_paths(query,target.file,frame.unit,query.contract)
+    file,unit,invocation = (query.file,query.unit,None) if frame is None else (
+        frame.target.file,frame.unit,frame.call)
+    paths = local_paths(query,file,unit,query.contract)
     paths.slots,paths.in_helper = {},True
     if condition is None:
-        condition = _condition(node,frame.unit.lang)
+        condition = _condition(node,unit.lang)
     mask = paths.test(condition)
     # Use the actual parameter read in this invocation. A declaration alone
     # would conflate two calls with different arguments.
     ids = [query.visit(part,1,frame)[0] for part in paths.slots]
     for test in paths.tests:
         test["node"] = ids[test["node"]]
-    entry = dict(node=row["id"],frame=frame.call,site=_at(target.file,condition),count=len(paths.tests))
+    entry = dict(node=row["id"],frame=invocation,site=_at(file,condition),count=len(paths.tests))
     if form:
         entry["form"] = form
     query.branch.helpers.append((entry,mask,paths.tests,paths.patterns))
     if len(query.branch.helpers)>_MAX:
         raise Exhausted("conditional helper limit exceeded")
+    return paths.slots
 
 
 def finish(branch,stage,paths):
@@ -78,22 +80,36 @@ def verify(stage,nodes,items,tests,active,activations,choices):
     for part in items:
         k,frame,n = part["node"],part["frame"],part["count"]
         need(type(k) is int and 0<=k<len(nodes) and k not in choices and type(n) is int and 1<=n<=_MAX)
-        owner,site = _target(nodes,frame,stage["owner"])
+        computed = part.get("form")=="predicate"
+        if frame is None:
+            need(computed and "frame" not in nodes[k])
+            owner,site = stage["owner"],nodes[k]["site"]
+        else:
+            owner,site = _target(nodes,frame,stage["owner"])
+            need(frame<k and nodes[k].get("frame")==frame)
         matches = [i for i,s in enumerate(steps) if i and _inside(s["site"],site)]
         need(len(matches)==1)
         pc = matches[0]
-        need(frame<k and nodes[k].get("frame")==frame)
-        alternative(part,dict(site=owner),nodes,_inside,frame=frame)
+        if computed:
+            need(nodes[k]["kind"]=="predicate-value" and part["site"]==nodes[k]["site"]
+                 and _inside(owner,part["site"]))
+        else:
+            alternative(part,dict(site=owner),nodes,_inside,frame=frame)
         start = len(activations)
         end = start+n
         need(end<=len(tests))
         for j in range(start,end):
             need(_inside(part["site"],tests[j]["site"]))
             activations.append(active[pc])
-            owners[j] = frame
+            if frame is not None:
+                owners[j] = frame
+        if computed:
+            expected = list(dict.fromkeys(t["node"] for t in tests[start:end]))
+            need([e["to"] for e in nodes[k]["edges"]]==expected)
         truth = part["test"]
         mask = ((1<<n)-1)<<start
         need(type(truth) is str and len(truth)==len(stage["gate"]) and not set(truth)-{"0","1"}
              and all(c==truth[i & mask] for i,c in enumerate(truth)))
-        choices[k] = tuple(int(c=="0") if active[pc] & (1<<i) else None for i,c in enumerate(truth))
+        choices[k] = tuple((c=="1" if computed else int(c=="0")) if active[pc] & (1<<i) else None
+                           for i,c in enumerate(truth))
     return owners

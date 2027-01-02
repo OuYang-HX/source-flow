@@ -110,6 +110,10 @@ class _Paths:
         if self.linked and getattr(self.query,"flags",False) and node.type in ("identifier","true","false"):
             return self.record(node,"flag",node,"",0)
         if node.type in ("call","call_expression","method_invocation"):
+            if self.linked and getattr(self.query,"flags",False):
+                from .word_flags import computed
+                if not computed(node,self.unit.lang):
+                    return self.record(node,"flag",node,"",0)
             return self.method(node)
         chunks = parts(node)
         if node.type in ("unary_expression","not_operator"):
@@ -123,6 +127,14 @@ class _Paths:
         if op in ("and","&&","or","||"):
             a,b = self.test(left,depth+1),self.test(right,depth+1)
             return a & b if op in ("and","&&") else a | b
+        if self.linked and getattr(self.query,"flags",False) and (
+                op in (("===","!==") if lang in _ECMA else ("==","!="))
+                or lang=="python" and op in ("is","is not")):
+            for literal,expr in ((right,left),(left,right)):
+                token = _unwrap(literal).type
+                if token in ("true","false"):
+                    truth = self.test(expr,depth+1)
+                    return truth if (token=="true")==(op in ("==","===","is")) else _ALL ^ truth
         if op in ("in","not in") and lang=="python":
             answer = self.atom(node,"contains",right,left)
             return answer if op=="in" else _ALL ^ answer

@@ -39,8 +39,11 @@ def summarize(files,rows,plan=PLAN):
     fact = item["after"]["facts"]["argument_language"]
     origins = [dict(file=r["site"]["file"],line=r["site"]["line"],index=r["index"])
                for r in fact.get("origins",())]
-    return dict(comparison=fact["comparison"],origins=origins,variableMasks=fact.get("variableMasks"),
-                queued=bool(select(report,"argument-language")[0]))
+    answer = dict(comparison=fact["comparison"],origins=origins,variableMasks=fact.get("variableMasks"),
+                  queued=bool(select(report,"argument-language")[0]))
+    if "flags" in fact:
+        answer.update({k:fact[k] for k in ("booleanMask","guardMasks","dataMasks")})
+    return answer
 
 
 def compare(rows):
@@ -83,10 +86,27 @@ def joined(rows):
     return dict(sameAfterJoin=summarize(files,rows,plan),changesAtJoin=summarize(changed,rows,plan))
 
 
+def flags(rows):
+    plan = parse(RULE.with_name("flag_caption.json").read_bytes())
+    board = b"""class Board {
+    static void draw(boolean day, String title) {
+        boolean ok = day && Colors.matches(title);
+        String choice = "ink";
+        if (ok) { choice = title; }
+        Palette.paint(choice);
+    }
+}
+"""
+    colors = b'class Colors { static boolean matches(String s) { return s.equals("ink"); } }'
+    files = {**OPEN,"Board.java":board,"Colors.java":colors}
+    changed = {**files,"Colors.java":colors.replace(b'"ink"',b'"blue"')}
+    return dict(fixedByFlag=summarize(files,rows,plan),changedByFlag=summarize(changed,rows,plan))
+
+
 def run():
     with TemporaryDirectory() as folder:
         rows = scan_records(Path(folder),PANEL,RULE)
-    return {**compare(rows),**with_guards(rows),**joined(rows)}
+    return {**compare(rows),**with_guards(rows),**joined(rows),**flags(rows)}
 
 
 if __name__=="__main__":

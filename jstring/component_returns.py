@@ -165,9 +165,10 @@ class _Expressions(_Local):
             else:
                 if self.text_returns:
                     from .text_components import bindings
+                    returned, definitions = bindings(self, target, lang, row=row)
                 else:
                     from .component_locals import bindings
-                returned, definitions = bindings(self, target, lang)
+                    returned, definitions = bindings(self, target, lang)
             self.locals_pending.update((row["id"], decl) for decl in definitions)
         else:
             returned = _return_value(target, lang)

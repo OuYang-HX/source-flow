@@ -134,6 +134,21 @@ def draw(day: bool, x: str):
 
 这一契约适用于 Java、Go、Python、JavaScript、TypeScript、TSX 和 ArkTS 的普通布尔值。支持直接判断、取反、逻辑组合、复制、分支赋值和跨文件传参。未标注类型且只用作布尔控制的输入按布尔值建模。类型冲突、把同一输入同时当作布尔和文本、无法解析的调用仍交给复核。所有位掩码都按实际报告的 `origins` 解读。
 
+### 把判断存进局部变量或交给辅助函数
+
+上面的演示命令也会运行[布尔控制查询](../examples/flag_caption.json)。它复用同一个 Java 标题命中，考察调用方的以下代码。
+
+```java
+boolean ok = day && Colors.matches(title);
+String choice = "ink";
+if (ok) { choice = title; }
+Palette.paint(choice);
+```
+
+当另一个文件里的 `matches` 返回 `s.equals("ink")` 时，两个分支送达的都是 `"ink"`，返回 `fixedByFlag`。只改成 `s.equals("blue")`，两个输入都可能改变标题，返回 `changedByFlag`，保留检视。求解按表达式原来所在的语句和调用位置取值。之后重写 `title` 不会改写先前算出的 `ok`。
+
+布尔表达式可以用作局部值、实参或辅助函数的返回值。支持文字判等、前后缀、包含、长度等已有条件以及布尔常量比较。所有辅助函数与局部判断共用 8 个基本测试的上限。递归、无法解析的谓词或耗尽预算都保留为未知。
+
 ## 先把查询范围选小
 
 | 希望看到什么 | `argument_sources` 契约 |

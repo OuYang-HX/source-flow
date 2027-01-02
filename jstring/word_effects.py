@@ -211,6 +211,9 @@ class _Effects:
                 _need(not edges and (node.get("literalKind")=="string"
                                      or getattr(self,"flags",False) and node.get("literalKind")=="boolean"))
                 refs = ()
+            elif kind=="predicate-value":
+                _need(getattr(self,"flags",False) and self.routes and self.routes.joined and 1<=len(edges)<=8)
+                refs = tuple(edge["to"] for edge in edges)
             elif kind=="text-join":
                 _need(len(edges)<=32)
                 refs = tuple(edge["to"] for edge in edges)

@@ -31,6 +31,12 @@ class LinkedPaths:
         return super().check_bounds((*roots,*(test["node"] for test in self.tests)))
 
     def expand_children(self,node,row,frame):
+        if self.flags and self.branch is not None:
+            from .word_flags import computed
+            if computed(node,self.unit.lang):
+                from .word_helper_choices import capture
+                refs = capture(self,node,row,frame,condition=node,form="predicate")
+                return "predicate-value",[(part,None) for part in refs],frame
         if frame is not None and self.branch is not None and node in self.branch.returns:
             from .word_helper_choices import capture
             test,yes,no,form = self.branch.returns[node]
@@ -173,7 +179,7 @@ class Routes:
         self.layout = dict(tests=self.tests,parameters=proof["parameters"],gate="1"*(1<<first))
         self.used = set()
         if self.joined:
-            needed = {i for i,node in enumerate(nodes) if node["kind"]=="alternatives"
+            needed = {i for i,node in enumerate(nodes) if node["kind"] in ("alternatives","predicate-value")
                       or node["kind"]=="read" and len(node["edges"])>1}
             need(needed==set().union(*self.choices.values()),"missing or unmatched joined reads")
 
@@ -192,13 +198,17 @@ class Routes:
         self.used.update(selected)
         active,gate = [],"1"
         model.flag_tests = set()
-        model.joined_reads,model.test_reach = {},[]
+        model.joined_reads,model.predicates,model.test_reach = {},{},[]
         for inv,(offset,count,local) in self.groups.items():
             if inv in selected and self.joined:
                 model.test_reach.extend((len(active),bits,len(local)-1) for bits in self.activations[inv])
                 for key,table in self.choices[inv].items():
-                    need(key not in model.joined_reads,"overlapping text choice frames")
-                    model.joined_reads[key] = len(active),table
+                    need(key not in model.joined_reads and key not in model.predicates,
+                         "overlapping text choice frames")
+                    if model.nodes[key]["kind"]=="predicate-value":
+                        model.predicates[key] = len(active),table
+                    else:
+                        model.joined_reads[key] = len(active),table
             if inv in selected and count:
                 model.flag_tests.update(len(active)+j for j,t in enumerate(self.tests[offset:offset+count])
                                         if t["op"]=="flag")

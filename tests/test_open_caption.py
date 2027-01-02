@@ -1,7 +1,7 @@
 """The same hit in three independent drawing snapshots."""
 from unittest import TestCase
 
-from examples.open_caption import FILE, PANEL, compare, joined, with_guards
+from examples.open_caption import FILE, PANEL, compare, flags, joined, with_guards
 from tests.test_review_contract import record
 
 
@@ -10,6 +10,13 @@ class OpenCaption(TestCase):
         text = PANEL.decode()
         hit = record(FILE,text,"Canvas.emit(Labels.badge(title))","open-caption")
         hit["metaVariables"]["single"] = {"TITLE":record(FILE,text,"Labels.badge(title)")["metaVariables"]["single"]["X"]}
+        outcomes = flags([hit])
+        self.assertFalse(outcomes["fixedByFlag"]["queued"],outcomes)
+        self.assertEqual(outcomes["fixedByFlag"]["variableMasks"],[0])
+        changing = outcomes["changedByFlag"]
+        self.assertTrue(changing["queued"])
+        self.assertEqual((changing["booleanMask"],changing["guardMasks"],changing["dataMasks"],
+                          changing["variableMasks"]),(2,[3],[1],[3]))
         choices = joined([hit])
         self.assertFalse(choices["sameAfterJoin"]["queued"])
         self.assertTrue(choices["changesAtJoin"]["queued"])

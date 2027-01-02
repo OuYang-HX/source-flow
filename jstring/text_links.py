@@ -16,7 +16,8 @@ class _Python(PythonBook):
 
     def signature(self, stmt, result):
         from .ticket_returns import _header
-        _header(stmt,"python",procedure=bool(result and result.text==b"None"),scalar=b"str")
+        kind = result.text if result and result.text in self.annotations else b"str"
+        _header(stmt,"python",procedure=bool(result and result.text==b"None"),scalar=kind)
         for arg in parameters(stmt,"python"):
             annotation = arg.parent.child_by_field_name("type")
             need(not annotation or annotation.text in self.annotations,"expected plain text parameters")

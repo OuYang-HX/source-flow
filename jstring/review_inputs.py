@@ -157,6 +157,10 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False, agreeme
         elif bounds and kind == "unary":
             if len(edges) != 1 or row.get("operator") not in ("+", "-"):
                 return "unverified"
+        elif kind == "predicate-value":
+            if (not agreement or fact.get("flags")!="booleans" or not 1<=len(edges)<=8
+                    or fact.get("kind")!="argument-language"):
+                return "unverified"
         elif kind == "text-join":
             from .accumulator_origins import NOTE, assumption, verify
             go = assumption("go") in fact["assumptions"]

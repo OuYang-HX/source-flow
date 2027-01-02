@@ -42,6 +42,24 @@ def annotate(query,node,frame,k):
         query.nodes[k]["primitive"] = role
 
 
+def computed(node,lang):
+    """Recognize a decision used as a value. The guard parser checks operands."""
+    from .predicates import parts
+    if node.type in ("not_operator","unary_expression"):
+        return len(parts(node))==2 and parts(node)[0].type in ("!","not")
+    if node.type in ("boolean_operator","binary_expression","comparison_operator"):
+        p = parts(node)
+        return len(p)==3 and p[1].type in ("&&","||","and","or","==","!=","===","!==",
+                                          "in","not in","is","is not",">=","<=",">","<")
+    if node.type in ("method_invocation","call","call_expression"):
+        from .accumulator_origins import candidate, _member
+        from .word_conditions import _METHODS
+        if candidate(node):
+            name = _member(node,lang)[1]
+            return name in _METHODS.get(lang,{}) or lang=="java" and name==b"isEmpty"
+    return False
+
+
 def classify(model,code,roots):
     """Every operand has one role across copies, call boundaries and joins."""
     roles = {}
@@ -63,9 +81,15 @@ def classify(model,code,roots):
                 require(node["literalKind"]=="string")
             else:
                 require(node["literalKind"]=="boolean" and type(node.get("flagValue")) is bool)
+        if node["kind"]=="predicate-value":
+            require(role=="boolean" and k in model.predicates)
+            flags.add(k)
+            # The computation can test both domains. Each operand is
+            # independently typed by its test in the same activation.
+            continue
         if role=="boolean":
             require(node["kind"] in ("read","group","literal","parameter","incoming-parameter",
-                                      "return-argument","alternatives"))
+                                      "return-argument","call-return","alternatives"))
             flags.add(k)
         for child in code[k]:
             set_role(child,role)
@@ -74,9 +98,12 @@ def classify(model,code,roots):
     return flags
 
 
-def evaluate(model,selected,values,k):
+def evaluate(model,selected,values,k,row):
     for key,refs in selected.items():
-        if not refs:
+        if key in model.predicates:
+            start,table = model.predicates[key]
+            values[key] = table[(row>>start) & (len(table)-1)]
+        elif not refs:
             if key not in values:
                 values[key] = model.nodes[key].get("flagValue")
         else:

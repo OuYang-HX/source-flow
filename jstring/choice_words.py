@@ -19,6 +19,10 @@ def _selected(model,code,roots,row):
         if k not in live:
             continue
         refs = code[k]
+        if k in model.predicates:
+            # The predicate was computed at its own statement. Do not
+            # reinterpret its text operands as Boolean copies at the use.
+            refs = ()
         if k in model.joined_reads:
             start,table = model.joined_reads[k]
             pos = table[(row>>start) & (len(table)-1)]
@@ -44,6 +48,8 @@ def _order(model,code):
         use = set().union(*(dependencies[k] for k in refs))
         if key in model.joined_reads:
             use.update(_support(*model.joined_reads[key]))
+        if key in model.predicates:
+            use.update(_support(*model.predicates[key]))
         dependencies[key] = use
     rows = []
     for (k,_,_),(offset,active,mask) in zip(model.guards,model.test_reach,strict=True):
@@ -70,7 +76,7 @@ def _guard_row(model,code,keys,variant,order):
             continue
         if i in model.flag_tests:
             from .word_flags import evaluate
-            if evaluate(model,_selected(model,code,[name],row),values,name):
+            if evaluate(model,_selected(model,code,[name],row),values,name,row):
                 row |= 1<<i
             continue
         model.compose(values,_selected(model,code,[name],row),model.width)
