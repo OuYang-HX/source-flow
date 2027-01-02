@@ -1,4 +1,4 @@
-# source-flow 0.294.0
+# source-flow 0.295.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -620,6 +620,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.295 倒查条件里的局部计算](docs/caller-components.zh.md#条件检查的是副本时) 追踪判断时读取的副本、拼接和直接返回值，分清条件与实际传参各自依赖的输入。
 
 [0.294 条件控制的文本键](evaluation/quality/ordered_keys.md#受条件控制的文本键) 按同一组布尔输入对齐文本值，识别局部赋值、条件选择和提前返回对重复键的影响。
 

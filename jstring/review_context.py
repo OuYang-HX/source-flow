@@ -488,6 +488,11 @@ def _fact_summary(side: dict) -> dict:
                 if fact["conditions"]=="linked":
                     info["guardSites"] = [dict(file=checked_path(t["site"]["file"]),line=t["site"]["line"])
                                           for t in fact["guards"]["tests"]]
+                    operands = [fact["nodes"][t["node"]] for t in fact["guards"]["tests"]]
+                    writes = [edge["definition"] for part in operands if part["kind"]=="read"
+                              for edge in part["edges"] if "definition" in edge]
+                    if writes:
+                        info["guardWrites"] = [dict(file=checked_path(w["file"]),line=w["line"]) for w in writes]
             if "storage" in fact:
                 info["storage"] = fact["storage"]
             info.update(comparison=fact["comparison"], conditional=True, question=fact["question"],

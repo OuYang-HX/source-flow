@@ -43,7 +43,22 @@ if (right.equals("rose")) {
 
 每次实参传递把本层条件和上层调用绑定在一起。若输出只读取 `x` 而条件还读取 `y`，`dataMasks` 和 `guardMasks` 可分别查看两者。`guardSites` 列出相关文件和行号。不同调用点约束各自的输入，固定值之间的差异应另用 `text-change` 比较。所有候选路径都不可达时会保留为未知。
 
-首批支持 Java、JavaScript、TypeScript、TSX、ArkTS、Python 和 Go 的独立调用语句、未改写形参、文字相等、部分前后缀和包含判断以及语言对应的长度单位。最多组合八个测试和 64 个调用向量。条件仅覆盖从实参和条件形参实际追到的函数。辅助函数内部的自由分支、循环和隐含异常等仍需复核。
+### 条件检查的是副本时
+
+```java
+static void draw(String title, String other) {
+    String key = "v-" + title;
+    if (key.equals("v-sun")) {
+        View.paint(title);
+    }
+}
+```
+
+仍用 `"conditions":"linked"`。工具沿条件处的读操作回看对应写入，并把拼接表达式和传给 `paint` 的值放在同一次调用里计算。这里能到达的位置只允许 `title` 取一个值。若在调用前执行 `title = other`，条件约束旧值，传入的是另一个仍可变化的参数。
+
+检视上下文中的 `guardWrites` 标出条件直接读取的局部变量写入位置。还可在判断里直接使用拼接或可解析的文本辅助函数。无法确定单一写入时保留检视。
+
+支持 Java、JavaScript、TypeScript、TSX、ArkTS、Python 和 Go 的独立调用语句、形参和局部文本、文字相等、部分前后缀和包含判断以及语言对应的长度单位。最多组合八个测试和 64 个调用向量。条件仅覆盖从实参和条件形参实际追到的函数。辅助函数内部的自由分支、循环和隐含异常等仍需复核。
 
 ## 先把查询范围选小
 

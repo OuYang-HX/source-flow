@@ -4,7 +4,9 @@ from .decision_errors import Exhausted
 from .range_program import need
 from .word_conditions import _MAX, combined, local_paths
 
-NOTE = ("acyclic paths in each traversed caller and at the observation, immutable text parameters, "
+LEGACY_NOTE = ("acyclic paths in each traversed caller and at the observation, immutable text parameters, "
+               "ordinary total text tests and direct standalone calls, no implicit exceptions")
+NOTE = ("acyclic paths in each traversed caller and at the observation, immutable text values, "
         "ordinary total text tests and direct standalone calls, no implicit exceptions")
 
 
@@ -22,7 +24,7 @@ class LinkedPaths:
         paths = local_paths(self,file,unit,self.contract)
         paths.slots = {}
         stage = paths.reach(call)
-        # Include condition-only formals in the *same* caller vector. Keep
+        # Include condition expressions in the *same* caller vector. Keep
         # their masks out of the value roots returned to the child frame.
         ids,masks = super().segment(file,unit,(*roots,*paths.slots),argument)
         n = len(roots)
@@ -77,8 +79,15 @@ class Routes:
             for test in self.tests[first:first+n]:
                 k,p = test["node"],test["site"]
                 need(type(k) is int and 0<=k<len(nodes) and _member(owner,p) and _member(owner,nodes[k]["site"])
-                     and nodes[k]["site"]["byteOffset"]["end"]<=p["byteOffset"]["start"]
                      and p["byteOffset"]["end"]<=call["byteOffset"]["start"],"misplaced caller predicate")
+                source = nodes[k]
+                left,right = source["site"]["byteOffset"],p["byteOffset"]
+                if source["kind"] in ("parameter","incoming-parameter"):
+                    need(left["end"]<=right["start"],"misplaced condition parameter")
+                else:
+                    need(source["kind"] in ("read","plus","call-return") and "frame" not in source
+                         and right["start"]<=left["start"] and left["end"]<=right["end"] and left!=right,
+                         "condition operand outside its predicate")
             first += n
         need(first==len(self.tests),"unbound predicate")
         # State offsets of all predicates are fixed for the whole snapshot.

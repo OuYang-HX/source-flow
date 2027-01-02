@@ -38,7 +38,7 @@ def _literal(node,allow_empty=False):
 
 
 class _Paths:
-    joint = False
+    joint = linked = False
 
     def __init__(self,query,file,unit):
         self.query,self.file,self.unit = query,file,unit
@@ -58,9 +58,16 @@ class _Paths:
             raise Exhausted("text predicate count exceeded")
         ident = _unwrap(ident)
         binding = self.unit.bindings
-        _need(ident.type=="identifier" and binding.unchanged_parameter(ident))
-        slot = binding.declaration(ident)
-        if self.slots is None:
+        formal = ident.type=="identifier" and binding.unchanged_parameter(ident)
+        _need(formal or self.linked and self.slots is not None)
+        slot = binding.declaration(ident) if formal else None
+        if not formal:
+            # Keep the read at this predicate. An assignment made after the
+            # test must never redirect it to a later value of the same name.
+            _need(ident.type in ("identifier","binary_operator","binary_expression",
+                                 "call","call_expression","method_invocation"))
+            key = self.slots.setdefault(ident,len(self.slots))
+        elif self.slots is None:
             declaration = _at(self.file,slot)
             matches = [n["id"] for n in self.query.nodes if n["kind"] in {"parameter","incoming-parameter"}
                        and n["site"]==declaration]
@@ -252,6 +259,7 @@ def local_paths(query,file,unit,options):
     else:
         paths = _Paths(query,file,unit)
     paths.joint = options.get("identity")=="joint"
+    paths.linked = options.get("conditions")=="linked"
     return paths
 
 

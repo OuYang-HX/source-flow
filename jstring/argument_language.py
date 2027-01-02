@@ -412,7 +412,10 @@ def check(f,side,path):
     if any(k in f for k in ("conditions","guards","feasible","guardTests")):
         from .word_conditions import NOTE
         if f.get("conditions")=="linked":
-            from .word_routes import NOTE
+            from .word_routes import LEGACY_NOTE, NOTE
+            if NOTE not in f["assumptions"] and all(nodes[k]["kind"] in ("parameter","incoming-parameter")
+                                                     for k in all_roots[len(roots):]):
+                NOTE = LEGACY_NOTE
             if f.get("linkage")!="snapshot" or f.get("guardInputs")!="parameters":
                 return fail
         if (f.get("conditions") not in ("local","lengths","linked") or type(f.get("guards")) is not dict

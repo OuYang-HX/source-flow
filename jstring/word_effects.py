@@ -90,7 +90,8 @@ class _Effects:
                           for k in range(lo,hi)))
 
     def valid_operand(self,index,key):
-        return self.nodes[key]["kind"] in ("parameter","incoming-parameter")
+        # Linked operands are scoped and checked against each predicate by Routes.
+        return self.routes is not None or self.nodes[key]["kind"] in ("parameter","incoming-parameter")
 
     def path(self,guards):
         from .review_inputs import _site
