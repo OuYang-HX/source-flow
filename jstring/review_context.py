@@ -280,6 +280,9 @@ def _fact_summary(side: dict) -> dict:
         if name == "text_window" and fact["complete"]:
             from .text_window import brief as window_brief
             window_brief(fact, info)
+        if name == "pointer_origin" and fact["complete"]:
+            from .pointer_origin import brief as pointer_brief
+            pointer_brief(fact, info)
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

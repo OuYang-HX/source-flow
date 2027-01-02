@@ -100,6 +100,10 @@ _EXAMPLES = {
         dict(expect="whole-characters", argument=0),
         dict(expect="complete", argument=0, prefix="clip"),
         dict(expect="complete", dialect="sqlite")],
+    "pointer_origin": [
+        dict(selection="difference", argument=0, inputs="zero"),
+        dict(selection="expression", inputs="zero"),
+        dict(selection="pair", originArgument=0, argument=1, inputs="zero", expect="same-array")],
     "boolean_contract": [
         dict(inputs="parameters",relation="truth",expected=["and",["input",0],["input",1]]),
         dict(inputs="columns",nulls="possible",relation="where",expected=["is",["input",0],True])],

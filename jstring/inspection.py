@@ -156,6 +156,9 @@ def _incomplete(facts, reason):
     if "text_window" in result:
         from .text_window import unknown
         result["text_window"] = unknown(reason)
+    if "pointer_origin" in result:
+        from .pointer_origin import unknown
+        result["pointer_origin"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -805,6 +808,9 @@ class Inspector:
         if key == "text_window":
             from .text_window import unknown
             return unknown("expected an explicit text window requirement")
+        if key == "pointer_origin":
+            from .pointer_origin import unknown
+            return unknown("expected a pointer provenance question")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")

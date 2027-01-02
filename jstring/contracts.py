@@ -757,6 +757,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "text_window":
         from .text_window import bind, describe
         return describe, bind(obj)
+    if fact == "pointer_origin":
+        from .pointer_origin import bind, describe
+        return describe, bind(obj)
     if fact == "boolean_contract":
         from .boolean_contract import bind, describe
         return describe, bind(obj)

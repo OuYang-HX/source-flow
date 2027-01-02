@@ -1,0 +1,54 @@
+[
+  {
+    "contract": {
+      "argument": 0,
+      "inputs": "zero",
+      "selection": "difference"
+    },
+    "cwe": 469,
+    "exact": 16,
+    "fact": "pointer_origin",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "call_expression",
+    "language": "c",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-c",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "argument": 0,
+      "inputs": "zero",
+      "selection": "difference"
+    },
+    "cwe": 469,
+    "exact": 16,
+    "fact": "pointer_origin",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "call_expression",
+    "language": "cpp",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "open",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "site-cpp",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]
