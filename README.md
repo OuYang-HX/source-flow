@@ -1,4 +1,4 @@
-# source-flow 0.325.0
+# source-flow 0.326.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -625,6 +625,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.326 条件与初始化](docs/assignment.zh.md) 从实参回看赋值与提前退出，区分显式写入、语言初值和未赋值，并给出输入组合与对应定义。
 
 [0.325 逐跳来源证据](docs/origin-paths.zh.md) 给 `review` 加 `--explain-origins`，让模型看到实参、形参、定义、返回和具体调用位置。跨文件改动优先显示变化路径。
 

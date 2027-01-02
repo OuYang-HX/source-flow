@@ -90,7 +90,10 @@ def _reaches(row,tests,guards,exits):
 
 
 class Prefix:
-    def __init__(self,fn,lang,stmt,mode,ev,file,forward=False):
+    def __init__(self,fn,lang,stmt,mode,ev,file,forward=False,*,expressions=None):
+        # A specialized statement reader may accept parameter reads after
+        # checking its own targets and operands. The default rejects all uses.
+        self.expressions = expressions
         self.forward, self.passed = forward, False
         self.lang = lang
         self.stmt = stmt
@@ -99,16 +102,20 @@ class Prefix:
             params,body,self.classify = _flag_body(ev,file,fn,lang)
         else:
             params,body,_ = handle_syntax.procedure(fn,lang,False)
-        _need(params and len(params)==len({p.text for p in params}))
+        _need((params or expressions is not None) and len(params)==len({p.text for p in params}))
         _bound(len(params)<=4)
         self.params = tuple(p.text for p in params)
+        if expressions is not None:
+            expressions.start(self.params)
+            if self.classify is None:
+                self.classify = expressions.condition
         self.positions = [position(p) for p in params]
         self.tests = []
         self.steps = []
         self.guards = None
         self.exits = []
         self._scan(body,())
-        _need(self.guards is not None and (self.tests or self.passed))
+        _need(self.guards is not None and (self.tests or self.passed or expressions is not None))
         _bound(len(self.steps)*(1<<len(params))<=1024)
         # Reject ambiguous lexical spellings and declarations with hoisting
         # effects even when a suffix lies after the selected statement.
@@ -164,7 +171,10 @@ class Prefix:
             if guard:
                 # A declaration in an arm cannot create a local in its parent.
                 _need(stmt.type in ("expression_statement","assignment_statement"))
-            self._stable(stmt)
+            if self.expressions is None:
+                self._stable(stmt)
+            else:
+                self.expressions.add(stmt, guard)
             self.steps.append((guard,stmt))
             _bound(len(self.steps)<=128)
 
@@ -215,18 +225,36 @@ def describe(fn,lang,stmt,site,kind,solve,unknown,mode,ev,file,*,forward=False):
         return unknown("unsupported conditional storage prefix")
 
 
+def checked_arm(tests,where,refs):
+    from .review_sharing import _inside
+    _need(type(refs) is list and len(refs)<=8 and all(type(ref) is int for ref in refs))
+    # A Python one-statement block can have exactly the site's own span.
+    def in_then(test):
+        arm = test["then"]["byteOffset"]
+        target = where["byteOffset"]
+        return arm["start"]<=target["start"] and target["end"]<=arm["end"]
+
+    enclosing = [(i+1)*(1 if in_then(test) else -1)
+                 for i,test in enumerate(tests) if _inside(where,test["at"])]
+    _need(refs==enclosing)
+
+
 def _rows(f,side,path):
+    _need(f["branches"] in ("zero-tests","booleans") and f["matchingRows"]==[])
+    _need(f["assumptions"]==(FLAGS if f["branches"]=="booleans" else NOTES))
+    forwarded = f.get("forwarded", False)
+    _need(type(forwarded) is bool and (not forwarded or f["kind"] in ("object-sharing","object-writes")))
+    return checked_rows(f,side,path,allow_no_tests=forwarded)
+
+
+def checked_rows(f,side,path,*,allow_no_tests=False,allow_no_params=False):
     from .review_sharing import _point, _inside
     params,tests,guards = f["parameters"],f["tests"],f["guard"]
     scope,site = f["scope"],f["site"]
-    _need(f["branches"] in ("zero-tests","booleans") and f["matchingRows"]==[])
-    _need(f["assumptions"]==(FLAGS if f["branches"]=="booleans" else NOTES))
     _need(_point(scope,path) and _point(site,path) and _inside(site,scope)
           and site["byteOffset"]==side["byteOffset"])
-    forwarded = f.get("forwarded", False)
-    _need(type(forwarded) is bool and (not forwarded or f["kind"] in ("object-sharing","object-writes")))
-    _need(type(params) is list and 1<=len(params)<=4 and type(tests) is list
-          and (0 if forwarded else 1)<=len(tests)<=16)
+    _need(type(params) is list and (0 if allow_no_params else 1)<=len(params)<=4 and type(tests) is list
+          and (0 if allow_no_tests else 1)<=len(tests)<=16)
     _need(type(f["inputCount"]) is int and f["inputCount"]==1<<len(params))
     last = scope["byteOffset"]["start"]
     for p in params:
@@ -239,28 +267,16 @@ def _rows(f,side,path):
               and _point(test["then"],path) and _inside(test["then"],test["at"])
               and last<test["at"]["byteOffset"]["start"]<site["byteOffset"]["start"])
         last = test["at"]["byteOffset"]["start"]
-    def checked_arm(where,refs):
-        _need(type(refs) is list and len(refs)<=8 and all(type(ref) is int for ref in refs))
-        # A Python one-statement block can have exactly the site's own span.
-        def in_then(test):
-            arm = test["then"]["byteOffset"]
-            target = where["byteOffset"]
-            return arm["start"]<=target["start"] and target["end"]<=arm["end"]
-
-        enclosing = [(i+1)*(1 if in_then(test) else -1)
-                     for i,test in enumerate(tests) if _inside(where,test["at"])]
-        _need(refs==enclosing)
-
-    checked_arm(site,guards)
+    checked_arm(tests,site,guards)
     exits = f["exits"]
     _need(type(exits) is list and len(exits)<=16)
-    end = params[-1]["byteOffset"]["end"]
+    end = params[-1]["byteOffset"]["end"] if params else scope["byteOffset"]["start"]
     for item in exits:
         pos = item["at"]
         _need(_point(pos,path) and _inside(pos,scope) and item["guard"]
               and end<pos["byteOffset"]["start"]<pos["byteOffset"]["end"]<=site["byteOffset"]["start"])
         end = pos["byteOffset"]["end"]
-        checked_arm(pos,item["guard"])
+        checked_arm(tests,pos,item["guard"])
     return [i for i in range(f["inputCount"]) if _reaches(i,tests,guards,exits)]
 
 

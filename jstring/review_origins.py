@@ -182,12 +182,38 @@ def _written(f, side, file):
                 paths=result, omitted=len(pieces)-len(result), **({"atLeast":True} if f.get("truncated") else {}))
 
 
+def _assignment(f, side, file):
+    from .definite_assignment import verified
+    proof = verified(f, side, file)
+    groups = {}
+    for row, writer, state in zip(proof["reachedRows"], proof["reachingWrites"], proof["states"], strict=True):
+        groups.setdefault((row in proof["missingRows"], writer, state), []).append(row)
+    paths = []
+    index = f["policy"]["argument"]
+    slot = proof["selectedSlot"]
+    def location(at):
+        return dict(file=file, line=at["line"], byteOffset=at["byteOffset"])
+    for (missing, writer, state), rows in sorted(groups.items(), key=lambda e:(not e[0][0], e[1][0]))[:_PATHS]:
+        hops = [_hop("observe", location(f["site"])), _hop("read", location(f["arguments"][index]["at"]), slot=slot)]
+        if writer is not None:
+            event = f["events"][writer]
+            hops.append(_hop("definition", location(event["target"]), slot=slot))
+            value = event["value"]
+            hops.append(_hop(value["op"], location(value["at"]), index=value.get("index"), slot=value.get("slot")))
+        else:
+            hops.append(_hop("binding", location(f["locals"][slot]["at"]), slot=slot))
+        paths.append(_route(hops, row=rows[0], missing=missing, state=state, rowsInGroup=len(rows)))
+    return dict(status="witness", paths=paths, omitted=len(groups)-len(paths))
+
+
 def _explanation(name, f, item, side_name):
     side, file = item[side_name], item["file"]
     if name == "argument_sources" and f.get("paths"):
         return _written(f, side, file)
     if f.get("complete") is not True:
         return dict(status="unknown", paths=[], omitted=0)
+    if name == "definite_assignment":
+        return _assignment(f, side, file)
     if name == "optional_value":
         from .optional_witness import explain
         return explain(f, side, file)
@@ -202,7 +228,7 @@ def attach(data, item):
             continue
         side = item[side_name]
         for name, f in side.get("facts", {}).items():
-            if not (name in _GRAPHS and "nodes" in f or name == "optional_value"
+            if not (name in _GRAPHS and "nodes" in f or name in ("optional_value", "definite_assignment")
                     or name == "argument_sources" and "paths" in f):
                 continue
             info = data[side_name]["facts"][name]

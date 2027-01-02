@@ -150,6 +150,9 @@ def _incomplete(facts, reason):
     if "optional_value" in result:
         from .optional_value import unknown
         result["optional_value"] = unknown(reason)
+    if "definite_assignment" in result:
+        from .definite_assignment import unknown
+        result["definite_assignment"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -793,6 +796,9 @@ class Inspector:
         if key == "optional_value":
             from .optional_value import unknown
             return unknown("expected a named optional result provider")
+        if key == "definite_assignment":
+            from .definite_assignment import unknown
+            return unknown("expected an initialization requirement on an argument")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")

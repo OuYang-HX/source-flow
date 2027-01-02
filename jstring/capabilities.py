@@ -89,6 +89,9 @@ _EXAMPLES = {
         dict(provider="pick", argument=0),
         dict(provider="pick", argument=0, helpers="local"),
         dict(provider="pick", argument=0, helpers="snapshot")],
+    "definite_assignment": [
+        dict(argument=0, inputs="zero", expect="written"),
+        dict(argument=0, inputs="booleans", expect="initialized")],
     "boolean_contract": [
         dict(inputs="parameters",relation="truth",expected=["and",["input",0],["input",1]]),
         dict(inputs="columns",nulls="possible",relation="where",expected=["is",["input",0],True])],
