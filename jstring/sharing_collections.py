@@ -126,6 +126,9 @@ def evaluate(frame, op, depth):
 def mutate(frame, op, depth, *, used):
     from .sharing_program import Ordinal
     vm, kind = frame.vm, op["method"]
+    if vm.lang == "go":
+        from .sharing_views import copy_into
+        return copy_into(frame, op, depth)
     valid = ("append", "extend", "pop") if vm.lang == "python" else ("push", "pop")
     _need((vm.lang == "python" or vm.lang in _ECMA) and kind in valid
           and type(op["arguments"]) is list and len(op["arguments"]) <= 8)

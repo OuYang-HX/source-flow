@@ -41,14 +41,17 @@ def _id(bit):
 
 class Watch:
     def __init__(self, policy):
-        self.marker, self.protected = None, 0
+        self.marker, self.protected, self.cells = None, 0, None
         self.writes, self.matches = [], []
         self.any_role = "writer" not in policy
         self.entered = self.any_role
 
     def mark(self, vm, value, at):
         _need(self.marker is None and value in vm.sizes, "expected one marker on a known array")
-        self.protected = vm.heap.reachable(value)
+        from .sharing_views import visible, protected_cells
+        self.protected = visible(vm).reachable(value)
+        if vm.lang == "go":
+            self.cells = protected_cells(vm, self.protected)
         self.marker = dict(site=at, root=_id(value), protected=[_id(b) for b in bits(self.protected)])
 
     def enter(self, op, caller, parent):
@@ -61,7 +64,8 @@ class Watch:
     def put(self, frame, at, owner, key, method=None):
         _bounded(len(self.writes) < 128)
         active = self.any_role or frame.controlled
-        if active and owner & self.protected:
+        protected = (owner, key) in self.cells if self.cells is not None else owner & self.protected
+        if active and protected:
             self.matches.append(len(self.writes))
         self.writes.append(dict(frame=frame.number, at=at, target=_id(owner), index=int(key),
                                 inRole=active, afterMarker=self.marker is not None))
@@ -71,6 +75,8 @@ class Watch:
     def proof(self, vm):
         _need(self.marker is not None, "missing read-only annotation before observation")
         _need(self.entered, "named writer declaration not reached")
+        if vm.views:
+            self.marker["protectedCells"] = sorted([_id(v), int(k)] for v,k in self.cells)
         return dict(marker=self.marker, objects=vm.records, calls=vm.calls, writes=self.writes,
                     matchingWrites=self.matches, comparison="present" if self.matches else "absent")
 

@@ -160,6 +160,11 @@ class Frame:
             _need(pair and pair[1] == "length" and self.lang not in ("go", "python"),
                   "expected built-in array length")
             return dict(op="length", at=at, base=self.term(pair[0], depth+1))
+        if node.type in _CALLS and self.lang == "go" and self.builtin(node, b"copy"):
+            _, args = handle_syntax.call(node, self.lang)
+            _need(len(args) == 2 and depth == self.depth, "expected a standalone slice copy")
+            return dict(op="mutate", method="copy", at=at, base=self.term(args[0], depth+1),
+                        arguments=[self.term(args[1], depth+1)])
         if (node.type in _CALLS and self.lang in ("go", "python") and self.builtin(node, b"len")):
             _, args = handle_syntax.call(node, self.lang)
             _need(len(args) == 1, "expected one array argument")
@@ -170,6 +175,9 @@ class Frame:
             _need(sign and sign.type in ("+", "-") and left and right, "expected integer addition or subtraction")
             return dict(op="arithmetic", at=at, sign=sign.type,
                         left=self.term(left, depth+1), right=self.term(right, depth+1))
+        if node.type == "slice_expression":
+            from .sharing_views import lower
+            return lower(self, node, depth)
         if node.type in _INDEX:
             copied = sharing_collections.slice_copy(self, node, depth)
             return copied or dict(op="get", at=at, **self.element(node, depth))
@@ -221,7 +229,7 @@ class Frame:
                     steps.append(dict(op="bind", at=position(action.target), slot=self.slot(action.target),
                                       value=value))
                 else:
-                    _need(self.lang != "go" or value["op"] != "call", "Go assignment evaluation order")
+                    _need(self.lang != "go" or value["op"] not in ("call", "mutate"), "Go assignment evaluation order")
                     steps.append(dict(op="put", at=position(action.target), value=value,
                                       **self.element(action.target, self.depth)))
         self.data["steps"] = steps

@@ -35,7 +35,7 @@ class Machine:
         self.watch = watch
         self.lang, self.mode = lang, mode
         self.heap, self.sizes = State([]), {}
-        self.calls, self.records = [], []
+        self.calls, self.records, self.views = [], [], {}
         self.remaining = 768
         self.ordinals, self.literals, self.used = {}, {}, set()
 
@@ -84,11 +84,13 @@ class Machine:
 
     def elements(self, owner):
         _need(owner in self.sizes, "expected a known array to copy")
-        return [self.ordinals.get((owner, str(i)), self.heap.get(owner, str(i))) for i in range(self.sizes[owner])]
+        cells = [self.cell(owner, i) for i in range(self.sizes[owner])]
+        return [self.ordinals.get(cell, self.heap.get(*cell)) for cell in cells]
 
     def cell(self, owner, index):
         _need(owner in self.sizes and _nat(index, self.sizes[owner]), "unconfirmed element position")
-        return owner, str(index)
+        backing, offset = self.views.get(owner, (owner, 0))
+        return backing, str(offset+index)
 
 
 class Frame:
@@ -178,6 +180,9 @@ class Frame:
                     and right in self.vm.sizes):
                 return self.allocate(self.vm.elements(left) + self.vm.elements(right), at)
             return self.vm.number(left, right, op["sign"])
+        if kind == "view":
+            from .sharing_views import evaluate
+            return evaluate(self, op, depth)
         if kind == "mutate":
             from .sharing_collections import mutate
             return mutate(self, op, depth, used=True)
@@ -282,8 +287,12 @@ def replay(f, lang, file, *, redact=False):
         _need(_nat(slot, len(outer.decls)) and slot in outer.env and outer.decls[slot] == f["origin"],
               "unconfirmed origin binding")
         origin = outer.env[slot]
-    graph = snapshot(vm.heap, origin, values[pick], vm.sizes, vm.records)
-    return dict(**graph, comparison="present" if graph["shared"] else "absent", calls=vm.calls)
+    if vm.views:
+        from .sharing_views import describe
+        graph = describe(vm, origin, values[pick])
+    else:
+        graph = snapshot(vm.heap, origin, values[pick], vm.sizes, vm.records)
+    return dict(**graph, comparison="absent" if graph["relation"] == "separate" else "present", calls=vm.calls)
 
 
 def verified(f, lang, file):

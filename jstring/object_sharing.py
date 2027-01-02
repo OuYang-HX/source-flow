@@ -129,7 +129,7 @@ def snapshot(state, source, target, sizes, records):
     rows = []
     for bit in ids:
         point = records[bit.bit_length()-4]
-        _need(point["kind"] == "allocation")
+        _need(point["kind"] in ("allocation", "view"))
         slots = []
         for k in range(sizes[bit]):
             value = state.get(bit, str(k))

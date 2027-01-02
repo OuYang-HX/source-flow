@@ -677,6 +677,8 @@ def _fact_summary(side: dict) -> dict:
                         sharedLines=[fact["objects"][i]["line"] for i in fact["shared"]])
             if "originArgument" in fact:
                 info.update(originArgument=fact["originArgument"],argumentCount=fact["argumentCount"])
+            if "overlaps" in fact:
+                info.update(overlaps=fact["overlaps"][:8], omittedOverlaps=max(0, len(fact["overlaps"])-8))
             if "helperTrace" in fact:
                 info.update(helpers=fact["helpers"], helperCount=len(fact["calls"]),
                             callLines=[call["site"]["line"] for call in fact["calls"]])
