@@ -509,6 +509,11 @@ def _fact_summary(side: dict) -> dict:
                                 items.append(dict(file=checked_path(loc["file"]),line=loc["line"],
                                                   definitionLines=sorted(lines)))
                         info.update(joins="paths",joinedReads=items[:8],omittedJoins=max(0,len(items)-8))
+                        selections = [dict(file=checked_path(t["site"]["file"]),line=t["site"]["line"],
+                                           count=t["lookup"][1]) for t in fact["guards"]["tests"]
+                                      if "lookup" in t and t["lookup"][0]==0]
+                        if selections:
+                            info["patternChoices"] = selections
                         from .word_patterns import writes as pattern_writes
                         locations = dict.fromkeys((checked_path(w["file"]),w["line"])
                                                   for test in fact["guards"]["tests"] if "pattern" in test

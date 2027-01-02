@@ -69,7 +69,9 @@ class _Paths:
             # test must never redirect it to a later value of the same name.
             _need(ident.type in ("identifier","binary_operator","binary_expression",
                                  "call","call_expression","method_invocation")
-                  or op=="flag" and ident.type in ("true","false"))
+                  or op=="flag" and ident.type in ("true","false")
+                  or self.linked and self.query.contract.get("joins")=="paths"
+                  and ident.type in ("conditional_expression","ternary_expression"))
             key = self.slots.setdefault(ident,len(self.slots))
         elif self.slots is None:
             declaration = _at(self.file,slot)

@@ -131,7 +131,7 @@ class Routes:
                     key = edge["invocation"]
                     need(type(key) is int and calls.setdefault(key,edge["call"])==edge["call"])
         first = 0
-        self.groups,self.choices,self.activations = {},{},{}
+        self.groups,self.choices,self.activations,self.lookups = {},{},{},{}
         self.joined = "flow" in self.stages[0]
         from .word_control_calls import verify as verify_control
         self.parents,self.control_count = verify_control(self.stages,calls,self.joined)
@@ -156,6 +156,8 @@ class Routes:
                 if steps>1024:
                     raise Exhausted("linked text prefix limit exceeded")
                 self.choices[inv],self.activations[inv],helpers = verify(stage,nodes,self.tests[first:first+n])
+                from .word_lookups import groups
+                self.lookups[inv] = groups(self.tests[first:first+n],self.activations[inv],helpers)
             for j,test in enumerate(self.tests[first:first+n]):
                 k,p = test["node"],test["site"]
                 need(type(k) is int and 0<=k<len(nodes),"unbound condition root")
@@ -169,7 +171,7 @@ class Routes:
                     left,right = source["site"]["byteOffset"],p["byteOffset"]
                     need(_site(source["site"]) and _site(p) and p["file"]==source["site"]["file"]
                          and source.get("frame")==helpers[j]
-                         and (source["kind"] in ("read","plus","call-return","return-argument")
+                         and (source["kind"] in ("read","plus","call-return","return-argument","alternatives")
                               or test["op"]=="flag" and source["kind"]=="literal")
                          and right["start"]<=left["start"] and left["end"]<=right["end"]
                          and (left!=right or test["op"]=="flag"),
@@ -183,7 +185,7 @@ class Routes:
                 if source["kind"] in ("parameter","incoming-parameter"):
                     need(left["end"]<=right["start"],"misplaced condition parameter")
                 else:
-                    need((source["kind"] in ("read","plus","call-return")
+                    need((source["kind"] in ("read","plus","call-return") or self.joined and source["kind"]=="alternatives"
                           or test["op"]=="flag" and source["kind"]=="literal") and "frame" not in source
                          and right["start"]<=left["start"] and left["end"]<=right["end"]
                          and (left!=right or test["op"]=="flag"),
@@ -216,10 +218,12 @@ class Routes:
         self.used.update(selected)
         active,gate = [],"1"
         model.flag_tests = set()
+        model.lookups = []
         model.joined_reads,model.predicates,model.test_reach = {},{},[]
         for inv,(offset,count,local) in self.groups.items():
             if inv in selected and self.joined:
                 model.test_reach.extend((len(active),bits,len(local)-1) for bits in self.activations[inv])
+                model.lookups.extend((i+len(active),mask<<len(active)) for i,mask in self.lookups[inv])
                 for key,table in self.choices[inv].items():
                     need(key not in model.joined_reads and key not in model.predicates,
                          "overlapping text choice frames")

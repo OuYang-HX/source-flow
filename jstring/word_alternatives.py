@@ -49,7 +49,9 @@ def relevant(query,unit,roots,order):
 def add(branch,paths,exprs,pc):
     for node in sorted(exprs,key=lambda p:(p.start_byte,-p.end_byte)):
         condition = _condition(node,paths.unit.lang)
-        decision = dict(at=pc,site=_at(paths.file,condition),test=paths.test(condition))
+        start = len(paths.tests)
+        decision = dict(at=pc,site=_at(paths.file,condition),test=paths.test(condition),
+                        count=len(paths.tests)-start)
         branch.inline[node] = decision
 
 

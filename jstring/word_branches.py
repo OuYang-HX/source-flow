@@ -120,10 +120,17 @@ def verify(stage,nodes,tests):
     activations = []
     def register(pc,part):
         first = len(activations)
-        while len(activations)<len(tests) and _inside(part["site"],tests[len(activations)]["site"]):
+        # A nested conditional can lie inside this test's source span but
+        # own a separate set of predicate bits. Older disjoint receipts
+        # relied solely on containment.
+        count = part.get("count")
+        if "count" in part:
+            need(type(count) is int and 1<=count<=len(tests)-first and "at" in part)
+        limit = len(tests) if count is None else first+count
+        while len(activations)<limit and _inside(part["site"],tests[len(activations)]["site"]):
             activations.append(active[pc])
         end = len(activations)
-        need(end>first)
+        need(end>first and (count is None or end==limit))
         mask = ((1<<end)-1)^((1<<first)-1)
         truth = part["test"]
         need(type(truth) is str and len(truth)==len(gate) and not set(truth)-{"0","1"}

@@ -103,7 +103,7 @@ class _Effects:
         for test in tests:
             required = {"op","node","size","site"}
             _need(type(test) is dict and (test.keys()==required or self.routes and self.routes.joined
-                                          and test.keys()==required|{"pattern"}))
+                                          and test.keys() in (required|{"pattern"},required|{"lookup"})))
             key,n,op = test["node"],test["size"],test["op"]
             _need(type(key) is int and 0<=key<len(self.nodes) and type(n) is int
                   and (op in ("eq","starts","contains","ends") and 1<=n<=16

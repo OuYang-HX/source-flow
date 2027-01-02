@@ -149,6 +149,9 @@ def solve(model,code,roots):
             row = known
             for mask,_ in variant:
                 row |= mask
+        if model.lookups:
+            from .word_lookups import check
+            check(model,row)
         if model.gate[row]!="1":
             continue
         model.feasible += 1

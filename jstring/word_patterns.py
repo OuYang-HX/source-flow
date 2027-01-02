@@ -49,9 +49,15 @@ def _resolve(paths,root):
     from .word_conditions import _literal
     used = set()
     remaining = 32
+    selected = False
+
+    def check(words):
+        if len(words)>4 or any(len(word)>16 for word in words):
+            raise Exhausted("local text pattern set limit exceeded")
+        return words
 
     def visit(node,depth):
-        nonlocal remaining
+        nonlocal remaining,selected
         remaining -= 1
         paths.query.spend()
         if remaining<0 or depth>12:
@@ -60,28 +66,36 @@ def _resolve(paths,root):
         site = _at(paths.file,node)
         if node.type in _LITERALS:
             value = _literal(node,True)
-            return value,dict(site=site,size=len(value))
+            return {value},dict(site=site,size=len(value))
         if node.type=="identifier":
             copies = []
-            value = None
+            values = set()
             for write,expr in _definitions(paths,node,used):
                 _need(write.end_byte<=expr.start_byte and expr.end_byte<=node.start_byte)
-                word,item = visit(expr,depth+1)
-                _need(value is None or word==value)
-                value = word
+                words,item = visit(expr,depth+1)
+                values.update(words)
+                check(values)
                 copies.append(dict(write=_at(paths.file,write),value=item))
-            return value,dict(site=site,copies=copies)
+            return values,dict(site=site,copies=copies)
+        if node.type in ("conditional_expression","ternary_expression"):
+            from .word_alternatives import _condition
+            _condition(node,paths.unit.lang)
+            p = parts(node)
+            left,right = (p[0],p[4]) if paths.unit.lang=="python" else (p[2],p[4])
+            # The graph will bind the selected arm at this expression, even
+            # when folding happens to give both alternatives the same value.
+            selected = True
+            return check(visit(left,depth+1)[0] | visit(right,depth+1)[0]),None
         _need(node.type in ("binary_operator","binary_expression"))
         p = parts(node)
         _need(len(p)==3 and p[1].type=="+")
         a,left = visit(p[0],depth+1)
         b,right = visit(p[2],depth+1)
-        if len(a)+len(b)>16:
-            raise Exhausted("text predicate length limit exceeded")
-        return a+b,dict(site=site,parts=[left,right])
+        words = check({x+y for x in a for y in b})
+        return words,dict(site=site,parts=[left,right])
 
-    value,proof = visit(root,0)
-    return value,proof,used
+    values,proof = visit(root,0)
+    return sorted(values),None if selected or len(values)>1 else proof,used
 
 
 def atom(paths,node,op,ident,pattern):
@@ -96,10 +110,14 @@ def atom(paths,node,op,ident,pattern):
             value = _literal(fixed,paths.joint and op=="eq")
             return paths.record(node,op,operand,value,len(value))
         try:
-            value,proof,used = _resolve(paths,fixed)
+            words,proof,used = _resolve(paths,fixed)
         except Unsupported:
             continue
-        _need(value or paths.joint and op=="eq")
+        _need("" not in words or paths.joint and op=="eq")
+        if proof is None:
+            from .word_lookups import record
+            return record(paths,node,op,operand,fixed,words)
+        value, = words
         mask = paths.record(node,op,operand,value,len(value))
         paths.tests[-1]["pattern"] = proof
         if used:
