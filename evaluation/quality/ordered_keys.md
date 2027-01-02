@@ -20,6 +20,21 @@ static void paint(int x) {
 - `pairCounts` 逐对统计。同一行三个键相等时累计三对，`collisions` 仍只增加 1。`argument-uniqueness` 队列仅在两版都能重放并排除冲突时推迟该问题。
 - 使用 1 至 4 个有符号整数输入的闭区间，笛卡尔积最多 256 行，2 至 8 个实参。按有符号 32 位整数检查源运算。可附加 `"receiver":"qualified"` 选择简单限定调用。`helpers` 和 `callers` 支持 `locals` 或 `snapshot`，同时启用时范围需相同。每条调用路线独立计算。
 
+## 受条件控制的文本键
+
+```python
+def paint(day):
+    first = "sun" if day else "moon"
+    second = "moon" if day else "sun"
+    ribbon(first, "red", second, "blue")
+```
+
+选择整个 `ribbon(...)`，契约用 `{"model":"text","inputs":"booleans","arity":4,"positions":[0,2]}`。两个键各有两种可能值，但在同一行里它们总是不同的。若把第二行赋值改成 `second = "sun"`，则仅在 `day` 为真时冲突。
+
+所有实参都按只读文本处理。最多 8 个布尔形参，以声明顺序排列，首个为行号最低位。每行内给相等的已选文本相同编号。未到达为 `null`，没有任何到达则留队。`classes` 中的编号每行重新分配，报告不包含实际键值。按精确 Unicode 文本比较，不推断接收方的大小写或规范化规则。
+
+十种过程语法支持普通调用。Java、Python 和 JS/TS 系列接受显式的 `"receiver":"qualified"`。Go 限于末尾调用。C、C++ 和 Rust 使用受限的只读字符串、局部绑定和条件选择。对不明写入、实参转换、输入类型不匹配或求值超限保留检视。
+
 ## 限定的 CWE-462 课堂实验
 
 [预先固定的方案](ordered_keys_plan.md) · [题卡](ordered_keys_cards.py) · [独立枚举和执行脚本](ordered_keys_study.py) · [统计](results/ordered_keys/layer.json)

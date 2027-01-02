@@ -160,7 +160,7 @@ class _Values:
         return result
 
 
-def evaluate(lang, formals, bindings, node, *, common_literals=False):
+def evaluate(lang, formals, bindings, node, *, common_literals=False, arguments=None):
     """Return text-to-row masks, syntax evidence, and work for a validated plan."""
     _need(lang in ("c", "cpp", "rust"))
     _limit(len(formals) <= 8 and len(bindings) <= 32)
@@ -177,7 +177,7 @@ def evaluate(lang, formals, bindings, node, *, common_literals=False):
             name = state.declare(local)
             state.note("local write", local)
             state.locals[name] = state.text(init)
-        values = state.text(node)
+        values = state.text(node) if arguments is None else [state.text(arg) for arg in arguments]
     except UnicodeDecodeError as exc:
         raise Unsupported("invalid native text encoding") from exc
     return values, tuple(state.evidence), state.steps

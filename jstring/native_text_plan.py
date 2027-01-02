@@ -112,13 +112,18 @@ def _pointer(pointer):
     return _identifier(parts[-1])
 
 
-def _prototype(decl, target):
+def _prototype(decl, target, width=1):
     _need(decl.type == "declaration")
     result, head, _ = _shape(decl, "primitive_type", "function_declarator", ";")
     _need(result.text == b"void")
     name, params = _shape(head, "identifier", "parameter_list")
     _need(name.text == target.text)
-    _, param, _ = _shape(params, "(", "parameter_declaration", ")")
+    kinds = ["parameter_declaration", ","] * width
+    for param in _shape(params, "(", *kinds[:-1], ")")[1:-1:2]:
+        _text_parameter(param)
+
+
+def _text_parameter(param):
     qualifier, kind, pointer = _shape(param, "type_qualifier", "primitive_type", None)
     _const_char(qualifier, kind)
     if pointer.type == "abstract_pointer_declarator":
@@ -146,7 +151,7 @@ def _binding(decl, rust):
     return _pointer(pointer), value
 
 
-def plan(root: Node, function: Node, node: Node, lang: str):
+def plan(root: Node, function: Node, node: Node, lang: str, *, arguments=None):
     """Return ordered boolean names and (text name, initializer) syntax pairs."""
     _need(lang in ("c", "cpp", "rust") and isinstance(function, Node) and isinstance(node, Node))
     rust = lang == "rust"
@@ -163,10 +168,18 @@ def plan(root: Node, function: Node, node: Node, lang: str):
     call, _ = _shape(last, "call_expression", ";")
     target, args = _shape(call, "identifier", "arguments" if rust else "argument_list")
     _identifier(target)
-    _, argument, _ = _shape(args, "(", None, ")")
-    _need(argument == node and target.text != name.text)
+    _need(target.text != name.text)
+    if arguments is None:
+        _, argument, _ = _shape(args, "(", None, ")")
+        _need(argument == node)
+        width = 1
+    else:
+        width = len(arguments)
+        _need(node == call and 2 <= width <= 8)
+        actuals = _shape(args, "(", *([None, ","] * width)[:-1], ")")[1:-1:2]
+        _need(tuple(actuals) == tuple(arguments))
     if len(items) == 2:
-        _prototype(items[0], target)
+        _prototype(items[0], target, width)
     used = {target.text, name.text}
     for formal in formals:
         _need(formal.text not in used)

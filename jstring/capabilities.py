@@ -62,6 +62,7 @@ _EXAMPLES = {
         dict(model="integers",property="available",helpers="snapshot"),
         dict(model="integers",property="available"),dict(model="integers",property="possible")],
     "argument_uniqueness": [
+        dict(model="text",inputs="booleans",arity=4,positions=[0,2]),
         dict(model="integers",domains=[[-3,3]],arity=6,positions=[0,2,4]),
         dict(model="integers",domains=[[-2,2],[0,3]],arity=4,positions=[0,2],
              helpers="snapshot",callers="snapshot",receiver="qualified")],

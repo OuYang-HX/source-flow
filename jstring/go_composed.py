@@ -57,7 +57,7 @@ _RESERVED = frozenset(b"""
 """.split())
 
 
-def check_types(flow, file, fn, selected, bindings, imports, tail, *, observe_argument=False, allow_exit=False, transforms=False):
+def check_types(flow, file, fn, selected, bindings, imports, tail, *, observe_argument=False, allow_exit=False, transforms=False, argument_count=None):
     """Reject mismatches even on excluded rows and skipped Boolean operands."""
     name = fn.child_by_field_name("name")
     index = flow.resolver._index("go")
@@ -106,8 +106,13 @@ def check_types(flow, file, fn, selected, bindings, imports, tail, *, observe_ar
             # Only a single unqualified, otherwise unbound destination may
             # be supplied by the rest of the package. Never assume its return.
             args = arguments(expr, "go")
-            expect(callee.text not in _RESERVED and len(args) == 1 and _strip(args[0]) == selected
-                   and expression(args[0], depth + 1) is str, "expected a single Go text argument")
+            if argument_count is None:
+                expect(callee.text not in _RESERVED and len(args) == 1 and _strip(args[0]) == selected
+                       and expression(args[0], depth + 1) is str, "expected a single Go text argument")
+            else:
+                expect(callee.text not in _RESERVED and 2 <= argument_count == len(args) <= 8
+                       and _strip(args[0]) == selected and all(expression(arg, depth+1) is str for arg in args),
+                       "expected a positional Go text tuple")
             return None
         target = flow.resolver.resolve(file, expr)
         expect(target.file == file and target.unit.type == "function_declaration"

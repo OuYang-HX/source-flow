@@ -16,7 +16,7 @@ _FIELDS = {
     "definition_use": {"property", "selection"},
     "evaluation_gate": {"inputs", "expected", "receiver", "scope"},
     "expression_reuse": {"model", "property", "helpers"},
-    "argument_uniqueness": {"model", "domains", "arity", "positions", "helpers", "callers", "receiver"},
+    "argument_uniqueness": {"model", "inputs", "domains", "arity", "positions", "helpers", "callers", "receiver"},
     "boolean_contract": {"inputs", "nulls", "relation", "expected"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
