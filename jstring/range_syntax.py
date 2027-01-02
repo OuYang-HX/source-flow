@@ -75,7 +75,7 @@ class Lower:
             body = _signature(fn,lang,params,procedure=self.target is not None and not returns_value,
                               exported=self.shared.linked)
         except _Unknown:
-            if context not in ("local","condition") and self.host!="local":
+            if context not in ("local","condition","dispatch") and self.host!="local":
                 raise
             body = _signature(fn,lang,params,exported=self.shared.linked)
         self.value_exits = self.target is None or self.focus is not None or self.host is not None

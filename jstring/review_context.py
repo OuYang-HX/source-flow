@@ -250,6 +250,12 @@ def _fact_summary(side: dict) -> dict:
                         scopeLine=fact["blocks"][0]["site"]["line"],regionLine=fact["region"]["line"],
                         firstAccess=fact["first"]["line"],lastAccess=fact["last"]["line"],
                         reads=fact["reads"],writes=fact["writes"],depth=fact["depth"])
+        if name == "switch_dispatch" and fact["complete"]:
+            info.update(conditional=True,property=fact["policy"]["property"],comparison=fact["comparison"],
+                        total=fact["total"],reached=fact["reached"],unhandled=fact["unhandled"],
+                        crosses=fact["crosses"],entries=fact["entries"],visits=fact["visits"],
+                        labelLines=[a["site"]["line"] for a in fact["arms"]],hasDefault=fact["hasDefault"],
+                        firstUnhandled=fact["firstUnhandled"],firstCrossing=fact["firstCrossing"])
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

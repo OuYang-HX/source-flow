@@ -132,6 +132,9 @@ def _incomplete(facts, reason):
     if "local_scope" in result:
         from .local_scope import unknown
         result["local_scope"] = unknown(reason)
+    if "switch_dispatch" in result:
+        from .switch_dispatch import unknown
+        result["switch_dispatch"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -757,6 +760,9 @@ class Inspector:
         if key == "local_scope":
             from .local_scope import unknown
             return unknown("expected a local binding and a scope question")
+        if key == "switch_dispatch":
+            from .switch_dispatch import unknown
+            return unknown("expected one whole switch with finite integer domains")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")

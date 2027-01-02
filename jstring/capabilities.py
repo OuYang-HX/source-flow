@@ -69,6 +69,9 @@ _EXAMPLES = {
     "local_scope": [
         dict(property="narrower",selection="declaration"),
         dict(property="confined",selection="binding")],
+    "switch_dispatch": [
+        dict(property="unhandled",domains=[[0,3]]),
+        dict(property="crosses",domains=[[-2,2],[0,1]])],
     "boolean_contract": [
         dict(inputs="parameters",relation="truth",expected=["and",["input",0],["input",1]]),
         dict(inputs="columns",nulls="possible",relation="where",expected=["is",["input",0],True])],
