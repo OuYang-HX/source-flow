@@ -271,6 +271,9 @@ def _fact_summary(side: dict) -> dict:
         if name == "exception_declaration" and fact["complete"]:
             from .exception_declaration import brief as declaration_brief
             declaration_brief(fact, info)
+        if name == "optional_value" and fact["complete"]:
+            from .optional_value import brief as presence_brief
+            presence_brief(fact, info)
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

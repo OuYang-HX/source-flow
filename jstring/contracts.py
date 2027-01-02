@@ -748,6 +748,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "exception_declaration":
         from .exception_declaration import bind, describe
         return describe, bind(obj)
+    if fact == "optional_value":
+        from .optional_value import bind, describe
+        return describe, bind(obj)
     if fact == "boolean_contract":
         from .boolean_contract import bind, describe
         return describe, bind(obj)

@@ -2,11 +2,7 @@
 
 ## 新版只扫变动文件
 
-假设 CI 已有基线提交的完整 ast-grep 记录 `base.ndjson`，这次只改了辅助函数。先为两版给出同一份检视范围，包含观察点、依赖文件，以及在任一版本出现的新增和删除路径。`files.json` 是相对仓库根目录的路径数组。
-
-```json
-["Palette.java","Brush.java"]
-```
+假设 CI 已有基线提交的完整 ast-grep 记录 `base.ndjson`，这次只改了辅助函数。先为两版给出同一份检视范围，包含观察点、依赖文件，以及在任一版本出现的新增和删除路径。`files.json` 是相对仓库根目录的路径数组，本例为 `["Palette.java","Brush.java"]`。
 
 ```sh
 source-flow review-scope --base HEAD~1 --head HEAD --files-from files.json

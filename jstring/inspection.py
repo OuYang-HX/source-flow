@@ -147,6 +147,9 @@ def _incomplete(facts, reason):
     if "exception_declaration" in result:
         from .exception_declaration import unknown
         result["exception_declaration"] = unknown(reason)
+    if "optional_value" in result:
+        from .optional_value import unknown
+        result["optional_value"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -787,6 +790,9 @@ class Inspector:
         if key == "exception_declaration":
             from .exception_declaration import unknown
             return unknown("expected a declaration property")
+        if key == "optional_value":
+            from .optional_value import unknown
+            return unknown("expected a named optional result provider")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")

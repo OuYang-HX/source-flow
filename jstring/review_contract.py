@@ -23,6 +23,7 @@ _FIELDS = {
     "object_writes": {"marker", "writer", "helpers", "branches"},
     "object_comparison": {"expect", "helpers"},
     "exception_declaration": {"property"},
+    "optional_value": {"provider", "argument"},
     "boolean_contract": {"inputs", "nulls", "relation", "expected"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},
@@ -63,7 +64,7 @@ _WINDOW = 256
 
 
 def validate(facts, contract):
-    if len(facts)==1 and facts[0] in ("event_requirement","argument_language","argument_transfer","value_schema","object_contract","guarded_range","condition_state","integer_contract","result_use","definition_use","evaluation_gate","expression_reuse","argument_uniqueness","local_scope","switch_dispatch","handler_response","object_writes","object_comparison","exception_declaration","boolean_contract") and type(contract) is dict:
+    if len(facts)==1 and facts[0] in ("event_requirement","argument_language","argument_transfer","value_schema","object_contract","guarded_range","condition_state","integer_contract","result_use","definition_use","evaluation_gate","expression_reuse","argument_uniqueness","local_scope","switch_dispatch","handler_response","object_writes","object_comparison","exception_declaration","optional_value","boolean_contract") and type(contract) is dict:
         _, options = _bind(None, None, None, facts[0], contract)
         return options
     if len(facts)==1 and facts[0]=="text_acceptance" and type(contract) is dict:

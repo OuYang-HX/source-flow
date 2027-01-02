@@ -427,6 +427,9 @@ def select_observations(report, question):
     if name == "exception_declaration":
         from .exception_declaration import check
         return select_question(report,name,question,check)
+    if name == "optional_value":
+        from .optional_value import check
+        return select_question(report,name,question,check)
     if name == "boolean_contract":
         from .boolean_contract import check
         return select_question(report,name,question,check)
