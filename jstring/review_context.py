@@ -440,6 +440,9 @@ def _fact_summary(side: dict) -> dict:
                             fixedCases=list(fact["fixedCases"]),entryLine=fact["entry"]["line"])
             if "conditions" in fact:
                 info.update(conditions=fact["conditions"],guardTests=fact["guardTests"],feasible=fact["feasible"])
+                if fact["conditions"]=="linked":
+                    info["guardSites"] = [dict(file=checked_path(t["site"]["file"]),line=t["site"]["line"])
+                                          for t in fact["guards"]["tests"]]
             if "storage" in fact:
                 info["storage"] = fact["storage"]
             info.update(comparison=fact["comparison"], conditional=True, question=fact["question"],

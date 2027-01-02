@@ -200,6 +200,7 @@ _EXAMPLES = {
                                where=[dict(argument=0, op="starts", value="a")],
                                storage="accumulators", letters="ab", conditions="local")],
     "argument_language": [
+        dict(model="text",selection="argument",question="changes",linkage="snapshot",inputs="open",conditions="linked"),
         dict(model="text",selection="argument",question="changes",linkage="snapshot",inputs="open",receiver="qualified"),
         dict(model="text",selection="argument",question="changes",linkage="snapshot",inputs="open"),
         dict(model="text",selection="argument",question="changes",linkage="snapshot",

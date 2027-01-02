@@ -1,0 +1,111 @@
+"""Conjoin only the guards of the incoming tuple that supplied this word."""
+from .argument_sources import _at
+from .decision_errors import Exhausted
+from .range_program import need
+from .word_conditions import _MAX, combined, local_paths
+
+NOTE = ("acyclic paths in each traversed caller and at the observation, immutable text parameters, "
+        "ordinary total text tests and direct standalone calls, no implicit exceptions")
+
+
+class LinkedPaths:
+    """Mixin for a snapshot query. Each recursive segment has its own scope."""
+    def trace_linked(self,args,contract):
+        self.contract = contract
+        self.stages,self.tests,self.patterns = [],[],[]
+        roots,_ = self.trace_roots(args,True)
+        return roots
+
+    def segment(self,file,unit,roots,argument):
+        sink = not self.active
+        call = roots[0].parent.parent
+        paths = local_paths(self,file,unit,self.contract)
+        paths.slots = {}
+        stage = paths.reach(call)
+        # Include condition-only formals in the *same* caller vector. Keep
+        # their masks out of the value roots returned to the child frame.
+        ids,masks = super().segment(file,unit,(*roots,*paths.slots),argument)
+        n = len(roots)
+        tests = stage["tests"]
+        if len(tests)+len(self.tests)>_MAX or len(self.stages)>=65:
+            raise Exhausted("linked predicate or call limit exceeded")
+        for test in tests:
+            test["node"] = ids[n+test["node"]]
+        self.tests.extend(tests)
+        self.patterns.extend(paths.patterns)
+        # The caller assigns the invocation number immediately upon return.
+        self.stages.append(dict(invocation=None if sink else self.invocations,call=_at(file,call),
+                                owner=_at(file,unit.node),count=len(tests),gate=stage["gate"]))
+        return ids[:n],tuple(sorted({row[:n] for row in masks}))
+
+    def linked_guards(self,options,lang):
+        proof = dict(routes=self.stages,tests=self.tests,
+                     parameters=list(dict.fromkeys(t["node"] for t in self.tests)))
+        return combined(options,proof,self.patterns,lang)
+
+
+class Routes:
+    """Verify stage ownership and project the tests for each chosen call chain."""
+    def __init__(self,nodes,proof):
+        from .review_inputs import _member,_site
+        from .range_links import path
+        need(proof.keys()=={"tests","parameters","routes"},"expected a linked condition table")
+        self.tests,self.stages = proof["tests"],proof["routes"]
+        need(type(self.tests) is list and len(self.tests)<=_MAX and type(self.stages) is list
+             and 1<=len(self.stages)<=65,"invalid linked test count")
+        calls = {}
+        for row in nodes:
+            if row["kind"]=="incoming-parameter":
+                for edge in row["edges"]:
+                    key = edge["invocation"]
+                    need(type(key) is int and calls.setdefault(key,edge["call"])==edge["call"])
+        need(set(calls)==set(range(len(self.stages)-1)),"missing incoming condition")
+        first = 0
+        self.groups = {}
+        for i,stage in enumerate(self.stages):
+            need(type(stage) is dict and stage.keys()=={"call","owner","invocation","gate","count"})
+            call,owner,inv = stage["call"],stage["owner"],stage["invocation"]
+            need(_site(owner) and _member(owner,call) and path(owner["file"])==owner["file"])
+            if i==len(calls):
+                need(inv is None and _member(call,nodes[0]["site"]),"unbound observation guard")
+            else:
+                need(type(inv) is int and inv==i and calls[i]==call,"caller test placed on wrong invocation")
+            gate,n = stage["gate"],stage["count"]
+            need(type(n) is int and 0<=n<=_MAX and first+n<=len(self.tests)
+                 and type(gate) is str and len(gate)==1<<n and "1" in gate and set(gate)<={"0","1"})
+            self.groups[inv] = first,n,gate
+            for test in self.tests[first:first+n]:
+                k,p = test["node"],test["site"]
+                need(type(k) is int and 0<=k<len(nodes) and _member(owner,p) and _member(owner,nodes[k]["site"])
+                     and nodes[k]["site"]["byteOffset"]["end"]<=p["byteOffset"]["start"]
+                     and p["byteOffset"]["end"]<=call["byteOffset"]["start"],"misplaced caller predicate")
+            first += n
+        need(first==len(self.tests),"unbound predicate")
+        # State offsets of all predicates are fixed for the whole snapshot.
+        self.layout = dict(tests=self.tests,parameters=proof["parameters"],gate="1"*(1<<first))
+        self.used = set()
+
+    def select(self,model,reached,visit):
+        # A guard-only formal can itself require an incoming tuple. Consume
+        # the closure before committing masks or counts for this binding.
+        todo = {None,*reached}
+        selected = set()
+        while todo:
+            for inv in todo:
+                selected.add(inv)
+                offset,count,_ = self.groups[inv]
+                for index in range(offset,offset+count):
+                    visit(self.tests[index]["node"])
+            todo = reached-selected
+        self.used.update(selected)
+        active,gate = [],"1"
+        for inv,(offset,count,local) in self.groups.items():
+            if inv in selected and count:
+                active.extend(model.all_guards[offset:offset+count])
+                gate = "".join(gate if bit=="1" else "0"*len(gate) for bit in local)
+        model.spend(len(gate)+len(selected))
+        model.guards,model.gate = active,gate
+        model.guard_parameters = list(dict.fromkeys(k for k,_,_ in active))
+
+    def complete(self):
+        need(self.used==self.groups.keys(),"unused caller predicate group")

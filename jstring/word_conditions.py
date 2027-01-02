@@ -212,7 +212,7 @@ def read_paths(query,file,unit,call,options):
 
 
 def evidence(contract,extra,notes):
-    if "guardInputs" in contract:
+    if "guardInputs" in contract or contract.get("conditions")=="linked":
         extra.update(guardInputs="parameters")
         notes.append(PARAMETERS)
 
@@ -227,7 +227,7 @@ def proof_roots(f,roots):
             return None
         return roots
     if (not has or f["guardInputs"]!="parameters" or PARAMETERS not in f["assumptions"]
-            or f.get("conditions") not in ("local","lengths")):
+            or f.get("conditions") not in ("local","lengths","linked")):
         return None
     keys = guards["parameters"]
     if (type(keys) is not list or len(keys)>_MAX
@@ -246,7 +246,7 @@ def proof_roots(f,roots):
 
 
 def local_paths(query,file,unit,options):
-    if options.get("conditions")=="lengths":
+    if options.get("conditions") in ("lengths","linked"):
         from .word_lengths import LengthPaths
         paths = LengthPaths(query,file,unit)
     else:

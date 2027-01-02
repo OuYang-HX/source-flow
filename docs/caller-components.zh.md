@@ -29,6 +29,22 @@ uv run --no-sync python -m examples.open_caption
 
 `receiver: "qualified"` 也适用于 `argument_sources` 的快照文字返回模型。支持单段名称和成员，假设取成员没有副作用，未推断动态派发。保留实参次序和接收者、成员的身份摘要。改接收者、成员、实参数量或选中的位置都需复核。重用同一接收者名称导致解析不唯一、链式取值、可选调用和计算属性等情况会保留为未知。原生语言仍须满足各自的文本与调用约束。
 
+## 只有一部分输入能到达调用时
+
+同一条规则还可以在 `argument_language` 的快照契约中指定 `"conditions":"linked"`。演示后半段会比较下面两种调用方。
+
+```java
+if (right.equals("rose")) {
+    Palette.paint(right);
+}
+```
+
+调用方的第二个形参依然会出现在 `origins`。只允许一个取值到达时，`variableMasks` 为 `[0]`。把条件改为 `right.equals("rose") || right.equals("blue")` 后，同一形参可以改变标题，掩码变为 `[1]`。不启用条件分析时，两者都按开放输入处理。
+
+每次实参传递把本层条件和上层调用绑定在一起。若输出只读取 `x` 而条件还读取 `y`，`dataMasks` 和 `guardMasks` 可分别查看两者。`guardSites` 列出相关文件和行号。不同调用点约束各自的输入，固定值之间的差异应另用 `text-change` 比较。所有候选路径都不可达时会保留为未知。
+
+首批支持 Java、JavaScript、TypeScript、TSX、ArkTS、Python 和 Go 的独立调用语句、未改写形参、文字相等、部分前后缀和包含判断以及语言对应的长度单位。最多组合八个测试和 64 个调用向量。条件仅覆盖从实参和条件形参实际追到的函数。辅助函数内部的自由分支、循环和隐含异常等仍需复核。
+
 ## 先把查询范围选小
 
 | 希望看到什么 | `argument_sources` 契约 |

@@ -152,7 +152,9 @@ def solve(nodes,roots,proof,*,guards,entry):
         repeats.append(len(repeated))
     if not model.feasible:
         raise Unsupported("no caller tuple reaches the text observation")
-    extra = {} if guards is None else dict(guardTests=len(model.guards),feasible=model.feasible)
+    if model.routes:
+        model.routes.complete()
+    extra = {} if guards is None else dict(guardTests=len(model.all_guards),feasible=model.feasible)
     if masks:
         extra.update(origins=model.inputs.origins,variableMasks=masks,
                      jointOnly=[n==2 and not m for n,m in zip(counts,masks,strict=True)])

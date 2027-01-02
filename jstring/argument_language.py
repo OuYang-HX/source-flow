@@ -15,6 +15,7 @@ from .structure import SyntaxIndexExhausted, enclosing, position
 from .text_automaton import copy_spec, valid
 from .text_components import note
 from .word_effects import solve
+from .word_routes import LinkedPaths
 
 OPEN = "independent arbitrary finite words including empty at open parameters, identical at repeated reads"
 SEQUENCE = "the observer reads all written text arguments in order, with no implicit separators"
@@ -32,8 +33,10 @@ def bind(obj):
         _require(type(chars) is str and 1<=len(chars)<=16 and len(set(chars))==len(chars)
                  and all(not 0xd800<=ord(ch)<=0xdfff for ch in chars),"expected distinct input symbols")
     if "conditions" in obj:
-        _require(type(obj["conditions"]) is str and obj["conditions"] in ("local","lengths"),
-                 "expected local text conditions")
+        _require(type(obj["conditions"]) is str and obj["conditions"] in ("local","lengths","linked"),
+                 "expected local, lengths or linked text conditions")
+        if obj["conditions"]=="linked":
+            _require(obj.get("linkage")=="snapshot","linked conditions require snapshot text linkage")
     if "guardInputs" in obj:
         _require("conditions" in obj and type(obj["guardInputs"]) is str and obj["guardInputs"]=="parameters",
                  "expected parameter guards with local text conditions")
@@ -127,6 +130,10 @@ class _Words(_Snapshot):
         return refs
 
 
+class _Linked(LinkedPaths,_Words):
+    """A snapshot trace with conditions local to each reached caller."""
+
+
 def _encode(ev,nodes,options):
     columns = {c:i for i,c in enumerate(options["alphabet"])}
     default = len(columns)
@@ -208,7 +215,8 @@ def trace(callers,file,node,lang,selection,contract):
         args = (node,)
     require_argument(args[0],lang,bound=contract.get("receiver")=="qualified",current=contract.get("receiver")=="exact")
     unit = callers.unit_for(owner,lang)
-    query = _Words(ArgumentSources(callers),file,unit)
+    model = _Linked if contract.get("conditions")=="linked" else _Words
+    query = model(ArgumentSources(callers),file,unit)
     query.search = None
     if "linkage" in contract:
         from .text_links import Links
@@ -230,7 +238,9 @@ def trace(callers,file,node,lang,selection,contract):
     query.excluded_calls = None
     if selection=="argument":
         query.selected_operand = node
-    if "guardInputs" in contract:
+    if contract.get("conditions")=="linked":
+        roots = query.trace_linked(args,contract)
+    elif "guardInputs" in contract:
         from .word_conditions import trace_with_guards
         roots = trace_with_guards(query,file,unit,args,contract)
     else:
@@ -260,7 +270,9 @@ def describe(callers,file,node,lang,*,contract):
         if text:
             from . import word_identity
             options = dict(contract,alphabet="",initial=0,transitions=[[0]],accepting="0")
-        if "conditions" in contract:
+        if contract.get("conditions")=="linked":
+            options,guards = query.linked_guards(options,lang)
+        elif "conditions" in contract:
             from .word_conditions import extend
             options,guards = extend(query,file,unit,args[0].parent.parent,options)
         proof = _encode(callers.ev,query.nodes,options)
@@ -293,9 +305,11 @@ def describe(callers,file,node,lang,*,contract):
             query.current.evidence(extra,notes)
     if guards is not None:
         from .word_conditions import NOTE,evidence
+        if contract["conditions"]=="linked":
+            from .word_routes import NOTE
         evidence(contract,extra,notes)
         extra.update(conditions=contract["conditions"],guards=guards)
-        if contract["conditions"]=="lengths":
+        if contract["conditions"]=="lengths" or "_lengthUnit" in options:
             from .word_lengths import describe as lengths
             lengths(lang,extra,notes)
         notes.append(NOTE)
@@ -397,7 +411,12 @@ def check(f,side,path):
     guards = None
     if any(k in f for k in ("conditions","guards","feasible","guardTests")):
         from .word_conditions import NOTE
-        if (f.get("conditions") not in ("local","lengths") or type(f.get("guards")) is not dict
+        if f.get("conditions")=="linked":
+            from .word_routes import NOTE
+            if f.get("linkage")!="snapshot" or f.get("guardInputs")!="parameters":
+                return fail
+        if (f.get("conditions") not in ("local","lengths","linked") or type(f.get("guards")) is not dict
+                or ("routes" in f["guards"])!=(f.get("conditions")=="linked")
                 or not all(type(f.get(k)) is int for k in ("feasible","guardTests"))
                 or NOTE not in f["assumptions"]):
             return fail
@@ -430,11 +449,16 @@ def check(f,side,path):
             from .word_lengths import validate as validate_lengths
             if not guards or not validate_lengths(f,side["language"],guards["tests"]):
                 return fail
-        if guards and any(t["site"]["file"]!=path or
+        if guards and "routes" in guards:
+            observed = guards["routes"][-1]["call"]
+            if (observed["file"]!=path or choice=="sequence" and observed!=site
+                    or "observer" in f and observed!=dict(f["observer"]["call"],file=path)):
+                return fail
+        elif guards and any(t["site"]["file"]!=path or
                           t["site"]["byteOffset"]["end"]>site["byteOffset"]["start"]
                           or nodes[t["node"]]["site"]["file"]!=path for t in guards["tests"]):
             return fail
-    except (Exhausted,Unsupported,RecursionError):
+    except (Exhausted,Unsupported,RecursionError,KeyError,TypeError,IndexError,AttributeError):
         return fail
     if (("projectedStates" in f and (type(f["projectedStates"]) is not int or "projectedStates" not in result))
             or any(f.get(k)!=v for k,v in result.items()) or matches(q,result)):

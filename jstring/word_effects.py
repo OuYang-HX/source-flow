@@ -60,8 +60,14 @@ class _Effects:
         self.guards,self.feasible = [],0
         self.projected,self.max_maps = 0,0
         self.partitions = {}
+        self.routes = None
+        if type(guards) is dict and "routes" in guards:
+            from .word_routes import Routes
+            self.routes = Routes(nodes,guards)
+            guards = self.routes.layout
         if guards is not None:
             self.path(guards)
+        self.all_guards = tuple(self.guards)
         self.initial = initial
         self.final = sum(1<<i for i,b in enumerate(flags) if b=="1")
         transformations = proof["generators"]
@@ -184,6 +190,7 @@ class _Effects:
     def forms(self,binding,roots):
         """Bind each incoming argument tuple as a unit before counting uses."""
         code = {}
+        reached = set()
         def visit(i):
             self.spend()
             if i in code:
@@ -191,7 +198,10 @@ class _Effects:
             node = self.nodes[i]
             kind,edges = node.get("kind"),node.get("edges",[])
             if kind=="incoming-parameter":
-                refs = (incoming(edges,binding)["to"],)
+                chosen = incoming(edges,binding)
+                if self.routes:
+                    reached.add(chosen["invocation"])
+                refs = (chosen["to"],)
             elif kind=="literal":
                 _need(not edges and node.get("literalKind")=="string")
                 refs = ()
@@ -216,6 +226,8 @@ class _Effects:
             use(i,1)
         if self.guard_parameters is not None:
             self.data_keys = frozenset(code)
+            if self.routes:
+                self.routes.select(self,reached,visit)
             for key in self.guard_parameters:
                 if key not in self.data_keys:
                     visit(key)
@@ -303,7 +315,9 @@ def solve(nodes,roots,proof,*,guards=None,project=True,entry=None):
         repeats.append(len(repeated))
     if not model.feasible:
         raise Unsupported("no caller tuple reaches the text observation")
-    extra = {} if guards is None else dict(feasible=model.feasible,guardTests=len(model.guards))
+    if model.routes:
+        model.routes.complete()
+    extra = {} if guards is None else dict(feasible=model.feasible,guardTests=len(model.all_guards))
     if model.inputs:
         extra.update(model.inputs.summary())
     if model.projected:

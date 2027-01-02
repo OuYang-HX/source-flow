@@ -81,7 +81,8 @@ def describe(lang, extra, notes):
 
 def validate(fact, lang, tests):
     """Check every length block against one consistent width per input symbol."""
-    if fact.get("conditions") != "lengths":
+    linked = fact.get("conditions")=="linked" and any(t["op"] in ("length-eq","length-min") for t in tests)
+    if fact.get("conditions") != "lengths" and not linked:
         return ("lengthUnit" not in fact and NOTE not in fact["assumptions"]
                 and not any(t["op"] in ("length-eq","length-min") for t in tests))
     unit = fact.get("lengthUnit")

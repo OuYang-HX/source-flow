@@ -32,8 +32,8 @@ FIXED = {**OPEN,"Board.java":b"""class Board {
 MISSING = {k:v for k,v in FIXED.items() if k!="Labels.java"}
 
 
-def summarize(files,rows):
-    group, = review_rules(None,files,rows,plan=PLAN)["groups"]
+def summarize(files,rows,plan=PLAN):
+    group, = review_rules(None,files,rows,plan=plan)["groups"]
     report = group["report"]
     item, = report["items"]
     fact = item["after"]["facts"]["argument_language"]
@@ -50,10 +50,24 @@ def compare(rows):
     return {k:summarize(v,rows) for k,v in (("fixed",FIXED),("open",OPEN),("missing",MISSING))}
 
 
+def with_guards(rows):
+    entry, = PLAN.values()
+    key, = PLAN
+    policy = dict(entry["contract"],conditions="linked")
+    plan = {key:dict(entry,contract=policy)}
+    board = OPEN["Board.java"].replace(b"Palette.paint(right);",
+                                      b'if (right.equals("rose")) { Palette.paint(right); }')
+    files = {**OPEN,"Board.java":board}
+    more = {**files,"Board.java":board.replace(b'right.equals("rose")',
+                                              b'right.equals("rose") || right.equals("blue")')}
+    return dict(withoutConditions=summarize(files,rows),oneChoice=summarize(files,rows,plan),
+                twoChoices=summarize(more,rows,plan))
+
+
 def run():
     with TemporaryDirectory() as folder:
         rows = scan_records(Path(folder),PANEL,RULE)
-    return compare(rows)
+    return {**compare(rows),**with_guards(rows)}
 
 
 if __name__=="__main__":
