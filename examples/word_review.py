@@ -28,12 +28,14 @@ BEFORE = b"""class Palette {
 AFTER = BEFORE.replace(b"ink.equals",b"ink.startsWith",1)
 
 
-def scan_records(folder,source,rule):
+def scan_records(folder,source,rule,*,filename=FILE):
     binary = shutil.which(os.environ.get("AST_GREP","ast-grep"))
     if not binary:
         raise RuntimeError("Set AST_GREP to the ast-grep executable")
-    (folder/FILE).write_bytes(source)
-    result = subprocess.run([str(Path(binary).resolve()),"scan","--rule",str(rule),"--json=stream",FILE],
+    if not filename.endswith(".java") or not filename[:-5].isidentifier():
+        raise ValueError("expected a simple Java file name")
+    (folder/filename).write_bytes(source)
+    result = subprocess.run([str(Path(binary).resolve()),"scan","--rule",str(rule),"--json=stream",filename],
                             cwd=folder,capture_output=True,timeout=30,check=True)
     return [json.loads(line) for line in result.stdout.splitlines()]
 

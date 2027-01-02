@@ -59,7 +59,7 @@ def _check(side, commit, files, records, rows):
 
 
 def validate(data: bytes, pair: GitPair, *, before: bytes | None, after: bytes,
-             before_rows: list | None, after_rows: list) -> dict:
+             before_rows: list | None, after_rows: list, after_changes: bool = False) -> dict:
     """Use the same parsed rows as review, in original order before any filtering."""
     if not isinstance(data, bytes):
         raise ValueError("scan receipt requires JSON bytes")
@@ -70,7 +70,15 @@ def validate(data: bytes, pair: GitPair, *, before: bytes | None, after: bytes,
     if (not isinstance(receipt, dict) or set(receipt) != {"schemaVersion", "before", "after"}
             or type(receipt["schemaVersion"]) is not int or receipt["schemaVersion"] != 1):
         raise ValueError("scan receipt requires schema version 1 and both side fields")
-    rules = _check(receipt["after"], pair.head_id, pair.after, after, after_rows)
+    if type(after_changes) is not bool:
+        raise ValueError("expected a Boolean changed-files switch")
+    sources = pair.after
+    if after_changes:
+        from .review_delta import changed_sources
+        if before is None or before_rows is None or pair.base_id is None:
+            raise ValueError("changed-file receipt requires complete baseline records")
+        sources = changed_sources(pair.before, pair.after)
+    rules = _check(receipt["after"], pair.head_id, sources, after, after_rows)
     if before is None:
         if before_rows is not None or receipt["before"] is not None:
             raise ValueError("scan receipt has unexpected baseline")

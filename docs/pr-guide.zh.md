@@ -1,5 +1,37 @@
 # 用已有 ast-grep 命中检视 PR
 
+## 新版只扫变动文件
+
+假设 CI 已有基线提交的完整 ast-grep 记录 `base.ndjson`，这次只改了辅助函数。先为两版给出同一份检视范围，包含观察点、依赖文件，以及在任一版本出现的新增和删除路径。`files.json` 是相对仓库根目录的路径数组。
+
+```json
+["Palette.java","Brush.java"]
+```
+
+```sh
+source-flow review-scope --base HEAD~1 --head HEAD --files-from files.json
+```
+
+`scan` 列出要在新版重新扫描的文件，`reuse` 列出可沿用基线命中的路径，`removed` 列出删除的文件。用 `--scan-only` 可以只输出 `scan` 的 JSON 数组。命令读取 Git 提交，无需切换工作树。为避免两步之间分支移动，CI 可以使用输出中的两个完整提交 ID。
+
+使用同版本的定位器、语法、规则和配置，对新版提交中 `scan` 的每个文件执行完整文件扫描。结果保存为 `changes.ndjson`。扫描成功且没有命中时，文件可以为空。扫描失败或中断时不能当作零命中使用。随后按原来的捕获或计划运行。
+
+```sh
+source-flow review --base HEAD~1 --head HEAD --files-from files.json \
+  --before base.ndjson --after changes.ndjson --after-changes \
+  --plan examples/palette_change.json --format context-pages
+```
+
+[完整示例](object-sharing.zh.md#只改辅助函数的-pr)可以在本仓库直接运行 `python -m examples.palette_change`。它对两份内存快照运行 ast-grep。旧版两条命中都在 `Palette.java`，新版只扫 `Brush.java` 得到零条命中。还原的两条位置在新版的源码环境里重新分析，仍能发现共享关系、写入和比较结果都发生了变化。
+
+- `--after-changes` 需要两侧记录，支持 `--match`、`--capture`、`--bindings` 和 `--plan`。省略开关时，`--after` 保持原本的完整新版含义。
+- 同路径、字节相同且解析语言一致时才会复用位置。文件内只改一个空格也必须重新提供该文件的全部命中。改名按旧路径删除和新路径新增处理。`.h` 的语言归属改变或无法唯一识别时重新扫描。不能把未变文件的记录再混入增量流。
+- 扫描条件变动、缺少完整基线或包含跨文件匹配规则时，提供两侧的完整扫描。CI 可加入[扫描收据](scan-receipt.zh.md#增量扫描收据)核对路径、提交、规则和原始记录。没有收据时，扫描完整性及规则一致性由调用方保证。
+- 报告 `recordReuse` 记录 `baseRecords`、`changedRecords`、`reusedRecords`、`headRecords` 和新版要扫的文件数 `changedFiles`。`--max-records` 计算基线和还原后的新版两侧总量。`--stats` 中的 `reusedRecords` 指语法命中数，和原来的求解复用数分开。
+- Python 调用 `review` 或 `review_rules` 时传 `after_changes=True`。用 `jstring.review_delta.changed_sources(before, after)` 取得新版扫描范围，用 `scope(pair)` 取得两版路径分类。仅处理显式选中的源码和提供的记录，不会自行发现清单外的新观察点。
+
+## 选择匹配与问题
+
 同一次扫描包含多条规则时，可用 [`review --plan`](../evaluation/quality/mixed_review.md) 按规则选择捕获、问题和队列。两侧各读取一次定位结果，共享语法树。也能[对同一条命中分别检查多个捕获或契约](../evaluation/quality/review_questions.md)。
 
 规则捕获了数组变量时，可在[调用实参处核对序列边界](../evaluation/quality/sequence_argument.md)，用同次调用的另一个实参作为长度。

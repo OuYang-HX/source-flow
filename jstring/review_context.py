@@ -1021,6 +1021,9 @@ def context_pages(report: dict, *, max_bytes: int = 65536, queue: str | None = N
         header["fragmentContext"] = {k:summary[k] for k in ("attempted","shown","observations","budgetLimited")}
     if report.get("explainDifferences") is True:
         header["explainDifferences"] = True
+    if "recordReuse" in report:
+        from .review_delta import checked
+        header["recordReuse"] = checked(report["recordReuse"])
     if "scanReceipt" in report:
         scan = report["scanReceipt"]
         if (type(scan) is not dict or type(scan.get("sides")) is not int or scan["sides"] not in (1, 2)

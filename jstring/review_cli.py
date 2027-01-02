@@ -24,6 +24,8 @@ def add_review(commands):
     cmd.add_argument("--head", default="HEAD", help="exact head commit (default HEAD)")
     cmd.add_argument("--before", metavar="FILE", help="baseline JSON/NDJSON for paired comparison")
     cmd.add_argument("--after", metavar="FILE", help="head JSON/NDJSON (default stdin)")
+    cmd.add_argument("--after-changes", action="store_true",
+                     help="read complete baseline hits and only changed or added files' head hits under the same rules")
     cmd.add_argument("--scan-receipt", metavar="FILE",
                      help="check a producer's completion declaration against Git blobs and raw records")
     mapping = cmd.add_mutually_exclusive_group(required=True)
@@ -124,6 +126,8 @@ def _run(args) -> int:
         raise ValueError("--plan supplies its own facts, contracts and queues without alignments")
     if args.cache_dir is not None and not args.units:
         raise ValueError("--cache-dir requires --units")
+    if args.after_changes and (args.units or args.base is None or args.before is None):
+        raise ValueError("--after-changes requires --base and --before with explicit matches")
     if args.units and args.scan_receipt is not None:
         raise ValueError("--scan-receipt requires explicit matches")
     if args.units and (args.before is not None or args.after is not None):
@@ -242,19 +246,19 @@ def _run(args) -> int:
         if args.before is not None:
             before_bytes, earlier = collected(args.before, args.max_records - len(current))
         receipt = validate(data, pair, before=before_bytes, after=after_bytes,
-                           before_rows=earlier, after_rows=current)
+                           before_rows=earlier, after_rows=current, after_changes=args.after_changes)
         del data, before_bytes, after_bytes
     stats = {} if args.stats else None
     if args.plan is not None:
         from .review_plan import review_rules, context_json, context_pages
         report = review_rules(pair.before if args.base is not None else None, pair.after, current,
-                              plan=plan, before_records=earlier, include_values=args.include_values,
+                              plan=plan, before_records=earlier, include_values=args.include_values, after_changes=args.after_changes,
                               max_records=args.max_records, explain_differences=args.explain_differences,
                               pair_by_context=args.pair_by_context, pair_by_anchor=args.pair_by_anchor, fragment_context=args.fragment_context, stats=stats, java_index=args.java_index,
                               incremental_syntax=args.incremental_syntax, pending_only=args.format!="report")
     else:
         report = review(pair.before if args.base is not None else None, pair.after,
-                        current, facts=args.facts, contract=contract, before_records=earlier,
+                        current, facts=args.facts, contract=contract, before_records=earlier, after_changes=args.after_changes,
                         captures=captures, whole_match=args.match, include_values=args.include_values,
                         max_records=args.max_records, align_text_parameters=args.align_text_parameters,
                         align_text_origins=args.align_text_origins,

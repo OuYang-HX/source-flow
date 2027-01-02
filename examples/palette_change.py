@@ -41,9 +41,7 @@ def compare(records):
 
 
 def run():
-    with TemporaryDirectory() as folder:
-        records = scan_records(Path(folder), BEFORE[FILE], RULE)
-    return compare(records)
+    return _scan(False)
 
 
 def summary(batch):
@@ -59,5 +57,23 @@ def summary(batch):
     return result
 
 
+def run_delta():
+    return _scan(True)
+
+
+def _scan(delta):
+    from jstring.review_delta import changed_sources
+
+    with TemporaryDirectory() as folder:
+        def hits(files):
+            return [row for name,src in files.items()
+                    for row in scan_records(Path(folder),src,RULE,filename=name)]
+
+        baseline = hits(BEFORE)
+        updates = hits(changed_sources(BEFORE, AFTER) if delta else AFTER)
+    return review_rules(BEFORE, AFTER, updates, before_records=baseline, plan=PLAN, after_changes=delta)
+
+
 if __name__ == "__main__":
-    print(json.dumps(summary(run()), indent=2, sort_keys=True))
+    batch = run_delta()
+    print(json.dumps(dict(positions=batch["recordReuse"], pending=summary(batch)), indent=2, sort_keys=True))

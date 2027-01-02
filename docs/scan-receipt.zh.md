@@ -31,6 +31,23 @@ source-flow review --base HEAD~1 --head HEAD --match \
 
 若只提供当前侧的记录，把收据的 `before` 设为 JSON `null`，并省略 `--before`。即使指定了 `--base`，此时也只核对当前侧。若提供了基线记录，即便命中数为零，也必须填写基线侧对象。
 
+## 增量扫描收据
+
+搭配 [`--after-changes`](pr-guide.zh.md#新版只扫变动文件) 时，`before` 仍绑定完整基线，`after` 只绑定必须重扫的新版文件和本次扫描输出。生产者在所有目标都扫描成功后构造下列对象。`rules` 是两次定位使用的相同规则和配置摘要。
+
+```python
+from jstring.review_delta import changed_sources
+
+targets = changed_sources(pair.before, pair.after)
+receipt = {
+    "schemaVersion": 1,
+    "before": completed_side(pair.base_id, pair.before, before_bytes, rules),
+    "after": completed_side(pair.head_id, targets, changes_bytes, rules),
+}
+```
+
+未变文件的旧命中由工具校验并合并，不能再写入 `changes_bytes`。收据核对的是生产者提供的声明和输入一致性，无法证明外部扫描器本身没有遗漏。
+
 ## 格式与边界
 
 收据为单个 UTF-8 JSON 对象，顶层只含整数 `schemaVersion`（值为 1）、`before` 和必填对象 `after`。任何层级都不能有重复键。每侧对象恰含以下字段，所有 SHA-256 均用 64 位小写十六进制表示。

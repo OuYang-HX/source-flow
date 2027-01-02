@@ -720,9 +720,11 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
            whole_match: bool = False, align_text_parameters: bool = False, align_text_origins: bool = False,
            explain_differences: bool = False, pair_by_context: bool = False, pair_by_anchor: bool | str = False,
            align_boolean_inputs: bool = False, align_observations: bool = False,
-           fragment_context: bool = False) -> dict:
+           fragment_context: bool = False, after_changes: bool = False) -> dict:
     """Compare explicit records or, when omitted, functions from the supplied files.
 
+    With after_changes, provide complete baseline matches and rescan every
+    added or edited head file under the same rules. Reuse only stable hits.
     None as the base selects a full snapshot. With only head records, project
     unchanged head ranges. Only paired records can establish disappeared matches.
     An explicit cache_dir enables a bounded, value-free cache for unit reviews.
@@ -788,6 +790,14 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
     # parsing and position mapping on the same immutable byte strings.
     before = None if before is None else dict(before)
     after = dict(after)
+    if type(after_changes) is not bool:
+        raise TypeError("after_changes must be a boolean")
+    reuse = None
+    if after_changes:
+        from .review_delta import complete
+        before_records, after_records, reuse = complete(before, after, before_records, after_records, max_records)
+        if stats is not None:
+            stats["reusedRecords"] = reuse["reusedRecords"]
     if type(contract) is dict:
         contract = contract.copy()
     if after_records is None:
@@ -853,21 +863,26 @@ def review(before: Sources | None, after: Sources, after_records: Iterable[dict]
         head = base.updated(after) if changed else base
     if indexed is None and mode == "units" and len(changed) < len(files):
         indexed = {}
-    old = None
+    # Validate copied matches at their origin so that stale bytes are
+    # attributed to the baseline, even when the head scan found nothing.
+    old = _read(before_records, captures, before, base, "before", max_records) if after_changes else None
     new = (_units(head, after, max_records, indexed=indexed) if mode == "units"
            else _read(after_records, captures, after, head, "after", max_records))
     if mode == "units":
         old = _units(base, before, max_records - len(new), indexed=indexed)
         del indexed
         _outside_units(base, head, before, after, old, new, changed, max_records, maps)
-    elif mode == "paired":
+    elif mode == "paired" and old is None:
         old = _read(before_records, captures, before, base, "before", max_records - len(new))
-    return _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,fragments=fragment_context,
+    result = _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,fragments=fragment_context,
                    contract=contract,stats=stats,incremental_syntax=incremental_syntax,
                    pair_by_context=pair_by_context,pair_by_anchor=pair_by_anchor,explain_differences=explain_differences,
                    pending_only=pending_only,include_values=include_values,cache_dir=cache_dir,
                    max_records=max_records,alignment=alignment,boolean=boolean,
                    projection=projection,origins=origins)
+    if reuse is not None:
+        result["recordReuse"] = reuse
+    return result
 
 
 def _finish(before,after,base,head,files,changed,mode,maps,old,new,selected,*,

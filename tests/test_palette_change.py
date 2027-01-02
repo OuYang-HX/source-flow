@@ -28,4 +28,8 @@ class PaletteChange(TestCase):
                     self.assertTrue(b["expected"])
                     self.assertFalse(b["actual"])
         if shutil.which(os.environ.get("AST_GREP", "ast-grep")):
-            self.assertEqual(demo.summary(demo.run()), demo.summary(batch))
+            full, delta = demo.run(), demo.run_delta()
+            self.assertEqual(demo.summary(full), demo.summary(batch))
+            self.assertEqual(delta.pop("recordReuse"), dict(baseRecords=2, changedRecords=0, reusedRecords=2,
+                                                           headRecords=2, changedFiles=1))
+            self.assertEqual(delta, full)

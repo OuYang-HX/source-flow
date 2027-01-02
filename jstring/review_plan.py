@@ -121,7 +121,7 @@ def _compile(plan):
 def review_rules(before,after,after_records,*,plan,before_records=None,max_records=2048,
                  java_index="syntax",incremental_syntax=False,pending_only=False,
                  pair_by_context=False,pair_by_anchor=False,explain_differences=False,include_values=False,stats=None,
-                 fragment_context=False):
+                 fragment_context=False,after_changes=False):
     """Apply a ruleId-to-question map to explicit records in one or two revisions.
 
     Unknown rule IDs and invalid ranges fail the whole request. The two sides
@@ -138,10 +138,16 @@ def review_rules(before,after,after_records,*,plan,before_records=None,max_recor
     if type(max_records) is not int or max_records<=0:
         raise ValueError("expected a positive record limit")
     if not all(type(x) is bool for x in (incremental_syntax,pending_only,pair_by_context,
-                                          explain_differences,include_values,fragment_context)):
+                                          explain_differences,include_values,fragment_context,after_changes)):
         raise TypeError("review switches must be booleans")
     mode = "snapshot" if before is None else "mapped" if before_records is None else "paired"
     before,after = {} if before is None else dict(before),dict(after)
+    reuse = None
+    if after_changes:
+        from .review_delta import complete
+        before_records, after_records, reuse = complete(before, after, before_records, after_records, max_records)
+        if stats is not None:
+            stats["reusedRecords"] = reuse["reusedRecords"]
     routes,groups = _compile(plan)
     if mode!="paired" and any(g.queue=="text-change" for g in groups):
         raise ValueError("text-change requires paired ast-grep records")
@@ -154,7 +160,8 @@ def review_rules(before,after,after_records,*,plan,before_records=None,max_recor
     head = base.updated(after) if changed else base
     total = queries = 0
     active = set()
-    for side,rows,source,ev in (("after",after_records,after,head),("before",before_records,before,base)):
+    sides = (("after",after_records,after,head),("before",before_records,before,base))
+    for side,rows,source,ev in reversed(sides) if after_changes else sides:
         if rows is None:
             continue
         for i,row in enumerate(rows,1):
@@ -215,13 +222,16 @@ def review_rules(before,after,after_records,*,plan,before_records=None,max_recor
               for file in sorted(sources) if (error:=ev.source_error(file))]
     items = sum(statuses.values())
     return dict(schemaVersion=1,kind="rule-plan",mode=mode,records=total,groups=results,
+                **({"recordReuse":reuse} if reuse is not None else {}),
                 **({"queries":queries} if multi else {}),
                 unusedRules=[name for name in routes if name not in active],sourceErrors=errors,
                 summary=dict(total=items,needsReview=items-statuses["unchanged"],byStatus=dict(statuses)))
 
 
 def _header(batch):
-    return dict(schemaVersion=1,kind="rule-plan",mode=batch["mode"],records=batch["records"],
+    from .review_delta import checked
+    extra = {"recordReuse":checked(batch["recordReuse"])} if "recordReuse" in batch else {}
+    return dict(**extra,schemaVersion=1,kind="rule-plan",mode=batch["mode"],records=batch["records"],
                 summary=batch["summary"],sourceErrorCount=len(batch["sourceErrors"]),
                 groupCount=len(batch["groups"]),unusedRuleCount=len(batch["unusedRules"]),
                 **{k:batch[k] for k in ("base","head","queries") if k in batch})

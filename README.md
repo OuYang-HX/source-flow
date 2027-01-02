@@ -1,4 +1,4 @@
-# source-flow 0.321.0
+# source-flow 0.322.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -82,7 +82,7 @@ uv run --no-sync python -m jstring review --base HEAD --head HEAD \
 
 默认先验证各页，再逐页写出。`--format context-pages --spool-pages` 允许较大输出暂存到系统临时目录，适合能接受本地临时文件的环境。
 
-安装命令行入口后可用 `source-flow` 或 `jstring`。详见 [PR 接入、输出格式与性能](evaluation/review.md)。检视范围由命中记录和显式文件清单共同决定。工具不会自动查找所有受影响的调用方。
+安装命令行入口后可用 `source-flow` 或 `jstring`。详见 [PR 接入、输出格式与性能](evaluation/review.md)。已有完整的基线记录时，可以[只扫描新版有变化的文件](docs/pr-guide.zh.md#新版只扫变动文件)，未改调用点仍会参与判定。范围由命中和显式文件清单共同决定，工具不会自动补齐清单之外的调用方。
 
 ## 看一次跨文件的对象变化
 
@@ -624,6 +624,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.322 PR 增量命中](docs/pr-guide.zh.md#新版只扫变动文件) 用 `review-scope` 列出新版要扫的文件，用 `review --after-changes` 接上已有基线，保留未改调用处的跨文件影响。
 
 [0.321 条件跨过程传递](docs/object-sharing.zh.md#把开关传给辅助函数) 在同一组输入下追踪多次调用及提前返回，列出触发共享和写入的输入。
 

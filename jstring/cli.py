@@ -163,6 +163,8 @@ def main(argv=None) -> int:
                              help="override extension detection for the input file(s)")
     from .review_cli import add_review
     add_review(commands)
+    from .review_delta import add_scope
+    add_scope(commands)
     args = parser.parse_args(argv)
     if args.command == "decide":
         from .decide_cli import run
@@ -182,7 +184,7 @@ def main(argv=None) -> int:
             from .capabilities import capabilities
             print(json.dumps(capabilities(args.fact), sort_keys=True))
             return 0
-        if args.command == "review":
+        if args.command in ("review", "review-scope"):
             return args.run(args)
         inspector = None
         facts = None
