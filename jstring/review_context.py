@@ -192,6 +192,13 @@ def _fact_summary(side: dict) -> dict:
                 if fact["policy"]["helpers"]=="snapshot":
                     from .range_links import context
                     context(fact,info)
+        if name == "result_use" and fact["complete"]:
+            info.update(conditional=True,comparison=fact["comparison"],property=fact["policy"]["property"],
+                        checkLines=[s["line"] for s in fact["checks"][:8]],
+                        uncheckedExits=[dict(line=s["line"],kind=s["kind"]) for s in fact["uncheckedExits"][:8]],
+                        copies=len(fact["copies"]),statesExplored=fact["states"],
+                        uncheckedPathLines=[fact["events"][p]["at"]["line"] for p in fact["uncheckedPath"][:12]],
+                        omittedPathSteps=max(0,len(fact["uncheckedPath"])-12))
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

@@ -710,6 +710,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "integer_contract":
         from .integer_contract import bind, describe
         return describe, bind(obj)
+    if fact == "result_use":
+        from .result_use import bind, describe
+        return describe, bind(obj)
     if fact == "boolean_contract":
         from .boolean_contract import bind, describe
         return describe, bind(obj)

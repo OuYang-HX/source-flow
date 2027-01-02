@@ -114,6 +114,9 @@ def _incomplete(facts, reason):
     if "integer_contract" in result:
         from .integer_contract import unknown
         result["integer_contract"] = unknown(reason)
+    if "result_use" in result:
+        from .result_use import unknown
+        result["result_use"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -721,6 +724,9 @@ class Inspector:
         if key == "integer_contract":
             from .integer_contract import unknown
             return unknown("expected finite integer inputs and joint argument constraints")
+        if key == "result_use":
+            from .result_use import unknown
+            return unknown("select one call and an explicit result checking requirement")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")
