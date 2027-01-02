@@ -153,6 +153,9 @@ def _incomplete(facts, reason):
     if "definite_assignment" in result:
         from .definite_assignment import unknown
         result["definite_assignment"] = unknown(reason)
+    if "text_window" in result:
+        from .text_window import unknown
+        result["text_window"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -799,6 +802,9 @@ class Inspector:
         if key == "definite_assignment":
             from .definite_assignment import unknown
             return unknown("expected an initialization requirement on an argument")
+        if key == "text_window":
+            from .text_window import unknown
+            return unknown("expected an explicit text window requirement")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")

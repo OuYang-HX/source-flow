@@ -206,12 +206,36 @@ def _assignment(f, side, file):
     return dict(status="witness", paths=paths, omitted=len(groups)-len(paths))
 
 
+def _window(f, side, file):
+    from .text_window import verified
+    verified(f, side, file)
+    rows = f["nodes"]
+    @lru_cache(None)
+    def paths(idx):
+        node = rows[idx]
+        op = node["op"]
+        if op == "text":
+            return 1, [(_hop("literal", node["site"]),)]
+        links = {"cut":("source",), "read":("source",), "define":("value",), "add":("left","right")}
+        count, result = 0, []
+        for key in links[op]:
+            n, tails = paths(node[key])
+            count = min(_TOTAL, count+n)
+            result.extend((_hop(op, node["site"]), *tail) for tail in tails[:_PATHS-len(result)])
+        return count, result
+    count, trails = paths(f["root"])
+    return dict(status="structural", paths=[_route(list(h)) for h in trails],
+                omitted=count-len(trails), **({"atLeast":True} if count == _TOTAL else {}))
+
+
 def _explanation(name, f, item, side_name):
     side, file = item[side_name], item["file"]
     if name == "argument_sources" and f.get("paths"):
         return _written(f, side, file)
     if f.get("complete") is not True:
         return dict(status="unknown", paths=[], omitted=0)
+    if name == "text_window":
+        return _window(f, side, file)
     if name == "definite_assignment":
         return _assignment(f, side, file)
     if name == "optional_value":
@@ -228,7 +252,7 @@ def attach(data, item):
             continue
         side = item[side_name]
         for name, f in side.get("facts", {}).items():
-            if not (name in _GRAPHS and "nodes" in f or name in ("optional_value", "definite_assignment")
+            if not (name in _GRAPHS and "nodes" in f or name in ("optional_value", "definite_assignment", "text_window")
                     or name == "argument_sources" and "paths" in f):
                 continue
             info = data[side_name]["facts"][name]

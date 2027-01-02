@@ -95,6 +95,11 @@ _EXAMPLES = {
     "definite_assignment": [
         dict(argument=0, inputs="zero", expect="written"),
         dict(argument=0, inputs="booleans", expect="initialized")],
+    "text_window": [
+        dict(expect="complete", argument=0),
+        dict(expect="whole-characters", argument=0),
+        dict(expect="complete", argument=0, prefix="clip"),
+        dict(expect="complete", dialect="sqlite")],
     "boolean_contract": [
         dict(inputs="parameters",relation="truth",expected=["and",["input",0],["input",1]]),
         dict(inputs="columns",nulls="possible",relation="where",expected=["is",["input",0],True])],

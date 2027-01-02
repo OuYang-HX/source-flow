@@ -754,6 +754,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "definite_assignment":
         from .definite_assignment import bind, describe
         return describe, bind(obj)
+    if fact == "text_window":
+        from .text_window import bind, describe
+        return describe, bind(obj)
     if fact == "boolean_contract":
         from .boolean_contract import bind, describe
         return describe, bind(obj)

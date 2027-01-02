@@ -1,4 +1,4 @@
-# source-flow 0.327.0
+# source-flow 0.328.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -625,6 +625,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.328 切片的内容与边界](docs/text-window.zh.md) 用 11 种语法核对原始和保留长度，单独识别 UTF‑8、UTF‑16 切点是否落在字符内部。
 
 [0.327 可空值的调用来源](docs/optional-value.zh.md#从形参倒查多处调用) 按实参位置反查同文件或跨文件入口。每条调用路径单独解释来源和可达组合，支持重复传参、嵌套转发和返回值选择。
 

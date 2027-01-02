@@ -277,6 +277,9 @@ def _fact_summary(side: dict) -> dict:
         if name == "definite_assignment" and fact["complete"]:
             from .definite_assignment import brief as assignment_brief
             assignment_brief(fact, info)
+        if name == "text_window" and fact["complete"]:
+            from .text_window import brief as window_brief
+            window_brief(fact, info)
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",
