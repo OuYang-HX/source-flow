@@ -481,8 +481,9 @@ def _fact_summary(side: dict) -> dict:
             if any(fact["transferred"]):
                 index = fact["transferred"].index(True)
                 info["example"] = dict(row=index, origins=fact["origins"][index])
-        if (name in ("argument_sources","argument_language") and fact.get("complete")
-                and fact.get("storage")=="accumulators"):
+        if (fact.get("storage")=="accumulators" and "nodes" in fact
+                and (name=="argument_sources" or name=="argument_language" and fact.get("complete")
+                     and fact.get("writes")=="snapshot")):
             from .accumulator_writes import context as writer_context
             writer_context(fact,info)
         if name == "argument_language" and fact["complete"]:

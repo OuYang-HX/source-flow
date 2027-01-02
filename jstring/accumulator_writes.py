@@ -261,11 +261,11 @@ def extra_sites(row):
 def context(fact,info):
     """Expose bounded writer locations without copying input text or literal values."""
     from .range_links import path
-    items = [n for n in fact["nodes"] if n["kind"]=="text-join"]
+    items = [n for n in fact["nodes"] if n.get("kind")=="text-join"]
     info.update(storage="accumulators",textAssemblies=len(items))
     if "writes" not in fact:
         return
-    events = [event for n in items for event in n["storageEvents"] if event["action"]=="writer"]
+    events = [event for n in items for event in n.get("storageEvents",[]) if event.get("action")=="writer"]
     info.update(writes=fact["writes"],writerEvents=len(events))
     if fact["writes"]=="snapshot":
         seen = {}
