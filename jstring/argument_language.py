@@ -62,6 +62,10 @@ def bind(obj):
     if any(k in obj for k in ("entry","entryFile","inputMask")):
         from .word_influence import options as named
         options.update(named({k:v for k,v in obj.items() if k not in options or k=="question"}))
+    if "joins" in obj:
+        _require(obj["joins"]=="paths" and options.get("inputs")=="open" and options.get("conditions")=="linked",
+                 "expected joins paths with linked conditions and open text inputs")
+        options.update(joins="paths",identity="joint")
     if "identity" in obj:
         _require(type(obj["identity"]) is str and obj["identity"]=="joint" and obj.get("model")=="text"
                  and "conditions" in options and ("inputMask" in options or "inputs" in options) and obj["question"]=="changes",
@@ -288,6 +292,10 @@ def describe(callers,file,node,lang,*,contract):
     extra,notes = {},[]
     if text:
         notes.append(word_identity.NOTE)
+        if "joins" in contract:
+            from .word_branches import NOTE as branch_note
+            extra["joins"] = "paths"
+            notes.append(branch_note)
         if "identity" in contract:
             from .joint_words import NOTE as joint_note
             from .shape_schema import digest
@@ -384,7 +392,8 @@ def check(f,side,path):
     from .word_conditions import proof_roots
     all_roots = proof_roots(f,roots)
     if (all_roots is None or not _site(nodes[0].get("site"))
-            or _graph(f,path,nodes[0]["site"]["byteOffset"],dependency=True,roots=all_roots)):
+            or _graph(f,path,nodes[0]["site"]["byteOffset"],dependency=True,roots=all_roots,
+                      agreement=f.get("joins")=="paths")):
         return fail
     if f.get("receiver")=="qualified" or "observer" in f:
         from .text_targets import target_key
@@ -436,6 +445,12 @@ def check(f,side,path):
             if (f.get("identity")!="joint" or f["model"]!="text" or guards is None
                     or "joint" not in proof or joint_note not in f["assumptions"]
                     or f.get("identityTag")!=digest([proof,guards,roots,f["policy"]])):
+                return fail
+        has_flow = bool(guards and any("flow" in s for s in guards.get("routes",[])))
+        if has_flow or "joins" in f:
+            from .word_branches import NOTE as branch_note
+            if (not has_flow or f.get("joins")!="paths" or f.get("inputs")!="open"
+                    or f.get("identity")!="joint" or branch_note not in f["assumptions"]):
                 return fail
         if f["model"]=="text":
             from . import word_identity

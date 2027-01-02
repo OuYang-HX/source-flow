@@ -15,19 +15,36 @@ class LinkedPaths:
     def trace_linked(self,args,contract):
         self.contract = contract
         self.stages,self.tests,self.patterns = [],[],[]
+        self.branch_programs = {}
         roots,_ = self.trace_roots(args,True)
         return roots
+
+    def writes(self,node):
+        refs = super().writes(node)
+        if self.branch is not None and len(refs)>1:
+            self.branch.record(self,node,refs)
+        return refs
 
     def segment(self,file,unit,roots,argument):
         sink = not self.active
         call = roots[0].parent.parent
         paths = local_paths(self,file,unit,self.contract)
         paths.slots = {}
-        stage = paths.reach(call)
+        branch = self.branch = None
+        if "joins" in self.contract:
+            from .word_branches import Prefix
+            branch = self.branch = Prefix(paths,call)
+            stage = branch.stage
+        else:
+            stage = paths.reach(call)
         # Include condition expressions in the *same* caller vector. Keep
         # their masks out of the value roots returned to the child frame.
         ids,masks = super().segment(file,unit,(*roots,*paths.slots),argument)
         n = len(roots)
+        extra = {}
+        if branch:
+            program = self.branch_programs.setdefault(ids,branch.program)
+            extra["flow"] = program
         tests = stage["tests"]
         if len(tests)+len(self.tests)>_MAX or len(self.stages)>=65:
             raise Exhausted("linked predicate or call limit exceeded")
@@ -37,7 +54,7 @@ class LinkedPaths:
         self.patterns.extend(paths.patterns)
         # The caller assigns the invocation number immediately upon return.
         self.stages.append(dict(invocation=None if sink else self.invocations,call=_at(file,call),
-                                owner=_at(file,unit.node),count=len(tests),gate=stage["gate"]))
+                                owner=_at(file,unit.node),count=len(tests),gate=stage["gate"],**extra))
         return ids[:n],tuple(sorted({row[:n] for row in masks}))
 
     def linked_guards(self,options,lang):
@@ -63,9 +80,14 @@ class Routes:
                     need(type(key) is int and calls.setdefault(key,edge["call"])==edge["call"])
         need(set(calls)==set(range(len(self.stages)-1)),"missing incoming condition")
         first = 0
-        self.groups = {}
+        self.groups,self.choices,self.activations = {},{},{}
+        self.joined = "flow" in self.stages[0]
+        fields = {"call","owner","invocation","gate","count"}
+        if self.joined:
+            fields.add("flow")
+        steps = 0
         for i,stage in enumerate(self.stages):
-            need(type(stage) is dict and stage.keys()=={"call","owner","invocation","gate","count"})
+            need(type(stage) is dict and stage.keys()==fields)
             call,owner,inv = stage["call"],stage["owner"],stage["invocation"]
             need(_site(owner) and _member(owner,call) and path(owner["file"])==owner["file"])
             if i==len(calls):
@@ -76,6 +98,12 @@ class Routes:
             need(type(n) is int and 0<=n<=_MAX and first+n<=len(self.tests)
                  and type(gate) is str and len(gate)==1<<n and "1" in gate and set(gate)<={"0","1"})
             self.groups[inv] = first,n,gate
+            if self.joined:
+                from .word_branches import verify
+                steps += len(stage["flow"]["steps"])
+                if steps>1024:
+                    raise Exhausted("linked text prefix limit exceeded")
+                self.choices[inv],self.activations[inv] = verify(stage,nodes,self.tests[first:first+n])
             for test in self.tests[first:first+n]:
                 k,p = test["node"],test["site"]
                 need(type(k) is int and 0<=k<len(nodes) and _member(owner,p) and _member(owner,nodes[k]["site"])
@@ -93,6 +121,9 @@ class Routes:
         # State offsets of all predicates are fixed for the whole snapshot.
         self.layout = dict(tests=self.tests,parameters=proof["parameters"],gate="1"*(1<<first))
         self.used = set()
+        if self.joined:
+            needed = {i for i,node in enumerate(nodes) if node["kind"]=="read" and len(node["edges"])>1}
+            need(needed==set().union(*self.choices.values()),"missing or unmatched joined reads")
 
     def select(self,model,reached,visit):
         # A guard-only formal can itself require an incoming tuple. Consume
@@ -108,7 +139,13 @@ class Routes:
             todo = reached-selected
         self.used.update(selected)
         active,gate = [],"1"
+        model.joined_reads,model.test_reach = {},[]
         for inv,(offset,count,local) in self.groups.items():
+            if inv in selected and self.joined:
+                model.test_reach.extend((len(active),bits,len(local)-1) for bits in self.activations[inv])
+                for key,table in self.choices[inv].items():
+                    need(key not in model.joined_reads,"overlapping text choice frames")
+                    model.joined_reads[key] = len(active),table
             if inv in selected and count:
                 active.extend(model.all_guards[offset:offset+count])
                 gate = "".join(gate if bit=="1" else "0"*len(gate) for bit in local)

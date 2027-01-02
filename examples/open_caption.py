@@ -64,10 +64,29 @@ def with_guards(rows):
                 twoChoices=summarize(more,rows,plan))
 
 
+def joined(rows):
+    plan = parse(RULE.with_name("joined_caption.json").read_bytes())
+    board = b"""class Board {
+    static void draw(String right) {
+        String first = "w";
+        String second = "ave";
+        if (right.equals("sea")) {
+            first = "wa";
+            second = "ve";
+        }
+        Palette.paint(first + second);
+    }
+}
+"""
+    files = {**OPEN,"Board.java":board}
+    changed = {**files,"Board.java":board.replace(b'"ave"',b'"ide"')}
+    return dict(sameAfterJoin=summarize(files,rows,plan),changesAtJoin=summarize(changed,rows,plan))
+
+
 def run():
     with TemporaryDirectory() as folder:
         rows = scan_records(Path(folder),PANEL,RULE)
-    return {**compare(rows),**with_guards(rows)}
+    return {**compare(rows),**with_guards(rows),**joined(rows)}
 
 
 if __name__=="__main__":

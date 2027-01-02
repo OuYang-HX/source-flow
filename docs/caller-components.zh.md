@@ -60,6 +60,26 @@ static void draw(String title, String other) {
 
 支持 Java、JavaScript、TypeScript、TSX、ArkTS、Python 和 Go 的独立调用语句、形参和局部文本、文字相等、部分前后缀和包含判断以及语言对应的长度单位。最多组合八个测试和 64 个调用向量。条件仅覆盖从实参和条件形参实际追到的函数。辅助函数内部的自由分支、循环和隐含异常等仍需复核。
 
+### 两个分支都改写同一变量
+
+把 [现成计划](../examples/joined_caption.json) 和 [绘图规则](../examples/open_caption.yml) 一起使用。已有规则可把计划中的规则 ID 和 `capture` 换成自己的名称。此查询对快照中的开放文本输入使用 `"conditions":"linked","joins":"paths"`，同时启用联合文本比较。
+
+```java
+String first = "w";
+String second = "ave";
+if (right.equals("sea")) {
+    first = "wa";
+    second = "ve";
+}
+Palette.paint(first + second);
+```
+
+同一个分支里的两次写入必须一起取用。两条路径分别给出 `"w" + "ave"` 和 `"wa" + "ve"`，观察到的标题相同。把 `"ave"` 改成 `"ide"` 后，输入只参与条件判断，仍能改变标题。可直接运行 `uv run --no-sync python -m examples.open_caption` 查看 `sameAfterJoin` 和 `changesAtJoin`。
+
+工具按声明和控制流确定每次读取来自哪一次赋值，保留提前返回的影响。上游分支决定的文本还可以在本层或下游重新检查。`joinedReads` 记录读取位置和候选写入所在行。单条路线中的 `dataMasks` 描述参与计算的开放输入，`guardMasks` 描述参与条件的输入，`variableMasks` 描述哪些输入可以独立改变结果。相同固定结果可推迟此项检视，受条件影响的结果仍会留队。
+
+适用于上述七种过程语法的无环前缀和可确定的赋值。最多组合八个谓词。循环、隐式转换、未确认的写入及无法比较的开放文本组合保留为未知。推迟仅表示在约定的输入模型和已提供调用路径内证明文本不变。
+
 ## 先把查询范围选小
 
 | 希望看到什么 | `argument_sources` 契约 |

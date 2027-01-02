@@ -491,6 +491,17 @@ def _fact_summary(side: dict) -> dict:
                     operands = [fact["nodes"][t["node"]] for t in fact["guards"]["tests"]]
                     writes = [edge["definition"] for part in operands if part["kind"]=="read"
                               for edge in part["edges"] if "definition" in edge]
+                    if fact.get("joins")=="paths":
+                        items = []
+                        for stage in fact["guards"]["routes"]:
+                            flow = stage["flow"]
+                            for read in flow["reads"]:
+                                loc = fact["nodes"][read["node"]]["site"]
+                                offsets = read["definitions"]
+                                lines = [flow["steps"][d]["site"]["line"] for d in offsets]
+                                items.append(dict(file=checked_path(loc["file"]),line=loc["line"],
+                                                  definitionLines=sorted(lines)))
+                        info.update(joins="paths",joinedReads=items[:8],omittedJoins=max(0,len(items)-8))
                     if writes:
                         info["guardWrites"] = [dict(file=checked_path(w["file"]),line=w["line"]) for w in writes]
             if "storage" in fact:

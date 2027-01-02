@@ -143,10 +143,16 @@ def solve(nodes,roots,proof,*,guards,entry):
     counts,fixed,repeats = [],[],[]
     masks = []
     for code,repeated in vectors(model,roots,"word identity"):
-        number,groups = model.cardinality(code,roots)
-        if entry.get("inputs")=="open":
-            from .open_words import independent
-            masks.append(independent(model,code,roots,number))
+        if model.routes and model.routes.joined:
+            from .choice_words import solve as choices
+            _need(entry.get("inputs")=="open")
+            number,groups,changing = choices(model,code,roots)
+            masks.append(changing)
+        else:
+            number,groups = model.cardinality(code,roots)
+            if entry.get("inputs")=="open":
+                from .open_words import independent
+                masks.append(independent(model,code,roots,number))
         counts.append(number)
         fixed.append(groups)
         repeats.append(len(repeated))

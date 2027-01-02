@@ -1,0 +1,134 @@
+"""Compare complete words after resolving all conditional reads on one input.
+
+Singleton classes have exact anonymous spellings. A class with two or more
+spellings is represented by its own opaque symbol, shared across all copies.
+"""
+from itertools import product
+from math import prod
+
+from .decision_errors import Unsupported
+from .joint_words import _concat
+from .word_effects import _ROWS, _limit, _need
+from .word_projection import group_tests
+
+
+def _selected(model,code,roots,row):
+    live,chosen = set(roots),{}
+    model.spend(len(code))
+    for k in reversed(code):
+        if k not in live:
+            continue
+        refs = code[k]
+        if k in model.joined_reads:
+            start,table = model.joined_reads[k]
+            pos = table[(row>>start) & (len(table)-1)]
+            _need(pos is not None)
+            refs = (refs[pos],)
+        live.update(refs)
+        chosen[k] = refs
+    return {k:chosen[k] for k in reversed(chosen)}
+
+
+def _guard_row(model,code,keys,variant):
+    # There can be a join in an earlier caller, or earlier in this same
+    # procedure. Query each actual read under the decisions already made.
+    values = {k:value for k,(value,_) in zip(keys,variant,strict=True)}
+    row = 0
+    for i,(name,start,yes) in enumerate(model.guards):
+        offset,active,mask = model.test_reach[i]
+        if not active & (1<<((row>>offset) & mask)):
+            continue
+        model.compose(values,_selected(model,code,[name],row),model.width)
+        end = values[name][start]
+        _need(end.bit_count()==1)
+        if end==1<<yes:
+            row |= 1<<i
+    return row
+
+
+def _word(model,code,roots,keys,variant,spellings,row):
+    words = dict(model.literal_words)
+    for j,(key,(effect,count)) in enumerate(zip(keys,variant,strict=True)):
+        words[key] = spellings[j][effect] if count==1 else (-key-1,)
+    for k,refs in _selected(model,code,roots,row).items():
+        if k not in words:
+            _need(refs)
+            words[k] = words[refs[0]] if len(refs)==1 else _concat(model,words,refs)
+    return _concat(model,words,roots)
+
+
+def _different(a,b):
+    """Can changing just this control word change the concatenation?
+
+    Unequal opaque supports have a witness: varying a missing word changes
+    exactly one output. If both sides contain a common opaque seam, keep
+    uncertainty unless an unambiguous prefix or suffix already distinguishes them.
+    """
+    if a==b:
+        return False
+    left,right = {c for c in a if c<0},{c for c in b if c<0}
+    if left!=right or not left:
+        return True
+    for first,second in ((a,b),(reversed(a),reversed(b))):
+        for x,y in zip(first,second):
+            if x!=y:
+                if x>=0 and y>=0:
+                    return True
+                break
+    return None
+
+
+def solve(model,code,roots):
+    _need(model.joint and model.inputs and model.routes and model.routes.joined)
+    keys = [k for k in code if k in model.inputs.positions]
+    grouped = group_tests(model,code,keys)
+    if grouped is None:
+        partitions = [None]*len(keys)
+    else:
+        tests,known = grouped
+        partitions = [tuple(tests[k]) for k in keys]
+    columns = [model.classes_for(p) for p in partitions]
+    spellings = [model.spellings[p] for p in partitions]
+    size = prod(map(len,columns))
+    _limit(model.count+size<=_ROWS)
+    model.count += size
+    model.spend(size*(len(keys)+1))
+    seen = [{} for _ in keys]
+    first = None
+    varying = unresolved = 0
+    several = False
+    for variant in product(*columns):
+        if grouped is None:
+            row = _guard_row(model,code,keys,variant)
+        else:
+            row = known
+            for mask,_ in variant:
+                row |= mask
+        if model.gate[row]!="1":
+            continue
+        model.feasible += 1
+        word = _word(model,code,roots,keys,variant,spellings,row)
+        if first is None:
+            first = word
+        several |= first!=word
+        for i,k in enumerate(keys):
+            bit = model.inputs.positions[k]
+            if varying & bit:
+                continue
+            model.spend(len(word)+len(keys))
+            if -1-k in word:
+                # Within this class the branch is fixed. Changing one
+                # participating word changes its first occurrence or total length.
+                varying |= bit
+                continue
+            others = variant[:i]+variant[i+1:]
+            previous = seen[i].setdefault(others,word)
+            diff = _different(previous,word)
+            if diff is None:
+                unresolved |= bit
+            elif diff:
+                varying |= bit
+    if unresolved & ~varying:
+        raise Unsupported("unresolved equality across conditional text seams")
+    number = 0 if first is None else 2 if varying or several else 1
+    return number,int(bool(keys and number)),varying
