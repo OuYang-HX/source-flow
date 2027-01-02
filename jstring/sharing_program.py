@@ -82,6 +82,10 @@ class Machine:
             self.put(bit, str(i), value)
         return bit
 
+    def elements(self, owner):
+        _need(owner in self.sizes, "expected a known array to copy")
+        return [self.ordinals.get((owner, str(i)), self.heap.get(owner, str(i))) for i in range(self.sizes[owner])]
+
     def cell(self, owner, index):
         _need(owner in self.sizes and _nat(index, self.sizes[owner]), "unconfirmed element position")
         return owner, str(index)
@@ -132,14 +136,25 @@ class Frame:
             return child.term(callee["result"], depth+1)
         _need(not used, "expected a helper result")
 
+    def allocate(self, items, at):
+        key = at["byteOffset"]["start"]
+        # A chain such as rows.copy().copy() starts twice at one byte.
+        span = (key, at["byteOffset"]["end"])
+        _need(span not in self.allocations)
+        self.allocations.add(span)
+        return self.vm.new(items, at, self.number)
+
+    def ordinal(self, term, depth):
+        number = self.term(term, depth+1)
+        _need(isinstance(number, Ordinal), "unresolved array index")
+        self.vm.used.update(number.leaves)
+        return number.value
+
     def cell(self, op, depth):
         owner = self.term(op["base"], depth+1)
         index = op["index"]
         if type(index) is dict:
-            number = self.term(index, depth+1)
-            _need(isinstance(number, Ordinal), "unresolved array index")
-            self.vm.used.update(number.leaves)
-            index = number.value
+            index = self.ordinal(index, depth)
         return self.vm.cell(owner, index)
 
     def term(self, op, depth):
@@ -158,12 +173,20 @@ class Frame:
             _need(owner in self.vm.sizes, "expected a known array length")
             return Ordinal(self.vm.sizes[owner], frozenset())
         if kind == "arithmetic":
-            return self.vm.number(self.term(op["left"], depth+1), self.term(op["right"], depth+1), op["sign"])
+            left, right = (self.term(op[key], depth+1) for key in ("left", "right"))
+            if (self.vm.lang == "python" and op["sign"] == "+" and left in self.vm.sizes
+                    and right in self.vm.sizes):
+                return self.allocate(self.vm.elements(left) + self.vm.elements(right), at)
+            return self.vm.number(left, right, op["sign"])
+        if kind == "mutate":
+            from .sharing_collections import mutate
+            return mutate(self, op, depth, used=True)
+        if kind in ("copy", "concat", "spread"):
+            from .sharing_collections import evaluate
+            return evaluate(self, op, depth)
         if kind == "new":
-            key = at["byteOffset"]["start"]
-            _need(key not in self.allocations and type(op["items"]) is list)
-            self.allocations.add(key)
-            return self.vm.new([self.term(x, depth+1) for x in op["items"]], at, self.number)
+            _need(type(op["items"]) is list)
+            return self.allocate([self.term(x, depth+1) for x in op["items"]], at)
         if kind == "get":
             cell = self.cell(op, depth)
             if cell in self.vm.ordinals:
@@ -188,6 +211,9 @@ class Frame:
             last = at["end"]
             if op["op"] == "call":
                 self.invoke(op, depth, False)
+            elif op["op"] == "mutate":
+                from .sharing_collections import mutate
+                mutate(self, op, depth, used=False)
             elif op["op"] == "mark":
                 _need(self.vm.watch is not None and self.number == 0)
                 self.vm.watch.mark(self.vm, self.term(op["value"], depth+1), op["at"])
@@ -204,6 +230,7 @@ class Frame:
                 cell = self.cell(op, depth)
                 if self.vm.lang != "python":
                     value = self.term(op["value"], depth)
+                _need(int(cell[1]) < self.vm.sizes[cell[0]], "array resized during assignment")
                 if self.vm.watch:
                     self.vm.watch.put(self, op["at"], *cell)
                 self.vm.put(*cell, value)

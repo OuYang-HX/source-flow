@@ -3,7 +3,7 @@
 Calls share a heap. Local slots belong to one frame and are resolved by
 declaration, not by spelling. The proof contains locations, never source text.
 """
-from . import handle_syntax, object_syntax as syntax
+from . import handle_syntax, object_syntax as syntax, sharing_collections
 from .decision_errors import Unsupported
 from .direct_calls import IndexLimit, parameters
 from .event_order import _Unknown
@@ -171,8 +171,12 @@ class Frame:
             return dict(op="arithmetic", at=at, sign=sign.type,
                         left=self.term(left, depth+1), right=self.term(right, depth+1))
         if node.type in _INDEX:
-            return dict(op="get", at=at, **self.element(node, depth))
+            copied = sharing_collections.slice_copy(self, node, depth)
+            return copied or dict(op="get", at=at, **self.element(node, depth))
         if node.type in _ARRAYS:
+            expanded = sharing_collections.spread(self, node, depth)
+            if expanded:
+                return expanded
             if self.lang == "go":
                 hint = node.child_by_field_name("type")
                 _need(hint and hint.type == "slice_type", "expected a Go slice")
@@ -183,6 +187,9 @@ class Frame:
             _need(self.lang != "go" or members, "empty slice has no mutable elements")
             return dict(op="new", at=at, items=[self.term(x, depth+1) for _, x in members])
         if node.type in _CALLS:
+            copied = sharing_collections.method(self, node, depth)
+            if copied:
+                return copied
             # Do not choose an ordering for Go subexpressions with competing effects.
             _need(self.lang != "go" or depth == self.depth, "nested Go call evaluation order")
             return self.invoke(node, depth)
@@ -208,7 +215,7 @@ class Frame:
                         continue
                 value = self.term(action.value, self.depth)
                 if action.kind == "expr":
-                    _need(value["op"] == "call", "expected an ordinary sharing helper")
+                    _need(value["op"] in ("call", "mutate"), "expected a helper or array update")
                     steps.append(value)
                 elif action.kind == "bind":
                     steps.append(dict(op="bind", at=position(action.target), slot=self.slot(action.target),

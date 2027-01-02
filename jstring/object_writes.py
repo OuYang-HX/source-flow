@@ -58,13 +58,15 @@ class Watch:
         caller["writerRole"] = role
         return parent or role
 
-    def put(self, frame, at, owner, key):
+    def put(self, frame, at, owner, key, method=None):
         _bounded(len(self.writes) < 128)
         active = self.any_role or frame.controlled
         if active and owner & self.protected:
             self.matches.append(len(self.writes))
         self.writes.append(dict(frame=frame.number, at=at, target=_id(owner), index=int(key),
                                 inRole=active, afterMarker=self.marker is not None))
+        if method is not None:
+            self.writes[-1]["method"] = method
 
     def proof(self, vm):
         _need(self.marker is not None, "missing read-only annotation before observation")
@@ -125,6 +127,8 @@ def brief(f, info):
     for index in f["matchingWrites"][:8]:
         row = f["writes"][index]
         item = dict(line=row["at"]["line"], frame=row["frame"], index=row["index"])
+        if "method" in row:
+            item["method"] = row["method"]
         if row["frame"] and f["policy"]["helpers"] == "snapshot":
             from .range_links import path
             item["file"] = path(f["calls"][row["frame"]-1]["targetFile"])
