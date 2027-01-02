@@ -1,0 +1,74 @@
+[
+  {
+    "contract": {
+      "property": "general-catch"
+    },
+    "cwe": 396,
+    "exact": 16,
+    "fact": "exception_declaration",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "catch_clause",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "pair",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "catch-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "property": "general-catch"
+    },
+    "cwe": 396,
+    "exact": 16,
+    "fact": "exception_declaration",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "except_clause",
+    "language": "python",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "pair",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "catch-py",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  },
+  {
+    "contract": {
+      "property": "general-throws"
+    },
+    "cwe": 397,
+    "exact": 16,
+    "fact": "exception_declaration",
+    "guardFailures": 0,
+    "guards": 4,
+    "inputs": 20,
+    "kind": "throws",
+    "language": "java",
+    "missed": 0,
+    "missing": 0,
+    "negative": 8,
+    "positive": 8,
+    "previous": "pair",
+    "raw": "replies.json.gz",
+    "retained": 0,
+    "rule": "throws-java",
+    "selector": "positions.yml",
+    "unknown": 0,
+    "wrong": 0
+  }
+]

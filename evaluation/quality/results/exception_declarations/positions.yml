@@ -1,0 +1,20 @@
+id: catch-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: catch_clause
+---
+id: catch-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: except_clause
+---
+id: throws-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: throws

@@ -82,6 +82,8 @@ _EXAMPLES = {
     "object_comparison": [
         dict(expect="contents", helpers="locals"),
         dict(expect="identity", helpers="snapshot")],
+    "exception_declaration": [
+        dict(property=p) for p in ("general-catch", "general-throws", "shadowed-catch", "overlapping-catch")],
     "boolean_contract": [
         dict(inputs="parameters",relation="truth",expected=["and",["input",0],["input",1]]),
         dict(inputs="columns",nulls="possible",relation="where",expected=["is",["input",0],True])],
