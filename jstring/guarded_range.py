@@ -7,7 +7,7 @@ from .range_program import LOW, HIGH, Machine, integer, need, summarize
 from .shape_schema import digest
 
 _NOTES = ["one ordinary signed integer parameter in the inclusive declared interval",
-          "straight-line writes and structured ifs, no external mutation or preprocessing",
+          "local scalar writes and structured branches, no external mutation or preprocessing",
           "primitive arithmetic with all evaluated intermediate results in signed int32",
           "counts describe input values, not executions or distinct output values"]
 _SQL = ["one non-null PostgreSQL int4 column over the declared inclusive interval",
@@ -233,10 +233,10 @@ def _preludes(test,depth=0):
 def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,context=None,observer=None,receiver=None):
     from .review_observations import _point
     invocations = []
-    stack = [(program,(),0)]
+    stack = [(program,(),0,False)]
     charge = calls = 0
     while stack:
-        code,parents,nesting = stack.pop()
+        code,parents,nesting,in_switch = stack.pop()
         source = parents[-1][0] if parents else path
         need(type(code) is list)
         for step in code:
@@ -248,15 +248,19 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
             if step["op"] in ("if","while"):
                 if step["op"]=="while":
                     need(nesting<4)
-                    stack.append((step["body"],parents,nesting+1))
+                    stack.append((step["body"],parents,nesting+1,in_switch))
                     if "post" in step:
                         need(type(step["post"]) is dict and step["post"]["op"]=="set")
-                        stack.append(([step["post"]],parents,nesting+1))
+                        stack.append(([step["post"]],parents,nesting+1,in_switch))
                 else:
-                    stack.extend([(step["else"],parents,nesting),(step["then"],parents,nesting)])
-                stack.extend((p,parents,nesting) for p in _preludes(step["test"]))
+                    stack.extend([(step["else"],parents,nesting,in_switch),(step["then"],parents,nesting,in_switch)])
+                stack.extend((p,parents,nesting,in_switch) for p in _preludes(step["test"]))
+            elif step["op"]=="switch":
+                from .switch_program import inspect
+                inspect(step,source)
+                stack.extend((arm["body"],parents,nesting,True) for arm in step["arms"])
             elif step["op"] in ("break","continue"):
-                need(nesting and step is code[-1])
+                need((nesting or in_switch and step["op"]=="break") and step is code[-1])
             elif step["op"]=="invoke":
                 target = step["target"]
                 args = step["arguments"]
@@ -267,7 +271,7 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
                      and frame not in parents and type(args) is list and 1<=len(args)<=8)
                 invocations.append(dict(site=step["at"],target=target,depth=len(parents)+1,
                                         arguments=len(args),**files))
-                stack.append((step["body"],(*parents,frame),0))
+                stack.append((step["body"],(*parents,frame),0,False))
             elif step["op"]=="return":
                 need(parents and step is code[-1])
             elif step["op"] in ("observe","visit"):
@@ -302,7 +306,7 @@ def _program_sites(program,site,path,helpers,expected_arity=None,capture=None,co
                     if context=="condition":
                         test = step["arguments"][0]
                         need(type(test) is list and len(test)==2 and test[0]=="truth")
-                        stack.extend((p,parents,nesting) for p in _preludes(test[1]))
+                        stack.extend((p,parents,nesting,in_switch) for p in _preludes(test[1]))
                     if context=="tail":
                         need(span==site)
                     else:

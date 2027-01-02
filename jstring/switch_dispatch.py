@@ -6,7 +6,6 @@ from .direct_calls import IndexLimit, Unresolved
 from .event_order import _Unknown
 from .guarded_range import _program_sites
 from .integer_contract import Tuples, domains_for
-from .model import children
 from .range_program import need
 from .range_syntax import Expansion, Lower
 from .shape_schema import digest
@@ -34,18 +33,7 @@ def unknown(reason):
 
 def _lower(flow,file,node,unit):
     clauses = switch_routes._selection(flow,file,node,unit)
-    # A jump can enter from elsewhere. A lexical declaration in a later arm
-    # can hide an outer binding even before that declaration executes.
-    pending = [unit.node]
-    while pending:
-        part = pending.pop()
-        need(part.type!="goto_statement","nonlocal switch entry")
-        if node.start_byte<=part.start_byte<node.end_byte:
-            need(part.type not in ("lexical_declaration","class_declaration","function_declaration",
-                 "local_variable_declaration","declaration","short_var_declaration","var_declaration",
-                 "const_declaration","type_declaration","continue_statement"),
-                 "switch-local bindings or external control transfers")
-        pending.extend(children(part))
+    switch_program.check_bindings(unit.node,node)
     focus = switch_program.selector(node)
     lower = Lower(unit.node,unit.lang,node,expansion=Expansion(None,True),inner=True,
                   focus=focus,context="dispatch")

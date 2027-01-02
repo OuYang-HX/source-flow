@@ -37,3 +37,9 @@ function draw(x) {
 | 贯穿 | 7 | 56 | 56 | 28 | 84 |
 
 Linux 与 Windows 评分一致。ast-grep 找到 300 个候选，240 个确定样例与标签一致，60 个未知全部保留，合计复核 180 个。两个拆分的样例数相同。这些数值只描述表内练习。
+
+## 实参在分支里怎样改变
+
+`guarded_range`、`integer_contract` 和 `condition_state` 共用这部分求解能力。可以选分支内部或后面的调用，追过本地赋值、默认分支、贯穿、分支退出和返回。普通仿射表达式按各个标签的整数原像切分入口区间，支持负斜率，也适用于有符号 32 位完整输入范围。需要逐个输入求值时沿用 `"arithmetic":"finite"` 的限制。这里只接受普通标量和结构化转移，分支中声明同名量、动态标签、跨层跳转或未知副作用会留队。
+
+运行 `python -m examples.switch_palette`。这个[示例](../../examples/switch_palette.py)只在 `Board.java` 删除一个 `break`。ast-grep 仍在原来的 `Palette.java` 选中 `Ink.shift(x)`，两版都恰好有 5 个入口值到达。输入 2 在新版多执行了一次加法，传给 `Ink.java` 的数从 4 变为 6，最终选中实参从 5 变为 9。`range-change` 可以指出这个输入。改动前后的观察点文本完全相同。

@@ -18,6 +18,8 @@ def _observation(program):
             return block
         if last["op"]=="if":
             pending.extend((last["then"],last["else"]))
+        elif last["op"]=="switch":
+            pending.extend(arm["body"] for arm in last["arms"])
     need(False,"missing condition block")
 
 

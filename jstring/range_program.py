@@ -185,6 +185,9 @@ class Machine:
                 yes,no = self.split(step["test"],states)
                 states = merge(self.run(step["then"],yes,depth+1,returns,control)
                                +self.run(step["else"],no,depth+1,returns,control))
+            elif op=="switch":
+                from .switch_program import execute
+                states = execute(self,step,states,depth,returns)
             elif op=="while":
                 from .range_loops import repeat
                 states = repeat(self,step,states,depth,returns)

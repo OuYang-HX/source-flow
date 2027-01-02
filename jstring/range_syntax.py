@@ -105,7 +105,7 @@ class Lower:
         need(len(self.ids)==self.arity,"ambiguous parameter binding")
         self.fixed = set(self.ids) if lang=="rust" else set()
         self.remaining = 512
-        self.calls = 0
+        self.calls = self.switch_depth = 0
 
     def invoke(self,node,depth):
         links = self.shared.links
@@ -281,12 +281,19 @@ class Lower:
                     continue
                 break
             helper = self.target is None
-            if self.shared.finite:
+            if row.type in ("switch_statement","switch_expression","expression_switch_statement"):
+                from .switch_program import lower_step
+                inside = bool(self.target is not None and _contains(row,self.target))
+                code.append(lower_step(self,row,depth,nesting,inside))
+                if inside and self.observer is None:
+                    break
+                continue
+            if self.shared.finite or self.switch_depth:
                 from . import range_loops
-                if nesting and (transfer:=range_loops.control(row)):
+                if (nesting or self.switch_depth) and (transfer:=range_loops.control(row)):
                     code.append(transfer)
                     break
-                if loop:=range_loops.lower_loop(self,row,depth,nesting):
+                if self.shared.finite and (loop:=range_loops.lower_loop(self,row,depth,nesting)):
                     code.append(loop)
                     if self.observer is not None and not nesting and _contains(row,self.target):
                         break
@@ -309,7 +316,7 @@ class Lower:
                 break
             decision = handle_guards.split(row,self.lang,(),classify=self.test,bare_return=True,
                                            value_return=self.value_exits,
-                                           loop_control=nesting>0)
+                                           loop_control=bool(nesting or self.switch_depth))
             if decision is None:
                 code.append(self.store(row,depth))
                 continue

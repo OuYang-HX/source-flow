@@ -115,6 +115,11 @@ def _selection(flow, file, node, unit):
     _require(len(ev._data[file]) <= 16_384 and owner.descendant_count <= 4096, _LIMIT)
     _require(ev.exact_node(file, *node.byte_range) == node and enclosing(node) == owner,
              "selection outside the supplied function")
+    return direct_clauses(node, lang, root, ev._data[file])
+
+
+def direct_clauses(node, lang, root, data):
+    _require(lang in _LANGUAGE and node.type == _LANGUAGE[lang][0], _TARGET)
     if lang == "java":
         _require(_statement_position(node), "expected a switch statement in statement position")
     if lang == "go":
@@ -130,8 +135,8 @@ def _selection(flow, file, node, unit):
         # An indirect C or C++ label can belong to this very switch,
         # whereas a nested switch always introduces its own label owner.
         _require(root.descendant_count <= 8192, _LIMIT)
-        _require(b"\\\n" not in ev._data[file] and b"\\\r" not in ev._data[file]
-                 and b"??/" not in ev._data[file], "unsupported source translation")
+        _require(b"\\\n" not in data and b"\\\r" not in data
+                 and b"??/" not in data, "unsupported source translation")
         pending = [root]
         while pending:
             part = pending.pop()

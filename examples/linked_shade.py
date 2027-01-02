@@ -30,8 +30,8 @@ BEFORE = {
 AFTER = {**BEFORE,"Board.java":BEFORE["Board.java"].replace(b"tone > 6",b"tone > 7")}
 
 
-def compare(rows):
-    planned = review_rules(BEFORE,AFTER,rows,plan=PLAN,before_records=rows)
+def compare(rows,base=BEFORE,head=AFTER):
+    planned = review_rules(base,head,rows,plan=PLAN,before_records=rows)
     group, = planned["groups"]
     report = group["report"]
     item, = report["items"]
