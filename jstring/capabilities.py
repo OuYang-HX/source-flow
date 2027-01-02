@@ -216,6 +216,8 @@ _EXAMPLES = {
                                storage="accumulators", letters="ab", conditions="local")],
     "argument_language": [
         dict(model="text",selection="argument",question="changes",linkage="snapshot",inputs="open",
+             conditions="linked",joins="paths",identity="joint",flags="booleans"),
+        dict(model="text",selection="argument",question="changes",linkage="snapshot",inputs="open",
              conditions="linked",joins="paths",identity="joint"),
         dict(model="text",selection="argument",question="changes",linkage="snapshot",inputs="open",conditions="linked"),
         dict(model="text",selection="argument",question="changes",linkage="snapshot",inputs="open",receiver="qualified"),

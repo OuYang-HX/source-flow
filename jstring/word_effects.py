@@ -76,7 +76,8 @@ class _Effects:
         self.generators = [tuple(t) for t in transformations]
         _need(self.generators==sorted(set(self.generators)))
         literals = proof["literals"]
-        keys = [i for i,row in enumerate(nodes) if row.get("kind")=="literal"]
+        keys = [i for i,row in enumerate(nodes) if row.get("kind")=="literal"
+                and not (getattr(self,"flags",False) and row.get("literalKind")=="boolean")]
         _need(type(literals) is list and len(literals)==len(keys))
         self.fixed = {}
         for i,states in zip(keys,literals,strict=True):
@@ -105,6 +106,7 @@ class _Effects:
             _need(type(key) is int and 0<=key<len(self.nodes) and type(n) is int
                   and (op in ("eq","starts","contains","ends") and 1<=n<=16
                        or op=="eq" and n==0 and getattr(self,"joint",False)
+                       or op=="flag" and n==0 and getattr(self,"flags",False) and self.routes and self.routes.joined
                        or op in ("length-eq","length-min") and 0<=n<=16+int(op=="length-min"))
                   and _site(test["site"]) and self.valid_operand(len(self.guards),key))
             self.guards.append((key,self.width,self.width+n))
@@ -206,7 +208,8 @@ class _Effects:
             elif kind in ("read","alternatives") and len(edges)>1 and self.routes and self.routes.joined:
                 refs = tuple(e["to"] for e in edges)
             elif kind=="literal":
-                _need(not edges and node.get("literalKind")=="string")
+                _need(not edges and (node.get("literalKind")=="string"
+                                     or getattr(self,"flags",False) and node.get("literalKind")=="boolean"))
                 refs = ()
             elif kind=="text-join":
                 _need(len(edges)<=32)

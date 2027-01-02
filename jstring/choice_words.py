@@ -68,6 +68,11 @@ def _guard_row(model,code,keys,variant,order):
         offset,active,mask = model.test_reach[i]
         if not active & (1<<((row>>offset) & mask)):
             continue
+        if i in model.flag_tests:
+            from .word_flags import evaluate
+            if evaluate(model,_selected(model,code,[name],row),values,name):
+                row |= 1<<i
+            continue
         model.compose(values,_selected(model,code,[name],row),model.width)
         end = values[name][start]
         _need(end.bit_count()==1)
@@ -79,7 +84,8 @@ def _guard_row(model,code,keys,variant,order):
 def _word(model,code,roots,keys,variant,spellings,row):
     words = dict(model.literal_words)
     for j,(key,(effect,count)) in enumerate(zip(keys,variant,strict=True)):
-        words[key] = spellings[j][effect] if count==1 else (-key-1,)
+        if spellings[j] is not None:
+            words[key] = spellings[j][effect] if count==1 else (-key-1,)
     for k,refs in _selected(model,code,roots,row).items():
         if k not in words:
             _need(refs)
@@ -110,15 +116,18 @@ def _different(a,b):
 def solve(model,code,roots):
     _need(model.joint and model.inputs and model.routes and model.routes.joined)
     keys = [k for k in code if k in model.inputs.positions]
-    grouped = group_tests(model,code,keys)
+    from .word_flags import classify
+    flags = classify(model,code,roots) if model.flags else set()
+    grouped = None if flags else group_tests(model,code,keys)
     if grouped is None:
         partitions = [None]*len(keys)
         order = _order(model,code)
     else:
         tests,known = grouped
         partitions = [tuple(tests[k]) for k in keys]
-    columns = [model.classes_for(p) for p in partitions]
-    spellings = [model.spellings[p] for p in partitions]
+    columns = [((False,1),(True,1)) if k in flags else model.classes_for(p)
+               for k,p in zip(keys,partitions,strict=True)]
+    spellings = [None if k in flags else model.spellings[p] for k,p in zip(keys,partitions,strict=True)]
     size = prod(map(len,columns))
     _limit(model.count+size<=_ROWS)
     model.count += size

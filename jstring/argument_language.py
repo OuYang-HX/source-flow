@@ -62,6 +62,10 @@ def bind(obj):
     if any(k in obj for k in ("entry","entryFile","inputMask")):
         from .word_influence import options as named
         options.update(named({k:v for k,v in obj.items() if k not in options or k=="question"}))
+    if "flags" in obj:
+        _require(obj["flags"]=="booleans" and obj.get("joins")=="paths",
+                 "expected Boolean controls with joined text paths")
+        options["flags"] = "booleans"
     if "joins" in obj:
         _require(obj["joins"]=="paths" and options.get("inputs")=="open" and options.get("conditions")=="linked",
                  "expected joins paths with linked conditions and open text inputs")
@@ -126,11 +130,14 @@ class _Words(_Snapshot):
     def writes(self,node):
         refs = super().writes(node)
         slot = self.unit.bindings.declaration(node)
-        _slot(slot,self.unit.lang)
+        check = _slot
+        if getattr(self,"flags",False):
+            from .word_flags import primitive as check
+        check(slot,self.unit.lang)
         if self.unit.lang=="python":
             for _,write in refs:
                 if write and write!=slot:
-                    _slot(write,self.unit.lang)
+                    check(write,self.unit.lang)
         return refs
 
 
@@ -161,6 +168,8 @@ def _encode(ev,nodes,options):
     remaining = 131072
     for node in nodes:
         if node["kind"]!="literal":
+            continue
+        if node["literalKind"]=="boolean" and "flags" in options:
             continue
         p = node["site"]
         a,b = (p["byteOffset"][k] for k in ("start","end"))
@@ -224,7 +233,7 @@ def trace(callers,file,node,lang,selection,contract):
     query.search = None
     if "linkage" in contract:
         from .text_links import Links
-        query.text_links = Links(callers,file,unit)
+        query.text_links = Links(callers,file,unit,flags="flags" in contract)
     entry = None
     if "entry" in contract:
         from .word_influence import attach
@@ -258,6 +267,8 @@ def trace(callers,file,node,lang,selection,contract):
         entry["entryPath"] = query.text_links.closed_path(unit,query.boundary[1])
     if "inputs" in contract:
         entry = dict(inputs="open")
+        if "flags" in contract:
+            entry["flags"] = "booleans"
     return query,unit,args,roots,entry
 
 
@@ -301,6 +312,9 @@ def describe(callers,file,node,lang,*,contract):
             from .shape_schema import digest
             extra.update(identity="joint",identityTag=digest([proof,guards,roots,policy]))
             notes.append(joint_note)
+    if "flags" in contract:
+        from .word_flags import NOTE as flag_note
+        notes.append(flag_note)
     if "inputs" in contract:
         from .open_words import NOTE
         extra.update(entry)
@@ -412,6 +426,12 @@ def check(f,side,path):
                 or {"entry","parameters","entryPath","inputMask"} & f.keys()):
             return fail
         entry = dict(inputs="open")
+        if "flags" in f or "booleanMask" in f:
+            from .word_flags import NOTE as flag_note
+            if (f.get("flags")!="booleans" or f.get("joins")!="paths"
+                    or type(f.get("booleanMask")) is not int or flag_note not in f["assumptions"]):
+                return fail
+            entry["flags"] = "booleans"
     elif any(k in f for k in ("entry","parameters","inputMask","usedMask","influence","fixedCases")):
         from .word_influence import validate
         if not validate(f):

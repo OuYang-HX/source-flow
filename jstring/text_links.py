@@ -12,16 +12,22 @@ NOTE = "ordinary text concatenation, synchronous single-return helpers in linked
 
 
 class _Python(PythonBook):
+    annotations = (b"str",)
+
     def signature(self, stmt, result):
         from .ticket_returns import _header
         _header(stmt,"python",procedure=bool(result and result.text==b"None"),scalar=b"str")
         for arg in parameters(stmt,"python"):
             annotation = arg.parent.child_by_field_name("type")
-            need(not annotation or annotation.text==b"str","expected plain text parameters")
+            need(not annotation or annotation.text in self.annotations,"expected plain text parameters")
+
+
+class _MixedPython(_Python):
+    annotations = (b"str",b"bool")
 
 
 class Links:
-    def __init__(self,callers,file,unit):
+    def __init__(self,callers,file,unit,*,flags=False):
         lang = unit.lang
         self.callers = callers
         limit(len(callers.ev.files())<=4096)
@@ -30,7 +36,7 @@ class Links:
         elif lang in _ECMA:
             from .range_ecma_links import Book
         elif lang=="python":
-            Book = _Python
+            Book = _MixedPython if flags else _Python
         elif lang=="go":
             from .range_go_links import Book
         elif lang in ("c","cpp"):
@@ -121,6 +127,8 @@ def _core_tag(f):
         fields = ("scope","linkage","selection","comparison","nodes","invocations","openParameters",
                   "indexUsed","policy","inputMask","entry","parameters","entryPath","roots","proof","guards",
                   "inputs","origins","variableMasks","jointOnly")
+        if "flags" in f:
+            fields += ("flags","booleanMask")
         return digest([f.get(k) for k in fields])
     return digest([f[k] for k in ("scope","linkage","returns","selection","comparison","nodes",
                                    "invocations","openParameters","indexUsed")])

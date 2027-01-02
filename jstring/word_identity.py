@@ -18,6 +18,9 @@ class _Text(_Effects):
         proof = proof.copy()
         self.weights = proof.pop("symbols",None)
         self.joint = "joint" in proof
+        self.flags = entry.get("flags")=="booleans"
+        self.boolean_mask = 0
+        self.binding_roles = {}
         joint = proof.pop("joint",None)
         super().__init__(nodes,proof,guards=guards,entry=entry)
         _need(type(self.weights) is list and len(self.weights)==len(self.generators)
@@ -161,6 +164,8 @@ def solve(nodes,roots,proof,*,guards,entry):
     if model.routes:
         model.routes.complete()
     extra = {} if guards is None else dict(guardTests=len(model.all_guards),feasible=model.feasible)
+    if model.flags:
+        extra["booleanMask"] = model.boolean_mask
     if masks:
         extra.update(origins=model.inputs.origins,variableMasks=masks,
                      jointOnly=[n==2 and not m for n,m in zip(counts,masks,strict=True)])

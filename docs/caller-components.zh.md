@@ -121,6 +121,19 @@ func badge(word string) string {
 
 在七种过程语法中，可以用相同的计划判断上述文本结果。求解器按照源码中的顺序检查各次返回。前面已返回的路径不会再次执行后面的判断。显式 `else`、嵌套分支和连续的提前返回可组合使用。可在第一个分支之前定义不可变文本局部量。每条分支都需要有可识别的文本返回值。条件块包含其他操作、无法确认的调用或缺少返回时留队。
 
+## 布尔控制与文本来源
+
+在 `joins: "paths"` 上加 `flags: "booleans"`，可同时跟踪布尔开关和文字。以下调用最终到达另一个文件的 `canvas.emit(title)`。
+
+```python
+def draw(day: bool, x: str):
+    paint(x if day else "ink")
+```
+
+按本例的 `origins` 顺序，第一位是 `x`，第二位是 `day`。`booleanMask` 为 2，标识布尔输入。`dataMasks` 为 `[1]`，`guardMasks` 为 `[2]`，`variableMasks` 为 `[3]`。固定其中一个输入，改变另一个，都可能改变送达的文字。若只在 `day` 为真时调用 `paint(x)`，开关只影响能否到达，`variableMasks` 变成 `[1]`。若改成 `paint(x if day and x == "ink" else "ink")`，所有可达结果都相同。
+
+这一契约适用于 Java、Go、Python、JavaScript、TypeScript、TSX 和 ArkTS 的普通布尔值。支持直接判断、取反、逻辑组合、复制、分支赋值和跨文件传参。未标注类型且只用作布尔控制的输入按布尔值建模。类型冲突、把同一输入同时当作布尔和文本、无法解析的调用仍交给复核。所有位掩码都按实际报告的 `origins` 解读。
+
 ## 先把查询范围选小
 
 | 希望看到什么 | `argument_sources` 契约 |

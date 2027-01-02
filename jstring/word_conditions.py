@@ -58,14 +58,15 @@ class _Paths:
             raise Exhausted("text predicate count exceeded")
         ident = _unwrap(ident)
         binding = self.unit.bindings
-        formal = not self.in_helper and ident.type=="identifier" and binding.unchanged_parameter(ident)
+        formal = op!="flag" and not self.in_helper and ident.type=="identifier" and binding.unchanged_parameter(ident)
         _need(formal or self.linked and self.slots is not None)
         slot = binding.declaration(ident) if formal else None
         if not formal:
             # Keep the read at this predicate. An assignment made after the
             # test must never redirect it to a later value of the same name.
             _need(ident.type in ("identifier","binary_operator","binary_expression",
-                                 "call","call_expression","method_invocation"))
+                                 "call","call_expression","method_invocation")
+                  or op=="flag" and ident.type in ("true","false"))
             key = self.slots.setdefault(ident,len(self.slots))
         elif self.slots is None:
             declaration = _at(self.file,slot)
@@ -106,6 +107,8 @@ class _Paths:
         if depth>16:
             raise Exhausted("text predicate nesting limit exceeded")
         node = _unwrap(node)
+        if self.linked and getattr(self.query,"flags",False) and node.type in ("identifier","true","false"):
+            return self.record(node,"flag",node,"",0)
         if node.type in ("call","call_expression","method_invocation"):
             return self.method(node)
         chunks = parts(node)
@@ -175,6 +178,8 @@ class _Paths:
 
 def _advance(op,word,i,c):
     """State i records the matching prefix length. Equality and prefix have a dead state."""
+    if op=="flag":
+        return 0
     n = len(word)
     if op in ("eq","starts"):
         if i==n and op=="starts":

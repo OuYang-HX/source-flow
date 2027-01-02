@@ -73,8 +73,10 @@ def bindings(query, target, lang):
     except UnmodeledCondition:
         raise Unsupported(_SHAPE) from None
     allowed = (str,) if lang in _TS | {"java", "go"} else (str, None)
-    _check(result in allowed and all(t in allowed for t in hints)
-           and all(t in (str, None) for _, _, t in prefix), _SHAPE)
+    flags = getattr(query,"flags",False)
+    inputs = (*allowed,bool) if flags else allowed
+    _check(result in allowed and all(t in inputs for t in hints)
+           and all(t in (str, None) or flags and t is bool for _, _, t in prefix), _SHAPE)
     query.spend(1 + len(prefix))
     return value, {slot: expr for slot, expr, _ in prefix}
 
@@ -105,5 +107,6 @@ def validate_actual(query, owner, node, depth=0):
         left = validate_actual(query, owner, tokens[0], depth + 1)
         right = validate_actual(query, owner, tokens[2], depth + 1)
         return left or right
-    _check(query.literal(node, owner.lang) == "string", _SHAPE)
+    kind = query.literal(node,owner.lang)
+    _check(kind=="string" or getattr(query,"flags",False) and kind=="boolean", _SHAPE)
     return False

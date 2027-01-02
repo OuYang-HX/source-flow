@@ -161,7 +161,9 @@ class _Local(_Transfer):
             mask, height = _LITERAL, 0
         elif kind := self.literal(node, self.unit.lang):
             if self.text_returns:
-                if kind != "string":
+                if kind=="boolean" and getattr(self,"flags",False) and node.type in ("true","false"):
+                    row["flagValue"] = node.type=="true"
+                elif kind != "string":
                     raise Unsupported("expected a text literal in the component graph")
             elif frame is not None and kind != "integer":
                 raise Unsupported("expected an integer literal in the returned expression")

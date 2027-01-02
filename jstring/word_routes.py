@@ -14,10 +14,18 @@ class LinkedPaths:
     """Mixin for a snapshot query. Each recursive segment has its own scope."""
     def trace_linked(self,args,contract):
         self.contract = contract
+        self.flags = "flags" in contract
         self.stages,self.tests,self.patterns = [],[],[]
         self.branch_programs = {}
         roots,_ = self.trace_roots(args,True)
         return roots
+
+    def visit(self,node,depth,frame=None):
+        value = super().visit(node,depth,frame)
+        if self.flags:
+            from .word_flags import annotate
+            annotate(self,node,frame,value[0])
+        return value
 
     def check_bounds(self,roots=(0,)):
         return super().check_bounds((*roots,*(test["node"] for test in self.tests)))
@@ -140,8 +148,10 @@ class Routes:
                     left,right = source["site"]["byteOffset"],p["byteOffset"]
                     need(_site(source["site"]) and _site(p) and p["file"]==source["site"]["file"]
                          and source.get("frame")==helpers[j]
-                         and source["kind"] in ("read","plus","call-return","return-argument")
-                         and right["start"]<=left["start"] and left["end"]<=right["end"] and left!=right,
+                         and (source["kind"] in ("read","plus","call-return","return-argument")
+                              or test["op"]=="flag" and source["kind"]=="literal")
+                         and right["start"]<=left["start"] and left["end"]<=right["end"]
+                         and (left!=right or test["op"]=="flag"),
                          "misplaced helper condition")
                     continue
                 need(_member(owner,p) and _member(owner,nodes[k]["site"])
@@ -152,8 +162,10 @@ class Routes:
                 if source["kind"] in ("parameter","incoming-parameter"):
                     need(left["end"]<=right["start"],"misplaced condition parameter")
                 else:
-                    need(source["kind"] in ("read","plus","call-return") and "frame" not in source
-                         and right["start"]<=left["start"] and left["end"]<=right["end"] and left!=right,
+                    need((source["kind"] in ("read","plus","call-return")
+                          or test["op"]=="flag" and source["kind"]=="literal") and "frame" not in source
+                         and right["start"]<=left["start"] and left["end"]<=right["end"]
+                         and (left!=right or test["op"]=="flag"),
                          "condition operand outside its predicate")
             first += n
         need(first==len(self.tests),"unbound predicate")
@@ -179,6 +191,7 @@ class Routes:
             todo = reached-selected
         self.used.update(selected)
         active,gate = [],"1"
+        model.flag_tests = set()
         model.joined_reads,model.test_reach = {},[]
         for inv,(offset,count,local) in self.groups.items():
             if inv in selected and self.joined:
@@ -187,6 +200,8 @@ class Routes:
                     need(key not in model.joined_reads,"overlapping text choice frames")
                     model.joined_reads[key] = len(active),table
             if inv in selected and count:
+                model.flag_tests.update(len(active)+j for j,t in enumerate(self.tests[offset:offset+count])
+                                        if t["op"]=="flag")
                 active.extend(model.all_guards[offset:offset+count])
                 gate = "".join(gate if bit=="1" else "0"*len(gate) for bit in local)
         model.spend(len(gate)+len(selected))
