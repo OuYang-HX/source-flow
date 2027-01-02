@@ -228,6 +228,11 @@ def _fact_summary(side: dict) -> dict:
                         paths=fact["paths"],availablePaths=fact["availablePaths"],
                         holderLines=[p["line"] for p in fact["holders"][:8]],
                         commonSlots=fact["commonSlots"],property=fact["policy"]["property"])
+            if "calls" in fact:
+                from .range_links import path as checked_path
+                info.update(helpers="snapshot",calls=len(fact["calls"]),
+                            returns=[dict(file=checked_path(c["returned"]["file"]),line=c["returned"]["line"])
+                                     for c in fact["calls"][:8]])
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

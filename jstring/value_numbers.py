@@ -1,7 +1,7 @@
 """Symbolic value numbering for live scalar copies on individual acyclic paths."""
 import re
 
-from .argument_sources import _LANGUAGES
+from .argument_sources import _CALL, _LANGUAGES
 from .control_prefix import prefix
 from .decision_errors import Exhausted
 from .predicates import declared, parts
@@ -21,20 +21,23 @@ def limit(ok):
 
 class Syntax:
     """Represent a constant by its equality class within this query, never its text."""
-    def __init__(self,unit):
+    def __init__(self,unit,links=None,frame=None):
         need(unit.lang in _LANGUAGES and unit.node.type in FUNCTIONS and not unit.node.has_error,
              "expected an ordinary procedure")
         limit(unit.node.descendant_count<=4096 and unit.node.end_byte-unit.node.start_byte<=262144)
         self.ir = ir = unit.ir
         limit(not ir.exhausted and len(ir.slots)<=64 and len(ir.blocks)<=256)
         need(not ir.reasons and ir.graph is unit.cfg,"incomplete integer bindings or control flow")
-        self.constants = {}
+        self.links,self.frame = links,frame
+        self.constants = {} if links is None else links.constants
         self.remaining = 1024
 
     def value(self,node,depth=0):
         self.remaining -= 1
         limit(depth<=32 and self.remaining>=0)
         node = group(node)
+        if node.type in _CALL and self.links is not None:
+            return self.links.capture(self,node,depth)
         if node.type=="identifier":
             slot = self.ir.bindings.declaration(node)
             need(slot in self.ir.slots,"unknown integer operand")
@@ -74,12 +77,13 @@ class Syntax:
         return result
 
     def capture(self,unit,node):
-        need(node.type in ("binary_expression","binary_operator"),"expected one binary arithmetic expression")
+        need(node.type in ("binary_expression","binary_operator") or self.links is not None and node.type in _CALL,
+             "expected a binary arithmetic expression or linked helper")
         root,order = prefix(unit,node)
         ir = self.ir
         # Validate the enclosing expression too. A sibling cannot silently
         # invalidate the chosen value before the observed operand is reached.
-        self.value(root)
+        host = self.value(root)
         selected = self.value(node)
         indices = {b:i for i,b in enumerate(order)}
         rows = []
@@ -100,7 +104,8 @@ class Syntax:
                      "expected a pure direct integer write")
                 writes.append(dict(slot=ir.slots[ins.slot],at=position(a.target),value=self.value(a.value)))
             rows.append(dict(kind="writes",items=writes,next=[edges["next"]]))
-        return dict(program=rows,slots=self.bindings(),selected=selected)
+        extra = dict(host=host,calls=self.links.calls) if self.links is not None else {}
+        return dict(program=rows,slots=self.bindings(),selected=selected,**extra)
 
 
 class Numbers:
