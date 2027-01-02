@@ -1,4 +1,4 @@
-# source-flow 0.283.0
+# source-flow 0.284.0
 
 [![Tests](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/OuYang-HX/source-flow/actions/workflows/tests.yml)
 
@@ -10,6 +10,7 @@
 
 | 要完成的工作 | 入口 |
 | --- | --- |
+| 从 `Canvas.emit($TITLE)` 自动倒查跨文件输入 | [运行 ast-grep 示例](docs/caller-components.zh.md#从带接收者的调用开始) |
 | 用仓库中的四条命中跑通数据流 | [一分钟试用](#一分钟试用) |
 | 比较两个提交并生成模型上下文 | [PR 增量检视](#pr-增量检视) · [按问题缩小队列](docs/review-queue.zh.md) |
 | 查看相同输入在 PR 前后是否得到同样的文字、长度或格式 | [跨版观察](evaluation/quality/ribbon_pairs.md) |
@@ -619,6 +620,8 @@ assert current.at_position("panel.py", 2, 10).values == ("首页",)
 [0.70 合并测量](evaluation/quality/atlas.md)在十种过程语法的 240 对受控 PR 中，显式跟踪返回的形参后，待审从 240 对降到 120 对，需复核的 120 对都保留。该选项耗时约为停在调用处的 1.5 倍。仍有 60 对未决。两组保护题没有通过，未登记对应的条件事实。
 
 [按 CWE 编号、抽象层级和语法查证据缺口](evaluation/quality/gaps.md)。这个索引保留每项的证据级别、适用限制和原表位置。
+
+[0.284 带接收者的文字实参](docs/caller-components.zh.md#从带接收者的调用开始) 支持从单段限定调用倒查参数，比较 PR 时核对调用目标和实参位置。
 
 [0.283 从命中自动发现开放输入](docs/caller-components.zh.md) 无需先指定入口，列出每个形参的文件、声明位置及其能否独立改变最终文字。
 

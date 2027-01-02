@@ -1,0 +1,6 @@
+id: open-caption
+language: Java
+rule:
+  pattern: Canvas.emit($TITLE)
+message: 查看绘画标题参数来源
+severity: info

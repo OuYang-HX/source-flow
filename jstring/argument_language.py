@@ -45,9 +45,12 @@ def bind(obj):
                  "expected local writers on accumulators")
     options = {k:obj[k] for k in ("question","selection","letters","storage","conditions","writes","guardInputs") if k in obj}
     if "linkage" in obj:
-        _require(obj["linkage"]=="snapshot" and not {"receiver","storage","writes"} & obj.keys(),
-                 "expected direct snapshot text linkage without receiver or storage options")
+        _require(obj["linkage"]=="snapshot" and not {"storage","writes"} & obj.keys(),
+                 "expected direct snapshot text linkage without storage options")
         options["linkage"] = "snapshot"
+        if "receiver" in obj:
+            _require(obj["receiver"]=="qualified","expected a qualified observation")
+            options["receiver"] = "qualified"
     if "inputs" in obj:
         _require(obj["inputs"]=="open" and obj.get("model")=="text" and obj["question"]=="changes"
                  and options.get("linkage")=="snapshot" and not {"entry","entryFile","inputMask"} & obj.keys(),
@@ -55,7 +58,7 @@ def bind(obj):
         options["inputs"] = "open"
     if any(k in obj for k in ("entry","entryFile","inputMask")):
         from .word_influence import options as named
-        options.update(named(obj))
+        options.update(named({k:v for k,v in obj.items() if k not in options or k=="question"}))
     if "identity" in obj:
         _require(type(obj["identity"]) is str and obj["identity"]=="joint" and obj.get("model")=="text"
                  and "conditions" in options and ("inputMask" in options or "inputs" in options) and obj["question"]=="changes",
@@ -203,7 +206,7 @@ def trace(callers,file,node,lang,selection,contract):
             raise Unsupported("expected one to eight text arguments")
     else:
         args = (node,)
-    require_argument(args[0],lang,current="receiver" in contract)
+    require_argument(args[0],lang,bound=contract.get("receiver")=="qualified",current=contract.get("receiver")=="exact")
     unit = callers.unit_for(owner,lang)
     query = _Words(ArgumentSources(callers),file,unit)
     query.search = None
@@ -248,6 +251,10 @@ def describe(callers,file,node,lang,*,contract):
     selection,question = contract["selection"],contract["question"]
     try:
         query,unit,args,roots,entry = trace(callers,file,node,lang,selection,contract)
+        target = {}
+        if contract.get("receiver")=="qualified":
+            from .text_targets import attach
+            target = attach(args[0],unit,sequence=selection=="sequence")
         options,guards = contract,None
         text = contract["model"]=="text"
         if text:
@@ -313,6 +320,10 @@ def describe(callers,file,node,lang,*,contract):
             from .native_text_links import NOTE as linked_note
         data["linkage"] = "snapshot"
         data["assumptions"][:2] = ["normal completion in the explicitly supplied module scope",linked_note]
+        if target:
+            from .range_targets import NOTE
+            data.update(target)
+            data["assumptions"].append(NOTE)
         data["linkTag"] = tag(data)
     return data
 
@@ -361,7 +372,12 @@ def check(f,side,path):
     if (all_roots is None or not _site(nodes[0].get("site"))
             or _graph(f,path,nodes[0]["site"]["byteOffset"],dependency=True,roots=all_roots)):
         return fail
-    if "receiver" in f or "receiverSite" in f or side.get("language")=="java":
+    if f.get("receiver")=="qualified" or "observer" in f:
+        from .text_targets import target_key
+        if f.get("linkage")!="snapshot" or f["observer"]["language"]!=side.get("language"):
+            return fail
+        key = key,target_key(f)
+    elif "receiver" in f or "receiverSite" in f or side.get("language")=="java":
         from .current_instance import valid as valid_receiver
         if not valid_receiver(f,side,path):
             return fail
@@ -397,7 +413,7 @@ def check(f,side,path):
             from .shape_schema import digest
             if (f.get("identity")!="joint" or f["model"]!="text" or guards is None
                     or "joint" not in proof or joint_note not in f["assumptions"]
-                    or f.get("identityTag")!=digest([proof,guards,roots,key])):
+                    or f.get("identityTag")!=digest([proof,guards,roots,f["policy"]])):
                 return fail
         if f["model"]=="text":
             from . import word_identity

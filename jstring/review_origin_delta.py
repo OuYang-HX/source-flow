@@ -130,6 +130,9 @@ class Alignment:
             return _unknown("expected two closed origin graphs", "exhausted" if limited else "unsupported")
         try:
             if left.get("linkage")=="snapshot" and right.get("linkage")=="snapshot":
+                from .text_targets import target_key
+                if target_key(left)!=target_key(right):
+                    raise Unsupported("changed observation target")
                 from .text_routes import compare
                 return compare(_Text(self,before,left["nodes"],a.language),
                                _Text(self,after,right["nodes"],b.language),left,right)
@@ -173,7 +176,11 @@ def equal(item):
                                     or n["kind"]=="literal" and n["literalKind"]!="string"
                                     for n in fact["nodes"]):
             return "unverified", None
-        return None, (fact["scope"], fact.get("storage"), fact.get("resolution"), fact.get("callerIndex"), fact.get("linkage"))
+        from .text_targets import target_key
+        if "observer" in fact and fact["observer"]["language"]!=side.get("language"):
+            return "unverified",None
+        return None, (fact["scope"],fact.get("storage"),fact.get("resolution"),fact.get("callerIndex"),
+                      fact.get("linkage"),target_key(fact))
 
     if _retain(item, "argument_sources", check) is not None:
         return False

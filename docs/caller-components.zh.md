@@ -9,6 +9,26 @@ def picture(n): return mark(add(n))
 def board(): return picture(7)
 ```
 
+## 从带接收者的调用开始
+
+安装 ast-grep 或把 `AST_GREP` 设为其可执行文件后，在已完成 `uv sync` 的仓库执行以下演示。示例复用同一个 `Canvas.emit($TITLE)` 命中，每次只更换随附的源码。
+
+```sh
+uv run --no-sync python -m examples.open_caption
+```
+
+[规则](../examples/open_caption.yml)捕获整个 `Labels.badge(title)`。[查询计划](../examples/open_caption.json)指定 `argument_language`、`inputs: "open"`、`receiver: "qualified"` 和 `linkage: "snapshot"`。工具沿这个实参回看辅助函数返回值、局部赋值和跨文件调用，无需预先列出入口。
+
+| 随附源码 | 结果 | 交给下一步检视 |
+| --- | --- | --- |
+| 局部常量和前缀拼接后传入 | `absent` | 否 |
+| 转发 `Board.draw` 第二个形参 | `present`，`Board.java` 第 2 行，形参下标 1 | 是 |
+| 缺少 `Labels.java` | `unknown` | 是 |
+
+`variableMasks` 按发现的输入顺序编号，上表仅发现一个输入，因此掩码为 1。开放输入表示在本次提供的源码和契约假设下仍可变化的参数。它可能由未提供的内部代码控制。结果不判断外部信任边界，也不判断多处独立的固定调用之间是否存在控制依赖。
+
+`receiver: "qualified"` 也适用于 `argument_sources` 的快照文字返回模型。支持单段名称和成员，假设取成员没有副作用，未推断动态派发。保留实参次序和接收者、成员的身份摘要。改接收者、成员、实参数量或选中的位置都需复核。重用同一接收者名称导致解析不唯一、链式取值、可选调用和计算属性等情况会保留为未知。原生语言仍须满足各自的文本与调用约束。
+
 ## 先把查询范围选小
 
 | 希望看到什么 | `argument_sources` 契约 |

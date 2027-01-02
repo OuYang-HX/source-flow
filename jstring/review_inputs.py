@@ -218,7 +218,8 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False, agreeme
             return "unverified"
     elif calls or fact["indexUsed"]:
         return "unverified"
-    if "linkage" in fact or "linkTag" in fact:
+    if ("linkage" in fact or "linkTag" in fact or "observer" in fact or fact.get("receiver")=="qualified"
+            or fact.get("kind")=="argument-sources" and ("receiver" in fact or "receiverSite" in fact)):
         from .text_links import verified
         if not verified(fact):
             return "unverified"
@@ -267,6 +268,11 @@ def select_inputs(report, *, bounds=False, agreement=False):
         elif f.get("comparison") != "literal-only":
             return "unknown", None
         reason = _graph(f, path, side.get("byteOffset"), bounds, agreement=agreement)
+        if reason is None and "observer" in f:
+            from .text_targets import target_key
+            if f["observer"]["language"]!=side.get("language"):
+                return "unverified",None
+            model += (target_key(f),)
         if agreement and reason is None:
             from .origin_agreement import verify
             if "effects" in f or "integerBounds" in f:

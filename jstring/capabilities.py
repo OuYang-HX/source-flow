@@ -58,6 +58,7 @@ _EXAMPLES = {
         dict(model="counted",marker=0,start=1,selection="argument",countArgument=1),
         dict(model="counted",marker=0,start=1,selection="argument",countArgument=1,branches="zero-tests")],
     "argument_sources": [
+        dict(boundary="snapshot",selection="argument",returns="text",linkage="snapshot",receiver="qualified"),
         {"boundary":"snapshot","selection":"argument","returns":"text","linkage":"snapshot","agreement":"expressions"},
         {"boundary": "function", "selection": "argument", "agreement": "expressions"},
         {"boundary": "snapshot", "returns": "locals", "selection": "argument", "resolution": "direct-names",
@@ -197,6 +198,7 @@ _EXAMPLES = {
                                where=[dict(argument=0, op="starts", value="a")],
                                storage="accumulators", letters="ab", conditions="local")],
     "argument_language": [
+        dict(model="text",selection="argument",question="changes",linkage="snapshot",inputs="open",receiver="qualified"),
         dict(model="text",selection="argument",question="changes",linkage="snapshot",inputs="open"),
         dict(model="text",selection="argument",question="changes",linkage="snapshot",
              entry="draw",entryFile="Board.java",inputMask=2),

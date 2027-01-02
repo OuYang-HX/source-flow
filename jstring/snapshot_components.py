@@ -18,7 +18,7 @@ from .structure import FUNCTIONS, SyntaxIndexExhausted, function_name
 
 def describe(callers, file, node, unit, *, argument=False, direct_names=False, scalar_writes=False,
              scalar_aliases=False, eager=False, by_name=False, scalar_calls=False, local_returns=False,
-             text_returns=False, accumulators=False, local_writers=False, linked=False):
+             text_returns=False, accumulators=False, local_writers=False, linked=False, qualified=False):
     """Build a fresh answer. Neither unresolved nor truncated routes certify closure."""
     model = _Snapshot
     if scalar_aliases:
@@ -100,7 +100,12 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
                 "one C++ file for write exclusion, int or bool locals, no retained or hidden references")
         if argument:
             result["selection"] = "argument"
-            require_argument(node, unit.lang)
+            require_argument(node, unit.lang, bound=qualified)
+            if qualified:
+                from .text_targets import attach
+                result.update(attach(node,unit))
+                from .range_targets import NOTE
+                result["assumptions"].append(NOTE)
         mask = query.trace(node, argument)
         if local_returns or text_returns:
             pending(query)

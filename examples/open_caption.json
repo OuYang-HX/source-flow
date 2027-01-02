@@ -1,0 +1,15 @@
+{
+  "open-caption": {
+    "fact": "argument_language",
+    "capture": "TITLE",
+    "contract": {
+      "model": "text",
+      "question": "changes",
+      "selection": "argument",
+      "linkage": "snapshot",
+      "receiver": "qualified",
+      "inputs": "open"
+    },
+    "queue": "argument-language"
+  }
+}

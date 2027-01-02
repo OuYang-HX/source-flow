@@ -110,6 +110,13 @@ class Links:
 
 
 def tag(f):
+    base = _core_tag(f)
+    if "observer" in f:
+        return digest([base,f.get("receiver"),f.get("receiverSite"),f["observer"]])
+    return base
+
+
+def _core_tag(f):
     if f["kind"]=="argument-language":
         fields = ("scope","linkage","selection","comparison","nodes","invocations","openParameters",
                   "indexUsed","policy","inputMask","entry","parameters","entryPath","roots","proof","guards",
@@ -129,6 +136,9 @@ def verified(f):
              and (f["kind"]=="argument-language" or f["returns"]=="text")
              and any(s in f["assumptions"] for s in (NOTE,NATIVE))
              and f["linkTag"]==tag(f))
+        if {"receiver","receiverSite","observer"} & f.keys():
+            from .text_targets import validate
+            validate(f)
         if "entryPath" in f:
             route = f["entryPath"]
             need(f["kind"]=="argument-language" and type(route) is list and 1<=len(route)<=6

@@ -1,0 +1,60 @@
+"""Start from one captured argument without naming any entry point."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from examples.word_review import FILE, scan_records
+from jstring.review_plan import parse, review_rules
+from jstring.review_queue import select
+
+
+RULE = Path(__file__).with_suffix(".yml")
+PLAN = parse(RULE.with_suffix(".json").read_bytes())
+PANEL = b"""class Palette {
+    static void paint(String title) { Canvas.emit(Labels.badge(title)); }
+}
+"""
+OPEN = {
+    FILE:PANEL,
+    "Labels.java":b'class Labels { static String badge(String s) { return "plot-" + s; } }',
+    "Board.java":b"""class Board {
+    static void draw(String left, String right) { Palette.paint(right); }
+}
+""",
+}
+FIXED = {**OPEN,"Board.java":b"""class Board {
+    static void draw() {
+        String shade = "sky";
+        Palette.paint("blue-" + shade);
+    }
+}
+"""}
+MISSING = {k:v for k,v in FIXED.items() if k!="Labels.java"}
+
+
+def summarize(files,rows):
+    group, = review_rules(None,files,rows,plan=PLAN)["groups"]
+    report = group["report"]
+    item, = report["items"]
+    fact = item["after"]["facts"]["argument_language"]
+    origins = [dict(file=r["site"]["file"],line=r["site"]["line"],index=r["index"])
+               for r in fact.get("origins",())]
+    return dict(comparison=fact["comparison"],origins=origins,variableMasks=fact.get("variableMasks"),
+                queued=bool(select(report,"argument-language")[0]))
+
+
+def compare(rows):
+    if len(rows)!=1:
+        raise ValueError("expected one Canvas.emit capture")
+    # Only the surrounding files change, so the captured byte range stays valid.
+    return {k:summarize(v,rows) for k,v in (("fixed",FIXED),("open",OPEN),("missing",MISSING))}
+
+
+def run():
+    with TemporaryDirectory() as folder:
+        rows = scan_records(Path(folder),PANEL,RULE)
+    return compare(rows)
+
+
+if __name__=="__main__":
+    print(json.dumps(run(),indent=2))
