@@ -265,6 +265,9 @@ def _fact_summary(side: dict) -> dict:
         if name == "object_writes" and fact["complete"]:
             from .object_writes import brief as write_brief
             write_brief(fact, info)
+        if name == "object_comparison" and fact["complete"]:
+            from .object_comparison import brief as comparison_brief
+            comparison_brief(fact, info)
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

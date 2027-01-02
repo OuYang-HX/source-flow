@@ -236,7 +236,7 @@ class Frame:
                 self.vm.put(*cell, value)
 
 
-def prepare(f, lang, file, *, mode, watch=None, redact=False):
+def prepare(f, lang, file, *, mode, watch=None, redact=False, infix=False):
     body = f["helperTrace"]
     _need(lang in _LANGS and mode in ("locals", "snapshot") and body["scope"] == f["scope"])
     _need((mode == "snapshot" and checked_path(body["file"]) == file)
@@ -250,7 +250,13 @@ def prepare(f, lang, file, *, mode, watch=None, redact=False):
     _need(type(sites) is list and len(sites) == len(args))
     end = 0
     for site, arg in zip(sites, args, strict=True):
-        _site(site, f["site"], file)
+        if infix:
+            from .review_sharing import _point
+            a, b = f["site"]["byteOffset"], site["byteOffset"]
+            _need(_point(site, file) and site["line"] >= f["site"]["line"]
+                  and a["start"] <= b["start"] < b["end"] <= a["end"])
+        else:
+            _site(site, f["site"], file)
         span, term = site["byteOffset"], arg["at"]["byteOffset"]
         _need(end <= span["start"] <= term["start"] < term["end"] <= span["end"])
         end = span["end"]

@@ -742,6 +742,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "object_writes":
         from .object_writes import bind, describe
         return describe, bind(obj)
+    if fact == "object_comparison":
+        from .object_comparison import bind, describe
+        return describe, bind(obj)
     if fact == "boolean_contract":
         from .boolean_contract import bind, describe
         return describe, bind(obj)
@@ -1285,7 +1288,7 @@ def _assess_bound(view, file, node, fact, obj, describe, requirement, event_plan
         elif fact == "sql_output_segments":
             with strict_decisions():
                 answer = describe(view._ensure_flow(),file,node,view._unit(ev.root_of(file),lang),contract=requirement)
-        elif fact in ("return_region", "object_writes"):
+        elif fact in ("return_region", "object_writes", "object_comparison"):
             with strict_decisions():
                 answer = describe(view, file, node, lang, contract=requirement)
         elif fact == "loop_progress":

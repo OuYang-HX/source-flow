@@ -141,6 +141,9 @@ def _incomplete(facts, reason):
     if "object_writes" in result:
         from .object_writes import unknown
         result["object_writes"] = unknown(reason)
+    if "object_comparison" in result:
+        from .object_comparison import unknown
+        result["object_comparison"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -775,6 +778,9 @@ class Inspector:
         if key == "object_writes":
             from .object_writes import unknown
             return unknown("expected an explicit write contract")
+        if key == "object_comparison":
+            from .object_comparison import unknown
+            return unknown("expected an explicit object equality contract")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")

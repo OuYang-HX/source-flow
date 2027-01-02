@@ -79,6 +79,9 @@ _EXAMPLES = {
     "object_writes": [
         dict(marker="seal", writer="edit", helpers="locals"),
         dict(marker="seal", helpers="snapshot")],
+    "object_comparison": [
+        dict(expect="contents", helpers="locals"),
+        dict(expect="identity", helpers="snapshot")],
     "boolean_contract": [
         dict(inputs="parameters",relation="truth",expected=["and",["input",0],["input",1]]),
         dict(inputs="columns",nulls="possible",relation="where",expected=["is",["input",0],True])],

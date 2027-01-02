@@ -122,7 +122,8 @@ LAYERS = {"measure": "451072ae897fc4b209e59ed73c4ef893206d3b0feb40410ac2641d6215
           "local_scope": "3c59307516c357f9aa5f5e1b5c8600f86f52bd0296a2550ff4771e023489664e",
           "switch_dispatch": "2e9864a301f3116d873b6677c44f10a4699dee9cb87136ee4afe734329f62ca4",
           "handler_response": "577ef45aa1fc77edc39550525d21cf7af6b2458e27e3f9c2dbb3ae4dba8a7b01",
-          "palette_writes": "beedd97494910602b701b8ce1e981a587facf783762fbae320a4800037535785"}
+          "palette_writes": "beedd97494910602b701b8ce1e981a587facf783762fbae320a4800037535785",
+          "content_comparison": "9601df18f1bdc3db7136f0078a568b65af388e5556940d090722210c7f607086"}
 
 
 def measures(folder):
