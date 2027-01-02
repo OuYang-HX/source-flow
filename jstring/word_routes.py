@@ -17,6 +17,7 @@ class LinkedPaths:
         self.flags = "flags" in contract
         self.stages,self.tests,self.patterns = [],[],[]
         self.branch_programs = {}
+        self.upstream,self.next_control = {},0
         roots,_ = self.trace_roots(args,True)
         return roots
 
@@ -64,9 +65,10 @@ class LinkedPaths:
             self.branch.record(self,node,refs)
         return refs
 
-    def segment(self,file,unit,roots,argument):
+    def segment(self,file,unit,roots,argument,*,control=None):
         sink = not self.active
-        call = roots[0].parent.parent
+        call = control[0] if control else roots[0].parent.parent
+        marker = file,unit.node,roots,call
         paths = local_paths(self,file,unit,self.contract)
         paths.slots = {}
         branch = self.branch = None
@@ -78,7 +80,9 @@ class LinkedPaths:
             stage = paths.reach(call)
         # Include condition expressions in the *same* caller vector. Keep
         # their masks out of the value roots returned to the child frame.
-        ids,masks = super().segment(file,unit,(*roots,*paths.slots),argument)
+        start = len(self.nodes)
+        ids,masks = super().segment(file,unit,(*roots,*paths.slots),argument,
+                                    control_site=call if control else None)
         n = len(roots)
         extra = {}
         tests = stage["tests"]
@@ -86,15 +90,22 @@ class LinkedPaths:
             test["node"] = ids[n+test["node"]]
         if branch:
             from .word_helper_choices import finish
-            program = self.branch_programs.setdefault(ids,branch)
+            program = self.branch_programs.setdefault(marker,branch)
             finish(program,stage,paths)
             extra["flow"] = program.program
+            if marker not in self.upstream:
+                from .word_control_calls import trace
+                formals = any(n["kind"] in ("parameter","incoming-parameter") for n in self.nodes[start:])
+                self.upstream[marker] = [] if formals else trace(self,file,unit)
+            if self.upstream[marker]:
+                extra["controlParents"] = self.upstream[marker]
         if len(tests)+len(self.tests)>_MAX or len(self.stages)>=65:
             raise Exhausted("linked predicate or call limit exceeded")
         self.tests.extend(tests)
         self.patterns.extend(paths.patterns)
         # The caller assigns the invocation number immediately upon return.
-        self.stages.append(dict(invocation=None if sink else self.invocations,call=_at(file,call),
+        inv = control[1] if control else None if sink else self.invocations
+        self.stages.append(dict(invocation=inv,call=_at(file,call),
                                 owner=_at(file,unit.node),count=len(tests),gate=stage["gate"],**extra))
         return ids[:n],tuple(sorted({row[:n] for row in masks}))
 
@@ -119,22 +130,21 @@ class Routes:
                 for edge in row["edges"]:
                     key = edge["invocation"]
                     need(type(key) is int and calls.setdefault(key,edge["call"])==edge["call"])
-        need(set(calls)==set(range(len(self.stages)-1)),"missing incoming condition")
         first = 0
         self.groups,self.choices,self.activations = {},{},{}
         self.joined = "flow" in self.stages[0]
+        from .word_control_calls import verify as verify_control
+        self.parents,self.control_count = verify_control(self.stages,calls,self.joined)
         fields = {"call","owner","invocation","gate","count"}
         if self.joined:
             fields.add("flow")
         steps = 0
         for i,stage in enumerate(self.stages):
-            need(type(stage) is dict and stage.keys()==fields)
+            need(type(stage) is dict and stage.keys() in (fields,fields|{"controlParents"}))
             call,owner,inv = stage["call"],stage["owner"],stage["invocation"]
             need(_site(owner) and _member(owner,call) and path(owner["file"])==owner["file"])
-            if i==len(calls):
-                need(inv is None and _member(call,nodes[0]["site"]),"unbound observation guard")
-            else:
-                need(type(inv) is int and inv==i and calls[i]==call,"caller test placed on wrong invocation")
+            if inv is None:
+                need(_member(call,nodes[0]["site"]),"unbound observation guard")
             gate,n = stage["gate"],stage["count"]
             need(type(n) is int and 0<=n<=_MAX and first+n<=len(self.tests)
                  and type(gate) is str and len(gate)==1<<n and "1" in gate and set(gate)<={"0","1"})
@@ -188,7 +198,7 @@ class Routes:
                       or node["kind"]=="read" and len(node["edges"])>1}
             need(needed==set().union(*self.choices.values()),"missing or unmatched joined reads")
 
-    def select(self,model,reached,visit):
+    def select(self,model,reached,visit,binding):
         # A guard-only formal can itself require an incoming tuple. Consume
         # the closure before committing masks or counts for this binding.
         todo = {None,*reached}
@@ -196,6 +206,9 @@ class Routes:
         while todo:
             for inv in todo:
                 selected.add(inv)
+                if inv in self.parents:
+                    from .invocation_vectors import incoming
+                    reached.add(incoming(self.parents[inv],binding)["invocation"])
                 offset,count,_ = self.groups[inv]
                 for index in range(offset,offset+count):
                     visit(self.tests[index]["node"])

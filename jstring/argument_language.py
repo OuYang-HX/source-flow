@@ -479,6 +479,8 @@ def check(f,side,path):
                     or not all(type(x) is int for x in f["cardinality"])):
                 return fail
             result = word_identity.solve(nodes,roots,f.get("proof"),guards=guards,entry=entry)
+            if "controlCalls" in f and (type(f["controlCalls"]) is not int or "controlCalls" not in result):
+                return fail
         else:
             if "cardinality" in f:
                 return fail

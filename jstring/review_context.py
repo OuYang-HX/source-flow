@@ -494,6 +494,11 @@ def _fact_summary(side: dict) -> dict:
                     writes = [edge["definition"] for part in operands if part["kind"]=="read"
                               for edge in part["edges"] if "definition" in edge]
                     if fact.get("joins")=="paths":
+                        if "controlCalls" in fact:
+                            info["controlCallSites"] = [
+                                dict(file=checked_path(s["call"]["file"]),line=s["call"]["line"])
+                                for s in fact["guards"]["routes"]
+                                if s["invocation"] is not None and s["invocation"]<0]
                         items = []
                         for stage in fact["guards"]["routes"]:
                             flow = stage["flow"]

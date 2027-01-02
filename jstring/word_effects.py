@@ -238,7 +238,7 @@ class _Effects:
         if self.guard_parameters is not None:
             self.data_keys = frozenset(code)
             if self.routes:
-                self.routes.select(self,reached,visit)
+                self.routes.select(self,reached,visit,binding)
             for key in self.guard_parameters:
                 if key not in self.data_keys:
                     visit(key)

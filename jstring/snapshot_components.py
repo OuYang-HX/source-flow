@@ -159,10 +159,10 @@ class _Snapshot(_Expressions):
             result |= value
         return result
 
-    def segment(self, file, unit, roots, argument):
+    def segment(self, file, unit, roots, argument, *, control_site=None):
         """Return root ids and the possible *joint* masks of their written leaves."""
         owner = file, unit.node
-        marker = owner, roots
+        marker = owner, roots, control_site
         self.spend(1 + len(roots))
         if owner in self.active:
             raise Unsupported("recursive caller component")
@@ -192,7 +192,12 @@ class _Snapshot(_Expressions):
                 return True
             self.native_check = check_call
         prior_calls = len(self.call_effects) if self.call_effects is not None else 0
-        self.prepare_roots(roots, argument)
+        if control_site is None:
+            self.prepare_roots(roots, argument)
+        else:
+            # A caller can decide whether to invoke a constant-producing
+            # routine without supplying any of its value operands.
+            self.prepare(control_site, argument=True)
         self.native_check = None
         start = len(self.nodes)
         ids = tuple(self.visit(node, 0)[0] for node in roots)

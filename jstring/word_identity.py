@@ -164,6 +164,8 @@ def solve(nodes,roots,proof,*,guards,entry):
     if model.routes:
         model.routes.complete()
     extra = {} if guards is None else dict(guardTests=len(model.all_guards),feasible=model.feasible)
+    if model.routes and model.routes.control_count:
+        extra["controlCalls"] = model.routes.control_count
     if model.flags:
         extra["booleanMask"] = model.boolean_mask
     if masks:

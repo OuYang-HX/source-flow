@@ -64,7 +64,10 @@ def classify(model,code,roots):
     """Every operand has one role across copies, call boundaries and joins."""
     roles = {}
     def set_role(k,role):
-        require(roles.setdefault(k,role)==role and model.binding_roles.setdefault(k,role)==role
+        # Two call sites may allocate separate nodes for the same declaration.
+        # The open input is named by its source position across every tuple.
+        identity = -model.inputs.positions[k] if k in model.inputs.positions else k
+        require(roles.setdefault(k,role)==role and model.binding_roles.setdefault(identity,role)==role
                 and model.nodes[k].get("primitive",role)==role)
 
     for k in roots:
