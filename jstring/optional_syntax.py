@@ -4,12 +4,13 @@ from .arguments import _at
 from .decision_errors import Exhausted
 from .direct_calls import arguments
 from .handle_guards import _unwrap, split
-from .handle_syntax import call, identifier, module, procedure
+from .handle_syntax import call, identifier, procedure
+from .optional_links import Links, helper
 from .model import children
 from .name_checks import _ECMA, _check
 from .predicates import parts
 from .storage_branches import _bare_return
-from .ticket_returns import _one
+from .ticket_returns import _one, _return_expression
 
 
 _SHAPE = "expected an ordinary local optional value"
@@ -82,6 +83,12 @@ def _external(fn, names):
         pending.extend(children(item))
 
 
+def _returns(stmt, lang):
+    if lang == "rust" and stmt.type == "expression_statement":
+        stmt = _one(stmt)
+    return stmt.type == ("return_expression" if lang == "rust" else "return_statement")
+
+
 class Lower:
     def __init__(self, flow, file, node, unit, contract):
         self.file, self.lang, self.target = file, unit.lang, node
@@ -90,17 +97,43 @@ class Lower:
         self.index = contract["argument"]
         _check(self.observer != self.provider and self.index < len(self.args) <= 8, _SHAPE)
         fn = unit.node
-        known = module(flow.ev, file, self.lang, fn)
+        self.links = Links(flow.ev, file, self.lang, fn, contract.get("helpers"))
+        self.root, self.stack = self, (fn,)
         markers = {self.provider, self.observer}
         if self.lang in {"go", "rust"}:
             empty = _EMPTY[self.lang]
             _check(empty not in markers, "reserved empty marker")
             markers.add(empty)
-        _check(all(name.decode() not in known for name in markers), "expected external markers")
+        self.markers = markers
+        self.links.check_markers(fn, markers)
         params, self.rows, _ = procedure(fn, self.lang, False)
         _check(not params, "expected a parameterless drawing procedure")
         _external(fn, markers)
         self.locals, self.fixed, self.count = {}, set(), 0
+
+    @classmethod
+    def frame(cls, parent, file, fn, params):
+        child = cls.__new__(cls)
+        child.file, child.lang, child.target = file, parent.lang, None
+        child.links, child.stack, child.root = parent.links, (*parent.stack, fn), parent.root
+        child.markers, child.provider = parent.markers, parent.provider
+        child.links.check_markers(fn, child.markers)
+        _external(fn, child.markers)
+        child.locals = {identifier(p, child.lang): i for i, p in enumerate(params)}
+        child.fixed = set(child.locals) if child.lang == "rust" else set()
+        return child
+
+    def invoke(self, node):
+        owner = self.stack[-1]
+        file, fn, name, args = self.links.resolve(owner, node, self.locals, self.stack)
+        if self.lang in _ECMA | {"python"} and self.links.book is None:
+            _external(owner, {name})
+        params, rows = helper(fn, self.lang)
+        _check(len(args) == len(params), "optional helper arity mismatch")
+        inputs = [self.value(a) for a in args]
+        child = self.frame(self, file, fn, params)
+        return dict(op="invoke", site=self.at(node), scope=child.at(fn), arguments=inputs,
+                    parameters=[child.at(p) for p in params], body=child.block(rows))
 
     def at(self, node):
         return _at(self.file, node)
@@ -120,11 +153,15 @@ class Lower:
             return dict(op="empty", site=site)
         if node.type == "identifier":
             return dict(op="read", slot=self.slot(node), site=site)
+        _check(node.type in _CALL, "expected an optional value or direct call")
+        fn = node.child_by_field_name("function") or node.child_by_field_name("name")
+        if not fn or fn.type != "identifier" or fn.text != self.provider:
+            return self.invoke(node)
         name, args = call(node, self.lang)
-        _check(name == self.provider and not args, "unresolved optional transformation")
-        self.count += 1
-        limit(self.count <= 8)
-        return dict(op="pick", source=self.count - 1, site=site)
+        _check(name == self.provider and not args, "expected a zero-argument provider")
+        self.root.count += 1
+        limit(self.root.count <= 8)
+        return dict(op="pick", source=self.root.count - 1, site=site)
 
     def test(self, expr, depth=0):
         limit(depth <= 12)
@@ -174,8 +211,9 @@ class Lower:
         limit(depth <= 12)
         result = []
         for stmt in rows:
-            inside = _contains(stmt, self.target)
-            branch = split(stmt, self.lang, (), classify=self.test, bare_return=True)
+            inside = self.target is not None and _contains(stmt, self.target)
+            branch = split(stmt, self.lang, (), classify=self.test,
+                           bare_return=self.target is not None, value_return=self.target is None)
             if branch is not None:
                 test, _, yes, no = branch
                 def arm(items):
@@ -188,7 +226,11 @@ class Lower:
                        "select a standalone observer call")
                 result.append(dict(op="observe", site=self.at(self.target),
                                    values=[self.value(arg) for arg in self.args]))
-            elif _bare_return(stmt, self.lang):
+            elif self.target is None and _returns(stmt, self.lang):
+                value = _return_expression(stmt, self.lang)
+                result.append(dict(op="return", site=self.at(stmt), value=self.value(value)))
+                break
+            elif self.target is not None and _bare_return(stmt, self.lang):
                 result.append(dict(op="exit", site=self.at(stmt)))
                 break
             else:

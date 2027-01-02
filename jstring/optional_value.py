@@ -20,7 +20,9 @@ _NOTES = [
 
 def bind(obj):
     from .contracts import _require, _shape
-    _shape(obj, "provider", "argument")
+    _shape(obj, "provider", "argument", *(["helpers"] if "helpers" in obj else []))
+    _require("helpers" not in obj or obj["helpers"] in ("local", "locals", "snapshot"),
+             "expected local or snapshot optional helpers")
     _require(type(obj["provider"]) is str and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,63}", obj["provider"])
              and type(obj["argument"]) is int and 0 <= obj["argument"] < 8, "invalid optional provider or argument")
     return obj.copy()
@@ -40,6 +42,7 @@ class _Proof:
     def __init__(self, file, f):
         self.file, self.selected, self.index = file, f["site"], f["argument"]
         self.providers, self.slots, self.steps, self.observed = [], 0, 0, False
+        self.mode, self.stack, self.calls = f.get("helpers"), [f["scope"]], []
         self.point(f["scope"])
 
     def point(self, p, scope=None, start=0, *, prefix=False):
@@ -70,12 +73,41 @@ class _Proof:
             self.slot(term)
         return end
 
+    def invoke(self, item):
+        from .range_links import path
+        outer, inner = item["site"], item["scope"]
+        args, params = item["arguments"], item["parameters"]
+        _need(self.mode and type(args) is list and type(params) is list and len(args) == len(params) <= 8)
+        limit(len(self.stack) <= 6 and len(self.calls) < 24)
+        self.calls.append(dict(site=outer, target=inner))
+        current = 0
+        for arg in args:
+            current = self.value(arg, outer, current)
+        old, slots = self.file, self.slots
+        if self.mode == "snapshot":
+            self.file = path(inner["file"])
+        self.point(inner)
+        for ancestor in self.stack:
+            if ancestor["file"] == self.file:
+                a, b = ancestor["byteOffset"], inner["byteOffset"]
+                _need(a["end"] <= b["start"] or b["end"] <= a["start"])
+        current = 0
+        for p in params:
+            current = self.point(p, inner, current)
+        self.stack.append(inner)
+        self.slots = len(params)
+        self.block(item["body"], inner, start=current)
+        self.stack.pop()
+        self.file, self.slots = old, slots
+
     def value(self, item, scope, start=0):
         end = self.point(item["site"], scope, start)
         if item["op"] == "pick":
             _need(type(item["source"]) is int and item["source"] == len(self.providers))
             limit(len(self.providers) < 8)
             self.providers.append(item["site"])
+        elif item["op"] == "invoke":
+            self.invoke(item)
         elif item["op"] == "read":
             self.slot(item)
         else:
@@ -93,14 +125,16 @@ class _Proof:
                 current = self.block(item["yes"], site, depth + 1, current)
                 self.block(item["no"], site, depth + 1, current)
             elif op == "observe":
-                _need(not self.observed and site == self.selected and type(item["values"]) is list
+                _need(len(self.stack) == 1 and not self.observed and site == self.selected and type(item["values"]) is list
                       and self.index < len(item["values"]) <= 8)
                 current = 0
                 for value in item["values"]:
                     current = self.value(value, site, current)
                 self.observed = True
-            elif op == "exit":
-                _need(i == len(program) - 1)
+            elif op in ("exit", "return"):
+                _need((op == "exit") == (len(self.stack) == 1) and i == len(program) - 1)
+                if op == "return":
+                    self.value(item["value"], site)
             else:
                 self.value(item["value"], site)
                 if op == "init":
@@ -114,7 +148,12 @@ class _Proof:
         return start
 
 
-def _value(term, env):
+def _value(term, env, row):
+    if term["op"] == "invoke":
+        args = [_value(item, env, row) for item in term["arguments"]]
+        value = _resolve(term["body"], row, None, args)
+        _need(value is not None, "optional helper can fall through")
+        return value
     if term["op"] == "read":
         return env[term["slot"]]
     return term["source"] if term["op"] == "pick" else -1
@@ -135,8 +174,8 @@ def _test(test, env, row):
     return _some(env[test["slot"]], row) == (op == "some")
 
 
-def _resolve(program, row, index):
-    env, pending = {}, list(reversed(program))
+def _resolve(program, row, index, args=()):
+    env, pending = dict(enumerate(args)), list(reversed(program))
     while pending:
         step = pending.pop()
         op = step["op"]
@@ -146,15 +185,17 @@ def _resolve(program, row, index):
         elif op == "exit":
             break
         elif op == "observe":
-            return _value(step["values"][index], env)
+            return [_value(v, env, row) for v in step["values"]][index]
+        elif op == "return":
+            return _value(step["value"], env, row)
         else:
-            env[step["slot"]] = _value(step["value"], env)
+            env[step["slot"]] = _value(step["value"], env, row)
     return None
 
 
 def replay(f, file, lang):
     _need(lang in _LANGUAGES)
-    bind(dict(provider=f["provider"], argument=f["argument"]))
+    bind({k:f[k] for k in ("provider", "argument", "helpers") if k in f})
     proof = _Proof(file, f)
     proof.block(f["program"], f["scope"])
     _need(proof.observed, "unreachable optional observation")
@@ -169,14 +210,21 @@ def replay(f, file, lang):
     _need(reached, "no reaching optional-value row")
     return dict(comparison="present" if missing else "absent", providerSites=proof.providers,
                 reachedRows=reached, missingRows=missing, selectedOrigins=origins,
-                reachedCount=len(reached), missingCount=len(missing))
+                reachedCount=len(reached), missingCount=len(missing),
+                **(dict(calls=proof.calls) if proof.mode else {}))
+
+
+def _notes(policy):
+    if "helpers" not in policy:
+        return _NOTES[:]
+    return [*_NOTES, "direct helpers in the supplied scope project optional arguments and return normally"]
 
 
 def describe(flow, file, node, unit, *, contract):
     try:
         lower = Lower(flow, file, node, unit, contract)
         f = dict(kind="optional-value", status="solved", complete=True, reasons=[],
-                 assumptions=_NOTES[:], site=_at(file, node), scope=_at(file, unit.node),
+                 assumptions=_notes(contract), site=_at(file, node), scope=_at(file, unit.node),
                  program=lower.block(lower.rows), **contract)
         f.update(replay(f, file, unit.lang))
         f["evidenceTag"] = digest(f)
@@ -193,11 +241,11 @@ def check(f, side, path):
     try:
         site = f["site"]
         _need(site["line"] == side["line"] and site["byteOffset"] == side["byteOffset"]
-              and f["assumptions"] == _NOTES
+              and f["assumptions"] == _notes(f)
               and f["evidenceTag"] == digest({k:v for k,v in f.items() if k != "evidenceTag"}))
         result = replay(f, path, side["language"])
         _need(result["comparison"] == "absent" and digest(result) == digest({k:f[k] for k in result}))
-        return None, (f["provider"], f["argument"])
+        return None, (f["provider"], f["argument"], f.get("helpers"))
     except (KeyError, AttributeError, IndexError, TypeError, ValueError, RecursionError):
         return "unverified", None
 
@@ -206,6 +254,11 @@ def brief(f, info):
     info.update(conditional=True, comparison=f["comparison"], argument=f["argument"],
                 providerLines=[s["line"] for s in f["providerSites"]],
                 reachedCount=f["reachedCount"], missingCount=f["missingCount"])
+    if f.get("helpers"):
+        info.update(helpers=f["helpers"], helperSites=[
+            dict(sourceFile=c["site"]["file"], line=c["site"]["line"],
+                 targetFile=c["target"]["file"], targetLine=c["target"]["line"])
+            for c in f["calls"][:8]], omittedHelpers=max(0, len(f["calls"]) - 8))
     if f["missingRows"]:
         row = f["missingRows"][0]
         info.update(witnessRow=row, origin=f["selectedOrigins"][f["reachedRows"].index(row)])

@@ -23,7 +23,7 @@ _FIELDS = {
     "object_writes": {"marker", "writer", "helpers", "branches"},
     "object_comparison": {"expect", "helpers"},
     "exception_declaration": {"property"},
-    "optional_value": {"provider", "argument"},
+    "optional_value": {"provider", "argument", "helpers"},
     "boolean_contract": {"inputs", "nulls", "relation", "expected"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},

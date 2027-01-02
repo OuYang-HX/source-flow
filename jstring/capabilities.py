@@ -86,7 +86,9 @@ _EXAMPLES = {
     "exception_declaration": [
         dict(property=p) for p in ("general-catch", "general-throws", "shadowed-catch", "overlapping-catch")],
     "optional_value": [
-        dict(provider="pick",argument=0)],
+        dict(provider="pick", argument=0),
+        dict(provider="pick", argument=0, helpers="local"),
+        dict(provider="pick", argument=0, helpers="snapshot")],
     "boolean_contract": [
         dict(inputs="parameters",relation="truth",expected=["and",["input",0],["input",1]]),
         dict(inputs="columns",nulls="possible",relation="where",expected=["is",["input",0],True])],
