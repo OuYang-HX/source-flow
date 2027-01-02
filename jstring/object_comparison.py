@@ -139,7 +139,7 @@ def replay(f, lang, file, policy, *, redact=False):
     proof = snapshot(vm.heap, left, right, vm.sizes, vm.records)
     difference = Contents(vm).difference(left, right)
     if redact:
-        vm.redact()
+        vm.redact(outer.body)
     same = dict(identity=left == right, contents=difference is None)
     actual = same[model] != negated
     expected = same[policy["expect"]] != negated

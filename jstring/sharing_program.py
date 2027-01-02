@@ -37,14 +37,13 @@ class Machine:
         self.lang, self.mode = lang, mode
         self.heap, self.sizes = State([]), {}
         self.calls, self.records, self.views, self.fields = [], [], {}, {}
-        self.remaining = 768
-        self.ordinals, self.literals, self.used = {}, {}, set()
+        self.remaining, self.decisions = 768, []
+        self.ordinals, self.used = {}, set()
 
     def scalar(self, op):
         if "ordinal" not in op:
             return OTHER
         _need(_nat(op["ordinal"], 128))
-        self.literals[id(op)] = op
         return Ordinal(op["ordinal"], frozenset([id(op)]))
 
     def number(self, left, right, sign):
@@ -65,13 +64,21 @@ class Machine:
             value = OTHER
         else:
             self.ordinals.pop((owner, key), None)
+        _need(value == OTHER or value in self.sizes, "expected a number or container element")
         self.heap.put(owner, key, value, 0, 0)
 
-    def redact(self):
-        # Do not serialize unrelated drawing values in the program.
-        for key, op in self.literals.items():
-            if key not in self.used:
-                del op["ordinal"]
+    def redact(self, body):
+        # Unvisited arms may contain unrelated data, too. Keep only leaves
+        # consumed by this row's indices, branch decisions or equality proof.
+        stack = [body]
+        while stack:
+            op = stack.pop()
+            if type(op) is dict:
+                if "ordinal" in op and id(op) not in self.used:
+                    del op["ordinal"]
+                stack.extend(op.values())
+            elif type(op) is list:
+                stack.extend(op)
 
     def new(self, items, at, number):
         _bounded(len(self.records) < 64 and len(items) <= 64)
@@ -141,7 +148,10 @@ class Frame:
         if vm.watch:
             role = vm.watch.enter(op, vm.calls[-1], self.controlled)
         child = Frame(vm, callee, target, self.stack, values, role)
-        child.run(depth + 1)
+        returned = child.run(depth + 1)
+        if returned is not None:
+            _need(not used or returned[0] is not None, "missing helper result on selected branch")
+            return returned[0]
         if "result" in callee:
             return child.term(callee["result"], depth+1)
         _need(not used, "expected a helper result")
@@ -185,6 +195,9 @@ class Frame:
             slot = op["slot"]
             _need(_nat(slot, len(self.decls)) and slot in self.env, "open helper binding")
             return self.env[slot]
+        if kind in ("logic", "boolean"):
+            from .sharing_guards import evaluate
+            return evaluate(self, op, depth)
         if kind == "scalar":
             return self.vm.scalar(op)
         if kind == "record":
@@ -218,8 +231,8 @@ class Frame:
         _need(kind == "call")
         return self.invoke(op, depth, True)
 
-    def run(self, depth, stop=None):
-        steps = self.body["steps"]
+    def run(self, depth, stop=None, *, rows=None):
+        steps = self.body["steps"] if rows is None else rows
         _need(type(steps) is list)
         _bounded(len(steps) <= 256)
         last = self.scope["byteOffset"]["start"]
@@ -230,7 +243,15 @@ class Frame:
             at = op["at"]["byteOffset"]
             _need(last <= at["start"] and (stop is None or at["end"] <= stop))
             last = at["end"]
-            if op["op"] == "call":
+            if op["op"] == "branch":
+                from .sharing_guards import choose
+                returned = choose(self, op, depth, stop)
+                if returned is not None:
+                    return returned
+            elif op["op"] == "exit":
+                _need(self.number != 0)
+                return (self.term(op["value"], depth+1) if op["value"] is not None else None,)
+            elif op["op"] == "call":
                 self.invoke(op, depth, False)
             elif op["op"] == "mutate":
                 from .sharing_collections import mutate
@@ -267,7 +288,10 @@ def prepare(f, lang, file, *, mode, watch=None, redact=False, infix=False):
           or (mode == "locals" and "file" not in body))
     vm = Machine(lang, mode, watch)
     outer = Frame(vm, body, file, ())
-    outer.run(0, f["site"]["byteOffset"]["start"])
+    if "inputs" in body:
+        from .sharing_guards import initialize
+        initialize(outer, body["inputs"])
+    _need(outer.run(0, f["site"]["byteOffset"]["start"]) is None)
     args = body["values"]
     _need(type(args) is list and 1 <= len(args) <= 8)
     sites = body["sites"]
@@ -286,7 +310,7 @@ def prepare(f, lang, file, *, mode, watch=None, redact=False, infix=False):
         end = span["end"]
     values = [outer.term(x, 0) for x in args]
     if redact:
-        vm.redact()
+        vm.redact(body)
     return vm, outer, values
 
 
@@ -311,6 +335,8 @@ def replay(f, lang, file, *, redact=False):
         graph = describe(vm, origin, values[pick])
     else:
         graph = snapshot(vm.heap, origin, values[pick], vm.sizes, vm.records)
+    if vm.decisions:
+        graph["decisions"] = vm.decisions
     if vm.fields:
         graph["records"] = len(vm.fields)
     return dict(**graph, comparison="absent" if graph["relation"] == "separate" else "present", calls=vm.calls)

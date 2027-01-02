@@ -82,6 +82,35 @@ def draw():
 - 证据含 `helperTrace`、`calls` 和对象图。`objects[].frame` 为 0 时对象由调用方创建，为正数时指向 `calls[frame-1]`。队列会重新执行读写步骤并核对两侧对象图。分离只描述观察时的关系，不能保证交出后没有人修改对象。
 - 每条路径最多 32 次辅助调用，调用栈至多 8 层，累计 768 个语句动作与表达式节点，其他对象和元素限制同下。超过预算返回 `exhausted`。
 
+## 把开关传给辅助函数
+
+可以同时给 `object_sharing` 和 `object_writes` 指定 `branches` 和 `helpers`。调用方的简单布尔或整数形参可作为位置实参直接传入辅助函数。分析器保持每组输入的一致性，分别求解实际到达的分支、写入和辅助函数返回值。
+
+```python
+def tint(a, b, on):
+    if on:
+        b[0] = a[0]
+
+def clear(b, on):
+    if on:
+        b[0] = [4]
+
+def paint(day, warm):
+    a = [[1]]
+    b = [[2]]
+    tint(a, b, day)
+    clear(b, warm)
+    emit(a, b)
+```
+
+```json
+{"selection":"argument","originArgument":0,"argument":1,"branches":"booleans","helpers":"locals"}
+```
+
+第一参数占最低位。结果 `matchingRows = [1]` 表示只有 `day=true, warm=false` 时内部仍共享一行。如果把第二次调用改为 `clear(b, day)`，两次开关一致，所有到达观察点的行均已分离。辅助函数的提前返回只结束该次调用。调用方提前退出则从 `reachedRows` 中排除相应输入。
+
+`booleans` 使用布尔值，`zero-tests` 仅区分零与非零，无法据此断言某个非零值等于 2。最多 4 个调用方参数，每组输入最多执行 64 个辅助分支。保留已有的直线语句、普通块状 `if`、布尔组合和提前返回。未支持的条件、传参或任一到达路径不确定时保留复核。队列核对每行输入和各调用栈帧的选择，精简结果给出第一组触发输入及相应证据。
+
 ## 字典和对象字段
 
 Python 字典和 JavaScript、TypeScript、TSX、ArkTS 的普通对象可以与数组任意嵌套。`helpers` 模式在同文件和跨文件转调中统一识别键名，报告只使用本次问题内部的字段编号。

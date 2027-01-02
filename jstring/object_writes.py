@@ -22,7 +22,11 @@ def bind(obj):
     from .contracts import _shape, _require
     _require(type(obj) is dict, "expected a write observation")
     names = ("marker", "writer") if "writer" in obj else ("marker",)
-    _shape(obj, *names, "helpers")
+    if "branches" in obj:
+        _require(obj["branches"] in ("booleans","zero-tests"), "expected a supported input domain")
+        _shape(obj, *names, "helpers", "branches")
+    else:
+        _shape(obj, *names, "helpers")
     _require(obj["helpers"] in ("locals", "snapshot")
              and all(type(obj[k]) is str and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,63}", obj[k])
                      for k in names) and obj["marker"] != obj.get("writer"),
@@ -79,7 +83,8 @@ class Watch:
         _need(self.entered, "named writer declaration not reached")
         if vm.views:
             self.marker["protectedCells"] = sorted([_id(v), int(k)] for v,k in self.cells)
-        return dict(marker=self.marker, objects=vm.records, calls=vm.calls, writes=self.writes,
+        extra = dict(decisions=vm.decisions) if vm.decisions else {}
+        return dict(marker=self.marker, objects=vm.records, calls=vm.calls, writes=self.writes, **extra,
                     matchingWrites=self.matches, comparison="present" if self.matches else "absent")
 
 
@@ -90,16 +95,26 @@ def replay(f, lang, file, policy, *, redact=False):
     return watch.proof(vm)
 
 
-def describe(view, file, node, lang, *, contract):
+def describe(view, file, node, lang, *, contract, _prefix=None, _inputs=None):
     from .sharing_lower import prefix_program
     try:
         fn = enclosing(node)
         _need(lang in _LANGS and fn and fn.type in FUNCTIONS and not fn.has_error,
               "expected an array observation in a supported function")
         stmt, exprs, _ = _observation(node, lang, "argument", 0)
+        if "branches" in contract:
+            from . import storage_branches
+            inner = {k:v for k,v in contract.items() if k != "branches"}
+
+            def one(prefix, inputs=None):
+                return describe(view, file, node, lang, contract=inner, _prefix=prefix, _inputs=inputs)
+            return storage_branches.describe(fn, lang, stmt, node, "object-writes", one, unknown,
+                                             contract["branches"], view.evaluator, file, forward=True)
         name = node.child_by_field_name("name" if lang == "java" else "function")
         _need(name.text != contract["marker"].encode(), "expected an observation after the marker")
-        root = prefix_program(view, file, lang, fn, stmt, exprs, contract["helpers"], policy=contract)
+        root = prefix_program(view, file, lang, fn, stmt, exprs, contract["helpers"], prefix=_prefix, policy=contract)
+        if _inputs is not None:
+            root.data["inputs"] = _inputs
         data = dict(kind="object-writes", status="solved", complete=True, reasons=[], policy=contract,
                     scope=position(fn), site=position(node), helperTrace=root.data, assumptions=_NOTES[:])
         data.update(replay(data, lang, file, contract, redact=True))
@@ -111,12 +126,16 @@ def describe(view, file, node, lang, *, contract):
         return unknown(str(exc) or "unsupported write observation")
 
 
-def check(f, side, path):
+def check(f, side, path, *, inputs=None):
+    if "branches" in f:
+        from .storage_branches import check as case_check
+        return case_check(f, side, path, check)
     from .review_sharing import _point, _inside
     if f.get("comparison") == "present":
         return "write-witness", None
     try:
         policy = bind(f["policy"])
+        _need("branches" not in policy and f["helperTrace"].get("inputs") == inputs)
         at = f["site"]
         _need(_point(at, path) and at["line"] == side["line"] and at["byteOffset"] == side["byteOffset"]
               and _point(f["scope"], path) and _inside(at, f["scope"]) and f["assumptions"] == _NOTES

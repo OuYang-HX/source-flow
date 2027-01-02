@@ -41,7 +41,7 @@ def _fact_summary(side: dict) -> dict:
         for key in ("symbols", "blocks", "variables"):
             if key in fact:
                 info[key] = len(fact[key])
-        if name in ("object_sharing","sequence_boundary") and "branches" in fact:
+        if name in ("object_sharing","object_writes","sequence_boundary") and "branches" in fact:
             from .storage_branches import brief
             brief(fact,info)
             facts[name] = info

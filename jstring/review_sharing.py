@@ -51,7 +51,7 @@ def _closed(graph, roots, outer, path):
     return len(seen) == len(graph)
 
 
-def check(f, side, path):
+def check(f, side, path, *, inputs=None):
     if "branches" in f:
         from . import storage_branches
         return storage_branches.check(f,side,path,check)
@@ -101,7 +101,8 @@ def check(f, side, path):
     if native and not verified(f) or fixed and not fixed_verified(f,lang):
         return "unverified", None
     if helper:
-        if not replay_helpers(f, lang, path):
+        if (type(f.get("helperTrace")) is not dict or f["helperTrace"].get("inputs") != inputs
+                or not replay_helpers(f, lang, path)):
             return "unverified", None
         return None, (selection, argument, f.get("originArgument"), f["helpers"])
     return None, (selection, argument, f.get("originArgument"))

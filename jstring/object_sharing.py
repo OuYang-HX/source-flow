@@ -167,7 +167,7 @@ def assumptions(notes, by_position):
 
 
 def describe(view, file, node, lang, *, selection, origin=None, argument=None, originArgument=None,
-             branches=None, helpers=None, _prefix=None):
+             branches=None, helpers=None, _prefix=None, _inputs=None):
     try:
         _need(lang in (*_LANGS,"c","cpp","rust"), "unsupported sharing language")
         anchor = enclosing(node)
@@ -176,10 +176,10 @@ def describe(view, file, node, lang, *, selection, origin=None, argument=None, o
         if branches is not None:
             from . import storage_branches
 
-            def one(prefix):
+            def one(prefix, inputs=None):
                 return describe(view,file,node,lang,selection=selection,origin=origin,argument=argument,
-                                originArgument=originArgument,helpers=helpers,_prefix=prefix)
-            return storage_branches.describe(anchor,lang,node.parent,node,"object-sharing",one,unknown,branches,view.evaluator,file)
+                                originArgument=originArgument,helpers=helpers,_prefix=prefix,_inputs=inputs)
+            return storage_branches.describe(anchor,lang,node.parent,node,"object-sharing",one,unknown,branches,view.evaluator,file,forward=bool(helpers))
         _need(helpers is None or lang in _LANGS, "helpers require lists, arrays or Go slices")
         if lang in ("c","cpp"):
             from . import native_sharing
@@ -206,7 +206,7 @@ def describe(view, file, node, lang, *, selection, origin=None, argument=None, o
         if helpers:
             from .sharing_lower import solve
             return solve(view, file, flow, node, stmt, _prefix, exprs, pick, decl,
-                         selection, originArgument, helpers)
+                         selection, originArgument, helpers, _inputs)
         state = flow.before(stmt,_prefix)
         exposed = [flow.expr(state, expr) for expr in exprs]
         source = exposed[originArgument] if originArgument is not None else state.bindings[index]

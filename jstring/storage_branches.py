@@ -90,7 +90,8 @@ def _reaches(row,tests,guards,exits):
 
 
 class Prefix:
-    def __init__(self,fn,lang,stmt,mode,ev,file):
+    def __init__(self,fn,lang,stmt,mode,ev,file,forward=False):
+        self.forward, self.passed = forward, False
         self.lang = lang
         self.stmt = stmt
         self.classify = None
@@ -107,7 +108,7 @@ class Prefix:
         self.guards = None
         self.exits = []
         self._scan(body,())
-        _need(self.guards is not None and self.tests)
+        _need(self.guards is not None and (self.tests or self.passed))
         _bound(len(self.steps)*(1<<len(params))<=1024)
         # Reject ambiguous lexical spellings and declarations with hoisting
         # effects even when a suffix lies after the selected statement.
@@ -125,7 +126,10 @@ class Prefix:
         pending = [stmt]
         while pending:
             node = pending.pop()
-            _need(node.type!="identifier" or node.text not in self.params)
+            if node.type == "identifier" and node.text in self.params:
+                _need(self.forward and node.parent.type in ("arguments","argument_list")
+                      and node.parent.parent.type in ("call","method_invocation","call_expression"))
+                self.passed = True
             pending.extend(children(node))
 
     def _scan(self,rows,guard):
@@ -170,17 +174,20 @@ class Prefix:
                 yield row,tuple(stmt for guard,stmt in self.steps if _matches(row,self.tests,guard))
 
 
-def describe(fn,lang,stmt,site,kind,solve,unknown,mode,ev,file):
+def describe(fn,lang,stmt,site,kind,solve,unknown,mode,ev,file,*,forward=False):
     try:
         _need(stmt and stmt.type=="expression_statement")
         if lang in ("c","cpp"):
             root = fn.parent
             _bound(root.end_byte<=262144 and root.descendant_count<=8192)
             _need(not root.has_error and not any(x in root.text for x in (b"#",b"%:",b"??",b"\\")))
-        plan = Prefix(fn,lang,stmt,mode,ev,file)
+        plan = Prefix(fn,lang,stmt,mode,ev,file,forward)
         cases,matched = [],[]
         for row,prefix in plan.paths():
-            data = solve(prefix)
+            if plan.passed:
+                data = solve(prefix, dict(mode=mode, row=row, parameters=plan.positions))
+            else:
+                data = solve(prefix)
             if not data["complete"]:
                 if data["status"]=="exhausted":
                     raise Exhausted(data["reasons"][0])
@@ -196,6 +203,8 @@ def describe(fn,lang,stmt,site,kind,solve,unknown,mode,ev,file):
                       assumptions=list(FLAGS if mode=="booleans" else NOTES),parameters=plan.positions,tests=plan.tests,guard=plan.guards,
                       inputCount=1<<len(plan.params),reachedRows=[c["row"] for c in cases],
                       matchingRows=matched,cases=cases,exits=plan.exits)
+        if plan.passed:
+            result["forwarded"] = True
         result["evidenceTag"] = digest(result)
         return result
     except (Unsupported,Exhausted) as err:
@@ -214,7 +223,10 @@ def _rows(f,side,path):
     _need(f["assumptions"]==(FLAGS if f["branches"]=="booleans" else NOTES))
     _need(_point(scope,path) and _point(site,path) and _inside(site,scope)
           and site["byteOffset"]==side["byteOffset"])
-    _need(type(params) is list and 1<=len(params)<=4 and type(tests) is list and 1<=len(tests)<=16)
+    forwarded = f.get("forwarded", False)
+    _need(type(forwarded) is bool and (not forwarded or f["kind"] in ("object-sharing","object-writes")))
+    _need(type(params) is list and 1<=len(params)<=4 and type(tests) is list
+          and (0 if forwarded else 1)<=len(tests)<=16)
     _need(type(f["inputCount"]) is int and f["inputCount"]==1<<len(params))
     last = scope["byteOffset"]["start"]
     for p in params:
@@ -265,8 +277,14 @@ def check(f,side,path,verify):
             _need(type(case["row"]) is int and case["row"]==row and type(p) is dict
                   and "branches" not in p and p["kind"]==f["kind"] and p["comparison"]=="absent"
                   and p["status"]=="solved" and p["complete"] is True and p["reasons"]==[]
-                  and p["site"]["byteOffset"]==side["byteOffset"] and p.get("selection")=="argument")
-            reason,key = verify(p,side,path)
+                  and p["site"]["byteOffset"]==side["byteOffset"]
+                  and (p["kind"] == "object-writes" or p.get("selection")=="argument"))
+            if f.get("forwarded"):
+                inputs = dict(row=row, mode=f["branches"], parameters=f["parameters"])
+                _need(p["helperTrace"]["inputs"] == inputs and p["scope"] == f["scope"])
+                reason,key = verify(p,side,path,inputs=inputs)
+            else:
+                reason,key = verify(p,side,path)
             _need(reason is None and (model is None or key==model))
             model = key
         _need(f["evidenceTag"]==digest({k:v for k,v in f.items() if k!="evidenceTag"}))
@@ -283,6 +301,21 @@ def brief(f,info):
                 testLines=[test["at"]["line"] for test in f["tests"]],
                 returnLines=[step["at"]["line"] for step in f["exits"]])
     proof = f["cases"][0]["proof"]
+    if f.get("forwarded"):
+        info["forwarded"] = True
+    if f["kind"] in ("object-sharing", "object-writes") and "helperTrace" in proof:
+        info["helperDecisions"] = sum(len(c["proof"].get("decisions", ())) for c in f["cases"])
+        if f["matchingRows"]:
+            example = next(c for c in f["cases"] if c["row"] == f["matchingRows"][0])
+            selected = example["proof"]
+            info["witnessRow"] = example["row"]
+            if f["kind"] == "object-writes":
+                from .object_writes import brief as writer_summary
+                detail = {}
+                writer_summary(selected, detail)
+                info["writeSites"] = detail["writeSites"]
+            else:
+                info["relation"] = selected["relation"]
     for name in ("argument","originArgument","argumentIndex","countArgument","model","selection"):
         if name in proof:
             info[name] = proof[name]

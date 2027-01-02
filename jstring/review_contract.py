@@ -20,7 +20,7 @@ _FIELDS = {
     "local_scope": {"property", "selection"},
     "switch_dispatch": {"property", "domains"},
     "handler_response": {"property", "action"},
-    "object_writes": {"marker", "writer", "helpers"},
+    "object_writes": {"marker", "writer", "helpers", "branches"},
     "object_comparison": {"expect", "helpers"},
     "exception_declaration": {"property"},
     "boolean_contract": {"inputs", "nulls", "relation", "expected"},

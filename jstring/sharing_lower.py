@@ -152,6 +152,14 @@ class Frame:
         at = position(node)
         if node.type == "identifier":
             return dict(op="load", at=at, slot=self.slot(node))
+        if node.type in ("true", "false", "boolean_literal"):
+            _need(node.text in (b"true", b"false", b"True", b"False"))
+            return dict(op="boolean", at=at, value=node.text in (b"True", b"true"))
+        if node.type in ("binary_expression", "comparison_operator", "boolean_operator",
+                         "unary_expression", "not_operator", "unary_operator"):
+            from .sharing_guards import logic
+            if test := logic(self, node, depth):
+                return test
         if node.type in _NUMBERS:
             data = dict(op="scalar", at=at)
             raw = node.text
@@ -214,9 +222,16 @@ class Frame:
         raise Unsupported("unsupported helper expression")
 
     def lower(self, rows):
-        _bounded(len(rows) <= 128)
+        self.data["steps"] = self.block(rows, 0)
+
+    def block(self, rows, nesting):
+        _bounded(len(rows) <= 128 and nesting <= 8)
         steps = []
         for row in rows:
+            if row.type in ("if_statement", "return_statement"):
+                from .sharing_guards import statement
+                steps.append(statement(self, row, nesting))
+                continue
             for action in syntax.statement(row, self.lang):
                 self.program.charge(self.depth)
                 _need(action.value and not action.compound and action.kind in ("bind", "store", "expr"),
@@ -242,7 +257,7 @@ class Frame:
                     _need(self.lang != "go" or value["op"] not in ("call", "mutate"), "Go assignment evaluation order")
                     steps.append(dict(op="put", at=position(action.target), value=value,
                                       **self.element(action.target, self.depth)))
-        self.data["steps"] = steps
+        return steps
 
 
 def prefix_program(view, file, lang, anchor, stmt, exprs, mode, prefix=None, policy=None):
@@ -259,10 +274,12 @@ def prefix_program(view, file, lang, anchor, stmt, exprs, mode, prefix=None, pol
     return root
 
 
-def solve(view, file, flow, node, stmt, prefix, exprs, pick, decl, selection, origin_arg, mode):
+def solve(view, file, flow, node, stmt, prefix, exprs, pick, decl, selection, origin_arg, mode, inputs=None):
     lang, anchor = flow.lang, flow.unit.node
     try:
         root = prefix_program(view, file, lang, anchor, stmt, exprs, mode, prefix)
+        if inputs is not None:
+            root.data["inputs"] = inputs
         extra = {}
         if origin_arg is None:
             _need(decl in root.slots)

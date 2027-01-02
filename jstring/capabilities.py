@@ -78,6 +78,7 @@ _EXAMPLES = {
         dict(property="unreported",action="mark")],
     "object_writes": [
         dict(marker="seal", writer="edit", helpers="locals"),
+        dict(marker="seal", writer="edit", helpers="locals", branches="booleans"),
         dict(marker="seal", helpers="snapshot")],
     "object_comparison": [
         dict(expect="contents", helpers="locals"),
