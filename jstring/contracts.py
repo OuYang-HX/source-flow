@@ -733,6 +733,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
     if fact == "switch_dispatch":
         from .switch_dispatch import bind, describe
         return describe, bind(obj)
+    if fact == "handler_response":
+        from .handler_response import bind, describe
+        return describe, bind(obj)
     if fact == "boolean_contract":
         from .boolean_contract import bind, describe
         return describe, bind(obj)

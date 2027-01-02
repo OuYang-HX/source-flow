@@ -135,6 +135,9 @@ def _incomplete(facts, reason):
     if "switch_dispatch" in result:
         from .switch_dispatch import unknown
         result["switch_dispatch"] = unknown(reason)
+    if "handler_response" in result:
+        from .handler_response import unknown
+        result["handler_response"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -763,6 +766,9 @@ class Inspector:
         if key == "switch_dispatch":
             from .switch_dispatch import unknown
             return unknown("expected one whole switch with finite integer domains")
+        if key == "handler_response":
+            from .handler_response import unknown
+            return unknown("expected an ordinary catch clause and a declared response action")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")

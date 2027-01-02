@@ -256,6 +256,12 @@ def _fact_summary(side: dict) -> dict:
                         crosses=fact["crosses"],entries=fact["entries"],visits=fact["visits"],
                         labelLines=[a["site"]["line"] for a in fact["arms"]],hasDefault=fact["hasDefault"],
                         firstUnhandled=fact["firstUnhandled"],firstCrossing=fact["firstCrossing"])
+        if name == "handler_response" and fact["complete"]:
+            info.update(conditional=True,comparison=fact["comparison"],property=fact["policy"]["property"],
+                        action=fact["policy"]["action"],rows=fact["rows"],empty=fact["empty"],
+                        silent=fact["silent"],unreported=fact["unreported"],firstSilent=fact["firstSilent"],
+                        firstUnreported=fact["firstUnreported"],reported=fact["reported"],
+                        returns=fact["returns"],rethrows=fact["rethrows"],actionSites=fact["actionSites"])
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

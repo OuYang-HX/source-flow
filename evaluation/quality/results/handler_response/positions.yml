@@ -1,0 +1,48 @@
+id: site-cpp
+language: Cpp
+severity: info
+message: Observe this syntax node
+rule:
+  kind: catch_clause
+---
+id: site-ets
+language: arkts
+severity: info
+message: Observe this syntax node
+rule:
+  kind: catch_clause
+---
+id: site-java
+language: Java
+severity: info
+message: Observe this syntax node
+rule:
+  kind: catch_clause
+---
+id: site-js
+language: JavaScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: catch_clause
+---
+id: site-py
+language: Python
+severity: info
+message: Observe this syntax node
+rule:
+  kind: except_clause
+---
+id: site-ts
+language: TypeScript
+severity: info
+message: Observe this syntax node
+rule:
+  kind: catch_clause
+---
+id: site-tsx
+language: Tsx
+severity: info
+message: Observe this syntax node
+rule:
+  kind: catch_clause
