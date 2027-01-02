@@ -476,6 +476,8 @@ def _fact_summary(side: dict) -> dict:
                 info.update(inputs="open",variableMasks=fact["variableMasks"],jointOnly=fact["jointOnly"],
                             origins=[dict(file=checked_path(o["site"]["file"]),line=o["site"]["line"],index=o["index"])
                                      for o in fact["origins"]])
+                if "compositions" in fact:
+                    info["compositions"] = list(fact["compositions"])
                 if "flags" in fact:
                     info.update(flags="booleans",booleanMask=fact["booleanMask"])
             if "cardinality" in fact:

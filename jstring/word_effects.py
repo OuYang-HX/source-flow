@@ -216,7 +216,7 @@ class _Effects:
             elif kind=="predicate-value":
                 _need(getattr(self,"flags",False) and self.routes and self.routes.joined and 1<=len(edges)<=8)
                 refs = tuple(edge["to"] for edge in edges)
-            elif kind=="text-join":
+            elif kind in ("text-join","text-compose"):
                 _need(len(edges)<=32)
                 refs = tuple(edge["to"] for edge in edges)
             elif kind=="parameter":
@@ -277,7 +277,7 @@ class _Effects:
             if not refs:
                 if key in self.fixed:
                     values[key] = self.fixed[key][:width]
-                elif self.nodes[key]["kind"]=="text-join":
+                elif self.nodes[key]["kind"] in ("text-join","text-compose"):
                     values[key] = tuple(1<<i for i in range(width))
                 elif key not in values:
                     values[key] = self.free()[:width]

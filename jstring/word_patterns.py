@@ -64,6 +64,14 @@ def _resolve(paths,root):
             raise Exhausted("named text pattern expansion limit exceeded")
         node = _unwrap(node)
         site = _at(paths.file,node)
+        from .word_templates import candidate,expand,FRAGMENTS
+        if candidate(node,paths.unit.lang):
+            selected = True
+            values = {""}
+            for child,_ in expand(node,{},paths.unit.lang,paths.file):
+                extra = {child.text.decode()} if child.type in FRAGMENTS else visit(child,depth+1)[0]
+                values = check({a+b for a in values for b in extra})
+            return values,None
         if node.type in _LITERALS:
             value = _literal(node,True)
             return {value},dict(site=site,size=len(value))
@@ -101,12 +109,15 @@ def _resolve(paths,root):
 def atom(paths,node,op,ident,pattern):
     """For equality either operand can be the fixed side."""
     from .word_conditions import _literal
+    from .word_templates import candidate
+    def direct(value):
+        return value.type in _LITERALS and not candidate(value,paths.unit.lang)
     pairs = [(ident,pattern)]
     if op=="eq":
         pairs.append((pattern,ident))
-        pairs.sort(key=lambda pair:pair[1].type not in _LITERALS)
+        pairs.sort(key=lambda pair:not direct(pair[1]))
     for operand,fixed in pairs:
-        if fixed.type in _LITERALS:
+        if direct(fixed):
             value = _literal(fixed,paths.joint and op=="eq")
             return paths.record(node,op,operand,value,len(value))
         try:

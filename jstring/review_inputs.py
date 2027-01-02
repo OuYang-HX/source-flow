@@ -161,6 +161,9 @@ def _graph(fact, path, span, bounds=False, roots=(0,), dependency=False, agreeme
             if (not agreement or fact.get("flags")!="booleans" or not 1<=len(edges)<=8
                     or fact.get("kind")!="argument-language"):
                 return "unverified"
+        elif kind == "text-compose":
+            if fact.get("kind")!="argument-language" or not fact.get("compositions") or len(edges)>32:
+                return "unverified"
         elif kind == "text-join":
             from .accumulator_origins import NOTE, assumption, verify
             go = assumption("go") in fact["assumptions"]

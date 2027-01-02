@@ -72,7 +72,7 @@ def group_tests(model,code,repeated):
         elif key in groups:
             groups[key].append((bit,start,yes))
         else:
-            if model.nodes[key]["kind"]!="text-join":
+            if model.nodes[key]["kind"] not in ("text-join","text-compose"):
                 return None
             # An empty join leaves each automaton in its initial state.
             if start==yes:

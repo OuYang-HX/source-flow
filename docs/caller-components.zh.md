@@ -172,6 +172,20 @@ paint(x if x == key and not day else "ink")
 
 `controlCalls` 单列只传递可达条件的调用数，检视上下文的 `controlCallSites` 标记相应位置。多个调用点分别求解。同一声明在不同调用点不能同时充当布尔和文本输入。结果仅涉及快照内支持的调用与普通完成路径，不能推断未提供代码中的调用或运行时信任边界。
 
+### 模板插值和拼接调用
+
+`inputs: "open"` 支持 Python 的普通 f-string、JavaScript、TypeScript、TSX 和 ArkTS 的无标签模板，以及 Java 的 `String.concat`。下列三种表达式按相同的文字拼接顺序求解。
+
+| 源码 | 表达式 |
+| --- | --- |
+| Python | `f"in{x}"` |
+| JavaScript 系 | <code>&#96;in${x}&#96;</code> |
+| Java | `"in".concat(x)` |
+
+例如 `paint(f"in{x}" if x == "k" else "ink")` 在启用分支路径后可判定为固定。模板可嵌在局部赋值、实参、受支持的比较条件和辅助函数返回值中。条件模型也能跟踪同一个参数被重复插入的情况。报告的 `compositions` 列出实际使用的写法。片段仅保留位置及比较所需的匿名信息。
+
+契约要求各插值项都是普通文本。带格式说明符、显式转换、标签、转义、多行文本等情况暂不求解。模板最多含 32 个片段，嵌套仍受整个表达式预算约束。
+
 ## 先把查询范围选小
 
 | 希望看到什么 | `argument_sources` 契约 |

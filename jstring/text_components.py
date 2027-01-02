@@ -90,6 +90,10 @@ def validate_actual(query, owner, node, depth=0):
     query.spend()
     if node.type in _CALL:
         return True
+    if getattr(query,"templates",False):
+        from .word_templates import candidate
+        if candidate(node,owner.lang):
+            return True
     if getattr(query,"flags",False):
         from .word_flags import computed
         if computed(node,owner.lang):

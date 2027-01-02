@@ -130,6 +130,8 @@ def _core_tag(f):
                   "inputs","origins","variableMasks","jointOnly")
         if "flags" in f:
             fields += ("flags","booleanMask")
+        if "compositions" in f:
+            fields += ("compositions",)
         return digest([f.get(k) for k in fields])
     return digest([f[k] for k in ("scope","linkage","returns","selection","comparison","nodes",
                                    "invocations","openParameters","indexUsed")])

@@ -171,7 +171,7 @@ class Routes:
                     left,right = source["site"]["byteOffset"],p["byteOffset"]
                     need(_site(source["site"]) and _site(p) and p["file"]==source["site"]["file"]
                          and source.get("frame")==helpers[j]
-                         and (source["kind"] in ("read","plus","call-return","return-argument","alternatives")
+                         and (source["kind"] in ("read","plus","call-return","return-argument","alternatives","text-compose")
                               or test["op"]=="flag" and source["kind"]=="literal")
                          and right["start"]<=left["start"] and left["end"]<=right["end"]
                          and (left!=right or test["op"]=="flag"),
@@ -185,7 +185,7 @@ class Routes:
                 if source["kind"] in ("parameter","incoming-parameter"):
                     need(left["end"]<=right["start"],"misplaced condition parameter")
                 else:
-                    need((source["kind"] in ("read","plus","call-return") or self.joined and source["kind"]=="alternatives"
+                    need((source["kind"] in ("read","plus","call-return","text-compose") or self.joined and source["kind"]=="alternatives"
                           or test["op"]=="flag" and source["kind"]=="literal") and "frame" not in source
                          and right["start"]<=left["start"] and left["end"]<=right["end"]
                          and (left!=right or test["op"]=="flag"),

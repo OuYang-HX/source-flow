@@ -65,11 +65,13 @@ class _Paths:
         _need(formal or self.linked and self.slots is not None)
         slot = binding.declaration(ident) if formal else None
         if not formal:
+            from .word_templates import candidate
             # Keep the read at this predicate. An assignment made after the
             # test must never redirect it to a later value of the same name.
             _need(ident.type in ("identifier","binary_operator","binary_expression",
                                  "call","call_expression","method_invocation")
                   or op=="flag" and ident.type in ("true","false")
+                  or getattr(self.query,"templates",False) and candidate(ident,self.unit.lang)
                   or self.linked and self.query.contract.get("joins")=="paths"
                   and ident.type in ("conditional_expression","ternary_expression"))
             key = self.slots.setdefault(ident,len(self.slots))

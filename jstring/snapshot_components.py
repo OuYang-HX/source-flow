@@ -282,13 +282,13 @@ class _Snapshot(_Expressions):
                 if idx not in masks:
                     row = self.nodes[idx]
                     if row["kind"] in ("literal", "default-value") or (
-                            row["kind"]=="text-join" and not row["edges"]):
+                            row["kind"] in ("text-join","text-compose") and not row["edges"]):
                         masks[idx] = _LITERAL
                     else:
                         parts = [visit(edge["to"]) for edge in row["edges"]]
                         # A parameter-free result needs every operand to
                         # admit a literal expansion in the same invocation.
-                        together = row["kind"] in {"plus", "binary", "scalar-sources", "text-join"}
+                        together = row["kind"] in {"plus", "binary", "scalar-sources", "text-join", "text-compose"}
                         masks[idx] = _PARAM if together and _PARAM in parts else self.union(parts)
                 return masks[idx]
 

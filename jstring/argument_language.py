@@ -118,6 +118,31 @@ def _slot(slot,lang):
 
 class _Words(_Snapshot):
     boundary = current = None
+    templates = False
+
+    def literal(self,node,lang):
+        if self.templates:
+            from .word_templates import FRAGMENTS,candidate
+            if node.type in FRAGMENTS:
+                return "string"
+            if candidate(node,lang):
+                return None
+        return super().literal(node,lang)
+
+    def visit(self,node,depth,frame=None):
+        item = super().visit(node,depth,frame)
+        if self.templates:
+            from .word_templates import FRAGMENTS
+            if node.type in FRAGMENTS:
+                self.nodes[item[0]]["fragment"] = True
+        return item
+
+    def expand_children(self,node,row,frame):
+        if self.templates:
+            from .word_templates import candidate,expand
+            if candidate(node,self.unit.lang):
+                return "text-compose",expand(node,row,self.unit.lang,row["site"]["file"]),frame
+        return super().expand_children(node,row,frame)
 
     def incoming(self,file,unit):
         if self.boundary==(file,unit.node):
@@ -174,14 +199,17 @@ def _encode(ev,nodes,options):
         p = node["site"]
         a,b = (p["byteOffset"][k] for k in ("start","end"))
         raw = ev._data[p["file"]][a:b]
-        if (node["literalKind"]!="string" or len(raw)<2 or raw[0]!=raw[-1] or raw[:1] not in (b'"',b"'")
+        if node.get("fragment") is True:
+            text = raw.decode("utf-8")
+        elif (node["literalKind"]!="string" or len(raw)<2 or raw[0]!=raw[-1] or raw[:1] not in (b'"',b"'")
                 or raw[:1] in raw[1:-1] or any(c in raw for c in (b"\\",b"\r",b"\n",b"\0"))):
             raise Unsupported("expected a plain text literal")
+        else:
+            text = raw[1:-1].decode("utf-8")
         remaining -= len(raw)*width
         if remaining<0:
             raise Exhausted("word literal work limit exceeded")
         effect = list(range(width))
-        text = raw[1:-1].decode("utf-8")
         if joint is not None:
             joint.append(text)
         for char in text:
@@ -231,6 +259,7 @@ def trace(callers,file,node,lang,selection,contract):
     model = _Linked if contract.get("conditions")=="linked" else _Words
     query = model(ArgumentSources(callers),file,unit)
     query.search = None
+    query.templates = "inputs" in contract
     if "linkage" in contract:
         from .text_links import Links
         query.text_links = Links(callers,file,unit,flags="flags" in contract)
@@ -290,6 +319,8 @@ def describe(callers,file,node,lang,*,contract):
         elif "conditions" in contract:
             from .word_conditions import extend
             options,guards = extend(query,file,unit,args[0].parent.parent,options)
+        from .word_templates import validate
+        compositions = validate(query.nodes,lang) if query.templates else []
         proof = _encode(callers.ev,query.nodes,options)
         solver = word_identity.solve if text else solve
         result = solver(query.nodes,roots,proof,guards=guards,entry=entry)
@@ -301,6 +332,10 @@ def describe(callers,file,node,lang,*,contract):
         return unknown(str(exc) or "unsupported word graph")
     policy = sha256(json.dumps(contract,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     extra,notes = {},[]
+    if compositions:
+        from .word_templates import NOTE as template_note
+        notes.append(template_note)
+        extra["compositions"] = compositions
     if text:
         notes.append(word_identity.NOTE)
         if "joins" in contract:
@@ -471,6 +506,11 @@ def check(f,side,path):
             from .word_branches import NOTE as branch_note
             if (not has_flow or f.get("joins")!="paths" or f.get("inputs")!="open"
                     or f.get("identity")!="joint" or branch_note not in f["assumptions"]):
+                return fail
+        if "compositions" in f or any(n.get("kind")=="text-compose" or "fragment" in n for n in nodes):
+            from .word_templates import NOTE as template_note,validate
+            if (f.get("inputs")!="open" or template_note not in f["assumptions"] or not f.get("compositions")
+                    or validate(nodes,side["language"])!=f["compositions"]):
                 return fail
         if f["model"]=="text":
             from . import word_identity
