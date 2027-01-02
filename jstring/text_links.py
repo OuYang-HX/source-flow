@@ -74,6 +74,29 @@ class Links:
         need(len(params)==len(args),"wrong positional text arity")
         return Target(self.index.files[fn],fn,params,args)
 
+    def entry(self,file,name):
+        items = [fn for fn,key in self.index.names.items()
+                 if key==name and self.index.files[fn]==file]
+        need(len(items)==1,"missing or ambiguous text entry")
+        self.check_owner(items[0])
+        return items[0]
+
+    def closed_path(self,unit,entry):
+        """Require a concrete named path even if no input survives a constant return."""
+        from .arguments import _at
+        seen,sites = set(),[]
+        while unit.node!=entry:
+            need(unit.node not in seen,"recursive text path")
+            seen.add(unit.node)
+            limit(len(seen)<=6)
+            parents = tuple(self.incoming(unit))
+            need(len(parents)==1,"expected one path from the named entry to the closed result")
+            edge, = parents
+            sites.append(dict(owner=_at(edge.file,edge.owner),call=_at(edge.file,edge.site),
+                              target=_at(edge.target.file,unit.node)))
+            unit = self.callers.unit_for(edge.owner,unit.lang)
+        return sites
+
     def identity(self,fn):
         return digest([self.index.files[fn],self.index.names[fn],len(parameters(fn,self.index.lang))])
 
@@ -87,6 +110,10 @@ class Links:
 
 
 def tag(f):
+    if f["kind"]=="argument-language":
+        fields = ("scope","linkage","selection","comparison","nodes","invocations","openParameters",
+                  "indexUsed","policy","inputMask","entry","parameters","entryPath","roots","proof","guards")
+        return digest([f.get(k) for k in fields])
     return digest([f[k] for k in ("scope","linkage","returns","selection","comparison","nodes",
                                    "invocations","openParameters","indexUsed")])
 
@@ -98,8 +125,18 @@ def verified(f):
     from .range_links import path
     try:
         need(f["scope"]=="snapshot-return-components" and f["linkage"]=="snapshot"
-             and f["returns"]=="text" and any(s in f["assumptions"] for s in (NOTE,NATIVE))
+             and (f["kind"]=="argument-language" or f["returns"]=="text")
+             and any(s in f["assumptions"] for s in (NOTE,NATIVE))
              and f["linkTag"]==tag(f))
+        if "entryPath" in f:
+            route = f["entryPath"]
+            need(f["kind"]=="argument-language" and type(route) is list and 1<=len(route)<=6
+                 and f["openParameters"]==0 and f["usedMask"]==0)
+            expected = f["entry"]
+            for edge in reversed(route):
+                need(edge["owner"]==expected and _member(edge["owner"],edge["call"]) and _site(edge["target"]))
+                expected = edge["target"]
+            need(_member(expected,f["site"]))
         import re
         rows = f["nodes"]
         routes = {}

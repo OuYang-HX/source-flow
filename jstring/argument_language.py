@@ -44,6 +44,10 @@ def bind(obj):
         _require("storage" in obj and type(obj["writes"]) is str and obj["writes"]=="local",
                  "expected local writers on accumulators")
     options = {k:obj[k] for k in ("question","selection","letters","storage","conditions","writes","guardInputs") if k in obj}
+    if "linkage" in obj:
+        _require(obj["linkage"]=="snapshot" and not {"receiver","storage","writes"} & obj.keys(),
+                 "expected direct snapshot text linkage without receiver or storage options")
+        options["linkage"] = "snapshot"
     if any(k in obj for k in ("entry","entryFile","inputMask")):
         from .word_influence import options as named
         options.update(named(obj))
@@ -197,13 +201,17 @@ def trace(callers,file,node,lang,selection,contract):
     require_argument(args[0],lang,current="receiver" in contract)
     unit = callers.unit_for(owner,lang)
     query = _Words(ArgumentSources(callers),file,unit)
+    query.search = None
+    if "linkage" in contract:
+        from .text_links import Links
+        query.text_links = Links(callers,file,unit)
     entry = None
     if "entry" in contract:
         from .word_influence import attach
         entry = attach(query,contract)
         if query.current:
             query.current.observe(file,node)
-    else:
+    elif not query.text_links:
         query.search = Search(callers)
     query.text_returns = query.direct_names = True
     query.accumulators = "storage" in contract
@@ -223,7 +231,9 @@ def trace(callers,file,node,lang,selection,contract):
     if query.current:
         query.current.require_local_nodes(query.nodes)
     if entry and query.boundary not in query.owners:
-        raise Unsupported("selected word does not reach the declared entry")
+        if not query.text_links or query.open_parameters:
+            raise Unsupported("selected word does not reach the declared entry")
+        entry["entryPath"] = query.text_links.closed_path(unit,query.boundary[1])
     return query,unit,args,roots,entry
 
 
@@ -279,13 +289,21 @@ def describe(callers,file,node,lang,*,contract):
             from .accumulator_writes import NOTE
             extra.update(writes="local")
             notes.append(NOTE)
-    return dict(result,**extra,kind="argument-language",scope="snapshot-return-components",status="solved",
+    data = dict(result,**extra,kind="argument-language",scope="snapshot-return-components",status="solved",
                 selection=selection,question=question,complete=True,reasons=[],model=contract["model"],policy=policy,
                 comparison="present" if matches(question,result) else "absent",
                 proof=proof,site=dict(file=file,**position(node)),root=0,roots=list(roots),nodes=query.nodes,
                 invocations=query.invocations,indexUsed=query.indexed,openParameters=query.open_parameters,
                 assumptions=[_DIRECT,note(lang),OPEN,SEQUENCE if selection=="sequence" else _SINGLE,
                              "only the supplied input symbols" if "letters" in contract else "all ordinary text symbols"]+notes)
+    if query.text_links:
+        from .text_links import NOTE as linked_note, tag
+        if lang in ("c","cpp","rust"):
+            from .native_text_links import NOTE as linked_note
+        data["linkage"] = "snapshot"
+        data["assumptions"][:2] = ["normal completion in the explicitly supplied module scope",linked_note]
+        data["linkTag"] = tag(data)
+    return data
 
 
 def check(f,side,path):
@@ -305,7 +323,8 @@ def check(f,side,path):
             or type(key) is not str or len(key)!=64 or not all(c in "0123456789abcdef" for c in key)
             or type(roots) is not list or type(nodes) is not list or not 1<=len(roots)<=8
             or not all(type(k) is int and 0<=k<len(nodes) and _clear(nodes[k]) for k in roots)
-            or roots[0]!=0 or OPEN not in f["assumptions"] or _DIRECT not in f["assumptions"]
+            or roots[0]!=0 or OPEN not in f["assumptions"]
+            or ("linkage" not in f and _DIRECT not in f["assumptions"])
             or type(f.get("repeated")) is not list or not all(type(x) is int for x in f["repeated"])
             or not all(type(f.get(k)) is int for k in ("combinations","transformations","callerCases"))):
         return fail

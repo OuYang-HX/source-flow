@@ -70,6 +70,26 @@ class Board { static void draw() { View.paint("blue"); } }
 
 Java 支持普通类的静态方法，Python 支持同目录的显式导入，JS、TS、TSX 和 ArkTS 支持同目录具名导入与导出，Go 支持同包普通函数。自动识别显式导入别名。此模式提供自己的调用索引，无需指定 `resolution` 或 `callerIndex`。假定普通文字拼接和无额外初始化效果。动态加载、歧义、递归、未解析助手及超预算会保留复核。
 
+### 两个入口参数中哪个能改变结果
+
+延续前面的 `View` 和 `Labels`，把上游改成下面的函数。
+
+```java
+class Board {
+    static void draw(String left, String right) { View.paint(right); }
+}
+```
+
+对 `Labels.badge(title)` 请求 `argument_language`，使用以下条件。
+
+```json
+{"model":"text","question":"changes","selection":"argument","linkage":"snapshot","entry":"draw","entryFile":"Board.java","inputMask":1}
+```
+
+`inputMask` 的第一个低位表示 `left`。此时 `comparison` 为 `absent`，因为固定 `right` 时改变 `left` 并不能改变最终文字。改用 `inputMask: 2`，则为 `present`。两次的 `usedMask` 都是 2。掩码按上游声明位置解释，开放参数建模为任意有限文字，包括空串。重复读取同一参数时始终使用同一个值。
+
+若辅助函数直接返回固定文字，即使数据依赖消失也要能确认指定入口调用路径。入口不存在或无从确认时留队。`argument-language` 队列还会复算图、实参对应关系和文字证据。结论只针对声明的输入组和到达观察点的情况，不能说明外部人员实际控制哪些参数。支持前文七种语法及下文三种原生语法的受限文字子集，亦可将链接选项用于 `dfa` 属性判定。
+
 ### 对齐同名调用路径
 
 使用 [Java 示例](../examples/linked_caption.py) 和 [ast-grep 规则](../examples/linked_caption.yml) 验证一次只改上游的 PR。需要提供 ast-grep 可执行文件，可用 `AST_GREP` 设置路径。

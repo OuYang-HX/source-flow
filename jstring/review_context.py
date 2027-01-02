@@ -412,6 +412,14 @@ def _fact_summary(side: dict) -> dict:
                 index = fact["transferred"].index(True)
                 info["example"] = dict(row=index, origins=fact["origins"][index])
         if name == "argument_language" and fact["complete"]:
+            if fact.get("linkage")=="snapshot":
+                from .range_links import path as checked_path
+                info["linkage"] = "snapshot"
+                if "entry" in fact:
+                    info["entryFile"] = checked_path(fact["entry"]["file"])
+                if "entryPath" in fact:
+                    info["entryPath"] = [dict(file=checked_path(s["call"]["file"]),line=s["call"]["line"])
+                                         for s in fact["entryPath"]]
             if "cardinality" in fact:
                 info.update(model="text",cardinality=list(fact["cardinality"]))
                 if "identity" in fact:

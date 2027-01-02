@@ -25,7 +25,7 @@ _FIELDS = {
     "argument_dependency": {"entry", "entryFile", "inputMask", "outputMask", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_policy": {"model", "abi", "event", "format", "index", "tolerance", "dialect", "domains", "allowedTuples", "inputMask", "outputMask", "entry", "entryFile", "allow", "baseline", "conditions", "selection", "storage", "writes", "inputs"},
     "argument_transfer": {"receiver","guardInputs","writes","entry","entryFile","inputMask","outputMask","where","storage","letters","conditions"},
-    "argument_language": {"identity","receiver","guardInputs","writes","model","selection","question","entry","entryFile","inputMask","conditions","storage","letters","alphabet","accepting","initial","transitions"},
+    "argument_language": {"linkage","identity","receiver","guardInputs","writes","model","selection","question","entry","entryFile","inputMask","conditions","storage","letters","alphabet","accepting","initial","transitions"},
     "argument_relation": {"model", "minParameter", "maxParameter", "unit", "extra", "forms", "fixed", "countIndex", "dialect", "nulls", "entry"},
     "return_region": {"model","minParameter","maxParameter"},
     "loop_progress": {"model","minParameter","maxParameter","maximum","operation","summary"},

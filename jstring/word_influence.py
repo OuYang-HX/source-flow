@@ -24,10 +24,14 @@ def options(obj):
 
 def attach(query,contract):
     service = query.callers
-    paths = _Paths(service,query.file,query.unit.lang)
-    file,decl = paths.entry(contract,"entry")
-    query.search = paths.search
-    query.current = paths.current
+    if query.text_links:
+        file = contract.get("entryFile",query.file)
+        decl = query.text_links.entry(file,contract["entry"])
+    else:
+        paths = _Paths(service,query.file,query.unit.lang)
+        file,decl = paths.entry(contract,"entry")
+        query.search = paths.search
+        query.current = paths.current
     if decl.descendant_count>4096 or decl.end_byte-decl.start_byte>262144:
         raise Exhausted("text entry declaration limit exceeded")
     slots = [_at(file,p) for p in parameters(decl,service.ev.language_of(file))]
