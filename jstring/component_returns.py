@@ -90,8 +90,8 @@ class _Expressions(_Local):
             return read(self, node, row, frame)
         if node.type in _CALL:
             if self.accumulators and frame is None:
-                from .accumulator_origins import candidate, components
-                if candidate(node):
+                from .accumulator_origins import materializes, components
+                if materializes(self,node):
                     return components(self, node, row)
             return self.invoke(node, row, frame)
         if frame is not None:

@@ -39,6 +39,7 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
             query.text_returns = True
         query.locals_pending = set()
         result["returns"] = "text" if text_returns else "locals"
+        return_note = len(result["assumptions"])
         result["assumptions"].append(_NOTE)
     if accumulators:
         from .accumulator_origins import assumption
@@ -72,13 +73,15 @@ def describe(callers, file, node, unit, *, argument=False, direct_names=False, s
             query.selected_operand = node
     try:
         if linked:
+            if not text_returns:
+                raise Unsupported("linked components require text returns")
             from .text_links import Links, NOTE
             result["linkage"] = "snapshot"
             result["assumptions"][2] = "direct calls and explicit imports within the supplied module scope"
             if unit.lang in ("c","cpp","rust"):
                 from .native_text_links import NOTE
-            result["assumptions"][-1] = NOTE
-            query.text_links = Links(callers,file,unit)
+            result["assumptions"][return_note] = NOTE
+            query.text_links = Links(callers,file,unit,accumulators=accumulators)
         if scalar_aliases:
             if unit.lang != "cpp" or not argument or not direct_names:
                 raise Unsupported("scalar aliases require a name-preserving C++ argument selection")

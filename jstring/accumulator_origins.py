@@ -46,6 +46,20 @@ def candidate(node):
         fn is not None and fn.type in {"member_expression","attribute","selector_expression"})
 
 
+def materializes(query,node):
+    if not candidate(node):
+        return False
+    if not query.text_links:
+        return True
+    # A linked imported helper can also be a qualified call. Only the
+    # explicitly modelled read on a local receiver can consume storage.
+    owner,method,_ = _member(node,query.unit.lang)
+    if query.unit.lang=="python":
+        return owner.type=="string" and method==b"join"
+    return (method=={"java":b"toString","go":b"String"}.get(query.unit.lang,b"join")
+            and owner.type=="identifier" and query.unit.bindings.declaration(owner) is not None)
+
+
 def _receiver(call, lang):
     obj, method, args = _member(call,lang)
     if lang == "java":
@@ -69,7 +83,7 @@ def _body(unit):
     return _one(body) if unit.lang == "go" else body
 
 
-def _focus(unit, call):
+def _focus(unit, call, *, linked=False):
     # Demand a standalone read. Calls in other operands of the same
     # statement could mutate the object before its contents are read.
     body = _body(unit)
@@ -81,7 +95,14 @@ def _focus(unit, call):
         outer = parent.parent
         _check(outer and outer.type in _CALL and children(parent)==[value], _SHAPE)
         fn = outer.child_by_field_name("name" if unit.lang=="java" else "function")
-        _check(fn and fn.type=="identifier" and children(outer)==[fn,parent],_SHAPE)
+        plain = fn and fn.type=="identifier" and children(outer)==[fn,parent]
+        if linked and not plain:
+            # The caller index or qualified observer has already resolved
+            # this single-operand call. Never evaluate a receiver expression.
+            receiver,_,args = _member(outer,unit.lang)
+            _check(receiver.type=="identifier" and args==[value],_SHAPE)
+        else:
+            _check(plain,_SHAPE)
         parent = outer.parent
     if unit.lang == "go" and parent and parent.type == "expression_list":
         stmt = parent.parent
@@ -286,7 +307,7 @@ class _Prefix:
 
 def components(query, call, row):
     try:
-        focus = _focus(query.unit,call)
+        focus = _focus(query.unit,call,linked=bool(query.text_links))
         if query.accumulator_state is None:
             _check(not query.unit.bindings.issues,_SHAPE)
             query.accumulator_state = _Prefix(query)

@@ -81,6 +81,8 @@ _EXAMPLES = {
         dict(model="counted",marker=0,start=1,selection="argument",countArgument=1),
         dict(model="counted",marker=0,start=1,selection="argument",countArgument=1,branches="zero-tests")],
     "argument_sources": [
+        dict(boundary="snapshot",selection="argument",returns="text",linkage="snapshot",
+             storage="accumulators",writes="local"),
         dict(boundary="snapshot",selection="argument",returns="text",linkage="snapshot",receiver="qualified"),
         {"boundary":"snapshot","selection":"argument","returns":"text","linkage":"snapshot","agreement":"expressions"},
         {"boundary": "function", "selection": "argument", "agreement": "expressions"},
@@ -221,6 +223,8 @@ _EXAMPLES = {
                                where=[dict(argument=0, op="starts", value="a")],
                                storage="accumulators", letters="ab", conditions="local")],
     "argument_language": [
+        dict(model="text",selection="argument",question="changes",inputs="open",linkage="snapshot",
+             storage="accumulators",writes="local"),
         dict(model="text",selection="argument",question="changes",linkage="snapshot",inputs="open",
              conditions="linked",joins="paths",identity="joint",flags="booleans"),
         dict(model="text",selection="argument",question="changes",linkage="snapshot",inputs="open",

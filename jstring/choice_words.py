@@ -98,7 +98,7 @@ def _word(model,code,roots,keys,variant,spellings,row):
 def assemble(model,code,roots,row,words):
     for k,refs in _selected(model,code,roots,row).items():
         if k not in words:
-            _need(refs or model.nodes[k]["kind"]=="text-compose")
+            _need(refs or model.nodes[k]["kind"] in ("text-compose","text-join"))
             words[k] = words[refs[0]] if len(refs)==1 else _concat(model,words,refs)
     return _concat(model,words,roots)
 

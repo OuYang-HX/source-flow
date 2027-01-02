@@ -381,3 +381,37 @@ source-flow review --base HEAD~1 --head HEAD \
 - `parameter-component` 说明每一种可展开的组合都带有开放形参。`mixed` 表示也有仅含字面量的组合。参数可能来自固定上游，计算也可能抵消其影响。这两类均无法直接证明外部可控。
 - 回查到形参时才建调用索引。`indexUsed` 记录是否触发，`openParameters` 记录没有已知调用方的形参节点数。若索引中该语言组有无法绑定的调用，哪怕与所查位置无关，也会放弃跨调用结论。未触发索引时 `unresolvedSites` 为 `null`。
 - 递归、超限、缺失或无法确认的绑定保留未决，不能用已找到的部分叶子关闭问题。单次快照回查最多 96 个节点、128 条边、256 处证据、32 个函数、6 层调用、64 组来源组合和 8192 单位工作量。外层索引也有独立限制。超过预算后缩小输入范围要重新确认假设。
+
+## 跨文件传递拼好的文本
+
+当 PR 只改了上游容器的构造过程，仍可以选下游的完整实参。比如 `panel.py` 的 `paint(title)` 将 `title` 交给绘图接口，`board.py` 从同级文件导入 `paint`。
+
+```python
+from panel import paint
+
+def draw(tone):
+    pieces = ["ink"]
+    brush = pieces
+    brush.append(tone)
+    saved = "".join(pieces)
+    brush.append("later")
+    paint(saved)
+```
+
+对下游绘图调用的 `title` 提交 `argument_sources`，追踪所有结构上的来源。
+
+```json
+{"boundary":"snapshot","selection":"argument","returns":"text","linkage":"snapshot","storage":"accumulators","writes":"local"}
+```
+
+需要判断入口值是否能改变到达的文本时，使用 `argument_language`。
+
+```json
+{"model":"text","selection":"argument","question":"changes","inputs":"open","linkage":"snapshot","conditions":"linked","joins":"paths","storage":"accumulators","writes":"local"}
+```
+
+`brush` 与 `pieces` 指向同一对象，`tone` 是上游开放输入。`saved` 只读到当时已经追加的内容。换成直接传 `"ink" + tone` 不改变观察结果，换成 `tone + "ink"` 则可能改变。给有明确接收者的调用配合 `"receiver":"qualified"` 和 `--align-text-origins`，可以用 [text-change 队列](paired-text.zh.md)比较两版。
+
+- `linkage` 描述传递文本的函数调用范围。使用局部容器时还需显式声明 `writes`。`local` 允许当前过程追加或使用同文件的已解析追加函数。创建、别名、重绑、追加以及保存文本的顺序会随证据回读。新调用帧不继承上一帧的容器编号。
+- 支持 Java 的 `StringBuilder`、Python 列表以及 JS、TS、TSX、ArkTS 的数组。Go 支持同包文件中零值 `strings.Builder` 的直接 `WriteString` 和 `String`，允许显式标准库别名，拒绝复制。
+- 一次构造过程要求可按顺序还原。对象逃逸、未知修改、未解析导入或条件写入不能证明固定时保留未知。不同调用者的选择和同一路径中输入的变化分别判断。

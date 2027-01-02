@@ -17,6 +17,8 @@ _CONDITIONAL = re.compile(
 
 
 class Book:
+    builder_import = False
+
     def __init__(self, ev, file, owner):
         self._files = {}
         self._functions = {}
@@ -24,7 +26,7 @@ class Book:
         files = ev.files()
         limit(len(files) <= 4096)
         package = None
-        seen = set()
+        seen, imports = set(), set()
         nodes, size = 0, 0
         for path in files:
             if directory(path) != folder or ev.language_of(path) != "go":
@@ -43,7 +45,12 @@ class Book:
             name = package_of(rows)
             need(name and (package is None or name == package), "ambiguous Go package")
             package = name
-            for fn in rows[1:]:
+            entries = rows[1:]
+            if self.builder_import and entries and entries[0].type=="import_declaration":
+                from .go_builders import imported_name
+                imports.add(imported_name(entries[0]))
+                entries = entries[1:]
+            for fn in entries:
                 need(fn.type == "function_declaration" and fn.child_by_field_name("body")
                      and not fn.child_by_field_name("type_parameters"), "expected ordinary Go functions")
                 ident = fn.child_by_field_name("name")
@@ -53,6 +60,7 @@ class Book:
                      "ambiguous Go function declaration")
                 self._functions[key] = fn
                 self._files[fn] = path
+        need(not imports.intersection(self._functions), "Go import and declaration share a name")
         need(self.file_of(owner) == file, "unexpected Go entry file")
 
     def file_of(self, fn):
@@ -64,3 +72,8 @@ class Book:
         name, args = handle_syntax.call(node, "go")
         need(name not in ids and name in self._functions, "shadowed or missing Go helper")
         return self._functions[name], name, args
+
+
+class BuilderBook(Book):
+    """Additionally admit the verified standard strings import for local builders."""
+    builder_import = True

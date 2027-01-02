@@ -70,10 +70,12 @@ def _target(q, owner, node):
     fn = node.child_by_field_name("name" if owner.lang=="java" else "function")
     _need(not owner.bindings.issues and not owner.bindings.declaration(fn)
           and 1<=len(args)<=8,_SHAPE)
-    target = q.callers.resolver.resolve(q.file,node)
+    links = getattr(q,"text_links",None)
+    target = links.resolve(owner,node) if links else q.callers.resolver.resolve(q.file,node)
     _need(target.file==q.file and target.unit!=q.unit.node and target.arguments==args
           and len(args)==len(target.params),_SHAPE)
-    _scope(q,q.file,owner,target,name)
+    if not links:
+        _scope(q,q.file,owner,target,name)
     return target
 
 
@@ -152,7 +154,7 @@ def _first_summary(q,target,actual):
     for this occurrence. A nested encounter must observe its own active stack,
     signature ledger and previous summaries, so delegate it to normal analysis.
     """
-    if q.text_writers or len(q.signatures)!=1 or q.unit.node not in q.signatures:
+    if getattr(q,"text_links",None) or q.text_writers or len(q.signatures)!=1 or q.unit.node not in q.signatures:
         return _summary(q,target,actual)
     key = target.unit,tuple(type(x) is int for x in actual)
     cache = q.callers._writer_plans

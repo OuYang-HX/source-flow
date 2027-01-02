@@ -48,8 +48,8 @@ def bind(obj):
                  "expected local writers on accumulators")
     options = {k:obj[k] for k in ("question","selection","letters","storage","conditions","writes","guardInputs") if k in obj}
     if "linkage" in obj:
-        _require(obj["linkage"]=="snapshot" and not {"storage","writes"} & obj.keys(),
-                 "expected direct snapshot text linkage without storage options")
+        _require(obj["linkage"]=="snapshot" and ("storage" not in obj or obj.get("writes")=="local"),
+                 "expected snapshot text linkage, with explicit local writes for accumulators")
         options["linkage"] = "snapshot"
         if "receiver" in obj:
             _require(obj["receiver"]=="qualified","expected a qualified observation")
@@ -265,7 +265,7 @@ def trace(callers,file,node,lang,selection,contract,*,pair=False):
     query.pair_names = [] if pair else None
     if "linkage" in contract:
         from .text_links import Links
-        query.text_links = Links(callers,file,unit,flags="flags" in contract)
+        query.text_links = Links(callers,file,unit,flags="flags" in contract,accumulators="storage" in contract)
     entry = None
     if "entry" in contract:
         from .word_influence import attach

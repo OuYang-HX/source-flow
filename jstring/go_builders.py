@@ -7,6 +7,21 @@ from .scalar import _parts as parts
 _SHAPE = "expected unshadowed local Go strings.Builder storage"
 
 
+def imported_name(declaration):
+    """The linked model accepts only a single standard strings import."""
+    specs = children(declaration)
+    if len(specs)==1 and specs[0].type=="import_spec_list":
+        specs = children(specs[0])
+    if len(specs)!=1 or specs[0].type!="import_spec":
+        raise Unsupported(_SHAPE)
+    alias = specs[0].child_by_field_name("name")
+    path = specs[0].child_by_field_name("path")
+    if (not path or path.text not in (b'"strings"',b"`strings`")
+            or alias and (alias.type!="package_identifier" or alias.text in (b"_",b"int",b"string"))):
+        raise Unsupported(_SHAPE)
+    return alias.text if alias else b"strings"
+
+
 def _imports(query, root, qualifier):
     if root.has_error:
         raise Unsupported(_SHAPE)

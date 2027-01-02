@@ -28,7 +28,7 @@ class _MixedPython(_Python):
 
 
 class Links:
-    def __init__(self,callers,file,unit,*,flags=False):
+    def __init__(self,callers,file,unit,*,flags=False,accumulators=False):
         lang = unit.lang
         self.callers = callers
         limit(len(callers.ev.files())<=4096)
@@ -38,6 +38,8 @@ class Links:
             from .range_ecma_links import Book
         elif lang=="python":
             Book = _MixedPython if flags else _Python
+        elif lang=="go" and accumulators:
+            from .range_go_links import BuilderBook as Book
         elif lang=="go":
             from .range_go_links import Book
         elif lang in ("c","cpp"):
@@ -118,6 +120,8 @@ class Links:
 
 def tag(f):
     base = _core_tag(f)
+    if "storage" in f or "writes" in f:
+        base = digest([base,f.get("returns"),f.get("storage"),f.get("writes")])
     if "observer" in f:
         return digest([base,f.get("receiver"),f.get("receiverSite"),f["observer"]])
     return base
@@ -147,6 +151,12 @@ def verified(f):
              and (f["kind"]=="argument-language" or f["returns"]=="text")
              and any(s in f["assumptions"] for s in (NOTE,NATIVE))
              and f["linkTag"]==tag(f))
+        if "storage" in f or "writes" in f:
+            from .accumulator_origins import NOTE as LOCAL, assumption
+            from .accumulator_writes import NOTE as WRITERS
+            need(f.get("storage")=="accumulators" and f.get("returns")=="text"
+                 and f.get("writes")=="local" and WRITERS in f["assumptions"]
+                 and (LOCAL in f["assumptions"])!=(assumption("go") in f["assumptions"]))
         if {"receiver","receiverSite","observer"} & f.keys():
             from .text_targets import validate
             validate(f)

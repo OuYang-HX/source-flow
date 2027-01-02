@@ -616,8 +616,9 @@ def _bind(ev, file, node, fact, obj, *, recognizers=None):
             if "linkage" in obj:
                 _require(obj["linkage"]=="snapshot" and obj["boundary"]=="snapshot"
                          and obj.get("returns")=="text" and obj.get("selection")=="argument"
-                         and not {"resolution","callerIndex","effects","storage","operators"} & obj.keys(),
-                         "snapshot linkage requires text arguments and supplies its own direct call index")
+                         and not {"resolution","callerIndex","effects","operators"} & obj.keys()
+                         and ("storage" not in obj or obj.get("writes")=="local"),
+                         "expected linked text arguments, with explicit local writes for accumulators")
                 extra = ("linkage",)
                 if "receiver" in obj:
                     _require(obj["receiver"]=="qualified","expected a qualified observation")
