@@ -14,7 +14,7 @@ _FIELDS = {
     "integer_contract": {"receiver", "domains", "constraints", "helpers", "callers"},
     "result_use": {"property", "receiver", "callers"},
     "definition_use": {"property", "selection"},
-    "evaluation_gate": {"inputs", "expected", "receiver"},
+    "evaluation_gate": {"inputs", "expected", "receiver", "scope"},
     "boolean_contract": {"inputs", "nulls", "relation", "expected"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},

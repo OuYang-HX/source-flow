@@ -220,6 +220,9 @@ def _fact_summary(side: dict) -> dict:
                         rows=fact["rows"],reached=fact["reached"],different=fact["different"],
                         extra=fact["extra"],missed=fact["missed"],firstExtra=fact["firstExtra"],
                         firstMissed=fact["firstMissed"],guardLines=[g["site"]["line"] for g in fact["gates"][:8]])
+            if "prefix" in fact:
+                info.update(scope="function",arrived=fact["arrived"],prefixSteps=fact["prefixSteps"],
+                            branchLines=[r["site"]["line"] for r in fact["prefix"] if r["kind"]=="test"][:8])
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

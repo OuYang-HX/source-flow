@@ -19,6 +19,14 @@ def paint(ready, ink):
 
 适用于十种过程语法的普通布尔形参，最多 16 个。默认选择函数开头的 `if` 条件或返回式，可穿过分组、否定、短路运算及支持的三元条件。直接调用需假设接收者和方法可用，实参为可正常完成的纯布尔表达式。控制本次求值的上游表达式包含未建模调用时会返回未知。SQL 求值次序没有套用这套规则。
 
+## 追踪调用前面的控制流
+
+添加 `"scope":"function"`，还可以选中独立的调用语句、局部赋值右值中的读取或后续的返回式。先追到影响该语句的控制分支，再计算语句内的短路条件。`arrived` 是抵达语句的输入组合数，`reached` 是实际抵达选定操作数的组合数。
+
+[示例规则](../../examples/gate_review.yml)与[查询计划](../../examples/gate_review.json)选择完整的 `Canvas.probe(ink)` 调用。安装 ast-grep 后可在仓库运行 `uv run --no-sync python -m examples.gate_review`。示例把 `boolean active = ready;` 改成 `boolean active = ready || ink;`。后面的提前返回和观察点完全没改，但现在 `ready` 为假、`ink` 为真时也会调用探测。报告中到达数从 2 变为 3，`firstExtra` 为 `[false,true]`。
+
+这项扩展允许直接布尔赋值、条件合流与提前退出。一个分支对局部变量的写入只会更新走过该分支的输入组合。只有读到该变量的组合都已赋值才会给出结论。前置控制流需要无环，形参与局部绑定合计不超过 16 个。绑定不明确、前置不透明调用和可能反复到达的循环会保留为未知。以下实验只统计表达式内的短路判定。
+
 ## 限定的 CWE-768 课堂实验
 
 [原始约定](marker_gate_plan.md) · [题卡](marker_gate_cards.py) · [执行脚本](marker_gate_study.py) · [分类统计](results/marker_gate/layer.json)

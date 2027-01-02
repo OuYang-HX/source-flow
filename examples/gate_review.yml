@@ -1,0 +1,6 @@
+id: paint-observation
+language: Java
+rule:
+  pattern: Canvas.probe($INK)
+message: 画板启用时才应执行探测
+severity: info

@@ -1,0 +1,13 @@
+{
+  "paint-observation": {
+    "fact": "evaluation_gate",
+    "match": true,
+    "contract": {
+      "scope": "function",
+      "receiver": "qualified",
+      "inputs": "parameters",
+      "expected": ["input", 0]
+    },
+    "queue": "evaluation-gate"
+  }
+}
