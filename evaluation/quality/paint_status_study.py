@@ -108,7 +108,16 @@ def witness(c, f):
             and f["reached"] == c["reached"] and f["mismatches"] == c["mismatches"])
 
 
-trial = site_trial.Trial(script=__file__, dependencies=(paint_status_cards,), models=MODELS,
+class Trial(site_trial.Trial):
+    def layer(self, scores):
+        # The original matrix already records a different Java fact for CWE-253.
+        import json
+        from .replay import _json
+        rows = json.loads(super().layer(scores))
+        return _json([dict(row, previous="fact") if row["language"]=="java" else row for row in rows])
+
+
+trial = Trial(script=__file__, dependencies=(paint_status_cards,), models=MODELS,
                          rules=RULES, prefix="site", queue="condition-state", tasks=tasks,
                          witness=witness, root=ROOT)
 register, capture, observations = trial.register, trial.capture, trial.observations

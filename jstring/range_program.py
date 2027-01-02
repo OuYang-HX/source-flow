@@ -169,6 +169,11 @@ class Machine:
             return values+(None,)*(32-len(values))
         return (0,1) if arrival else values[index]
 
+    def truth(self,test,states):
+        yes,no = self.split(test,states)
+        self.reached.extend((a,b,(0,1)) for a,b,_ in yes)
+        self.reached.extend((a,b,(0,0)) for a,b,_ in no)
+
     def run(self,code,states,depth=0,returns=None,control=None):
         limit(depth<=48)
         need(type(code) is list)
@@ -212,9 +217,7 @@ class Machine:
                 need(type(args) is list and (0 if arrival else 1)<=len(args)<=16)
                 if self.next_arity is None and self.contract["selection"]=="condition":
                     need(len(args)==1 and type(args[0]) is list and len(args[0])==2 and args[0][0]=="truth")
-                    yes,no = self.split(args[0][1],states)
-                    self.reached.extend((a,b,(0,1)) for a,b,_ in yes)
-                    self.reached.extend((a,b,(0,0)) for a,b,_ in no)
+                    self.truth(args[0][1],states)
                     return []
                 if self.next_arity is not None:
                     need(len(args)==self.next_arity,"callee arity mismatch")
@@ -240,7 +243,7 @@ class Machine:
     def parts(self,program,frames=()):
         if frames and not frames[0]["parameters"]:
             need(self.contract.get("callers")=="snapshot","expected a parameterized entry")
-            need(self.contract.get("property")!="differs" and
+            need((self.contract.get("property")!="differs" or self.contract.get("basis")=="return") and
                  (self.contract.get("selection")!="formula" or self.contract.get("scale")==0),
                  "the expected expression needs an entry parameter")
             # A parameterless entry has one execution. Slot zero starts empty.

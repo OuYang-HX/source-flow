@@ -70,13 +70,16 @@ def select_changes(report,question,changes=None):
         old,new = (item[s]["facts"][name] for s in ("before","after"))
         policy = new["policy"]
         routed = "callers" in policy
+        if policy.get("basis")=="return":
+            old,new = (dict(f,pieces=f["checkPieces"]) for f in (old,new))
         result = _compare(old,new,policy)
         if result is None:
             return "alignment"
         if result["first"] is None:
             return None
         if changes is not None:
-            kind = ("arguments" if name=="integer_contract" else
+            kind = ("return-check" if policy.get("basis")=="return" else
+                    "arguments" if name=="integer_contract" else
                     "arrival" if policy.get("property")=="unreachable" else "truth" if name=="condition_state" else
                     {"where":"admission","divisor":"divisor","element":"index"}.get(policy["selection"],"value"))
             if "observer" in policy:

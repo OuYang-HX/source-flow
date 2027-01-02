@@ -156,6 +156,9 @@ def _fact_summary(side: dict) -> dict:
             if fact["property"]=="differs":
                 info.update(operator=fact["policy"]["operator"],threshold=fact["policy"]["threshold"],
                             mismatches=fact["mismatches"],firstMismatch=fact["firstMismatch"])
+                if "basis" in fact["policy"]:
+                    info.update(basis="return",returnLine=fact["returnSite"]["line"],
+                                returnContext=fact["returnContext"])
             if fact["property"]=="unreachable":
                 info.update({k:fact[k] for k in ("notReached","firstReached","firstNotReached")})
             else:

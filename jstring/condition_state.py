@@ -18,6 +18,10 @@ def bind(obj):
     extra = ["column"] if sql else [k for k in ("helpers","callers") if k in obj]
     arithmetic = ["arithmetic"] if not sql and "arithmetic" in obj else []
     expected = ["operator","threshold"] if obj["property"]=="differs" else []
+    if "basis" in obj:
+        _require(expected and not sql and obj["basis"]=="return" and "helpers" in obj,
+                 "the return comparison needs differs and explicit helper resolution")
+        extra.append("basis")
     _shape(obj,"property","minParameter","maxParameter",*extra,*arithmetic,*expected)
     if expected:
         _require(obj["operator"] in ("<","<=",">",">=","==","!="),"expected an integer comparison")
@@ -43,6 +47,8 @@ def unknown(reason):
 def _notes(policy):
     reference = (["expected comparison of the initial input to the declared threshold, at reached inputs only"]
                  if policy["property"]=="differs" else [])
+    if "basis" in policy:
+        reference = ["the declared predicate is applied to the resolved helper result on the same execution"]
     if "column" in policy:
         return ["one non-null PostgreSQL int4 column over the declared inclusive interval",
                 "SQL UNKNOWN is a truth value distinct from TRUE and FALSE",
@@ -76,7 +82,7 @@ def _difference(policy,parts):
     return dict(mismatches=count,firstMismatch=first)
 
 
-def _collect(policy,groups):
+def _collect(policy,groups,*,differences=None):
     counts = dict(true=0,false=0,unknown=0)
     first = dict.fromkeys(counts)
     parts,by_route = [],[]
@@ -98,7 +104,7 @@ def _collect(policy,groups):
     prop = policy["property"]
     extra = dict(reachedByRoute=by_route) if "callers" in policy else {}
     if prop=="differs":
-        extra.update(_difference(policy,parts))
+        extra.update(_difference(policy,parts) if differences is None else differences)
         matched = extra["mismatches"]>0
     else:
         matched = counts["false"]>0 if prop=="can-fail" else counts[prop.removeprefix("always-")]==reached
@@ -117,6 +123,9 @@ def _solve(policy,evidence,lang):
 
 
 def _evaluate(policy,evidence,lang):
+    if "basis" in policy:
+        from .return_condition import evaluate
+        return evaluate(policy,evidence,lang,_collect)
     if policy["property"]=="unreachable":
         from .range_arrival import solve
         return solve(policy,evidence,lang)
