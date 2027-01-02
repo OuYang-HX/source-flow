@@ -233,6 +233,17 @@ def _fact_summary(side: dict) -> dict:
                 info.update(helpers="snapshot",calls=len(fact["calls"]),
                             returns=[dict(file=checked_path(c["returned"]["file"]),line=c["returned"]["line"])
                                      for c in fact["calls"][:8]])
+        if name == "argument_uniqueness" and fact["complete"]:
+            info.update(conditional=True,comparison=fact["comparison"],model=fact["policy"]["model"],
+                        positions=fact["policy"]["positions"],total=fact["total"],reached=fact["reached"],
+                        collisions=fact["collisions"],pairCounts=fact["pairCounts"])
+            if fact["firstCollision"]:
+                info["firstDuplicatePositions"] = fact["firstCollision"]["positions"]
+            if "routes" in fact:
+                info.update(routes=len(fact["routes"]),reachedByRoute=fact["reachedByRoute"])
+            if "calls" in fact:
+                from .range_links import context
+                context(fact,info)
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

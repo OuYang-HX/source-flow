@@ -405,6 +405,9 @@ def select_observations(report, question):
     if name == "expression_reuse":
         from .expression_reuse import check
         return select_question(report,name,question,check)
+    if name == "argument_uniqueness":
+        from .argument_uniqueness import check
+        return select_question(report,name,question,check)
     if name == "boolean_contract":
         from .boolean_contract import check
         return select_question(report,name,question,check)

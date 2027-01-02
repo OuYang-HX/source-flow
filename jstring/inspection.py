@@ -126,6 +126,9 @@ def _incomplete(facts, reason):
     if "expression_reuse" in result:
         from .expression_reuse import unknown
         result["expression_reuse"] = unknown(reason)
+    if "argument_uniqueness" in result:
+        from .argument_uniqueness import unknown
+        result["argument_uniqueness"] = unknown(reason)
     if "boolean_contract" in result:
         from .boolean_contract import unknown
         result["boolean_contract"] = unknown(reason)
@@ -745,6 +748,9 @@ class Inspector:
         if key == "expression_reuse":
             from .expression_reuse import unknown
             return unknown("select a pure integer expression to query stored results")
+        if key == "argument_uniqueness":
+            from .argument_uniqueness import unknown
+            return unknown("expected an argument uniqueness contract")
         if key == "boolean_contract":
             from .boolean_contract import unknown
             return unknown("expected an explicit Boolean requirement")

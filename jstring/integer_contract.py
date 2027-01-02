@@ -60,11 +60,11 @@ def unknown(reason):
                 reasons=[reason],assumptions=[])
 
 
-def _notes(policy):
+def _notes(policy,*,per_row="one violation per reached tuple even when more than one constraint fails"):
     result = ["independent signed integers in inclusive input intervals, last parameter varies fastest",
               "by-value scalar arguments, no external mutations or preprocessing effects",
               "signed int32 for source operations, mathematical integer arithmetic for contract checks",
-              "one violation per reached tuple even when more than one constraint fails"]
+              per_row]
     if "callers" in policy:
         result.append("only direct supplied caller paths, one observation per path and input tuple")
     if "helpers" in policy:
@@ -104,14 +104,11 @@ def _test(test,args,inputs):
     return _COMPARE[test["operator"]](value,test["constant"])
 
 
-def _solve(policy,ev,lang):
-    machine = Tuples(policy,lang)
-    constraints = policy["constraints"]
-    failures = [0]*len(constraints)
+def visit_tuples(policy,ev,lang,visit,*,arity=None):
+    """Preserve input and route correlation for every observation of a tuple."""
+    machine = Tuples(policy,lang,arity=arity)
     routed = "routes" in ev
-    first = None
     pieces,counts = [],[]
-    violations = 0
     for i,frames in enumerate(ev.get("routes",[()])):
         reached = 0
         for low,high,values in machine.parts(ev["program"],frames):
@@ -120,27 +117,39 @@ def _solve(policy,ev,lang):
             limit(len(pieces)<=512)
             reached += high-low+1
             for index in range(low,high+1):
-                inputs = machine.grid[index]
-                failed = []
-                for k,test in enumerate(constraints):
-                    machine.charge(0)
-                    if not _test(test,values,inputs):
-                        failures[k] += 1
-                        failed.append(k)
-                if failed:
-                    violations += 1
-                    if first is None:
-                        first = dict(inputs=list(inputs),arguments=list(values),constraints=failed)
-                        if routed:
-                            first["route"] = i
+                visit(machine,machine.grid[index],values,i if routed else None)
         counts.append(reached)
     total = len(counts)*len(machine.grid)
     reached = sum(counts)
     need(reached,"no input tuple reaches this observation")
     extra = dict(reachedByRoute=counts) if routed else {}
-    return dict(total=total,reached=reached,notReached=total-reached,pieces=pieces,
+    return dict(total=total,reached=reached,notReached=total-reached,pieces=pieces,**extra)
+
+
+def _solve(policy,ev,lang):
+    constraints = policy["constraints"]
+    failures = [0]*len(constraints)
+    first = None
+    violations = 0
+
+    def visit(machine,inputs,values,route):
+        nonlocal first,violations
+        failed = []
+        for k,test in enumerate(constraints):
+            machine.charge(0)
+            if not _test(test,values,inputs):
+                failures[k] += 1
+                failed.append(k)
+        if failed:
+            violations += 1
+            if first is None:
+                first = dict(inputs=list(inputs),arguments=list(values),constraints=failed)
+                if route is not None:
+                    first["route"] = route
+
+    return dict(visit_tuples(policy,ev,lang,visit),
                 violations=violations,failedByConstraint=failures,firstViolation=first,
-                comparison="present" if violations else "absent",**extra)
+                comparison="present" if violations else "absent")
 
 
 def inspect_tuple(ev,site,path,policy,lang,*,arity=None,capture=None):
