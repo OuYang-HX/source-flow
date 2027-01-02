@@ -19,6 +19,13 @@ class LinkedPaths:
         roots,_ = self.trace_roots(args,True)
         return roots
 
+    def children(self,node,row):
+        kind,refs = super().children(node,row)
+        if kind=="alternatives" and self.branch is not None:
+            need(node in self.branch.inline,"missing conditional expression")
+            self.branch.inline[node]["node"] = row["id"]
+        return kind,refs
+
     def writes(self,node):
         refs = super().writes(node)
         if self.branch is not None and len(refs)>1:
@@ -33,7 +40,7 @@ class LinkedPaths:
         branch = self.branch = None
         if "joins" in self.contract:
             from .word_branches import Prefix
-            branch = self.branch = Prefix(paths,call)
+            branch = self.branch = Prefix(paths,call,roots)
             stage = branch.stage
         else:
             stage = paths.reach(call)
@@ -107,7 +114,8 @@ class Routes:
             for test in self.tests[first:first+n]:
                 k,p = test["node"],test["site"]
                 need(type(k) is int and 0<=k<len(nodes) and _member(owner,p) and _member(owner,nodes[k]["site"])
-                     and p["byteOffset"]["end"]<=call["byteOffset"]["start"],"misplaced caller predicate")
+                     and (p["byteOffset"]["end"]<=call["byteOffset"]["start"]
+                          or self.joined and _member(call,p)),"misplaced caller predicate")
                 source = nodes[k]
                 left,right = source["site"]["byteOffset"],p["byteOffset"]
                 if source["kind"] in ("parameter","incoming-parameter"):
@@ -122,7 +130,8 @@ class Routes:
         self.layout = dict(tests=self.tests,parameters=proof["parameters"],gate="1"*(1<<first))
         self.used = set()
         if self.joined:
-            needed = {i for i,node in enumerate(nodes) if node["kind"]=="read" and len(node["edges"])>1}
+            needed = {i for i,node in enumerate(nodes) if node["kind"]=="alternatives"
+                      or node["kind"]=="read" and len(node["edges"])>1}
             need(needed==set().union(*self.choices.values()),"missing or unmatched joined reads")
 
     def select(self,model,reached,visit):

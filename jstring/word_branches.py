@@ -46,13 +46,16 @@ def _reach(steps,width):
 
 
 class Prefix:
-    def __init__(self,paths,call):
+    def __init__(self,paths,call,roots):
+        from .word_alternatives import add, relevant
         unit = paths.unit
         ir = unit.ir
-        root,order = prefix(unit,call)
+        root,order = prefix(unit,call,handles_choices=True)
         need(root==call and ir.code[order[-1]][0].action.kind=="expr")
         self.order = {b:i for i,b in enumerate(order)}
         self.reads = []
+        self.inline = {}
+        expressions = relevant(paths.query,unit,roots,order)
         self.steps = []
         for b in order:
             paths.query.spend()
@@ -60,6 +63,7 @@ class Prefix:
             head = call if b==order[-1] else unit.node if b==0 else ir.nodes[b]
             step = dict(site=_at(paths.file,head),next=[])
             self.steps.append(step)
+            add(self,paths,expressions.get(b,()),self.order[b])
             if b==order[-1]:
                 continue
             ends = {arm:self.order.get(dst) for dst,arm in ir.succ[b]}
@@ -72,13 +76,15 @@ class Prefix:
                      and all(not c.conditional for c in code))
                 step["next"] = [ends["next"]]
         width = 1<<len(paths.tests)
-        for step in self.steps:
+        for step in (*self.steps,*self.inline.values()):
             if "test" in step:
                 step["test"] = _bits(step["test"],width)
         mask = _reach(self.steps,width)[-1]
         need(mask)
         self.stage = dict(tests=paths.tests,gate=_bits(mask,width))
         self.program = dict(steps=self.steps,reads=self.reads)
+        if self.inline:
+            self.program["expressions"] = list(self.inline.values())
 
     def record(self,query,node,refs):
         reaching = query.unit.reaching
@@ -112,18 +118,32 @@ def verify(stage,nodes,tests):
     # The bit for a condition can depend only on writes and tests before
     # that branch. Later tests cannot affect its activation.
     activations = []
-    for pc,step in enumerate(steps):
-        if "test" not in step:
-            continue
+    def register(pc,part):
         first = len(activations)
-        while len(activations)<len(tests) and _inside(step["site"],tests[len(activations)]["site"]):
+        while len(activations)<len(tests) and _inside(part["site"],tests[len(activations)]["site"]):
             activations.append(active[pc])
         end = len(activations)
         need(end>first)
         mask = ((1<<end)-1)^((1<<first)-1)
-        need(all(c==step["test"][i & mask] for i,c in enumerate(step["test"])))
-    need(len(activations)==len(tests))
+        truth = part["test"]
+        need(type(truth) is str and len(truth)==len(gate) and not set(truth)-{"0","1"}
+             and all(c==truth[i & mask] for i,c in enumerate(truth)))
     choices = {}
+    from .word_alternatives import verify as inline
+    expressions = program.get("expressions",[])
+    need(type(expressions) is list and len(expressions)<=8)
+    pending = list(reversed(expressions))
+    for pc,step in enumerate(steps):
+        while pending and pending[-1]["at"]==pc:
+            part = pending.pop()
+            need(type(part["at"]) is int and pc>0)
+            k = inline(part,step,nodes,_inside)
+            need(k not in choices)
+            register(pc,part)
+            choices[k] = tuple(int(c=="0") if active[pc] & (1<<i) else None for i,c in enumerate(part["test"]))
+        if "test" in step:
+            register(pc,step)
+    need(not pending and len(activations)==len(tests))
     for read in reads:
         slot,pc,defs = read["node"],read["at"],read["definitions"]
         need(type(slot) is int and 0<=slot<len(nodes) and slot not in choices

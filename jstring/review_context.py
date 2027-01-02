@@ -502,6 +502,10 @@ def _fact_summary(side: dict) -> dict:
                                 items.append(dict(file=checked_path(loc["file"]),line=loc["line"],
                                                   definitionLines=sorted(lines)))
                         info.update(joins="paths",joinedReads=items[:8],omittedJoins=max(0,len(items)-8))
+                        choices = [e["site"] for stage in fact["guards"]["routes"]
+                                   for e in stage["flow"].get("expressions",[])]
+                        if choices:
+                            info["inlineTests"] = [dict(file=checked_path(s["file"]),line=s["line"]) for s in choices]
                     if writes:
                         info["guardWrites"] = [dict(file=checked_path(w["file"]),line=w["line"]) for w in writes]
             if "storage" in fact:

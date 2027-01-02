@@ -4,13 +4,26 @@ from .local_flags import _steps
 from .range_program import need
 
 
-def prefix(unit,selected):
+def prefix(unit,selected,*,handles_choices=False):
     ir = unit.ir
     candidates = [(b,ins) for b,code in enumerate(ir.code) for ins in code
                   if ins.action.value is not None and contains(ins.action.value,selected)]
     need(len(candidates)==1,"expected one selected value in a statement")
     goal,instruction = candidates[0]
-    need(ir.blocks[goal]["reachable"] and len(ir.code[goal])==1 and not instruction.conditional
+    reachable = {i for i,b in enumerate(ir.blocks) if b["reachable"]}
+    if handles_choices and ir.blocks[goal]["reachable"] is None:
+        # The general CFG marks inline conditions as uncertain. The enclosing
+        # statement graph is still usable by a consumer modeling both arms.
+        need(ir.graph is unit.cfg and not ir.reasons
+             and ir.graph.describe(unit.node,handles_choices=True)["complete"],
+             "incomplete statement flow")
+        reachable,todo = {0},[0]
+        while todo:
+            for dest,_ in ir.succ[todo.pop()]:
+                if dest not in reachable:
+                    reachable.add(dest)
+                    todo.append(dest)
+    need(goal in reachable and len(ir.code[goal])==1 and not instruction.conditional
          and instruction.action.kind in ("bind","test","return","expr"),"unconfirmed expression host")
     root = instruction.action.value
     while root.type in ("condition_clause","expression_list"):
@@ -20,7 +33,7 @@ def prefix(unit,selected):
     # after it. Such arms contribute no rows to the observation.
     reverse = [[] for _ in ir.blocks]
     for i,edges in enumerate(ir.succ):
-        if i!=goal and ir.blocks[i]["reachable"]:
+        if i!=goal and i in reachable:
             for dest,_ in edges:
                 reverse[dest].append(i)
     keep,todo = {goal},[goal]

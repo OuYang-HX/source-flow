@@ -60,8 +60,7 @@ def _word(model,code,roots,keys,variant,spellings,row):
 def _different(a,b):
     """Can changing just this control word change the concatenation?
 
-    Unequal opaque supports have a witness: varying a missing word changes
-    exactly one output. If both sides contain a common opaque seam, keep
+    Varying a word that appears on only one side changes exactly one output. If both sides contain a common opaque seam, keep
     uncertainty unless an unambiguous prefix or suffix already distinguishes them.
     """
     if a==b:

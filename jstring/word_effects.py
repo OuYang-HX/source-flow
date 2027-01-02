@@ -203,7 +203,7 @@ class _Effects:
                 if self.routes:
                     reached.add(chosen["invocation"])
                 refs = (chosen["to"],)
-            elif kind=="read" and len(edges)>1 and self.routes and self.routes.joined:
+            elif kind in ("read","alternatives") and len(edges)>1 and self.routes and self.routes.joined:
                 refs = tuple(e["to"] for e in edges)
             elif kind=="literal":
                 _need(not edges and node.get("literalKind")=="string")

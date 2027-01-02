@@ -79,6 +79,9 @@ def validate_actual(query, owner, node, depth=0):
     query.spend()
     if node.type in _CALL:
         return True
+    if node.type in ("ternary_expression","conditional_expression") and getattr(query,"branch",None):
+        _check(node in query.branch.inline,"unconfirmed conditional argument")
+        return True
     if node.type == "identifier":
         if query.native_plan is not None:
             _check(node in query.native_plans[owner.node].reads, _SHAPE)
