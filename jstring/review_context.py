@@ -197,8 +197,18 @@ def _fact_summary(side: dict) -> dict:
                         checkLines=[s["line"] for s in fact["checks"][:8]],
                         uncheckedExits=[dict(line=s["line"],kind=s["kind"]) for s in fact["uncheckedExits"][:8]],
                         copies=len(fact["copies"]),statesExplored=fact["states"],
-                        uncheckedPathLines=[fact["events"][p]["at"]["line"] for p in fact["uncheckedPath"][:12]],
                         omittedPathSteps=max(0,len(fact["uncheckedPath"])-12))
+            if "frames" in fact:
+                from .range_links import path as checked_path
+                def places(points):
+                    return [dict(file=checked_path(s["file"]),line=s["line"]) for s in points]
+                info.update(callers="snapshot",frames=len(fact["frames"]),
+                            uncheckedPath=places(fact["uncheckedPath"][:12]),checks=places(fact["checks"][:8]),
+                            callerSites=places([r["site"] for r in fact["frames"][1:9]]))
+                for target,item in zip(info["uncheckedExits"],fact["uncheckedExits"]):
+                    target["file"] = checked_path(item["file"])
+            else:
+                info["uncheckedPathLines"] = [fact["events"][p]["at"]["line"] for p in fact["uncheckedPath"][:12]]
         if name == "boolean_contract" and fact["complete"]:
             info["conditional"] = True
             info.update({k:fact[k] for k in ("inputCount","inputOrder","relation","comparison",

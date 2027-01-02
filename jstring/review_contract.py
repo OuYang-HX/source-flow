@@ -12,7 +12,7 @@ _FIELDS = {
     "guarded_range": {"receiver", "observer", "arithmetic", "scale", "offset", "callers", "helpers", "selection", "argument", "column", "minParameter", "maxParameter", "minAllowed", "maxAllowed"},
     "condition_state": {"basis", "operator", "threshold", "arithmetic", "property", "minParameter", "maxParameter", "column", "helpers", "callers"},
     "integer_contract": {"receiver", "domains", "constraints", "helpers", "callers"},
-    "result_use": {"property", "receiver"},
+    "result_use": {"property", "receiver", "callers"},
     "boolean_contract": {"inputs", "nulls", "relation", "expected"},
     "stable_constraints": {"copies"},
     "invocations": {"maximum"},

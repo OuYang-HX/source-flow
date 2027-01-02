@@ -18,6 +18,28 @@ def draw(x):
 
 本模型假设调用返回普通整数，不存在隐藏写入。它检查结构路径，不判断路径是否一定可执行，也不判断阈值或后续处理是否正确。若已知具体错误约定，可另行[核对判断条件](paint_status.md)。程序不需要编译。
 
+## 把整数返回给上层处理
+
+默认情况下，`return marker(x)` 表示结果离开当前函数，局部信息不足以得出结论。使用以下契约会继续检查本次提供的直接调用方，支持先用变量接收、复制再返回。
+
+```json
+{"property":"unchecked","callers":"snapshot"}
+```
+
+```python
+def color(x):
+    code = marker(x)
+    return code
+
+def paint(x):
+    if color(x) < 0:
+        return
+```
+
+把 `paint` 中的判断改成单独一行 `color(x)`，同一个 `marker(x)` 命中将从 `absent` 变为 `present`。`frames` 记录各层调用与局部操作。`uncheckedPath` 中的文件和位置可以从产生结果的调用一直跟到漏检的上层调用点。只有所有返回路径、所有已提供的直接调用方都检查了结果，专项队列才会推迟这一项。
+
+支持十种过程语法的普通整数包装函数及已有的显式快照链接形式。只沿原样返回的值继续。递归、返回后找不到调用方、动态调用、返回值先做了其他计算或超出六层转交等情况会保留复核。需要由集成方明确提供相关代码，工具不能替未提供的外部调用方作保证。下方实验仅计入单函数模型。
+
 ## 限定的 CWE-252 课堂实验
 
 [约定](brush_receipt_plan.md) · [题卡](brush_receipt_cards.py) · [执行脚本](brush_receipt_study.py) · [统计](results/brush_receipt/layer.json)

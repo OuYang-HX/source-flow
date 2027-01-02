@@ -50,7 +50,8 @@ _EXAMPLES = {
         dict(domains=[[0,4],[0,4]],callers="snapshot",helpers="snapshot",
              constraints=[dict(arguments=[1,0],parameters=[-1,0],operator="==",constant=0)])],
     "result_use": [
-        dict(property="unchecked"),dict(property="unchecked",receiver="qualified")],
+        dict(property="unchecked"),dict(property="unchecked",receiver="qualified"),
+        dict(property="unchecked",callers="snapshot")],
     "boolean_contract": [
         dict(inputs="parameters",relation="truth",expected=["and",["input",0],["input",1]]),
         dict(inputs="columns",nulls="possible",relation="where",expected=["is",["input",0],True])],

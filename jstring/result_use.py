@@ -16,7 +16,8 @@ from .structure import FUNCTIONS
 
 def bind(obj):
     from .contracts import _require
-    _require(obj.get("property")=="unchecked" and obj.keys()<={"property","receiver"},
+    _require(obj.get("property")=="unchecked" and obj.keys()<={"property","receiver","callers"}
+             and ("callers" not in obj or obj["callers"]=="snapshot"),
              "expected an unchecked result question")
     range_targets.validate(obj)
     return dict(obj)
@@ -28,14 +29,19 @@ def unknown(reason):
 
 
 def _notes(policy):
-    return ["the selected call has just returned a plain integer, no aliases or hidden writes",
+    extra = []
+    if "callers" in policy:
+        from .result_callers import NOTE
+        extra.append(NOTE)
+    return extra+["the selected call has just returned a plain integer, no aliases or hidden writes",
             "ordinary integer locals and by-value copies, structural paths to first explicit check or loss",
             "an if comparison to an integer literal counts, handling and feasibility are not assessed"
            ]+([range_targets.NOTE] if "receiver" in policy else [])
 
 
 def _tag(f):
-    return digest([f.get(k) for k in ("site","policy","target","arity","receiverSite","slots","events")])
+    base = [f.get(k) for k in ("site","policy","target","arity","receiverSite","slots","events")]
+    return digest(base+[f["frames"]] if "frames" in f else base)
 
 
 def describe(flow,file,node,unit,*,contract):
@@ -51,14 +57,19 @@ def describe(flow,file,node,unit,*,contract):
         else:
             name,args = call(node,lang)
             target = digest([name.decode("ascii")])
-        ir = unit.ir
-        result_paths.limit(not ir.exhausted)
-        if ir.reasons:
-            raise Unsupported(ir.reasons[0])
-        program = Program(ir,node)
-        answer = result_paths.solve(program,len(ir.slots))
+        if "callers" in contract:
+            from .result_callers import capture
+            answer = capture(flow,file,node,unit,contract)
+        else:
+            ir = unit.ir
+            result_paths.limit(not ir.exhausted)
+            if ir.reasons:
+                raise Unsupported(ir.reasons[0])
+            program = Program(ir,node)
+            answer = result_paths.solve(program,len(ir.slots))
+            extra.update(slots=len(ir.slots),events=program.events)
         f = dict(**answer,**extra,kind="result-use",status="solved",complete=True,assumptions=_notes(contract),
-                 reasons=[],policy=contract,site=_at(file,node),slots=len(ir.slots),events=program.events,
+                 reasons=[],policy=contract,site=_at(file,node),
                  target=target,arity=len(args))
         f["resultTag"] = _tag(f)
         return f
@@ -83,11 +94,18 @@ def check(f,side,path):
              and f["resultTag"]==_tag(f))
         receiver = range_targets.verify(f,site,path,policy,lang)
         need(not receiver or receiver["identity"]==target)
-        proof = result_paths.Replay(f["events"],path)
-        outcome = result_paths.solve(proof,f["slots"])
-        a,b = proof.events[0]["at"]["byteOffset"],site["byteOffset"]
-        need(a["start"]<=b["start"]<b["end"]<=a["end"] and outcome["comparison"]=="absent"
-             and digest(outcome)==digest({k:f[k] for k in outcome}))
-        return None,(policy,target,arity)
+        need(("callers" in policy)==("frames" in f))
+        model = None
+        if "frames" in f:
+            from .result_callers import replay
+            need(not {"slots","events"} & f.keys())
+            outcome,model = replay(f)
+        else:
+            proof = result_paths.Replay(f["events"],path)
+            outcome = result_paths.solve(proof,f["slots"])
+            a,b = proof.events[0]["at"]["byteOffset"],site["byteOffset"]
+            need(a["start"]<=b["start"]<b["end"]<=a["end"])
+        need(outcome["comparison"]=="absent" and digest(outcome)==digest({k:f[k] for k in outcome}))
+        return None,(policy,target,arity,model)
     except (ValueError,KeyError,TypeError,AttributeError,IndexError,RecursionError):
         return fail

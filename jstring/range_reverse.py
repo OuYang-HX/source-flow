@@ -120,8 +120,9 @@ class Index:
             return self.book.resolve(owner,node,ids,procedure=True)
         return self.book.resolve(owner,node,ids)
 
-    def incoming(self,target):
-        if target not in self.cache:
+    def incoming(self,target,*,returns=False):
+        cache_key = target,returns
+        if cache_key not in self.cache:
             plain = self.names[target].encode()
             keys = {(None,plain)} | {(f,n) for f,n in self.aliases.get(target,()) if n!=plain}
             edges = []
@@ -130,13 +131,16 @@ class Index:
                     if file is not None and self.files[owner]!=file:
                         continue
                     site = _site(part,self.lang)
-                    fn,_,_ = self.resolve(owner,site,{})
+                    if returns and self.lang in ("c","cpp"):
+                        fn,_,_ = self.book.resolve(owner,site,{})
+                    else:
+                        fn,_,_ = self.resolve(owner,site,{})
                     if fn==target:
                         edges.append((owner,site))
                         limit(len(edges)<=8)
             edges.sort(key=lambda pair:(self.files[pair[0]],pair[1].start_byte))
-            self.cache[target] = edges
-        return self.cache[target]
+            self.cache[cache_key] = edges
+        return self.cache[cache_key]
 
     def paths(self,owner):
         paths = []

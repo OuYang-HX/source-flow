@@ -67,6 +67,12 @@ class Program:
         need(value is not None and value.type=="identifier","expected a direct local integer read")
         return self._local(self.ir.bindings.declaration(value))
 
+    def _tail(self,node):
+        if self.ir.lang!="rust":
+            return False
+        body = self.ir.node.child_by_field_name("body")
+        return node.parent==body and parts(body)[-2]==node and node.type!="expression_statement"
+
     def _lower(self,b,i,start):
         ir = self.ir
         block = ir.blocks[b]["kind"]
@@ -87,7 +93,11 @@ class Program:
                 need(comparison(value)==self.call,"expected a direct result comparison")
                 return dict(kind="inline",at=at)
             need(value==self.call,"result passed onward or used in a larger expression")
+            if action.kind=="return":
+                return dict(kind="forward",at=at)
             if action.kind=="expr":
+                if self._tail(node):
+                    return dict(kind="forward",at=at)
                 need(ir.lang!="rust" or node.type=="expression_statement" and node.child(node.child_count-1).type==";",
                      "possible implicit Rust return")
                 return dict(kind="discard",at=position(value))
@@ -111,6 +121,8 @@ class Program:
                 event["fromSlot"] = self._read(value)
             return event
         if action.kind=="expr" and value is not None and value.type=="identifier":
+            if self._tail(node):
+                return dict(kind="return",at=at,fromSlot=self._read(value))
             self._read(value)
             need(ir.lang!="rust" or node.type=="expression_statement","possible implicit Rust return")
             return dict(kind="pass",at=at)

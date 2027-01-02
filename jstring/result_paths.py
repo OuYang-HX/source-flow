@@ -1,5 +1,5 @@
 """First explicit check of a selected scalar result, with path-local copies."""
-from .decision_errors import Exhausted, Unsupported
+from .decision_errors import Exhausted
 from .range_program import need
 
 MAX_EVENTS, MAX_STATES, MAX_SITES = 512,4096,64
@@ -15,7 +15,7 @@ def _slot(slot,total):
     return 1<<slot
 
 
-def solve(program,total):
+def solve(program,total,*,transfer=False):
     """The graph is populated on demand or replayed from position-only evidence.
 
     Keep separate alias sets at a merge. A union would certify a later test
@@ -26,7 +26,11 @@ def solve(program,total):
     visited,active,continued = set(),set(),set()
     # One deterministic counterexample route for a reviewer. Other terminal
     # sites remain in the full report even when their prefixes are shared.
-    route,example = [],[]
+    route,example,forwarded = [],[],[]
+    def forward():
+        need(transfer,"result forwarded to the caller")
+        if not forwarded:
+            forwarded.extend(route)
     def escape(i,reason):
         escaped.add((i,reason))
         if not example:
@@ -51,7 +55,10 @@ def solve(program,total):
         row = program.read(pc)
         kind = row["kind"]
         if pc==0:
-            need(mask==0 and kind in ("start","inline","discard"),"invalid result start")
+            need(mask==0 and kind in ("start","inline","discard","forward"),"invalid result start")
+            if kind=="forward":
+                forward()
+                continue
             if kind=="inline":
                 checked.add(pc)
                 continue
@@ -75,7 +82,8 @@ def solve(program,total):
                 continue
         elif kind in ("exit","return"):
             if "fromSlot" in row and mask & _slot(row["fromSlot"],total):
-                raise Unsupported("result forwarded to the caller")
+                forward()
+                continue
             escape(pc,kind)
             continue
         else:
@@ -87,11 +95,12 @@ def solve(program,total):
              and all(type(i) is int and 0<i<MAX_EVENTS for i in targets),"incomplete result control flow")
         stack.extend((i,mask,False) for i in reversed(targets))
     limit(len(checked)+len(escaped)+len(copies)<=MAX_SITES)
-    need(checked or escaped,"no result path evidence")
+    need(checked or escaped or forwarded,"no result path evidence")
     events = program.events
     need({p for p,_ in visited}==set(range(len(events)))
          and all(("next" in e)==(i in continued) for i,e in enumerate(events)),"disconnected result evidence")
-    return dict(comparison="present" if escaped else "absent",states=len(visited),uncheckedPath=example,
+    extra = dict(forwardPath=forwarded) if transfer else {}
+    return dict(**extra,comparison="present" if escaped else "absent",states=len(visited),uncheckedPath=example,
                 checks=[events[i]["at"] for i in sorted(checked)],
                 uncheckedExits=[dict(events[i]["at"],kind=reason) for i,reason in sorted(escaped)],
                 copies=[events[i]["at"] for i in sorted(copies)])
